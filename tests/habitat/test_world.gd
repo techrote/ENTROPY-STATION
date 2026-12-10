@@ -1,0 +1,102 @@
+extends SceneTree
+const GENERATOR = preload("res://core/world/orbital_generator.gd")
+const REGISTRY = preload("res://core/entities/entity_registry.gd")
+const JSON_CONTRACT = preload("res://core/persistence/json_contract.gd")
+var checks: int = 0
+var failures: Array = []
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(condition: bool, label: String) -> void:
+	checks += 1
+	if not condition:
+		failures.append(label)
+		push_error(label)
+
+func _entity(id: String = "test:explorer") -> Dictionary:
+	return {"schema_version": 1, "entity_id": id, "sector_id": "anchorage:dock", "kind": "explorer", "physics_domain": "none", "generation": 0, "pose_m": {"position_xyz": [1.0, 1.0, 0.0], "quaternion_xyzw": [0.0, 0.0, 0.0, 1.0]}, "linear_velocity_m_s": [0.0, 0.0, 0.0], "angular_velocity_rad_s": [0.0, 0.0, 0.0], "mass_kg": 92.0, "state": {"inventory": {}}}
+
+func _run() -> void:
+	var world: Dictionary = GENERATOR.generate(31003)
+	_check(GENERATOR.validate(world).ok, "default district validates with real content")
+	_check(world.sectors.size() == 10 and world.graph.compartments.size() == 10, "ten persistent compartments")
+	_check(world.traversal.size() > world.sectors.size() - 1, "alternative routes exist")
+	_check(world.graph.connections.size() == world.traversal.size() + 1, "explicit vacuum boundary distinct from traversal")
+	_check(JSON_CONTRACT.canonical(world) == JSON_CONTRACT.canonical(GENERATOR.generate(31003)), "same seed exactly reproduces JSON")
+	_check(JSON_CONTRACT.canonical(world) != JSON_CONTRACT.canonical(GENERATOR.generate(31004)), "different seed changes physical modular dimensions")
+	var previous_ids: Array = []
+	for room in world.sectors:
+		previous_ids.append(room.id)
+	for seed in range(100):
+		var candidate: Dictionary = GENERATOR.generate(seed)
+		_check(GENERATOR.validate(candidate).ok, "seed %d connectivity, identity and content" % seed)
+		_check(candidate.resources[0].items.fuse >= 1 and candidate.resources[1].items.coolant_patch >= 1, "seed %d guaranteed recovery resources" % seed)
+		var ids: Array = []
+		for room in candidate.sectors:
+			ids.append(room.id)
+		_check(ids == previous_ids, "seed %d authored stable roles" % seed)
+	var changed: Dictionary = world.duplicate(true)
+	changed.sectors.append(changed.sectors[0].duplicate(true))
+	_check(not GENERATOR.validate(changed).ok, "duplicate sector identity rejected")
+	changed = world.duplicate(true)
+	changed.graph.compartments[0].gas_mol.O2 = -1.0
+	_check(not GENERATOR.validate(changed).ok, "negative gas rejected")
+	changed = world.duplicate(true)
+	changed.graph.connections[0].a = "missing"
+	_check(not GENERATOR.validate(changed).ok, "dangling graph endpoint rejected")
+	changed = world.duplicate(true)
+	for edge in changed.traversal:
+		if edge.a == changed.roles.dock or edge.b == changed.roles.dock:
+			edge.blocked = true
+	_check(not GENERATOR.validate(changed).ok, "disconnected start rejected")
+	changed = world.duplicate(true)
+	changed.content_catalog[0].path = "res://content/orbitals/missing.gd"
+	_check(not GENERATOR.validate(changed).ok, "unavailable content rejected")
+	changed = world.duplicate(true)
+	changed.environment_packages[0].layers[0].albedo = "res://../escape.svg"
+	_check(not GENERATOR.validate(changed).ok, "unsafe asset traversal rejected")
+	changed = world.duplicate(true)
+	changed.generation_version = 999
+	_check(not GENERATOR.validate(changed).ok, "future generator version rejected")
+	changed = world.duplicate(true)
+	changed.sectors[0].origin_m[0] = NAN
+	_check(not GENERATOR.validate(changed).ok, "nonfinite world rejected")
+	changed = world.duplicate(true)
+	changed.inhabitants.append(changed.resources[0].duplicate(true))
+	_check(not GENERATOR.validate(changed).ok, "identity duplicated across registries rejected")
+	_check(not GENERATOR.validate({"world_id": "bad"}).ok, "incomplete world rejected")
+	_check(not GENERATOR.validate([]).ok, "non-object world rejected")
+	var registry = REGISTRY.new()
+	var entity: Dictionary = _entity()
+	_check(registry.register(entity, previous_ids).ok, "register authoritative entity")
+	_check(not registry.register(entity, previous_ids).ok, "duplicate physical owner rejected")
+	_check(not registry.update_state(entity.entity_id, 9, {}).ok, "stale generation rejected")
+	_check(registry.update_state(entity.entity_id, 0, {"inventory": {"metal": 2}}).ok, "generation-fenced state mutation")
+	_check(registry.get_record(entity.entity_id).generation == 1, "generation increments")
+	var record: Dictionary = registry.get_record(entity.entity_id)
+	record.state.inventory.metal = 999
+	_check(registry.get_record(entity.entity_id).state.inventory.metal == 2, "snapshot alias cannot mutate authoritative state")
+	var saved: Dictionary = registry.snapshot()
+	var restored = REGISTRY.new()
+	_check(restored.restore(saved, previous_ids).ok, "registry round trip")
+	_check(JSON_CONTRACT.canonical(saved) == JSON_CONTRACT.canonical(restored.snapshot()), "registry stable identity round trip")
+	saved.entities.append(saved.entities[0].duplicate(true))
+	_check(not restored.restore(saved, previous_ids).ok, "duplicate entity load rejected")
+	_check(restored.snapshot().entities.size() == 1, "rejected load is transactional")
+	entity = _entity()
+	entity.physics_domain = "2d"
+	entity.linear_velocity_m_s[2] = 0.1
+	_check(not REGISTRY.validate_record(entity).ok, "off-plane momentum not silently discarded")
+	entity = _entity()
+	entity.pose_m.quaternion_xyzw = [0.0, 0.0, 0.0, 0.5]
+	_check(not REGISTRY.validate_record(entity).ok, "unnormalized orientation rejected")
+	entity = _entity()
+	entity.state.runtime_handle = 19
+	_check(not REGISTRY.validate_record(entity).ok, "temporary engine handle forbidden")
+	var node := Node.new()
+	_check(not JSON_CONTRACT.validate({"node": node}).ok, "engine object forbidden")
+	node.free()
+	_check(not JSON_CONTRACT.validate({"n": INF}).ok, "infinite JSON forbidden")
+	print(JSON.stringify({"suite": "habitat_world", "checks": checks, "failures": failures, "seed_range": [0, 99], "evidence": "headless functional only"}))
+	quit(0 if failures.is_empty() else 1)
