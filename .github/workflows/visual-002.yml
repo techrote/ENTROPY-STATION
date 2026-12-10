@@ -1,0 +1,41 @@
+name: ES-VISUAL-002 foundry and qualification
+on:
+  push:
+    branches: [renaissance/layered-visual-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-002-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  foundry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install rendering libraries
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 xvfb mesa-vulkan-drivers vulkan-tools
+      - name: Acquire versioned Blender with verified upstream checksum
+        run: python presentation/exhibition/bootstrap_tools.py --blender
+      - name: Render one original environment to qualify the recipe
+        run: '"$ES_BLENDER" -b -t 4 --python art_source/build_orbitals.py -- --output-root . --resolution 480 --samples 2 --environments ossuary_conduit --work-dir out/foundry-work'
+      - name: Publish immutable generated art checkpoint
+        run: |
+          git config user.name "Entropy Visual Foundry"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add content/architecture
+          git commit -m "ES-VISUAL-002 generated preview from ${{ github.sha }}"
+          git push origin HEAD:work/visual-artifacts-002-${{ github.run_id }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-foundry-${{ github.sha }}
+          path: |
+            content/architecture/
+            out/foundry-work/render_receipt.json
+            out/visual-toolchain/*-receipt.json
+          retention-days: 30
+          if-no-files-found: error
