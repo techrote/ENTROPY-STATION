@@ -33,7 +33,7 @@ def source_identity(source: Path) -> dict:
 
 def stage_project(destination: Path, version: str, cache: Path | None = None) -> dict:
     destination = destination.resolve()
-    if destination == ROOT or ROOT.is_relative_to(destination):
+    if destination == ROOT or ROOT.is_relative_to(destination) or destination.is_relative_to(ROOT):
         raise ValueError("Stage must not replace the source or its parent")
     if destination.exists() and any(destination.iterdir()):
         raise ValueError("Stage destination must be empty: " + str(destination))
@@ -46,8 +46,9 @@ def stage_project(destination: Path, version: str, cache: Path | None = None) ->
     original += '\n[application]\nrun/main_scene="res://scenes/laboratories/physical/expedition.tscn"\n'
     original += '\n[display]\nwindow/size/window_width_override=1280\nwindow/size/window_height_override=720\n'
     override.write_text(original, encoding="utf-8")
+    dependency_receipt = json.loads(Path(dependency["receipt"]).read_text(encoding="utf-8"))
     receipt = {"schema_version": 1, "source": source_identity(ROOT),
-               "engine_version": version, "dependencies": dependency,
+               "engine_version": version, "dependencies": dependency_receipt,
                "scene": "res://scenes/laboratories/physical/expedition.tscn",
                "disposition": "EXPERIMENTAL_DRAFT_HOLD",
                "created_unix": time.time()}
@@ -85,8 +86,9 @@ def main() -> int:
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--compatibility", action="store_true",
                         help="Explicit diagnostic rendering override, not GPU acceptance")
-    parser.add_argument("--", dest="extra", nargs="*")
     args, extra = parser.parse_known_args()
+    if extra and extra[0] == "--":
+        extra = extra[1:]
     dest = args.stage or Path(tempfile.mkdtemp(prefix="entropy-physical-"))
     staged = stage_project(dest, args.engine, args.cache)
     base = [staged["engine"], "--path", str(dest)]
