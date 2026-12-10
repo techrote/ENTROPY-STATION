@@ -1,7 +1,41 @@
 # ENTROPY STATION
 
-Archaeological space survival, physical exploration and cybergrunge science fiction.
+**Archaeological space survival, physical exploration and cybergrunge science fiction.**
 
-ES-FOUNDATION-000 — shared architectural baseline, in preparation. This is an independent Godot game, not a CyberSand fork. No pixel engine. Pre-rendered transparent environments with depth-aware live 3D augmentation. Separate 2D and 3D physical domains. Windows and Linux desktop.
+Explore orbitals that belong to prehistory from the protagonist's perspective: colossal structures accumulated across vanished technological epochs, now inhabited, scavenged or misunderstood by much younger civilisations.
 
-The following foundation commit establishes the design, contracts, bootstrap project and parallel mission ownership. No production engine/backend qualification or playable release is implied.
+An independent Godot desktop game inspired by the deep-time archaeological themes of Alastair Reynolds' *Revenger* trilogy and the cybergrunge atmosphere of *Revelation Space*. Original setting, characters, terminology and art; not an adaptation.
+
+## ES-FOUNDATION-000
+
+Shared architecture and dependency-free boot shell for three parallel foundation missions. Not a playable expedition, not an engine qualification, and not a production release.
+
+- [Owner-approved design](docs/design/ES-DESIGN-001.md)
+- [Architecture and shared contracts](docs/architecture/ES-FOUNDATION-000.md)
+- [Data and coordinate contracts](docs/architecture/contracts.md)
+- [Visual authoring](docs/architecture/layered-environments.md)
+- [Physics donor intake](docs/research/cybersand-donors.md)
+- [Mission coordination and acceptance](docs/development/parallel-foundation.md)
+- [Dependency manifest](dependencies.lock.json)
+- [Evidence and qualification status](docs/evidence/ES-FOUNDATION-000.md)
+- [Agent instructions](AGENTS.md)
+
+## Run the bootstrap
+
+Install official Godot 4.7.2 stable (standard, not .NET) from https://godotengine.org/download/archive/4.7.2-stable/. Open the repository's project.godot and press F6 on the bootstrap scene or F5 for the main scene. Alternatively:
+
+    godot --path .
+    python3 tools/validate_foundation.py
+    godot --headless --path . --editor --import
+    godot --headless --path . --script tests/foundation/smoke.gd
+    godot --headless --path . --quit-after 2
+
+Replace godot with your executable path, and python3 with py -3 on Windows where appropriate. Forward+ is the intended desktop renderer. Headless execution is functional evidence only. A Compatibility override may be used for diagnosis, never as proof of the visual target.
+
+The shell intentionally has no physics backend, imported CyberSand code, third-party art or native binaries. Its status panel is a foundation indicator, not a gameplay demo. Rapier2D and Rapier3D must both be independently qualified before activation.
+
+## Development
+
+Start from the verified shared main commit. Three isolated draft branches implement physical foundation, layered visuals and habitat simulation. No independent merges; converge in a dedicated integration branch. See AGENTS.md.
+
+Public repository; no public project licence selected yet. See LICENSE_STATUS.md.

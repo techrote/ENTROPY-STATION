@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entropy habitat v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "graph_id",
+    "compartments",
+    "connections"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "graph_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compartments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "volume_m3",
+          "temperature_k",
+          "gas_mol"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "volume_m3": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "temperature_k": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "gas_mol": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "a",
+          "b",
+          "area_m2",
+          "open_fraction"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "a": {
+            "type": "string",
+            "minLength": 1
+          },
+          "b": {
+            "type": "string",
+            "minLength": 1
+          },
+          "area_m2": {
+            "type": "number",
+            "minimum": 0
+          },
+          "open_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

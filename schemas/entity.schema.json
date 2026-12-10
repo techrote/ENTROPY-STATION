@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entropy entity v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "entity_id",
+    "sector_id",
+    "kind",
+    "physics_domain",
+    "generation",
+    "pose_m",
+    "linear_velocity_m_s",
+    "angular_velocity_rad_s",
+    "mass_kg",
+    "state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sector_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "physics_domain": {
+      "enum": [
+        "none",
+        "2d",
+        "3d"
+      ]
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pose_m": {
+      "type": "object",
+      "required": [
+        "position_xyz",
+        "quaternion_xyzw"
+      ],
+      "properties": {
+        "position_xyz": {
+          "$ref": "#/$defs/vec3"
+        },
+        "quaternion_xyzw": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "linear_velocity_m_s": {
+      "$ref": "#/$defs/vec3"
+    },
+    "angular_velocity_rad_s": {
+      "$ref": "#/$defs/vec3"
+    },
+    "mass_kg": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "state": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}

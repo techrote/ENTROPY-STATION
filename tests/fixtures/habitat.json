@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "graph_id": "fixture:graph",
+  "compartments": [
+    {
+      "id": "a",
+      "volume_m3": 40,
+      "temperature_k": 293.15,
+      "gas_mol": {
+        "O2": 350,
+        "N2": 1316
+      }
+    },
+    {
+      "id": "b",
+      "volume_m3": 10,
+      "temperature_k": 293.15,
+      "gas_mol": {
+        "O2": 0,
+        "N2": 0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "hatch",
+      "a": "a",
+      "b": "b",
+      "area_m2": 0.5,
+      "open_fraction": 0
+    },
+    {
+      "id": "breach",
+      "a": "b",
+      "b": "vacuum",
+      "area_m2": 0.01,
+      "open_fraction": 1
+    }
+  ]
+}

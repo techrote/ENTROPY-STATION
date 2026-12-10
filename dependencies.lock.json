@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-10",
+  "status": "CANDIDATES_NOT_QUALIFIED",
+  "production": {
+    "godot": {
+      "version": "4.7.2-stable",
+      "url": "https://godotengine.org/download/archive/4.7.2-stable/",
+      "sha256": null,
+      "qualification": "pending"
+    },
+    "rapier": {
+      "version": "v0.36.1",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/releases/tag/v0.36.1",
+      "packages": [
+        "godot-rapier-2d-single.zip",
+        "godot-rapier-3d-single.zip"
+      ],
+      "sha256": {
+        "two_d": null,
+        "three_d": null
+      },
+      "qualification": "pending simultaneous 2D/3D loading and export"
+    }
+  },
+  "experimental": {
+    "godot": {
+      "version": "4.8-rc3",
+      "url": "https://godotengine.org/download/archive/4.8-rc3/",
+      "qualification": "isolated branch only"
+    }
+  },
+  "targets": [
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "renderer": "forward_plus",
+  "policy": "No downloaded binary is accepted as pinned until exact origin, SHA-256, licence, ABI and runtime/export evidence are recorded. No floating latest tags in build scripts."
+}
