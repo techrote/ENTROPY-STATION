@@ -82,3 +82,50 @@ Cold Linux build/import phases took approximately 6.5–6.7 minutes; Windows too
 approximately 12.8–14.1 minutes. These are hosted build costs, not gameplay
 throughput. The very short headless probe elapsed times do not establish
 per-frame performance or owner-hardware acceptance.
+
+## Follow-up experiment design: positive separation and contact response
+
+The next isolated build adds `relative-convex-gap` as a third distinct native
+package. It keeps the first candidate and stock-source rebuild as controls.
+Parry's exact source uses a rounded-proxy target of radius sum minus linear
+slop. At the pinned 5 mm slop, a first valid cast therefore admits overlap.
+Its contact pipeline integrates positions after a biased soft-contact solve,
+then performs an unbiased velocity solve; a completed tick may consequently
+have near-zero velocity and retained overlap. This is a source-supported
+mechanism hypothesis, not an observed internal-substep trace.
+
+For the new mode only, temporary convex TOI proxies use the same point clouds
+with radius increased by one tenth of allowed linear error each. The cast's
+linear slop is that same one-tenth value. With the pinned settings this targets
+a physical surface gap of 0.5 mm with 0.125 mm root tolerance. The temporary
+swept AABBs expand by the same margin. The actual colliders and their physical
+mass/inertia remain unchanged; the ordinary contact solver supplies impulses.
+No global prediction distance is enlarged, and the acceptance limit stays 5 mm.
+
+This conservative standoff can itself delay a very close geometric near miss.
+The follow-up therefore retains 20 mm near misses and adds 0.25, 0.75 and
+1.5 mm clearances, both axis-aligned and at 45 degrees. Every mode receives
+the same cases. New travel-distance checks detect motion clamping even when
+final velocity and energy remain unchanged. Any new false-contact or lost
+travel result is retained as a failure, not hidden by the head-on improvement.
+
+The reused builds also run contact natural frequencies 30/60/120/240/1000 Hz at
+60 fixed ticks/s, plus 120/240 fixed ticks/s with the original 30 Hz contact
+frequency. Damping ratio remains 10. Each case uses a fresh process, clears old
+result files, records the exact override hash and actual project-setting
+readbacks, and restores the stage configuration afterward.
+
+Nominal shape cases use the actual simple capsule and bare hull dimensions:
+100 kg capsule radius 0.32 m/height 1.8 m at 4.5 m/s; 2400 kg utility hull
+3.6 by 2.0 by 5.4 m at 12 m/s; 1900 kg cutter hull 2.4 by 1.6 by 8.4 m at
+28 m/s. Hull velocity is along +X, hence broadside in 3D and canonical lateral
+traversal in 2D. The survey cutter's 28 m/s value is a test operating point,
+not a hard limit on inertial flight. Cargo and compound hulls remain excluded.
+
+Each nominal case observes at least one physical second at 60/120/240 Hz.
+Sampled overlap uses circle/sphere distance, capsule segment distance or an
+oriented-box separating-axis calculation. Separated, coincident and rotated-box
+controls qualify the measurement helper. The nonround swept-center chord
+remains only an inscribed-sphere lower bound; it does not certify continuous
+full-hull nonpenetration. Reports retain peak/tail/last overlap, settling time
+or censored observation, rebound, momentum, energy and complete trajectories.

@@ -3,7 +3,7 @@ on:
   push:
     branches: [experiment/physical-native-ccd-001]
     paths:
-      - "addons/rapier/experiments/relative-convex-001/sweep_pair.rs.inc"
+      - "addons/rapier/experiments/relative-convex-001/sweep_pair*.rs.inc"
       - "tools/physical/native_ccd_experiment.py"
       - "tests/physical/engine_collision_adverse.gd"
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-2025]
-        mode: [stock-rebuild, relative-convex]
+        mode: [stock-rebuild, relative-convex, relative-convex-gap]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Check orchestration syntax
@@ -45,6 +45,9 @@ jobs:
       - name: Run adverse fixture and retain actual nonzero result
         continue-on-error: true
         run: python tools/physical/native_ccd_experiment.py probe --work "${{ runner.temp }}/es-native-work" --reports "${{ runner.temp }}/es-native-reports"
+      - name: Measure isolated contact and timestep hypotheses
+        continue-on-error: true
+        run: python tools/physical/native_ccd_experiment.py probe-matrix --work "${{ runner.temp }}/es-native-work" --reports "${{ runner.temp }}/es-native-reports"
       - name: Show experiment disposition
         if: always()
         shell: python
