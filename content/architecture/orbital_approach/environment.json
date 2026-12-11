@@ -1,0 +1,679 @@
+{
+  "schema_version": 2,
+  "environment_id": "es:orbital_approach",
+  "title": "The Broken Meridian",
+  "description": "A fractured orbital spine silhouetted against the debris of its own construction epochs.",
+  "projection": "perspective",
+  "extent_m": [
+    32.0,
+    18.0
+  ],
+  "camera": {
+    "position_m": [
+      0.0,
+      0.0,
+      32.0
+    ],
+    "target_m": [
+      0,
+      0,
+      0
+    ],
+    "up_xyz": [
+      0,
+      1,
+      0
+    ],
+    "vertical_size_m": 18.0,
+    "fov_degrees": 31.41727565803149,
+    "near_m": 0.1,
+    "far_m": 200
+  },
+  "layers": [
+    {
+      "id": "astral",
+      "depth_m": 22.0,
+      "order": 0,
+      "alpha_mode": "opaque",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/shared/orbital_vista.png",
+      "parallax": 0.06,
+      "dimensions_px": [
+        1672,
+        941
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 0,
+      "roughness": 0.8,
+      "lit": false,
+      "maps": {},
+      "depth_subdivisions": 32,
+      "map_color_spaces": {}
+    },
+    {
+      "id": "remote",
+      "depth_m": 10.0,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/orbital_approach/remote.png",
+      "parallax": 0.25,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/orbital_approach/remote_normal.png",
+        "depth": "res://content/architecture/orbital_approach/remote_depth.exr",
+        "emissive": "res://content/architecture/orbital_approach/remote_emissive.png",
+        "roughness": "res://content/architecture/orbital_approach/remote_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -0.5,
+        "max_m": 0.95,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    },
+    {
+      "id": "architecture",
+      "depth_m": 4.5,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/orbital_approach/architecture.png",
+      "parallax": 0.55,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/orbital_approach/architecture_normal.png",
+        "depth": "res://content/architecture/orbital_approach/architecture_depth.exr",
+        "emissive": "res://content/architecture/orbital_approach/architecture_emissive.png",
+        "roughness": "res://content/architecture/orbital_approach/architecture_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -2.3925,
+        "max_m": 1.6,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    },
+    {
+      "id": "infrastructure",
+      "depth_m": 0.8,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/orbital_approach/infrastructure.png",
+      "parallax": 0.92,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/orbital_approach/infrastructure_normal.png",
+        "depth": "res://content/architecture/orbital_approach/infrastructure_depth.exr",
+        "emissive": "res://content/architecture/orbital_approach/infrastructure_emissive.png",
+        "roughness": "res://content/architecture/orbital_approach/infrastructure_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.71,
+        "max_m": 0.45,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    },
+    {
+      "id": "foreground",
+      "depth_m": -2.8,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/orbital_approach/foreground.png",
+      "parallax": 1.28,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/orbital_approach/foreground_normal.png",
+        "depth": "res://content/architecture/orbital_approach/foreground_depth.exr",
+        "emissive": "res://content/architecture/orbital_approach/foreground_emissive.png",
+        "roughness": "res://content/architecture/orbital_approach/foreground_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.25,
+        "max_m": 1.15,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    }
+  ],
+  "colliders": [
+    {
+      "id": "walkway",
+      "geometry_ref": "res://content/architecture/orbital_approach/proxies.json"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "entry",
+      "position_m": [
+        -12,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "exit",
+      "position_m": [
+        12,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "inspection",
+      "position_m": [
+        0,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "machinery",
+      "position_m": [
+        8,
+        -2,
+        0
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "moving_worklight",
+      "position_m": [
+        -5,
+        4,
+        5
+      ],
+      "color": [
+        1,
+        0.62,
+        0.3
+      ],
+      "energy": 1.8,
+      "range_m": 14
+    },
+    {
+      "id": "cold_fill",
+      "position_m": [
+        8,
+        3,
+        4
+      ],
+      "color": [
+        0.25,
+        0.6,
+        0.8
+      ],
+      "energy": 1.1,
+      "range_m": 12
+    }
+  ],
+  "fx_regions": [
+    {
+      "id": "suspended_dust",
+      "kind": "dust",
+      "position_m": [
+        0,
+        1,
+        -3
+      ],
+      "direction_xyz": [
+        0,
+        1,
+        0
+      ],
+      "extent_m": [
+        28,
+        12,
+        5
+      ],
+      "intensity": 0.25,
+      "colour": [
+        0.7,
+        0.8,
+        0.85
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:orbital_approach:suspended_dust"
+    },
+    {
+      "id": "dock_thruster",
+      "kind": "thruster",
+      "position_m": [
+        8,
+        -2,
+        0.2
+      ],
+      "direction_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "extent_m": [
+        1,
+        1,
+        1
+      ],
+      "intensity": 0.65,
+      "colour": [
+        0.2,
+        0.65,
+        1
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:orbital_approach:dock_thruster"
+    },
+    {
+      "id": "loose_fragment",
+      "kind": "debris",
+      "position_m": [
+        -5,
+        3,
+        0
+      ],
+      "direction_xyz": [
+        0,
+        1,
+        0
+      ],
+      "extent_m": [
+        6,
+        4,
+        3
+      ],
+      "intensity": 0.3,
+      "colour": [
+        0.7,
+        0.8,
+        0.85
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:orbital_approach:loose_fragment"
+    }
+  ],
+  "connections": [
+    {
+      "anchor_id": "exit",
+      "target_environment_id": "es:ossuary_conduit",
+      "target_anchor_id": "entry"
+    },
+    {
+      "anchor_id": "entry",
+      "target_environment_id": "es:biomechanical_vault",
+      "target_anchor_id": "exit"
+    }
+  ],
+  "traversal": {
+    "mode": "visual_mock",
+    "floor_y_m": -5.5,
+    "bounds_m": [
+      -14,
+      14,
+      -5.5,
+      6.5
+    ]
+  },
+  "provenance": {
+    "type": "original_procedural_blender",
+    "recipe": "res://art_source/build_orbitals.py",
+    "recipe_revision": "ES-FOUNDRY-002.3",
+    "seed": 41183,
+    "blender_version": "4.3.2",
+    "recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+    "rights": "Original project-authored geometry and procedural materials; no third-party art. Public project licence is not yet selected.",
+    "auxiliary_truth": "Normal and position passes from authored 3D geometry. Roughness AOV uses the exact shader roughness signal including its procedural variation. No monocular estimates.",
+    "beauty_semantics": "AgX tone-mapped baked illumination, not pure reflectance. Runtime relighting is an artistic approximation.",
+    "emissive_semantics": "Tone-mapped sRGB emission texture with separately authored runtime gain, not a radiometric HDR measurement.",
+    "alpha": "straight",
+    "render_engine": "Cycles CPU",
+    "samples": 32,
+    "denoising": true,
+    "data_output_colour_management": {
+      "view_transform": "Raw",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "render_camera": {
+      "projection": "PERSP",
+      "position_m": [
+        0.0,
+        0.0,
+        32.0
+      ],
+      "forward_xyz": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "up_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "horizontal_extent_at_target_m": 32.0,
+      "vertical_extent_at_target_m": 18.0
+    },
+    "render_seconds": 196.41,
+    "source_assets": [
+      {
+        "path": "res://content/architecture/shared/orbital_vista.png",
+        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "fa98dff76fcf2f4433bd47fb1b007e6c036478034e80c0e576e34028640e136c"
+      }
+    ],
+    "depth_conversion": {
+      "tool": "res://art_source/convert_depth.py",
+      "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+      "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+      "source_png_retained": true,
+      "source_quantization": "declared metre range / 65535",
+      "runtime_requirement": "Uncompressed float import; verify Image FORMAT_RF and numeric values",
+      "files": [
+        {
+          "source": "remote_depth.png",
+          "source_sha256": "dd19f0721e9fb48e8af3066b218939881af820e952114b3cd23f60f5f7b93994",
+          "destination": "remote_depth.exr",
+          "destination_sha256": "c8307a4bb41dd58c3157d314f0a160593f4afbe0c2f759b10b2006515038c0ba",
+          "source_bytes": 193792,
+          "destination_bytes": 176441,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            }
+          ],
+          "layer_id": "remote"
+        },
+        {
+          "source": "architecture_depth.png",
+          "source_sha256": "20dd0660f368613f7f575b6aee06311f8149a1137f001a976dbd9ed6f7c56074",
+          "destination": "architecture_depth.exr",
+          "destination_sha256": "1fb474e33cf7ca2a982d9bc52cc63b0ee43f90399fd5fcf94c62092aa94bd924",
+          "source_bytes": 386668,
+          "destination_bytes": 414823,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 27782,
+              "linear_value": 0.42392614633402
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            }
+          ],
+          "layer_id": "architecture"
+        },
+        {
+          "source": "infrastructure_depth.png",
+          "source_sha256": "4a8db2eb20dacc41b2d76ca2014cc266215567603f909ba71023c0899b12960f",
+          "destination": "infrastructure_depth.exr",
+          "destination_sha256": "13efc1668e733c80d9dccb7e0043292ab9931d25ad85d1d80bacd6f8154fc3b5",
+          "source_bytes": 91573,
+          "destination_bytes": 65000,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 27610,
+              "linear_value": 0.4213015945677882
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 27610,
+              "linear_value": 0.4213015945677882
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 27610,
+              "linear_value": 0.4213015945677882
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 27610,
+              "linear_value": 0.4213015945677882
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 27610,
+              "linear_value": 0.4213015945677882
+            }
+          ],
+          "layer_id": "infrastructure"
+        },
+        {
+          "source": "foreground_depth.png",
+          "source_sha256": "f0a45e94051762adc0d22c168f6610c9942db5d993aa2f736c3145bdaf659f3f",
+          "destination": "foreground_depth.exr",
+          "destination_sha256": "1d7ddb6214763f25a88d266aeb4e4733e65e27b73c03c1ed9df6e8b253295292",
+          "source_bytes": 165994,
+          "destination_bytes": 142498,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            }
+          ],
+          "layer_id": "foreground"
+        }
+      ]
+    }
+  }
+}
