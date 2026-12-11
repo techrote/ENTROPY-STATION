@@ -2,7 +2,7 @@ extends Camera2D
 ## Continuous side-on camera. Presentation only: never moves a gameplay body.
 
 const PROFILES := {
-	"flight": {"zoom": 0.62, "response": 3.8, "lookahead_seconds": 0.45, "lookahead_limit": 250.0, "vertical_bias": -30.0},
+	"flight": {"zoom": 0.62, "response": 3.8, "lookahead_seconds": 0.45, "lookahead_limit": 250.0, "vertical_bias": 95.0},
 	"exploration": {"zoom": 1.0, "response": 6.5, "lookahead_seconds": 0.22, "lookahead_limit": 140.0, "vertical_bias": -36.0},
 	"drone": {"zoom": 1.18, "response": 6.0, "lookahead_seconds": 0.28, "lookahead_limit": 160.0, "vertical_bias": -8.0},
 	"vehicle": {"zoom": 1.08, "response": 5.0, "lookahead_seconds": 0.28, "lookahead_limit": 180.0, "vertical_bias": -80.0},

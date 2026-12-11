@@ -114,7 +114,9 @@ func _build_presentation() -> void:
 	sky.material = shader_material
 	_background.add_child(sky)
 	if _textures.has("far_orbit"):
-		_far_layer = _picture(_textures.far_orbit,Rect2(-320,-120,4480,2688),_background,-99,false)
+		# Child z is relative to _background (-100). The plate must be ABOVE its
+		# opaque sky, not -99 again (which would put it at -199 and hide it).
+		_far_layer = _picture(_textures.far_orbit,Rect2(-128,256,6400,6400.0/3.0),_background,1,false)
 	if _textures.has("gallery_backing"):
 		_gallery_layer = _picture(_textures.gallery_backing,Rect2(3744,1088,2336,704),self,-8,true)
 	if _textures.has("berth_rib"):
@@ -238,6 +240,10 @@ func _draw_machine_observations() -> void:
 				draw_line(Vector2(rect.position.x+4,y),Vector2(rect.end.x-4,y-6),Color("b79255"),3.0,true)
 		else:
 			draw_line(rect.position,rect.position+Vector2(size.x,0),Color("c6b891"),3.0,true)
+			var button := pose+Vector2(0,-76)
+			draw_line(pose-Vector2(0,12),button+Vector2(0,15),Color("665e4d"),4.0,true)
+			draw_rect(Rect2(button-Vector2(12,15),Vector2(24,30)),Color("263e40"))
+			draw_rect(Rect2(button-Vector2(7,10),Vector2(14,12)),Color("7bddd2"))
 
 func _draw_anchors() -> void:
 	for id in ["gate_control","service_control","gate_control_inside","service_control_inside","power","gravity","charge"]:
@@ -253,3 +259,8 @@ func _draw_anchors() -> void:
 		draw_rect(Rect2(pos-Vector2(22,20),Vector2(44,38)),Color("696653"))
 		draw_rect(Rect2(pos-Vector2(22,20),Vector2(44,38)),Color("d5b67c"),false,2.0)
 		draw_line(pos+Vector2(-16,-12),pos+Vector2(16,11),Color("343e40"),5.0,true)
+	# Berth lights remain fixed to the actual pad surface, not camera coordinates.
+	for x in [2420.0,2600.0,2780.0,2960.0,3140.0,3320.0]:
+		var at := Vector2(x,1784)
+		draw_rect(Rect2(at-Vector2(7,4),Vector2(14,8)),Color("eac47e"))
+		draw_line(at-Vector2(0,2),at-Vector2(0,32),Color(0.9,0.66,0.32,0.17),3.0,true)

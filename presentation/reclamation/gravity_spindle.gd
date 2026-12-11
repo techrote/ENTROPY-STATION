@@ -7,6 +7,7 @@ var _rotor: Node3D
 var _core_material: StandardMaterial3D
 var _powered := 0.0
 var _phase := 0.0
+var _display: Sprite2D
 
 func _ready() -> void:
 	_viewport = SubViewport.new()
@@ -84,10 +85,10 @@ func _ready() -> void:
 	_core_material.emission = Color("397a94")
 	core.material_override = _core_material
 	_rotor.add_child(core)
-	var display := Sprite2D.new()
-	display.texture = _viewport.get_texture()
-	display.scale = Vector2.ONE*0.7
-	add_child(display)
+	_display = Sprite2D.new()
+	_display.texture = _viewport.get_texture()
+	_display.scale = Vector2.ONE*0.7
+	add_child(_display)
 
 func apply_observation(power_fraction: float, gravity_mps2: float) -> void:
 	_powered = clampf(power_fraction,0.0,1.0) if absf(gravity_mps2)>0.001 else 0.0
@@ -96,6 +97,7 @@ func set_quality(quality: String) -> void:
 	if is_instance_valid(_viewport):
 		_viewport.size = Vector2i(128,128) if quality == "low" else Vector2i(256,256)
 		_viewport.msaa_3d = Viewport.MSAA_DISABLED if quality == "low" else Viewport.MSAA_2X
+		_display.scale = Vector2.ONE*(179.2/float(_viewport.size.x))
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(_rotor):
