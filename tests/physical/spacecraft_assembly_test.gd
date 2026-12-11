@@ -12,6 +12,7 @@ class NativePublicationProbe extends Node:
     var observed: bool = false
     var linear_error: float = INF
     var angular_error: float = INF
+    var principal_frame_error: float = INF
     var physics_frame: int = -1
 
     func _physics_process(_delta: float) -> void:
@@ -24,6 +25,9 @@ class NativePublicationProbe extends Node:
         var rid: RID = ship.get_rid()
         var before_v: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
         var before_w: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+        var native_transform: Transform3D = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_TRANSFORM)
+        principal_frame_error = maxf(native_transform.basis.x.distance_to(ship.global_basis.x),
+            maxf(native_transform.basis.y.distance_to(ship.global_basis.y), native_transform.basis.z.distance_to(ship.global_basis.z)))
         var axis: Vector3 = ship.global_basis.x
         ship.apply_central_impulse(Vector3(float(ship.mass), 0, 0))
         ship.apply_torque_impulse(axis * float(ship.inertia.x) * 0.01)
@@ -87,6 +91,8 @@ func _run() -> void:
     metrics["same_tick_construction_linear_error_m_s"] = native_probe.linear_error
     metrics["same_tick_construction_angular_error_rad_s"] = native_probe.angular_error
     metrics["same_tick_construction_physics_frame"] = native_probe.physics_frame
+    metrics["same_tick_construction_principal_frame_error"] = native_probe.principal_frame_error
+    check(native_probe.observed and native_probe.principal_frame_error < 0.000001, "same_tick_construction_publishes_principal_frame")
     check(native_probe.observed and native_probe.linear_error < 0.005, "same_tick_construction_publishes_native_mass")
     check(native_probe.observed and native_probe.angular_error < 0.00001, "same_tick_construction_publishes_native_inertia")
     native_probe.queue_free()
