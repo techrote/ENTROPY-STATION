@@ -119,19 +119,29 @@ def build_run(args):
         fragment = ROOT / "tools/physical/native_collision_operational_005.rs"
         if sha256(historical) != PROBE_SOURCE_SHA256: raise RuntimeError("Historical native module changed")
         combined = historical.read_bytes() + b"\n" + fragment.read_bytes()
-        runtime_extra = None
+        runtime_extra = ROOT / "tools/physical/native_capsule_support_runtime_005.rs"
+        combined += b"\n" + runtime_extra.read_bytes()
         normal_observer = None
-        if args.cohort == "support":
-            runtime_extra = ROOT / "tools/physical/native_capsule_support_runtime_005.rs"
-            combined += b"\n" + runtime_extra.read_bytes()
-        elif "normal" in args.experimental_derivation:
+        continuation_observer = None
+        if args.cohort != "support" and "normal" in args.experimental_derivation:
             normal_observer = ROOT / "tools/physical/native_contact_normal_observer_005.rs"
-            combined += b"\n" + normal_observer.read_bytes()
+            observed = normal_observer.read_bytes()
+            if "continuation" in args.experimental_derivation:
+                continuation_observer = ROOT / "tools/physical/native_safe_continuation_observer_005.rs"
+                combined += b"\n" + continuation_observer.read_bytes()
+                marker = b"    let counts = NarrowPhase::entropy_normal_refresh_counts();"
+                if observed.count(marker) != 1:
+                    raise RuntimeError("Unexpected normal-count observer injection point")
+                observed = observed.replace(marker, b"    emit_safe_continuation_counts();\n" + marker)
+            combined += b"\n" + observed
+        from native_collision_frame_probe_005 import frame_probe_source
+        frame_extra = frame_probe_source(fragment)
+        combined += b"\n" + frame_extra
         (project / "src/combined.rs").write_bytes(combined)
         entry = "capsule_support_runtime_main" if args.cohort == "support" else "operational_main"
         if normal_observer is not None:
             entry = "normal_refresh_observed_main"
-        (project / "src/main.rs").write_text('#![recursion_limit="512"]\n#[path="combined.rs"]\n#[allow(dead_code)]\nmod probe;\nfn main(){probe::' + entry + '();}\n')
+        (project / "src/main.rs").write_text('#![recursion_limit="512"]\n#[path="combined.rs"]\n#[allow(dead_code)]\nmod probe;\nfn main(){match std::env::var("ES_COLLISION_EXTRA_ENTRY").as_deref(){Ok("support")=>probe::capsule_support_runtime_main(),Ok("frame")=>probe::collision_frame_main(),_=>probe::' + entry + '()}}\n')
         for source in (historical, fragment): shutil.copy2(source, output / source.name)
         receipt["instruments"] = {"historical_sha256": sha256(historical), "additional_sha256": sha256(fragment),
             "combined_sha256": sha256(project / "src/combined.rs"), "historical_prefix_unmodified": combined.startswith(historical.read_bytes())}
@@ -141,6 +151,11 @@ def build_run(args):
         if normal_observer is not None:
             shutil.copy2(normal_observer, output / normal_observer.name)
             receipt["instruments"]["normal_refresh_observer_sha256"] = sha256(normal_observer)
+        if continuation_observer is not None:
+            shutil.copy2(continuation_observer, output / continuation_observer.name)
+            receipt["instruments"]["safe_continuation_observer_sha256"] = sha256(continuation_observer)
+        (output / "generated-frame-probe.rs").write_bytes(frame_extra)
+        receipt["instruments"]["additional_frame_probe_sha256"] = sha256(output / "generated-frame-probe.rs")
         manifest = '[package]\nname="entropy-operational005-native"\nversion="0.0.1"\nedition="2024"\nrust-version="1.94"\npublish=false\n[dependencies]\n'
         for name, spec in features.items():
             selection = "path=" + json.dumps(str(sources[name])) if name in sources else "version=" + json.dumps("=" + spec["version"])
@@ -221,6 +236,12 @@ def build_run(args):
             if len(counts) != 1:
                 raise RuntimeError("Missing or duplicate native normal-cache observations")
             report["normal_cache_observations"] = counts[0]
+        if continuation_observer is not None:
+            prefix = "ES_NATIVE_SAFE_CONTINUATION005 "
+            counts = [json.loads(line[len(prefix):]) for line in (output / "raw.log").read_text().splitlines() if line.startswith(prefix)]
+            if len(counts) != 1:
+                raise RuntimeError("Missing or duplicate finite continuation observations")
+            report["safe_continuation_observations"] = counts[0]
         write_json(output / "operational-observations.json", report)
         print(json.dumps({k: report[k] for k in ("status", "mode", "checks", "failures", "scenario_count")}), flush=True)
         return int(failures > 0 or incoming_failures > 0)

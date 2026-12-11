@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--experimental-derivation", choices=DERIVATIONS, default="none")
+    parser.add_argument("--extra-cohorts", action="store_true", help="Run original phase1080, additional capsule720 and rigid-frame960 on the same native binary")
     args = parser.parse_args()
     upstream, root = args.upstream.resolve(), args.root.resolve()
     if root == ROOT or root.is_relative_to(ROOT) or ROOT.is_relative_to(root):
@@ -87,6 +88,11 @@ def main():
         report["original_advanced_operational"]["test_name"] = "original198-scenario advanced operational collision cohort"
         if "normal_cache_observations" in result:
             report["normal_cache_observations"] = result["normal_cache_observations"]
+        if "safe_continuation_observations" in result:
+            report["safe_continuation_observations"] = result["safe_continuation_observations"]
+        if args.extra_cohorts:
+            from native_collision_extra_cohorts_005 import run_additional_cohorts
+            report["additional_cohorts"] = run_additional_cohorts(root / "operational-work", evidence / "operational", evidence / "additional")
         if args.experimental_derivation != "none":
             report["actual_derived_source_archive"] = archive_sources(root / "operational-work", evidence)
             from native_collision_derived_momentum_005 import run_original_momentum
@@ -112,7 +118,7 @@ def main():
         return 2
     finally:
         write_json(evidence / "bound-replay.json", report)
-        print(json.dumps({key:report.get(key) for key in ("status", "failure", "experimental_derivation", "original_advanced_operational", "original_synchronized_momentum120", "normal_cache_observations", "resolved_wrapper_features")}), flush=True)
+        print(json.dumps({key:report.get(key) for key in ("status", "failure", "experimental_derivation", "original_advanced_operational", "original_synchronized_momentum120", "additional_cohorts", "normal_cache_observations", "safe_continuation_observations", "resolved_wrapper_features")}), flush=True)
 
 
 if __name__ == "__main__":

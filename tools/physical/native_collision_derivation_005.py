@@ -5,7 +5,9 @@ their own before/after inventory and are never described as those libraries.
 """
 from pathlib import Path
 
-DERIVATIONS = ("none", "normal", "rotation", "normal-rotation", "empty-capsule", "empty-capsule-normal-rotation")
+DERIVATIONS = ("none", "normal", "rotation", "normal-rotation", "empty-capsule", "empty-capsule-normal",
+               "empty-capsule-normal-rotation", "normal-rotation-continuation",
+               "empty-capsule-normal-rotation-continuation")
 
 
 def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict:
@@ -26,6 +28,10 @@ def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict
     if "rotation" in name:
         from native_rotation_005 import apply_rotating_relative_sweep
         rows.append(apply_rotating_relative_sweep(sources["rapier3d"], reports))
+    if "continuation" in name:
+        from native_safe_continuation_005 import apply_safe_continuation, expose_safe_continuation_counts
+        rows += [apply_safe_continuation(sources["rapier3d"], reports),
+                 expose_safe_continuation_counts(sources["rapier3d"], reports)]
     return {"name":name, "patches":rows, "status":"STANDALONE_DERIVED_SOURCE_NOT_A_NEW_WRAPPER_PACKAGE",
             "input_native_libraries_modified":False, "solver_parameters_changed":False,
             "historical_instruments_changed":False, "adaptive_gap_selected":False}
