@@ -76,11 +76,15 @@ func _ready() -> void:
 		set_physics_authority(false)
 
 func has_canonical_simulation_host() -> bool:
-	# Detached construction is provisional. Live physical coordinates are sector-local;
-	# an effective Node ancestor transform must not supply a second reference frame.
+	# Test the host itself, not two distant body positions with relative tolerance.
+	# Detached construction is provisional; live public coordinates are sector-local.
 	if not is_inside_tree():
 		return get_parent() == null
-	return global_transform.is_equal_approx(transform)
+	var host: Node = get_parent()
+	if not host is Node3D:
+		return true
+	var frame: Transform3D = host.global_transform
+	return frame.origin.length() <= 0.000001 and frame.basis.x.distance_to(Vector3.RIGHT) <= 0.000001 and frame.basis.y.distance_to(Vector3.UP) <= 0.000001 and frame.basis.z.distance_to(Vector3.BACK) <= 0.000001
 
 func coordinate_frame_status() -> Dictionary:
 	var accepted: bool = has_canonical_simulation_host()

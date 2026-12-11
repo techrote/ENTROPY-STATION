@@ -81,11 +81,15 @@ func _ready() -> void:
 		set_physics_authority(false)
 
 func has_canonical_simulation_host() -> bool:
-	# Detached construction is provisional. Live physical coordinates are sector-local;
-	# an effective Node ancestor transform must not supply a second reference frame.
+	# Test the host itself, not two distant body positions with relative tolerance.
+	# Detached construction is provisional; live public coordinates are sector-local.
 	if not is_inside_tree():
 		return get_parent() == null
-	return global_transform.is_equal_approx(transform)
+	var host: Node = get_parent()
+	if not host is CanvasItem:
+		return true
+	var frame: Transform2D = host.get_global_transform()
+	return frame.origin.length() <= 0.000001 * PPM and frame.x.distance_to(Vector2.RIGHT) <= 0.000001 and frame.y.distance_to(Vector2.DOWN) <= 0.000001
 
 func coordinate_frame_status() -> Dictionary:
 	var accepted: bool = has_canonical_simulation_host()

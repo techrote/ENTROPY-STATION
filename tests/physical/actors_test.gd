@@ -375,13 +375,19 @@ func _coordinate_host_boundaries() -> void:
 		if planar:
 			transforms = [["translation", Transform2D(0.0, Vector2(8.0, -4.0) * 64.0)],
 				["rotation", Transform2D(0.35, Vector2.ZERO)],
-				["scale", Transform2D(Vector2(1.25, 0.0), Vector2(0.0, 0.8), Vector2.ZERO)]]
+				["scale", Transform2D(Vector2(1.25, 0.0), Vector2(0.0, 0.8), Vector2.ZERO)],
+				["distant_origin_translation", Transform2D(0.0, Vector2(0.01, 0.0) * 64.0)]]
 		else:
 			transforms = [["translation", Transform3D(Basis.IDENTITY, Vector3(8.0, 4.0, 2.0))],
 				["rotation", Transform3D(Basis(Vector3.UP, 0.35), Vector3.ZERO)],
-				["scale", Transform3D(Basis.from_scale(Vector3(1.25, 0.8, 1.0)), Vector3.ZERO)]]
+				["scale", Transform3D(Basis.from_scale(Vector3(1.25, 0.8, 1.0)), Vector3.ZERO)],
+				["distant_origin_translation", Transform3D(Basis.IDENTITY, Vector3(0.01, 0.0, 0.0))]]
 		for row: Array in transforms:
 			var label: String = domain + " " + str(row[0]) + " ancestor"
+			if str(row[0]) == "distant_origin_translation":
+				location = Vector3(10000.0, 40.0, 0.0)
+				clean.pose_m.position_xyz = [location.x, location.y, location.z]
+				_check(suit.import_snapshot(clean), domain + " far-origin fixture uses an admitted sector-local pose")
 			var before: Dictionary = suit.export_physical_state()
 			var changed: Dictionary = before.duplicate(true)
 			changed.damage = float(before.damage) + 0.5
