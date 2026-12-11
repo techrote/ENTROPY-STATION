@@ -29,6 +29,16 @@ class FreezeRefusing2D:
 	func set_physics_authority(enabled: bool) -> bool:
 		return enabled or not refuse_freeze
 
+class Admission2D:
+	extends RigidBody2D
+	var admission: Variant = {"accepted": true}
+	var requested_domain: String = ""
+	func domain_transfer_admission(destination: String) -> Variant:
+		requested_domain = destination
+		return admission
+	func can_transfer_domain(_destination: String) -> bool:
+		return true # Structured refusal must take precedence over the legacy hook.
+
 var checks: int = 0
 var failures: int = 0
 var rows: Array[Dictionary] = []
@@ -37,6 +47,7 @@ var coordinator: Node
 var host2: Node2D
 var host3: Node3D
 var factory_mode: String = "normal"
+var factory_calls_3d: int = 0
 var serial: int = 0
 
 func _initialize() -> void:
@@ -63,7 +74,7 @@ func make2(value: Dictionary) -> Node:
 		return null
 	if factory_mode == "wrong_type":
 		return Node2D.new()
-	var body: RigidBody2D = FreezeRefusing2D.new() if factory_mode == "refuse_freeze" else RigidBody2D.new()
+	var body: RigidBody2D = FreezeRefusing2D.new() if factory_mode == "refuse_freeze" else (Admission2D.new() if factory_mode == "admission" else RigidBody2D.new())
 	body.mass = value["mass_kg"]
 	body.inertia = 2.0 * 64.0 * 64.0
 	body.gravity_scale = 0.0
@@ -82,6 +93,7 @@ func make2(value: Dictionary) -> Node:
 	return body
 
 func make3(value: Dictionary) -> Node:
+	factory_calls_3d += 1
 	if factory_mode == "null":
 		return null
 	if factory_mode == "wrong_type":
@@ -356,6 +368,7 @@ func _run() -> void:
 	finish(identity)
 
 func adversarial(generation: int) -> int:
+	await transfer_admission_checks()
 	# Recovered hardening checks need a fresh run; they do not inherit the lost
 	# checkpoint's 181-check observation.
 	var guarded_record: Dictionary = record("3d")
@@ -490,6 +503,48 @@ func adversarial(generation: int) -> int:
 	refusing.refuse_freeze = false
 	coordinator.retire_entity("test:freeze", 0)
 	return generation
+
+func transfer_admission_checks() -> void:
+	var value: Dictionary = record()
+	value["entity_id"] = "test:shape_admission"
+	factory_mode = "admission"
+	var body := make2(value) as Admission2D
+	host2.add_child(body)
+	check(coordinator.register_entity(value, body)["accepted"], "structured_admission_fixture_registered")
+	factory_mode = "normal"
+	var candidates: Array = [
+		{"accepted": false, "reason": "compact_geometry_not_represented"},
+		{"accepted": false, "reason": "physical_shape_not_settled"},
+		null,
+		{"accepted": 1, "reason": "truthy_is_not_authority"},
+		{"accepted": false, "reason": 17},
+		{"accepted": false, "reason": "x".repeat(129)},
+	]
+	for index in range(candidates.size()):
+		body.admission = candidates[index]
+		var command: Dictionary = request("3d", 0)
+		command["entity_id"] = value["entity_id"]
+		coordinator.request_transfer(command)
+		var before_calls: int = factory_calls_3d
+		var result: Array = await advance()
+		var expected: String = candidates[index]["reason"] if index < 2 else "invalid_source_transfer_admission"
+		check(result.size() == 1 and result[0]["status"] == "rejected" and result[0]["reason"] == expected,
+			"structured_admission_reason_" + str(index), result, expected)
+		check(factory_calls_3d == before_calls and body.requested_domain == "3d",
+			"structured_admission_precedes_destination_factory_" + str(index))
+		check(coordinator.current_body(value["entity_id"]) == body and not body.freeze
+			and coordinator.active_authorities(value["entity_id"]) == 1
+			and coordinator.snapshot(value["entity_id"])["generation"] == 0,
+			"structured_admission_refusal_preserves_source_" + str(index))
+	body.admission = {"accepted": true, "reason": ""}
+	var allowed: Dictionary = request("3d", 0)
+	allowed["entity_id"] = value["entity_id"]
+	coordinator.request_transfer(allowed)
+	var transferred: Array = await advance()
+	check(transferred.size() == 1 and transferred[0]["status"] == "committed"
+		and coordinator.current_body(value["entity_id"]) is RigidBody3D,
+		"settled_standing_admission_allows_real_transfer", transferred)
+	check(coordinator.retire_entity(value["entity_id"], 1)["accepted"], "admission_fixture_retires_without_extra_owner")
 
 func finish(identity: Dictionary) -> void:
 	var result: Dictionary = {"suite": "domains", "checks": checks, "failures": failures,

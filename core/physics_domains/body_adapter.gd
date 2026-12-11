@@ -48,12 +48,27 @@ func _has_property(key: String) -> bool:
 			return true
 	return false
 
-func can_transfer(destination: String) -> bool:
+func transfer_admission(destination: String) -> Dictionary:
 	if not valid():
-		return false
+		return {"accepted": false, "reason": "source_body_retired"}
+	if body.has_method("domain_transfer_admission"):
+		var response: Variant = body.call("domain_transfer_admission", destination)
+		if not response is Dictionary or not response.get("accepted") is bool:
+			return {"accepted": false, "reason": "invalid_source_transfer_admission"}
+		var reason: Variant = response.get("reason", "")
+		if not reason is String or String(reason).length() > 128:
+			return {"accepted": false, "reason": "invalid_source_transfer_admission"}
+		if response["accepted"]:
+			return {"accepted": true, "reason": ""}
+		return {"accepted": false, "reason": reason if not String(reason).is_empty() else "source_adapter_refused_transfer"}
 	if body.has_method("can_transfer_domain"):
-		return bool(body.call("can_transfer_domain", destination))
-	return not bool(body.get_meta("physical_constraints_active", false))
+		var response: Variant = body.call("can_transfer_domain", destination)
+		return {"accepted": response is bool and response, "reason": "source_adapter_refused_transfer"}
+	return {"accepted": not bool(body.get_meta("physical_constraints_active", false)),
+		"reason": "source_adapter_refused_transfer"}
+
+func can_transfer(destination: String) -> bool:
+	return transfer_admission(destination)["accepted"]
 
 func _inertia() -> Dictionary:
 	if domain == "2d":
