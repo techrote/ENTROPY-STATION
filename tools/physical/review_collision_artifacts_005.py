@@ -115,7 +115,7 @@ def main():
         row["normal_refresh_counts"] = bound.get("normal_cache_observations")
         row["matched_cost"] = json.loads(z.read("matched-native-cost.json"))
         result["artifacts"].append(row)
-    result["director_decision"] = "D043 rejects both composed variants for global selection: retained per-case penetration regressions. The narrowed variant includes broad empty-manifold recycling; normal refresh alone is not the cause. Capsule-applicable scope isolation is a separate experiment."
+    result["director_decision"] = manifest.get("director_decision", "D043 rejects both composed variants for global selection: retained per-case penetration regressions. The narrowed variant includes broad empty-manifold recycling; normal refresh alone is not the cause. Capsule-applicable scope isolation is a separate experiment.")
     write(args.output / "receipt.json", result)
     print(json.dumps({"receipt": str(args.output / "receipt.json"), "variants": len(result["artifacts"]), "status": result["disposition"]}))
 

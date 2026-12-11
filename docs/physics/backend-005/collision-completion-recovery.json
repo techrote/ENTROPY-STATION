@@ -36,10 +36,10 @@
   "latest_local_source_checkpoint": "792b21b2b574e1e6abb72d3e19fcb05ab91443cd",
   "last_authenticated_remote_checkpoint": "8fa020ca557656f48a32b329ae7ddfc8a0e41c15",
   "host_reset_evidence_gap": "docs/physics/evidence/collision-completion-002/host-reset-recovery/observed-runs.json",
-  "latest_published_source": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+  "latest_published_source": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
   "latest_focused_source": "940f0587c22e2feaee2da6a50d8003c2095ab6be",
   "focused_evidence": "5aaba6ad33801a3c205aafad9876bdccf7bf5cc7",
-  "current_evidence": "docs/physics/evidence/collision-completion-002/ci-plane-spin-005006/receipt.json",
+  "current_evidence": "docs/physics/evidence/collision-completion-002/ci-scope-007/receipt.json",
   "actual_d021_advanced": {
     "linux_run": 48839673374,
     "windows_run": 48841381480,
@@ -71,11 +71,18 @@
   "active_experiment": {
     "name": "capsule applicable empty-manifold scope isolation",
     "parent_decision": "D043",
-    "status": "SOURCE_READY_CI_PENDING",
+    "status": "NATIVE_SCOPED_PASS_D047_ACTUAL_APP_PENDING",
     "scope": "3D capsule/capsule only; original 2D and noncapsule empty policy restored",
     "workflow": ".github/workflows/physical-collision-scope-007.yml",
     "transport_control": "separate geometry-only and exact d52c057 donor versions",
-    "substep_limit_changed": false
+    "substep_limit_changed": false,
+    "run": 48855591582,
+    "geometry_artifact": 16560665861,
+    "spin_artifact": 16559434314,
+    "original990_failures": 44,
+    "additional_frame960_failures": 57,
+    "noncapsule_records_unchanged": 132,
+    "total_records_compared": 750
   },
   "active_composition": {
     "parent_decision": "D040",
@@ -99,5 +106,11 @@
       0.048838533433616105,
       0.1383239337748967
     ]
+  },
+  "hard_rotation_next": {
+    "parent_review": "D046",
+    "problem": "A certified future collision cannot turn uncertain positive-prefix failure into permission for a full step",
+    "required": "Explicit conservative caller behavior; true no-hit and initial-overlap semantics; bounded8substeps and eventual contact response",
+    "selected": false
   }
 }
