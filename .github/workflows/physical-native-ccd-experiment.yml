@@ -2,6 +2,10 @@ name: ES native CCD experiment (unqualified)
 on:
   push:
     branches: [experiment/physical-native-ccd-001]
+    paths:
+      - "addons/rapier/experiments/relative-convex-001/sweep_pair.rs.inc"
+      - "tools/physical/native_ccd_experiment.py"
+      - "tests/physical/engine_collision_adverse.gd"
   workflow_dispatch:
 permissions:
   contents: read

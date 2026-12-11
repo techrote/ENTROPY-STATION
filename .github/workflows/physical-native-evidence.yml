@@ -1,0 +1,28 @@
+name: ES native CCD retained-evidence review
+on:
+  push:
+    branches: [experiment/physical-native-ccd-001]
+    paths:
+      - ".github/workflows/physical-native-evidence.yml"
+      - "tools/physical/inspect_native_artifacts.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Read exact retained artifact bytes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/physical/inspect_native_artifacts.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-ccd-retained-evidence-review
+          path: ${{ runner.temp }}/native-evidence-review
+          if-no-files-found: error
+          retention-days: 30
