@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "LIFECYCLE_RECORDS_IDENTICAL_EXISTING_ADVERSE_RETAINED",
+  "scope": "Matched unchanged native lifecycle population on D021 base and D040 CCD donor; actual application remains a separate gate",
+  "donor_commit": "d52c057d542b1ec92da293e3707c9649973f94bb",
+  "native120_D021_preservation_commit": "01c13fc73ba95eecb7888b8bc5aaac8f743c65d4",
+  "checks_each": 42,
+  "failed_checks_each": 1,
+  "new_failed_checks": 0,
+  "all10_cases_1210_samples_identical": true,
+  "preserved_lifecycle_fixture_sha256": "b15dbf559c9f5e67165c2dcffd5fa3dac3bf4be619a0b20b37a65915068c6227",
+  "existing_failure": {
+    "case": "point_impulse",
+    "check": "effective_H_external_ledger",
+    "measured": 0.0013307254501282253,
+    "limit": 0.001,
+    "physical_H_error": 0.00023515467168863945,
+    "P_error": 2.4352773430138597e-07
+  },
+  "controls": [
+    "authored angular velocity",
+    "authored orientation",
+    "authored COM/inertia/frame",
+    "torque impulse and repeated torque",
+    "impulse at a world point",
+    "serialization omits private state",
+    "sleep/wake",
+    "body retirement/generation replacement",
+    "gyro re-enabled after adverse preconditioning"
+  ],
+  "interpretation": "The correction preserves every retained authored-state/impulse lifecycle observation in this existing cohort. Its one original point-impulse effective-H adverse check remains visible; this is a no-regression comparison, not42/42 or actual Godot lifecycle acceptance.",
+  "unqualified": [
+    "kinematic transition during live CCD clamp",
+    "actual composed1910 application",
+    "actual composed3737 collision",
+    "composed Windows/Linux four-library packaging"
+  ],
+  "physical_global_selection": false
+}
