@@ -1,0 +1,46 @@
+name: ES-HABITAT-003 qualification
+on:
+  push:
+    branches: [renaissance/habitat-simulation-003]
+  pull_request:
+    paths:
+      - 'simulation/habitat/**'
+      - 'core/world/**'
+      - 'core/entities/**'
+      - 'core/persistence/**'
+      - 'core/streaming/**'
+      - 'gameplay/habitat/**'
+      - 'gameplay/construction/**'
+      - 'gameplay/autonomy/**'
+      - 'gameplay/combat/**'
+      - 'content/orbitals/**'
+      - 'scenes/laboratories/habitat/**'
+      - 'tests/habitat/**'
+      - 'tools/habitat/**'
+      - '.github/workflows/habitat.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: habitat-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  habitat:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Exact pinned engine and habitat qualification
+        run: python tools/habitat/run_habitat_checks.py --development
+      - name: Preserve receipts and qualified portable evaluator
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ES-Habitat-003-${{ matrix.os }}-${{ github.sha }}
+          path: habitat-output/
+          if-no-files-found: error
+          retention-days: 30
