@@ -1,0 +1,15 @@
+# Geometry-axis certificate peer review — D060
+
+Disposition: static proof/source review complete; native qualification pending. This is an independent review of the frozen collision source `f5c98f33856c180514333be5ce82432f26acb001`, not a physical selection. D055 delivery and every earlier adverse result remain unchanged.
+
+The bounded direction union is justified by the exact D059 observation. Both selected B records equal A+B and their observed/unobserved successors. The capsule's first chosen support plane is already about 1.19 mm negative before roundoff despite a positive independent segment gap. The near-miss's chosen plane is about 72.38 mm negative before roundoff; a body-derived face direction remains separating throughout that particular rotation. Removing the existing allowance would not fix either measured direction failure.
+
+Each alternative direction must pass the existing support certificate. In an interval, one fixed world axis is used consistently over the whole rational/Bernstein support bound. The implementation does not combine maxima from different endpoint directions. In a prefix, a world direction is transformed to the current first-body local frame and normalized; the unchanged global material-point speed bound certifies the next advance. A different axis is eligible only for a separately certified next interval. The finite geometry-derived candidate set has no fixture, rate or fixed-world-axis gate. Degenerate/nonfinite candidates do not authorize motion.
+
+Independent replay of the exact archived B sweep produces the frozen C sweep SHA256 `92eaa8a8a38b09ae7c5e193d6258250a2920a31b264229a2d1d56433eaaa021b`. Existing public query signatures and default `none` derivation are unchanged. The sole additive public item is a debug-only six-counter accessor. C changes only the 3D sweeps source; the A+B+C route additionally retains A's separately reviewed and currently rejected cache policy. No wrapper selector or production package is changed here.
+
+Relative endpoint geometry is invariant under common affine translation, but the original world-coordinate roundoff and native f32 input quantization remain. A 1 m/s common displacement over 1/240 s can change the explicit coordinate allowance by at most about 4 nm; a 1 km origin shift can change it by at most 0.954 mm. Removing that term is not proven safe because native interpolation still materializes world coordinates. C retains it unchanged.
+
+The proof establishes conservative eligibility, not successful contact progress, depth, momentum, performance or application behavior. Both native routes must retain original120 positive/gyro classification, every original case and additional progress population; added direction/projection work must be counted. No native build or physical correction was performed by this peer review.
+
+Compact decision evidence: `docs/physics/evidence/momentum-completion-002/geometry-axis-certificate-peer/director-review.json`. Exact selected observations, source replay, API/default review and complete selected physical records are retained beside it.

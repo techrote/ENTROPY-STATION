@@ -1,0 +1,198 @@
+[
+  {
+    "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+    "outgoing_tick": 1,
+    "pair": {
+      "event": "pair_candidate",
+      "dt": 0.004166667,
+      "post_solve": false,
+      "body1": 0,
+      "body2": 1,
+      "limit": 1.0,
+      "start1": [
+        -0.31995815,
+        0.0003021186,
+        0.0
+      ],
+      "end1": [
+        -0.31869245,
+        0.0044687856,
+        0.0
+      ],
+      "q1": [
+        0.0,
+        0.0,
+        7.9038065e-05,
+        1.0
+      ],
+      "q1_end": [
+        0.0,
+        0.0,
+        0.0011690906,
+        0.99999934
+      ],
+      "start2": [
+        0.32053825,
+        0.0003021186,
+        0.0
+      ],
+      "end2": [
+        0.31927255,
+        0.0044687856,
+        0.0
+      ],
+      "q2": [
+        0.0,
+        0.0,
+        0.00042096202,
+        1.0
+      ],
+      "q2_end": [
+        0.0,
+        0.0,
+        -0.00066909066,
+        0.9999999
+      ]
+    },
+    "preceding_admission_events": [
+      {
+        "event": "admission_initial",
+        "result": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+        "relative_translation": [
+          0.6404964,
+          -0.00010124719,
+          0.0
+        ],
+        "relative_rotation": [
+          0.0,
+          0.0,
+          0.00034192397,
+          1.0
+        ]
+      },
+      {
+        "event": "admission_endpoint",
+        "result": "Ok(ShapeIntersection { intersecting: true, subshape1: 0, subshape2: 0 })"
+      },
+      {
+        "event": "physical_admission_return",
+        "result": "Impact(1.0)"
+      }
+    ],
+    "first_failed_certificate": {
+      "event": "prefix_clearance",
+      "fraction": 0.0,
+      "last_separated": 0.0,
+      "clearance": -0.0012278067,
+      "roundoff": 3.7583337e-05,
+      "axis": [
+        0.99999833,
+        0.0017947921,
+        0.0
+      ],
+      "support1": [
+        0.3199995,
+        0.58057433,
+        0.0
+      ],
+      "support2": [
+        -0.3199998,
+        -0.58035547,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "wren_yaw_tight_nearmiss_60hz",
+    "outgoing_tick": 0,
+    "pair": {
+      "event": "pair_candidate",
+      "dt": 0.016666668,
+      "post_solve": false,
+      "body1": 0,
+      "body2": 1,
+      "limit": 1.0,
+      "start1": [
+        -1.8599999,
+        -1.000125,
+        0.0
+      ],
+      "end1": [
+        -1.6599998,
+        -1.000125,
+        0.0
+      ],
+      "q1": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "q1_end": [
+        0.0,
+        0.006666618,
+        0.0,
+        0.99997777
+      ],
+      "start2": [
+        1.8599999,
+        1.000125,
+        0.0
+      ],
+      "end2": [
+        1.6599998,
+        1.000125,
+        0.0
+      ],
+      "q2": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "q2_end": [
+        0.0,
+        -0.006666618,
+        0.0,
+        0.99997777
+      ]
+    },
+    "preceding_admission_events": [
+      {
+        "event": "admission_initial",
+        "result": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+        "relative_translation": [
+          3.7199998,
+          2.00025,
+          0.0
+        ],
+        "relative_rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "event": "admission_endpoint",
+        "result": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })"
+      }
+    ],
+    "first_failed_certificate": {
+      "event": "interval_plane",
+      "lo": 0.0,
+      "hi": 1.0,
+      "minimum": 1.984352270779786,
+      "support1": 1.0283815469509638,
+      "support2": 1.0283528538760722,
+      "raw_clearance": -0.07238213004725003,
+      "roundoff": 0.0001761906714818906,
+      "clearance": -0.07255832071873192,
+      "axis": [
+        -0.004252889660527214,
+        0.9999614639865384,
+        0.007680069754505246
+      ]
+    }
+  }
+]

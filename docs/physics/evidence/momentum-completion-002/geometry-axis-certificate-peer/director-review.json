@@ -1,0 +1,96 @@
+{
+  "status": "D060_STATIC_PROOF_AND_SOURCE_REPLAY_ONLY_NATIVE_QUALIFICATION_PENDING",
+  "geometry_source_commit": "f5c98f33856c180514333be5ce82432f26acb001",
+  "helper_sha256": "9fdb421c14ef3c849d20a14ccce1f50539d8677d06d0995c86049bad5434849d",
+  "fragment_sha256": "4ba5ca141b4b36647f51b7f92a3f60291ad14d1e85f7bba95209fcc705bc823b",
+  "actual_B_sweep_sha256": "8420fb525bac7460d8aec6b02bb861a2c2632b6abf226a33980c5fdd453afe3e",
+  "independent_C_replay_sweep_sha256": "92eaa8a8a38b09ae7c5e193d6258250a2920a31b264229a2d1d56433eaaa021b",
+  "artifacts": {
+    "B": {
+      "id": 16567994382,
+      "sha256": "3d5e700d3252e545d8fb37d98f773c8c603d57d610deccfcd91064310c203361"
+    },
+    "AB": {
+      "id": 16568890723,
+      "sha256": "351a13bbc5d1752df681ce1ff6f36d3f4651fd6973404f5b625852266f719394"
+    },
+    "observer": {
+      "id": 16569501328,
+      "sha256": "4ab34c6e8bdb08ab792d2b832bf44495c4cee7e5b9f193e8169e73a22d0c3421"
+    }
+  },
+  "selected_record_identity": [
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+      "B_AB_complete_record_equal": true,
+      "record_sha256_without_newline": "0aa92bbaee9a20ea858fd88a66100fc87f9a39e2c99dfcfc945cb1873f96880a",
+      "observer_phases": {
+        "unobserved": {
+          "full_record_equal_B": true,
+          "log_sha256": "e95403b18fe5e7601724d935e8096c4462ac69fea0fbf8530b2a6a0cbaa0dec9"
+        },
+        "observed": {
+          "full_record_equal_B": true,
+          "log_sha256": "cf03c3e87242f6c5ec229966a82d7a3179ae8975e024468b6513586f1b40bc3b"
+        }
+      }
+    },
+    {
+      "case": "wren_yaw_tight_nearmiss_60hz",
+      "B_AB_complete_record_equal": true,
+      "record_sha256_without_newline": "c351cd9f541dcf94249fa51b02b240e4d4fa9e44f39a86a5009548f7f511632e",
+      "observer_phases": {
+        "unobserved": {
+          "full_record_equal_B": true,
+          "log_sha256": "49a480c745d5f3b35db5d31bd22f9a552fce1c3c1e032bcc744dff1f3748246a"
+        },
+        "observed": {
+          "full_record_equal_B": true,
+          "log_sha256": "47c3e72e7b3eea9b04347f41903d28beb8322d6ba73ed6347bfd8869dce261ce"
+        }
+      }
+    }
+  ],
+  "observer_source": {
+    "commit": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
+    "tree": "1bfcd98a34305ef2aa43be066519305cc94ba050",
+    "dirty": false
+  },
+  "actual_clamp_time_witness": {
+    "capsule_allocated_s_per_body": 1.0000000992000033,
+    "capsule_zero_fraction_hold_s_per_body": 0.9973959322800033,
+    "capsule_zero_fraction_clamps_per_body": 1915,
+    "measurement": "D059 observed actual dt/fraction, distinct from nominal tick/hz raw rows"
+  },
+  "translation_review": {
+    "exact_geometry": "Relative endpoint projection cancels any common affine translation; local rotational support bounds are independent of world origin.",
+    "remaining_terms": "Original f32 world-coordinate roundoff term and quantization of native input/interpolated centers remain; no allowance removal is proven safe.",
+    "common_1mps_full240Hz_coordinate_allowance_change_upper_bound_m": 3.973642985026042e-09,
+    "one_km_origin_shift_coordinate_allowance_change_upper_bound_m": 0.00095367431640625,
+    "observed_cause": "Capsule prefix plane is negative before allowance; box near-miss chosen interval plane is negative before allowance. Direction discovery, not reduced safety slack, is supported."
+  },
+  "proof_review": {
+    "fixed_interval_axis": "Each midpoint-generated candidate is passed unchanged as one fixed world direction through all rational support evaluations over lo..hi; no endpoint-wise maxima interpolation.",
+    "prefix_axis": "Each world candidate converts through current inverse rotation and is normalized in shape1 local frame. A selected current support gap uses the unchanged global axis-uniform material-point speed bound; axes may change only after that separately certified advance.",
+    "normalization_and_degeneracy": "Existing f64 interval length/finite checks and local try_normalize reject invalid directions; nonpositive/uncertain proofs never authorize new advance.",
+    "geometry_and_scope": "Body-transformed box face axes/cross products and relative capsule centerline directions; no fixed-world axis, fixture name or rate gate.",
+    "work": "At most16 box/8 capsule/5 mixed generated directions; extra generation, axis, support and rational-bound counters explicit; original96 admission/prefix query limits and8substeps unchanged.",
+    "safe_incompleteness": "An original NaN prefix clearance remains NaN because finite candidate>NaN is false; this rejects rather than authorizes motion, so no speculative correction was made."
+  },
+  "selection": false,
+  "actual_native_candidate_qualified": false,
+  "api_and_defaults": {
+    "existing_public_query_signatures_changed": false,
+    "public_declarations_added": [
+      "pub fn entropy_geometry_axis_counts()->[u64;6] {"
+    ],
+    "addition_scope": "Additive debug_assertions-only CCDSolver counter accessor; no release/native-wrapper ABI change.",
+    "default_derivation": "none",
+    "new_opt_in_selectors": [
+      "d047-normal-rotation-continuation-v5",
+      "d047-normal-rotation-continuation-v5-cache"
+    ],
+    "native_wrapper_builder_changed": false,
+    "selected_D055_product_changed": false
+  }
+}

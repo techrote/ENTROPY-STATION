@@ -1,0 +1,132 @@
+--- stock/rapier3d-geometry-axis-certificates
++++ candidate/rapier3d-geometry-axis-certificates
+@@ -937,6 +937,68 @@
+         * (n1.max(n2)/n1.min(n2)) * (1.0+32.0*Real::EPSILON)
+ }
+ 
++// Bounded geometry-derived directions only. No candidate is itself a proof:
++// the unchanged support/roundoff certificate decides every use of an axis.
++#[cfg(debug_assertions)]
++static ENTROPY_GEOMETRY_AXES: [core::sync::atomic::AtomicU64;6]=[
++    core::sync::atomic::AtomicU64::new(0),core::sync::atomic::AtomicU64::new(0),
++    core::sync::atomic::AtomicU64::new(0),core::sync::atomic::AtomicU64::new(0),
++    core::sync::atomic::AtomicU64::new(0),core::sync::atomic::AtomicU64::new(0),
++];
++#[cfg(debug_assertions)]
++impl super::ccd_solver::CCDSolver {
++    pub fn entropy_geometry_axis_counts()->[u64;6] {
++        ENTROPY_GEOMETRY_AXES.each_ref().map(|n|n.load(core::sync::atomic::Ordering::Relaxed))
++    }
++}
++fn entropy_geometry_count(index:usize,amount:u64) {
++    #[cfg(debug_assertions)]
++    ENTROPY_GEOMETRY_AXES[index].fetch_add(amount,core::sync::atomic::Ordering::Relaxed);
++    #[cfg(not(debug_assertions))]
++    let _=(index,amount);
++}
++fn entropy_geometry_axes(shape1:&dyn Shape,pose1:&Pose,shape2:&dyn Shape,pose2:&Pose)->Vec<Vector> {
++    entropy_geometry_count(0,1);
++    let center=|shape:&dyn Shape,pose:&Pose| {
++        if let Some(cap)=shape.as_capsule() {pose.transform_point((cap.segment.a+cap.segment.b)*0.5)}
++        else {pose.translation}
++    };
++    let delta=center(shape2,pose2)-center(shape1,pose1);
++    let mut axes=Vec::with_capacity(16);
++    axes.push(delta);
++    let mut box_edges=[Vec::new(),Vec::new()];
++    for (index,(shape,pose)) in [(shape1,pose1),(shape2,pose2)].into_iter().enumerate() {
++        if shape.as_cuboid().is_some() {
++            // These rotate with the body. No fixed world-axis or fixture rule.
++            for local in [Vector::X,Vector::Y,Vector::Z] {
++                let axis=pose.rotation*local;axes.push(axis);box_edges[index].push(axis);
++            }
++        }
++        if let Some(cap)=shape.as_capsule() {
++            if let Some(direction)=(pose.rotation*(cap.segment.b-cap.segment.a)).try_normalize() {
++                axes.push(delta-direction*delta.dot(direction));
++            }
++        }
++    }
++    for a in &box_edges[0] {for b in &box_edges[1] {axes.push(a.cross(*b));}}
++    if let (Some(first),Some(second))=(shape1.as_capsule(),shape2.as_capsule()) {
++        let a1=pose1.transform_point(first.segment.a);let b1=pose1.transform_point(first.segment.b);
++        let a2=pose2.transform_point(second.segment.a);let b2=pose2.transform_point(second.segment.b);
++        let nearest=|point:Vector,a:Vector,b:Vector| {
++            let edge=b-a;let length2=edge.length_squared();
++            if length2.is_finite() && length2>0.0 {a+edge*((point-a).dot(edge)/length2).clamp(0.0,1.0)} else {a}
++        };
++        for point in [a1,b1] {axes.push(nearest(point,a2,b2)-point);}
++        for point in [a2,b2] {axes.push(point-nearest(point,a1,b1));}
++        axes.push((b1-a1).cross(b2-a2));
++    }
++    // All primitives above are centrally symmetric. Orient each plane toward
++    // the other shape's geometric center; invalid directions remain rejected.
++    for axis in &mut axes {if axis.dot(delta)<0.0 {*axis=-*axis;}}
++    entropy_geometry_count(1,axes.len() as u64);
++    axes
++}
++
+ // Admission has three geometric outcomes and a distinct initial-contact path.
+ // A finite search budget is never a proof that the rest of the sweep is clear.
+ #[derive(Copy, Clone, Debug)]
+@@ -975,6 +1037,7 @@
+ fn entropy_rotated_projection_upper(
+     sweep: &Sweep, point: [f64; 3], axis: [f64; 3], lo: Real, hi: Real,
+ ) -> Option<f64> {
++    entropy_geometry_count(5,1);
+     let mut q1 = sweep.q1.to_array().map(f64::from);
+     let q2 = sweep.q2.to_array().map(f64::from);
+     // Match the pinned native nlerp sign choice exactly.
+@@ -1030,6 +1093,7 @@
+     shape1: &dyn Shape,sweep1: &Sweep,shape2: &dyn Shape,sweep2: &Sweep,
+     lo: Real,hi: Real,world_axis: Vector,
+ ) -> bool {
++    entropy_geometry_count(4,1);
+     let raw=world_axis.to_array().map(f64::from);
+     let length=raw.iter().map(|v|v*v).sum::<f64>().sqrt();
+     if !length.is_finite() || length<=0.0 { return false; }
+@@ -1090,7 +1154,16 @@
+             Ok(parry::query::ClosestPoints::Intersecting) => return EntropySweepAdmission::Impact(mid),
+             Ok(parry::query::ClosestPoints::WithinMargin(a,b)) => {
+                 let axis=sweep1.transform_at(mid).rotation*(pos12*b-a);
+-                if entropy_interval_plane_separated(shape1,sweep1,shape2,sweep2,lo,hi,axis) {
++                let mut separated=entropy_interval_plane_separated(shape1,sweep1,shape2,sweep2,lo,hi,axis);
++                if !separated {
++                    let pose1=sweep1.transform_at(mid);let pose2=sweep2.transform_at(mid);
++                    for candidate in entropy_geometry_axes(shape1,&pose1,shape2,&pose2) {
++                        if entropy_interval_plane_separated(shape1,sweep1,shape2,sweep2,lo,hi,candidate) {
++                            separated=true;break;
++                        }
++                    }
++                }
++                if separated {
+                     entropy_interval_count(1);
+                     // Left-first traversal certifies a contiguous prefix only.
+                     if lo<=prefix { prefix=hi; }
+@@ -1184,10 +1257,22 @@
+             Ok(parry::query::ClosestPoints::WithinMargin(a,b)) => (a,b),
+             _ => return accept(last_separated),
+         };
+-        let Some(axis)=(pos12*p2-p1).try_normalize() else { return accept(last_separated); };
+-        let a=support1.local_support_point(axis);
+-        let b=support2.local_support_point(pos12.rotation.inverse()*-axis);
+-        let clearance=(pos12*b-a).dot(axis)-roundoff;
++        let point_certificate=|direction:Vector| {
++            entropy_geometry_count(2,1);
++            let Some(axis)=direction.try_normalize() else {return Real::NEG_INFINITY;};
++            entropy_geometry_count(3,2);
++            let a=support1.local_support_point(axis);
++            let b=support2.local_support_point(pos12.rotation.inverse()*-axis);
++            (pos12*b-a).dot(axis)-roundoff
++        };
++        // Preserve an existing GJK-axis proof byte-for-byte in arithmetic.
++        let mut clearance=point_certificate(pos12*p2-p1);
++        if !clearance.is_finite() || clearance<=0.0 {
++            for world_axis in entropy_geometry_axes(shape1,&pose1,shape2,&pose2) {
++                let candidate=point_certificate(pose1.rotation.inverse()*world_axis);
++                if candidate.is_finite() && candidate>clearance {clearance=candidate;}
++            }
++        }
+         if !clearance.is_finite() || clearance<=0.0 { return accept(last_separated); }
+         last_separated=fraction;
+         // The positive gap root is used only after its whole prefix has been
