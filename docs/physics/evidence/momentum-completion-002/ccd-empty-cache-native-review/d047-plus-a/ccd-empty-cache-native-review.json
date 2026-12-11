@@ -1,0 +1,523 @@
+{
+  "status": "INDEPENDENT_EXISTING_NATIVE_A_ARTIFACT_REVIEW",
+  "label": "d047-plus-a",
+  "review_tool_sha256": "a1482ee2662088f3072de220a541959339c59f02772f79734ef27fd47af40c6b",
+  "artifact": {
+    "label": "d047-plus-a",
+    "artifact_id": 16567138716,
+    "artifact_outer_sha256": "41c9221b7256271970b1f7b98c5126bfbdb8c0bc1277c8c3aba9228d10b86a81",
+    "source": {
+      "commit": "d0421a51afb7d7bedddfdbc183b3591332073d36",
+      "tree": "6e1c286506d5dd76ba53b71bca01ed36b318a587",
+      "dirty": false
+    },
+    "experimental_derivation": "d047-cache",
+    "ccd_momentum_transport": false,
+    "source_archive_sha256": "fef584d8503e648a846b2c040318d404132d4b013cdbbcda0b58c76b96aa3e0a",
+    "actual_source_inventory_sha256": "6c31eb2e13e840a0d10e82364b53690c7fa33ceb3f8e82a12dd8ce0c9569fbeb",
+    "verified_native_source_files": 1039,
+    "original120_binary_sha256": "814640a34699ba3504c9baf5f417a38bfcbd13c75cbb2be19f3c0bb8b6a1c33e",
+    "original120_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+    "original120_oracle_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+    "actual_resolved_feature_union_equal_wrapper": true,
+    "original120_unique_explicit_target_verified": true,
+    "native_source_changes_from_base": [
+      {
+        "crate": "rapier3d",
+        "path": "src/dynamics/ccd/ccd_solver.rs",
+        "before": {
+          "path": "src/dynamics/ccd/ccd_solver.rs",
+          "bytes": 18083,
+          "sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171"
+        },
+        "after": {
+          "path": "src/dynamics/ccd/ccd_solver.rs",
+          "bytes": 19189,
+          "sha256": "f93ce8f847c714e6e789fa72c53ab9fc40704d6894e83577162de90b1b3008f8"
+        }
+      },
+      {
+        "crate": "rapier3d",
+        "path": "src/geometry/narrow_phase/queries.rs",
+        "before": {
+          "path": "src/geometry/narrow_phase/queries.rs",
+          "bytes": 11083,
+          "sha256": "a7ced84103efd197d6b7c97f849afd6d4de521e265e1c9dcd2992b37130e2b50"
+        },
+        "after": {
+          "path": "src/geometry/narrow_phase/queries.rs",
+          "bytes": 12884,
+          "sha256": "855e1910a167b20788d18f7ed5b3ff4560a46daed3fb0c16d0db4bb76f0c3aaf"
+        }
+      },
+      {
+        "crate": "rapier3d",
+        "path": "src/pipeline/physics_pipeline/substep.rs",
+        "before": {
+          "path": "src/pipeline/physics_pipeline/substep.rs",
+          "bytes": 30523,
+          "sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0"
+        },
+        "after": {
+          "path": "src/pipeline/physics_pipeline/substep.rs",
+          "bytes": 30912,
+          "sha256": "b93f4293149dc241d7f0c2106fbb7709d9df2be331590002a6d68d9c47edd101"
+        }
+      }
+    ],
+    "unchanged_selected_momentum_source_files": [
+      "src/dynamics/rigid_body.rs",
+      "src/dynamics/rigid_body_components.rs",
+      "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+      "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+      "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+      "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+      "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+      "src/dynamics/solver/staged_island_solver/helpers.rs",
+      "src/dynamics/solver/staged_island_solver/solve.rs",
+      "src/dynamics/solver/staged_island_solver/worker.rs",
+      "src/dynamics/solver/velocity_solver.rs"
+    ],
+    "explicitly_reviewed_momentum_boundary_sources": {
+      "src/dynamics/ccd/ccd_solver.rs": "f93ce8f847c714e6e789fa72c53ab9fc40704d6894e83577162de90b1b3008f8",
+      "src/pipeline/physics_pipeline/substep.rs": "b93f4293149dc241d7f0c2106fbb7709d9df2be331590002a6d68d9c47edd101",
+      "src/geometry/narrow_phase/queries.rs": "855e1910a167b20788d18f7ed5b3ff4560a46daed3fb0c16d0db4bb76f0c3aaf"
+    },
+    "independent_transport_derivation": null,
+    "positive_passed_checks": 114,
+    "positive_required_checks": 114,
+    "negative_control_passed_checks": 4,
+    "negative_control_expected_failed_checks": 2,
+    "unexpected_positive_failures": [],
+    "actual_application_qualified": false
+  },
+  "predecessor_artifact_sha256": "8c6340be127502c8bae883518b70fe3f06966c04cdeec1ce51c95b32e87b2bf2",
+  "independent_a_helper": {
+    "correction": "internal-ccd-empty-cache-v1",
+    "applied": true,
+    "status": "SOURCE_NOT_SELECTED_REQUIRES_NATIVE_AND_APPLICATION_QUALIFICATION",
+    "tool_sha256": "c3c2d24245400f4f152345683c2f905b79cb2e1c14283bef2b65b7bf7c905577",
+    "files": [
+      {
+        "path": "src/dynamics/ccd/ccd_solver.rs",
+        "input": "D047 with authenticated d52 spin transport",
+        "original_sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171",
+        "modified_sha256": "f93ce8f847c714e6e789fa72c53ab9fc40704d6894e83577162de90b1b3008f8",
+        "patch_sha256": "56cdf43e32484679e988f9e31d95232dd71af2fcb9ee0fccda8a0a9efc4e200c"
+      },
+      {
+        "path": "src/pipeline/physics_pipeline/substep.rs",
+        "input": "Common authenticated D047/rejected79 pipeline",
+        "original_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0",
+        "modified_sha256": "b93f4293149dc241d7f0c2106fbb7709d9df2be331590002a6d68d9c47edd101",
+        "patch_sha256": "c3f76d2b73e2dd832c26f1adae9686efea40679379e5388756d64053478dbbfa"
+      },
+      {
+        "path": "src/geometry/narrow_phase/queries.rs",
+        "input": "Common authenticated D047/rejected79 narrow-phase accessors",
+        "original_sha256": "a7ced84103efd197d6b7c97f849afd6d4de521e265e1c9dcd2992b37130e2b50",
+        "modified_sha256": "855e1910a167b20788d18f7ed5b3ff4560a46daed3fb0c16d0db4bb76f0c3aaf",
+        "patch_sha256": "a773e97413855fc81f806d3457eb598725afc8c6c8bd26394451ab930498b4df"
+      }
+    ],
+    "trigger": "Dynamic body's actual internal CCD truncation relative to predicted next pose; includes a zero-fraction hold",
+    "eligibility": "Incident rigid pair with no active solver contacts and zero geometric points in current raw and solver manifolds",
+    "lifecycle": "Transient generation-bearing handles, cleared each solve, consumed before advancement, never serialized",
+    "preserved": [
+      "d52 retained-spin transport",
+      "public solve_continuous API",
+      "CCD queries/fractions/budget",
+      "body state and authored transforms",
+      "all 2D sources",
+      "active contacts",
+      "inactive populated contacts",
+      "contact points, workspaces, anchors, colors and impulses",
+      "ordinary non-clamped paths",
+      "all thresholds and fixtures"
+    ]
+  },
+  "exact_three_file_native_delta_verified": true,
+  "populations": {
+    "advanced": {
+      "cases": 198,
+      "before_raw_sha256": "0149a6b68dfa1ed0d02610ee4726b10e2474904985ec3e510bfca377cb72bce8",
+      "after_raw_sha256": "39f4f4cf29e5bb8652aa002dd09797001ab997b1b5600f529271d542c1e75749",
+      "entire_raw_equal": false,
+      "changed_cases": [
+        {
+          "case": "wren_yaw45_240hz",
+          "entire_record_equal": false,
+          "raw_record_equal": false,
+          "first_changed_tick": 2,
+          "closed_checks": [
+            "unmodified_5mm_exploratory_depth"
+          ],
+          "new_failed_checks": [],
+          "peak_depth_before_m": 0.07141033320538037,
+          "peak_depth_after_m": 0.0023827986312769944
+        }
+      ],
+      "masked_control_cases": 99,
+      "changed_masked_controls": [],
+      "inactive_populated_controls": [
+        {
+          "case": "wren_parallel_60hz",
+          "entire_record_equal": true,
+          "raw_record_equal": true,
+          "first_changed_tick": null,
+          "closed_checks": [],
+          "new_failed_checks": [],
+          "peak_depth_before_m": 0.0,
+          "peak_depth_after_m": 0.0,
+          "before_ticks": [
+            16
+          ],
+          "same_phase_states": true
+        },
+        {
+          "case": "wren_parallel_120hz",
+          "entire_record_equal": true,
+          "raw_record_equal": true,
+          "first_changed_tick": null,
+          "closed_checks": [],
+          "new_failed_checks": [],
+          "peak_depth_before_m": 0.0,
+          "peak_depth_after_m": 0.0,
+          "before_ticks": [
+            32
+          ],
+          "same_phase_states": true
+        }
+      ],
+      "selected_cases": {
+        "wren_parallel_60hz": {
+          "case": "wren_parallel_60hz",
+          "entire_record_equal": true,
+          "raw_record_equal": true,
+          "first_changed_tick": null,
+          "closed_checks": [],
+          "new_failed_checks": [],
+          "peak_depth_before_m": 0.0,
+          "peak_depth_after_m": 0.0,
+          "before": {
+            "peak_depth_m": 0.0,
+            "peak_native_depth_m": 0.0,
+            "first_reaction_tick": 1,
+            "reaction_steps": 2,
+            "max_linear_velocity_change_m_s": 13.096416473388672,
+            "peak_angular_momentum_error": 7.495974750781897e-05,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [
+              16
+            ],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": true
+            }
+          },
+          "after": {
+            "peak_depth_m": 0.0,
+            "peak_native_depth_m": 0.0,
+            "first_reaction_tick": 1,
+            "reaction_steps": 2,
+            "max_linear_velocity_change_m_s": 13.096416473388672,
+            "peak_angular_momentum_error": 7.495974750781897e-05,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [
+              16
+            ],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": true
+            }
+          }
+        },
+        "wren_parallel_120hz": {
+          "case": "wren_parallel_120hz",
+          "entire_record_equal": true,
+          "raw_record_equal": true,
+          "first_changed_tick": null,
+          "closed_checks": [],
+          "new_failed_checks": [],
+          "peak_depth_before_m": 0.0,
+          "peak_depth_after_m": 0.0,
+          "before": {
+            "peak_depth_m": 0.0,
+            "peak_native_depth_m": 0.0,
+            "first_reaction_tick": 1,
+            "reaction_steps": 3,
+            "max_linear_velocity_change_m_s": 13.023655891418457,
+            "peak_angular_momentum_error": 5.231336427868882e-05,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [
+              32
+            ],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": true
+            }
+          },
+          "after": {
+            "peak_depth_m": 0.0,
+            "peak_native_depth_m": 0.0,
+            "first_reaction_tick": 1,
+            "reaction_steps": 3,
+            "max_linear_velocity_change_m_s": 13.023655891418457,
+            "peak_angular_momentum_error": 5.231336427868882e-05,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [
+              32
+            ],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": true
+            }
+          }
+        },
+        "wren_yaw15_60hz": {
+          "case": "wren_yaw15_60hz",
+          "entire_record_equal": true,
+          "raw_record_equal": true,
+          "first_changed_tick": null,
+          "closed_checks": [],
+          "new_failed_checks": [],
+          "peak_depth_before_m": 0.048838533433616105,
+          "peak_depth_after_m": 0.048838533433616105,
+          "before": {
+            "peak_depth_m": 0.048838533433616105,
+            "peak_native_depth_m": 0.04883817583322525,
+            "first_reaction_tick": 1,
+            "reaction_steps": 58,
+            "max_linear_velocity_change_m_s": 12.603422164916992,
+            "peak_angular_momentum_error": 0.01862212358658497,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": false
+            }
+          },
+          "after": {
+            "peak_depth_m": 0.048838533433616105,
+            "peak_native_depth_m": 0.04883817583322525,
+            "first_reaction_tick": 1,
+            "reaction_steps": 58,
+            "max_linear_velocity_change_m_s": 12.603422164916992,
+            "peak_angular_momentum_error": 0.01862212358658497,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": false
+            }
+          }
+        },
+        "wren_yaw45_240hz": {
+          "case": "wren_yaw45_240hz",
+          "entire_record_equal": false,
+          "raw_record_equal": false,
+          "first_changed_tick": 2,
+          "closed_checks": [
+            "unmodified_5mm_exploratory_depth"
+          ],
+          "new_failed_checks": [],
+          "peak_depth_before_m": 0.07141033320538037,
+          "peak_depth_after_m": 0.0023827986312769944,
+          "before": {
+            "peak_depth_m": 0.07141033320538037,
+            "peak_native_depth_m": 0.0714101791381836,
+            "first_reaction_tick": 3,
+            "reaction_steps": 115,
+            "max_linear_velocity_change_m_s": 13.743247032165527,
+            "peak_angular_momentum_error": 0.011416489886505022,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": false
+            }
+          },
+          "after": {
+            "peak_depth_m": 0.0023827986312769944,
+            "peak_native_depth_m": 0.0023830095306038857,
+            "first_reaction_tick": 2,
+            "reaction_steps": 69,
+            "max_linear_velocity_change_m_s": 13.71964168548584,
+            "peak_angular_momentum_error": 0.007527450257428565,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": true
+            }
+          }
+        }
+      }
+    },
+    "phase": {
+      "cases": 216,
+      "before_raw_sha256": "bb86b476183ca03076ae22c836607e9df185f02fb240986ed65320ec9216fb69",
+      "after_raw_sha256": "bb86b476183ca03076ae22c836607e9df185f02fb240986ed65320ec9216fb69",
+      "entire_raw_equal": true,
+      "changed_cases": [],
+      "masked_control_cases": 108,
+      "changed_masked_controls": [],
+      "inactive_populated_controls": [],
+      "selected_cases": {}
+    },
+    "support": {
+      "cases": 144,
+      "before_raw_sha256": "f1a9f281f53c1c0ea193cbe99dfc2d9ed7602522f8872b55a1803069706f9975",
+      "after_raw_sha256": "f1a9f281f53c1c0ea193cbe99dfc2d9ed7602522f8872b55a1803069706f9975",
+      "entire_raw_equal": true,
+      "changed_cases": [],
+      "masked_control_cases": 72,
+      "changed_masked_controls": [],
+      "inactive_populated_controls": [],
+      "selected_cases": {}
+    },
+    "frame": {
+      "cases": 192,
+      "before_raw_sha256": "de198a80985a864109138078f5c638a4d80c6499a67765883b35305aba20c03c",
+      "after_raw_sha256": "746281b7de36c8dbf685c6a4bff1044e790acc649539b768cda1d0fdf3114934",
+      "entire_raw_equal": false,
+      "changed_cases": [
+        {
+          "case": "frame2_wren_yaw15_240hz",
+          "entire_record_equal": false,
+          "raw_record_equal": false,
+          "first_changed_tick": 2,
+          "closed_checks": [],
+          "new_failed_checks": [],
+          "peak_depth_before_m": 0.07028676229860098,
+          "peak_depth_after_m": 0.0828372625354743
+        }
+      ],
+      "masked_control_cases": 96,
+      "changed_masked_controls": [],
+      "inactive_populated_controls": [],
+      "selected_cases": {
+        "frame2_wren_yaw15_240hz": {
+          "case": "frame2_wren_yaw15_240hz",
+          "entire_record_equal": false,
+          "raw_record_equal": false,
+          "first_changed_tick": 2,
+          "closed_checks": [],
+          "new_failed_checks": [],
+          "peak_depth_before_m": 0.07028676229860098,
+          "peak_depth_after_m": 0.0828372625354743,
+          "before": {
+            "peak_depth_m": 0.07028676229860098,
+            "peak_native_depth_m": 0.07028651237487793,
+            "first_reaction_tick": 3,
+            "reaction_steps": 34,
+            "max_linear_velocity_change_m_s": 13.573137283325195,
+            "peak_angular_momentum_error": 0.008277119662458435,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": false
+            }
+          },
+          "after": {
+            "peak_depth_m": 0.0828372625354743,
+            "peak_native_depth_m": 0.08283718675374985,
+            "first_reaction_tick": 2,
+            "reaction_steps": 227,
+            "max_linear_velocity_change_m_s": 12.660001754760742,
+            "peak_angular_momentum_error": 0.01317424764961378,
+            "peak_linear_momentum_error": 0.0,
+            "initial_elapsed_s": 0.0,
+            "final_elapsed_s": 1.0,
+            "elapsed_strictly_increasing": true,
+            "diagnostic_held_motion_ticks": [],
+            "held_motion_definition": "Both complete poses exactly unchanged, nonzero published velocity/spin, no active contact; diagnostic only",
+            "inactive_populated_ticks": [],
+            "checks": {
+              "contact_fixture_has_reaction": true,
+              "finite": true,
+              "noncontact_has_no_reaction": true,
+              "requested_initial_velocity_published": true,
+              "unmodified_5mm_exploratory_depth": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "application_qualified": false,
+  "physical_global_selection": false
+}

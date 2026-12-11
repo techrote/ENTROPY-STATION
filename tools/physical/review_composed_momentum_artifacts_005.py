@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import tomllib
 import zipfile
 
 from native_ccd_momentum_005 import apply_ccd_momentum_transport
@@ -49,7 +50,7 @@ def source_delta(inventory, base_source):
     return changes
 
 
-def review(label, path, expected_sha, base_source, work, output):
+def review(label, path, expected_sha, base_source, work, output, allowed_momentum_changes=None):
     payload = path.read_bytes()
     if sha(payload) != expected_sha:
         raise ValueError("Artifact bytes do not match authenticated outer digest")
@@ -90,8 +91,18 @@ def review(label, path, expected_sha, base_source, work, output):
         raise ValueError("Before/after native source verification is missing")
     if sha(operational_raw) != build["operational_build_sha256"] or sha(build_raw) != qualification["build_receipt_sha256"]:
         raise ValueError("Build-to-qualification provenance chain is broken")
-    if read("original120/Cargo.toml") != read("operational/probe-Cargo.toml") or read("original120/Cargo.lock") != read("operational/probe-Cargo.lock"):
-        raise ValueError("Original120 feature/lock input differs from the operational source build")
+    original_manifest = read("original120/Cargo.toml")
+    operational_manifest = read("operational/probe-Cargo.toml")
+    explicit_target_verified = False
+    if original_manifest != operational_manifest:
+        one = tomllib.loads(original_manifest.decode())
+        two = tomllib.loads(operational_manifest.decode())
+        target = "entropy-original-momentum120005-native"
+        if one.pop("bin", None) != [{"name": target, "path": "src/main.rs"}] or one != two or build.get("explicit_cargo_target") != target:
+            raise ValueError("Original120 manifest changed beyond its exact unique binary target")
+        explicit_target_verified = True
+    if read("original120/Cargo.lock") != read("operational/probe-Cargo.lock"):
+        raise ValueError("Original120 lock input differs from the operational source build")
     if sha(read("original120/native_momentum_probe.rs")) != PROBE_SOURCE_SHA256 or build["original_probe_sha256"] != PROBE_SOURCE_SHA256:
         raise ValueError("Original native120 oracle source was changed")
     binary = read("original120/" + build["binary"]["path"])
@@ -129,9 +140,22 @@ def review(label, path, expected_sha, base_source, work, output):
                                        {name: row["version"] for name, row in operational["wrapper_3d_feature_union"].items()})
     if actual_features != operational["wrapper_3d_feature_union"] or actual_features != audit["actual_wrapper_feature_union"]:
         raise ValueError("Derived native resolved feature union differs from the actual wrapper")
+    if explicit_target_verified:
+        command = build["build"]["command"]
+        if "--bin" not in command or command[command.index("--bin") + 1] != target or not build.get("original_native_feature_union_verified"):
+            raise ValueError("Original120 unique target was not explicitly built and feature-verified")
+        original_metadata = [line for line in read("original120/resolved-features.log").decode().splitlines() if line.startswith("{")]
+        if len(original_metadata) != 1 or resolved_features(json.loads(original_metadata[0]),
+                {name: row["version"] for name, row in operational["wrapper_3d_feature_union"].items()}) != actual_features:
+            raise ValueError("Original120 unique target resolved a different native feature union")
     momentum_paths = selected_momentum_paths()
+    allowed_momentum_changes = allowed_momentum_changes or {}
     for relative in momentum_paths:
-        if sources.read("sources/rapier3d/" + relative) != (base_source / "sources/rapier3d" / relative).read_bytes():
+        actual = sources.read("sources/rapier3d/" + relative)
+        if relative in allowed_momentum_changes:
+            if sha(actual) != allowed_momentum_changes[relative]:
+                raise ValueError("Explicitly reviewed momentum-boundary source differs: " + relative)
+        elif actual != (base_source / "sources/rapier3d/" / relative).read_bytes():
             raise ValueError("An unrelated momentum implementation changed in this collision composition: " + relative)
     transport = report.get("ccd_momentum_transport", False)
     applied_source = None
@@ -160,8 +184,11 @@ def review(label, path, expected_sha, base_source, work, output):
               "actual_source_inventory_sha256": inventory_sha, "verified_native_source_files": count,
               "original120_binary_sha256": build["binary"]["sha256"], "original120_raw_sha256": sha(raw),
               "original120_oracle_sha256": PROBE_SOURCE_SHA256, "actual_resolved_feature_union_equal_wrapper": True,
+              "original120_unique_explicit_target_verified": explicit_target_verified,
               "native_source_changes_from_base": source_delta(inventory, base_source),
-              "unchanged_selected_momentum_source_files": momentum_paths, "independent_transport_derivation": applied_source,
+              "unchanged_selected_momentum_source_files": [p for p in momentum_paths if p not in allowed_momentum_changes],
+              "explicitly_reviewed_momentum_boundary_sources": allowed_momentum_changes,
+              "independent_transport_derivation": applied_source,
               "positive_passed_checks": 114 - len(unexpected), "positive_required_checks": 114,
               "negative_control_passed_checks": 4, "negative_control_expected_failed_checks": 2,
               "unexpected_positive_failures": unexpected, "actual_application_qualified": False}

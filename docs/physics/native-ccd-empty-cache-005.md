@@ -1,7 +1,9 @@
 # Internal CCD empty-cache donor A
 
-Status: source-only experimental donor. No native compilation, numerical qualification,
-application acceptance or selected-backend change is claimed by this checkpoint.
+Status: **rejected for delivery by D057 after actual native qualification**. The
+donor compiles and preserves the original momentum population, but worsens one
+retained frame case. No wrapper build, application acceptance or selected-backend
+change is authorized. Source preparation below remains historical evidence.
 
 The authenticated D051 observer separates two faults. Wren yaw45 at240Hz repeatedly
 holds motion at a zero CCD fraction while reusing a one-manifold, zero-point cache.
@@ -44,3 +46,50 @@ freeze control with A, original momentum controls, per-case depth/time/contact
 progress and lifecycle preservation. B admission changes remain separately
 selectable. Actual Windows/Linux wrapper qualification follows only after native
 acceptance; the retained D047 cutter failures and global HOLD remain unchanged.
+
+## Native qualification and rejection
+
+Frozen campaign `d0421a51afb7d7bedddfdbc183b3591332073d36`, Actions run
+`48871406396`, supplies two independently authenticated A artifacts. Both contain
+all 1,039 actual native source identities, exactly the three reviewed donor file
+changes, retained executable bytes, immutable original momentum source, the
+explicit unique momentum target and matched resolved feature union. Both retain
+114 positive momentum checks plus four passing and two expected failing
+gyro-disabled checks. Their entire original120 raw logs equal their respective
+predecessors. These are native results; no new Godot wrapper was built.
+
+| Matched case | Predecessor | A result | Decision |
+| --- | ---: | ---: | --- |
+| D047 Wren yaw45/240 depth | 71.4103 mm | 2.38280 mm | Improved |
+| D047 same case peak H error | 0.0114165 | 0.00752745 | Improved, still adverse at the original 0.001 scale |
+| D047 frame2 Wren yaw15/240 depth | 70.2868 mm | 82.8373 mm | Regressed; reject |
+| D047 same frame peak H error | 0.00827712 | 0.01317425 | Regressed; reject |
+| Rejected79 Wren yaw45/240 held ticks | 237 | 0 | Causal freeze correction only |
+| Rejected79 same case peak H error | 0 | 0.271137 | Restored contact is not conservation closure |
+| Rejected79 frame2 peak H error | 0 | 10.20173 | Material adverse evidence retained |
+
+H error units are kg m²/s. Both changed cases in each comparison finish the full
+one-second interval with strictly increasing elapsed samples and zero measured
+linear momentum error. Each comparison changes only two of 750 complete records;
+all 375 masked controls preserve entire records. Both natural D047
+inactive-but-populated controls (Wren parallel60 at tick16 and parallel120 at
+tick32) preserve their complete records and same-phase contact/body states. No
+inactive populated manifold is reclassified as empty.
+
+The D047 advanced aggregate improves from 44 to 43 failed checks, while the frame
+aggregate remains at 57; these totals hide the named depth and angular regression.
+The original thresholds and adverse results remain authoritative. Rejected79+A
+is a diagnostic control, never the delivery baseline. No fixture-specific cache
+exception or threshold adjustment is proposed.
+
+The native cohorts explicitly enable CCD. Masked and free-flight preservation is
+not an executed fully CCD-disabled control. Existing actual application
+`engine_test.gd` exercises force, impulse, mass mutation and resting contact using
+ordinary default-disabled bodies (26/26 checks in D047), but its receipts do not
+log each body's CCD activation. No fully disabled A runtime claim is made.
+
+Independent compact and detailed evidence is retained in
+`docs/physics/evidence/momentum-completion-002/ccd-empty-cache-native-review/`,
+including selected complete before/after records, actual source and executable
+receipts, strict original120 classification and exact source replay. Artifact
+IDs are `16567138716` (D047+A) and `16568186899` (rejected79+A).

@@ -1,0 +1,84 @@
+--- a/src/dynamics/ccd/ccd_solver.rs
++++ b/src/dynamics/ccd/ccd_solver.rs
+@@ -1,5 +1,5 @@
+ use crate::alloc_prelude::*;
+-use crate::dynamics::{IntegrationParameters, IslandManager, RigidBodySet, SoftBodySet};
++use crate::dynamics::{IntegrationParameters, IslandManager, RigidBodyHandle, RigidBodySet, SoftBodySet};
+ use crate::geometry::{
+     BroadPhaseBvh, Collider, ColliderHandle, ColliderSet, CollisionEvent, NarrowPhase,
+ };
+@@ -31,6 +31,10 @@
+     /// the scene-change flag — re-scanning every collider each step dominated CCD on large scenes.
+     #[cfg_attr(feature = "serde-serialize", serde(skip))]
+     fixed_targets_cache: Option<FixedTargetsCache>,
++    /// Actual internal truncations in the current solve only. Never serialized:
++    /// the pipeline consumes these generation-bearing handles before advancement.
++    #[cfg_attr(feature = "serde-serialize", serde(skip))]
++    motion_clamped_bodies: Vec<RigidBodyHandle>,
+ }
+ 
+ /// The AABB loosening the cached fixed-target list was built with, paired with the list
+@@ -48,6 +52,11 @@
+     /// it is called for you. If not, it must be called manually.
+     pub fn invalidate_fixed_targets_cache(&mut self) {
+         self.fixed_targets_cache = None;
++    }
++
++    /// Consume internal-clamp events exactly once, before the next contact update.
++    pub(crate) fn take_motion_clamped_bodies(&mut self) -> Vec<RigidBodyHandle> {
++        core::mem::take(&mut self.motion_clamped_bodies)
+     }
+ 
+     /// Updates the set of bodies that needs CCD to be resolved.
+@@ -189,6 +198,7 @@
+         hooks: &dyn PhysicsHooks,
+         events: &dyn EventHandler,
+     ) {
++        self.motion_clamped_bodies.clear();
+         let dt = params.dt;
+         let linear_slop = params.allowed_linear_error();
+ 
+@@ -249,7 +259,7 @@
+             });
+             all_results.extend(results);
+         }
+-        Self::apply_clamps(bodies, &all_results);
++        Self::apply_clamps(bodies, &all_results, &mut self.motion_clamped_bodies);
+ 
+         // Pass 2: bullets vs everything except other bullets. Targets read the (already
+         // clamped) `next_position` from pass 1 (deferred bullet stage).
+@@ -281,7 +291,7 @@
+                     )
+                 })
+             };
+-            Self::apply_clamps(bodies, &bullet_results);
++            Self::apply_clamps(bodies, &bullet_results, &mut self.motion_clamped_bodies);
+             all_results.extend(bullet_results);
+         }
+ 
+@@ -350,7 +360,11 @@
+ 
+     /// Clamps each impacted body's `next_position` to the interpolated pose at its impact
+     /// fraction. Preserve retained world spin across this internal inertia-frame change.
+-    fn apply_clamps(bodies: &mut RigidBodySet, results: &[BodyContinuousResult]) {
++    fn apply_clamps(
++        bodies: &mut RigidBodySet,
++        results: &[BodyContinuousResult],
++        motion_clamped_bodies: &mut Vec<RigidBodyHandle>,
++    ) {
+         for result in results {
+             if result.fraction < 1.0 {
+                 let rb = bodies.index_mut_internal(result.handle);
+@@ -360,6 +374,12 @@
+                     rb.mprops.local_mprops.local_com,
+                 );
+                 let clamped_pose = sweep.transform_at(result.fraction);
++                // Compare against the unconstrained prediction, not the current
++                // pose: a zero-fraction hold can leave the current pose unchanged
++                // while invalidating an earlier empty-contact prediction.
++                if rb.is_dynamic() && clamped_pose != rb.pos.next_position {
++                    motion_clamped_bodies.push(result.handle);
++                }
+                 #[cfg(feature = "dim3")]
+                 if let Some(mut state) = rb.angular_momentum {
+                     // Internal post-solve CCD truncation changes the inertia
