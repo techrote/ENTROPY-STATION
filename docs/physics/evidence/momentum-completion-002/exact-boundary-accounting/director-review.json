@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "EXACT_UNCHANGED_STATE_VECTOR_ACCOUNTING",
+  "scope": "Causal component accounting only; no acceptance oracle, fixture, state or native code changed",
+  "complete_receipt_sha256": "9b2d48d13547a382facf3032a68cfc52511a99a30da663075aec8db27f72fa73",
+  "cases": [
+    {
+      "case": "utility_60hz_head_on",
+      "exact_original_Godot_vector_match": true,
+      "actual_original_Godot_H_norm": 0.0001220703125,
+      "H_norms_in_stage_order": {
+        "retained_private_world_spin_and_compensated_COM_P": 2.737433606236171e-05,
+        "public_omega_native_f32_axes_f64_arithmetic": 5.118694652942639e-05,
+        "public_velocity_and_native_mass_at_private_COM": 5.118694652942639e-05,
+        "public_pose_COM_original_native_physical_oracle": 5.118694652942639e-05,
+        "unit_rigid_native_quaternion_reference": 8.93477331137173e-05,
+        "unit_rigid_published_Godot_quaternion": 8.934773383320114e-05,
+        "actual_Godot_Basis_columns_native_parameters_f64": 4.355667536272217e-05,
+        "actual_Godot_Basis_columns_requested_parameters_f64": 3.193350385357457e-06,
+        "original_actual_Godot_f32_expression": 0.0001220703125
+      }
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "exact_original_Godot_vector_match": true,
+      "actual_original_Godot_H_norm": 0.000244140625,
+      "H_norms_in_stage_order": {
+        "retained_private_world_spin_and_compensated_COM_P": 4.671139222547692e-06,
+        "public_omega_native_f32_axes_f64_arithmetic": 3.4632493562238324e-05,
+        "public_velocity_and_native_mass_at_private_COM": 3.4632493562238324e-05,
+        "public_pose_COM_original_native_physical_oracle": 3.4632493562238324e-05,
+        "unit_rigid_native_quaternion_reference": 6.782472310579422e-05,
+        "unit_rigid_published_Godot_quaternion": 4.6171999890599045e-05,
+        "actual_Godot_Basis_columns_native_parameters_f64": 5.3609652599655e-05,
+        "actual_Godot_Basis_columns_requested_parameters_f64": 9.567150503533065e-05,
+        "original_actual_Godot_f32_expression": 0.000244140625
+      }
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "exact_original_Godot_vector_match": true,
+      "actual_original_Godot_H_norm": 0.00124637316912413,
+      "H_norms_in_stage_order": {
+        "retained_private_world_spin_and_compensated_COM_P": 0.00017993793741793968,
+        "public_omega_native_f32_axes_f64_arithmetic": 0.00030581067753184687,
+        "public_velocity_and_native_mass_at_private_COM": 0.00030581067753184687,
+        "public_pose_COM_original_native_physical_oracle": 0.0003053792704250734,
+        "unit_rigid_native_quaternion_reference": 0.0006678643100596685,
+        "unit_rigid_published_Godot_quaternion": 0.0005216653690281756,
+        "actual_Godot_Basis_columns_native_parameters_f64": 0.000531710956758654,
+        "actual_Godot_Basis_columns_requested_parameters_f64": 0.0005318427530967883,
+        "original_actual_Godot_f32_expression": 0.0012463731601966637
+      }
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "exact_original_Godot_vector_match": true,
+      "actual_original_Godot_H_norm": 0.00147118780296296,
+      "H_norms_in_stage_order": {
+        "retained_private_world_spin_and_compensated_COM_P": 0.00028757742781757804,
+        "public_omega_native_f32_axes_f64_arithmetic": 0.00044000303118290013,
+        "public_velocity_and_native_mass_at_private_COM": 0.00044000303118290013,
+        "public_pose_COM_original_native_physical_oracle": 0.0004400028676362425,
+        "unit_rigid_native_quaternion_reference": 0.0013196219118385903,
+        "unit_rigid_published_Godot_quaternion": 0.0012967718293779077,
+        "actual_Godot_Basis_columns_native_parameters_f64": 0.0012337425142997602,
+        "actual_Godot_Basis_columns_requested_parameters_f64": 0.0012337423464209398,
+        "original_actual_Godot_f32_expression": 0.0014711878409660584
+      }
+    }
+  ],
+  "limitations": [
+    "Stage contributions are signed vectors. Norm differences are not additive error budgets.",
+    "The unit-rigid reference is supplemental and cannot replace the original native f32-axis or Godot expression gates.",
+    "Only the unchanged four final states are decomposed. No future trajectory or new physical candidate is inferred.",
+    "CCD transport has zero original D021 trajectory changes; its separately qualified continuation benefit does not close these failures."
+  ],
+  "physical_global_selection": false
+}

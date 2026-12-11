@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "status": "EXACT_UNCHANGED_STATE_VECTOR_ACCOUNTING",
+  "scope": "Causal component accounting only; no acceptance oracle, fixture, state or native code changed",
+  "observer_raw_sha256": "babd921cb8ba43d8d13411ad405a6fbec984867985e0d0b383dabaf8c6103650",
+  "application_report_sha256": "3787e5e07a10b3b217a8e2419a8fa4f6bf30f3a8891b18560268a766228f2bfb",
+  "fixture_sha256": "4f98ac73281e87aeb2c2bf6f43972bd146d8507d4ca3c40e9d5bc6a0f8a483cd",
+  "python_tool_sha256": "67b1694fdc77e01c1be9ba74ce8f241e92c4ab5c1e7df75f38d3ecf3c273035b",
+  "godot_tool_sha256": "3431b479a46f26909181ab2940aaa6f085489752f5ebb66205870ded629f3171",
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "command": [
+    "/workspace/scratch/9e5d3d50aae9/collision-wrapper-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/es-momentum-accounting-005-final",
+    "--script",
+    "res://account_momentum_boundary_005.gd",
+    "--",
+    "/tmp/es-momentum-accounting-005-final/input.json",
+    "/tmp/es-momentum-accounting-005-final/result.json"
+  ],
+  "cases": [
+    {
+      "case": "utility_60hz_head_on",
+      "profile": "utility-broadside-60",
+      "original_H_bound": 0.001,
+      "actual_original_H_f32_bits_equal": true,
+      "same_final_simulation_phase": true,
+      "actual_original_Godot_H_norm": 0.0001220703125,
+      "stages": [
+        {
+          "stage": "retained_private_world_spin_and_compensated_COM_P",
+          "H": [
+            -2.737433606236171e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 2.737433606236171e-05,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "public_omega_native_f32_axes_f64_arithmetic",
+          "H": [
+            -5.118694652942639e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 5.118694652942639e-05,
+          "delta_from_previous": [
+            -2.381261046706468e-05,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 2.381261046706468e-05
+        },
+        {
+          "stage": "public_velocity_and_native_mass_at_private_COM",
+          "H": [
+            -5.118694652942639e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 5.118694652942639e-05,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "public_pose_COM_original_native_physical_oracle",
+          "H": [
+            -5.118694652942639e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 5.118694652942639e-05,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "unit_rigid_native_quaternion_reference",
+          "H": [
+            8.93477331137173e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 8.93477331137173e-05,
+          "delta_from_previous": [
+            0.00014053467964314368,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.00014053467964314368
+        },
+        {
+          "stage": "unit_rigid_published_Godot_quaternion",
+          "H": [
+            8.934773383320114e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 8.934773383320114e-05,
+          "delta_from_previous": [
+            7.194838393684636e-13,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 7.194838393684636e-13
+        },
+        {
+          "stage": "actual_Godot_Basis_columns_native_parameters_f64",
+          "H": [
+            4.355667536272217e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 4.355667536272217e-05,
+          "delta_from_previous": [
+            -4.579105847047897e-05,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 4.579105847047897e-05
+        },
+        {
+          "stage": "actual_Godot_Basis_columns_requested_parameters_f64",
+          "H": [
+            -3.193350385357457e-06,
+            0.0,
+            0.0
+          ],
+          "H_norm": 3.193350385357457e-06,
+          "delta_from_previous": [
+            -4.6750025748079624e-05,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 4.6750025748079624e-05
+        },
+        {
+          "stage": "original_actual_Godot_f32_expression",
+          "H": [
+            0.0001220703125,
+            0.0,
+            0.0
+          ],
+          "H_norm": 0.0001220703125,
+          "delta_from_previous": [
+            0.00012526366288535747,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.00012526366288535747
+        }
+      ],
+      "vector_accounting_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_original_oracle_reconstruction_error": 2.223958864289166e-14,
+      "native_effective_side_branch": {
+        "f64_multiply_of_actual_effective_I": [
+          -9.100888564717025e-05,
+          0.0,
+          0.0
+        ],
+        "original_native_f32_effective_oracle": [
+          -0.0001220703125,
+          0.0,
+          0.0
+        ],
+        "original_native_effective_H_norm": 0.0001220703125
+      },
+      "actual_native_parameters_Godot_f32_diagnostic_H": [
+        0.0001220703125,
+        0.0,
+        0.0
+      ],
+      "native_mass": 2400.0,
+      "requested_mass": 2400.0,
+      "native_inertia": [
+        6632.0,
+        8424.0,
+        3391.99951171875
+      ],
+      "requested_inertia": [
+        6632.0,
+        8424.0,
+        3391.99975585938
+      ]
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "profile": "utility-broadside-120",
+      "original_H_bound": 0.001,
+      "actual_original_H_f32_bits_equal": true,
+      "same_final_simulation_phase": true,
+      "actual_original_Godot_H_norm": 0.000244140625,
+      "stages": [
+        {
+          "stage": "retained_private_world_spin_and_compensated_COM_P",
+          "H": [
+            -4.671139222547692e-06,
+            0.0,
+            0.0
+          ],
+          "H_norm": 4.671139222547692e-06,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "public_omega_native_f32_axes_f64_arithmetic",
+          "H": [
+            -3.4632493562238324e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 3.4632493562238324e-05,
+          "delta_from_previous": [
+            -2.9961354339690632e-05,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 2.9961354339690632e-05
+        },
+        {
+          "stage": "public_velocity_and_native_mass_at_private_COM",
+          "H": [
+            -3.4632493562238324e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 3.4632493562238324e-05,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "public_pose_COM_original_native_physical_oracle",
+          "H": [
+            -3.4632493562238324e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 3.4632493562238324e-05,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "unit_rigid_native_quaternion_reference",
+          "H": [
+            -6.782472310579422e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 6.782472310579422e-05,
+          "delta_from_previous": [
+            -3.319222954355589e-05,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 3.319222954355589e-05
+        },
+        {
+          "stage": "unit_rigid_published_Godot_quaternion",
+          "H": [
+            -4.6171999890599045e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 4.6171999890599045e-05,
+          "delta_from_previous": [
+            2.165272321519517e-05,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 2.165272321519517e-05
+        },
+        {
+          "stage": "actual_Godot_Basis_columns_native_parameters_f64",
+          "H": [
+            -5.3609652599655e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 5.3609652599655e-05,
+          "delta_from_previous": [
+            -7.437652709055956e-06,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 7.437652709055956e-06
+        },
+        {
+          "stage": "actual_Godot_Basis_columns_requested_parameters_f64",
+          "H": [
+            -9.567150503533065e-05,
+            0.0,
+            0.0
+          ],
+          "H_norm": 9.567150503533065e-05,
+          "delta_from_previous": [
+            -4.206185243567565e-05,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 4.206185243567565e-05
+        },
+        {
+          "stage": "original_actual_Godot_f32_expression",
+          "H": [
+            -0.000244140625,
+            0.0,
+            0.0
+          ],
+          "H_norm": 0.000244140625,
+          "delta_from_previous": [
+            -0.00014846911996466936,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.00014846911996466936
+        }
+      ],
+      "vector_accounting_residual": [
+        2.710505431213761e-20,
+        0.0,
+        0.0
+      ],
+      "native_original_oracle_reconstruction_error": 4.0395204542464924e-15,
+      "native_effective_side_branch": {
+        "f64_multiply_of_actual_effective_I": [
+          3.61710881406907e-05,
+          0.0,
+          0.0
+        ],
+        "original_native_f32_effective_oracle": [
+          6.103515625e-05,
+          0.0,
+          0.0
+        ],
+        "original_native_effective_H_norm": 6.103515625e-05
+      },
+      "actual_native_parameters_Godot_f32_diagnostic_H": [
+        -0.00018310546875,
+        0.0,
+        0.0
+      ],
+      "native_mass": 2400.0,
+      "requested_mass": 2400.0,
+      "native_inertia": [
+        6632.0,
+        8424.0,
+        3391.99951171875
+      ],
+      "requested_inertia": [
+        6632.0,
+        8424.0,
+        3391.99975585938
+      ]
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "profile": "cutter-broadside-60",
+      "original_H_bound": 0.001,
+      "actual_original_H_f32_bits_equal": true,
+      "same_final_simulation_phase": true,
+      "actual_original_Godot_H_norm": 0.00124637316912413,
+      "stages": [
+        {
+          "stage": "retained_private_world_spin_and_compensated_COM_P",
+          "H": [
+            -0.00017113442701153494,
+            3.460382537356921e-05,
+            -4.351142933955998e-05
+          ],
+          "H_norm": 0.00017993793741793968,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "public_omega_native_f32_axes_f64_arithmetic",
+          "H": [
+            -0.0001993376389374051,
+            -0.00021774176378697163,
+            -7.983232740116364e-05
+          ],
+          "H_norm": 0.00030581067753184687,
+          "delta_from_previous": [
+            -2.8203211925870164e-05,
+            -0.00025234558916054084,
+            -3.632089806160366e-05
+          ],
+          "delta_norm": 0.0002565013161130317
+        },
+        {
+          "stage": "public_velocity_and_native_mass_at_private_COM",
+          "H": [
+            -0.0001993376389374051,
+            -0.00021774176378697163,
+            -7.983232740116364e-05
+          ],
+          "H_norm": 0.00030581067753184687,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "public_pose_COM_original_native_physical_oracle",
+          "H": [
+            -0.0001993374979826698,
+            -0.00021763839007027386,
+            -7.845120694405239e-05
+          ],
+          "H_norm": 0.0003053792704250734,
+          "delta_from_previous": [
+            1.4095473529693314e-10,
+            1.033737166977744e-07,
+            1.3811204571112512e-06
+          ],
+          "delta_norm": 1.3849837046779072e-06
+        },
+        {
+          "stage": "unit_rigid_native_quaternion_reference",
+          "H": [
+            -0.00016474926856429456,
+            -0.0006456372412073641,
+            4.5309689086892035e-05
+          ],
+          "H_norm": 0.0006678643100596685,
+          "delta_from_previous": [
+            3.458822941837525e-05,
+            -0.00042799885113709024,
+            0.00012376089603094442
+          ],
+          "delta_norm": 0.0004468737199426137
+        },
+        {
+          "stage": "unit_rigid_published_Godot_quaternion",
+          "H": [
+            7.318280996588405e-05,
+            -0.000514419334679328,
+            4.638730081474307e-05
+          ],
+          "H_norm": 0.0005216653690281756,
+          "delta_from_previous": [
+            0.00023793207853017861,
+            0.0001312179065280361,
+            1.0776117278510355e-06
+          ],
+          "delta_norm": 0.00027171855702974633
+        },
+        {
+          "stage": "actual_Godot_Basis_columns_native_parameters_f64",
+          "H": [
+            0.00014528031688516158,
+            -0.0005111195346514386,
+            -1.915704467414514e-05
+          ],
+          "H_norm": 0.000531710956758654,
+          "delta_from_previous": [
+            7.209750691927752e-05,
+            3.2998000278894324e-06,
+            -6.554434548888821e-05
+          ],
+          "delta_norm": 9.749359163435343e-05
+        },
+        {
+          "stage": "actual_Godot_Basis_columns_requested_parameters_f64",
+          "H": [
+            0.00014528031825987225,
+            -0.0005112268598725933,
+            -1.9935919659985757e-05
+          ],
+          "H_norm": 0.0005318427530967883,
+          "delta_from_previous": [
+            1.3747106751560434e-12,
+            -1.0732522115475263e-07,
+            -7.788749858406163e-07
+          ],
+          "delta_norm": 7.862346638669823e-07
+        },
+        {
+          "stage": "original_actual_Godot_f32_expression",
+          "H": [
+            0.000244140625,
+            -0.001220703125,
+            -6.103515625e-05
+          ],
+          "H_norm": 0.0012463731601966637,
+          "delta_from_previous": [
+            9.886030674012775e-05,
+            -0.0007094762651274067,
+            -4.109923659001424e-05
+          ],
+          "delta_norm": 0.0007175089395095843
+        }
+      ],
+      "vector_accounting_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_original_oracle_reconstruction_error": 8.854418848620631e-13,
+      "native_effective_side_branch": {
+        "f64_multiply_of_actual_effective_I": [
+          -0.00037899076752350574,
+          -0.00026642981132019017,
+          -0.00010695892899370563
+        ],
+        "original_native_f32_effective_oracle": [
+          -0.00024413767342761766,
+          8.555525297859745e-05,
+          -0.00013482092685812574
+        ],
+        "original_native_effective_H_norm": 0.0002917183352912891
+      },
+      "actual_native_parameters_Godot_f32_diagnostic_H": [
+        0.000244140625,
+        -0.001220703125,
+        -6.103515625e-05
+      ],
+      "native_mass": 1900.0001220703125,
+      "requested_mass": 1900.0,
+      "native_inertia": [
+        11577.3330078125,
+        12084.0,
+        1317.333251953125
+      ],
+      "requested_inertia": [
+        11577.3330078125,
+        12084.0,
+        1317.33325195312
+      ]
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "profile": "cutter-broadside-120",
+      "original_H_bound": 0.001,
+      "actual_original_H_f32_bits_equal": true,
+      "same_final_simulation_phase": true,
+      "actual_original_Godot_H_norm": 0.00147118780296296,
+      "stages": [
+        {
+          "stage": "retained_private_world_spin_and_compensated_COM_P",
+          "H": [
+            -2.6344290456799397e-05,
+            0.0002850909369902059,
+            2.7016902053131776e-05
+          ],
+          "H_norm": 0.00028757742781757804,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "public_omega_native_f32_axes_f64_arithmetic",
+          "H": [
+            -0.0001349817766151135,
+            0.0004185863805962857,
+            -1.2962615911507169e-05
+          ],
+          "H_norm": 0.00044000303118290013,
+          "delta_from_previous": [
+            -0.0001086374861583141,
+            0.0001334954436060798,
+            -3.9979517964638944e-05
+          ],
+          "delta_norm": 0.00017669606311139703
+        },
+        {
+          "stage": "public_velocity_and_native_mass_at_private_COM",
+          "H": [
+            -0.0001349817766151135,
+            0.0004185863805962857,
+            -1.2962615911507169e-05
+          ],
+          "H_norm": 0.00044000303118290013,
+          "delta_from_previous": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_norm": 0.0
+        },
+        {
+          "stage": "public_pose_COM_original_native_physical_oracle",
+          "H": [
+            -0.0001349817766151314,
+            0.0004185862110019324,
+            -1.29625409926175e-05
+          ],
+          "H_norm": 0.0004400028676362425,
+          "delta_from_previous": [
+            -1.7889335846010823e-17,
+            -1.6959435331781458e-10,
+            7.491888966842941e-11
+          ],
+          "delta_norm": 1.8540519061352716e-10
+        },
+        {
+          "stage": "unit_rigid_native_quaternion_reference",
+          "H": [
+            -8.857282540605814e-05,
+            0.0012992705266909278,
+            -0.00021319695888169553
+          ],
+          "H_norm": 0.0013196219118385903,
+          "delta_from_previous": [
+            4.640895120907325e-05,
+            0.0008806843156889954,
+            -0.00020023441788907803
+          ],
+          "delta_norm": 0.0009043519650889792
+        },
+        {
+          "stage": "unit_rigid_published_Godot_quaternion",
+          "H": [
+            -8.857276552692957e-05,
+            0.0012765592721037345,
+            -0.00021016295458767308
+          ],
+          "H_norm": 0.0012967718293779077,
+          "delta_from_previous": [
+            5.987912856525446e-11,
+            -2.2711254587193253e-05,
+            3.034004294022452e-06
+          ],
+          "delta_norm": 2.291301523117459e-05
+        },
+        {
+          "stage": "actual_Godot_Basis_columns_native_parameters_f64",
+          "H": [
+            -0.00015009225120348355,
+            0.0012177209598333528,
+            -0.0001294162729408581
+          ],
+          "H_norm": 0.0012337425142997602,
+          "delta_from_previous": [
+            -6.151948567655398e-05,
+            -5.883831227038172e-05,
+            8.074668164681498e-05
+          ],
+          "delta_norm": 0.00011733124351896544
+        },
+        {
+          "stage": "actual_Godot_Basis_columns_requested_parameters_f64",
+          "H": [
+            -0.00015009224966810712,
+            0.0012177208026875426,
+            -0.0001294161529478443
+          ],
+          "H_norm": 0.0012337423464209398,
+          "delta_from_previous": [
+            1.5353764266923253e-12,
+            -1.5714581025338958e-10,
+            1.199930137890659e-10
+          ],
+          "delta_norm": 1.9772578592371033e-10
+        },
+        {
+          "stage": "original_actual_Godot_f32_expression",
+          "H": [
+            6.103515625e-05,
+            0.00146484375,
+            -0.0001220703125
+          ],
+          "H_norm": 0.0014711878409660584,
+          "delta_from_previous": [
+            0.00021112740591810712,
+            0.00024712294731245744,
+            7.345840447844313e-06
+          ],
+          "delta_norm": 0.0003251130480155941
+        }
+      ],
+      "vector_accounting_residual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_original_oracle_reconstruction_error": 6.603761258773737e-13,
+      "native_effective_side_branch": {
+        "f64_multiply_of_actual_effective_I": [
+          -0.0001028751767080581,
+          0.0005266406480798859,
+          -1.272805279486965e-05
+        ],
+        "original_native_f32_effective_oracle": [
+          -0.00012207031250001873,
+          0.0007369588867944211,
+          2.442246359632373e-05
+        ],
+        "original_native_effective_H_norm": 0.0007473995039133713
+      },
+      "actual_native_parameters_Godot_f32_diagnostic_H": [
+        6.103515625e-05,
+        0.00146484375,
+        -0.0001220703125
+      ],
+      "native_mass": 1900.0001220703125,
+      "requested_mass": 1900.0,
+      "native_inertia": [
+        11577.3330078125,
+        12084.0,
+        1317.333251953125
+      ],
+      "requested_inertia": [
+        11577.3330078125,
+        12084.0,
+        1317.33325195312
+      ]
+    }
+  ],
+  "physical_global_selection": false,
+  "limitations": [
+    "Stage contributions are signed vectors. Norm differences are not additive error budgets.",
+    "The unit-rigid reference is supplemental and cannot replace the original native f32-axis or Godot expression gates.",
+    "Only the unchanged four final states are decomposed. No future trajectory or new physical candidate is inferred.",
+    "CCD transport has zero original D021 trajectory changes; its separately qualified continuation benefit does not close these failures."
+  ]
+}

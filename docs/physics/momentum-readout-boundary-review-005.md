@@ -61,3 +61,46 @@ then pass the original actual148 support, native120 and full3737 populations.
 No original fixture, tolerance, trajectory or native physics source changed in
 this checkpoint. A stable supplemental calculation can explain the failure;
 it cannot relabel the original gate as passing.
+
+## Exact component accounting
+
+`account_momentum_boundary_005.py` now decomposes the four unchanged final
+states into signed vector contributions. An actual Godot4.7.2 math-only process
+again reproduces all four original application H vectors bit for bit. The
+retained native spin, compensated COM and momentum are read from the previously
+qualified observation-only replay. The two bodies use the same final phase and
+world origin throughout.
+
+| Calculation on unchanged cutter state | 60Hz H norm | 120Hz H norm |
+| --- | ---: | ---: |
+| Private retained spin plus compensated orbital H | 0.000179937937 | 0.000287577428 |
+| Original native physical oracle: public state, native f32 axes, f64 sum | 0.000305379270 | 0.000440002868 |
+| Supplemental rigid unit-quaternion frame, actual native mass/inertia | 0.000667864310 | 0.001319621912 |
+| Unit frame from the actual published Godot quaternion | 0.000521665369 | 0.001296771829 |
+| Actual Godot Basis columns with native parameters, f64 arithmetic | 0.000531710957 | 0.001233742514 |
+| Same Basis with original requested parameters, f64 arithmetic | 0.000531842753 | 0.001233742346 |
+| **Original actual Godot f32 gate** | **0.001246373169** | **0.001471187803** |
+
+These scalar norms are not additive. The complete receipt retains each H vector,
+each signed difference and a closed vector-accounting identity. At these final
+samples, publishing linear momentum contributes zero vector difference; COM
+publication contributes about1.38e-6 at60Hz and1.85e-10 at120Hz. Requested versus
+actual native mass/inertia contributes about7.86e-7 and1.98e-10, respectively.
+Those small contributions do not explain either failure.
+
+At60Hz, the original f32 expression adds a vector difference of norm0.000717509
+to the same requested-parameter/Basis calculation performed in f64, taking its
+result across the bound. At120Hz, the independent rigid unit-frame calculation
+is already above the bound before Godot publication or the final f32 sum. Thus
+the120Hz failure cannot be dismissed as display rounding. Changing how the
+oracle adds its terms would also not be an acceptable correction at60Hz.
+
+The separate unit-frame and coherent-inverse native experiments were rejected
+because each introduces an original gyro-enabled control failure. Their
+supplemental physical improvements do not override those adverse results. The
+accepted native CCD spin-transport donor fixes a different internal pose-clamp
+discontinuity and leaves the entire D021 original20/2640 raw log unchanged.
+
+Full accounting evidence and exact tool/engine/input identities are in
+`evidence/momentum-completion-002/exact-boundary-accounting/`. No native source,
+trajectory, original fixture or acceptance threshold changed during this review.
