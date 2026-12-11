@@ -454,6 +454,7 @@ func _run() -> void:
 	await _contact_free_exchange(false)
 	await _contact_free_exchange(true)
 	await _free_rotation_controls()
+	await _fixed_duration_sweep()
 	_check(get_node_count() == before, "both creation orders retire all bodies")
 	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors_support_exchange_experiment",
 		"checks": checks, "failures": failures, "retained_failures": retained_failures,
@@ -568,3 +569,103 @@ func _case(actor_first: bool) -> void:
 	for body: Node in [suit2, suit3, pad2, pad3]:
 		body.queue_free()
 	await _step(3)
+
+func _sweep_case(tick_rate: int, contact_enabled: bool, impulses: bool) -> Dictionary:
+	var origin := Vector3.ZERO
+	var a2: RigidBody2D = _cargo2(origin + Vector3(0.0, 1.405, 0.0))
+	var a3: RigidBody3D = _cargo3(origin + Vector3(0.0, 1.405, 0.0))
+	var b2: RigidBody2D = _cargo2(origin)
+	var b3: RigidBody3D = _cargo3(origin)
+	var capsule2 := CapsuleShape2D.new()
+	capsule2.radius = 0.32 * 64.0
+	capsule2.height = 1.8 * 64.0
+	a2.get_child(0).shape = capsule2
+	var capsule3 := CapsuleShape3D.new()
+	capsule3.radius = 0.32
+	capsule3.height = 1.8
+	a3.get_child(0).shape = capsule3
+	var pad2 := RectangleShape2D.new()
+	pad2.size = Vector2(20.0, 1.0) * 64.0
+	b2.get_child(0).shape = pad2
+	var pad3 := BoxShape3D.new()
+	pad3.size = Vector3(20.0, 1.0, 4.0)
+	b3.get_child(0).shape = pad3
+	a2.inertia = 30.4133333333333 * 64.0 * 64.0
+	a3.inertia = Vector3(29.56, 5.12, 29.56)
+	b2.mass = 1000.0
+	b3.mass = 1000.0
+	b2.inertia = b2.mass * 401.0 / 12.0 * 64.0 * 64.0
+	b3.inertia = Vector3(17.0, 416.0, 401.0) * b3.mass / 12.0
+	for body: Node in [a2, a3, b2, b3]:
+		body.set("collision_layer", 1 if contact_enabled else 0)
+		body.set("collision_mask", 1 if contact_enabled else 0)
+		body.set("can_sleep", false)
+		body.set("contact_monitor", true)
+		body.set("max_contacts_reported", 8)
+		var material := PhysicsMaterial.new()
+		material.friction = 0.0
+		material.bounce = 0.0
+		body.set("physics_material_override", material)
+	var drive = preload("res://tests/physical/actors_exchange_sweep_driver.gd").new()
+	drive.actor_2d = a2
+	drive.actor_3d = a3
+	drive.support_2d = b2
+	drive.support_3d = b3
+	drive.origin_m = origin
+	drive.target_ticks = 2 * tick_rate
+	drive.warmup_ticks = int(tick_rate / 5.0)
+	drive.flush_ticks = int(tick_rate / 10.0)
+	drive.impulse_mode = impulses
+	drive.force_n = Vector3(400.0, -1400.0, 0.0)
+	drive.torque_nm = Vector3.ZERO
+	drive.sampler = Callable(self, "_measure_pair").bind(a2, b2, a3, b3, origin)
+	world.add_child(drive)
+	var deadline: int = Engine.get_physics_frames() + 10 * tick_rate
+	while not drive.done and Engine.get_physics_frames() < deadline:
+		await process_frame
+	var label: String = ("impulse_" if impulses else "force_") + str(tick_rate) + "hz_contact_" + ("on" if contact_enabled else "off")
+	_check(drive.done and drive.applied_ticks == 2 * tick_rate and absf(drive.applied_seconds - 2.0) < 0.000001 and drive.loaded_tick - drive.force_started_tick == 2 * tick_rate, label + " equal two-second physical force window")
+	_check(drive.done and drive.flushed_tick - drive.loaded_tick == int(tick_rate / 10.0), label + " equal 0.1-second no-force flush")
+	_check(drive.native_state_failures == 0, label + " native states available throughout")
+	if contact_enabled:
+		_check(drive.maximum_contacts[0] > 0 and drive.maximum_contacts[1] > 0, label + " both backends actually solve contacts")
+	else:
+		_check(drive.maximum_contacts == [0, 0], label + " contact-disabled control has no reported contacts")
+	var loaded: Dictionary = drive.loaded.duplicate(true)
+	var flushed: Dictionary = drive.flushed.duplicate(true)
+	if drive.done:
+		var angular_limit: float = 2.0 if contact_enabled else 0.05
+		_check(loaded.linear_momentum_kg_m_s[0] < 0.05 and loaded.linear_momentum_kg_m_s[1] < 0.05, label + " loaded linear closure within unchanged 0.05 Ns")
+		_check(loaded.angular_momentum_kg_m2_s[0] < angular_limit and loaded.angular_momentum_kg_m2_s[1] < angular_limit, label + " loaded angular closure within unchanged limit")
+		_check(flushed.linear_momentum_kg_m_s[0] < 0.05 and flushed.linear_momentum_kg_m_s[1] < 0.05, label + " flushed linear closure within unchanged 0.05 Ns")
+		_check(flushed.angular_momentum_kg_m2_s[0] < angular_limit and flushed.angular_momentum_kg_m2_s[1] < angular_limit, label + " flushed angular closure within unchanged limit")
+	if impulses:
+		_check(drive.maximum_immediate_pair_error[0] < 0.05 and drive.maximum_immediate_pair_error[1] < 0.05, label + " native immediate impulse-pair linear closure within 0.05 Ns")
+		_check(drive.maximum_immediate_pair_error[2] < 0.05 and drive.maximum_immediate_pair_error[3] < 0.05, label + " native immediate impulse-pair angular closure within 0.05 kg m2/s")
+	var result: Dictionary = {"label": label, "tick_rate_hz": tick_rate, "contacts_enabled": contact_enabled, "publication": "impulse" if impulses else "force",
+		"actor_callbacks_present": false, "origin_m": Actor3._array(origin), "force_n": Actor3._array(drive.force_n), "own_torque_nm": Actor3._array(drive.torque_nm),
+		"applied_ticks": drive.applied_ticks, "applied_seconds": drive.applied_seconds,
+		"flush_ticks": drive.flushed_tick - drive.loaded_tick, "initial": drive.initial.duplicate(true), "loaded": loaded, "flushed": flushed,
+		"maximum_reported_contacts": drive.maximum_contacts.duplicate(), "native_state_failures": drive.native_state_failures,
+		"maximum_immediate_pair_error_p2_p3_h2_h3": drive.maximum_immediate_pair_error.duplicate()}
+	for body: Node in [drive, a2, a3, b2, b3]:
+		body.queue_free()
+	await _step(3)
+	return result
+
+func _fixed_duration_sweep() -> void:
+	var saved_rate: int = Engine.physics_ticks_per_second
+	var observations: Array[Dictionary] = []
+	for tick_rate: int in [30, 60, 120]:
+		Engine.physics_ticks_per_second = tick_rate
+		await _step(2)
+		for contact_enabled: bool in [false, true]:
+			observations.append(await _sweep_case(tick_rate, contact_enabled, false))
+	Engine.physics_ticks_per_second = 60
+	await _step(2)
+	for contact_enabled: bool in [false, true]:
+		observations.append(await _sweep_case(60, contact_enabled, true))
+	Engine.physics_ticks_per_second = saved_rate
+	await _step(2)
+	metrics.equal_duration_contact_sweep = observations
+
