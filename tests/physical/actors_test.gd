@@ -228,6 +228,8 @@ func _occupancy_restore_and_clearance() -> void:
 		seat.set_physics_authority(true)
 		_check(seat.freeze and not seat.visible and seat.collision_layer == 0 and seat.collision_mask == 0, "domain reactivation preserves seated exclusion " + seat.entity_id)
 		var snapshot: Dictionary = seat.snapshot()
+		var json_record: Dictionary = JSON.parse_string(JSON.stringify(snapshot))
+		_check(seat.import_snapshot(json_record), "actor JSON snapshot roundtrip preserves schema and generation " + seat.entity_id)
 		_check(seat.import_snapshot(snapshot) and seat.freeze and not seat.visible and seat.collision_layer == 0, "full seated snapshot restoration preserves exclusion " + seat.entity_id)
 		_check(not seat.attach_tether(hatch2 if seat == seat2 else hatch3), "seated astronaut cannot create an independent tether " + seat.entity_id)
 		var before: Dictionary = seat.export_physical_state()
@@ -244,6 +246,102 @@ func _occupancy_restore_and_clearance() -> void:
 		seat.set_physics_authority(true)
 		_check(not seat.freeze and seat.visible and seat.collision_layer == 2, "unseated reactivation restores participation " + seat.entity_id)
 		seat.queue_free()
+	await process_frame
+
+func _adversarial_traversal() -> void:
+	_floor2(Vector3(-80.0, -0.5, 0.0), Vector2(12.0, 1.0))
+	_floor3(Vector3(-80.0, -0.5, 0.0), Vector3(12.0, 1.0, 12.0))
+	var suit2 = Actor2.new()
+	suit2.configure("test:compact2", Vector3(-80.0, 0.95, 0.0))
+	world.add_child(suit2)
+	var suit3 = Actor3.new()
+	suit3.configure("test:compact3", Vector3(-80.0, 0.95, 0.0))
+	suit3.set_gravity(Vector3(0.0, -9.81, 0.0))
+	world.add_child(suit3)
+	await _step(40)
+	await _step(8, [[suit2, {"crouch": true}], [suit3, {"crouch": true}]])
+	_check(is_equal_approx(suit2._height_m, 1.15) and is_equal_approx(suit3._height_m, 1.15), "compact traversal changes both actual capsules")
+	var roof2 := _floor2(Vector3(-80.0, 1.48, 0.0), Vector2(3.0, 0.25))
+	var roof3 := _floor3(Vector3(-80.0, 1.48, 0.0), Vector3(3.0, 0.25, 3.0))
+	await _step(1, [[suit2, {}], [suit3, {}]])
+	_check(is_equal_approx(suit2._height_m, 1.15) and is_equal_approx(suit3._height_m, 1.15), "immediately published hatch blocks premature standing")
+	await _step(30)
+	_check(is_equal_approx(suit2._height_m, 1.15) and is_equal_approx(suit3._height_m, 1.15), "established hatch volume blocks standing")
+	roof2.queue_free()
+	roof3.queue_free()
+	await _step(6)
+	_check(is_equal_approx(suit2._height_m, 1.8) and is_equal_approx(suit3._height_m, 1.8), "clear hatch restores full capsule after two observations")
+	suit2.queue_free()
+	suit3.queue_free()
+	var wall2 := _floor2(Vector3(-100.0, 2.0, 0.0), Vector2(0.4, 4.0))
+	wall2.set_meta("es_climb", true)
+	var wall3 := _floor3(Vector3(-100.0, 2.0, 0.0), Vector3(4.0, 4.0, 0.4))
+	wall3.set_meta("es_climb", true)
+	var climb2 = Actor2.new()
+	climb2.configure("test:climb2", Vector3(-99.18, 0.9, 0.0))
+	world.add_child(climb2)
+	var climb3 = Actor3.new()
+	climb3.configure("test:climb3", Vector3(-100.0, 0.9, 0.95))
+	climb3.set_gravity(Vector3(0.0, -9.81, 0.0))
+	world.add_child(climb3)
+	await _step(60, [[climb2, {"move": Vector3.UP, "climb": true}], [climb3, {"move": Vector3.FORWARD, "climb": true}]])
+	_check(climb2.climbing and climb3.climbing, "marked handholds enable both dimensional climbing modes")
+	_check(Actor2.canonical(climb2.global_position).y > 1.8 and climb3.global_position.y > 1.8, "climbing physically lifts both suits against gravity")
+	metrics.climb_2d_m = Actor2.canonical(climb2.global_position).y - 0.9
+	metrics.climb_3d_m = climb3.global_position.y - 0.9
+	for body: Node in [climb2, climb3, wall2, wall3]:
+		body.queue_free()
+	await process_frame
+
+func _adversarial_handles() -> void:
+	var suit2 = Actor2.new()
+	suit2.configure("test:handle2", Vector3(100.0, 8.0, 0.0), "inertial")
+	suit2.set_gravity(Vector3.ZERO)
+	world.add_child(suit2)
+	var suit3 = Actor3.new()
+	suit3.configure("test:handle3", Vector3(100.0, 8.0, 0.0), "inertial")
+	world.add_child(suit3)
+	var box2 := _cargo2(Vector3(102.0, 8.0, 0.0))
+	var box3 := _cargo3(Vector3(100.0, 8.0, -2.0))
+	await _step(2)
+	_check(not suit2.grab_body(box2, Vector3(NAN, 0.0, 0.0)) and not suit3.grab_body(box3, Vector3(NAN, 0.0, 0.0)), "nonfinite handle points rejected")
+	_check(suit2.grab_body(box2) and suit3.grab_body(box3), "physical handle admission in both dimensions")
+	_check(suit2.grip_state().active and suit3.grip_state().active, "grip telemetry reports actual admitted handles")
+	_check(suit2.snapshot().state.grip.point_m.size() == 3 and suit3.snapshot().state.grip.point_m.size() == 3, "grip telemetry uses serializable canonical points")
+	_check(not suit2.grab_body(box2) and not suit3.grab_body(box3), "duplicate grip cannot leak collision exceptions")
+	_check(not suit2.can_transfer_domain("3d") and not suit3.can_transfer_domain("2d"), "gripped object blocks independent suit ownership transfer")
+	await _step(90)
+	var momentum2: Vector3 = Actor2.canonical(suit2.linear_velocity) * suit2.mass + Actor2.canonical(box2.linear_velocity) * box2.mass
+	var momentum3: Vector3 = suit3.linear_velocity * suit3.mass + box3.linear_velocity * box3.mass
+	metrics.grip_pair_momentum_2d_kg_m_s = momentum2.length()
+	metrics.grip_pair_momentum_3d_kg_m_s = momentum3.length()
+	_check(momentum2.length() < 5.0 and momentum3.length() < 5.0, "handle force retains action and reaction on both masses")
+	_check(Actor2.canonical(suit2.global_position).x > 100.05 and suit3.global_position.z < -0.05, "heavy cargo manipulation reacts on the astronaut")
+	box2.freeze = true
+	box3.freeze = true
+	await _step(4)
+	_check(not suit2.has_active_constraints() and not suit3.has_active_constraints(), "retiring cargo authority releases grips")
+	_check(not suit2.grip_state().active and not suit3.grip_state().active, "grip telemetry clears when cargo authority retires")
+	_check(not box2 in suit2.get_collision_exceptions() and not box3 in suit3.get_collision_exceptions(), "grip retirement removes collision exceptions")
+	box2.freeze = false
+	box3.freeze = false
+	for iteration: int in range(16):
+		_check(suit2.grab_body(box2) and suit3.grab_body(box3), "repeat handle admission " + str(iteration))
+		suit2.release_object()
+		suit3.release_object()
+	_check(suit2.get_collision_exceptions().is_empty() and suit3.get_collision_exceptions().is_empty(), "repeated detach has no remaining exclusions")
+	var before: Dictionary = suit2.export_physical_state()
+	_check(not suit2.import_physical_state({"propellant_ns": {"invalid": true}}), "malformed resource state rejected without coercion")
+	_check(not suit2.import_physical_state({"equipment_ids": [""]}), "invalid stable equipment reference rejected")
+	_check(suit2.export_physical_state() == before, "rejected state import is atomic")
+	_check(not suit2.apply_hazard_force(Vector3(0.0, 0.0, 10.0)), "planar hazard adapter rejects unrepresented force component")
+	sequence += 1
+	_check(not suit2.submit_input({"tick": Engine.get_physics_frames(), "sequence": sequence, "generation": 0, "move": Vector3.BACK}), "planar input rejects unrepresented direction")
+	suit2.set_physics_authority(false)
+	sequence += 1
+	_check(not suit2.submit_input({"tick": Engine.get_physics_frames(), "sequence": sequence, "generation": 0}), "inactive source cannot accept gameplay commands")
+	for body: Node in [suit2, suit3, box2, box3]:
+		body.queue_free()
 	await process_frame
 
 func _run() -> void:
@@ -372,6 +470,8 @@ func _run() -> void:
 	_check(eva3.linear_velocity == Vector3(1.0, 2.0, 3.0), "3D exit preserves all velocity components")
 	_check(eva2.snapshot().state.adapter.equipment_ids.size() == 3, "2D schema snapshot exposes persistent adapter payload")
 	_check(eva3.snapshot().pose_m.quaternion_xyzw.size() == 4, "3D schema snapshot exposes full orientation")
+	await _adversarial_traversal()
+	await _adversarial_handles()
 	await _ground_recovery()
 	await _occupancy_restore_and_clearance()
 	metrics.test_physics_ticks = Engine.get_physics_frames()

@@ -55,7 +55,7 @@ static func read_record(record: Dictionary, domain: String) -> Dictionary:
 	var w: Variant = read_vector(record.get("angular_velocity_rad_s"))
 	var mass_value: Variant = record.get("mass_kg", -1.0)
 	var generation_value: Variant = record.get("generation", -1)
-	if p == null or q == null or v == null or w == null or not (mass_value is int or mass_value is float) or not is_finite(float(mass_value)) or float(mass_value) <= 0.0 or not generation_value is int or generation_value < 0:
+	if p == null or q == null or v == null or w == null or not (mass_value is int or mass_value is float) or not is_finite(float(mass_value)) or float(mass_value) <= 0.0 or not (generation_value is int or generation_value is float) or not is_finite(float(generation_value)) or float(generation_value) != floorf(float(generation_value)) or generation_value < 0 or float(generation_value) > 9007199254740991.0:
 		return {}
 	if str(record.get("entity_id", "")).is_empty() or str(record.get("sector_id", "")).is_empty() or not record.get("state", {}) is Dictionary:
 		return {}
@@ -120,7 +120,7 @@ func import_state(value: Dictionary) -> bool:
 	var fuel_value: Variant = value.get("propellant_ns", propellant_ns)
 	var injury_value: Variant = value.get("damage", damage)
 	var restored_vehicle: Variant = value.get("vehicle_id", "")
-	if not version is int or version != 1 or not (fuel_value is int or fuel_value is float) or not (injury_value is int or injury_value is float) or not restored_vehicle is String:
+	if not (version is int or version is float) or version != 1 or not (fuel_value is int or fuel_value is float) or not (injury_value is int or injury_value is float) or not restored_vehicle is String:
 		return false
 	var fuel: float = float(fuel_value)
 	var injury: float = float(injury_value)
