@@ -1,0 +1,254 @@
+{
+  "schema_version": 2,
+  "environment_id": "es:low_bell_bunks",
+  "title": "The Low-Bell Bunks",
+  "description": "Terracotta linings, clipped blankets and a repaired galley make a small home inside much older charcoal hullwork. The stair leads to low sleeping tiers; the privacy cloth opens onto the lower bunk.",
+  "projection": "side",
+  "extent_m": [
+    8.87,
+    4.435
+  ],
+  "camera": {
+    "position_m": [
+      0,
+      0,
+      32
+    ],
+    "target_m": [
+      0,
+      0,
+      0
+    ],
+    "up_xyz": [
+      0,
+      1,
+      0
+    ],
+    "vertical_size_m": 4.435,
+    "near_m": 0.05,
+    "far_m": 200
+  },
+  "layers": [
+    {
+      "id": "recovered_architecture",
+      "depth_m": 2.0,
+      "order": 0,
+      "alpha_mode": "opaque",
+      "albedo": "res://content/environments_006/low_bell_bunks/backing.png",
+      "parallax": 1.0,
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "lit": true,
+      "maps": {
+        "normal": "res://content/environments_006/low_bell_bunks/normal_control.png",
+        "roughness": "res://content/environments_006/low_bell_bunks/roughness_control.png",
+        "material": "res://content/environments_006/low_bell_bunks/material_control.png",
+        "emissive": "res://content/environments_006/low_bell_bunks/emissive_control.png"
+      },
+      "map_color_spaces": {
+        "normal": "linear",
+        "roughness": "linear",
+        "material": "linear",
+        "emissive": "srgb"
+      },
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.7,
+      "baked_preserve": 1.0,
+      "relight_strength": 0.2,
+      "emission_strength": 0.12
+    },
+    {
+      "id": "registered_near_occluder",
+      "depth_m": -0.05,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.36,
+      "albedo": "res://content/environments_006/low_bell_bunks/near_occluder.png",
+      "parallax": 1.0,
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "lit": true,
+      "maps": {
+        "normal": "res://content/environments_006/low_bell_bunks/normal_control.png",
+        "roughness": "res://content/environments_006/low_bell_bunks/roughness_control.png",
+        "material": "res://content/environments_006/low_bell_bunks/material_control.png",
+        "emissive": "res://content/environments_006/low_bell_bunks/emissive_control.png"
+      },
+      "map_color_spaces": {
+        "normal": "linear",
+        "roughness": "linear",
+        "material": "linear",
+        "emissive": "srgb"
+      },
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.7,
+      "baked_preserve": 1.0,
+      "relight_strength": 0.2,
+      "emission_strength": 0.12
+    }
+  ],
+  "colliders": [],
+  "anchors": [],
+  "lights": [],
+  "fx_regions": [],
+  "connections": [],
+  "provenance": {
+    "type": "original_ai_art_with_source_registered_components",
+    "rights": "Original owner project artwork from techrote/entsta-maps. No third-party art. Public project licence remains unselected.",
+    "alpha": "straight",
+    "atlas_commit": "b869b974a8019cb95cbaee1d43e79c7a55f35321",
+    "atlas_tree": "9c7b4b6463b29422937ca12d57f313078ed1f7b1",
+    "source_blob": "fb77a361dc2f1bff569caa848b27f284df9863d4",
+    "native_dimensions_px": [
+      1774,
+      887
+    ],
+    "source_frame": "pixel top-left; +x right, +y down; full original frame retained",
+    "source_camera": "apparent side/oblique composition, not recovered camera calibration",
+    "auxiliary_truth": "Explicit artist-authored planar normal controls, roughness/material regions and lamp emission masks. No reconstructed geometry, measured material parameters or metric depth. Neutral beauty retained with relight/emission multipliers zero.",
+    "camera_limits": {
+      "minimum_zoom": 1.04,
+      "pan_fraction_of_extent": [
+        0.012,
+        0.012
+      ],
+      "overscan": "source frame inset only; no invented off-frame pixels"
+    },
+    "machinery_sidecar": "res://content/environments_006/low_bell_bunks/machinery.json",
+    "spatial_sidecar": "res://content/spatial_006/low_bell_bunks.json",
+    "asset_detail": {
+      "registration": {
+        "method": "independent interior texture witnesses; not contour fitting landmarks",
+        "fit": "none: exact source coordinates and pixels",
+        "witnesses": [
+          {
+            "box_px": [
+              1480,
+              350,
+              1490,
+              360
+            ],
+            "opaque_samples": 100,
+            "max_rgb_delta": 0
+          },
+          {
+            "box_px": [
+              1600,
+              600,
+              1610,
+              610
+            ],
+            "opaque_samples": 100,
+            "max_rgb_delta": 0
+          },
+          {
+            "box_px": [
+              1750,
+              450,
+              1760,
+              460
+            ],
+            "opaque_samples": 100,
+            "max_rgb_delta": 0
+          }
+        ]
+      },
+      "components": [
+        "curtain.png"
+      ],
+      "backing": "bounded local generated crop; original source pixels preserved outside published coverage; no recovered geometry",
+      "limits": [
+        "Right-clipped textile is not overscan; keep the reference view inside the documented safe camera window.",
+        "Curtain displacement is a graphical fixture; its fixed tie is not a simulated textile constraint."
+      ],
+      "stationary_occlusion": {
+        "kind": "stationary_source_registered_occluder",
+        "source_pixels": "exact original RGB; hand-authored coverage matte",
+        "camera_constraint": "same art projection, parallax=1, offset=0; no independent transform or camera orbit",
+        "backing": "none for stationary member; source painting retains it and the identical registered foreground restores correct live-actor occlusion",
+        "movement_allowed": false
+      },
+      "auxiliary_controls": {
+        "classification": "artist_authored_planar_controls",
+        "spec": "res://art_source/006_controls.json",
+        "spec_sha256": "6ca7bca292c67eaa6fe2385430802f3717cf67a59a6dd1b14157dce480c3f060",
+        "renderer": "res://tools/art006_controls.py",
+        "renderer_sha256": "35c2ef749ff5b0643850d4b6d69f9061e296f8fe25228d2276f0a90f3a0a009a",
+        "native_dimensions_px": [
+          1774,
+          887
+        ],
+        "normal": {
+          "classification": "artist_authored_planar_control",
+          "space": "camera_opengl: +X image right, +Y image up, +Z toward camera",
+          "method": "explicit broad-region unit vectors with softened boundaries; not extracted from source RGB",
+          "metric_or_recovered_geometry": false
+        },
+        "roughness": {
+          "classification": "artistic_response_control",
+          "measurement": false,
+          "range": [
+            0.6800000071525574,
+            0.949999988079071
+          ]
+        },
+        "material": {
+          "classification": "authored_categorical_regions",
+          "rgb_palette": {
+            "ceramic": [
+              174,
+              169,
+              145
+            ],
+            "metal": [
+              74,
+              106,
+              139
+            ],
+            "textile": [
+              137,
+              76,
+              57
+            ],
+            "glazing": [
+              73,
+              151,
+              138
+            ],
+            "botanical": [
+              133,
+              148,
+              67
+            ],
+            "floor": [
+              128,
+              118,
+              101
+            ]
+          },
+          "use": "authoring/debug classifications; no automatic collision or physical-material assignment"
+        },
+        "emissive": {
+          "classification": "source_registered_artistic_lamp_mask",
+          "nonzero_pixels": 9985,
+          "physical_radiance": false
+        },
+        "neutral_reference": {
+          "source_beauty_bytes_changed": false,
+          "baked_preserve": 1.0,
+          "runtime_relight_multiplier": 0.0,
+          "runtime_emission_multiplier": 0.0
+        },
+        "selected_relight_gain": 0.2
+      }
+    }
+  }
+}

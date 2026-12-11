@@ -1,0 +1,79 @@
+{
+	"checks": [
+		{
+			"detail": {
+				"errors": [],
+				"ok": true,
+				"warnings": [
+					"Image-plane geometry and scale are manually estimated; this is not recovered metric scene geometry."
+				]
+			},
+			"name": "authoring_loads_actual_sidecar",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "authoring_original_source_image_available",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "select_registered_anchor",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "edit_fractional_pixel_anchor",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "anchor_edit_preserves_subpixel_value",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "undo_restores_exact_document",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "redo_reapplies_edit",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "invalid_metadata_retains_good_document",
+			"ok": true
+		},
+		{
+			"detail": {
+				"ok": true,
+				"path": "res://out/spatial006/authoring_saved.json",
+				"sha256": "c0e56c17d8cf1f8ca1328289819f95183c72e718ff0c9348a5a2488e865742a7"
+			},
+			"name": "explicit_save_writes_valid_json",
+			"ok": true
+		},
+		{
+			"detail": {
+				"errors": [
+					"File changed externally or has not been loaded. Reload before replacing it."
+				],
+				"ok": false
+			},
+			"name": "external_edit_fence_prevents_overwrite",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "authoring_rejects_path_escape",
+			"ok": true
+		}
+	],
+	"claim": "Actual shipped editor-dock methods; headless functional UI, not editor rendering",
+	"engine": "4.7.2-stable (official)",
+	"failed": 0,
+	"passed": 11,
+	"suite": "ES006-spatial-authoring"
+}

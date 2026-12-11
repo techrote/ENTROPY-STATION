@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:white_keel_yard",
+  "source": {
+    "repository": "techrote/entsta-maps",
+    "commit": "b869b974a8019cb95cbaee1d43e79c7a55f35321",
+    "tree": "9c7b4b6463b29422937ca12d57f313078ed1f7b1",
+    "path": "batches/ongoing-concepts/2026-12-11T1300Z-white-keel-yard/es-018-the-white-keel-yard.png",
+    "blob": "4e15aa33b17e7414382ae316daa03446d3fdb475",
+    "sha256": "5a2e686a78f01a63a0a5d15bc79999d040f5c4ef4b1cd163ff2671e1f086f2cc",
+    "dimensions_px": [
+      1672,
+      941
+    ]
+  },
+  "builder": "res://tools/art006_build.py",
+  "builder_sha256": "df6de1c8039849a383b7e2230005119e9bd0d39e01f24b3e868f6f80fca3d669",
+  "alpha": "straight",
+  "normal_maps": "explicit artist-authored planar response control; not recovered geometric normals",
+  "depth_maps": "absent; metric depth cannot be inferred from the source",
+  "detail": {
+    "registration": {
+      "method": "independent interior texture witnesses; not contour fitting landmarks",
+      "fit": "none: exact source coordinates and pixels",
+      "witnesses": [
+        {
+          "box_px": [
+            191,
+            766,
+            197,
+            778
+          ],
+          "opaque_samples": 72,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            243,
+            735,
+            250,
+            743
+          ],
+          "opaque_samples": 56,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            409,
+            661,
+            420,
+            672
+          ],
+          "opaque_samples": 121,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            557,
+            653,
+            565,
+            662
+          ],
+          "opaque_samples": 72,
+          "max_rgb_delta": 0
+        }
+      ]
+    },
+    "components": [
+      "crane_base.png",
+      "crane_inner_boom.png",
+      "crane_outer_boom.png",
+      "crane_cylinder.png",
+      "crane_hook.png",
+      "crane_deployed.png",
+      "crane_contact_shadow.png"
+    ],
+    "pivots_px": {
+      "base": [
+        237,
+        803
+      ],
+      "inner": [
+        237,
+        803
+      ],
+      "outer": [
+        371,
+        671
+      ],
+      "hook": [
+        569,
+        707
+      ],
+      "cylinder_base": [
+        280,
+        790
+      ],
+      "cylinder_rod": [
+        371,
+        704
+      ]
+    },
+    "backing": "retained exact atlas crane-off crop; unaffected source outside published patch remains unchanged",
+    "limits": [
+      "Selected mechanism uses exact-source component pixels, not the earlier 2.77px training-fit donor.",
+      "Planar rig is authored presentation kinematics; neither 3D reconstruction nor a physical crane solver.",
+      "Separate contact/cast shape is an artistic approximation; no measured sun geometry or physically qualified moving cast shadow.",
+      "The atlas folded endpoint remains a study and is not used as evidence of continuous motion."
+    ],
+    "stationary_occlusion": {
+      "kind": "stationary_source_registered_occluder",
+      "source_pixels": "exact original RGB; hand-authored coverage matte",
+      "camera_constraint": "same art projection, parallax=1, offset=0; no independent transform or camera orbit",
+      "backing": "none for stationary member; source painting retains it and the identical registered foreground restores correct live-actor occlusion",
+      "movement_allowed": false
+    },
+    "auxiliary_controls": {
+      "classification": "artist_authored_planar_controls",
+      "spec": "res://art_source/006_controls.json",
+      "spec_sha256": "6ca7bca292c67eaa6fe2385430802f3717cf67a59a6dd1b14157dce480c3f060",
+      "renderer": "res://tools/art006_controls.py",
+      "renderer_sha256": "35c2ef749ff5b0643850d4b6d69f9061e296f8fe25228d2276f0a90f3a0a009a",
+      "native_dimensions_px": [
+        1672,
+        941
+      ],
+      "normal": {
+        "classification": "artist_authored_planar_control",
+        "space": "camera_opengl: +X image right, +Y image up, +Z toward camera",
+        "method": "explicit broad-region unit vectors with softened boundaries; not extracted from source RGB",
+        "metric_or_recovered_geometry": false
+      },
+      "roughness": {
+        "classification": "artistic_response_control",
+        "measurement": false,
+        "range": [
+          0.6399999856948853,
+          0.8700000047683716
+        ]
+      },
+      "material": {
+        "classification": "authored_categorical_regions",
+        "rgb_palette": {
+          "ceramic": [
+            174,
+            169,
+            145
+          ],
+          "metal": [
+            74,
+            106,
+            139
+          ],
+          "textile": [
+            137,
+            76,
+            57
+          ],
+          "glazing": [
+            73,
+            151,
+            138
+          ],
+          "botanical": [
+            133,
+            148,
+            67
+          ],
+          "floor": [
+            128,
+            118,
+            101
+          ]
+        },
+        "use": "authoring/debug classifications; no automatic collision or physical-material assignment"
+      },
+      "emissive": {
+        "classification": "source_registered_artistic_lamp_mask",
+        "nonzero_pixels": 1696,
+        "physical_radiance": false
+      },
+      "neutral_reference": {
+        "source_beauty_bytes_changed": false,
+        "baked_preserve": 1.0,
+        "runtime_relight_multiplier": 0.0,
+        "runtime_emission_multiplier": 0.0
+      },
+      "selected_relight_gain": 0.28
+    }
+  }
+}

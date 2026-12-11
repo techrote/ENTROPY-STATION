@@ -1,0 +1,108 @@
+name: ES-006 environmental atlas qualification and delivery
+on:
+  push:
+    branches: [renaissance/environmental-art-interaction-006]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es006-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-evaluator:
+    name: Native ${{ matrix.target }} evaluator
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: Linux-x64
+          - os: windows-2022
+            target: Windows-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+      ES_VISUAL_EXPECTED_ENVIRONMENTS: '5'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install pinned pixel-validation dependencies
+        run: python -m pip install -r presentation/atlas_006/requirements.txt
+      - name: Acquire checksum-authenticated selected Godot runtime
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Qualify exact native source, original exhibition, and new atlas
+        run: python presentation/atlas_006/run_checks.py --godot "$ES_GODOT" --output out/es006-native
+      - name: Build portable native evaluator
+        run: python presentation/atlas_006/package_evaluator.py --qualification out/es006-native/qualification.json --output out/es006-delivery
+      - name: Verify archive bytes and fresh extracted native launcher
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, sys
+          archives = list(Path('out/es006-delivery').glob('*.zip'))
+          if len(archives) != 1:
+              raise RuntimeError('Expected exactly one native evaluator archive')
+          subprocess.run([sys.executable, 'presentation/atlas_006/verify_evaluator.py', str(archives[0]),
+                          '--extract-to', 'out/es006-fresh', '--report', 'out/es006-fresh-evidence/fresh-extraction.json'], check=True)
+          PY
+      - name: Retain package metadata and compare with verified extraction
+        if: always()
+        run: |
+          python presentation/atlas_006/retain_delivery.py --delivery out/es006-delivery --fresh out/es006-fresh-evidence/fresh-extraction.json --output out/es006-delivery-receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-006-${{ matrix.target }}-${{ github.sha }}
+          path: |
+            out/es006-delivery/*.zip
+            out/es006-delivery/*.zip.sha256
+            out/es006-native/
+            out/es006-fresh-evidence/
+            out/es006-delivery-receipts/
+            out/spatial006/
+            out/visual-toolchain/godot-receipt.json
+          retention-days: 90
+          if-no-files-found: error
+  rendered-qualification:
+    name: Rendered software correctness and full-history observation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: '1'
+      ES_VISUAL_EXPECTED_ENVIRONMENTS: '5'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install display and software Vulkan runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb mesa-vulkan-drivers
+          python -m pip install -r presentation/atlas_006/requirements.txt
+      - name: Acquire checksum-authenticated selected Godot runtime
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Run actual rendered atlas, original suite, authoring and sustained observation
+        run: xvfb-run -a -s '-screen 0 1920x1080x24' python presentation/atlas_006/run_checks.py --godot "$ES_GODOT" --render --benchmark-seconds=300 --output out/es006-rendered
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-006-Rendered-Software-${{ github.sha }}
+          path: |
+            out/es006-rendered/
+            out/spatial006/
+            out/visual-toolchain/godot-receipt.json
+          retention-days: 90
+          if-no-files-found: error

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:low_bell_bunks",
+  "source": {
+    "repository": "techrote/entsta-maps",
+    "commit": "b869b974a8019cb95cbaee1d43e79c7a55f35321",
+    "tree": "9c7b4b6463b29422937ca12d57f313078ed1f7b1",
+    "path": "batches/ongoing-concepts/2026-12-11T1310Z-low-bell-bunks/the-low-bell-bunks.png",
+    "blob": "fb77a361dc2f1bff569caa848b27f284df9863d4",
+    "sha256": "0f6b585a2ce8dfc3b5abc852c8e35228e803ecac40bae9642ef50064c93ea4e0",
+    "dimensions_px": [
+      1774,
+      887
+    ]
+  },
+  "builder": "res://tools/art006_build.py",
+  "builder_sha256": "df6de1c8039849a383b7e2230005119e9bd0d39e01f24b3e868f6f80fca3d669",
+  "alpha": "straight",
+  "normal_maps": "explicit artist-authored planar response control; not recovered geometric normals",
+  "depth_maps": "absent; metric depth cannot be inferred from the source",
+  "detail": {
+    "registration": {
+      "method": "independent interior texture witnesses; not contour fitting landmarks",
+      "fit": "none: exact source coordinates and pixels",
+      "witnesses": [
+        {
+          "box_px": [
+            1480,
+            350,
+            1490,
+            360
+          ],
+          "opaque_samples": 100,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            1600,
+            600,
+            1610,
+            610
+          ],
+          "opaque_samples": 100,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            1750,
+            450,
+            1760,
+            460
+          ],
+          "opaque_samples": 100,
+          "max_rgb_delta": 0
+        }
+      ]
+    },
+    "components": [
+      "curtain.png"
+    ],
+    "backing": "bounded local generated crop; original source pixels preserved outside published coverage; no recovered geometry",
+    "limits": [
+      "Right-clipped textile is not overscan; keep the reference view inside the documented safe camera window.",
+      "Curtain displacement is a graphical fixture; its fixed tie is not a simulated textile constraint."
+    ],
+    "stationary_occlusion": {
+      "kind": "stationary_source_registered_occluder",
+      "source_pixels": "exact original RGB; hand-authored coverage matte",
+      "camera_constraint": "same art projection, parallax=1, offset=0; no independent transform or camera orbit",
+      "backing": "none for stationary member; source painting retains it and the identical registered foreground restores correct live-actor occlusion",
+      "movement_allowed": false
+    },
+    "auxiliary_controls": {
+      "classification": "artist_authored_planar_controls",
+      "spec": "res://art_source/006_controls.json",
+      "spec_sha256": "6ca7bca292c67eaa6fe2385430802f3717cf67a59a6dd1b14157dce480c3f060",
+      "renderer": "res://tools/art006_controls.py",
+      "renderer_sha256": "35c2ef749ff5b0643850d4b6d69f9061e296f8fe25228d2276f0a90f3a0a009a",
+      "native_dimensions_px": [
+        1774,
+        887
+      ],
+      "normal": {
+        "classification": "artist_authored_planar_control",
+        "space": "camera_opengl: +X image right, +Y image up, +Z toward camera",
+        "method": "explicit broad-region unit vectors with softened boundaries; not extracted from source RGB",
+        "metric_or_recovered_geometry": false
+      },
+      "roughness": {
+        "classification": "artistic_response_control",
+        "measurement": false,
+        "range": [
+          0.6800000071525574,
+          0.949999988079071
+        ]
+      },
+      "material": {
+        "classification": "authored_categorical_regions",
+        "rgb_palette": {
+          "ceramic": [
+            174,
+            169,
+            145
+          ],
+          "metal": [
+            74,
+            106,
+            139
+          ],
+          "textile": [
+            137,
+            76,
+            57
+          ],
+          "glazing": [
+            73,
+            151,
+            138
+          ],
+          "botanical": [
+            133,
+            148,
+            67
+          ],
+          "floor": [
+            128,
+            118,
+            101
+          ]
+        },
+        "use": "authoring/debug classifications; no automatic collision or physical-material assignment"
+      },
+      "emissive": {
+        "classification": "source_registered_artistic_lamp_mask",
+        "nonzero_pixels": 9985,
+        "physical_radiance": false
+      },
+      "neutral_reference": {
+        "source_beauty_bytes_changed": false,
+        "baked_preserve": 1.0,
+        "runtime_relight_multiplier": 0.0,
+        "runtime_emission_multiplier": 0.0
+      },
+      "selected_relight_gain": 0.2
+    }
+  }
+}

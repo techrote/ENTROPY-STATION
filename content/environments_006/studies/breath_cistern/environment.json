@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "environment_id": "es:breath_cistern_study",
+  "title": "Breath Cistern \u00b7 State-interface study",
+  "description": "Explicit laboratory stage around an isolated unqualified donor. The flap is a detached redraw with low-alpha contamination outside its main silhouette. It is not a registered replacement for the original canopy. The logical fixture pressure boundary is distinct from this translucent card. Equalize unlocks its lab actuator; no gas flow or pressure load is simulated. Retraction translates the separate carrier. It is not a qualified interpolated full-membrane endpoint.",
+  "projection": "side",
+  "extent_m": [
+    15.36,
+    10.24
+  ],
+  "camera": {
+    "position_m": [
+      0,
+      0,
+      32
+    ],
+    "target_m": [
+      0,
+      0,
+      0
+    ],
+    "up_xyz": [
+      0,
+      1,
+      0
+    ],
+    "vertical_size_m": 10.24,
+    "near_m": 0.05,
+    "far_m": 200
+  },
+  "layers": [
+    {
+      "id": "neutral_diagnostic_stand",
+      "depth_m": 2.0,
+      "order": 0,
+      "alpha_mode": "opaque",
+      "albedo": "res://content/environments_006/studies/breath_cistern/neutral_stage.svg",
+      "parallax": 1.0,
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "lit": false,
+      "maps": {},
+      "map_color_spaces": {}
+    }
+  ],
+  "colliders": [],
+  "anchors": [],
+  "lights": [],
+  "fx_regions": [],
+  "connections": [],
+  "provenance": {
+    "type": "unqualified_atlas_donor_in_original_diagnostic_geometry",
+    "rights": "Original owner artwork from techrote/entsta-maps; no third-party art.",
+    "atlas_commit": "b869b974a8019cb95cbaee1d43e79c7a55f35321",
+    "source_path": "experiments/layer-separation/2026-12-11T0820Z-breath-cistern-membrane/torn-flap.rgba.png",
+    "source_sha256": "d8bb829a11bca8894c0506cd8130ea52e37848f173c24254bbc4fe5f6b777e8c",
+    "native_dimensions_px": [
+      1536,
+      1024
+    ],
+    "alpha": "straight donor as supplied",
+    "camera_limits": {
+      "minimum_zoom": 1.04,
+      "pan_fraction_of_extent": [
+        0.01,
+        0.01
+      ]
+    },
+    "auxiliary_truth": "No auxiliary maps, no metric depth; independent art-plane staging only.",
+    "machinery_sidecar": "res://content/environments_006/studies/breath_cistern/machinery.json",
+    "spatial_sidecar": "res://content/spatial_006/breath_cistern_study.json",
+    "limits": [
+      "An isolated contract laboratory, not a playable atlas location or a qualified source-image separation.",
+      "Native PNG donor bytes are unchanged; no measured metric depth, optical transmission or physical mechanics is claimed.",
+      "The flap is a detached redraw with low-alpha contamination outside its main silhouette. It is not a registered replacement for the original canopy.",
+      "The logical fixture pressure boundary is distinct from this translucent card. Equalize unlocks its lab actuator; no gas flow or pressure load is simulated.",
+      "Retraction translates the separate carrier. It is not a qualified interpolated full-membrane endpoint."
+    ]
+  }
+}

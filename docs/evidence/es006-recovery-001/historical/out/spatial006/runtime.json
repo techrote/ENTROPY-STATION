@@ -1,0 +1,188 @@
+{
+	"checks": [
+		{
+			"detail": {
+				"environment_id": "es006:test",
+				"errors": [],
+				"fixture": "builtin_godot_collision_fixture",
+				"generation": 1,
+				"ok": true,
+				"warnings": [
+					"Image-plane geometry and scale are manually estimated; this is not recovered metric scene geometry."
+				]
+			},
+			"name": "valid_layout_loaded",
+			"ok": true
+		},
+		{
+			"detail": {
+				"active": true,
+				"adapter": "builtin_godot_collision_fixture",
+				"authority": "laboratory_fixture",
+				"contacts": 1,
+				"crouching": false,
+				"current_height_m": 1.65,
+				"environment_id": "es006:test",
+				"facing": 1.0,
+				"fixture_tick": 29,
+				"generation": 1,
+				"lane": "default",
+				"on_floor": true,
+				"physics_claim": "laboratory proxy only; not Rapier",
+				"position_art_m": [
+					-3.20000004768372,
+					-2.75000786781311,
+					0.0399999991059303
+				],
+				"schema_version": 1,
+				"standing_height_m": 1.65,
+				"tether_fixture": false,
+				"velocity_m_s": [
+					0.0,
+					0.0,
+					0.0
+				]
+			},
+			"name": "actual_builtin_floor_contact",
+			"ok": true
+		},
+		{
+			"detail": "(-1.711666, -2.750008, 0.04)",
+			"name": "walking_resolves_low_ceiling",
+			"ok": true
+		},
+		{
+			"detail": "(0.503334, -2.750008, 0.04)",
+			"name": "crouch_passes_registered_low_clearance",
+			"ok": true
+		},
+		{
+			"detail": "(1.748333, -2.750008, 0.04)",
+			"name": "closed_gate_blocks_fixture",
+			"ok": true
+		},
+		{
+			"detail": {
+				"anchor_id": "control",
+				"kind": "command_request",
+				"ok": true
+			},
+			"name": "in_reach_interaction_emits_request",
+			"ok": true
+		},
+		{
+			"detail": "(1.748333, -2.750008, 0.04)",
+			"name": "command_request_does_not_change_gate",
+			"ok": true
+		},
+		{
+			"detail": "(3.800003, -2.750008, 0.04)",
+			"name": "accepted_external_gate_projection_enables_passage",
+			"ok": true
+		},
+		{
+			"detail": {
+				"errors": [
+					"floor has a zero-length segment."
+				],
+				"layout": {},
+				"ok": false,
+				"warnings": [
+					"Image-plane geometry and scale are manually estimated; this is not recovered metric scene geometry."
+				]
+			},
+			"name": "invalid_load_preserves_live_stage",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "restore_rejects_nonfinite_facing",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "restore_rejects_coerced_boolean",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "restore_rejects_collision_overlap",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "saved_valid_pose_restores",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "camera_no_backing_exposure_across_aspects",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "subpixel_registration_round_trip",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "external_pose_cannot_compete_with_fixture",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "unbound_external_pose_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "external_source_explicitly_bound",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "external_pose_accepted_after_authority_handoff",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "duplicate_external_pose_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "external_wrong_identity_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "external_stale_generation_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "external_fractional_tick_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "external_nonfinite_facing_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "external_snapshot_has_no_local_solver_authority",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "clear_retires_fixture_and_colliders",
+			"ok": true
+		}
+	],
+	"claim": "Headless functional collision evidence; no rendered or hardware claim",
+	"engine": "4.7.2-stable (official)",
+	"failed": 0,
+	"passed": 26,
+	"suite": "ES006-spatial-runtime"
+}

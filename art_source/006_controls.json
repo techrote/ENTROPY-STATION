@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "semantics": "Artist-authored planar response controls. No recovered geometry, metric depth, measured material parameters or image-derived fine normals.",
+  "normal_space": "camera_opengl: +X image right, +Y image up, +Z toward camera",
+  "material_palette": {
+    "ceramic": [174,169,145], "metal": [74,106,139], "textile": [137,76,57],
+    "glazing": [73,151,138], "botanical": [133,148,67], "floor": [128,118,101]
+  },
+  "environments": {
+    "low_bell_bunks": {
+      "default": {"normal":[0,0,1],"roughness":0.84,"material":"ceramic"},
+      "regions": [
+        {"id":"floor_plane","polygon":[[0,826],[438,773],[1188,735],[1774,799],[1774,887],[0,887]],"normal":[0,0.62,0.785],"roughness":0.79,"material":"floor","feather_px":8},
+        {"id":"stair_treads","polygon":[[205,744],[1144,242],[1774,224],[1774,254],[1224,278],[470,785]],"normal":[0.06,0.48,0.875],"roughness":0.74,"material":"metal","feather_px":5},
+        {"id":"upper_textile","polygon":[[397,107],[700,0],[711,228],[400,327]],"normal":[-0.12,0.04,0.992],"roughness":0.95,"material":"textile","feather_px":10},
+        {"id":"galley_front","polygon":[[641,594],[1088,588],[1088,760],[646,761]],"normal":[0,0,1],"roughness":0.68,"material":"ceramic","feather_px":3}
+      ],
+      "lamps": [[263,406,18,30],[896,438,29,13],[1318,453,26,13],[1517,17,29,13],[784,492,24,8]],
+      "relight_gain":0.20
+    },
+    "inversion_clinic": {
+      "default":{"normal":[0,0,1],"roughness":0.76,"material":"ceramic"},
+      "regions":[
+        {"id":"projected_floor","polygon":[[45,661],[644,465],[1536,408],[1536,1024],[0,1024]],"normal":[-0.08,0.56,0.825],"roughness":0.72,"material":"floor","feather_px":12},
+        {"id":"left_oblique_wall","polygon":[[0,100],[663,116],[643,468],[46,660]],"normal":[0.30,0.02,0.954],"roughness":0.79,"material":"ceramic","feather_px":14},
+        {"id":"window_bank","polygon":[[215,77],[624,138],[572,271],[118,238]],"normal":[0.20,-0.12,0.972],"roughness":0.31,"material":"glazing","feather_px":4},
+        {"id":"russet_ramp","polygon":[[125,914],[155,803],[767,548],[1495,409],[1536,451],[1060,620],[349,939]],"normal":[-0.05,0.42,0.906],"roughness":0.92,"material":"textile","feather_px":5}
+      ],
+      "lamps":[[327,425,22,7],[667,362,18,7],[1437,284,27,50]],
+      "relight_gain":0.24
+    },
+    "white_keel_yard": {
+      "default":{"normal":[-0.10,0.30,0.949],"roughness":0.83,"material":"ceramic"},
+      "regions":[
+        {"id":"service_route","polygon":[[230,548],[665,542],[1025,459],[1515,362],[1589,406],[1455,499],[1235,571],[895,629],[250,599]],"normal":[0,0.60,0.8],"roughness":0.64,"material":"metal","feather_px":7},
+        {"id":"left_pressure_hut","polygon":[[47,444],[260,424],[297,576],[39,592]],"normal":[0.16,0.02,0.987],"roughness":0.68,"material":"metal","feather_px":4},
+        {"id":"near_hull","polygon":[[0,615],[699,639],[1289,571],[1672,512],[1672,941],[0,941]],"normal":[-0.12,0.55,0.826],"roughness":0.87,"material":"ceramic","feather_px":12}
+      ],
+      "lamps":[[203,550,7,12],[1544,360,6,9],[675,563,8,7]],
+      "relight_gain":0.28
+    },
+    "brine_conservatory": {
+      "default":{"normal":[0,0,1],"roughness":0.89,"material":"ceramic"},
+      "regions":[
+        {"id":"circulation_floor","polygon":[[0,547],[320,657],[1158,661],[1536,531],[1536,1024],[0,1024]],"normal":[0,0.63,0.777],"roughness":0.83,"material":"floor","feather_px":12},
+        {"id":"garden_terraces","polygon":[[340,409],[1201,394],[1407,557],[1150,659],[321,649]],"normal":[0,0.30,0.954],"roughness":0.92,"material":"botanical","feather_px":8},
+        {"id":"blue_enclosure","polygon":[[241,226],[1536,250],[1536,392],[242,342]],"normal":[0,-0.15,0.989],"roughness":0.38,"material":"glazing","feather_px":5},
+        {"id":"near_bench_cloth","polygon":[[1094,788],[1372,701],[1536,739],[1536,1024],[1030,1024]],"normal":[0.10,0.18,0.979],"roughness":0.95,"material":"textile","feather_px":8}
+      ],
+      "lamps":[[79,453,10,19],[1478,432,11,19],[1056,243,7,8]],
+      "relight_gain":0.22
+    },
+    "cartographers_wake": {
+      "default":{"normal":[0,0,1],"roughness":0.85,"material":"metal"},
+      "regions":[
+        {"id":"slate_floor","polygon":[[0,757],[705,717],[1285,634],[1752,519],[1752,897],[0,897]],"normal":[-0.08,0.56,0.825],"roughness":0.84,"material":"floor","feather_px":9},
+        {"id":"amber_disc","ellipse":[416,0,1455,568],"normal":[0.25,-0.15,0.957],"roughness":0.47,"material":"glazing","feather_px":18},
+        {"id":"left_workbench","polygon":[[235,547],[527,544],[576,655],[231,672]],"normal":[0,0.42,0.908],"roughness":0.91,"material":"textile","feather_px":5}
+      ],
+      "lamps":[[65,737,9,8],[297,714,9,8],[524,710,9,8],[761,686,9,8],[1168,618,9,8],[1270,593,9,8],[1376,576,9,8],[1730,517,9,8]],
+      "relight_gain":0.22
+    }
+  }
+}

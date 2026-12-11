@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:cartographers_wake",
+  "title": "Cartographer's Wake",
+  "environment_manifest": "res://content/environments_006/cartographers_wake/environment.json",
+  "preview_image": "res://content/environments_006/cartographers_wake/source.png",
+  "image_size_px": [
+    1752,
+    897
+  ],
+  "extent_m": [
+    17.52,
+    8.97
+  ],
+  "calibration": {
+    "truth": "estimated_art_plane",
+    "source": "Owner-authored original atlas concept; source landmarks selected manually in ES-006.",
+    "note": "Hallway route follows visible floor ahead of the dais and behind the instrument. Extent and collision geometry are artist estimates, with no metric depth assignment to the generated plate.",
+    "source_landmarks_fitted": false,
+    "holdout_registration_claim": false
+  },
+  "actor": {
+    "height_m": 1.65,
+    "crouch_height_m": 1.0,
+    "radius_m": 0.19,
+    "speed_m_s": 2.1,
+    "spawn_px": [
+      110,
+      748
+    ],
+    "z_m": -0.45
+  },
+  "camera": {
+    "pan_limit_px": [
+      6,
+      4
+    ],
+    "overscan_fraction": 0.04,
+    "follow": "continuous_fractional_pixel",
+    "constraint": "Crop-safe bounds derived from actual viewport aspect; no missing backing exposure.",
+    "follow_uses_full_inset": true,
+    "edge_guard_px": 8
+  },
+  "surfaces": [
+    {
+      "id": "main_route",
+      "points_px": [
+        [
+          80,
+          755
+        ],
+        [
+          620,
+          770
+        ],
+        [
+          1120,
+          740
+        ],
+        [
+          1450,
+          750
+        ],
+        [
+          1660,
+          550
+        ],
+        [
+          1700,
+          540
+        ]
+      ],
+      "thickness_m": 0.08,
+      "z_m": -0.45,
+      "truth": "manually_authored_proxy",
+      "fixture_collision": true,
+      "walkable": true
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "left_boundary",
+      "points_px": [
+        [
+          80,
+          785
+        ],
+        [
+          80,
+          255
+        ]
+      ],
+      "thickness_m": 0.06,
+      "z_m": -0.45,
+      "truth": "fixture_boundary"
+    },
+    {
+      "id": "right_boundary",
+      "points_px": [
+        [
+          1700,
+          570
+        ],
+        [
+          1700,
+          40
+        ]
+      ],
+      "thickness_m": 0.06,
+      "z_m": -0.45,
+      "truth": "fixture_boundary"
+    }
+  ],
+  "ladders": [],
+  "anchors": [
+    {
+      "id": "entry",
+      "kind": "entry",
+      "title": "Previous location",
+      "position_px": [
+        105,
+        656
+      ],
+      "arrival_foot_px": [
+        110,
+        748
+      ],
+      "reach_m": 1.25,
+      "z_m": -0.45
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "title": "Continue through the pressure passage",
+      "position_px": [
+        1660,
+        459
+      ],
+      "arrival_foot_px": [
+        1650,
+        555
+      ],
+      "reach_m": 1.3,
+      "z_m": -0.45
+    },
+    {
+      "id": "machine_control",
+      "kind": "interaction",
+      "title": "Cycle the observation insert",
+      "position_px": [
+        1487,
+        625
+      ],
+      "machinery_id": "cartographers_wake_insert",
+      "command": "cycle_insert",
+      "reach_m": 1.5,
+      "z_m": -0.45
+    },
+    {
+      "id": "worklight",
+      "kind": "light",
+      "title": "Layer-aware maintenance light",
+      "position_px": [
+        105,
+        706
+      ],
+      "z_m": 1.2,
+      "colour": "#f4c893",
+      "energy": 0.6,
+      "range_m": 4.5,
+      "reach_m": 0
+    },
+    {
+      "id": "local_fill",
+      "kind": "light",
+      "title": "Source-registered local fill",
+      "position_px": [
+        1650,
+        495
+      ],
+      "z_m": 1.2,
+      "colour": "#f3c58d",
+      "energy": 0.26,
+      "range_m": 3.0,
+      "reach_m": 0
+    }
+  ],
+  "volumes": [
+    {
+      "id": "inhabited_volume",
+      "kind": "atmosphere",
+      "rect_px": [
+        0,
+        0,
+        1752,
+        897
+      ],
+      "z_m": -0.8,
+      "authority": "external_infrastructure_snapshot",
+      "note": "Presentation metadata only; this record does not simulate air or assert a pressure boundary."
+    }
+  ],
+  "navigation": [
+    {
+      "from": "entry",
+      "to": "machine_control",
+      "mode": "walk"
+    },
+    {
+      "from": "machine_control",
+      "to": "exit",
+      "mode": "walk"
+    }
+  ],
+  "connections": [
+    {
+      "anchor_id": "entry",
+      "target_environment_id": "es:brine_conservatory",
+      "target_anchor_id": "exit"
+    },
+    {
+      "anchor_id": "exit",
+      "target_environment_id": "es:low_bell_bunks",
+      "target_anchor_id": "entry"
+    }
+  ],
+  "qualification": {
+    "status": "DRAFT_HOLD",
+    "physical_authority": "builtin_godot_collision_fixture_only",
+    "geometry_reconstructed": false,
+    "metric_depth_claim": false,
+    "owner_acceptance": "pending",
+    "fx_truth": "Two bounded decorative effects at authored depths; accepted external event/snapshot interface supplied by the retained ES002 spatial FX adapter."
+  },
+  "fx_regions": [
+    {
+      "id": "instrument_hall_dust",
+      "kind": "dust",
+      "position_px": [
+        780,
+        460
+      ],
+      "z_m": -1.35,
+      "extent_m": [
+        5.5,
+        1.6,
+        0.25
+      ],
+      "intensity": 0.055,
+      "colour": [
+        0.79,
+        0.71,
+        0.54
+      ],
+      "direction_xyz": [
+        0.08,
+        1,
+        0
+      ],
+      "enabled": true,
+      "source_entity_id": "es006_fixture:cartographers_wake:instrument_hall_dust",
+      "authority": "decorative_presentation_fixture",
+      "note": "Authored laboratory visual. A production infrastructure adapter must supply accepted conditions; no pressure, mass, power or particulate simulation is inferred."
+    },
+    {
+      "id": "exit_lantern",
+      "kind": "light_pulse",
+      "position_px": [
+        1662,
+        502
+      ],
+      "z_m": 0.6,
+      "extent_m": [
+        0.3,
+        0.3,
+        0.25
+      ],
+      "intensity": 0.18,
+      "colour": [
+        1,
+        0.58,
+        0.2
+      ],
+      "direction_xyz": [
+        0.08,
+        1,
+        0
+      ],
+      "enabled": true,
+      "source_entity_id": "es006_fixture:cartographers_wake:exit_lantern",
+      "authority": "decorative_presentation_fixture",
+      "note": "Authored laboratory visual. A production infrastructure adapter must supply accepted conditions; no pressure, mass, power or particulate simulation is inferred.",
+      "light_energy": 0.6,
+      "light_range_m": 2.5
+    }
+  ]
+}

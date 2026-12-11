@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:breath_cistern_study",
+  "classification": "unqualified_donor_contract_laboratory",
+  "mechanisms": [
+    {
+      "id": "breath_cistern_membrane",
+      "title": "Breath Cistern \u00b7 State-interface study",
+      "description": "The flap is a detached redraw with low-alpha contamination outside its main silhouette. It is not a registered replacement for the original canopy. The logical fixture pressure boundary is distinct from this translucent card. Equalize unlocks its lab actuator; no gas flow or pressure load is simulated. Retraction translates the separate carrier. It is not a qualified interpolated full-membrane endpoint.",
+      "default_command": "toggle",
+      "binding": {
+        "entity_id": "es006-fixture:breath_cistern_membrane",
+        "sector_id": "es:breath_cistern_study",
+        "source_kind": "laboratory_fixture"
+      },
+      "commands": [
+        "toggle",
+        "equalize",
+        "toggle_power",
+        "damage",
+        "repair",
+        "remove",
+        "install"
+      ],
+      "fixture": {
+        "kind": "membrane",
+        "actuation_seconds": 1.5,
+        "aligned_angle_rad": 0.28,
+        "initial_state": {
+          "pressure_delta_pa": 20000.0,
+          "pressure_boundary": "sealed"
+        }
+      },
+      "components": [
+        {
+          "id": "membrane_donor",
+          "albedo": "res://content/environments_006/studies/breath_cistern/membrane.png",
+          "dimensions_px": [
+            1536,
+            1024
+          ],
+          "extent_m": [
+            15.36,
+            10.24
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.9,
+          "relight_strength": 0.15,
+          "registration": "unqualified approximate atlas donor; explicit authored laboratory placement",
+          "motion": "translation",
+          "field": "position_fraction",
+          "translation_m": [
+            0,
+            1.8,
+            0
+          ]
+        }
+      ],
+      "lights": [
+        {
+          "position_m": [
+            3.0,
+            0.1,
+            0.3
+          ],
+          "color_rgb": [
+            0.45,
+            0.9,
+            0.55
+          ],
+          "energy": 1.0,
+          "range_m": 2.0,
+          "field": "illumination_fraction",
+          "show_marker": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "An isolated contract laboratory, not a playable atlas location or a qualified source-image separation.",
+    "Native PNG donor bytes are unchanged; no measured metric depth, optical transmission or physical mechanics is claimed.",
+    "The flap is a detached redraw with low-alpha contamination outside its main silhouette. It is not a registered replacement for the original canopy.",
+    "The logical fixture pressure boundary is distinct from this translucent card. Equalize unlocks its lab actuator; no gas flow or pressure load is simulated.",
+    "Retraction translates the separate carrier. It is not a qualified interpolated full-membrane endpoint."
+  ]
+}

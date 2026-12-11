@@ -1,0 +1,224 @@
+{
+	"checks": [
+		{
+			"detail": {
+				"environment_id": "es:low_bell_bunks",
+				"errors": [],
+				"fixture": "builtin_godot_collision_fixture",
+				"generation": 1,
+				"ok": true,
+				"warnings": [
+					"Image-plane geometry and scale are manually estimated; this is not recovered metric scene geometry."
+				]
+			},
+			"name": "low_bell_vertical_layout_valid",
+			"ok": true
+		},
+		{
+			"detail": {
+				"claim": "Explicit fixture route connection; not recovered three-dimensional geometry.",
+				"kind": "authored_lane_handoff",
+				"lane": "stairs",
+				"ok": true
+			},
+			"name": "reachable_explicit_lane_handoff",
+			"ok": true
+		},
+		{
+			"detail": {
+				"foot_px": "(983.7274, 358.0154)",
+				"pose": {
+					"active": true,
+					"adapter": "builtin_godot_collision_fixture",
+					"authority": "laboratory_fixture",
+					"contacts": 3,
+					"crouching": false,
+					"current_height_m": 1.65,
+					"environment_id": "es:low_bell_bunks",
+					"facing": 1.0,
+					"fixture_tick": 299,
+					"generation": 1,
+					"lane": "stairs",
+					"on_floor": true,
+					"physics_claim": "laboratory proxy only; not Rapier",
+					"position_art_m": [
+						0.483636856079102,
+						0.427423059940338,
+						-1.10000002384186
+					],
+					"schema_version": 1,
+					"standing_height_m": 1.65,
+					"tether_fixture": false,
+					"velocity_m_s": [
+						0.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"name": "authored_stair_ramp_climbs_and_low_ceiling_blocks_standing",
+			"ok": true
+		},
+		{
+			"detail": {
+				"foot_px": "(1646.694, 242.0687)",
+				"pose": {
+					"active": true,
+					"adapter": "builtin_godot_collision_fixture",
+					"authority": "laboratory_fixture",
+					"contacts": 1,
+					"crouching": true,
+					"current_height_m": 1.0,
+					"environment_id": "es:low_bell_bunks",
+					"facing": 1.0,
+					"fixture_tick": 599,
+					"generation": 1,
+					"lane": "stairs",
+					"on_floor": true,
+					"physics_claim": "laboratory proxy only; not Rapier",
+					"position_art_m": [
+						3.79846978187561,
+						1.00715625286102,
+						-1.10000002384186
+					],
+					"schema_version": 1,
+					"standing_height_m": 1.65,
+					"tether_fixture": false,
+					"velocity_m_s": [
+						0.727999985218048,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"name": "crouched_actor_reaches_upper_bunk",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "cannot_stand_through_bunk_ceiling",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "crouched_lane_pose_restores",
+			"ok": true
+		},
+		{
+			"detail": {
+				"active": true,
+				"adapter": "builtin_godot_collision_fixture",
+				"authority": "laboratory_fixture",
+				"contacts": 1,
+				"crouching": true,
+				"current_height_m": 1.0,
+				"environment_id": "es:low_bell_bunks",
+				"facing": -1.0,
+				"fixture_tick": 1244,
+				"generation": 1,
+				"lane": "stairs",
+				"on_floor": true,
+				"physics_claim": "laboratory proxy only; not Rapier",
+				"position_art_m": [
+					-3.01399755477905,
+					-1.50647521018982,
+					-1.10000002384186
+				],
+				"schema_version": 1,
+				"standing_height_m": 1.65,
+				"tether_fixture": false,
+				"velocity_m_s": [
+					-0.727999985218048,
+					0.0,
+					0.0
+				]
+			},
+			"name": "crouched_return_descends_without_route_escape",
+			"ok": true
+		},
+		{
+			"detail": {
+				"claim": "Explicit fixture route connection; not recovered three-dimensional geometry.",
+				"kind": "authored_lane_handoff",
+				"lane": "floor",
+				"ok": true
+			},
+			"name": "return_handoff_preserves_facing_and_main_floor",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "returned_actor_resolves_mainfloor_contact",
+			"ok": true
+		}
+	],
+	"claim": "Actual builtin collision ramp and low ceiling in an explicitly authored fixture depth lane. No recovered metric geometry or Rapier claim.",
+	"engine": "4.7.2-stable (official)",
+	"failed": 0,
+	"passed": 9,
+	"samples": [
+		{
+			"phase": "standing_blocked",
+			"pose": {
+				"active": true,
+				"adapter": "builtin_godot_collision_fixture",
+				"authority": "laboratory_fixture",
+				"contacts": 3,
+				"crouching": false,
+				"current_height_m": 1.65,
+				"environment_id": "es:low_bell_bunks",
+				"facing": 1.0,
+				"fixture_tick": 299,
+				"generation": 1,
+				"lane": "stairs",
+				"on_floor": true,
+				"physics_claim": "laboratory proxy only; not Rapier",
+				"position_art_m": [
+					0.483636856079102,
+					0.427423059940338,
+					-1.10000002384186
+				],
+				"schema_version": 1,
+				"standing_height_m": 1.65,
+				"tether_fixture": false,
+				"velocity_m_s": [
+					0.0,
+					0.0,
+					0.0
+				]
+			}
+		},
+		{
+			"phase": "upper_bunk",
+			"pose": {
+				"active": true,
+				"adapter": "builtin_godot_collision_fixture",
+				"authority": "laboratory_fixture",
+				"contacts": 1,
+				"crouching": true,
+				"current_height_m": 1.0,
+				"environment_id": "es:low_bell_bunks",
+				"facing": 1.0,
+				"fixture_tick": 599,
+				"generation": 1,
+				"lane": "stairs",
+				"on_floor": true,
+				"physics_claim": "laboratory proxy only; not Rapier",
+				"position_art_m": [
+					3.79846978187561,
+					1.00715625286102,
+					-1.10000002384186
+				],
+				"schema_version": 1,
+				"standing_height_m": 1.65,
+				"tether_fixture": false,
+				"velocity_m_s": [
+					0.727999985218048,
+					0.0,
+					0.0
+				]
+			}
+		}
+	],
+	"suite": "ES006-LowBell-vertical-route"
+}
