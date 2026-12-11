@@ -4,7 +4,7 @@ Recovered from the recorded implementation after executor loss. No downloads,
 mutations or engine execution occur here. Requalify this recovered commit.
 """
 from __future__ import annotations
-import configparser
+import re
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -70,6 +70,42 @@ def _expect_file(stage: Path, relative: str, expected: str, label: str) -> str:
     if actual != expected:
         raise StageIntegrityError(label + " hash mismatch: " + relative)
     return actual
+
+def _texture_importer(path: Path, relative: str) -> None:
+    """Read only the remap importer scalar, not Godot's full Variant grammar."""
+    if path.stat().st_size > 1024 * 1024:
+        raise StageIntegrityError("Texture import metadata exceeds size bound: " + relative)
+    in_remap = False
+    remap_seen = False
+    importer = None
+    try:
+        with path.open("r", encoding="utf-8") as stream:
+            for index, raw in enumerate(stream):
+                if index >= 4096 or len(raw) > 8192:
+                    raise StageIntegrityError("Texture import metadata exceeds line bound: " + relative)
+                line = raw.strip()
+                if not line or line.startswith((";", "#")):
+                    continue
+                if line == "[remap]":
+                    if remap_seen:
+                        raise StageIntegrityError("Duplicate texture remap section: " + relative)
+                    in_remap = True
+                    remap_seen = True
+                    continue
+                if re.fullmatch(r"\[[A-Za-z_][A-Za-z0-9_/ -]*\]", line):
+                    in_remap = False
+                    continue
+                if in_remap and re.match(r"importer\b", line):
+                    if importer is not None:
+                        raise StageIntegrityError("Duplicate texture importer scalar: " + relative)
+                    match = re.fullmatch(r'importer\s*=\s*"([^"\\]*)"\s*', line)
+                    if match is None:
+                        raise StageIntegrityError("Invalid texture importer scalar: " + relative)
+                    importer = match.group(1)
+    except (OSError, UnicodeError) as exc:
+        raise StageIntegrityError("Invalid texture import metadata contents: " + relative) from exc
+    if not remap_seen or importer != "texture":
+        raise StageIntegrityError("Only the texture importer may regenerate authenticated metadata: " + relative)
 
 def verify_stage(stage: Path | str) -> dict:
     """Return concrete byte-verification evidence or raise StageIntegrityError."""
@@ -190,13 +226,7 @@ def verify_stage(stage: Path | str) -> dict:
             raise StageIntegrityError("Texture import ledger names a different generator engine: " + relative)
         path = _file(root, relative)
         _expect_file(root, relative, generated, "Texture import metadata")
-        parser = configparser.ConfigParser(interpolation=None, strict=True)
-        try:
-            parser.read_string(path.read_text(encoding="utf-8"), source=relative)
-        except (OSError, UnicodeError, configparser.Error) as exc:
-            raise StageIntegrityError("Invalid texture import metadata contents: " + relative) from exc
-        if parser.get("remap", "importer", fallback="").strip() != '"texture"':
-            raise StageIntegrityError("Only the texture importer may regenerate authenticated metadata: " + relative)
+        _texture_importer(path, relative)
         import_transformations[relative] = generated
         import_evidence.append({"path": relative, "upstream_sha256": upstream,
                                 "generated_sha256": generated, "generator_engine_sha256": generator})
