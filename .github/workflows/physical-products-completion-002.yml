@@ -1,0 +1,50 @@
+name: ES-PHYSICAL-005 owner product-only evaluators
+on:
+  push:
+    branches: ["experimental/physical-backend-005-products-002"]
+    paths:
+      - ".github/workflows/physical-products-completion-002.yml"
+      - "tools/physical/product_only_005.py"
+      - "tools/physical/product_only_005.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: product-only-002-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  product:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux
+          - os: windows-2025
+            platform: windows
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Authenticate existing evaluator bytes and prepare directly runnable owner product
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/physical/product_only_005.py --config tools/physical/product_only_005.json --platform ${{ matrix.platform }} --work "${{ runner.temp }}/owner-product-source" --product "${{ runner.temp }}/owner evaluator" --reports "artifacts/product-evidence/${{ matrix.platform }}"
+      - name: Publish product-only ZIP with reciprocal launcher and HOLD provenance
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: owner-product-D021-scoped-HOLD-${{ matrix.platform }}
+          path: "${{ runner.temp }}/owner evaluator/"
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+      - name: Retain repackaging and exact launcher evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: owner-product-proof-${{ matrix.platform }}
+          path: artifacts/product-evidence/${{ matrix.platform }}
+          if-no-files-found: warn
+          retention-days: 30
