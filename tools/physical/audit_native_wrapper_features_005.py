@@ -28,7 +28,7 @@ def relocated_wrapper(binding: dict, destination: Path) -> list[dict]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(source.read_bytes())
     manifest = destination / "Cargo.toml"
-    text = manifest.read_text(encoding="utf-8")
+    text = manifest.read_bytes().decode("utf-8")
     before = tomllib.loads(text)
     expected = copy.deepcopy(before)
     patches = before.get("patch", {}).get("crates-io", {})
@@ -51,7 +51,7 @@ def relocated_wrapper(binding: dict, destination: Path) -> list[dict]:
         translations.append({"crate": name, "original_path": old_path, "metadata_path": new_path})
     if tomllib.loads(text) != expected:
         raise ValueError("Metadata relocation changed more than native patch paths")
-    manifest.write_text(text, encoding="utf-8", newline="\n")
+    manifest.write_bytes(text.encode("utf-8"))
     return translations
 
 
@@ -74,7 +74,10 @@ def main() -> int:
     output.mkdir(parents=True, exist_ok=True)
     receipt = {"schema_version": 1, "status": "AUDIT_FAILED",
                "scope": "Metadata-only resolved-feature audit; no native compilation or new physical qualification",
-               "original_inputs_modified": False, "native_rebuilt": False}
+               "original_inputs_modified": False, "native_rebuilt": False,
+               "audit_source_files": {name: digest(Path(__file__).with_name(name)) for name in (
+                   "audit_native_wrapper_features_005.py", "native_momentum_binding_005.py",
+                   "native_momentum_005.py", "native_candidate.py")}}
     try:
         binding = authenticate_binding(args.native_candidate, args.native_source_work)
         oracle = read_json(args.oracle_build)
