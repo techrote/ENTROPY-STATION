@@ -52,8 +52,14 @@ fn main() {
                     contact_manifold_capsule_capsule(&inverse,&b,&a,0.02*scale,&mut reverse);
                     let mut left=m.points.iter().map(|p|p.dist).collect::<Vec<_>>(); left.sort_by(Real::total_cmp);
                     let mut right=reverse.points.iter().map(|p|p.dist).collect::<Vec<_>>(); right.sort_by(Real::total_cmp);
+                    let witnesses_equal = m.points.iter().all(|p| reverse.points.iter().any(|r|
+                        (p.local_p1-r.local_p2).length()<=2.0e-6*scale
+                            && ((pose*p.local_p2)-(pose*r.local_p1)).length()<=2.0e-6*scale));
+                    let normals_reversed = (m.local_n1+pose.rotation*reverse.local_n1).length()<=2.0e-6;
                     check(label+"_swapped_pair",reverse.points.len()==2&&geometry_valid(inverse,b,a,&reverse,scale as f64)
-                        && left.iter().zip(right.iter()).all(|(a,b)|(a-b).abs()<=2.0e-6*scale),json!({"distances":right}));
+                        && left.iter().zip(right.iter()).all(|(a,b)|(a-b).abs()<=2.0e-6*scale)
+                        && witnesses_equal && normals_reversed,
+                        json!({"distances":right,"unordered_world_witnesses_equal":witnesses_equal,"normals_reversed":normals_reversed}));
                 }
             }
         }
