@@ -1,0 +1,242 @@
+--- a/src/dynamics/rigid_body.rs
++++ b/src/dynamics/rigid_body.rs
+@@ -17,6 +17,77 @@
+ 
+ #[cfg(feature = "dim2")]
+ use crate::num::Zero;
++
++// ES005 experimental native integration state. Derived public angular velocity
++// is quantized to Real, while the integrator retains world momentum between
++// steps. Authored state changes invalidate the cache; serialization omits it.
++#[cfg(feature = "dim3")]
++#[derive(Debug, Copy, Clone)]
++pub(crate) struct AngularMomentumState {
++    pub world: na::Vector3<f64>,
++    pub angular: AngVector,
++    pub rotation: Rotation,
++    pub principal: AngVector,
++    pub frame: Rotation,
++}
++
++#[cfg(feature = "dim3")]
++pub(crate) fn angular_inertia_f64(frame: Rotation, inertia: AngVector) -> na::Matrix3<f64> {
++    let axes = [frame * Vector::X, frame * Vector::Y, frame * Vector::Z];
++    let r = na::Matrix3::from_columns(&axes.map(|v| angular_vector_f64(v)));
++    r * na::Matrix3::from_diagonal(&angular_vector_f64(inertia)) * r.transpose()
++}
++
++#[cfg(feature = "dim3")]
++pub(crate) fn angular_inverse_inertia_real(frame: Rotation, inertia: AngVector) -> Option<crate::math::AngularInertia> {
++    angular_inertia_f64(frame, inertia).try_inverse().map(|m| {
++        let cols = core::array::from_fn::<_,3,_>(|j| Vector::new(m[(0,j)] as Real,m[(1,j)] as Real,m[(2,j)] as Real));
++        crate::math::AngularInertia::from_sdp_matrix(crate::math::Matrix::from_cols(cols[0],cols[1],cols[2]))
++    })
++}
++
++#[cfg(feature = "dim3")]
++pub(crate) fn angular_vector_f64(v: AngVector) -> na::Vector3<f64> {
++    na::Vector3::new(v.x as f64, v.y as f64, v.z as f64)
++}
++
++#[cfg(feature = "dim3")]
++pub(crate) fn angular_vector_real(v: na::Vector3<f64>) -> AngVector {
++    AngVector::new(v.x as Real, v.y as Real, v.z as Real)
++}
++
++// ES005 v2: retained integration coordinates with one Real publication.
++// This per-body state is not serialized. Authored changes and CCD truncation
++// invalidate the expected pose/velocity; it never stores a pair-wide target.
++pub(crate) type LinearVector64 = na::SVector<f64, { crate::math::DIM }>;
++
++#[derive(Debug, Copy, Clone)]
++pub(crate) struct TranslationState {
++    pub momentum: LinearVector64,
++    pub center: LinearVector64,
++    pub velocity: Vector,
++    pub expected_pose: Pose,
++    pub local_com: Vector,
++    pub mass: Real,
++}
++
++pub(crate) fn linear_vector_f64(v: Vector) -> LinearVector64 {
++    LinearVector64::from_fn(|axis, _| v[axis] as f64)
++}
++
++pub(crate) fn linear_vector_real(v: LinearVector64) -> Vector {
++    let mut result = Vector::ZERO;
++    for axis in 0..crate::math::DIM { result[axis] = v[axis] as Real; }
++    result
++}
++
++#[cfg(feature = "dim2")]
++#[derive(Debug, Copy, Clone)]
++pub(crate) struct PlanarMomentumState {
++    pub momentum: f64,
++    pub angular: Real,
++    pub inertia: Real,
++}
+ 
+ #[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
+ /// A physical object that can move, rotate, and collide with other objects in your simulation.
+@@ -51,6 +122,14 @@
+     pub(crate) damping: RigidBodyDamping<Real>,
+     pub(crate) vels: RigidBodyVelocity<Real>,
+     pub(crate) forces: RigidBodyForces,
++    #[cfg_attr(feature = "serde-serialize", serde(skip))]
++    pub(crate) translation_state: Option<TranslationState>,
++    #[cfg(feature = "dim2")]
++    #[cfg_attr(feature = "serde-serialize", serde(skip))]
++    pub(crate) planar_momentum: Option<PlanarMomentumState>,
++    #[cfg(feature = "dim3")]
++    #[cfg_attr(feature = "serde-serialize", serde(skip))]
++    pub(crate) angular_momentum: Option<AngularMomentumState>,
+     pub(crate) mprops: RigidBodyMassProps,
+ 
+     pub(crate) ccd_vels: RigidBodyVelocity<Real>,
+@@ -104,6 +183,11 @@
+             vels: RigidBodyVelocity::default(),
+             damping: RigidBodyDamping::default(),
+             forces: RigidBodyForces::default(),
++            translation_state: None,
++            #[cfg(feature = "dim2")]
++            planar_momentum: None,
++            #[cfg(feature = "dim3")]
++            angular_momentum: None,
+             ccd: RigidBodyCcd::default(),
+             ids: RigidBodyIds::default(),
+             colliders: RigidBodyColliders::default(),
+@@ -121,11 +205,66 @@
+         }
+     }
+ 
++    #[cfg(feature = "dim3")]
++    pub(crate) fn native_angular_momentum(&self) -> Option<AngularMomentumState> {
++        if !self.is_dynamic() || !self.forces.gyroscopic_forces_enabled
++            || self.is_rotation_locked() != [false; 3]
++            || self.mprops.local_mprops.inv_principal_inertia.min_element() <= 0.0 { return None; }
++        let principal = self.mprops.local_mprops.principal_inertia();
++        let frame = self.mprops.local_mprops.principal_inertia_local_frame;
++        if let Some(state) = self.angular_momentum {
++            if state.angular == self.vels.angvel && state.rotation == self.pos.position.rotation
++                && state.principal == principal && state.frame == frame { return Some(state); }
++        }
++        Some(AngularMomentumState {
++            world: angular_inertia_f64(self.pos.position.rotation * frame, principal)
++                * angular_vector_f64(self.vels.angvel),
++            angular: self.vels.angvel, rotation: self.pos.position.rotation, principal, frame,
++        })
++    }
++
++    pub(crate) fn native_translation_state(&self) -> Option<TranslationState> {
++        let mass = self.mass();
++        if !self.is_dynamic() || self.is_soft_frame() || !mass.is_finite() || mass <= 0.0
++            || self.mprops.effective_inv_mass.min_element() <= 0.0 { return None; }
++        let local_com = self.mprops.local_mprops.local_com;
++        if let Some(state) = self.translation_state {
++            if state.velocity == self.vels.linvel && state.mass == mass
++                && state.expected_pose == self.pos.position && state.local_com == local_com {
++                return Some(state);
++            }
++        }
++        Some(TranslationState {
++            momentum: linear_vector_f64(self.vels.linvel) * mass as f64,
++            center: linear_vector_f64(self.mprops.world_com),
++            velocity: self.vels.linvel, expected_pose: self.pos.position, local_com, mass,
++        })
++    }
++
++    #[cfg(feature = "dim2")]
++    pub(crate) fn native_planar_momentum(&self) -> Option<PlanarMomentumState> {
++        let inertia = self.mprops.local_mprops.principal_inertia();
++        if !self.is_dynamic() || self.is_soft_frame() || !inertia.is_finite() || inertia <= 0.0
++            || self.mprops.effective_world_inv_inertia <= 0.0 { return None; }
++        if let Some(state) = self.planar_momentum {
++            if state.angular == self.vels.angvel && state.inertia == inertia { return Some(state); }
++        }
++        Some(PlanarMomentumState {
++            momentum: self.vels.angvel as f64 * inertia as f64,
++            angular: self.vels.angvel, inertia,
++        })
++    }
++
+     pub(crate) fn reset_internal_references(&mut self) {
+         self.colliders.0 = Vec::new();
+         self.ids = Default::default();
+         self.soft_body = crate::dynamics::SoftBodyHandle::invalid();
+         self.soft_cluster = u32::MAX;
++        self.translation_state = None;
++        #[cfg(feature = "dim2")]
++        { self.planar_momentum = None; }
++        #[cfg(feature = "dim3")]
++        { self.angular_momentum = None; }
+     }
+ 
+     /// Copy all the characteristics from `other` to `self`.
+@@ -154,6 +293,11 @@
+             vels,
+             damping,
+             forces,
++            translation_state: _translation_state,
++            #[cfg(feature = "dim2")]
++            planar_momentum: _planar_momentum,
++            #[cfg(feature = "dim3")]
++            angular_momentum: _angular_momentum,
+             ccd,
+             ids: _ids,             // Internal ids must not be overwritten.
+             colliders: _colliders, // This function cannot be used to edit collider sets.
+@@ -176,6 +320,11 @@
+         self.vels = *vels;
+         self.damping = *damping;
+         self.forces = *forces;
++        self.translation_state = None;
++        #[cfg(feature = "dim2")]
++        { self.planar_momentum = None; }
++        #[cfg(feature = "dim3")]
++        { self.angular_momentum = None; }
+         self.ccd = *ccd;
+         self.activation = *activation;
+         self.body_type = *body_type;
+@@ -1450,7 +1599,14 @@
+     #[profiling::function]
+     pub fn apply_impulse(&mut self, impulse: Vector, wake_up: bool) {
+         if impulse != Vector::ZERO && self.body_type.is_dynamic() {
++            let native = self.native_translation_state();
+             self.vels.linvel += impulse * self.mprops.effective_inv_mass;
++            self.translation_state = native.map(|mut state| {
++                state.momentum += linear_vector_f64(impulse);
++                self.vels.linvel = linear_vector_real(state.momentum / state.mass as f64);
++                state.velocity = self.vels.linvel;
++                state
++            });
+ 
+             if wake_up {
+                 self.wake_up(true);
+@@ -1465,7 +1621,14 @@
+     #[profiling::function]
+     pub fn apply_torque_impulse(&mut self, torque_impulse: Real, wake_up: bool) {
+         if !torque_impulse.is_zero() && self.body_type.is_dynamic() {
++            let native = self.native_planar_momentum();
+             self.vels.angvel += self.mprops.effective_world_inv_inertia * torque_impulse;
++            self.planar_momentum = native.map(|mut state| {
++                state.momentum += torque_impulse as f64;
++                self.vels.angvel = (state.momentum / state.inertia as f64) as Real;
++                state.angular = self.vels.angvel;
++                state
++            });
+ 
+             if wake_up {
+                 self.wake_up(true);
+@@ -1481,7 +1644,13 @@
+     #[profiling::function]
+     pub fn apply_torque_impulse(&mut self, torque_impulse: Vector, wake_up: bool) {
+         if torque_impulse != Vector::ZERO && self.body_type.is_dynamic() {
++            let native_momentum = self.native_angular_momentum();
+             self.vels.angvel += self.mprops.effective_world_inv_inertia * torque_impulse;
++            self.angular_momentum = native_momentum.map(|mut state| {
++                state.world += angular_vector_f64(torque_impulse);
++                state.angular = self.vels.angvel;
++                state
++            });
+ 
+             if wake_up {
+                 self.wake_up(true);

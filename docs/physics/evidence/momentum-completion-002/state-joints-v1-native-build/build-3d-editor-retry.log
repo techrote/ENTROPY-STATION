@@ -1,0 +1,22 @@
+warning: failed to save last-use data
+This may prevent cargo from accurately tracking what is being used in its global cache. This information is used for automatically removing unused data in the cache.
+
+database or disk is full
+
+Caused by:
+  Error code 13: database or disk is full
+   Compiling godot-core v0.5.5
+   Compiling rapier3d v0.36.1 (/tmp/es-momentum-002/state-joints-build/sources/rapier3d)
+warning: unused import: `crate::utils::ScalarType`
+  --> /tmp/es-momentum-002/state-joints-build/sources/rapier3d/src/dynamics/solver/joint_constraint/joint_constraint_builder.rs:16:5
+   |
+16 |     crate::utils::ScalarType,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rapier3d` (lib) generated 1 warning (run `cargo fix --lib -p rapier3d` to apply 1 suggestion)
+   Compiling salva3d v0.11.0
+   Compiling godot v0.5.5
+   Compiling godot-rapier v0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v1-cooperative-join (/tmp/es-momentum-002/state-joints-build/wrapper)
+    Finished `dev` profile [optimized] target(s) in 3m 56s

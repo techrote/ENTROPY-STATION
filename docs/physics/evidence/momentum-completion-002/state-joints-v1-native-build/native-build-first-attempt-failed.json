@@ -1,0 +1,1546 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+  "candidate_id": "es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v1-cooperative-join",
+  "status": "BUILD_FAILED",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "source": {
+    "commit": "09e4c421d4cebb7bf8c034e755e13c2b7ec74f30",
+    "tree": "23579c8ee73729cb07cef3e40e3766dc971b3917",
+    "dirty": false
+  },
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "target": "x86_64-unknown-linux-gnu",
+  "profile": "dev",
+  "mode": "stock-rebuild",
+  "momentum_mode": "state-joints-v1",
+  "wrapper_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+  "engine_version": "4.7.2-stable",
+  "builder_source_sha256": "9792fd493f1e89a6c4bf2ec829f430a03ee35f71a4fa5c13f83853171bddca80",
+  "debug_symbols_requested": false,
+  "runtime_version": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v1-cooperative-join",
+  "native_physics_source_changed": true,
+  "native_scheduling_changed": true,
+  "editor_documentation_enabled": true,
+  "selected_backend_changed": false,
+  "owner_hardware_qualified": false,
+  "commands": [
+    {
+      "command": [
+        "rustc",
+        "+1.94.0",
+        "--version",
+        "--verbose"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.1323433710003883,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "rustc.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "--version",
+        "--verbose"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.031924991999403574,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "cargo.log"
+    },
+    {
+      "command": [
+        "/workspace/scratch/9e5d3d50aae9/collision-wrapper-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--dump-extension-api",
+        "--dump-gdextension-interface"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-package/generated-api",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.5498590989991499,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "dump-api.log"
+    },
+    {
+      "command": [
+        "git",
+        "init"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.00661439899886318,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "source-init.log"
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.008101657000224805,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "source-eol.log"
+    },
+    {
+      "command": [
+        "git",
+        "fetch",
+        "--depth=1",
+        "https://github.com/appsinacup/godot-rapier-physics.git",
+        "7bd25b62de20078419f059e6a157df5ded350902"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.6796647070004838,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "source-fetch.log"
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.3750405509999837,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "source-checkout.log"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.003550059000190231,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "source-identity.log"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.003383119999853079,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "source-tree.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "fetch",
+        "--locked"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.16431893199842307,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "fetch-original-locked.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "metadata",
+        "--offline",
+        "--format-version=1",
+        "--features",
+        "single-dim2,single-dim3,api-custom"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.10436271800062968,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "resolve-native-sources.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "HEAD",
+        "--",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.0041714050003065495,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "wrapper-delta.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "tree",
+        "--locked",
+        "--offline",
+        "-e",
+        "features",
+        "--features",
+        "serde-serialize,parallel,single-dim2,api-custom"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.06753778799975407,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "features-2d-runtime.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--features",
+        "serde-serialize,parallel,single-dim2,api-custom"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 181.5843641700012,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "build-2d-runtime.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "tree",
+        "--locked",
+        "--offline",
+        "-e",
+        "features",
+        "--features",
+        "serde-serialize,parallel,single-dim2,api-custom,register-docs"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.10307632600051875,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "features-2d-editor.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--features",
+        "serde-serialize,parallel,single-dim2,api-custom,register-docs"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 136.9251735429989,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "build-2d-editor.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "tree",
+        "--locked",
+        "--offline",
+        "-e",
+        "features",
+        "--features",
+        "serde-serialize,parallel,single-dim3,api-custom"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.16531133799981035,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "features-3d-runtime.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--features",
+        "serde-serialize,parallel,single-dim3,api-custom"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 145.48983013100042,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "build-3d-runtime.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "tree",
+        "--locked",
+        "--offline",
+        "-e",
+        "features",
+        "--features",
+        "serde-serialize,parallel,single-dim3,api-custom,register-docs"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.10115278699959163,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "features-3d-editor.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--features",
+        "serde-serialize,parallel,single-dim3,api-custom,register-docs"
+      ],
+      "working_directory": "/tmp/es-momentum-002/state-joints-build/wrapper",
+      "returncode": 101,
+      "process_returncode": 101,
+      "elapsed_s": 32.8530702879998,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "build-3d-editor.log"
+    }
+  ],
+  "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)\nbinary: rustc\ncommit-hash: 4a4ef493e3a1488c6e321570238084b38948f6db\ncommit-date: 2026-03-02\nhost: x86_64-unknown-linux-gnu\nrelease: 1.94.0\nLLVM version: 21.1.8",
+  "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)\nrelease: 1.94.0\ncommit-hash: 85eff7c80277b57f78b11e28d14154ab12fcf643\ncommit-date: 2026-01-15\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.2 (sys:0.20.3 vendored)\nlibcurl: 8.17.0-DEV (sys:0.4.84+curl-8.17.0 vendored ssl:OpenSSL/3.5.4)\nssl: OpenSSL 3.5.4 30 Sep 2025\nos: Debian 13.0.0 [64-bit]",
+  "rust_standard_library_notices": {
+    "schema_version": 1,
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)\nbinary: rustc\ncommit-hash: 4a4ef493e3a1488c6e321570238084b38948f6db\ncommit-date: 2026-03-02\nhost: x86_64-unknown-linux-gnu\nrelease: 1.94.0\nLLVM version: 21.1.8",
+    "scope": "Original compiler-distribution standard-library copyright and conservative license-text inventory; not a linkage map",
+    "files": {
+      "COPYRIGHT-library.html": {
+        "sha256": "af70aaabed1b73e872f14f9130db37e09f3f4d73a5f7c598b9173697a5d2729f",
+        "bytes": 425661
+      },
+      "licenses/Apache-2.0.txt": {
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "bytes": 10280
+      },
+      "licenses/BSD-2-Clause.txt": {
+        "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+        "bytes": 1267
+      },
+      "licenses/CC-BY-SA-4.0.txt": {
+        "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+        "bytes": 20137
+      },
+      "licenses/GCC-exception-3.1.txt": {
+        "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54",
+        "bytes": 3320
+      },
+      "licenses/GPL-2.0-only.txt": {
+        "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af",
+        "bytes": 17642
+      },
+      "licenses/GPL-3.0-or-later.txt": {
+        "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2",
+        "bytes": 34795
+      },
+      "licenses/ISC.txt": {
+        "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381",
+        "bytes": 730
+      },
+      "licenses/LLVM-exception.txt": {
+        "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+        "bytes": 919
+      },
+      "licenses/MIT.txt": {
+        "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+        "bytes": 1078
+      },
+      "licenses/NCSA.txt": {
+        "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630",
+        "bytes": 1676
+      },
+      "licenses/OFL-1.1.txt": {
+        "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+        "bytes": 4016
+      },
+      "licenses/Unicode-3.0.txt": {
+        "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+        "bytes": 1995
+      }
+    }
+  },
+  "engine_archive": {
+    "name": "Godot_v4.7.2-stable_linux.x86_64.zip",
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip",
+    "expected_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+    "actual_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+    "bytes": 77860424,
+    "reused_verified_cache": true
+  },
+  "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "generated_api": {
+    "json_sha256": "d0e4c08c03b165156dabe6bfb6a906baf0069189f62035341230a246c86d6986",
+    "interface_sha256": "640b48188708ba0016f8d7ace9e0e1d3279a41fa1226c59ff3193b15538bd254",
+    "header": {
+      "version_major": 4,
+      "version_minor": 7,
+      "version_patch": 2,
+      "version_status": "stable",
+      "version_build": "official",
+      "version_full_name": "Godot Engine v4.7.2.stable.official",
+      "precision": "single"
+    }
+  },
+  "wrapper_tree": "f2a1539fde1cad4d6c4a10e10d05ed8c55c0e38d",
+  "original_cargo_lock_sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+  "native_source_derivation": [
+    {
+      "crate": "rapier2d",
+      "archive": {
+        "name": "rapier2d-0.36.1.crate",
+        "url": "https://static.crates.io/crates/rapier2d/rapier2d-0.36.1.crate",
+        "expected_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+        "actual_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+        "bytes": 796697,
+        "reused_verified_cache": true
+      },
+      "patches": [
+        {
+          "schema_version": 1,
+          "experiment": "native-momentum-005",
+          "mode": "state-joints-v1",
+          "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+          "native_real_changed": false,
+          "source_index_sha256": "7b493083c8ad78c16ad59f658d0767cb3fc8b6c53bf8803981f3b35dd6842885",
+          "additional_source_indices": [
+            {
+              "path": "joint-v1-source-index.json",
+              "sha256": "053432aaf7710345e70e418ad21fc2446aed842af38578fe519546853f2464c0"
+            },
+            {
+              "path": "state-v1-source-index.json",
+              "sha256": "7a9bc9b3b534bdebd35e233b424331ed7a8c6de0f44f39bc85f5fad5058fa1e4"
+            }
+          ],
+          "changes": [
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+              "original_sha256": "f1d273d32942f6c71706119eeef839b3f3e06ad94eb05073dfca55338c976d01",
+              "modified_sha256": "86aec6a8a649f5c842261d85289c70cb9dbd1949e5fc04de76d4e0487afe7cc4",
+              "patch": "contact_with_coulomb_friction.patch",
+              "patch_sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b"
+            },
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+              "original_sha256": "1ae23e76b0e5d67e30eb96bafc679abdfc209dea9746f1be8cab2af96d7cb219",
+              "modified_sha256": "8750be637fb75aaaf159cc008a5751791d177e52d5a1b107ea70c19d64ef2ab0",
+              "patch": "contact_with_twist_friction.patch",
+              "patch_sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/solve.rs",
+              "original_sha256": "c9d1b21bd474d174d6dada560d0fd651b280de8e0161cc5867f174fe5b5db63f",
+              "modified_sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+              "patch": "joint-v1/solve.rs.patch",
+              "patch_sha256": "076c4a94a8204e7c392f2df4c29ecfc847da9103380b958615cc269a9911cd3b"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+              "original_sha256": "5d9a6bdf472458f4315e5d6c099d3a4e6015c08edebfebdaf958b7cca0a22219",
+              "modified_sha256": "e18119de20ee44990a5d6e99ef2e8b332238230f621fe1484a5d19da14ceeb6e",
+              "patch": "joint-v1/joint_constraint_builder.rs.patch",
+              "patch_sha256": "bbf9cd8819bf2455b02e5af70a8614620e591ae3f4d096a6af73dd721788b892"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+              "original_sha256": "a7ee6680a61bdabaf915b1ae557da190485c7c19ce5de3a6585f8a0033cb22b7",
+              "modified_sha256": "24ae5229f1184722b10570d394d4b9aca3dd2c19327e4873632b47793f2ddfe1",
+              "patch": "joint-v1/joint_constraint_helper.rs.patch",
+              "patch_sha256": "a0d62c979bf13fce959987931827f2751e1c235a99e276b0e66b952e8d500d66"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+              "original_sha256": "2402babd0039143d5886a8944476ff08aa6e58a7d5b085029d2e717a54c5a741",
+              "modified_sha256": "4319d48d1f4f2ddf297196fc792056c931ae68be87e79c826443c654cacd8dd0",
+              "patch": "joint-v1/joint_velocity_constraint.rs.patch",
+              "patch_sha256": "df7b81f2f0fcce6e782ec778e74743a7737343d7915e3d003a1c9c7fdccbd460"
+            },
+            {
+              "path": "src/dynamics/rigid_body.rs",
+              "original_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+              "modified_sha256": "79dd6cc706b40ab120706a97b8b4e4f10d1bf459a622c85b078eb173d03ff067",
+              "patch": "state-v1/rigid_body.rs.patch",
+              "patch_sha256": "d2316be1359ac09206e6c5d74143f4837c69df0f50a891455bc1444cbc1c8c7c"
+            },
+            {
+              "path": "src/dynamics/rigid_body_components.rs",
+              "original_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+              "modified_sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+              "patch": "state-v1/rigid_body_components.rs.patch",
+              "patch_sha256": "7048a531ba04f3cdac87d0b7bdc7b3033938d1ee8c02df0143a97efb740c61e9"
+            },
+            {
+              "path": "src/dynamics/solver/velocity_solver.rs",
+              "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+              "modified_sha256": "6b69da9335f2c022792cec8deb74c0d06e9224507ccab2c773f8a82278b6c2ae",
+              "patch": "state-v1/velocity_solver.rs.patch",
+              "patch_sha256": "c7e6182f5723016dc957120f7cea9363c101fd4fb563ae1b3e33391b13b2bcdc"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+              "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+              "modified_sha256": "c7564d07561f57520ab9f6bdca810e66289e6cbe071557ea97f09bb5f384d9b0",
+              "patch": "state-v1/worker.rs.patch",
+              "patch_sha256": "5ec5689a70d37cd631ec08eb9fcd72ce1ae07ef3a61753f3f0b213df9be0c251"
+            }
+          ],
+          "scope": "Native integration and selected finite-pair contact/joint Jacobians; no script state projection",
+          "limitations": [
+            "Original f32 nominal and gyro-on cases pass in state-v1 research; gyro-off negative and broader controls retain failures",
+            "f64 is a separately labelled precision control, not a Godot migration",
+            "Multibody and locked/static/kinematic conservation require separate external reaction ledgers",
+            "Gyro-disabled bodies deliberately retain the original negative-control behavior"
+          ]
+        },
+        {
+          "source": "/tmp/es-momentum-002/state-joints-build/sources/rapier2d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "ebf88ea45269d79a82f164df94840395cafe64e89acd8850188280fbd69e3469",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        }
+      ],
+      "vcs": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier2d"
+      }
+    },
+    {
+      "crate": "rapier3d",
+      "archive": {
+        "name": "rapier3d-0.36.1.crate",
+        "url": "https://static.crates.io/crates/rapier3d/rapier3d-0.36.1.crate",
+        "expected_sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+        "actual_sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+        "bytes": 872641,
+        "reused_verified_cache": true
+      },
+      "patches": [
+        {
+          "schema_version": 1,
+          "experiment": "native-momentum-005",
+          "mode": "state-joints-v1",
+          "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+          "native_real_changed": false,
+          "source_index_sha256": "7b493083c8ad78c16ad59f658d0767cb3fc8b6c53bf8803981f3b35dd6842885",
+          "additional_source_indices": [
+            {
+              "path": "joint-v1-source-index.json",
+              "sha256": "053432aaf7710345e70e418ad21fc2446aed842af38578fe519546853f2464c0"
+            },
+            {
+              "path": "state-v1-source-index.json",
+              "sha256": "7a9bc9b3b534bdebd35e233b424331ed7a8c6de0f44f39bc85f5fad5058fa1e4"
+            }
+          ],
+          "changes": [
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+              "original_sha256": "f1d273d32942f6c71706119eeef839b3f3e06ad94eb05073dfca55338c976d01",
+              "modified_sha256": "86aec6a8a649f5c842261d85289c70cb9dbd1949e5fc04de76d4e0487afe7cc4",
+              "patch": "contact_with_coulomb_friction.patch",
+              "patch_sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b"
+            },
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+              "original_sha256": "1ae23e76b0e5d67e30eb96bafc679abdfc209dea9746f1be8cab2af96d7cb219",
+              "modified_sha256": "8750be637fb75aaaf159cc008a5751791d177e52d5a1b107ea70c19d64ef2ab0",
+              "patch": "contact_with_twist_friction.patch",
+              "patch_sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/solve.rs",
+              "original_sha256": "c9d1b21bd474d174d6dada560d0fd651b280de8e0161cc5867f174fe5b5db63f",
+              "modified_sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+              "patch": "joint-v1/solve.rs.patch",
+              "patch_sha256": "076c4a94a8204e7c392f2df4c29ecfc847da9103380b958615cc269a9911cd3b"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+              "original_sha256": "5d9a6bdf472458f4315e5d6c099d3a4e6015c08edebfebdaf958b7cca0a22219",
+              "modified_sha256": "e18119de20ee44990a5d6e99ef2e8b332238230f621fe1484a5d19da14ceeb6e",
+              "patch": "joint-v1/joint_constraint_builder.rs.patch",
+              "patch_sha256": "bbf9cd8819bf2455b02e5af70a8614620e591ae3f4d096a6af73dd721788b892"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+              "original_sha256": "a7ee6680a61bdabaf915b1ae557da190485c7c19ce5de3a6585f8a0033cb22b7",
+              "modified_sha256": "24ae5229f1184722b10570d394d4b9aca3dd2c19327e4873632b47793f2ddfe1",
+              "patch": "joint-v1/joint_constraint_helper.rs.patch",
+              "patch_sha256": "a0d62c979bf13fce959987931827f2751e1c235a99e276b0e66b952e8d500d66"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+              "original_sha256": "2402babd0039143d5886a8944476ff08aa6e58a7d5b085029d2e717a54c5a741",
+              "modified_sha256": "4319d48d1f4f2ddf297196fc792056c931ae68be87e79c826443c654cacd8dd0",
+              "patch": "joint-v1/joint_velocity_constraint.rs.patch",
+              "patch_sha256": "df7b81f2f0fcce6e782ec778e74743a7737343d7915e3d003a1c9c7fdccbd460"
+            },
+            {
+              "path": "src/dynamics/rigid_body.rs",
+              "original_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+              "modified_sha256": "79dd6cc706b40ab120706a97b8b4e4f10d1bf459a622c85b078eb173d03ff067",
+              "patch": "state-v1/rigid_body.rs.patch",
+              "patch_sha256": "d2316be1359ac09206e6c5d74143f4837c69df0f50a891455bc1444cbc1c8c7c"
+            },
+            {
+              "path": "src/dynamics/rigid_body_components.rs",
+              "original_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+              "modified_sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+              "patch": "state-v1/rigid_body_components.rs.patch",
+              "patch_sha256": "7048a531ba04f3cdac87d0b7bdc7b3033938d1ee8c02df0143a97efb740c61e9"
+            },
+            {
+              "path": "src/dynamics/solver/velocity_solver.rs",
+              "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+              "modified_sha256": "6b69da9335f2c022792cec8deb74c0d06e9224507ccab2c773f8a82278b6c2ae",
+              "patch": "state-v1/velocity_solver.rs.patch",
+              "patch_sha256": "c7e6182f5723016dc957120f7cea9363c101fd4fb563ae1b3e33391b13b2bcdc"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+              "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+              "modified_sha256": "c7564d07561f57520ab9f6bdca810e66289e6cbe071557ea97f09bb5f384d9b0",
+              "patch": "state-v1/worker.rs.patch",
+              "patch_sha256": "5ec5689a70d37cd631ec08eb9fcd72ce1ae07ef3a61753f3f0b213df9be0c251"
+            }
+          ],
+          "scope": "Native integration and selected finite-pair contact/joint Jacobians; no script state projection",
+          "limitations": [
+            "Original f32 nominal and gyro-on cases pass in state-v1 research; gyro-off negative and broader controls retain failures",
+            "f64 is a separately labelled precision control, not a Godot migration",
+            "Multibody and locked/static/kinematic conservation require separate external reaction ledgers",
+            "Gyro-disabled bodies deliberately retain the original negative-control behavior"
+          ]
+        },
+        {
+          "source": "/tmp/es-momentum-002/state-joints-build/sources/rapier3d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "82f5f87812cd73fb3ece81f06a4992caf767300f6d3217f09ff6c2ebaafde595",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        }
+      ],
+      "vcs": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier3d"
+      }
+    }
+  ],
+  "resolved_cargo_lock_sha256": "bfc9a795eb09ac8a5e10909663a5c8276a380062f52c9a1a162f05db8d5bcf95",
+  "unrelated_registry_lock_unchanged": true,
+  "crate_archives": [
+    {
+      "name": "aho-corasick",
+      "version": "1.1.5",
+      "sha256": "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba",
+      "bytes": 184315
+    },
+    {
+      "name": "allocator-api2",
+      "version": "0.2.21",
+      "sha256": "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923",
+      "bytes": 63622
+    },
+    {
+      "name": "approx",
+      "version": "0.5.1",
+      "sha256": "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6",
+      "bytes": 15100
+    },
+    {
+      "name": "arrayvec",
+      "version": "0.7.8",
+      "sha256": "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56",
+      "bytes": 33260
+    },
+    {
+      "name": "autocfg",
+      "version": "1.5.1",
+      "sha256": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+      "bytes": 18911
+    },
+    {
+      "name": "bincode",
+      "version": "1.3.3",
+      "sha256": "b1f45e9417d87227c7a56d22e471c6206462cba514c7590c09aff4cf6d1ddcad",
+      "bytes": 28958
+    },
+    {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+      "bytes": 51678
+    },
+    {
+      "name": "bumpalo",
+      "version": "3.20.3",
+      "sha256": "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649",
+      "bytes": 98671
+    },
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "sha256": "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797",
+      "bytes": 54075
+    },
+    {
+      "name": "byteorder",
+      "version": "1.5.0",
+      "sha256": "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b",
+      "bytes": 23288
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "bytes": 9578
+    },
+    {
+      "name": "crossbeam-deque",
+      "version": "0.8.8",
+      "sha256": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+      "bytes": 24634
+    },
+    {
+      "name": "crossbeam-epoch",
+      "version": "0.9.21",
+      "sha256": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+      "bytes": 47936
+    },
+    {
+      "name": "crossbeam-utils",
+      "version": "0.8.23",
+      "sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+      "bytes": 47174
+    },
+    {
+      "name": "downcast-rs",
+      "version": "2.0.2",
+      "sha256": "117240f60069e65410b3ae1bb213295bd828f707b5bec6596a1afc8793ce0cbc",
+      "bytes": 12730
+    },
+    {
+      "name": "either",
+      "version": "1.19.0",
+      "sha256": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be",
+      "bytes": 22501
+    },
+    {
+      "name": "ena",
+      "version": "0.14.4",
+      "sha256": "eabffdaee24bd1bf95c5ef7cec31260444317e72ea56c4c91750e8b7ee58d5f1",
+      "bytes": 23421
+    },
+    {
+      "name": "equivalent",
+      "version": "1.0.3",
+      "sha256": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826",
+      "bytes": 7495
+    },
+    {
+      "name": "fnv",
+      "version": "1.0.7",
+      "sha256": "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1",
+      "bytes": 11266
+    },
+    {
+      "name": "foldhash",
+      "version": "0.2.0",
+      "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb",
+      "bytes": 23329
+    },
+    {
+      "name": "futures-core",
+      "version": "0.3.34",
+      "sha256": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e",
+      "bytes": 14692
+    },
+    {
+      "name": "futures-task",
+      "version": "0.3.34",
+      "sha256": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd",
+      "bytes": 11376
+    },
+    {
+      "name": "futures-util",
+      "version": "0.3.34",
+      "sha256": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc",
+      "bytes": 169782
+    },
+    {
+      "name": "gdextension-api",
+      "version": "0.5.1",
+      "sha256": "3489a9e7463353467db3cfe3eb12de31c9b6200e4f928bde4959bf5db5b31d2f",
+      "bytes": 8533514
+    },
+    {
+      "name": "generational-arena",
+      "version": "0.2.9",
+      "sha256": "877e94aff08e743b651baaea359664321055749b398adff8740a7399af7796e7",
+      "bytes": 21409
+    },
+    {
+      "name": "glam",
+      "version": "0.30.10",
+      "sha256": "19fc433e8437a212d1b6f1e68c7824af3aed907da60afa994e7f542d18d12aa9",
+      "bytes": 773605
+    },
+    {
+      "name": "glam",
+      "version": "0.31.1",
+      "sha256": "556f6b2ea90b8d15a74e0e7bb41671c9bdf38cd9f78c284d750b9ce58a2b5be7",
+      "bytes": 829131
+    },
+    {
+      "name": "glam",
+      "version": "0.32.1",
+      "sha256": "f70749695b063ecbf6b62949ccccde2e733ec3ecbbd71d467dca4e5c6c97cca0",
+      "bytes": 830817
+    },
+    {
+      "name": "glam",
+      "version": "0.33.12",
+      "sha256": "37bfe73dc8ec21f54d181e5a60554327ec3f1c600c455a75ccbfc65d2106a6c4",
+      "bytes": 833998
+    },
+    {
+      "name": "glamx",
+      "version": "0.3.1",
+      "sha256": "28d74079318e3a077bd3d15faa90fde24fa37bb9f157f92f853e6019a15fd413",
+      "bytes": 28827
+    },
+    {
+      "name": "godot",
+      "version": "0.5.5",
+      "sha256": "e21dfe3a0c8c253cb293a4f915f2359fdb4cf45a4d0557cb1841ea99aae4edfb",
+      "bytes": 17953
+    },
+    {
+      "name": "godot-bindings",
+      "version": "0.5.5",
+      "sha256": "7ce6fed360f27cc44ee188246880bb842cdb96bf13aec1d0ec31cccfa50b1cf6",
+      "bytes": 13177
+    },
+    {
+      "name": "godot-cell",
+      "version": "0.5.5",
+      "sha256": "edc4695597110f27de8f0adbdf3afd01692e3596cc89de2aaa2a42d31b93bfc4",
+      "bytes": 17533
+    },
+    {
+      "name": "godot-codegen",
+      "version": "0.5.5",
+      "sha256": "08409103fba47d9cb5b64dcb0b679b06ba3153d9c96d5e918bb97f065d553c60",
+      "bytes": 160387
+    },
+    {
+      "name": "godot-core",
+      "version": "0.5.5",
+      "sha256": "40ab630dbc7ce797f09eda29025ebadab1b700778c988ad19c47bddc51874a90",
+      "bytes": 463353
+    },
+    {
+      "name": "godot-ffi",
+      "version": "0.5.5",
+      "sha256": "18c296047c042d74828b2cb2e71bbadd22dd4ff98346c696b6c0a4a5decbf57f",
+      "bytes": 43850
+    },
+    {
+      "name": "godot-macros",
+      "version": "0.5.5",
+      "sha256": "c9ffca7ec0dfad5885a96b3819b3dafc1014c36d2931464f96d9ab0bee87b52e",
+      "bytes": 103348
+    },
+    {
+      "name": "hash32",
+      "version": "0.3.1",
+      "sha256": "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606",
+      "bytes": 10273
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.16.1",
+      "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100",
+      "bytes": 147785
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.17.1",
+      "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a",
+      "bytes": 155512
+    },
+    {
+      "name": "heapless",
+      "version": "0.8.0",
+      "sha256": "0bfb9eb618601c89945a70e254898da93b13be0388091d42117462b265bb3fad",
+      "bytes": 77802
+    },
+    {
+      "name": "heck",
+      "version": "0.5.0",
+      "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+      "bytes": 11517
+    },
+    {
+      "name": "hermit-abi",
+      "version": "0.5.3",
+      "sha256": "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284",
+      "bytes": 17458
+    },
+    {
+      "name": "indexmap",
+      "version": "2.14.2",
+      "sha256": "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855",
+      "bytes": 103014
+    },
+    {
+      "name": "itertools",
+      "version": "0.13.0",
+      "sha256": "413ee7dfc52ee1a4949ceeb7dbc8a33f2d6c088194d9f922fb8318faf1f01186",
+      "bytes": 146261
+    },
+    {
+      "name": "itertools",
+      "version": "0.14.0",
+      "sha256": "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285",
+      "bytes": 152715
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.18",
+      "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+      "bytes": 15935
+    },
+    {
+      "name": "js-sys",
+      "version": "0.3.107",
+      "sha256": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+      "bytes": 136092
+    },
+    {
+      "name": "libc",
+      "version": "0.2.191",
+      "sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "bytes": 855401
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "sha256": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981",
+      "bytes": 164243
+    },
+    {
+      "name": "litrs",
+      "version": "1.0.1",
+      "sha256": "4744e383959f0db86ede514b809b1c53251889093803c05267acc7d4e7030d70",
+      "bytes": 47449
+    },
+    {
+      "name": "log",
+      "version": "0.4.35",
+      "sha256": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c",
+      "bytes": 54093
+    },
+    {
+      "name": "markdown",
+      "version": "1.0.0",
+      "sha256": "a5cab8f2cadc416a82d2e783a1946388b31654d391d1c7d92cc1f03e295b1deb",
+      "bytes": 219012
+    },
+    {
+      "name": "matrixmultiply",
+      "version": "0.3.11",
+      "sha256": "3f607c237553f086e7043417a51df26b2eb899d3caff94e6a67592ff992fedc7",
+      "bytes": 51167
+    },
+    {
+      "name": "memchr",
+      "version": "2.8.3",
+      "sha256": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+      "bytes": 99165
+    },
+    {
+      "name": "nalgebra",
+      "version": "0.35.0",
+      "sha256": "adc43a60c217b0c6ff46e47f26911015ad8d2e5a8be1af668c67e370d99a4346",
+      "bytes": 396463
+    },
+    {
+      "name": "nalgebra-macros",
+      "version": "0.3.0",
+      "sha256": "973e7178a678cfd059ccec50887658d482ce16b0aa9da3888ddeab5cd5eb4889",
+      "bytes": 13091
+    },
+    {
+      "name": "nanoserde",
+      "version": "0.2.1",
+      "sha256": "a36fb3a748a4c9736ed7aeb5f2dfc99665247f1ce306abbddb2bf0ba2ac530a4",
+      "bytes": 33579
+    },
+    {
+      "name": "nanoserde-derive",
+      "version": "0.2.1",
+      "sha256": "a846cbc04412cf509efcd8f3694b114fc700a035fb5a37f21517f9fb019f1ebc",
+      "bytes": 16246
+    },
+    {
+      "name": "num-bigint",
+      "version": "0.4.8",
+      "sha256": "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367",
+      "bytes": 109961
+    },
+    {
+      "name": "num-complex",
+      "version": "0.4.6",
+      "sha256": "73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495",
+      "bytes": 30352
+    },
+    {
+      "name": "num-derive",
+      "version": "0.5.1",
+      "sha256": "e4e98dc3b890f6c23a0f9d3d491a2823d0dea0fa656302a13dd225fa924112a8",
+      "bytes": 15779
+    },
+    {
+      "name": "num-integer",
+      "version": "0.1.47",
+      "sha256": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+      "bytes": 23502
+    },
+    {
+      "name": "num-rational",
+      "version": "0.4.2",
+      "sha256": "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824",
+      "bytes": 28159
+    },
+    {
+      "name": "num-traits",
+      "version": "0.2.19",
+      "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+      "bytes": 51631
+    },
+    {
+      "name": "num_cpus",
+      "version": "1.17.0",
+      "sha256": "91df4bbde75afed763b708b7eee1e8e7651e02d97f6d5dd763e89367e957b23b",
+      "bytes": 15874
+    },
+    {
+      "name": "ordered-float",
+      "version": "5.5.1",
+      "sha256": "7f59006ce1e204c30956638535b74d317bca99477b9356dfaec54c37f6f600ab",
+      "bytes": 34709
+    },
+    {
+      "name": "parry2d",
+      "version": "0.31.1",
+      "sha256": "fe1ba500175e957aaa27ddc92290ec8ff503d73331365443660816d6302e2a31",
+      "bytes": 635094
+    },
+    {
+      "name": "parry2d-f64",
+      "version": "0.31.1",
+      "sha256": "4f0d7c5731bcbff3cefdca822e64693f9654598377475030f25946a3417be856",
+      "bytes": 584130
+    },
+    {
+      "name": "parry3d",
+      "version": "0.31.1",
+      "sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+      "bytes": 681886
+    },
+    {
+      "name": "parry3d-f64",
+      "version": "0.31.1",
+      "sha256": "ffb9e04261f1783d8f66f36767b2b73132a63c9b30b12a5ed47e1faa240f7591",
+      "bytes": 584588
+    },
+    {
+      "name": "pin-project-lite",
+      "version": "0.2.17",
+      "sha256": "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd",
+      "bytes": 31034
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "bytes": 59588
+    },
+    {
+      "name": "profiling",
+      "version": "1.0.18",
+      "sha256": "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5",
+      "bytes": 11931
+    },
+    {
+      "name": "profiling-procmacros",
+      "version": "1.0.18",
+      "sha256": "4488a4a36b9a4ba6b9334a32a39971f77c1436ec82c38707bce707699cc3bbcb",
+      "bytes": 6333
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "bytes": 31622
+    },
+    {
+      "name": "rapier2d",
+      "version": "0.36.1",
+      "sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+      "bytes": 796697
+    },
+    {
+      "name": "rapier2d-f64",
+      "version": "0.36.1",
+      "sha256": "a44772074d1310f0639ec43400559ee5c675c443d0ea9967fe988292ded0136c",
+      "bytes": 711346
+    },
+    {
+      "name": "rapier3d",
+      "version": "0.36.1",
+      "sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+      "bytes": 872641
+    },
+    {
+      "name": "rapier3d-f64",
+      "version": "0.36.1",
+      "sha256": "f4588855e9c5451702147b5c6ddff4d93887f1e59c9504b6ac3571818f6ec3d2",
+      "bytes": 712284
+    },
+    {
+      "name": "rawpointer",
+      "version": "0.2.1",
+      "sha256": "60a357793950651c4ed0f3f52338f53b2f809f32d83a07f72909fa13e4c6c1e3",
+      "bytes": 7490
+    },
+    {
+      "name": "rayon",
+      "version": "1.12.0",
+      "sha256": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+      "bytes": 183391
+    },
+    {
+      "name": "rayon-core",
+      "version": "1.13.0",
+      "sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+      "bytes": 73151
+    },
+    {
+      "name": "regex",
+      "version": "1.13.1",
+      "sha256": "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d",
+      "bytes": 157118
+    },
+    {
+      "name": "regex-automata",
+      "version": "0.4.18",
+      "sha256": "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2",
+      "bytes": 628707
+    },
+    {
+      "name": "regex-syntax",
+      "version": "0.8.11",
+      "sha256": "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4",
+      "bytes": 359055
+    },
+    {
+      "name": "robust",
+      "version": "1.2.0",
+      "sha256": "4e27ee8bb91ca0adcf0ecb116293afa12d393f9c2b9b9cd54d33e8078fe19839",
+      "bytes": 476487
+    },
+    {
+      "name": "rstar",
+      "version": "0.13.1",
+      "sha256": "90e7279515baf3838062fa9c495a408bc2f3abbf9cd2ac8c2d4108b90fa29b89",
+      "bytes": 56398
+    },
+    {
+      "name": "rustversion",
+      "version": "1.0.23",
+      "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+      "bytes": 21013
+    },
+    {
+      "name": "safe_arch",
+      "version": "1.2.0",
+      "sha256": "42c6efa15875e6ecb39ca61fb0b0c1a40b84fac5a5ffe71eef7d1000c8eb3f5f",
+      "bytes": 92112
+    },
+    {
+      "name": "salva2d",
+      "version": "0.11.0",
+      "sha256": "550117e1edacde32accefc04d671aa0d85c7341b29bb92e821a7a9e27baa9c50",
+      "bytes": 81541
+    },
+    {
+      "name": "salva2d-f64",
+      "version": "0.11.0",
+      "sha256": "645b39ec3d37e0056b8af7f8d90578aa02e8efff1922a5245f57a03cfe0f640c",
+      "bytes": 81647
+    },
+    {
+      "name": "salva3d",
+      "version": "0.11.0",
+      "sha256": "eafa2f5ef8a60d288ddee7ba939ca2433064edb23a84b3545ed4fb818cd22ded",
+      "bytes": 81687
+    },
+    {
+      "name": "salva3d-f64",
+      "version": "0.11.0",
+      "sha256": "6082c96f131e3a50b63d85824e5037136581918f31410522f601ee722bcdf82f",
+      "bytes": 81766
+    },
+    {
+      "name": "serde",
+      "version": "1.0.229",
+      "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+      "bytes": 83669
+    },
+    {
+      "name": "serde_arrays",
+      "version": "0.2.0",
+      "sha256": "94a16b99c5ea4fe3daccd14853ad260ec00ea043b2708d1fd1da3106dcd8d9df",
+      "bytes": 11341
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.229",
+      "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+      "bytes": 63100
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.229",
+      "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+      "bytes": 59864
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.154",
+      "sha256": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+      "bytes": 158079
+    },
+    {
+      "name": "simba",
+      "version": "0.10.2",
+      "sha256": "f1a7200d82ff1c7b4235efd12f11e2537a402c91cf83a5cb97ce80eef787fde7",
+      "bytes": 59795
+    },
+    {
+      "name": "slab",
+      "version": "0.4.12",
+      "sha256": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
+      "bytes": 19080
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.5",
+      "sha256": "149309498a5f7334b12ddae0cad8aba81ce785fe91755068867e017cf98fee46",
+      "bytes": 34819
+    },
+    {
+      "name": "spade",
+      "version": "2.15.1",
+      "sha256": "9699399fd9349b00b184f5635b074f9ec93afffef30c853f8c875b32c0f8c7fa",
+      "bytes": 499736
+    },
+    {
+      "name": "stable_deref_trait",
+      "version": "1.2.1",
+      "sha256": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
+      "bytes": 8186
+    },
+    {
+      "name": "static_assertions",
+      "version": "1.1.0",
+      "sha256": "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f",
+      "bytes": 18480
+    },
+    {
+      "name": "syn",
+      "version": "2.0.119",
+      "sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "bytes": 307407
+    },
+    {
+      "name": "syn",
+      "version": "3.0.9",
+      "sha256": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b",
+      "bytes": 313970
+    },
+    {
+      "name": "thiserror",
+      "version": "2.0.21",
+      "sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+      "bytes": 29021
+    },
+    {
+      "name": "thiserror-impl",
+      "version": "2.0.21",
+      "sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+      "bytes": 21637
+    },
+    {
+      "name": "typenum",
+      "version": "1.20.1",
+      "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+      "bytes": 105479
+    },
+    {
+      "name": "unicode-id",
+      "version": "0.3.7",
+      "sha256": "65dd75ab2d9d379dbe86d4059e91d8b5a6e7054865eaba1ddbfc7a817ff96392",
+      "bytes": 18851
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "bytes": 48807
+    },
+    {
+      "name": "venial",
+      "version": "0.6.1",
+      "sha256": "9a42528baceab6c7784446df2a10f4185078c39bf73dc614f154353f1a6b1229",
+      "bytes": 41408
+    },
+    {
+      "name": "wasm-bindgen",
+      "version": "0.2.130",
+      "sha256": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+      "bytes": 81643
+    },
+    {
+      "name": "wasm-bindgen-macro",
+      "version": "0.2.130",
+      "sha256": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+      "bytes": 9626
+    },
+    {
+      "name": "wasm-bindgen-macro-support",
+      "version": "0.2.130",
+      "sha256": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+      "bytes": 128711
+    },
+    {
+      "name": "wasm-bindgen-shared",
+      "version": "0.2.130",
+      "sha256": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+      "bytes": 13698
+    },
+    {
+      "name": "web-time",
+      "version": "1.1.0",
+      "sha256": "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb",
+      "bytes": 18026
+    },
+    {
+      "name": "which",
+      "version": "8.0.6",
+      "sha256": "bae2f2b2b816647a1cab1acc91f5bd20812d53cb344382635ec2181940c8034f",
+      "bytes": 29053
+    },
+    {
+      "name": "wide",
+      "version": "1.7.1",
+      "sha256": "d920ac99c3c8edce110cb8d07dbb324d6d026011dce85b1e9355b70f0adacc4f",
+      "bytes": 209737
+    },
+    {
+      "name": "zmij",
+      "version": "1.0.23",
+      "sha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+      "bytes": 28612
+    }
+  ],
+  "environment": {
+    "GDRUST_GODOT_BIN": "/workspace/scratch/9e5d3d50aae9/collision-wrapper-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+    "LIBCLANG_PATH": "/usr/lib/llvm-19/lib",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_TARGET_DIR": "/tmp/es-momentum-002/wrapper-target",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+    "CARGO_PROFILE_RELEASE_DEBUG": null,
+    "CARGO_PROFILE_RELEASE_STRIP": null,
+    "RUSTFLAGS": null
+  },
+  "feature_unions": [
+    {
+      "dimension": "2d",
+      "role": "runtime",
+      "features": [
+        "serde-serialize",
+        "parallel",
+        "single-dim2",
+        "api-custom"
+      ]
+    },
+    {
+      "dimension": "2d",
+      "role": "editor",
+      "features": [
+        "serde-serialize",
+        "parallel",
+        "single-dim2",
+        "api-custom",
+        "register-docs"
+      ]
+    },
+    {
+      "dimension": "3d",
+      "role": "runtime",
+      "features": [
+        "serde-serialize",
+        "parallel",
+        "single-dim3",
+        "api-custom"
+      ]
+    },
+    {
+      "dimension": "3d",
+      "role": "editor",
+      "features": [
+        "serde-serialize",
+        "parallel",
+        "single-dim3",
+        "api-custom",
+        "register-docs"
+      ]
+    }
+  ],
+  "native_files": [
+    {
+      "dimension": "2d",
+      "role": "runtime",
+      "path": "binaries/2d/runtime/libgodot_rapier.so",
+      "sha256": "18f8721e6cd24f2f66fa394d9a3b59b42f86a4319bd25ac52e2ee154f7860aa7",
+      "bytes": 18168928
+    },
+    {
+      "dimension": "2d",
+      "role": "editor",
+      "path": "binaries/2d/editor/libgodot_rapier.so",
+      "sha256": "60ce631665c0977adefb979322d4fdfd307c2bdd7caed66fe06aa0a9f63cc6a4",
+      "bytes": 18271584
+    },
+    {
+      "dimension": "3d",
+      "role": "runtime",
+      "path": "binaries/3d/runtime/libgodot_rapier.so",
+      "sha256": "664687452f56862aae70ebbbe92ed6a9e384e222a182fd7c0cbc2c486ee00fbd",
+      "bytes": 19766784
+    }
+  ],
+  "failure": "RuntimeError: build-3d-editor failed; retained /tmp/es-momentum-002/state-joints-package/build-3d-editor.log",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/63dbffe3448c/entropy-momentum/tools/physical/native_collision_build_005.py\", line 201, in build\n    command([\"cargo\",\"+\"+RUST_TOOLCHAIN,\"build\",\"--locked\",\"--offline\",\"--target\",target,\"--features\",feature]+flags,\"build-\"+label,output,receipt,wrapper,timeout=5400)\n  File \"/workspace/scratch/63dbffe3448c/entropy-momentum/tools/physical/native_compatibility_005.py\", line 77, in command\n    raise RuntimeError(label + \" failed; retained \" + str(output / row[\"log\"]))\nRuntimeError: build-3d-editor failed; retained /tmp/es-momentum-002/state-joints-package/build-3d-editor.log\n",
+  "elapsed_s": 501.36123620799845
+}

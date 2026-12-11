@@ -1,0 +1,1419 @@
+{
+	"backend_2d": "RapierPhysicsServer2D",
+	"backend_3d": "RapierPhysicsServer3D",
+	"capability": "dynamic_opposing_body_ccd",
+	"cases": [
+		{
+			"case": "finite_positive_mass",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "bounded_minimum_observation_duration",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "finite_positive_test_radius",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "known_ccd_flag_combination",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "valid_aligned_test_geometry",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "finite_nonnegative_soft_prediction",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "at_least_one_requested_speed",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "requested_speed_within_explicit_solver_cap",
+			"expected": 400.0,
+			"measured": 3.0,
+			"pass": true
+		},
+		{
+			"case": "requested_speed_within_explicit_solver_cap",
+			"expected": 400.0,
+			"measured": 30.0,
+			"pass": true
+		},
+		{
+			"case": "requested_speed_within_explicit_solver_cap",
+			"expected": 400.0,
+			"measured": 60.0,
+			"pass": true
+		},
+		{
+			"case": "requested_speed_within_explicit_solver_cap",
+			"expected": 400.0,
+			"measured": 180.0,
+			"pass": true
+		},
+		{
+			"case": "requested_speed_within_explicit_solver_cap",
+			"expected": 400.0,
+			"measured": 300.0,
+			"pass": true
+		},
+		{
+			"case": "actual_both_rapier_backends",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_no_energy_creation",
+			"expected": 9.0,
+			"measured": 0.000000000000000419803081186387,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.00129429697990419,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.00129429697990419,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_3.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 0.000000000000000419803081186387,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_no_energy_creation",
+			"expected": 9.0,
+			"measured": 0.000000000000000419803081186387,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.00129429697990419,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.00129429697990419,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_3.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 0.000000000000000419803081186387,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_3.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_3.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_3.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_3.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_3.0_no_energy_creation",
+			"expected": 9.0,
+			"measured": 9.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_3.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_3.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					3.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-3.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_3.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_3.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_3.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_3.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_3.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_3.0_no_energy_creation",
+			"expected": 9.0,
+			"measured": 9.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_3.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_3.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					3.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-3.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_3.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_30.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_30.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_30.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_30.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_30.0_no_energy_creation",
+			"expected": 900.0,
+			"measured": 900.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_30.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_30.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": -0.249999988079071,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_30.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.2,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_30.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_30.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 900.0,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_30.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_30.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_30.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_30.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_30.0_no_energy_creation",
+			"expected": 900.0,
+			"measured": 900.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_30.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_30.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": -0.249999988079071,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_30.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.2,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_30.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_30.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 900.0,
+			"pass": false
+		},
+		{
+			"case": "2d_near_miss_30.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_30.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_30.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_30.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_30.0_no_energy_creation",
+			"expected": 900.0,
+			"measured": 900.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_30.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_30.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					30.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-30.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_30.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_30.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_30.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_30.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_30.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_30.0_no_energy_creation",
+			"expected": 900.0,
+			"measured": 900.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_30.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_30.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					30.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-30.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_30.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_60.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_60.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_60.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_60.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_60.0_no_energy_creation",
+			"expected": 3600.0,
+			"measured": 3600.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_60.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_60.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": -0.699999976158142,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_60.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.2,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_60.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_60.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 3600.0,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_60.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_60.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_60.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_60.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_60.0_no_energy_creation",
+			"expected": 3600.0,
+			"measured": 3600.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_60.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_60.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": -0.699999976158142,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_60.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.2,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_60.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_60.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 3600.0,
+			"pass": false
+		},
+		{
+			"case": "2d_near_miss_60.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_60.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_60.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_60.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_60.0_no_energy_creation",
+			"expected": 3600.0,
+			"measured": 3600.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_60.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_60.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					60.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-60.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_60.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_60.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_60.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_60.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_60.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_60.0_no_energy_creation",
+			"expected": 3600.0,
+			"measured": 3600.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_60.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_60.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					60.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-60.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_60.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_180.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_180.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_180.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_180.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_180.0_no_energy_creation",
+			"expected": 32400.0,
+			"measured": 32400.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_180.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_180.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": -2.50000004768372,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_180.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.2,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_180.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_180.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 32400.0,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_180.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_180.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_180.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_180.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_180.0_no_energy_creation",
+			"expected": 32400.0,
+			"measured": 32400.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_180.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_180.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": -2.50000004768372,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_180.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.2,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_180.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_180.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 32400.0,
+			"pass": false
+		},
+		{
+			"case": "2d_near_miss_180.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_180.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_180.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_180.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_180.0_no_energy_creation",
+			"expected": 32400.0,
+			"measured": 32400.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_180.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_180.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					180.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-180.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_180.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_180.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_180.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_180.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_180.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_180.0_no_energy_creation",
+			"expected": 32400.0,
+			"measured": 32400.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_180.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_180.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					180.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-180.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_180.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_300.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_300.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_300.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_300.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_300.0_no_energy_creation",
+			"expected": 90000.0,
+			"measured": 90000.0,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_300.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_300.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": -4.3,
+			"pass": true
+		},
+		{
+			"case": "2d_head_on_300.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.2,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_300.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "2d_head_on_300.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 90000.0,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_300.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_300.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_300.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_300.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_300.0_no_energy_creation",
+			"expected": 90000.0,
+			"measured": 90000.0,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_300.0_opposing_bodies_do_not_cross",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_300.0_sampled_penetration_bound",
+			"expected": 0.005,
+			"measured": -4.3,
+			"pass": true
+		},
+		{
+			"case": "3d_head_on_300.0_swept_path_penetration_bound",
+			"expected": 0.005,
+			"measured": 0.2,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_300.0_actual_contact_witness",
+			"expected": null,
+			"measured": null,
+			"pass": false
+		},
+		{
+			"case": "3d_head_on_300.0_inelastic_response_measured",
+			"expected": null,
+			"measured": 90000.0,
+			"pass": false
+		},
+		{
+			"case": "2d_near_miss_300.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_300.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_300.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_300.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_300.0_no_energy_creation",
+			"expected": 90000.0,
+			"measured": 90000.0,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_300.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_300.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					300.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-300.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "2d_near_miss_300.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_300.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_300.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_300.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_300.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_300.0_no_energy_creation",
+			"expected": 90000.0,
+			"measured": 90000.0,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_300.0_swept_near_miss_clearance",
+			"expected": null,
+			"measured": 0.219999998807907,
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_300.0_no_false_impulse",
+			"expected": null,
+			"measured": {
+				"velocity_a": [
+					300.0,
+					0.0,
+					0.0
+				],
+				"velocity_b": [
+					-300.0,
+					0.0,
+					0.0
+				]
+			},
+			"pass": true
+		},
+		{
+			"case": "3d_near_miss_300.0_near_miss_energy_unchanged",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_noncolliding_control_300.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "2d_noncolliding_control_300.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "2d_noncolliding_control_300.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_noncolliding_control_300.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "2d_noncolliding_control_300.0_no_energy_creation",
+			"expected": 90000.0,
+			"measured": 90000.0,
+			"pass": true
+		},
+		{
+			"case": "2d_noncolliding_control_300.0_crossing_detector_negative_control",
+			"expected": null,
+			"measured": {
+				"crossed": true,
+				"swept_distance": 0.0
+			},
+			"pass": true
+		},
+		{
+			"case": "2d_noncolliding_control_300.0_collision_mask_control",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_noncolliding_control_300.0_observed_real_fixed_steps",
+			"expected": ">=8",
+			"measured": 15,
+			"pass": true
+		},
+		{
+			"case": "3d_noncolliding_control_300.0_finite_synchronized_server_samples",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		},
+		{
+			"case": "3d_noncolliding_control_300.0_linear_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_noncolliding_control_300.0_angular_momentum",
+			"expected": null,
+			"measured": 0.0,
+			"pass": true
+		},
+		{
+			"case": "3d_noncolliding_control_300.0_no_energy_creation",
+			"expected": 90000.0,
+			"measured": 90000.0,
+			"pass": true
+		},
+		{
+			"case": "3d_noncolliding_control_300.0_crossing_detector_negative_control",
+			"expected": null,
+			"measured": {
+				"crossed": true,
+				"swept_distance": 0.0
+			},
+			"pass": true
+		},
+		{
+			"case": "3d_noncolliding_control_300.0_collision_mask_control",
+			"expected": null,
+			"measured": null,
+			"pass": true
+		}
+	],
+	"checks": 207,
+	"disposition": "HOLD",
+	"failures": 32,
+	"metrics": {
+		"ccd_mode": "both",
+		"evidence_kind": "actual_rapier_dynamic_contact_not_position_clamping",
+		"identity": {
+			"backend_2d": "RapierPhysicsServer2D",
+			"backend_3d": "RapierPhysicsServer3D",
+			"configured_2d": "Rapier2D",
+			"configured_3d": "Rapier3D",
+			"engine": {
+				"build": "official",
+				"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+				"hex": 263938,
+				"major": 4,
+				"minor": 7,
+				"patch": 2,
+				"status": "stable",
+				"string": "4.7.2-stable (official)",
+				"timestamp": 0
+			},
+			"evidence_kind": "headless_functional_not_hardware_performance",
+			"extensions": [
+				"res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+				"res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+			],
+			"os": "Linux",
+			"physics_hz": 60,
+			"rapier_pair_active": true,
+			"rapier_version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+			"rapier_version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+			"registered_2d": true,
+			"registered_3d": true
+		},
+		"limits": "Equal counterparts, simple geometry, no admission of mixed-mass compound/rotating/concave CCD.",
+		"mass_kg_each_body": 1.0,
+		"max_ccd_substeps": 8,
+		"normalized_max_linear_velocity": 400.0,
+		"normalized_prediction_distance": 0.0199999995529652,
+		"observe_seconds_minimum": 0.25,
+		"penetration_limit_m": 0.005,
+		"radius_m": 0.1,
+		"requested_speeds_m_s": [
+			3.0,
+			30.0,
+			60.0,
+			180.0,
+			300.0
+		],
+		"scenarios": 22,
+		"soft_ccd_m": 0.0
+	},
+	"suite": "engine_collision_adverse"
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "SCOPED_ACTUAL_APPLICATION_SUPPORT_PASS_CUMULATIVE_HOLD",
+  "published_evidence_commit": "01431b575513b50bbbf3c113a895baabe5d65c6d",
+  "native_build_source": {
+    "commit": "d78a471f1c7810d61c669009737b44a476f1ba33",
+    "tree": "9cfafaeabaea758364a06055cec6e6062324191c",
+    "dirty": false
+  },
+  "application_source": {
+    "commit": "ad1367a1fb853db26bd9d283cdc840ea1eaca449",
+    "tree": "69becfaaebff967bb924c180871ac1b32a5a1a3f",
+    "dirty": false,
+    "content_sha256": "af24aacff430a93dd4f9edb902c0b4182919f8fce3012fcfe64a6c27122170c0",
+    "file_count": 715
+  },
+  "engine_version": "4.7.2-stable",
+  "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "native_candidate_id": "es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+  "native_four_libraries": [
+    {
+      "dimension": "2d",
+      "role": "runtime",
+      "path": "binaries/2d/runtime/libgodot_rapier.so",
+      "sha256": "1dc1094d9cc9a7d813b2bb9918aa1be3dccec2bc15ea816ce3e769b3211ca57e",
+      "bytes": 18151992
+    },
+    {
+      "dimension": "2d",
+      "role": "editor",
+      "path": "binaries/2d/editor/libgodot_rapier.so",
+      "sha256": "72fc680f50049be3285317c9e88bd91285dadd05cc05797dbd984fc859413c42",
+      "bytes": 18246168
+    },
+    {
+      "dimension": "3d",
+      "role": "runtime",
+      "path": "binaries/3d/runtime/libgodot_rapier.so",
+      "sha256": "349636acca9192988c5495b4a638faffdd78c74218992df498557f47916ba2e6",
+      "bytes": 19779216
+    },
+    {
+      "dimension": "3d",
+      "role": "editor",
+      "path": "binaries/3d/editor/libgodot_rapier.so",
+      "sha256": "12a248337c138cad0a7f393cfb65f6d4eec70b466511f430879af9d46bb8b3f3",
+      "bytes": 19875680
+    }
+  ],
+  "actual_identity_checks": {
+    "editor_2d_and_3d": 5,
+    "runtime_2d_and_3d": 5,
+    "both_pass": true
+  },
+  "required_checks": {
+    "core": 1633,
+    "original_support_population": 148,
+    "reciprocal_support": 6,
+    "actuator_and_lifecycle": 102,
+    "soak": 21,
+    "total": 1910,
+    "failures": 0
+  },
+  "preserved_negative_control": {
+    "original_unpaired_support_checks": 6,
+    "retained_failures": 3
+  },
+  "original_fixture_hashes": {
+    "tests/physical/actors_support_momentum.gd": "b6c51cbb4c01592967848bcb5557296a3f4a77b272fbe6ae10e69548dc2ed43f",
+    "tests/physical/actors_support_exchange_experiment.gd": "de79aac2358c408e167d7ffc03987e218dbde724cabef2aafc7b1abbd2e7f817",
+    "tests/physical/support_exchange_005.gd": "cb5ba89ba864764ed41be2a07cc211c1fd4fe8ecd073cf69074af41b0985fa8b",
+    "tests/physical/actors_soak.gd": "bba16a13632f7a20f3663090e99c884068e4839013842114563b44b43b831f3f"
+  },
+  "target_120hz_no_contact": {
+    "bound_kg_m2_s": 0.05,
+    "v1": {
+      "checks": 148,
+      "failures": 2,
+      "loaded_H_kg_m2_s": [
+        0.0914785231580026,
+        0.0947265625
+      ],
+      "flushed_H_kg_m2_s": [
+        0.101244148158003,
+        0.1044921875
+      ],
+      "loaded_P_kg_m_s": [
+        0.00732523575425148,
+        0.00732523575425148
+      ],
+      "flushed_P_kg_m_s": [
+        0.00732523575425148,
+        0.00732523575425148
+      ]
+    },
+    "v2": {
+      "checks": 148,
+      "failures": 0,
+      "loaded_H_kg_m2_s": [
+        0.00744660649797879,
+        0.0078125
+      ],
+      "flushed_H_kg_m2_s": [
+        0.00720183100202121,
+        0.0068359375
+      ],
+      "loaded_P_kg_m_s": [
+        0.000503308780025691,
+        0.000503308780025691
+      ],
+      "flushed_P_kg_m_s": [
+        0.000503308780025691,
+        0.000503308780025691
+      ]
+    }
+  },
+  "source_reports": {
+    "runtime": {
+      "path": "state-joints-v2-runtime/momentum-runtime.json",
+      "sha256": "ae8bc33600029ee3393139c101cb49b7aef24a95f53140e933da67821877909c"
+    },
+    "native_build": {
+      "path": "state-joints-v2-native-build/native-build.json",
+      "sha256": "5a840c4bee69d58829b83b5c0a166a769c94b0ee65f0771bb2c26cc16cf2ce2d"
+    }
+  },
+  "not_qualified": [
+    "StockCCD original120 retains6unexpectednominalchecks plus2gyro-disablednegatives",
+    "Supplementarynative150 retains30adversechecks; no new failures vsstate-joints-v1",
+    "Exact cumulativecollisioncomposition/Windows/portable/hardware pending"
+  ],
+  "pair_wide_residual_repair": false,
+  "mission004_dependencies_changed": false
+}

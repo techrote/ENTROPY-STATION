@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "selection": "UNSELECTED_PROTOTYPES",
+  "recorded_utc": "2026-12-11T16:59:35.552857+00:00",
+  "runs": [
+    {
+      "name": "certificate-operational-first",
+      "status": "COMPLETE_ADVERSE",
+      "checks": 990,
+      "failures": 28,
+      "incoming_control_failures": 0
+    },
+    {
+      "name": "asymmetric-original",
+      "status": "COMPLETE_ADVERSE",
+      "historical_momentum": {
+        "checks": 120,
+        "failures": 16
+      },
+      "collision_3d": {
+        "checks": 191,
+        "failures": 0
+      },
+      "index_2d": {
+        "checks": 42,
+        "failures": 0
+      },
+      "capsule_support_3d": {
+        "checks": 298,
+        "failures": 168
+      }
+    },
+    {
+      "name": "symmetric-grazing-adverse",
+      "status": "COMPLETE_ADVERSE",
+      "historical_momentum": {
+        "checks": 120,
+        "failures": 16
+      },
+      "collision_3d": {
+        "checks": 191,
+        "failures": 0
+      },
+      "index_2d": {
+        "checks": 42,
+        "failures": 0
+      },
+      "capsule_support_3d": {
+        "checks": 298,
+        "failures": 1
+      }
+    },
+    {
+      "name": "reciprocal-normal-adverse",
+      "status": "COMPLETE_ADVERSE",
+      "historical_momentum": {
+        "checks": 120,
+        "failures": 16
+      },
+      "collision_3d": {
+        "checks": 191,
+        "failures": 0
+      },
+      "index_2d": {
+        "checks": 42,
+        "failures": 0
+      },
+      "capsule_support_3d": {
+        "checks": 298,
+        "failures": 24
+      }
+    }
+  ],
+  "archive": {
+    "schema_version": 1,
+    "format": "ordered_byte_concatenation",
+    "archive": "capsule-adverse-stages.zip",
+    "bytes": 18948619,
+    "sha256": "b010a6d35d149d63d8ec53c34aecf66a03468d837bdd97d022d9ecccc56802ee",
+    "parts": [
+      {
+        "path": "capsule-adverse-stages.zip.part000",
+        "bytes": 4194304,
+        "sha256": "2ea65b2bce2f18ad88ba690e33150f0696d399de3d8a26f9aee633cbadfd8a8d"
+      },
+      {
+        "path": "capsule-adverse-stages.zip.part001",
+        "bytes": 4194304,
+        "sha256": "e0cdce5463e1d95b8cecab15f7eff7486fc5a1cacd9784ab160204d59add25b8"
+      },
+      {
+        "path": "capsule-adverse-stages.zip.part002",
+        "bytes": 4194304,
+        "sha256": "00b335ad8ca70d99d12fc50bba2178e78c1dab16b940f4a5bfe945ba1674e563"
+      },
+      {
+        "path": "capsule-adverse-stages.zip.part003",
+        "bytes": 4194304,
+        "sha256": "1598056def4ff8a0205ffbb9b1712d4c53436fa99f70ae4129d811b48ea49a22"
+      },
+      {
+        "path": "capsule-adverse-stages.zip.part004",
+        "bytes": 2171403,
+        "sha256": "246cf465809ff514fb2bdb83e470dfaef8bc9f5ce26a6422adb5153fc3646487"
+      }
+    ]
+  },
+  "notes": [
+    "All original numerical instruments retained unchanged.",
+    "The geometric certificate evolved after reversed-body, grazing and small-scale endpoint-order failures; none of these precursor stages is selected.",
+    "No native binaries in archive."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
+  "recorded_utc": "2026-12-11T16:37:08.179329+00:00",
+  "recovered_collision_commit": "3b80b7c8e17e04c6245595dfeafd269eddb59c5a",
+  "recovered_completion_commit": "27c856fd0c0e01b1c5ce46dada7bbc6b0a8479c2",
+  "source_checkpoint_before_record": "bed85c416909e1eb760d76fb8b604e9b6d2654ac",
+  "selected_new_candidate": null,
+  "completed": [
+    {
+      "correction": "independent native build options for empty-manifold, rotational admission and gap continuation",
+      "commit": "bed85c416909e1eb760d76fb8b604e9b6d2654ac"
+    },
+    {
+      "experiment": "adaptive positive-gap first198/990 run",
+      "status": "ADVERSE_UNSELECTED",
+      "failed_checks": 32,
+      "reference_failed_checks": 37,
+      "evidence": "docs/physics/evidence/collision-completion-002/gap-continuation-first.json",
+      "limitation": "Opposed tumble penetration worsens; aggregate failure reduction not acceptance"
+    }
+  ],
+  "next": [
+    "Investigate GJK zero-distance/initial-overlap boundary for nearly parallel capsules using independent true segment distance",
+    "Qualify empty-manifold correction independently on original native/application populations",
+    "Publish cumulative candidate only after no-regression decision"
+  ],
+  "preservation": {
+    "historical_populations_unchanged": true,
+    "historical_tolerances_unchanged": true,
+    "physical_colliders_unchanged": true,
+    "mission004_dependencies_changed": false
+  },
+  "publication_owner": "delivery specialist; map local Git lineage to exact remote tree/blob identity"
+}

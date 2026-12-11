@@ -20,7 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PATCH_ROOT = ROOT / "addons/rapier/experiments/momentum-005"
-MODES = ("stock", "contacts", "transport", "coupled", "joints-v1", "coupled-joints-v1", "state-v1", "state-joints-v1")
+MODES = ("stock", "contacts", "transport", "coupled", "joints-v1", "coupled-joints-v1",
+         "state-v1", "state-joints-v1", "state-v2", "state-joints-v2")
 CONTACT_PREFIX = "src/dynamics/solver/contact_constraint/"
 EXTENDED_CASES = {
     "free_60", "free_120", "free_240", "free_spin10", "free_spin30", "free_spin100",
@@ -94,6 +95,9 @@ def apply_momentum_patch(crate_root: Path, mode: str = "coupled", reports: Path 
     state-v1: current contacts plus native persistent angular-momentum state and
       numerically accurate world inertia construction/accessor arithmetic.
     state-joints-v1: state-v1 plus the independent joint correction.
+    state-v2: state-v1 plus retained native linear/planar momentum and a
+      compensated centre-of-mass integration coordinate.
+    state-joints-v2: state-v2 plus the independent joint correction.
     stock: no changes. Native Real remains the selected crate's f32 or f64.
 
     All selected files are authenticated and all outputs prepared before any
@@ -106,7 +110,7 @@ def apply_momentum_patch(crate_root: Path, mode: str = "coupled", reports: Path 
     source_index = json.loads((PATCH_ROOT / "source-index.json").read_text(encoding="utf-8"))
     additional_indices = []
     selected_sources = {}
-    base_mode = ("contacts" if mode in ("state-v1", "state-joints-v1") else
+    base_mode = ("contacts" if mode.startswith("state-") else
                  "coupled" if mode == "coupled-joints-v1" else "stock" if mode == "joints-v1" else mode)
     for relative, spec in source_index["sources"].items():
         is_contact = relative.startswith(CONTACT_PREFIX)
@@ -114,10 +118,12 @@ def apply_momentum_patch(crate_root: Path, mode: str = "coupled", reports: Path 
             continue
         selected_sources[relative] = spec
     extra_names = []
-    if mode in ("joints-v1", "coupled-joints-v1", "state-joints-v1"):
+    if mode in ("joints-v1", "coupled-joints-v1", "state-joints-v1", "state-joints-v2"):
         extra_names.append("joint-v1-source-index.json")
     if mode in ("state-v1", "state-joints-v1"):
         extra_names.append("state-v1-source-index.json")
+    if mode in ("state-v2", "state-joints-v2"):
+        extra_names.append("state-v2-source-index.json")
     for name in extra_names:
         extra_path = PATCH_ROOT / name
         extra_index = json.loads(extra_path.read_text(encoding="utf-8"))
@@ -150,7 +156,9 @@ def apply_momentum_patch(crate_root: Path, mode: str = "coupled", reports: Path 
         "changes": changes,
         "scope": "Native integration and selected finite-pair contact/joint Jacobians; no script state projection",
         "limitations": [
-            ("Original f32 nominal and gyro-on cases pass in state-v1 research; gyro-off negative and broader controls retain failures"
+            ("State-v2 is an independently qualified successor; do not reuse state-v1 qualification or relabel recovered prototypes"
+             if mode in ("state-v2", "state-joints-v2") else
+             "Original f32 nominal and gyro-on cases pass in state-v1 research; gyro-off negative and broader controls retain failures"
              if mode in ("state-v1", "state-joints-v1") else
              "Original f32 0.001 kg m2/s gates retain failures; no global selection"),
             "f64 is a separately labelled precision control, not a Godot migration",
@@ -220,6 +228,16 @@ def build(args) -> int:
     command = historical.command
     toolchain = historical.RUST_TOOLCHAIN
     try:
+        binding = None
+        if args.native_candidate is not None or args.native_source_work is not None:
+            if args.native_candidate is None or args.native_source_work is None or args.precision != "f32":
+                raise ValueError("Exact candidate binding requires both native manifest/work and the unchanged f32 oracle")
+            from native_momentum_binding_005 import authenticate_binding
+            binding = authenticate_binding(args.native_candidate, args.native_source_work)
+            receipt["bound_native_candidate"] = binding["receipt"]
+            receipt["mode"] = binding["build"]["momentum_mode"]
+            receipt["ccd_mode"] = "exact-built-native-candidate"
+            receipt["scope"] = "Unchanged original native oracle on actual four-library candidate sources; separate from Godot application qualification"
         shutil.copyfile(Path(__file__), reports / Path(__file__).name)
         original_probe = ROOT / "tools/physical/native_momentum_probe.rs"
         if sha256(original_probe) != historical.PROBE_SOURCE_SHA256:
@@ -247,6 +265,12 @@ def build(args) -> int:
         (seed / "src/lib.rs").write_text("// Metadata-only placeholder; never compiled.\n", encoding="utf-8")
         before = tomllib.loads((seed / "Cargo.lock").read_text(encoding="utf-8"))
         lock_hash = sha256(seed / "Cargo.lock")
+        if binding is not None and (
+            binding["build"]["wrapper_commit"] != historical.WRAPPER_COMMIT
+            or binding["build"]["original_cargo_lock_sha256"] != lock_hash
+            or binding["build"].get("unrelated_registry_lock_unchanged") is not True
+        ):
+            raise RuntimeError("Actual candidate wrapper/registry baseline differs from the original oracle seed")
         command(["cargo", "+" + toolchain, "fetch", "--locked"], "fetch-pinned-seed", reports, receipt, seed)
         precision_feature = "single-dim3" if args.precision == "f32" else "double-dim3"
         wrapper_features = "serde-serialize,parallel," + precision_feature + ",api-custom"
@@ -290,14 +314,30 @@ def build(args) -> int:
                                     "declared_license": native_manifest["package"].get("license"),
                                     "archive_notice_files": original_notices,
                                     "vcs": json.loads((source / ".cargo_vcs_info.json").read_text(encoding="utf-8"))}
-        if args.ccd_mode == "prior":
+        local_parry = None
+        if binding is not None:
+            from native_momentum_binding_005 import overlay_bound_crate
+            overlay_bound_crate(binding, "rapier3d", source)
+            if "parry3d" in binding["roots"]:
+                checksum = next(value for key, value in pinned.items() if key[:2] == ("parry3d", "0.31.1"))
+                parry_asset = {"name": "parry3d-0.31.1.crate", "sha256": checksum,
+                    "url": "https://static.crates.io/crates/parry3d/parry3d-0.31.1.crate"}
+                parry_archive, acquired = acquire(parry_asset, args.cache or work / "cache")
+                local_parry = work / "parry3d"
+                extract_crate(parry_archive, local_parry, "parry3d-0.31.1")
+                overlay_bound_crate(binding, "parry3d", local_parry)
+                shutil.copyfile(parry_archive, reports / parry_asset["name"])
+                receipt["bound_parry_archive"] = acquired
+            receipt["momentum_patch"] = {"selection": "exact authenticated built source; no second patch application"}
+        elif args.ccd_mode == "prior":
             fragment = ROOT / "addons/rapier/experiments/relative-convex-001/sweep_pair_hit_gap.rs.inc"
             apply_pair_patch(source / "src/dynamics/ccd/sweeps.rs", fragment.read_text(encoding="utf-8"))
             receipt["ccd_activation"] = apply_explicit_ccd_activation(source, "3d", reports)
             receipt["ccd_fragment_sha256"] = sha256(fragment)
             shutil.copyfile(fragment, reports / fragment.name)
             shutil.copyfile(source / "src/dynamics/ccd/sweeps.rs", reports / "rapier3d-modified-sweeps.rs")
-        receipt["momentum_patch"] = apply_momentum_patch(source, args.mode, reports / "momentum-patches")
+        if binding is None:
+            receipt["momentum_patch"] = apply_momentum_patch(source, args.mode, reports / "momentum-patches")
         project = work / "probe"
         (project / "src").mkdir(parents=True)
         shutil.copyfile(original_probe, project / "src/main.rs")
@@ -306,8 +346,11 @@ def build(args) -> int:
         for name, entry in features.items():
             alias = "rapier3d" if name == rapier_name else "parry3d" if name == parry_name else name
             package = "package=" + json.dumps(name) + "," if alias != name else ""
-            source_spec = "path=" + json.dumps(str(source)) if name == rapier_name else "version=" + json.dumps("=" + entry["version"])
+            selected_local = source if name == rapier_name else local_parry if name == parry_name else None
+            source_spec = "path=" + json.dumps(str(selected_local)) if selected_local is not None else "version=" + json.dumps("=" + entry["version"])
             manifest += alias + "={" + package + source_spec + ",default-features=false,features=" + json.dumps(entry["features"]) + "}\n"
+        if local_parry is not None:
+            manifest += "\n[patch.crates-io]\n" + parry_name + "={path=" + json.dumps(str(local_parry)) + "}\n"
         manifest += "\n[profile.dev]\nopt-level=1\ndebug=0\nincremental=false\n"
         (project / "Cargo.toml").write_text(manifest, encoding="utf-8", newline="\n")
         shutil.copyfile(seed / "Cargo.lock", project / "Cargo.lock")
@@ -548,6 +591,10 @@ def main() -> int:
     parser.add_argument("--work", type=Path)
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--seed-dir", type=Path)
+    parser.add_argument("--native-candidate", type=Path,
+                        help="Bind the unchanged oracle to an authenticated completed four-library candidate instead of standalone mode/CCD selectors")
+    parser.add_argument("--native-source-work", type=Path,
+                        help="Unmodified work directory of that candidate, verified against its before/after native source inventory")
     parser.add_argument("--precision", choices=("f32", "f64"), default="f32")
     parser.add_argument("--ccd-mode", choices=("stock", "prior"), default="prior")
     args = parser.parse_args()

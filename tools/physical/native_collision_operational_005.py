@@ -1,0 +1,183 @@
+"""Build matched ordinary-speed capsule and Wren native causal experiments.
+
+The exact original synchronized native World and conservation helpers are an
+unaltered prefix of a generated Rust module. The additional instrument only
+sets initial conditions and observes completed native steps; it never repairs
+positions or replaces post-impact velocities. All native source alternatives
+are opt-in disposable copies with full derivations and original wrapper locks.
+"""
+from __future__ import annotations
+import argparse
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import time
+import tomllib
+import traceback
+
+from install_dependencies import sha256
+from native_ccd_experiment import RUST_TOOLCHAIN, WRAPPER_COMMIT
+from native_collision_build_005 import MODES, prepare_sources
+from native_collision_probe_005 import acquire_seed, command, outside_source, write_json
+from native_momentum_probe import (PROBE_SOURCE_SHA256, SEED_BLOBS, fetch_seed,
+                                   metadata, registry_rows, resolved_features)
+from run_lab import ROOT, run_logged, source_identity
+
+
+def build_run(args):
+    work, output, target, cache = (getattr(args, name).resolve() for name in ("work", "output", "target", "cache"))
+    for path in (work, output, target): outside_source(path)
+    for path in (work, output):
+        if path.exists() and any(path.iterdir()): raise ValueError("Choose empty immutable work/output directories")
+        path.mkdir(parents=True, exist_ok=True)
+    receipt = {"schema_version": 1, "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+        "source": source_identity(ROOT), "mode": args.mode, "wrapper_commit": WRAPPER_COMMIT,
+        "status": "BUILDING", "disposition": "EXPERIMENTAL_DRAFT_HOLD", "host": platform.platform(),
+        "selected_backend_changed": False, "owner_hardware_qualified": False,
+        "cooperative_bvh_join": True, "profile": "dev opt-level=1 debug=0 incremental=false",
+        "contact_mechanism": args.contact_mechanism, "diagnostic_disable_all_contact_recycling": args.disable_contact_recycling,
+        "cohort": args.cohort,
+        "relative_rotation": args.relative_rotation,
+        "gap_continuation": args.gap_continuation,
+        "capsule_support": args.capsule_support,
+        "operational_probe_workers": 1, "worker_scope": "geometry causality only; two-worker application gates are separate"}
+    build = output / "operational-build.json"
+    started = time.monotonic()
+    try:
+        receipt["rustc"] = command(["rustc", "+" + RUST_TOOLCHAIN, "-vV"], work, output, "rustc", receipt)
+        receipt["cargo"] = command(["cargo", "+" + RUST_TOOLCHAIN, "-vV"], work, output, "cargo", receipt)
+        seed = work / "seed"; (seed / "src").mkdir(parents=True)
+        receipt["seed"] = [acquire_seed(name, seed / name, args.seed_root) for name in SEED_BLOBS]
+        (seed / "src/lib.rs").write_text("// Authenticated original wrapper lock metadata only.\n")
+        for name in SEED_BLOBS: shutil.copy2(seed / name, output / ("wrapper-original-" + name))
+        original_lock = (seed / "Cargo.lock").read_bytes()
+        data = metadata(command(["cargo", "+" + RUST_TOOLCHAIN, "metadata", "--locked", "--offline", "--format-version=1",
+            "--features", "serde-serialize,parallel,single-dim3,api-custom"], seed, output, "wrapper-features", receipt))
+        features = resolved_features(data); receipt["wrapper_3d_feature_union"] = features
+        if (seed / "Cargo.lock").read_bytes() != original_lock: raise RuntimeError("Original wrapper lock changed")
+        native = output / "native-source"; native.mkdir()
+        sources, receipt["native_derivations"] = prepare_sources(work, native, cache, args.mode, cooperative_bvh_join=True)
+        if args.relative_rotation:
+            if args.mode != "capsule-bvh": raise ValueError("Rotational experiment requires exact capsule-BVH predecessor")
+            from native_rotation_005 import apply_rotating_relative_sweep
+            receipt["rotational_derivation"] = apply_rotating_relative_sweep(sources["rapier3d"], native)
+        if args.gap_continuation:
+            from native_gap_continuation_005 import apply_gap_continuation
+            receipt["gap_continuation_derivation"] = apply_gap_continuation(sources["rapier3d"], native, "3d")
+        if args.contact_mechanism == "empty-recycle":
+            from native_contact_recycle_005 import apply_empty_contact_recycle
+            receipt["contact_mechanism_derivation"] = apply_empty_contact_recycle(sources["rapier3d"], native, "3d")
+        if args.capsule_support:
+            from native_capsule_support_005 import apply_capsule_speculative_support, apply_capsule_feature_refresh
+            receipt["capsule_support_derivation"] = [apply_capsule_speculative_support(sources["parry3d"], native),
+                apply_capsule_feature_refresh(sources["rapier3d"], native)]
+        project = work / "probe"; (project / "src").mkdir(parents=True)
+        historical = ROOT / "tools/physical/native_momentum_probe.rs"
+        fragment = ROOT / "tools/physical/native_collision_operational_005.rs"
+        if sha256(historical) != PROBE_SOURCE_SHA256: raise RuntimeError("Historical native module changed")
+        combined = historical.read_bytes() + b"\n" + fragment.read_bytes()
+        runtime_extra = None
+        if args.cohort == "support":
+            runtime_extra = ROOT / "tools/physical/native_capsule_support_runtime_005.rs"
+            combined += b"\n" + runtime_extra.read_bytes()
+        (project / "src/combined.rs").write_bytes(combined)
+        entry = "capsule_support_runtime_main" if args.cohort == "support" else "operational_main"
+        (project / "src/main.rs").write_text('#![recursion_limit="512"]\n#[path="combined.rs"]\n#[allow(dead_code)]\nmod probe;\nfn main(){probe::' + entry + '();}\n')
+        for source in (historical, fragment): shutil.copy2(source, output / source.name)
+        receipt["instruments"] = {"historical_sha256": sha256(historical), "additional_sha256": sha256(fragment),
+            "combined_sha256": sha256(project / "src/combined.rs"), "historical_prefix_unmodified": combined.startswith(historical.read_bytes())}
+        if runtime_extra is not None:
+            shutil.copy2(runtime_extra, output / runtime_extra.name)
+            receipt["instruments"]["support_runtime_sha256"] = sha256(runtime_extra)
+        manifest = '[package]\nname="entropy-operational005-native"\nversion="0.0.1"\nedition="2024"\nrust-version="1.94"\npublish=false\n[dependencies]\n'
+        for name, spec in features.items():
+            selection = "path=" + json.dumps(str(sources[name])) if name in sources else "version=" + json.dumps("=" + spec["version"])
+            manifest += name + "={" + selection + ",default-features=false,features=" + json.dumps(spec["features"]) + "}\n"
+        manifest += "\n[profile.dev]\nopt-level=1\ndebug=0\n"
+        if "parry3d" in sources: manifest += "\n[patch.crates-io]\nparry3d={path=" + json.dumps(str(sources["parry3d"])) + "}\n"
+        (project / "Cargo.toml").write_text(manifest); (project / "Cargo.lock").write_bytes(original_lock)
+        data = metadata(command(["cargo", "+" + RUST_TOOLCHAIN, "metadata", "--offline", "--format-version=1"],
+            project, output, "resolved-features", receipt))
+        if resolved_features(data) != features: raise RuntimeError("Operational instrument altered native feature union")
+        pinned = registry_rows(tomllib.loads(original_lock.decode()))
+        used = registry_rows(tomllib.loads((project / "Cargo.lock").read_text()))
+        if not used or any(pinned.get(key) != value for key, value in used.items()): raise RuntimeError("Unpinned registry dependency")
+        receipt["registry_archives"] = []
+        for package in data["packages"]:
+            if not (package.get("source") or "").startswith("registry+"): continue
+            key = (package["name"], package["version"], package["source"])
+            extracted = Path(package["manifest_path"]).parent
+            archive = extracted.parents[2] / "cache" / extracted.parent.name / (package["name"] + "-" + package["version"] + ".crate")
+            if sha256(archive) != used[key]: raise RuntimeError("Registry archive changed")
+            receipt["registry_archives"].append({"name": package["name"], "version": package["version"], "sha256": used[key]})
+        for name in ("Cargo.toml", "Cargo.lock"): shutil.copy2(project / name, output / ("probe-" + name))
+        os.environ.update(CARGO_TARGET_DIR=str(target), CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_PROFILE_DEV_DEBUG="0")
+        command(["cargo", "+" + RUST_TOOLCHAIN, "build", "--offline", "--locked", "-j", str(args.jobs)],
+            project, output, "build", receipt)
+        name = "entropy-operational005-native" + (".exe" if os.name == "nt" else "")
+        binary = output / name; shutil.copy2(target / "debug" / name, binary)
+        receipt["binary"] = {"path": binary.name, "sha256": sha256(binary), "bytes": binary.stat().st_size}
+        receipt["status"] = "BUILT_NOT_PHYSICS_QUALIFIED"; receipt["build_elapsed_s"] = time.monotonic() - started
+        write_json(build, receipt)
+        os.environ["ES_OPERATIONAL_RECYCLING"] = "disabled" if args.disable_contact_recycling else "selected-default"
+        os.environ["ES_OPERATIONAL_COHORT"] = args.cohort
+        row = run_logged([str(binary)], output / "raw.log", timeout=240, cwd=output)
+        if row["timed_out"] or row["returncode"] not in (0, 1): raise RuntimeError("Native operational simulation did not complete")
+        prefix = "ES_NATIVE_OPERATIONAL005 "
+        scenarios = [json.loads(line[len(prefix):]) for line in (output / "raw.log").read_text().splitlines() if line.startswith(prefix)]
+        expected_count = {"phase":216,"operational":198,"support":144}[args.cohort]
+        if len(scenarios) != expected_count or len({s["case"] for s in scenarios}) != expected_count: raise RuntimeError("Missing or duplicate scenarios for declared cohort")
+        if any(len(s["trajectory"]) != s["physics_hz"] + 1 or len(s["checks"]) != 5 for s in scenarios): raise RuntimeError("Incomplete native trajectory/checks")
+        failures = sum(sum(not p for p in s["checks"].values()) for s in scenarios)
+        if (failures == 0) != (row["returncode"] == 0): raise RuntimeError("Check ledger and process exit disagree")
+        by_name = {s["case"]: s for s in scenarios}
+        incoming_controls = []
+        for scenario in scenarios:
+            if scenario["masked"]: continue
+            name, hz = scenario["case"].rsplit("_", 1)
+            control = by_name[name + "_masked_" + hz]
+            measured = [b["velocity"] for b in control["trajectory"][1]["bodies"]]
+            velocity_errors = [sum((x-y)**2 for x, y in zip(request, actual))**0.5 for request, actual in zip(scenario["requested_velocity"], measured)]
+            incoming_controls.append({"case": scenario["case"], "matched_masked_control": control["case"],
+                "requested": scenario["requested_velocity"], "measured_after_first_completed_native_step": measured,
+                "errors_m_s": velocity_errors, "pass": max(velocity_errors) < 1.0e-6})
+        incoming_failures = sum(not c["pass"] for c in incoming_controls)
+        report = {"schema_version": 1, "status": "COMPLETE_ADVERSE" if failures or incoming_failures else "COMPLETE_BOUNDED_PASS",
+            "mode": args.mode, "build_receipt_sha256": sha256(build), "raw_sha256": sha256(output / "raw.log"),
+            "checks": sum(len(s["checks"]) for s in scenarios), "failures": failures, "scenario_count": len(scenarios), "run": row,
+            "incoming_control_checks": incoming_controls, "incoming_control_failures": incoming_failures,
+            "contact_mechanism": args.contact_mechanism, "diagnostic_disable_all_contact_recycling": args.disable_contact_recycling,
+            "cohort": args.cohort,
+            "relative_rotation": args.relative_rotation,
+            "gap_continuation": args.gap_continuation,
+            "capsule_support": args.capsule_support,
+            "scenarios": [{k: v for k, v in s.items() if k not in ("trajectory", "first_contact_incoming_witness")} for s in scenarios]}
+        write_json(output / "operational-observations.json", report)
+        print(json.dumps({k: report[k] for k in ("status", "mode", "checks", "failures", "scenario_count")}), flush=True)
+        return int(failures > 0 or incoming_failures > 0)
+    except Exception as error:
+        (output / "exception.txt").write_text(traceback.format_exc())
+        if receipt["status"] != "BUILT_NOT_PHYSICS_QUALIFIED":
+            receipt["status"] = "INCOMPLETE"; receipt["failure"] = str(error); write_json(build, receipt)
+        write_json(output / "operational-observations.json", {"status": "INCOMPLETE", "error": str(error)})
+        print(traceback.format_exc(), flush=True); return 2
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=MODES, required=True)
+    parser.add_argument("--contact-mechanism", choices=("control", "empty-recycle"), default="control")
+    parser.add_argument("--cohort", choices=("operational", "phase", "support"), default="operational")
+    parser.add_argument("--relative-rotation", action="store_true", help="Separate actual-Sweep rotational admission experiment")
+    parser.add_argument("--gap-continuation", action="store_true", help="Query-only shell continuation after an earlier CCD substep")
+    parser.add_argument("--capsule-support", action="store_true", help="Geometrically certified speculative capsule support plus incomplete-feature refresh; requires empty-recycle")
+    parser.add_argument("--disable-contact-recycling", action="store_true", help="Separate diagnostic parameter control; never selected implicitly")
+    for name in ("work", "output", "target", "cache"): parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--seed-root", type=Path, help="Recovered exact wrapper Cargo.toml/Cargo.lock directory")
+    parser.add_argument("--jobs", type=int, default=2)
+    return build_run(parser.parse_args())
+
+
+if __name__ == "__main__": raise SystemExit(main())
