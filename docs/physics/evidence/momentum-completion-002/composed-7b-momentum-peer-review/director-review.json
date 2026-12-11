@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_BINARY_ORACLE_CLASSIFICATION_PEER_REVIEW_COMPLETE",
+  "scope": "Independent review of existing Linux native120 CI evidence; no new build, application acceptance or global candidate selection",
+  "artifacts": [
+    {
+      "label": "full-plane-control",
+      "artifact_id": 16558692090,
+      "source": {
+        "commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+        "tree": "13b5d3df63ad8682e39f1df38f305996a4cf8521",
+        "dirty": false
+      },
+      "verified_native_source_files": 1039,
+      "positive_passed_checks": 104,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "original120_raw_sha256": "a21f667846bf1d8c9f66626fa1021cf7827a2bb55e0ea433f2dd91ab9a45c543",
+      "actual_application_qualified": false
+    },
+    {
+      "label": "full-plane-spin",
+      "artifact_id": 16559237823,
+      "source": {
+        "commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+        "tree": "7b836e58d08202a3ec29be188d20493927ce8246",
+        "dirty": false
+      },
+      "verified_native_source_files": 1039,
+      "positive_passed_checks": 114,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "original120_raw_sha256": "c26affa34c25278925f979133d0749bd9fb61bccc655c10fa759de93d964f4e9",
+      "actual_application_qualified": false
+    },
+    {
+      "label": "narrowed-spin",
+      "artifact_id": 16557912356,
+      "source": {
+        "commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+        "tree": "7b836e58d08202a3ec29be188d20493927ce8246",
+        "dirty": false
+      },
+      "verified_native_source_files": 1039,
+      "positive_passed_checks": 114,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "original120_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+      "actual_application_qualified": false
+    }
+  ],
+  "full_plane_transport_closed_checks": 10,
+  "full_plane_transport_new_failed_checks": 0,
+  "full_plane_only_native_source_change": "rapier3d/src/dynamics/ccd/ccd_solver.rs",
+  "geometry_admission": "Both reviewed compositions remain rejected by parent D043 due preserved Wren common-frame regressions. Native momentum success does not waive them.",
+  "physical_global_selection": false
+}

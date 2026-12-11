@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_BINARY_ORACLE_CLASSIFICATION_PEER_REVIEW_COMPLETE",
+  "tool_sha256": "21eb44133a5c55f392f0a2b69bb2c2ffafcd6d70e8d787194ac784da71d46fe0",
+  "artifacts": [
+    {
+      "label": "full-plane-control",
+      "artifact_id": 16558692090,
+      "artifact_outer_sha256": "4054920db194fed42f8d5ce18fd192f2b455574f3a46ddeab1a7dbb70fbf2911",
+      "source": {
+        "commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+        "tree": "13b5d3df63ad8682e39f1df38f305996a4cf8521",
+        "dirty": false
+      },
+      "experimental_derivation": "empty-capsule-normal-rotation-continuation-v2",
+      "ccd_momentum_transport": false,
+      "source_archive_sha256": "10ee618cc97e694a1538436d746e3f4b1d11812d7ecbc3f89ff96dbbf62f0a94",
+      "actual_source_inventory_sha256": "77dcd841ea169b3cd5fc996fb04125ca799ea7edad34657e6a4696635408e4b7",
+      "verified_native_source_files": 1039,
+      "original120_binary_sha256": "75a3eafc6c5d9f6921b21cf0e2e6d9b760427dd3ced6224193805b347709d654",
+      "original120_raw_sha256": "a21f667846bf1d8c9f66626fa1021cf7827a2bb55e0ea433f2dd91ab9a45c543",
+      "original120_oracle_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+      "actual_resolved_feature_union_equal_wrapper": true,
+      "unchanged_selected_momentum_source_files": [
+        "src/dynamics/rigid_body.rs",
+        "src/dynamics/rigid_body_components.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+        "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+        "src/dynamics/solver/staged_island_solver/helpers.rs",
+        "src/dynamics/solver/staged_island_solver/solve.rs",
+        "src/dynamics/solver/staged_island_solver/worker.rs",
+        "src/dynamics/solver/velocity_solver.rs"
+      ],
+      "independent_transport_derivation": null,
+      "positive_passed_checks": 104,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "unexpected_positive_failures": [
+        {
+          "case": "utility_60hz_head_on",
+          "check": "final_native_effective_angular_momentum"
+        },
+        {
+          "case": "utility_60hz_head_on",
+          "check": "final_physical_angular_momentum"
+        },
+        {
+          "case": "utility_120hz_head_on",
+          "check": "final_native_effective_angular_momentum"
+        },
+        {
+          "case": "utility_120hz_head_on",
+          "check": "final_physical_angular_momentum"
+        },
+        {
+          "case": "cutter_60hz_head_on",
+          "check": "final_native_effective_angular_momentum"
+        },
+        {
+          "case": "cutter_60hz_head_on",
+          "check": "final_physical_angular_momentum"
+        },
+        {
+          "case": "cutter_120hz_head_on",
+          "check": "final_native_effective_angular_momentum"
+        },
+        {
+          "case": "cutter_120hz_head_on",
+          "check": "final_physical_angular_momentum"
+        },
+        {
+          "case": "cutter_240hz_head_on",
+          "check": "final_native_effective_angular_momentum"
+        },
+        {
+          "case": "cutter_240hz_head_on",
+          "check": "final_physical_angular_momentum"
+        }
+      ],
+      "actual_application_qualified": false
+    },
+    {
+      "label": "full-plane-spin",
+      "artifact_id": 16559237823,
+      "artifact_outer_sha256": "c5f2f6f7655512f1f6663808a954dc9657536493c680d25b0e7671e2cd89488f",
+      "source": {
+        "commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+        "tree": "7b836e58d08202a3ec29be188d20493927ce8246",
+        "dirty": false
+      },
+      "experimental_derivation": "empty-capsule-normal-rotation-continuation-v2",
+      "ccd_momentum_transport": true,
+      "source_archive_sha256": "5edbfe7c1deeb46bb3d8dbe09479bf6908454bccb8be6f2ff673115e4bac08e2",
+      "actual_source_inventory_sha256": "9bbcd29218d4c0f5099c24fb93bcbdcf630722cdc16a9b130cd0b64cd7a21885",
+      "verified_native_source_files": 1039,
+      "original120_binary_sha256": "aac4035dc5e6a7e668c9dedf9c666bb192da79543c6576e3369499352d06e290",
+      "original120_raw_sha256": "c26affa34c25278925f979133d0749bd9fb61bccc655c10fa759de93d964f4e9",
+      "original120_oracle_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+      "actual_resolved_feature_union_equal_wrapper": true,
+      "unchanged_selected_momentum_source_files": [
+        "src/dynamics/rigid_body.rs",
+        "src/dynamics/rigid_body_components.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+        "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+        "src/dynamics/solver/staged_island_solver/helpers.rs",
+        "src/dynamics/solver/staged_island_solver/solve.rs",
+        "src/dynamics/solver/staged_island_solver/worker.rs",
+        "src/dynamics/solver/velocity_solver.rs"
+      ],
+      "independent_transport_derivation": {
+        "correction": "internal-ccd-spin-transport-v1",
+        "applied": true,
+        "source": "src/dynamics/ccd/ccd_solver.rs",
+        "input": "Authenticated continuation observer CCD solver",
+        "original_sha256": "80fb68dbdda1aed1c1c8592014aa9fdd1897d058109cfdf397ca8c9fd43b51cb",
+        "modified_sha256": "a350842c39aedc75513616b6ae329ea7b21cd91d1f2e97bdfdfa9cb14ed7e4c1",
+        "patch_sha256": "4db804f98e701f6f4e6a04120450115f65067d6a049dc88c6e36a631ae0c8a47",
+        "tool_sha256": "8a137e66606f012c8370a2236cc93171036c8b48bf0f48e784f6a85aa804bf9f",
+        "scope": "Internal dynamic changed-orientation CCD clamp only; validated per-body retained spin, no pair or orbital residual repair",
+        "authored_state_semantics_changed": false,
+        "linear_velocity_changed": false,
+        "collision_fraction_or_queries_changed": false,
+        "selected_backend_changed": false
+      },
+      "positive_passed_checks": 114,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "unexpected_positive_failures": [],
+      "actual_application_qualified": false
+    },
+    {
+      "label": "narrowed-spin",
+      "artifact_id": 16557912356,
+      "artifact_outer_sha256": "c9c0b29b4fc90ea56b97392a22e9fc0e8495942912c3a1585adc77a233bde740",
+      "source": {
+        "commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+        "tree": "7b836e58d08202a3ec29be188d20493927ce8246",
+        "dirty": false
+      },
+      "experimental_derivation": "empty-capsule",
+      "ccd_momentum_transport": true,
+      "source_archive_sha256": "459d78abb8a860089799877c341a39de0e07997bafeedba4347e2572ff9cec06",
+      "actual_source_inventory_sha256": "4e714b5e6d40bef686639a5f6f0a51323e2c66f449984de76651a67955d331a1",
+      "verified_native_source_files": 1039,
+      "original120_binary_sha256": "746eb97ffe09660ee87a83dd68007b6e02ab0388eea20f6512110752e25440d2",
+      "original120_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+      "original120_oracle_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+      "actual_resolved_feature_union_equal_wrapper": true,
+      "unchanged_selected_momentum_source_files": [
+        "src/dynamics/rigid_body.rs",
+        "src/dynamics/rigid_body_components.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+        "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+        "src/dynamics/solver/staged_island_solver/helpers.rs",
+        "src/dynamics/solver/staged_island_solver/solve.rs",
+        "src/dynamics/solver/staged_island_solver/worker.rs",
+        "src/dynamics/solver/velocity_solver.rs"
+      ],
+      "independent_transport_derivation": {
+        "correction": "internal-ccd-spin-transport-v1",
+        "applied": true,
+        "source": "src/dynamics/ccd/ccd_solver.rs",
+        "input": "D021 capsule-BVH CCD solver",
+        "original_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+        "modified_sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171",
+        "patch_sha256": "c294f92ad785fb2ce053978a77e99427fffc843b98e22ac16a80958e398396b3",
+        "tool_sha256": "8a137e66606f012c8370a2236cc93171036c8b48bf0f48e784f6a85aa804bf9f",
+        "scope": "Internal dynamic changed-orientation CCD clamp only; validated per-body retained spin, no pair or orbital residual repair",
+        "authored_state_semantics_changed": false,
+        "linear_velocity_changed": false,
+        "collision_fraction_or_queries_changed": false,
+        "selected_backend_changed": false
+      },
+      "positive_passed_checks": 114,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "unexpected_positive_failures": [],
+      "actual_application_qualified": false
+    }
+  ],
+  "plane_transport_comparison": [
+    {
+      "case": "capsule_120hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "capsule_120hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": false
+    },
+    {
+      "case": "capsule_240hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "capsule_240hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 2.5851678359366733e-10,
+      "physical_H_after": 2.5851678359366733e-10,
+      "effective_H_before": 2.5851678359366733e-10,
+      "effective_H_after": 2.5851678359366733e-10,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "capsule_60hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "capsule_60hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 3.3881317890172014e-21,
+      "physical_H_after": 3.3881317890172014e-21,
+      "effective_H_before": 3.3881317890172014e-21,
+      "effective_H_after": 3.3881317890172014e-21,
+      "full_original_case_unchanged": false
+    },
+    {
+      "case": "cutter_120hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "checks_closed": [
+        "final_native_effective_angular_momentum",
+        "final_physical_angular_momentum"
+      ],
+      "checks_newly_failed": [],
+      "physical_H_before": 1.0890438760881143,
+      "physical_H_after": 0.00012930270000609538,
+      "effective_H_before": 1.0891723643249829,
+      "effective_H_after": 0.00012004660831075087,
+      "full_original_case_unchanged": false
+    },
+    {
+      "case": "cutter_240hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_240hz_head_on",
+      "checks_closed": [
+        "final_native_effective_angular_momentum",
+        "final_physical_angular_momentum"
+      ],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.12171147199169852,
+      "physical_H_after": 9.247057786154755e-07,
+      "effective_H_before": 0.1217041015625,
+      "effective_H_after": 1.52587890625e-05,
+      "full_original_case_unchanged": false
+    },
+    {
+      "case": "cutter_60hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_60hz_free_rotor_gyro_off",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 7882.114861586666,
+      "physical_H_after": 7882.114861586666,
+      "effective_H_before": 7882.114379025461,
+      "effective_H_after": 7882.114379025461,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_60hz_free_rotor_gyro_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.00033741539875311,
+      "physical_H_after": 0.00033741539875311,
+      "effective_H_before": 0.0005459150335692846,
+      "effective_H_after": 0.0005459150335692846,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "checks_closed": [
+        "final_native_effective_angular_momentum",
+        "final_physical_angular_momentum"
+      ],
+      "checks_newly_failed": [],
+      "physical_H_before": 2.970255773510887,
+      "physical_H_after": 0.00039631621570870986,
+      "effective_H_before": 2.970092804634807,
+      "effective_H_after": 0.0009170986803890257,
+      "full_original_case_unchanged": false
+    },
+    {
+      "case": "utility_120hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "checks_closed": [
+        "final_native_effective_angular_momentum",
+        "final_physical_angular_momentum"
+      ],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.12498322193570452,
+      "physical_H_after": 0.00012105179083591743,
+      "effective_H_before": 0.12498114200953983,
+      "effective_H_after": 0.00025754037203731486,
+      "full_original_case_unchanged": false
+    },
+    {
+      "case": "utility_240hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_240hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0006523070268222952,
+      "physical_H_after": 0.0006523070268222952,
+      "effective_H_before": 0.0006348791792898464,
+      "effective_H_after": 0.0006348791792898464,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_60hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_60hz_head_on",
+      "checks_closed": [
+        "final_native_effective_angular_momentum",
+        "final_physical_angular_momentum"
+      ],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.1824234523329692,
+      "physical_H_after": 0.00014772949489400813,
+      "effective_H_before": 0.18241890512751685,
+      "effective_H_after": 0.00012039164500549057,
+      "full_original_case_unchanged": false
+    }
+  ],
+  "scope": "Independent review of existing Linux native120 CI evidence; no new build, application acceptance or global candidate selection",
+  "geometry_admission": "Both reviewed compositions remain rejected by parent D043 due preserved Wren common-frame regressions. Native momentum success does not waive them.",
+  "physical_global_selection": false
+}
