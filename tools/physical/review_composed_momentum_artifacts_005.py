@@ -16,7 +16,7 @@ import zipfile
 
 from native_ccd_momentum_005 import apply_ccd_momentum_transport
 from native_momentum_005 import PATCH_ROOT, CONTACT_PREFIX, resolved_features
-from native_momentum_binding_005 import canonical_rows
+from native_momentum_binding_005 import canonical_rows, source_rows
 from native_momentum_probe import EXPECTED_CASES, PROBE_SOURCE_SHA256
 
 
@@ -34,6 +34,19 @@ def selected_momentum_paths():
     for name in ("joint-v1-source-index.json", "state-v2-source-index.json"):
         paths.update(json.loads((PATCH_ROOT / name).read_text())["sources"])
     return sorted(paths)
+
+
+def source_delta(inventory, base_source):
+    changes = []
+    for crate, expected in sorted(inventory.items()):
+        before = {row["path"]: row for row in source_rows(base_source / "sources" / crate)}
+        after = {row["path"]: row for row in canonical_rows(expected)}
+        if not before:
+            raise ValueError("Missing base native source crate: " + crate)
+        for path in sorted(before.keys() | after.keys()):
+            if before.get(path) != after.get(path):
+                changes.append({"crate": crate, "path": path, "before": before.get(path), "after": after.get(path)})
+    return changes
 
 
 def review(label, path, expected_sha, base_source, work, output):
@@ -147,6 +160,7 @@ def review(label, path, expected_sha, base_source, work, output):
               "actual_source_inventory_sha256": inventory_sha, "verified_native_source_files": count,
               "original120_binary_sha256": build["binary"]["sha256"], "original120_raw_sha256": sha(raw),
               "original120_oracle_sha256": PROBE_SOURCE_SHA256, "actual_resolved_feature_union_equal_wrapper": True,
+              "native_source_changes_from_base": source_delta(inventory, base_source),
               "unchanged_selected_momentum_source_files": momentum_paths, "independent_transport_derivation": applied_source,
               "positive_passed_checks": 114 - len(unexpected), "positive_required_checks": 114,
               "negative_control_passed_checks": 4, "negative_control_expected_failed_checks": 2,
@@ -160,6 +174,10 @@ def main():
     p.add_argument("--base-source-work", type=Path, required=True)
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--compare-control", default="full-plane-control")
+    p.add_argument("--compare-successor", default="full-plane-spin")
+    p.add_argument("--geometry-disposition", default="Both original7b compositions remain rejected by parent D043 due preserved Wren common-frame regressions. Native momentum success does not waive them.")
+    p.add_argument("--expected-successor-change", action="append", default=[], help="crate/path=sha256; when supplied, require the entire successor delta to match")
     args = p.parse_args()
     args.work.mkdir(parents=True, exist_ok=True)
     args.output.mkdir(parents=True, exist_ok=True)
@@ -170,18 +188,27 @@ def main():
         entry, records, inventory = review(label, Path(path), expected, args.base_source_work, args.work, args.output)
         reviews.append(entry)
         rows[label], inventories[label] = {x["case"]: x for x in records}, inventory
+    if args.expected_successor_change:
+        successor = next(x for x in reviews if x["label"] == args.compare_successor)
+        expected_delta = dict(value.rsplit("=", 1) for value in args.expected_successor_change)
+        if len(expected_delta) != len(args.expected_successor_change):
+            raise ValueError("Duplicate expected successor source changes")
+        actual_delta = {x["crate"] + "/" + x["path"]: x["after"]["sha256"] if x["after"] else None
+                        for x in successor["native_source_changes_from_base"]}
+        if actual_delta != expected_delta:
+            raise ValueError("The complete successor source delta differs from the approved file identities")
     comparisons = []
-    if "full-plane-control" in rows and "full-plane-spin" in rows:
-        before, after = rows["full-plane-control"], rows["full-plane-spin"]
+    if args.compare_control in rows and args.compare_successor in rows:
+        before, after = rows[args.compare_control], rows[args.compare_successor]
         changes = []
-        for crate in inventories["full-plane-control"]:
-            old = {r["path"]: r for r in inventories["full-plane-control"][crate]}
-            new = {r["path"]: r for r in inventories["full-plane-spin"][crate]}
+        for crate in inventories[args.compare_control]:
+            old = {r["path"]: r for r in inventories[args.compare_control][crate]}
+            new = {r["path"]: r for r in inventories[args.compare_successor][crate]}
             for path in sorted(old.keys() | new.keys()):
                 if old.get(path) != new.get(path):
                     changes.append(crate + "/" + path)
         if changes != ["rapier3d/src/dynamics/ccd/ccd_solver.rs"]:
-            raise ValueError("Plane-control versus transport comparison contains unrelated native source changes")
+            raise ValueError("Control versus transport comparison contains unrelated native source changes")
         for name in sorted(before):
             a, b = before[name], after[name]
             comparisons.append({"case": name, "checks_closed": [k for k in a["checks"] if not a["checks"][k] and b["checks"][k]],
@@ -190,22 +217,27 @@ def main():
                                 "effective_H_before": a["final_native_effective_angular_error_kg_m2_s"], "effective_H_after": b["final_native_effective_angular_error_kg_m2_s"],
                                 "full_original_case_unchanged": a == b})
     result = {"schema_version": 1, "status": "SOURCE_BINARY_ORACLE_CLASSIFICATION_PEER_REVIEW_COMPLETE",
-              "tool_sha256": sha(Path(__file__).read_bytes()), "artifacts": reviews, "plane_transport_comparison": comparisons,
+              "tool_sha256": sha(Path(__file__).read_bytes()), "artifacts": reviews,
+              "comparison_labels": {"control": args.compare_control, "successor": args.compare_successor},
+              "transport_comparison": comparisons,
+              "expected_successor_source_delta_verified": bool(args.expected_successor_change),
               "scope": "Independent review of existing Linux native120 CI evidence; no new build, application acceptance or global candidate selection",
-              "geometry_admission": "Both reviewed compositions remain rejected by parent D043 due preserved Wren common-frame regressions. Native momentum success does not waive them.",
+              "geometry_admission": args.geometry_disposition,
               "physical_global_selection": False}
     write(args.output / "composed-momentum-peer-review.json", result)
     compact = {"schema_version": 1, "status": result["status"], "scope": result["scope"],
                "artifacts": [{k: x[k] for k in ("label", "artifact_id", "source", "verified_native_source_files", "positive_passed_checks",
                                                 "positive_required_checks", "negative_control_passed_checks", "negative_control_expected_failed_checks",
                                                 "original120_raw_sha256", "actual_application_qualified")} for x in reviews],
-               "full_plane_transport_closed_checks": sum(len(x["checks_closed"]) for x in comparisons),
-               "full_plane_transport_new_failed_checks": sum(len(x["checks_newly_failed"]) for x in comparisons),
-               "full_plane_only_native_source_change": "rapier3d/src/dynamics/ccd/ccd_solver.rs",
+               "comparison_labels": result["comparison_labels"],
+               "transport_closed_checks": sum(len(x["checks_closed"]) for x in comparisons),
+               "transport_new_failed_checks": sum(len(x["checks_newly_failed"]) for x in comparisons),
+               "comparison_only_native_source_change": "rapier3d/src/dynamics/ccd/ccd_solver.rs",
+               "expected_successor_source_delta_verified": result["expected_successor_source_delta_verified"],
                "geometry_admission": result["geometry_admission"], "physical_global_selection": False}
     write(args.output / "director-review.json", compact)
     print(json.dumps({"status": result["status"], "artifacts": len(reviews),
-                      "closed_checks": compact["full_plane_transport_closed_checks"], "new_failed_checks": compact["full_plane_transport_new_failed_checks"]}))
+                      "closed_checks": compact["transport_closed_checks"], "new_failed_checks": compact["transport_new_failed_checks"]}))
 
 
 if __name__ == "__main__":

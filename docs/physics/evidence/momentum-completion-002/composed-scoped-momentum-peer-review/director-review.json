@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_BINARY_ORACLE_CLASSIFICATION_PEER_REVIEW_COMPLETE",
+  "scope": "Independent review of existing Linux native120 CI evidence; no new build, application acceptance or global candidate selection",
+  "artifacts": [
+    {
+      "label": "capsule-control",
+      "artifact_id": 16560665861,
+      "source": {
+        "commit": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+        "tree": "7f13cecd15757368b7783cdcb4b78733ddd8bdc1",
+        "dirty": false
+      },
+      "verified_native_source_files": 1039,
+      "positive_passed_checks": 114,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "original120_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+      "actual_application_qualified": false
+    },
+    {
+      "label": "capsule-spin",
+      "artifact_id": 16559434314,
+      "source": {
+        "commit": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+        "tree": "7f13cecd15757368b7783cdcb4b78733ddd8bdc1",
+        "dirty": false
+      },
+      "verified_native_source_files": 1039,
+      "positive_passed_checks": 114,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "original120_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+      "actual_application_qualified": false
+    }
+  ],
+  "comparison_labels": {
+    "control": "capsule-control",
+    "successor": "capsule-spin"
+  },
+  "transport_closed_checks": 0,
+  "transport_new_failed_checks": 0,
+  "comparison_only_native_source_change": "rapier3d/src/dynamics/ccd/ccd_solver.rs",
+  "expected_successor_source_delta_verified": true,
+  "geometry_admission": "D047 authorizes scoped source2b251ecf with the exact CCD spin donor for actual wrapper qualification. This native review cannot waive actual application or OS gates and does not claim global physical acceptance.",
+  "physical_global_selection": false
+}

@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_BINARY_ORACLE_CLASSIFICATION_PEER_REVIEW_COMPLETE",
+  "tool_sha256": "5626ffe56e367f332feb0018dd2ada62ae56101c4b20618f3fadfe9ded22f203",
+  "artifacts": [
+    {
+      "label": "capsule-control",
+      "artifact_id": 16560665861,
+      "artifact_outer_sha256": "5949ef16f0dd3460b6c1cb8f10b96fce685eb06502c5301d0764e330db9e0734",
+      "source": {
+        "commit": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+        "tree": "7f13cecd15757368b7783cdcb4b78733ddd8bdc1",
+        "dirty": false
+      },
+      "experimental_derivation": "empty-capsule-scoped",
+      "ccd_momentum_transport": false,
+      "source_archive_sha256": "8a34a187b8d3991e807b87ee0de2838f3ac133dfe7d0f5b1b14c098a4e4025a6",
+      "actual_source_inventory_sha256": "0134991e8f85f3f095c3ad201da1b41918df1250e1b8b10b3de4273160fc14e0",
+      "verified_native_source_files": 1039,
+      "original120_binary_sha256": "df1643656f80c136cada27a1323bbec564d699f94ab93ef5cb86b31e0401ff68",
+      "original120_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+      "original120_oracle_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+      "actual_resolved_feature_union_equal_wrapper": true,
+      "native_source_changes_from_base": [
+        {
+          "crate": "parry3d",
+          "path": "src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+          "before": {
+            "path": "src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+            "bytes": 9221,
+            "sha256": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c"
+          },
+          "after": {
+            "path": "src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+            "bytes": 16313,
+            "sha256": "7d6c7960ea668794c89ac561110b52a120a86436d62b5828ad4a08d2f6de87a2"
+          }
+        },
+        {
+          "crate": "rapier3d",
+          "path": "src/geometry/narrow_phase/pair_update.rs",
+          "before": {
+            "path": "src/geometry/narrow_phase/pair_update.rs",
+            "bytes": 37038,
+            "sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016"
+          },
+          "after": {
+            "path": "src/geometry/narrow_phase/pair_update.rs",
+            "bytes": 41211,
+            "sha256": "103aac56e5cc000efb60cc674b1450b815f0a368c95284a7b6fe752ef7495b8b"
+          }
+        }
+      ],
+      "unchanged_selected_momentum_source_files": [
+        "src/dynamics/rigid_body.rs",
+        "src/dynamics/rigid_body_components.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+        "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+        "src/dynamics/solver/staged_island_solver/helpers.rs",
+        "src/dynamics/solver/staged_island_solver/solve.rs",
+        "src/dynamics/solver/staged_island_solver/worker.rs",
+        "src/dynamics/solver/velocity_solver.rs"
+      ],
+      "independent_transport_derivation": null,
+      "positive_passed_checks": 114,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "unexpected_positive_failures": [],
+      "actual_application_qualified": false
+    },
+    {
+      "label": "capsule-spin",
+      "artifact_id": 16559434314,
+      "artifact_outer_sha256": "2aedaef20055f067b162625aa040147873a3d965e3d46245e88deb8319998f2c",
+      "source": {
+        "commit": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+        "tree": "7f13cecd15757368b7783cdcb4b78733ddd8bdc1",
+        "dirty": false
+      },
+      "experimental_derivation": "empty-capsule-scoped",
+      "ccd_momentum_transport": true,
+      "source_archive_sha256": "e5d97e2d9e3e07b6f14ae6384fc5316b7644f1bce4513a2b09d6b4dbd8a15e1e",
+      "actual_source_inventory_sha256": "dac80eaa039c6a7a28a4ed9d4aa2896288eeb2daf4bd36d0cc569dc14325fa36",
+      "verified_native_source_files": 1039,
+      "original120_binary_sha256": "474eb2683ceb3ccd6b0d7afa38ffab00b344daf008ed2d8ca6f87fca9977ac39",
+      "original120_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+      "original120_oracle_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+      "actual_resolved_feature_union_equal_wrapper": true,
+      "native_source_changes_from_base": [
+        {
+          "crate": "parry3d",
+          "path": "src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+          "before": {
+            "path": "src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+            "bytes": 9221,
+            "sha256": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c"
+          },
+          "after": {
+            "path": "src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+            "bytes": 16313,
+            "sha256": "7d6c7960ea668794c89ac561110b52a120a86436d62b5828ad4a08d2f6de87a2"
+          }
+        },
+        {
+          "crate": "rapier3d",
+          "path": "src/dynamics/ccd/ccd_solver.rs",
+          "before": {
+            "path": "src/dynamics/ccd/ccd_solver.rs",
+            "bytes": 16194,
+            "sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225"
+          },
+          "after": {
+            "path": "src/dynamics/ccd/ccd_solver.rs",
+            "bytes": 18083,
+            "sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171"
+          }
+        },
+        {
+          "crate": "rapier3d",
+          "path": "src/geometry/narrow_phase/pair_update.rs",
+          "before": {
+            "path": "src/geometry/narrow_phase/pair_update.rs",
+            "bytes": 37038,
+            "sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016"
+          },
+          "after": {
+            "path": "src/geometry/narrow_phase/pair_update.rs",
+            "bytes": 41211,
+            "sha256": "103aac56e5cc000efb60cc674b1450b815f0a368c95284a7b6fe752ef7495b8b"
+          }
+        }
+      ],
+      "unchanged_selected_momentum_source_files": [
+        "src/dynamics/rigid_body.rs",
+        "src/dynamics/rigid_body_components.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+        "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+        "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+        "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+        "src/dynamics/solver/staged_island_solver/helpers.rs",
+        "src/dynamics/solver/staged_island_solver/solve.rs",
+        "src/dynamics/solver/staged_island_solver/worker.rs",
+        "src/dynamics/solver/velocity_solver.rs"
+      ],
+      "independent_transport_derivation": {
+        "correction": "internal-ccd-spin-transport-v1",
+        "applied": true,
+        "source": "src/dynamics/ccd/ccd_solver.rs",
+        "input": "D021 capsule-BVH CCD solver",
+        "original_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+        "modified_sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171",
+        "patch_sha256": "c294f92ad785fb2ce053978a77e99427fffc843b98e22ac16a80958e398396b3",
+        "tool_sha256": "8a137e66606f012c8370a2236cc93171036c8b48bf0f48e784f6a85aa804bf9f",
+        "scope": "Internal dynamic changed-orientation CCD clamp only; validated per-body retained spin, no pair or orbital residual repair",
+        "authored_state_semantics_changed": false,
+        "linear_velocity_changed": false,
+        "collision_fraction_or_queries_changed": false,
+        "selected_backend_changed": false
+      },
+      "positive_passed_checks": 114,
+      "positive_required_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "unexpected_positive_failures": [],
+      "actual_application_qualified": false
+    }
+  ],
+  "comparison_labels": {
+    "control": "capsule-control",
+    "successor": "capsule-spin"
+  },
+  "transport_comparison": [
+    {
+      "case": "capsule_120hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "capsule_120hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "capsule_240hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "capsule_240hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "capsule_60hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "capsule_60hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_120hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0004400028670210258,
+      "physical_H_after": 0.0004400028670210258,
+      "effective_H_before": 0.0007473995039133713,
+      "effective_H_after": 0.0007473995039133713,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_240hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_240hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.00011133791156225925,
+      "physical_H_after": 0.00011133791156225925,
+      "effective_H_before": 0.00048828125,
+      "effective_H_after": 0.00048828125,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_60hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_60hz_free_rotor_gyro_off",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 7882.114861586666,
+      "physical_H_after": 7882.114861586666,
+      "effective_H_before": 7882.114379025461,
+      "effective_H_after": 7882.114379025461,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_60hz_free_rotor_gyro_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.00033741539875311,
+      "physical_H_after": 0.00033741539875311,
+      "effective_H_before": 0.0005459150335692846,
+      "effective_H_after": 0.0005459150335692846,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.000305379270987033,
+      "physical_H_after": 0.000305379270987033,
+      "effective_H_before": 0.0002917183352912891,
+      "effective_H_after": 0.0002917183352912891,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_120hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 3.4632493566277844e-05,
+      "physical_H_after": 3.4632493566277844e-05,
+      "effective_H_before": 6.103515625e-05,
+      "effective_H_after": 6.103515625e-05,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_240hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_240hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 2.4061577960310387e-05,
+      "physical_H_after": 2.4061577960310387e-05,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_60hz_free",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 0.0,
+      "physical_H_after": 0.0,
+      "effective_H_before": 0.0,
+      "effective_H_after": 0.0,
+      "full_original_case_unchanged": true
+    },
+    {
+      "case": "utility_60hz_head_on",
+      "checks_closed": [],
+      "checks_newly_failed": [],
+      "physical_H_before": 5.1186946507186804e-05,
+      "physical_H_after": 5.1186946507186804e-05,
+      "effective_H_before": 0.0001220703125,
+      "effective_H_after": 0.0001220703125,
+      "full_original_case_unchanged": true
+    }
+  ],
+  "expected_successor_source_delta_verified": true,
+  "scope": "Independent review of existing Linux native120 CI evidence; no new build, application acceptance or global candidate selection",
+  "geometry_admission": "D047 authorizes scoped source2b251ecf with the exact CCD spin donor for actual wrapper qualification. This native review cannot waive actual application or OS gates and does not claim global physical acceptance.",
+  "physical_global_selection": false
+}
