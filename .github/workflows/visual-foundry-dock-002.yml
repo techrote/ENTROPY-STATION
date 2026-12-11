@@ -1,0 +1,57 @@
+name: ES-VISUAL-002 actual authoring dock qualification
+on:
+  push:
+    branches: [work/visual-foundry-dock-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-foundry-dock-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-dock-editor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install software Vulkan surface
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers vulkan-tools
+      - name: Acquire pinned shared-baseline engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Select explicit software Vulkan driver
+        run: |
+          python - <<'PY'
+          import glob, os
+          drivers = glob.glob("/usr/share/vulkan/icd.d/*lvp*.json")
+          if len(drivers) != 1:
+              raise RuntimeError("Expected one explicit lavapipe driver")
+          with open(os.environ["GITHUB_ENV"],"a") as out:
+              out.write("VK_ICD_FILENAMES="+drivers[0]+"\n")
+              out.write("LIBGL_ALWAYS_SOFTWARE=1\n")
+              out.write("LP_NUM_THREADS=4\n")
+          PY
+      - name: Actual dock controls, real editor and standalone validation
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" python tests/visual/foundry_dock_run.py --godot "$ES_GODOT" --output out/foundry-dock-evidence
+      - name: Preserve exact actual evidence including former Filmic results
+        if: always()
+        run: |
+          if [ -d out/foundry-dock-evidence ]; then
+            mkdir -p art_source/evidence/foundry-dock-${{ github.run_id }}
+            cp -a out/foundry-dock-evidence/. art_source/evidence/foundry-dock-${{ github.run_id }}/
+            git config user.name "Entropy Foundry Qualification"
+            git config user.email "261801702+techrote@users.noreply.github.com"
+            git add -f art_source/evidence/foundry-dock-${{ github.run_id }}
+            git commit -m "Actual authoring dock and EditorPlugin evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-foundry-dock-evidence-${{ github.run_id }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-foundry-dock-${{ github.sha }}
+          path: |
+            out/foundry-dock-evidence/
+            out/visual-toolchain/godot-receipt.json
+          retention-days: 30
+          if-no-files-found: error

@@ -9,13 +9,25 @@ A new environment is introduced through assets and a manifest without renderer s
 Enable **Project → Project Settings → Plugins → Entropy Orbital Foundry**. Open the
 Orbital Foundry dock, browse to an environment.json, and select **Validate + preview**.
 The dock decodes the actual assets, checks dimensions and metadata, then opens the pack
-in one 3D preview viewport. Invalid input retains the previous visible pack.
+in one 3D preview viewport. Invalid input retains the previous visible pack and selected map view. Valid reloads also retain the map selection, pan and response controls.
 
 The preview provides layer visibility and solo controls; normal, emissive, depth,
 roughness, alpha and AO views; continuous camera pan; a movable worklight; relighting
 strength; and optional tessellated depth reconstruction. A coarse displaced plane cannot
 recover every occlusion boundary in baked geometry. Ordinary presentation uses the full
 resolution original colour assets.
+
+Every non-Lit map selection switches the preview to a neutral display: linear tone mapper,
+exposure one, no glow, fog or colour adjustment. Returning to Lit restores its prior Filmic
+presentation settings. These are composited map views with authored coverage and texture
+filtering, not raw texel readouts. Depth codes use each layer\'s declared range; a composite
+is not one shared metric depth scale. Emission shows the current multiplier and clips above
+display white. The dock labels these limits beside its map selector.
+
+Clear retires preview layer/texture references and retains the selected map choice for the
+next valid load. The addon owns its small inspection policy and has no unconditional
+presentation dependency. The optional layered renderer is tool-enabled for real EditorPlugin
+use; enabling the addon does not modify the project\'s presentation defaults.
 
 The addon may be enabled before the compositor is integrated. Validation remains usable;
 the dock reports the missing compositor rather than substituting a flattened preview.
@@ -133,3 +145,22 @@ The optional shared/*_vista.png sources are original ImageGen contributions coor
 by the parent. They are sampled only as unlit distant radiance. Those layers have no
 normal, depth, roughness or emissive map claims. The exact input SHA-256 is recorded in
 each manifest. The Blender background remains reproducible as a procedural fallback.
+
+## Actual dock qualification
+
+The dedicated source-bound runner exercises the shipped load button, map OptionButton and
+Clear control against original authored art. It compares actual normal/depth viewport PNGs
+with a fresh independent neutral Environment and preserves the former Filmic results. It
+also activates the actual EditorPlugin in an isolated generated project, checks valid load,
+invalid retention, resource clearing and plugin disable/reenable, and repeats standalone
+validation with the compositor physically absent. Shared `project.godot` stays unchanged.
+
+~~~sh
+xvfb-run -a -s "-screen 0 1920x1080x24" \
+  python3 tests/visual/foundry_dock_run.py --godot /path/to/godot \
+  --output out/foundry-dock-evidence
+~~~
+
+The runner requires fresh `out/foundry-dock-projects` directories and actual Forward+
+rendering; dummy headless output is not accepted as pixel evidence. Software Vulkan proves
+the editor path and display correctness, not sustained owner-GPU performance.
