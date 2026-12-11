@@ -218,3 +218,53 @@ The atlas checkout must remain at the pinned original revision documented in
 pass: changed art, transforms, capsule dimensions or route inputs require fresh
 source inspection and native passage qualification. Final rendered crossover
 acceptance is recorded separately when those native probes complete.
+
+## Final visual crossover acceptance
+
+The corrected native geometric-gate reader passed **100 / 100** checks in an
+actual Godot 4.7.2 Forward+ / Vulkan / llvmpipe run. The art specialist reviewed
+the full native-resolution blocked/open captures for curtain, clinic divider,
+standing membrane and crouched membrane. This review accepts the corrected
+visible/collision relationship at the tested route cross-sections:
+
+| Passage | Last blocked fixed-step pose | First admitted fixed-step pose | Visible result |
+|---|---:|---:|---|
+| Bunk curtain | 0.3214285714 | 0.3333333333 | The cloth edge obstructs the capsule envelope before admission; the following pose clears it and reveals coherent backing. |
+| Clinic divider | 0.5757575758 | 0.5833333333 | The frame/glass intersects the actor at the blocked edge; the admitted actor is clear of the moving edge. |
+| Membrane, standing | 0.7888888889 | 0.8000000000 | The low hem touches headroom below admission and clears it above admission. |
+| Membrane, crouched | 0.4888888889 | 0.5000000000 | The crouched capsule fits at the admitted pose; native standing is refused while the membrane remains overhead. |
+
+The retracted unsafe-pressure membrane remains physically clear. Pressure locks
+further actuation rather than creating an invisible wall; the native reader
+qualifies that restoration separately. These results supersede the adverse
+near-open fixed-fraction captures, which remain retained and labeled rejected.
+
+The first review of the corrected geometry also caught a stale **imported SVG**
+cache: the source had floor849 while the imported texture still rendered the
+earlier lower floor, making the avatar appear to float. The machinery specialist
+performed a targeted native import of the two study SVGs. The final review uses
+the refreshed captures only; the imported source MD5 now matches the actual SVG,
+and avatar feet visibly meet the laboratory floor. Source artwork, actor geometry
+and clearance calibration were not changed to compensate for the cache defect.
+
+The single representative sheet `final-runtime-review.png` shows the clinic and
+standing membrane crossovers, crouched stand refusal, and the normal
+walk-to-control Cartographer view. `final-runtime-review.json` records every
+source PNG hash, exact crop, capture identity and cache-source identity. Full
+unretouched frames remain in the machinery workstream's durable evidence.
+The observation insert is visibly in frame at its ordinary control position;
+the original entrance-camera zero-change capture was a framing-precondition
+defect, not a reason to alter unrelated artwork.
+
+No further blocking art or registration defect was found in this focused review.
+Brine remains approximately registered, and both isolated donor laboratories
+remain explicit demonstrations rather than new source-canopy reconstructions.
+This acceptance does not certify arbitrary camera freedom, physical optics,
+owner-hardware performance or the separately integrated portable evaluators.
+
+The director reviewed the representative sheet on 11 December 2026 and approved
+the clinic obstruction/restored passage, membrane standing/crouched clearance,
+and normal-approach Cartographer presentation. No further artwork changes were
+requested. The sheet is bound to the machinery specialist's frozen evidence at
+`7342681dbe20699f0a1529bc380493cbf365074b`; integration and evaluator publication
+remain with the delivery workstream under Draft / HOLD.

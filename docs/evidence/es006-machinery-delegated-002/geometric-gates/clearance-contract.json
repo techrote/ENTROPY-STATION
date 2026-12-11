@@ -1,0 +1,934 @@
+{
+	"assertions": [
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain measured geometry configures actual authority",
+			"ok": true
+		},
+		{
+			"detail": {
+				"crouched_fraction": 0.325757575757576,
+				"fraction": 0.325757575757576,
+				"geometry": {
+					"binding": {
+						"albedo": "res://content/environments_006/low_bell_bunks/curtain.png",
+						"depth_m": 0.0,
+						"dimensions_px": [
+							1774.0,
+							887.0
+						],
+						"extent_m": [
+							8.87,
+							4.435
+						],
+						"gate_id": "privacy_curtain_passage",
+						"gate_points_px": [
+							[
+								1510.0,
+								818.0
+							],
+							[
+								1510.0,
+								390.0
+							]
+						],
+						"offset_m": [
+							0.0,
+							0.0
+						],
+						"parallax": 1.0,
+						"spatial_sidecar": "res://content/spatial_006/low_bell_bunks.json",
+						"standing_capsule": {
+							"crouch_height_m": 1.0,
+							"height_m": 1.65,
+							"native_safe_margin_m": 0.005,
+							"radius_m": 0.19,
+							"reference_foot_px": [
+								1465.33323478699,
+								817.174893379212
+							],
+							"z_m": -0.45
+						},
+						"support_surface": {
+							"depth_m": 1.6,
+							"fixture_collision": true,
+							"id": "main_route",
+							"points_px": [
+								[
+									65.0,
+									818.0
+								],
+								[
+									1710.0,
+									818.0
+								]
+							],
+							"thickness_m": 0.08,
+							"truth": "manually_authored_proxy",
+							"walkable": true,
+							"z_m": -0.45
+						},
+						"translation_m": [
+							1.65,
+							0.0,
+							0.0
+						]
+					},
+					"capsule_limit_px": 1549.0,
+					"component_id": "curtain",
+					"margin_px": 1.0,
+					"measurement": "Independently measured offline native source silhouette at the declared alpha-support threshold, with a one-source-pixel clearance margin. Native settled capsule foot comes from docs/evidence/es006-machinery-delegated-002/final-gates/read.json (Godot4.7.2 standalone collision fixture). Governing horizontal witnesses remain within both standing and crouched height bands. Overhead headroom is adjusted for active/saved stance. This is an authored route cross-section proxy; it is not pixel collision generation or recovered physical geometry. Recompute after changing any bound artwork, transform, floor or capsule input.",
+					"model": "horizontal_boundary",
+					"open_boundary_px": 1771.5,
+					"rest_boundary_px": 1441.5,
+					"schema_version": 1.0,
+					"source_albedo_sha256": "95a6ea57eef015336b80b5bc862bed104c329bfa9e4f42a46f896a4a3b87834d",
+					"source_alpha_threshold": 16.0,
+					"source_witness_px": [
+						1441.5,
+						767.5
+					]
+				},
+				"ok": true,
+				"scope": "authored_route_capsule_clearance"
+			},
+			"name": "low_bell_privacy_curtain runtime validates complete bound geometry",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain source artwork SHA agrees with retained original bytes",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain supported stance thresholds are finite",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain crouching changes only overhead admission",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Passage clearance requires schema1 and a supported translated gate."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"schema_version\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Unknown authored clearance model."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"model\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Nonfinite or excessive clearance geometry."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"rest_boundary_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Boundary travel disagrees with the registered carrier."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"open_boundary_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Horizontal clearance limit disagrees with the actual capsule radius."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"capsule_limit_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Clearance margin must be explicitly bounded to0..4 source pixels."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"margin_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Clearance witness needs finite source coordinates."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"source_witness_px\", 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Offline source-support threshold must be1..254."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"source_alpha_threshold\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Source-art SHA256 is required for offline requalification."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"source_albedo_sha256\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Registered carrier changed; recompute clearance: translation_m"
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"binding\", \"translation_m\", 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Carrier offset changed; recompute clearance."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"binding\", \"offset_m\", 1]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Registered carrier changed; recompute clearance: extent_m"
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"binding\", \"extent_m\", 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Passage proxy changed; recompute clearance."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"binding\", \"gate_points_px\", 0, 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Actor geometry changed; recompute clearance: height_m"
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"height_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Actor geometry changed; recompute clearance: crouch_height_m"
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"crouch_height_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Actor geometry changed; recompute clearance: radius_m"
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"radius_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Native contact margin or measured foot reference is stale."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"native_safe_margin_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Supporting floor changed; recompute clearance."
+			},
+			"name": "low_bell_privacy_curtain stale/invalid geometry rejects atomically: [\"binding\", \"support_surface\", \"points_px\", 0, 1]",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "low_bell_privacy_curtain changed carrier cannot reuse old clearance",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider measured geometry configures actual authority",
+			"ok": true
+		},
+		{
+			"detail": {
+				"crouched_fraction": 0.579166666666666,
+				"fraction": 0.579166666666666,
+				"geometry": {
+					"binding": {
+						"albedo": "res://content/environments_006/inversion_clinic/divider_frame.png",
+						"depth_m": 0.0,
+						"dimensions_px": [
+							1536.0,
+							1024.0
+						],
+						"extent_m": [
+							12.8,
+							8.5333333333
+						],
+						"gate_id": "clinic_divider_passage",
+						"gate_points_px": [
+							[
+								1300.0,
+								490.0
+							],
+							[
+								1300.0,
+								280.0
+							]
+						],
+						"offset_m": [
+							0.0,
+							0.0
+						],
+						"parallax": 1.0,
+						"spatial_sidecar": "res://content/spatial_006/inversion_clinic.json",
+						"standing_capsule": {
+							"crouch_height_m": 1.0,
+							"height_m": 1.65,
+							"native_safe_margin_m": 0.005,
+							"radius_m": 0.19,
+							"reference_foot_px": [
+								1272.85187530518,
+								479.837359905117
+							],
+							"z_m": -0.45
+						},
+						"support_surface": {
+							"fixture_collision": true,
+							"id": "main_route",
+							"points_px": [
+								[
+									130.0,
+									930.0
+								],
+								[
+									360.0,
+									790.0
+								],
+								[
+									650.0,
+									692.0
+								],
+								[
+									900.0,
+									585.0
+								],
+								[
+									1080.0,
+									520.0
+								],
+								[
+									1425.0,
+									450.0
+								],
+								[
+									1480.0,
+									425.0
+								]
+							],
+							"thickness_m": 0.08,
+							"truth": "manually_authored_proxy",
+							"walkable": true,
+							"z_m": -0.45
+						},
+						"translation_m": [
+							-1.4,
+							-0.52,
+							0.0
+						]
+					},
+					"capsule_limit_px": 1276.2,
+					"component_id": "divider_frame",
+					"margin_px": 1.0,
+					"measurement": "Independently measured offline native source silhouette at the declared alpha-support threshold, with a one-source-pixel clearance margin. Native settled capsule foot comes from docs/evidence/es006-machinery-delegated-002/final-gates/read.json (Godot4.7.2 standalone collision fixture). Governing horizontal witnesses remain within both standing and crouched height bands. Overhead headroom is adjusted for active/saved stance. This is an authored route cross-section proxy; it is not pixel collision generation or recovered physical geometry. Recompute after changing any bound artwork, transform, floor or capsule input.",
+					"model": "horizontal_boundary",
+					"open_boundary_px": 1205.5,
+					"rest_boundary_px": 1373.5,
+					"schema_version": 1.0,
+					"source_albedo_sha256": "07c49534df53fe43a739f3e31a9cb474bb52834934466f5eca64edc2a91340b3",
+					"source_alpha_threshold": 16.0,
+					"source_witness_px": [
+						1373.5,
+						402.5
+					]
+				},
+				"ok": true,
+				"scope": "authored_route_capsule_clearance"
+			},
+			"name": "inversion_clinic_divider runtime validates complete bound geometry",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider source artwork SHA agrees with retained original bytes",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider supported stance thresholds are finite",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider crouching changes only overhead admission",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Passage clearance requires schema1 and a supported translated gate."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"schema_version\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Unknown authored clearance model."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"model\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Nonfinite or excessive clearance geometry."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"rest_boundary_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Boundary travel disagrees with the registered carrier."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"open_boundary_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Horizontal clearance limit disagrees with the actual capsule radius."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"capsule_limit_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Clearance margin must be explicitly bounded to0..4 source pixels."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"margin_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Clearance witness needs finite source coordinates."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"source_witness_px\", 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Offline source-support threshold must be1..254."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"source_alpha_threshold\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Source-art SHA256 is required for offline requalification."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"source_albedo_sha256\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Registered carrier changed; recompute clearance: translation_m"
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"binding\", \"translation_m\", 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Carrier offset changed; recompute clearance."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"binding\", \"offset_m\", 1]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Registered carrier changed; recompute clearance: extent_m"
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"binding\", \"extent_m\", 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Passage proxy changed; recompute clearance."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"binding\", \"gate_points_px\", 0, 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Actor geometry changed; recompute clearance: height_m"
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"height_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Actor geometry changed; recompute clearance: crouch_height_m"
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"crouch_height_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Actor geometry changed; recompute clearance: radius_m"
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"radius_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Native contact margin or measured foot reference is stale."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"native_safe_margin_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Supporting floor changed; recompute clearance."
+			},
+			"name": "inversion_clinic_divider stale/invalid geometry rejects atomically: [\"binding\", \"support_surface\", \"points_px\", 0, 1]",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "inversion_clinic_divider changed carrier cannot reuse old clearance",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane measured geometry configures actual authority",
+			"ok": true
+		},
+		{
+			"detail": {
+				"crouched_fraction": 0.499610723148691,
+				"fraction": 0.795065268603236,
+				"geometry": {
+					"binding": {
+						"albedo": "res://content/environments_006/studies/breath_cistern/membrane.png",
+						"depth_m": 0.0,
+						"dimensions_px": [
+							1536.0,
+							1024.0
+						],
+						"extent_m": [
+							15.36,
+							10.24
+						],
+						"gate_id": "membrane_passage",
+						"gate_points_px": [
+							[
+								850.0,
+								854.0
+							],
+							[
+								850.0,
+								670.0
+							]
+						],
+						"offset_m": [
+							0.0,
+							-2.7
+						],
+						"parallax": 1.0,
+						"spatial_sidecar": "res://content/spatial_006/breath_cistern_study.json",
+						"standing_capsule": {
+							"crouch_height_m": 1.0,
+							"height_m": 1.65,
+							"native_safe_margin_m": 0.005,
+							"radius_m": 0.19,
+							"reference_foot_px": [
+								827.833341836929,
+								848.585640907288
+							],
+							"z_m": -0.45
+						},
+						"support_surface": {
+							"id": "laboratory_floor",
+							"points_px": [
+								[
+									153.6,
+									849.0
+								],
+								[
+									1382.4,
+									849.0
+								]
+							],
+							"thickness_m": 0.1,
+							"truth": "explicit_laboratory_fixture",
+							"z_m": -0.45
+						},
+						"translation_m": [
+							0.0,
+							2.2,
+							0.0
+						]
+					},
+					"capsule_limit_px": 682.585640907288,
+					"component_id": "membrane_donor",
+					"margin_px": 1.0,
+					"measurement": "Independently measured offline native source silhouette at the declared alpha-support threshold, with a one-source-pixel clearance margin. Native settled capsule foot comes from docs/evidence/es006-machinery-delegated-002/final-gates/read.json (Godot4.7.2 standalone collision fixture). Governing horizontal witnesses remain within both standing and crouched height bands. Overhead headroom is adjusted for active/saved stance. This is an authored route cross-section proxy; it is not pixel collision generation or recovered physical geometry. Recompute after changing any bound artwork, transform, floor or capsule input.",
+					"model": "overhead_boundary",
+					"open_boundary_px": 637.5,
+					"rest_boundary_px": 857.5,
+					"schema_version": 1.0,
+					"source_albedo_sha256": "d8bb829a11bca8894c0506cd8130ea52e37848f173c24254bbc4fe5f6b777e8c",
+					"source_alpha_threshold": 63.0,
+					"source_witness_px": [
+						849.5,
+						587.5
+					]
+				},
+				"ok": true,
+				"scope": "authored_route_capsule_clearance"
+			},
+			"name": "breath_cistern_membrane runtime validates complete bound geometry",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane source artwork SHA agrees with retained original bytes",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane supported stance thresholds are finite",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane crouching changes only overhead admission",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane unsupported capsule height fails closed",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Passage clearance requires schema1 and a supported translated gate."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"schema_version\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Unknown authored clearance model."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"model\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Nonfinite or excessive clearance geometry."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"rest_boundary_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Boundary travel disagrees with the registered carrier."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"open_boundary_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Overhead clearance limit disagrees with measured capsule headroom."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"capsule_limit_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Clearance margin must be explicitly bounded to0..4 source pixels."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"margin_px\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Clearance witness needs finite source coordinates."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"source_witness_px\", 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Offline source-support threshold must be1..254."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"source_alpha_threshold\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Source-art SHA256 is required for offline requalification."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"source_albedo_sha256\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Registered carrier changed; recompute clearance: translation_m"
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"binding\", \"translation_m\", 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Carrier offset changed; recompute clearance."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"binding\", \"offset_m\", 1]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Registered carrier changed; recompute clearance: extent_m"
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"binding\", \"extent_m\", 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Passage proxy changed; recompute clearance."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"binding\", \"gate_points_px\", 0, 0]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Actor geometry changed; recompute clearance: height_m"
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"height_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Actor geometry changed; recompute clearance: crouch_height_m"
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"crouch_height_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Actor geometry changed; recompute clearance: radius_m"
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"radius_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Native contact margin or measured foot reference is stale."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"binding\", \"standing_capsule\", \"native_safe_margin_m\"]",
+			"ok": true
+		},
+		{
+			"detail": {
+				"classification": "laboratory_fixture_only",
+				"ok": false,
+				"reason": "Supporting floor changed; recompute clearance."
+			},
+			"name": "breath_cistern_membrane stale/invalid geometry rejects atomically: [\"binding\", \"support_surface\", \"points_px\", 0, 1]",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "breath_cistern_membrane changed carrier cannot reuse old clearance",
+			"ok": true
+		}
+	],
+	"checks": 87,
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"render_evidence": false,
+	"schema_version": 1,
+	"scope": "Actual fixture configuration, offline original-art hash and stale input rejection",
+	"status": "PASS",
+	"suite": "ES006-bound-clearance-contract"
+}

@@ -80,3 +80,33 @@ Integrate only after director approval. The integration specialist must combine
 this source with the independent machinery and traversal corrections, re-run the
 actual runtime and rendered gates, and attach portable Windows/Linux evaluator
 identities. Offline asset passes alone do not constitute product completion.
+
+## Published recovery chain
+
+The remote checkpoint branch is `checkpoint/es006-layer-foundry-002`. Its commits
+use the authenticated GitHub recovery parent; equivalent local worktree commits
+have different parents but identical trees. The integration specialist selects
+these deltas for the principal experimental branch. None merges game main.
+
+| Published commit | Durable content |
+|---|---|
+| `1d3c815319b21333fa25a3f5e73198039be60c3c` | Recovered native crane builder/assets and restored fixed pedestal ownership. |
+| `21cbaa365b485912a4518877e5154b1eeee8a763` | Independent 171-check image qualification, negative pedestal control, deterministic native rebuild and explicit study staging. |
+| `5b25b8eb5e0e42465c852091b9c9525cfbda0815` | Canonical inventories for both studies; corrected native occlusion test and 25 actual rendered frames with 31 passing assertions. |
+| `e3bf832ea55aeb9520ba562a6b64b8c83c97132e` | Study floor alignment, preserved adverse near-open gate captures and measured geometric-clearance proposal. |
+| `d252f9df9fc33e5e708ae345a52e9a5a6f71a077` | Exact retained passage authoring, generator preservation, 71 source-binding checks, stale-source rejection and focused regeneration receipt. |
+
+The five production packs, all backing/component PNGs, authored response maps,
+exact donor provenance and reproducible source scripts are repository content.
+Full stationary-occlusion images are retained under this evidence directory;
+machinery motion and passage captures are retained by the machinery workstream.
+The detailed acceptance history is in `QUALIFICATION.md`, including explicit
+supersession of the earlier fixed-fraction and pressure-dependent passage rules.
+
+For 007, keep the full asset frame and declared source provenance when editing a
+component. A changed alpha silhouette, component transform, actor capsule or
+floor/gate route invalidates `art_source/006_passage_clearance.json`. Reinspect the
+actual source, qualify native crossing/restoration and then update the retained
+record. Do not let a generator replace authored calibration with an inferred
+threshold. Brine's approximate registration and authored material-response maps
+remain documented limitations, not recovered physical measurements.
