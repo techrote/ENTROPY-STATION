@@ -18,7 +18,13 @@ func check(value: bool, label: String, detail: Variant = null) -> void:
 func settle(frames: int = 5) -> void:
 	for index in frames:
 		await tree.process_frame
-		await RenderingServer.frame_post_draw
+		if Engine.is_editor_hint():
+			# An idle editor does not promise another frame_post_draw signal.
+			# Request a real draw for deterministic GPU readback; do not wait
+			# indefinitely for unrelated user input to wake its render loop.
+			RenderingServer.force_draw(false)
+		else:
+			await RenderingServer.frame_post_draw
 
 func select(view: String) -> void:
 	var selector := dock.find_child("MapView", true, false) as OptionButton
@@ -39,6 +45,7 @@ func press(name: String) -> void:
 		button.pressed.emit()
 
 func capture(name: String, viewport: Viewport = null) -> Dictionary:
+	progress("capture_begin:" + name)
 	await settle()
 	if viewport == null:
 		viewport = dock._viewport
@@ -54,7 +61,16 @@ func capture(name: String, viewport: Viewport = null) -> Dictionary:
 	check(image.save_png(output.path_join(name + ".png")) == OK, "save exact viewport image: " + name)
 	captures.append({"file":name+".png", "width":image.get_width(), "height":image.get_height(),
 		"decoded_rgba8_sha256":hash, "editor_hint":Engine.is_editor_hint()})
+	progress("capture_complete:" + name)
 	return {"image":image, "sha256":hash}
+
+func progress(phase: String) -> void:
+	var state := {"phase":phase, "checks":checks, "failures":failures, "ticks_msec":Time.get_ticks_msec(),
+		"editor_hint":Engine.is_editor_hint(), "editor_draw_policy":"explicit RenderingServer.force_draw(false) after process_frame"}
+	var file := FileAccess.open(output.path_join("progress.json"),FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(state,"  ")+"\n")
+	print("ES_FOUNDRY_DOCK_PHASE="+JSON.stringify(state))
 
 func difference(a: Dictionary, b: Dictionary) -> Dictionary:
 	if a.is_empty() or b.is_empty():

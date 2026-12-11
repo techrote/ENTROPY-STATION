@@ -79,6 +79,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--godot", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--modes", nargs="+", choices=["runtime","editor","standalone"],
+                        default=["runtime","editor","standalone"])
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True,exist_ok=True)
@@ -91,12 +93,13 @@ def main() -> int:
                "source_start":source_start, "tests":[], "isolated_projects":[],
                "shared_project_godot_sha256":project_settings_before,
                "hardware_acceptance":False,
-               "classification":"Actual Godot Forward+ software Vulkan viewport and EditorPlugin qualification"}
+               "classification":"Actual Godot Forward+ software Vulkan viewport and EditorPlugin qualification",
+               "requested_components":args.modes}
     version = subprocess.check_output([args.godot,"--version"],text=True,timeout=30).strip()
     receipt["engine_version"] = version
     if not version.startswith("4.7.2.stable"):
         raise RuntimeError("Expected authenticated shared-baseline Godot 4.7.2")
-    for mode in ("runtime","editor","standalone"):
+    for mode in args.modes:
         project = scratch / mode
         if project.exists():
             raise RuntimeError("Qualification requires fresh isolated projects: "+str(project))
