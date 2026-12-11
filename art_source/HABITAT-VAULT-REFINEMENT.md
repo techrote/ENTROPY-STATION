@@ -1,8 +1,9 @@
 # Selected Habitat and Vault refinement
 
 This additive recipe revises only `pressure_habitat` and `biomechanical_vault`.
-The five-pack ES-FOUNDRY-002.3 recipe and its earlier selected artifacts remain
-byte-for-byte reproducible. `refine_habitat_vault.py` authenticates the base source
+The five-pack ES-FOUNDRY-002.3 recipe remains byte-identical, and its earlier
+selected artifact bytes remain preserved at their exact Git commits. Re-rendering
+on a different CPU or denoiser build is not asserted to be byte-identical. `refine_habitat_vault.py` authenticates the base source
 SHA-256 before importing it and records both recipe hashes in each new manifest.
 
 The artistic comparison starts from actual Godot evidence at commit
