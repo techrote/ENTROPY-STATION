@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "experiment": "native-momentum-005-state-v2",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "rapier_version": "0.36.1",
+  "scope": "state-v1 plus per-body native translation momentum, compensated COM integration and planar angular state; no pair-wide ledger projection",
+  "sources": {
+    "src/dynamics/rigid_body.rs": {
+      "original_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+      "modified_sha256": "a4b2534925b8362676b757da4a3b9009d0211f58c088527fd56645ee507f60c6",
+      "patch": "state-v2/rigid_body.rs.patch",
+      "patch_sha256": "3bee5e7364b3243de9c50114e5697dc2743af1d2b5c5ad49e15ab212a3580300"
+    },
+    "src/dynamics/rigid_body_components.rs": {
+      "original_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+      "modified_sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+      "patch": "state-v2/rigid_body_components.rs.patch",
+      "patch_sha256": "2e8156c353a994b0e716be7a503dfdc0d11b4ed592cc310f04c40809121ca94d"
+    },
+    "src/dynamics/solver/velocity_solver.rs": {
+      "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+      "modified_sha256": "69b59c69921ecb8834cd27a109ec39f53fa4b20e746f86c96ffca5e8a7c14bcd",
+      "patch": "state-v2/velocity_solver.rs.patch",
+      "patch_sha256": "c6c2503efd717f0f5a15baef4543c3cc3c252fea0c74d9db73e9d7bcd42fa159"
+    },
+    "src/dynamics/solver/staged_island_solver/helpers.rs": {
+      "original_sha256": "ccd64b5ff4f5738d1b21d73ed0d5b1468bb030185dfdd2d1a18346f040da4f35",
+      "modified_sha256": "819a5a664f5fc64fd8495eb4f48b3b76279fcc6c1dbf0f0fbb1077b817f28e63",
+      "patch": "state-v2/helpers.rs.patch",
+      "patch_sha256": "6918b4cb4b34ae234ba2b2e31c5b744f8ff0f14b0a03fa9e8577d3e183ec7176"
+    },
+    "src/dynamics/solver/staged_island_solver/worker.rs": {
+      "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+      "modified_sha256": "b1fd36fc21bbd7bb64c13946cba4dac2a00f11fb31114fa406205781d3ad7d8d",
+      "patch": "state-v2/worker.rs.patch",
+      "patch_sha256": "739187c584fb91f8ad9511dcd74f2d0cb627d73ae1923efe475c1ac6a1013291"
+    }
+  }
+}

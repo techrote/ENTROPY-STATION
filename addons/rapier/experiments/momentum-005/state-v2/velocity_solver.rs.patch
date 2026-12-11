@@ -1,0 +1,71 @@
+--- a/src/dynamics/solver/velocity_solver.rs
++++ b/src/dynamics/solver/velocity_solver.rs
+@@ -4,6 +4,26 @@
+ #[cfg(feature = "dim3")]
+ use crate::math::{AngVector, Rotation};
+ use crate::math::{DVector, Real};
++
++#[derive(Copy, Clone, Default)]
++pub(crate) struct TranslationParams {
++    pub enabled: bool,
++    pub mass: f64,
++    pub momentum: crate::dynamics::rigid_body::LinearVector64,
++    pub center: crate::dynamics::rigid_body::LinearVector64,
++    pub force_impulse: crate::dynamics::rigid_body::LinearVector64,
++    pub reference_velocity: crate::math::Vector,
++}
++
++#[cfg(feature = "dim2")]
++#[derive(Copy, Clone, Default)]
++pub(crate) struct PlanarParams {
++    pub enabled: bool,
++    pub inertia: f64,
++    pub momentum: f64,
++    pub torque_impulse: f64,
++    pub reference_angular: Real,
++}
+ 
+ /// Per-solver-body data for the staged solver's per-substep gyroscopic pass (3D
+ /// only). `enabled` is false for bodies whose gyroscopic forces are off (the
+@@ -20,6 +40,10 @@
+     /// the world rotation, so bodies with tilted principal axes are handled correctly.
+     pub principal_frame: Rotation,
+     pub enabled: bool,
++    pub transport: bool,
++    pub torque_impulse: na::Vector3<f64>,
++    pub world_momentum: na::Vector3<f64>,
++    pub reference_angular: AngVector,
+ }
+ 
+ #[cfg(feature = "dim3")]
+@@ -30,6 +54,10 @@
+             inv_principal_inertia: AngVector::ZERO,
+             principal_frame: Rotation::IDENTITY,
+             enabled: false,
++            transport: false,
++            torque_impulse: na::Vector3::zeros(),
++            world_momentum: na::Vector3::zeros(),
++            reference_angular: AngVector::ZERO,
+         }
+     }
+ }
+@@ -40,6 +68,9 @@
+ pub(crate) struct VelocitySolver {
+     pub solver_bodies: SolverBodies,
+     pub solver_vels_increment: Vec<SolverVel<Real>>,
++    pub solver_translation: Vec<TranslationParams>,
++    #[cfg(feature = "dim2")]
++    pub solver_planar: Vec<PlanarParams>,
+     pub generic_solver_vels: DVector,
+     pub generic_solver_vels_increment: DVector,
+     pub multibody_roots: Vec<MultibodyLinkId>,
+@@ -55,6 +86,9 @@
+         Self {
+             solver_bodies: SolverBodies::default(),
+             solver_vels_increment: Vec::new(),
++            solver_translation: Vec::new(),
++            #[cfg(feature = "dim2")]
++            solver_planar: Vec::new(),
+             generic_solver_vels: DVector::zeros(0),
+             generic_solver_vels_increment: DVector::zeros(0),
+             multibody_roots: Vec::new(),

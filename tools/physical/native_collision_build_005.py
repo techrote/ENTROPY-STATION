@@ -48,9 +48,20 @@ def verify_local_lock(original: bytes, resolved: bytes, local_names: set[str]):
 
 
 def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
-                    momentum_mode: str = "stock", cooperative_bvh_join: bool = False):
+                    momentum_mode: str = "stock", cooperative_bvh_join: bool = False,
+                    empty_contact_recycle: bool = False, relative_rotation: bool = False,
+                    gap_continuation: bool = False, capsule_support: bool = False,
+                    capsule_empty_scope: bool = False, ccd_spin_transport: bool = False):
     """Authenticate original archives, extract disposable sources and patch independently."""
     sources, derivations = {}, []
+    if (relative_rotation or gap_continuation) and mode != "capsule-bvh":
+        raise ValueError("Rotational/gap candidates require the exact eager capsule-BVH predecessor")
+    if capsule_support and (not empty_contact_recycle or mode not in ("capsule", "capsule-bvh", "capsule-bvh-lazy")):
+        raise ValueError("Capsule support requires parallel capsule source and the explicit empty-manifold correction")
+    if capsule_empty_scope and not (empty_contact_recycle and capsule_support):
+        raise ValueError("Capsule empty scope requires explicit empty recycling and narrowed capsule support")
+    if ccd_spin_transport and momentum_mode not in ("state-v1", "state-joints-v1", "state-v2", "state-joints-v2"):
+        raise ValueError("CCD spin transport requires an authenticated native angular-state mode")
     for dimension, checksum in CRATES.items():
         name = "rapier" + dimension
         archive, acquired = acquire({"name":name+"-0.36.1.crate", "sha256":checksum,
@@ -80,6 +91,24 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
         if cooperative_bvh_join:
             from native_bvh_join_005 import apply_cooperative_bvh_join
             derivation["patches"].append(apply_cooperative_bvh_join(source, output, dimension))
+        if empty_contact_recycle:
+            from native_contact_recycle_005 import apply_empty_contact_recycle
+            derivation["patches"].append(apply_empty_contact_recycle(source, output, dimension))
+        if dimension == "3d" and capsule_support:
+            from native_capsule_support_005 import apply_capsule_feature_refresh
+            derivation["patches"].append(apply_capsule_feature_refresh(source, output))
+        if capsule_empty_scope:
+            from native_capsule_empty_scope_005 import apply_capsule_empty_scope
+            derivation["patches"].append(apply_capsule_empty_scope(source, output, dimension))
+        if dimension == "3d" and relative_rotation:
+            from native_rotation_005 import apply_rotating_relative_sweep
+            derivation["patches"].append(apply_rotating_relative_sweep(source, output))
+        if dimension == "3d" and gap_continuation:
+            from native_gap_continuation_005 import apply_gap_continuation
+            derivation["patches"].append(apply_gap_continuation(source, output, dimension))
+        if ccd_spin_transport:
+            from native_ccd_momentum_005 import apply_ccd_momentum_transport
+            derivation["patches"].append(apply_ccd_momentum_transport(source, output / (name+"-ccd-spin")))
         sources[name] = source
         derivations.append(derivation)
     if mode in ("capsule", "capsule-bvh", "capsule-bvh-lazy"):
@@ -89,15 +118,30 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
         extract_crate(archive,source,"parry3d-0.31.1")
         shutil.copy2(archive,output/archive.name)
         sources["parry3d"] = source
+        parry_patches = [apply_capsule_parallel_patch(source, output)]
+        if capsule_support:
+            from native_capsule_support_005 import apply_capsule_speculative_support
+            parry_patches.append(apply_capsule_speculative_support(source, output))
         derivations.append({"crate":"parry3d","archive":acquired,
             "vcs":json.loads((source/".cargo_vcs_info.json").read_text()),
-            "patches":[apply_capsule_parallel_patch(source,output)]})
+            "patches":parry_patches})
     for name, source in sources.items():
         shutil.copy2(source/"Cargo.toml", output/(name+"-source-Cargo.toml"))
         for license_name in ("LICENSE", "LICENSE-APACHE", "LICENSE-MIT"):
             if (source/license_name).exists():
                 shutil.copy2(source/license_name,output/(name+"-"+license_name))
     return sources, derivations
+
+
+def native_source_inventory(sources, wrapper):
+    """Bind actual crate and wrapper Rust sources, beyond intended selector names."""
+    inventory = {}
+    for name, root in sorted({**sources, "godot-rapier-wrapper": wrapper}.items()):
+        files = [p for p in root.rglob("*.rs") if not any(part in ("target", ".git") for part in p.relative_to(root).parts)]
+        files.extend(p for p in (root / "Cargo.toml", root / "Cargo.lock") if p.is_file())
+        inventory[name] = [{"path":p.relative_to(root).as_posix(),"bytes":p.stat().st_size,"sha256":sha256(p)}
+                           for p in sorted(files)]
+    return inventory
 
 
 def build(args):
@@ -121,14 +165,30 @@ def build(args):
         identifier += "-symbols"
     if args.cooperative_bvh_join:
         identifier += "-cooperative-join"
+    if args.empty_contact_recycle:
+        identifier += "-empty-recycle"
+    if args.relative_rotation:
+        identifier += "-rotation3d"
+    if args.gap_continuation:
+        identifier += "-gap-continuation3d"
+    if args.capsule_support:
+        identifier += "-capsule-support3d"
+    if args.capsule_empty_scope:
+        identifier += "-capsule-empty-scope"
+    if args.ccd_spin_transport:
+        identifier += "-ccd-spin-transport3d"
     version = "0.36.1-"+identifier
     receipt = {"schema_version":1,"mission":"ES-PHYSICAL-BACKEND-RENAISSANCE-005",
         "candidate_id":identifier,"status":"BUILDING","disposition":"EXPERIMENTAL_DRAFT_HOLD",
         "source":source_identity(ROOT),"host":platform.platform(),"target":target,"profile":args.profile,
         "mode":args.mode,"momentum_mode":args.momentum_mode,"wrapper_commit":WRAPPER_COMMIT,"engine_version":args.engine,
         "builder_source_sha256":sha256(Path(__file__)),"debug_symbols_requested":args.symbols,
-        "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild" or args.momentum_mode!="stock",
+        "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild" or args.momentum_mode!="stock" or args.empty_contact_recycle or args.relative_rotation or args.gap_continuation or args.capsule_support or args.capsule_empty_scope or args.ccd_spin_transport,
         "native_scheduling_changed":args.cooperative_bvh_join,
+        "empty_contact_recycle":args.empty_contact_recycle,"relative_rotation_3d":args.relative_rotation,
+        "gap_continuation_3d":args.gap_continuation,
+        "capsule_support_3d":args.capsule_support,
+        "capsule_empty_scope":args.capsule_empty_scope,"ccd_spin_transport_3d":args.ccd_spin_transport,
         "editor_documentation_enabled":True,"selected_backend_changed":False,"owner_hardware_qualified":False}
     started=time.monotonic()
     try:
@@ -159,7 +219,10 @@ def build(args):
         receipt["original_cargo_lock_sha256"]=sha256(output/"Cargo.original.lock")
         command(["cargo","+"+RUST_TOOLCHAIN,"fetch","--locked"],"fetch-original-locked",output,receipt,wrapper)
         sources, receipt["native_source_derivation"]=prepare_sources(work,output,cache,args.mode,
-            momentum_mode=args.momentum_mode,cooperative_bvh_join=args.cooperative_bvh_join)
+            momentum_mode=args.momentum_mode,cooperative_bvh_join=args.cooperative_bvh_join,
+            empty_contact_recycle=args.empty_contact_recycle,relative_rotation=args.relative_rotation,
+            gap_continuation=args.gap_continuation,capsule_support=args.capsule_support,
+            capsule_empty_scope=args.capsule_empty_scope,ccd_spin_transport=args.ccd_spin_transport)
         manifest=original_manifest.decode().replace('version = "0.36.1"','version = "'+version+'"',1)
         manifest+='\n[patch.crates-io]\n'+''.join(name+' = { path = '+json.dumps(str(path))+' }\n' for name,path in sources.items())
         (wrapper/"Cargo.toml").write_text(manifest,encoding="utf-8",newline="\n")
@@ -188,6 +251,12 @@ def build(args):
         if args.symbols:
             os.environ.update(CARGO_PROFILE_RELEASE_DEBUG="1",CARGO_PROFILE_RELEASE_STRIP="none")
         if args.profile=="dev":os.environ.update(CARGO_PROFILE_DEV_DEBUG="0",CARGO_PROFILE_DEV_OPT_LEVEL="1")
+        source_inventory = native_source_inventory(sources, wrapper)
+        write_json(output / "native-source-inventory.json", source_inventory)
+        receipt["native_source_inventory"] = {"path":"native-source-inventory.json",
+            "sha256":sha256(output / "native-source-inventory.json"),
+            "files":sum(len(rows) for rows in source_inventory.values()),
+            "verified_before_and_after_build":False}
         receipt["environment"]={key:os.environ.get(key) for key in ("GDRUST_GODOT_BIN","LIBCLANG_PATH","CARGO_BUILD_JOBS","CARGO_TARGET_DIR","CARGO_INCREMENTAL","CARGO_PROFILE_DEV_DEBUG","CARGO_PROFILE_DEV_OPT_LEVEL","CARGO_PROFILE_RELEASE_DEBUG","CARGO_PROFILE_RELEASE_STRIP","RUSTFLAGS")}
         files=[];receipt["feature_unions"]=[]
         for dimension in ("2d","3d"):
@@ -214,6 +283,9 @@ def build(args):
                         "binary_sha256":sha256(destination),"scope":"Only the accompanying rebuilt DLL; not symbols for upstream stock DLL"})
                 receipt["native_files"]=files.copy();write_json(output/"native-build-progress.json",receipt)
         if (wrapper/"Cargo.lock").read_bytes()!=resolved:raise RuntimeError("Build changed resolved lock")
+        if native_source_inventory(sources, wrapper) != source_inventory:
+            raise RuntimeError("Actual native/wrapper Rust source changed during the four-library build")
+        receipt["native_source_inventory"]["verified_before_and_after_build"] = True
         receipt["actual_generated_api_inputs"]=capture_api_inputs(engine,target_cache,
             output/"Cargo.original.lock",output/"generated-api-inputs",target,args.profile,
             receipt["engine_binary_sha256"])
@@ -225,6 +297,11 @@ def build(args):
             "runtime_version":version,"disposition":"EXPERIMENTAL_DRAFT_HOLD","status":"BUILT_NOT_QUALIFIED",
             "native_physics_source_changed":receipt["native_physics_source_changed"],"wrapper_commit":WRAPPER_COMMIT,
             "native_scheduling_changed":args.cooperative_bvh_join,
+            "empty_contact_recycle":args.empty_contact_recycle,"relative_rotation_3d":args.relative_rotation,
+            "gap_continuation_3d":args.gap_continuation,
+            "capsule_support_3d":args.capsule_support,
+            "capsule_empty_scope":args.capsule_empty_scope,"ccd_spin_transport_3d":args.ccd_spin_transport,
+            "native_source_inventory":receipt["native_source_inventory"],
             "build_receipt":{"path":"native-build.json","sha256":sha256(output/"native-build.json")},
             "files":files,"source_files":source_files}
         write_json(output/"native-candidate.json",candidate)
@@ -250,6 +327,18 @@ def main():
     parser.add_argument("--symbols",action="store_true",help="Separate native diagnostic build with matching PDB/DWARF; never symbolize a different DLL")
     parser.add_argument("--cooperative-bvh-join",action="store_true",
                         help="Opt in to the independent native deferred-optimizer scheduling correction")
+    parser.add_argument("--empty-contact-recycle",action="store_true",
+                        help="Independently recheck uncertified empty contact manifolds after relative movement")
+    parser.add_argument("--relative-rotation",action="store_true",
+                        help="Opt-in 3D actual-Sweep rotational admission; eager capsule-BVH only")
+    parser.add_argument("--gap-continuation",action="store_true",
+                        help="Experimental 3D query-shell continuation; separate numerical qualification required")
+    parser.add_argument("--capsule-support",action="store_true",
+                        help="3D certified speculative capsule support and incomplete-feature refresh; requires empty-contact-recycle")
+    parser.add_argument("--capsule-empty-scope",action="store_true",
+                        help="Restrict empty recycling to 3D capsule pairs and restore original 2D/other-shape policy; requires capsule-support")
+    parser.add_argument("--ccd-spin-transport",action="store_true",
+                        help="Transport validated per-body world spin across internal CCD pose clamps; requires native angular-state mode")
     parser.add_argument("--target-cache",type=Path,
                         help="Reuse a compiler target directory outside the checkout; builds must be sequential")
     return build(parser.parse_args())

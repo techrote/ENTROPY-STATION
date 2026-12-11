@@ -44,6 +44,21 @@ def command(argv, cwd, output, label, receipt, timeout=1200):
     return (output / row["log"]).read_text(encoding="utf-8", errors="strict").strip()
 
 
+def acquire_seed(name, destination, seed_root=None):
+    """Reuse an explicitly supplied, exact-Git-blob seed; otherwise acquire upstream."""
+    if seed_root is None:
+        return fetch_seed(name, destination)
+    source = seed_root.resolve() / name
+    content = source.read_bytes()
+    blob = hashlib.sha1(b"blob " + str(len(content)).encode("ascii") + b"\0" + content).hexdigest()
+    if blob != SEED_BLOBS[name]:
+        raise RuntimeError("Recovered wrapper seed Git blob mismatch: " + name)
+    destination.write_bytes(content)
+    return {"path": name, "source": str(source), "git_blob": blob,
+            "sha256": sha256(destination), "bytes": len(content),
+            "acquisition": "explicit authenticated recovered source", "wrapper_commit": WRAPPER_COMMIT}
+
+
 def feature_package(data, name, version):
     packages = [p for p in data["packages"] if p["name"] == name and p["version"] == version]
     if len(packages) != 1:
@@ -119,7 +134,18 @@ def run_instruments(output, build_receipt):
     if failures2d != diagnostic2d["failed_scenarios"] or (row["returncode"] == 0) != (failures2d == 0):
         raise RuntimeError("New native 2D checks and process exit disagree")
     result["index_2d"] = {**witness, **diagnostic2d}
-    result["status"] = "COMPLETE_ADVERSE" if failures or failures3d or failures2d else "COMPLETE_BOUNDED_PASS"
+    support_failures = 0
+    if "capsule_support_3d" in paths:
+        row, values, witness = authenticated_run(paths["capsule_support_3d"], "native-capsule-support",
+            "ES_NATIVE_CAPSULE_SUPPORT005 ", output, build_receipt)
+        if len(values) != 1 or values[0]["checks"] != 298 or len(values[0]["rows"]) != 298:
+            raise RuntimeError("Additional capsule support instrument is incomplete")
+        diagnostic_support = values[0]
+        support_failures = sum(not c["pass"] for c in diagnostic_support["rows"])
+        if support_failures != diagnostic_support["failures"] or (row["returncode"] == 0) != (support_failures == 0):
+            raise RuntimeError("Capsule support checks and process exit disagree")
+        result["capsule_support_3d"] = {**witness, **diagnostic_support}
+    result["status"] = "COMPLETE_ADVERSE" if failures or failures3d or failures2d or support_failures else "COMPLETE_BOUNDED_PASS"
     write_json(output / "native-collision-observations.json", result)
     print("ES_COLLISION005_NATIVE " + json.dumps({"status": result["status"],
         "mode": build["mode"], "historical_failed_checks": failures, "geometry_failed_checks": failures3d,
@@ -139,18 +165,22 @@ def build_run(args):
         "source": source_identity(ROOT), "mode": args.mode, "host": platform.platform(),
         "wrapper_commit": WRAPPER_COMMIT, "status": "BUILDING", "disposition": "EXPERIMENTAL_DRAFT_HOLD",
         "profile": "dev opt-level=1 debug=0", "selected_backend_changed": False, "executables": [],
-        "cooperative_bvh_join": args.cooperative_bvh_join, "incremental_compilation": False}
+        "cooperative_bvh_join": args.cooperative_bvh_join, "empty_contact_recycle": args.empty_contact_recycle,
+        "relative_rotation": args.relative_rotation,
+        "gap_continuation": args.gap_continuation,
+        "capsule_support": args.capsule_support,
+        "incremental_compilation": False}
     build_receipt = output / "native-collision-build.json"
     started = time.monotonic()
     try:
         receipt["rustc"] = command(["rustc", "+" + RUST_TOOLCHAIN, "-vV"], work, output, "rustc", receipt)
         receipt["cargo"] = command(["cargo", "+" + RUST_TOOLCHAIN, "-vV"], work, output, "cargo", receipt)
         seed = work / "seed"; (seed / "src").mkdir(parents=True)
-        receipt["seed"] = [fetch_seed(name, seed / name) for name in SEED_BLOBS]
+        receipt["seed"] = [acquire_seed(name, seed / name, args.seed_root) for name in SEED_BLOBS]
         (seed / "src/lib.rs").write_text("// Exact lock metadata only, never compiled.\n")
         for name in SEED_BLOBS: shutil.copy2(seed / name, output / ("wrapper-original-" + name))
         original_lock = (seed / "Cargo.lock").read_bytes()
-        command(["cargo", "+" + RUST_TOOLCHAIN, "fetch", "--locked"], seed, output, "seed-fetch", receipt)
+        command(["cargo", "+" + RUST_TOOLCHAIN, "fetch", "--locked", *(["--offline"] if args.seed_root else [])], seed, output, "seed-fetch", receipt)
         data = metadata(command(["cargo", "+" + RUST_TOOLCHAIN, "metadata", "--locked", "--offline",
             "--format-version=1", "--features", "serde-serialize,parallel,single-dim3,api-custom"],
             seed, output, "seed-3d-features", receipt))
@@ -164,13 +194,31 @@ def build_run(args):
         receipt["wrapper_3d_feature_union"] = features
         receipt["wrapper_parry2d_features"] = parry2d
         native_output = output / "native-source"; native_output.mkdir()
-        sources, derivations = prepare_sources(work, native_output, cache, args.mode,
-            cooperative_bvh_join=args.cooperative_bvh_join)
+        sources, derivations = prepare_sources(work, native_output, cache, args.mode, cooperative_bvh_join=args.cooperative_bvh_join)
+        if args.empty_contact_recycle:
+            from native_contact_recycle_005 import apply_empty_contact_recycle
+            for dimension in ("2d", "3d"):
+                derivations.append(apply_empty_contact_recycle(sources["rapier" + dimension], native_output, dimension))
+        if args.relative_rotation:
+            if args.mode != "capsule-bvh": raise ValueError("Rotational experiment requires exact capsule-BVH predecessor")
+            from native_rotation_005 import apply_rotating_relative_sweep
+            derivations.append(apply_rotating_relative_sweep(sources["rapier3d"], native_output))
+        if args.gap_continuation:
+            from native_gap_continuation_005 import apply_gap_continuation
+            derivations.append(apply_gap_continuation(sources["rapier3d"], native_output, "3d"))
+        if args.capsule_support:
+            from native_capsule_support_005 import apply_capsule_speculative_support, apply_capsule_feature_refresh
+            derivations.extend([apply_capsule_speculative_support(sources["parry3d"], native_output),
+                apply_capsule_feature_refresh(sources["rapier3d"], native_output)])
         receipt["native_derivations"] = derivations
+        from native_collision_inventory_005 import begin_inventory, finish_inventory
+        source_inventory = begin_inventory(sources, output, receipt)
         project = work / "probe"; (project / "src").mkdir(parents=True)
         instruments = [("historical_momentum", "native_momentum_probe.rs", "momentum.rs"),
             ("collision_3d", "native_collision_005.rs", "collision.rs"),
             ("index_2d", "native_collision_index_005_2d.rs", "index2d.rs")]
+        if args.capsule_support:
+            instruments.append(("capsule_support_3d", "native_capsule_support_oracle_005.rs", "capsule_support.rs"))
         if sha256(ROOT / "tools/physical/native_momentum_probe.rs") != PROBE_SOURCE_SHA256:
             raise RuntimeError("Original synchronized native instrument bytes changed")
         receipt["instruments"] = []
@@ -212,6 +260,7 @@ def build_run(args):
         os.environ.update(CARGO_TARGET_DIR=str(target), CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_PROFILE_DEV_DEBUG="0", CARGO_INCREMENTAL="0")
         command(["cargo", "+" + RUST_TOOLCHAIN, "build", "--offline", "--locked", "-j", str(args.jobs)],
             project, output, "build", receipt)
+        finish_inventory(sources, source_inventory, receipt)
         binary_dir = output / "binaries"; binary_dir.mkdir()
         for kind, _, _ in instruments:
             filename = kind + (".exe" if os.name == "nt" else "")
@@ -239,9 +288,13 @@ def compare(args):
     reference, candidate = args.reference.resolve(), args.candidate.resolve()
     builds = [json.loads((path / "native-collision-build.json").read_text()) for path in (reference, candidate)]
     results = [json.loads((path / "native-collision-observations.json").read_text()) for path in (reference, candidate)]
-    for field in ("wrapper_commit", "wrapper_3d_feature_union", "wrapper_parry2d_features", "instruments", "profile"):
+    for field in ("wrapper_commit", "wrapper_3d_feature_union", "wrapper_parry2d_features", "profile"):
         if builds[0][field] != builds[1][field]:
             raise RuntimeError("Native comparison setup differs: " + field)
+    original_kinds = {"historical_momentum", "collision_3d", "index_2d"}
+    original_instruments = [{r["instrument"]:r for r in b["instruments"] if r["instrument"] in original_kinds} for b in builds]
+    if any(set(rows) != original_kinds for rows in original_instruments) or original_instruments[0] != original_instruments[1]:
+        raise RuntimeError("Original native comparison instrument source identities differ")
     for path, result in zip((reference, candidate), results):
         if result["status"] not in ("COMPLETE_ADVERSE", "COMPLETE_BOUNDED_PASS"):
             raise RuntimeError("Cannot compare incomplete native instruments")
@@ -268,6 +321,7 @@ def compare(args):
         "capsules": [{"reference": capsule_summary(a[key]), "candidate": capsule_summary(b[key])} for key in selected],
         "historical_failures": [r["historical_momentum"]["failures"] for r in results],
         "discovery_equivalence_required": args.require_discovery_equivalence,
+        "additional_instruments": [[r for r in build["instruments"] if r["instrument"] not in original_kinds] for build in builds],
         "scope": "exact serialized native trajectory and contact-impulse comparisons; timing fields are excluded"}
     passed = all(report["unaffected_trajectories_equal"].values()) and report["nonparallel_geometry_128_equal"]
     passed &= all(row["candidate"]["passes_original_sampled_overlap_bound"] for row in report["capsules"])
@@ -286,8 +340,13 @@ def main():
     build = sub.add_parser("build-run")
     build.add_argument("--mode", choices=MODES, required=True)
     for name in ("work", "output", "cache", "target"): build.add_argument("--" + name, type=Path, required=True)
+    build.add_argument("--seed-root", type=Path, help="Recovered exact wrapper Cargo.toml/Cargo.lock directory")
     build.add_argument("--jobs", type=int, default=2)
     build.add_argument("--cooperative-bvh-join", action="store_true")
+    build.add_argument("--empty-contact-recycle", action="store_true")
+    build.add_argument("--relative-rotation", action="store_true")
+    build.add_argument("--gap-continuation", action="store_true")
+    build.add_argument("--capsule-support", action="store_true")
     comparison = sub.add_parser("compare")
     for name in ("reference", "candidate", "output"): comparison.add_argument("--" + name, type=Path, required=True)
     comparison.add_argument("--require-discovery-equivalence", action="store_true")

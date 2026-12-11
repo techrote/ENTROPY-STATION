@@ -1,0 +1,48 @@
+--- a/src/dynamics/rigid_body_components.rs
++++ b/src/dynamics/rigid_body_components.rs
+@@ -389,7 +389,7 @@
+         self.effective_inv_mass.map(crate::utils::inv)
+     }
+ 
+-    /// The square root of the effective world-space angular inertia (that takes the potential rotation locking into account) of
++    /// The effective world-space angular inertia (that takes the potential rotation locking into account) of
+     /// this rigid-body.
+     #[must_use]
+     pub fn effective_angular_inertia(&self) -> AngularInertia {
+@@ -410,8 +410,21 @@
+             }
+         }
+ 
+-        #[allow(unused_mut)] // mut needed in 3D.
+-        let mut result = ang_inertia.inverse();
++        #[cfg(feature = "dim2")]
++        let result = ang_inertia.inverse();
++        #[cfg(feature = "dim3")]
++        let mut result = {
++            // Invert the actual native symmetric inverse tensor with f64
++            // arithmetic, then round once to Real. No square root or squaring.
++            let a = ang_inertia;
++            let matrix = na::Matrix3::new(a.m11 as f64,a.m12 as f64,a.m13 as f64,
++                a.m12 as f64,a.m22 as f64,a.m23 as f64,
++                a.m13 as f64,a.m23 as f64,a.m33 as f64);
++            matrix.try_inverse().map(|m| {
++                let cols = core::array::from_fn::<_,3,_>(|j| Vector::new(m[(0,j)] as Real,m[(1,j)] as Real,m[(2,j)] as Real));
++                AngularInertia::from_sdp_matrix(crate::math::Matrix::from_cols(cols[0],cols[1],cols[2]))
++            }).unwrap_or_else(|| ang_inertia.inverse())
++        };
+ 
+         // Remove the locked axes again.
+         #[cfg(feature = "dim3")]
+@@ -553,6 +566,12 @@
+         self.world_com = self.local_mprops.world_com(position);
+         self.effective_inv_mass = Vector::splat(self.local_mprops.inv_mass);
+         self.effective_world_inv_inertia = self.local_mprops.world_inv_inertia(&position.rotation);
++        #[cfg(feature = "dim3")]
++        if body_type.is_dynamic() && self.local_mprops.inv_principal_inertia.min_element() > 0.0 {
++            self.effective_world_inv_inertia = crate::dynamics::rigid_body::angular_inverse_inertia_real(
++                position.rotation * self.local_mprops.principal_inertia_local_frame,
++                self.local_mprops.principal_inertia()).expect("positive native inertia");
++        }
+ 
+         // Take into account translation/rotation locking.
+         if !body_type.is_dynamic() || self.flags.contains(LockedAxes::TRANSLATION_LOCKED_X) {

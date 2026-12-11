@@ -1,0 +1,251 @@
+--- a/src/dynamics/solver/staged_island_solver/worker.rs
++++ b/src/dynamics/solver/staged_island_solver/worker.rs
+@@ -3,9 +3,13 @@
+ //! writeback stages.
+ 
+ use core::sync::atomic::Ordering;
++use crate::dynamics::rigid_body::{TranslationState, linear_vector_f64, linear_vector_real};
++#[cfg(feature = "dim2")]
++use crate::dynamics::rigid_body::PlanarMomentumState;
+ 
+ #[cfg(feature = "dim3")]
+-use crate::dynamics::rigid_body::gyroscopic_corrected_angvel;
++use crate::dynamics::rigid_body::{gyroscopic_corrected_angvel, AngularMomentumState,
++    angular_inertia_f64, angular_inverse_inertia_real, angular_vector_f64, angular_vector_real};
+ use crate::dynamics::solver::JointConstraintsSet;
+ use crate::dynamics::solver::contact_constraint::ContactWithCoulombFrictionBuilder;
+ #[cfg(feature = "dim3")]
+@@ -75,6 +79,24 @@
+                 let incr = &mut vs.solver_vels_increment[i];
+                 incr.angular = rb.mprops.effective_world_inv_inertia * rb.forces.torque * slot_dt;
+                 incr.linear = rb.forces.force * rb.mprops.effective_inv_mass * slot_dt;
++                if let Some(state) = rb.native_translation_state() {
++                    let linear = &mut vs.solver_translation[i];
++                    linear.enabled = true;
++                    linear.mass = state.mass as f64;
++                    linear.momentum = state.momentum;
++                    linear.center = state.center;
++                    linear.reference_velocity = rb.vels.linvel;
++                    linear.force_impulse = linear_vector_f64(rb.forces.force) * slot_dt as f64;
++                }
++                #[cfg(feature = "dim2")]
++                if let Some(state) = rb.native_planar_momentum() {
++                    let planar = &mut vs.solver_planar[i];
++                    planar.enabled = true;
++                    planar.inertia = state.inertia as f64;
++                    planar.momentum = state.momentum;
++                    planar.reference_angular = rb.vels.angvel;
++                    planar.torque_impulse = rb.forces.torque as f64 * slot_dt as f64;
++                }
+ 
+                 // Gyroscopic forces (3D) are applied per-substep by the increment
+                 // stage; record the body's diagonal local inertia here.
+@@ -88,10 +110,18 @@
+                         gyro.inv_principal_inertia = rb.mprops.local_mprops.inv_principal_inertia;
+                         gyro.principal_frame = rb.mprops.local_mprops.principal_inertia_local_frame;
+                         gyro.enabled = true;
++                        gyro.transport = rb.is_rotation_locked() == [false; 3]
++                            && gyro.inv_principal_inertia.min_element() > 0.0;
++                        gyro.torque_impulse = angular_vector_f64(rb.forces.torque) * slot_dt as f64;
++                        gyro.reference_angular = rb.vels.angvel;
++                        gyro.world_momentum = rb.native_angular_momentum().map(|state| state.world)
++                            .unwrap_or_else(|| angular_inertia_f64(rb.pos.position.rotation * gyro.principal_frame,
++                                gyro.principal_inertia) * angular_vector_f64(rb.vels.angvel));
+                         // SAFETY: shared atomic; claimed slots make the writes disjoint.
+                         unsafe { &*ctx.any_gyroscopic }.store(true, Ordering::Relaxed);
+                     } else {
+                         gyro.enabled = false;
++                        gyro.transport = false;
+                     }
+                 }
+             }
+@@ -286,8 +316,36 @@
+                         let incr = vs.solver_vels_increment[i];
+                         {
+                             let vels = &mut vs.solver_bodies.vels[i];
+-                            vels.linear += incr.linear;
+-                            vels.angular += incr.angular;
++                            let linear = &mut vs.solver_translation[i];
++                            if linear.enabled {
++                                linear.momentum += (linear_vector_f64(vels.linear)
++                                    - linear_vector_f64(linear.reference_velocity)) * linear.mass;
++                                linear.momentum += linear.force_impulse;
++                                vels.linear = linear_vector_real(linear.momentum / linear.mass);
++                                linear.reference_velocity = vels.linear;
++                            } else { vels.linear += incr.linear; }
++                            #[cfg(feature = "dim2")]
++                            {
++                                let planar = &mut vs.solver_planar[i];
++                                if planar.enabled {
++                                    planar.momentum += (vels.angular as f64 - planar.reference_angular as f64) * planar.inertia;
++                                    planar.momentum += planar.torque_impulse;
++                                    vels.angular = (planar.momentum / planar.inertia) as Real;
++                                    planar.reference_angular = vels.angular;
++                                } else { vels.angular += incr.angular; }
++                            }
++                            #[cfg(feature = "dim3")]
++                            {
++                                let gyro = &mut vs.solver_gyro[i];
++                                if gyro.transport {
++                                    let frame = vs.solver_bodies.poses[i].rotation * gyro.principal_frame;
++                                    let inertia = angular_inertia_f64(frame, gyro.principal_inertia);
++                                    gyro.world_momentum += inertia * angular_vector_f64(vels.angular - gyro.reference_angular);
++                                    gyro.world_momentum += gyro.torque_impulse;
++                                    vels.angular = angular_vector_real(inertia.try_inverse().expect("positive native inertia") * gyro.world_momentum);
++                                    gyro.reference_angular = vels.angular;
++                                } else { vels.angular += incr.angular; }
++                            }
+                         }
+ 
+                         // Per-substep gyroscopic correction (applied every substep
+@@ -296,7 +354,7 @@
+                         #[cfg(feature = "dim3")]
+                         if has_gyroscopic {
+                             let gyro = vs.solver_gyro[i];
+-                            if gyro.enabled {
++                            if gyro.enabled && !gyro.transport {
+                                 // World-space principal axes = body rotation ∘ principal frame.
+                                 let principal_axes =
+                                     vs.solver_bodies.poses[i].rotation * gyro.principal_frame;
+@@ -680,16 +738,72 @@
+                         }
+ 
+                         let vels = vs.solver_bodies.vels[i];
++                        let linear = &mut vs.solver_translation[i];
++                        if linear.enabled {
++                            // Incorporate actual constraint/cap increments before integration.
++                            linear.momentum += (linear_vector_f64(vels.linear)
++                                - linear_vector_f64(linear.reference_velocity)) * linear.mass;
++                            linear.reference_velocity = vels.linear;
++                            linear.center += linear.momentum * (params.dt as f64 / linear.mass);
++                        }
++                        #[cfg(feature = "dim2")]
++                        {
++                            let planar = &mut vs.solver_planar[i];
++                            if planar.enabled {
++                                planar.momentum += (vels.angular as f64 - planar.reference_angular as f64) * planar.inertia;
++                                planar.reference_angular = vels.angular;
++                            }
++                        }
+                         let pose = &mut vs.solver_bodies.poses[i];
+                         let new_vels = RigidBodyVelocity {
+-                            linvel: vels.linear,
++                            linvel: if linear.enabled { crate::math::Vector::ZERO } else { vels.linear },
+                             angvel: vels.angular,
+                         };
+-                        new_vels.integrate_linearized(
+-                            params.dt,
+-                            &mut pose.translation,
+-                            &mut pose.rotation,
+-                        );
++                        #[cfg(feature = "dim3")]
++                        if has_gyroscopic && vs.solver_gyro[i].transport {
++                            // A native momentum-coordinate midpoint integrator.
++                            // Contact/external torque increments have already acted
++                            // at the current pose. Integrate that world momentum.
++                            let gyro = &mut vs.solver_gyro[i];
++                            let old_rotation = pose.rotation;
++                            let old_frame = old_rotation * gyro.principal_frame;
++                            gyro.world_momentum += angular_inertia_f64(old_frame, gyro.principal_inertia)
++                                * angular_vector_f64(vels.angular - gyro.reference_angular);
++                            let momentum = gyro.world_momentum;
++                            let q0 = na::UnitQuaternion::new_normalize(na::Quaternion::new(
++                                old_rotation.w as f64, old_rotation.x as f64, old_rotation.y as f64, old_rotation.z as f64));
++                            let pq = gyro.principal_frame;
++                            let principal = na::UnitQuaternion::new_normalize(na::Quaternion::new(
++                                pq.w as f64, pq.x as f64, pq.y as f64, pq.z as f64));
++                            let inverse = na::Vector3::new(gyro.inv_principal_inertia.x as f64,
++                                gyro.inv_principal_inertia.y as f64, gyro.inv_principal_inertia.z as f64);
++                            let mut midpoint_angular = na::Vector3::new(vels.angular.x as f64,
++                                vels.angular.y as f64, vels.angular.z as f64);
++                            for _ in 0..6 {
++                                let half = na::UnitQuaternion::from_scaled_axis(midpoint_angular * (params.dt as f64 * 0.5)) * q0 * principal;
++                                midpoint_angular = half * (inverse.component_mul(&(half.inverse() * momentum)));
++                            }
++                            let next = na::UnitQuaternion::from_scaled_axis(midpoint_angular * params.dt as f64) * q0;
++                            let q = next.quaternion();
++                            pose.rotation = crate::math::Rotation::from_xyzw(q.i as Real,q.j as Real,q.k as Real,q.w as Real);
++                            if !linear.enabled { pose.translation += vels.linear * params.dt; }
++                            let frame = pose.rotation * gyro.principal_frame;
++                            let inverse_world = angular_inertia_f64(frame,gyro.principal_inertia).try_inverse().expect("positive transported inertia");
++                            let next_angular = inverse_world * momentum;
++                            vs.solver_bodies.vels[i].angular = crate::math::Vector::new(
++                                next_angular.x as Real,next_angular.y as Real,next_angular.z as Real);
++                            gyro.reference_angular = vs.solver_bodies.vels[i].angular;
++                            pose.ii = angular_inverse_inertia_real(frame, gyro.principal_inertia)
++                                .expect("positive native inertia");
++                        } else {
++                            new_vels.integrate_linearized(params.dt,
++                                &mut pose.translation, &mut pose.rotation);
++                        }
++                        #[cfg(feature = "dim2")]
++                        new_vels.integrate_linearized(params.dt,
++                            &mut pose.translation, &mut pose.rotation);
++                        if linear.enabled { pose.translation = linear_vector_real(linear.center); }
++
+                     }
+                     done += claimed_len;
+                 }
+@@ -973,6 +1087,50 @@
+                 };
+                 new_vels = new_vels.apply_damping(base_params.dt, &rb.damping);
+                 rb.vels = new_vels;
++                let linear = vs.solver_translation[rb.ids.active_set_id as usize];
++                let translated_momentum = if linear.enabled {
++                    let impulse = (linear_vector_f64(solver_vels.linear)
++                        - linear_vector_f64(linear.reference_velocity)) * linear.mass;
++                    let damping = 1.0 / (1.0 + base_params.dt as f64 * rb.damping.linear_damping as f64);
++                    let momentum = (linear.momentum + impulse) * damping;
++                    rb.vels.linvel = linear_vector_real(momentum / linear.mass);
++                    Some(momentum)
++                } else { None };
++                #[cfg(feature = "dim2")]
++                {
++                    let planar = vs.solver_planar[rb.ids.active_set_id as usize];
++                    rb.planar_momentum = if planar.enabled {
++                        let impulse = (solver_vels.angular as f64 - planar.reference_angular as f64) * planar.inertia;
++                        let damping = 1.0 / (1.0 + base_params.dt as f64 * rb.damping.angular_damping as f64);
++                        let momentum = (planar.momentum + impulse) * damping;
++                        rb.vels.angvel = (momentum / planar.inertia) as Real;
++                        Some(PlanarMomentumState {
++                            momentum, angular: rb.vels.angvel, inertia: planar.inertia as Real,
++                        })
++                    } else { None };
++                }
++                #[cfg(feature = "dim3")]
++                {
++                    let gyro = vs.solver_gyro[rb.ids.active_set_id as usize];
++                    rb.angular_momentum = if gyro.transport {
++                        let frame = solver_poses.rotation * gyro.principal_frame;
++                        let impulse = angular_inertia_f64(frame, gyro.principal_inertia)
++                            * angular_vector_f64(solver_vels.angular - gyro.reference_angular);
++                        let damp = 1.0 / (1.0 + base_params.dt as f64 * rb.damping.angular_damping as f64);
++                        let world = (gyro.world_momentum + impulse) * damp;
++                        if rb.damping.angular_damping != 0.0 {
++                            // Damping acts on the native momentum coordinate.
++                            // Publish its Real angular velocity with one rounding.
++                            rb.vels.angvel = angular_vector_real(angular_inertia_f64(frame, gyro.principal_inertia)
++                                .try_inverse().expect("positive native inertia") * world);
++                        }
++                        Some(AngularMomentumState {
++                            world,
++                            angular: rb.vels.angvel, rotation: solver_poses.rotation,
++                            principal: gyro.principal_inertia, frame: gyro.principal_frame,
++                        })
++                    } else { None };
++                }
+ 
+                 // NOTE: if it's a position-based kinematic body, don't writeback as we want
+                 //       to preserve exactly the value given by the user (it might not be
+@@ -983,6 +1141,11 @@
+                     let local_com = -rb.mprops.local_mprops.local_com;
+                     rb.pos.next_position = solver_poses.pose().prepend_translation(local_com);
+                 }
++                rb.translation_state = translated_momentum.map(|momentum| TranslationState {
++                    momentum, center: linear.center, velocity: rb.vels.linvel,
++                    expected_pose: rb.pos.next_position, local_com: rb.mprops.local_mprops.local_com,
++                    mass: linear.mass as Real,
++                });
+ 
+                 // Capture the post-solve velocity used by the CCD sweep — for *every* dynamic
+                 // body (fast bodies get CCD vs fixed colliders by default), skipped entirely
