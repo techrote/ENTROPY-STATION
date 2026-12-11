@@ -33,6 +33,9 @@ jobs:
           PY
       - name: Functional and actual rendered gates
         run: xvfb-run -a -s "-screen 0 1920x1080x24" python presentation/exhibition/run_checks.py --godot "$ES_GODOT" --render --output out/visual-evidence
+      - name: Build offline gallery from actual rendered pixels
+        if: always()
+        run: python presentation/exhibition/evidence_gallery.py --evidence out/visual-evidence
       - name: Publish immutable rendered evidence, including adverse results
         if: always()
         run: |
@@ -41,7 +44,7 @@ jobs:
             cp -a out/visual-evidence/. presentation/exhibition/evidence/run-${{ github.run_id }}/
             git config user.name "Entropy Visual Qualification"
             git config user.email "261801702+techrote@users.noreply.github.com"
-            git add presentation/exhibition/evidence
+            git add -f presentation/exhibition/evidence
             git commit -m "ES-VISUAL-002 rendered evidence for ${{ github.sha }}"
             git push origin HEAD:work/visual-rendered-002-${{ github.run_id }}
           fi

@@ -35,6 +35,8 @@ func capture(name: String, purpose: String, exhibition: Node) -> void:
 	images.append({"file":name+".png","purpose":purpose,
 		"environment_id":exhibition.current_manifest.environment_id,
 		"quality":exhibition.quality,"width":pixels.get_width(),"height":pixels.get_height(),
+		"camera":{"projection":exhibition.camera.projection,"size":exhibition.camera.size,
+			"fov":exhibition.camera.fov,"position_m":[exhibition.camera.position.x,exhibition.camera.position.y,exhibition.camera.position.z]},
 		"decoded_pixel_sha256":digest.finish().hex_encode(),"sampled_colours":samples.size(),
 		"compositor":exhibition.compositor.get_statistics()})
 func _run() -> void:
@@ -81,6 +83,18 @@ func _run() -> void:
 	exhibition.set_presentation_visible(true)
 	exhibition._lab.visible = true
 	await capture("visual-laboratory","Accessible diagnostic controls alongside the ordinary presentation",exhibition)
+	exhibition.set_presentation_visible(false)
+	exhibition.set_effects_enabled(false)
+	exhibition.compositor.set_debug_view("lit")
+	exhibition.compositor.set_camera_pan(Vector2.ZERO)
+	exhibition.mock.position_m = Vector3(-6,-5.5,0)
+	exhibition.actor.apply_snapshot(exhibition.mock.advance(0.0,Vector3.ZERO))
+	exhibition.camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	exhibition.camera.size = 2.8
+	exhibition.camera.position = Vector3(-6,-4.55,20)
+	exhibition.camera.look_at(Vector3(-6,-4.55,0),Vector3.UP)
+	exhibition.set_survey_light(Vector3(-4,-3,4),4.0)
+	await capture("actor-closeup","Original live salvager model under a local survey light; diagnostic close view",exhibition)
 	await exhibition.streamer.cancel_and_drain()
 	exhibition.queue_free()
 	_finish()

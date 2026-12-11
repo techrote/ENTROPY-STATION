@@ -18,6 +18,7 @@ import sys
 import zipfile
 
 from bootstrap_tools import ROOT, install_godot, sha256
+from source_identity import snapshot_source, require_clean
 
 ERROR = re.compile(r"^(?:SCRIPT ERROR:|SHADER ERROR:|ERROR:)", re.MULTILINE)
 INCLUDE = {"addons", "art_source", "content", "core", "docs", "gameplay",
@@ -138,10 +139,10 @@ def smoke_layout(package, executable):
             "scope": "Native OS executable loads copied assets and scene; headless functional only."}
 
 def verify_source_copy(project, copied, commit, tree):
-    if command_output(["git", "rev-parse", "HEAD"]) != commit or command_output(["git", "rev-parse", "HEAD^{tree}"]) != tree:
+    verification = snapshot_source(ROOT)
+    require_clean(verification)
+    if verification["source_commit"] != commit or verification["source_tree"] != tree:
         raise RuntimeError("Source identity changed while packaging; discard and rebuild")
-    if command_output(["git", "status", "--porcelain", "--untracked-files=no"]):
-        raise RuntimeError("Tracked source changed while packaging; discard and requalify")
     objects = {}
     for record in subprocess.check_output(["git", "ls-tree", "-rz", commit], cwd=ROOT).split(b"\0"):
         if record:
@@ -161,12 +162,14 @@ def main():
     parser.add_argument("--allow-failed-evidence", action="store_true",
                         help="Explicit experimental comparison package; retains failed qualification.")
     args = parser.parse_args()
-    commit = command_output(["git", "rev-parse", "HEAD"])
-    tree = command_output(["git", "rev-parse", "HEAD^{tree}"])
+    source_verification = snapshot_source(ROOT)
+    require_clean(source_verification)
+    commit = source_verification["source_commit"]
+    tree = source_verification["source_tree"]
     qualification = json.loads(args.qualification.read_text(encoding="utf-8"))
     if qualification.get("source_commit") != commit or qualification.get("source_tree") != tree:
         raise RuntimeError("Qualification belongs to a different source identity")
-    if qualification.get("source_dirty") or command_output(["git", "status", "--porcelain", "--untracked-files=no"]):
+    if qualification.get("source_dirty") or not qualification.get("source_unchanged"):
         raise RuntimeError("Tracked source is dirty; commit and requalify first")
     if qualification.get("status") != "PASS" and not args.allow_failed_evidence:
         raise RuntimeError("Qualification failed; a selected evaluator cannot silently waive it")
@@ -208,7 +211,9 @@ def main():
                 "qualification_status": qualification["status"],
                 "hardware_acceptance": "PENDING_OWNER_HARDWARE",
                 "format": "Official standard Godot runtime plus native imported source project",
-                "tracked_project_files": len(tracked)}
+                "tracked_project_files": len(tracked),
+                "source_content_inventory_sha256": source_verification["canonical_inventory_sha256"],
+                "source_content_files_verified": source_verification["hashed_working_files"]}
     write_json(package / "BUILD_IDENTITY.json", identity)
     write_json(project / "presentation/exhibition/BUILD_IDENTITY.json", identity)
     shutil.copy2(args.qualification, package / "QUALIFICATION.json")

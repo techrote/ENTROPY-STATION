@@ -80,7 +80,7 @@ jobs:
           PY
           git config user.name "Entropy Visual Delivery"
           git config user.email "261801702+techrote@users.noreply.github.com"
-          git add presentation/exhibition/evidence
+          git add -f presentation/exhibition/evidence
           if ! git diff --cached --quiet; then
             git commit -m "ES-VISUAL-002 ${{ matrix.target }} delivery evidence for ${{ github.sha }}"
             git push origin HEAD:work/visual-delivery-002-${{ github.run_id }}-${{ matrix.target }}

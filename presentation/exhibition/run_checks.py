@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse, hashlib, json, os
 from pathlib import Path
 import platform, re, subprocess, sys, time
+from source_identity import snapshot_source
 ROOT = Path(__file__).resolve().parents[2]
 ERROR = re.compile(r"^(?:SCRIPT ERROR:|SHADER ERROR:|ERROR:)", re.MULTILINE)
 def run(command, name, out, timeout=240, env=None):
@@ -30,9 +31,10 @@ def main():
     args=parser.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     receipt={"schema_version":1,"host":platform.platform(),"tests":[],"target_hardware_acceptance":"NOT_QUALIFIED"}
-    receipt["source_commit"]=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
-    receipt["source_tree"]=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],cwd=ROOT,text=True).strip()
-    receipt["source_dirty"]=bool(subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],cwd=ROOT,text=True).strip())
+    receipt["source_verification_start"]=snapshot_source(ROOT)
+    receipt["source_commit"]=receipt["source_verification_start"]["source_commit"]
+    receipt["source_tree"]=receipt["source_verification_start"]["source_tree"]
+    receipt["source_dirty"]=not receipt["source_verification_start"]["canonical_source_clean"]
     receipt["godot_version"]=subprocess.check_output([args.godot,"--version"],text=True).strip()
     headless=[args.godot,"--headless","--audio-driver","Dummy","--path",str(ROOT)]
     manifests=sorted(ROOT.glob("content/architecture/*/environment.json"))
@@ -51,6 +53,7 @@ def main():
              "tests/visual/fx_smoke.gd","tests/visual/exhibition_smoke.gd"]
     for script in scripts:
         receipt["tests"].append(run(headless+["--script",script],Path(script).stem,out,240))
+    receipt["tests"].append(run([sys.executable,"tests/visual/source_identity_test.py"],"source-content-gate",out))
     receipt["tests"].append(run([sys.executable,"tests/visual/foundry_validation_test.py"],"python-importer",out))
     receipt["tests"].append(run([sys.executable,"tests/visual/foundry_data_pipeline_test.py","--godot",args.godot,
         "--receipt",str(out/"native-texture-precision.json")],"data-pipeline",out))
@@ -81,12 +84,15 @@ def main():
             donor_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"donor")
             receipt["tests"].append(run(base+["--script","tests/visual/compositor-donor-render.gd"],
                                        "compositor-donor-render",out,240,donor_env))
-    receipt["source_commit_end"]=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
-    receipt["source_tree_end"]=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],cwd=ROOT,text=True).strip()
-    receipt["source_status_end"]=subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],cwd=ROOT,text=True).strip()
-    receipt["source_unchanged"]=(not receipt["source_dirty"] and not receipt["source_status_end"]
+    receipt["source_verification_end"]=snapshot_source(ROOT)
+    verified=receipt["source_verification_end"]
+    receipt["source_commit_end"]=verified["source_commit"]
+    receipt["source_tree_end"]=verified["source_tree"]
+    receipt["source_status_end"]=verified["raw_git_status"]
+    receipt["source_unchanged"]=(not receipt["source_dirty"] and verified["canonical_source_clean"]
         and receipt["source_commit_end"]==receipt["source_commit"]
-        and receipt["source_tree_end"]==receipt["source_tree"])
+        and receipt["source_tree_end"]==receipt["source_tree"]
+        and verified["canonical_inventory_sha256"]==receipt["source_verification_start"]["canonical_inventory_sha256"])
     receipt["tests"].append({"name":"source-identity","passed":receipt["source_unchanged"],
         "scope":"Committed source remains clean and identical through native import and qualification."})
     receipt["status"]="PASS" if all(t["passed"] for t in receipt["tests"]) else "FAIL"
