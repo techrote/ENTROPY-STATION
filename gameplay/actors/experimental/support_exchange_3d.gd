@@ -3,6 +3,13 @@ extends RigidBody3D
 ## ISOLATED EXPERIMENT: paired support forces in pre-solve Node callback.
 const Session = preload("res://gameplay/actors/actor_session.gd")
 var _pending_support_exchange: Dictionary = {}
+var support_exchange_node_lag_m: float = 0.0
+var support_exchange_inertia_error: float = 0.0
+var support_exchange_unclosed_angular_impulse := Vector3.ZERO
+var support_exchange_missing_direct_states: int = 0
+var support_exchange_phase_trace: Array[Dictionary] = []
+var _support_diagnostic_origin := Vector3.ZERO
+var _support_diagnostic_origin_valid: bool = false
 var support_exchange_sample_count: int = 0
 var support_exchange_max_delay_ticks: int = 0
 var entity_id: String = "astronaut:unassigned"
@@ -300,6 +307,45 @@ func _queue_support_exchange(force: Vector3, torque: Vector3, impulse: Vector3) 
 		"local_point_m": surface.to_local(Vector3(_support.position)),
 		"force_n": force, "torque_nm": torque, "impulse_ns": impulse}
 
+func _record_support_diagnostics(surface: Object, actor_point: Vector3, foot_point: Vector3, force: Vector3, torque: Vector3) -> void:
+	if not surface is RigidBody3D or surface.freeze:
+		return
+	var a: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(get_rid())
+	var b: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(surface.get_rid())
+	if a == null or b == null or a.inverse_mass <= 0.0 or b.inverse_mass <= 0.0 or minf(a.inverse_inertia.x, minf(a.inverse_inertia.y, a.inverse_inertia.z)) <= 0.0 or minf(b.inverse_inertia.x, minf(b.inverse_inertia.y, b.inverse_inertia.z)) <= 0.0:
+		support_exchange_missing_direct_states += 1
+		return
+	var actual_a: Vector3 = a.transform.origin
+	var actual_b: Vector3 = b.transform.origin
+	var node_b: Vector3 = surface.global_position
+	var offset: Vector3 = foot_point - node_b
+	var reaction: Vector3 = -torque - (actor_point - foot_point).cross(force)
+	var com_a: Vector3 = actual_a + a.center_of_mass
+	var com_b: Vector3 = actual_b + b.center_of_mass
+	var predicted: Vector3 = (com_a - actual_b - offset).cross(force) + torque + reaction
+	support_exchange_unclosed_angular_impulse += predicted / float(Engine.physics_ticks_per_second)
+	support_exchange_node_lag_m = maxf(support_exchange_node_lag_m, maxf(actual_a.distance_to(actor_point), actual_b.distance_to(node_b)))
+	var actual_i_a := Vector3(1.0 / a.inverse_inertia.x, 1.0 / a.inverse_inertia.y, 1.0 / a.inverse_inertia.z)
+	var actual_i_b := Vector3(1.0 / b.inverse_inertia.x, 1.0 / b.inverse_inertia.y, 1.0 / b.inverse_inertia.z)
+	var declared_i_a: Vector3 = inertia
+	var declared_i_b: Vector3 = surface.inertia
+	for axis: int in range(3):
+		support_exchange_inertia_error = maxf(support_exchange_inertia_error, maxf(absf(actual_i_a[axis] - declared_i_a[axis]) / maxf(declared_i_a[axis], 0.000001), absf(actual_i_b[axis] - declared_i_b[axis]) / maxf(declared_i_b[axis], 0.000001)))
+	if not _support_diagnostic_origin_valid:
+		_support_diagnostic_origin = actual_b
+		_support_diagnostic_origin_valid = true
+	var pa: Vector3 = a.linear_velocity / a.inverse_mass
+	var pb: Vector3 = b.linear_velocity / b.inverse_mass
+	var momentum: Vector3 = pa + pb
+	var angular: Vector3 = (com_a - _support_diagnostic_origin).cross(pa) + (com_b - _support_diagnostic_origin).cross(pb) + a.inverse_inertia_tensor.inverse() * a.angular_velocity + b.inverse_inertia_tensor.inverse() * b.angular_velocity
+	if support_exchange_sample_count <= 3 or support_exchange_sample_count % 30 == 0:
+		support_exchange_phase_trace.append({"sample": support_exchange_sample_count, "tick": Engine.get_physics_frames(),
+			"phase_linear_momentum_kg_m_s": _array(momentum), "phase_angular_momentum_kg_m2_s": _array(angular),
+			"declared_inertia_kg_m2": [_array(declared_i_a), _array(declared_i_b)], "server_inertia_kg_m2": [_array(actual_i_a), _array(actual_i_b)],
+			"node_server_position_error_m": [actual_a.distance_to(actor_point), actual_b.distance_to(node_b)],
+			"force_n": _array(force), "predicted_torque_residual_nm": _array(predicted),
+			"server_com_offsets_m": [_array(com_a - actual_a), _array(com_b - actual_b)]})
+
 func _physics_process(_delta: float) -> void:
 	if authority_active and not has_canonical_simulation_host():
 		set_physics_authority(false)
@@ -320,6 +366,7 @@ func _physics_process(_delta: float) -> void:
 	var impulse: Vector3 = pending.impulse_ns
 	support_exchange_sample_count += 1
 	support_exchange_max_delay_ticks = maxi(support_exchange_max_delay_ticks, Engine.get_physics_frames() - int(pending.prepared_tick))
+	_record_support_diagnostics(surface, p, point, force, torque)
 	# Both bodies receive the same Node phase/API before the next physics solve.
 	apply_central_force(force)
 	apply_torque(torque)

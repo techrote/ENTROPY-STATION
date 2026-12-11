@@ -52,7 +52,9 @@ def stage_project(destination: Path, version: str, cache: Path|None = None) -> d
     override.write_text(original,encoding="utf-8")
     dependencies = json.loads(Path(dependency["receipt"]).read_text(encoding="utf-8"))
     dependencies["engine_binary_sha256"] = sha256(Path(dependency["engine"]))
-    receipt = {"schema_version":1,"source":source,"engine_version":version,"dependencies":dependencies,
+    receipt = {"schema_version":2,"source":source,"engine_version":version,"dependencies":dependencies,
+               "generated_configuration":{relative:sha256(destination/relative) for relative in
+                   ("override.cfg",".godot/extension_list.cfg")},
                "scene":"res://scenes/laboratories/physical/expedition.tscn",
                "disposition":"EXPERIMENTAL_DRAFT_HOLD","created_unix":time.time()}
     (destination/"physical-stage.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
@@ -119,6 +121,23 @@ def record_import_metadata(stage: Path) -> list[dict]:
                          "generator_engine_sha256":receipt["dependencies"]["engine_binary_sha256"],
                          "transformation":"Godot texture import metadata regeneration"})
     (stage/"import-metadata-layout.json").write_text(json.dumps(rows,indent=2)+"\n",encoding="utf-8")
+    if receipt.get("schema_version")==2:
+        relative=".godot/extension_list.cfg"
+        registry=stage/relative
+        upstream=receipt["generated_configuration"][relative]
+        generated=sha256(registry)
+        expected=sorted("res://"+entry["path"] for entry in receipt["dependencies"]["installed_files"]
+                        if entry["path"].endswith(".gdextension"))
+        actual=[line.strip() for line in registry.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if len(expected)!=2 or sorted(actual)!=expected:
+            raise ValueError("Engine extension registry differs from the two authenticated descriptors")
+        ledger=stage/"extension-list-layout.json"
+        if generated!=upstream:
+            ledger.write_text(json.dumps({"upstream_sha256":upstream,"generated_sha256":generated,
+                "generator_engine_sha256":receipt["dependencies"]["engine_binary_sha256"],
+                "registered_extension_paths":expected},indent=2)+"\n",encoding="utf-8")
+        elif ledger.exists():
+            ledger.unlink()
     return rows
 
 def main() -> int:

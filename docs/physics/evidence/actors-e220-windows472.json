@@ -1,0 +1,846 @@
+{
+  "schema_version": 1,
+  "source_commit": "e220a32bdd629068b21b567449641789727bb921",
+  "source_tree": "174caa55055103e2f71a5302edb93b8a06f7a380",
+  "run_id": 48690481221,
+  "job_id": 149664304675,
+  "job_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48690481221/job/149664304675",
+  "platform": "windows-2025",
+  "engine": "4.7.2-stable",
+  "backend_2d": "RapierPhysicsServer2D",
+  "backend_3d": "RapierPhysicsServer3D",
+  "normal_suite_summaries": [
+    {
+      "suite": "actors",
+      "checks": 155,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 15.984
+    },
+    {
+      "suite": "actors_lab",
+      "checks": 15,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 0.953
+    }
+  ],
+  "extended": [
+    {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\entropy-physical-toolchain\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\_temp\\es-physical-stage",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/physical/actors_soak.gd"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "elapsed_s": 18.843999999999937,
+      "timed_out": false,
+      "script_errors": [],
+      "log": "actors_soak.log",
+      "suite": "actors_soak",
+      "required": true,
+      "timing_mode": "accelerated_fixed_fps_60",
+      "result": {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 21,
+        "failures": 0,
+        "metrics": {
+          "actual_total_ticks": 43430,
+          "evidence_class": "headless_functional_and_host_loop_cost_only_not_hardware_rendered_throughput",
+          "fixed_rate_hz": 60,
+          "moving_support": {
+            "actual_ticks": 36000,
+            "angular_rate_rad_s": 0.08,
+            "attached_samples": [
+              35880,
+              35880
+            ],
+            "linear_amplitude_m": 2,
+            "maximum_published_support_pose_error_m": 0,
+            "maximum_relative_offset_m": [
+              0.0305280555039644,
+              0.0110473837703466
+            ],
+            "maximum_relative_tilt_rad": [
+              0.0000319480895996094,
+              0.00280496314929399
+            ],
+            "observations": [
+              {
+                "local_x_m": [
+                  0.0033416748046875,
+                  0.001617431640625
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00279200077056885,
+                "support_force_tangent_3d_n": -2.24781036376953,
+                "tick": 600
+              },
+              {
+                "local_x_m": [
+                  0.0022125244140625,
+                  0.000275611877441406
+                ],
+                "relative_tangent_speed_3d_m_s": -0.000509129371494055,
+                "support_force_tangent_3d_n": -0.361514091491699,
+                "tick": 1200
+              },
+              {
+                "local_x_m": [
+                  0.004180908203125,
+                  -0.0023651123046875
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00149501115083694,
+                "support_force_tangent_3d_n": 5.26371002197266,
+                "tick": 1800
+              },
+              {
+                "local_x_m": [
+                  0.004852294921875,
+                  0.00439453125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00267198774963617,
+                "support_force_tangent_3d_n": -9.87945795059204,
+                "tick": 2400
+              },
+              {
+                "local_x_m": [
+                  0.000946044921875,
+                  -0.0033111572265625
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00195254385471344,
+                "support_force_tangent_3d_n": 7.50827789306641,
+                "tick": 3000
+              },
+              {
+                "local_x_m": [
+                  0.0041961669921875,
+                  0.000291824340820313
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00153684429824352,
+                "support_force_tangent_3d_n": 0.370955467224121,
+                "tick": 3600
+              },
+              {
+                "local_x_m": [
+                  0.006988525390625,
+                  0.0055999755859375
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00333640724420547,
+                "support_force_tangent_3d_n": -12.6134872436523,
+                "tick": 4200
+              },
+              {
+                "local_x_m": [
+                  -0.005615234375,
+                  -0.005706787109375
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00406346470117569,
+                "support_force_tangent_3d_n": 12.2913360595703,
+                "tick": 4800
+              },
+              {
+                "local_x_m": [
+                  0.0095672607421875,
+                  0.005828857421875
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00195986777544022,
+                "support_force_tangent_3d_n": -14.239501953125,
+                "tick": 5400
+              },
+              {
+                "local_x_m": [
+                  0.00259780883789063,
+                  0.00133132934570313
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000406082719564438,
+                "support_force_tangent_3d_n": -3.90608310699463,
+                "tick": 6000
+              },
+              {
+                "local_x_m": [
+                  0.003753662109375,
+                  -0.0054779052734375
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00202804803848267,
+                "support_force_tangent_3d_n": 13.2733821868896,
+                "tick": 6600
+              },
+              {
+                "local_x_m": [
+                  0.008544921875,
+                  0.0069580078125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00132238119840622,
+                "support_force_tangent_3d_n": -17.7495002746582,
+                "tick": 7200
+              },
+              {
+                "local_x_m": [
+                  0.0003662109375,
+                  -0.0036468505859375
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000839345157146454,
+                "support_force_tangent_3d_n": 9.24391746520996,
+                "tick": 7800
+              },
+              {
+                "local_x_m": [
+                  0.00435256958007813,
+                  0.00012969970703125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00218883529305458,
+                "support_force_tangent_3d_n": 1.28858089447021,
+                "tick": 8400
+              },
+              {
+                "local_x_m": [
+                  0.0073394775390625,
+                  0.006622314453125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00352409482002258,
+                "support_force_tangent_3d_n": -15.2174949645996,
+                "tick": 9000
+              },
+              {
+                "local_x_m": [
+                  -0.001922607421875,
+                  -0.003143310546875
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00215920805931091,
+                "support_force_tangent_3d_n": 10.0856304168701,
+                "tick": 9600
+              },
+              {
+                "local_x_m": [
+                  0.0051116943359375,
+                  0.002960205078125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00107444822788239,
+                "support_force_tangent_3d_n": -7.19180107116699,
+                "tick": 10200
+              },
+              {
+                "local_x_m": [
+                  0.0022430419921875,
+                  0.001495361328125
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000226661562919617,
+                "support_force_tangent_3d_n": -4.20145988464355,
+                "tick": 10800
+              },
+              {
+                "local_x_m": [
+                  0.0001220703125,
+                  -0.0020751953125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.000950083136558533,
+                "support_force_tangent_3d_n": 6.30784034729004,
+                "tick": 11400
+              },
+              {
+                "local_x_m": [
+                  0.00445556640625,
+                  0.001708984375
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00124973803758621,
+                "support_force_tangent_3d_n": -5.56964874267578,
+                "tick": 12000
+              },
+              {
+                "local_x_m": [
+                  0.001708984375,
+                  0.000091552734375
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00153684616088867,
+                "support_force_tangent_3d_n": 0.928735733032227,
+                "tick": 12600
+              },
+              {
+                "local_x_m": [
+                  0.00469207763671875,
+                  0.000396728515625
+                ],
+                "relative_tangent_speed_3d_m_s": -0.0000226199626922607,
+                "support_force_tangent_3d_n": -1.04966163635254,
+                "tick": 13200
+              },
+              {
+                "local_x_m": [
+                  0.000885009765625,
+                  0.000030517578125
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00396423041820526,
+                "support_force_tangent_3d_n": -3.0174732208252,
+                "tick": 13800
+              },
+              {
+                "local_x_m": [
+                  0.005279541015625,
+                  0.005035400390625
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00150631368160248,
+                "support_force_tangent_3d_n": -14.7141456604004,
+                "tick": 14400
+              },
+              {
+                "local_x_m": [
+                  0.00368499755859375,
+                  -0.000762939453125
+                ],
+                "relative_tangent_speed_3d_m_s": 0.0023551732301712,
+                "support_force_tangent_3d_n": 0.271129608154297,
+                "tick": 15000
+              },
+              {
+                "local_x_m": [
+                  -0.00054168701171875,
+                  -0.00128936767578125
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00105202198028564,
+                "support_force_tangent_3d_n": 2.67801284790039,
+                "tick": 15600
+              },
+              {
+                "local_x_m": [
+                  0.00543212890625,
+                  0.004974365234375
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00220602750778198,
+                "support_force_tangent_3d_n": -11.7778778076172,
+                "tick": 16200
+              },
+              {
+                "local_x_m": [
+                  -0.003204345703125,
+                  -0.0048828125
+                ],
+                "relative_tangent_speed_3d_m_s": 0.0029047429561615,
+                "support_force_tangent_3d_n": 11.0050678253174,
+                "tick": 16800
+              },
+              {
+                "local_x_m": [
+                  0.004852294921875,
+                  0.00250244140625
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00120814889669418,
+                "support_force_tangent_3d_n": -5.83314895629883,
+                "tick": 17400
+              },
+              {
+                "local_x_m": [
+                  0.0041961669921875,
+                  0.00359344482421875
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00167209655046463,
+                "support_force_tangent_3d_n": -8.43982696533203,
+                "tick": 18000
+              },
+              {
+                "local_x_m": [
+                  -0.00537109375,
+                  -0.005401611328125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.000920116901397705,
+                "support_force_tangent_3d_n": 15.2417659759521,
+                "tick": 18600
+              },
+              {
+                "local_x_m": [
+                  0.009124755859375,
+                  0.008544921875
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00843288749456406,
+                "support_force_tangent_3d_n": -16.7447566986084,
+                "tick": 19200
+              },
+              {
+                "local_x_m": [
+                  0.00052642822265625,
+                  -0.0014495849609375
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000596173107624054,
+                "support_force_tangent_3d_n": 3.45828533172607,
+                "tick": 19800
+              },
+              {
+                "local_x_m": [
+                  -0.001312255859375,
+                  -0.002899169921875
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000323958694934845,
+                "support_force_tangent_3d_n": 7.58442878723145,
+                "tick": 20400
+              },
+              {
+                "local_x_m": [
+                  0.007354736328125,
+                  0.006622314453125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.000747401267290115,
+                "support_force_tangent_3d_n": -17.2598123550415,
+                "tick": 21000
+              },
+              {
+                "local_x_m": [
+                  -0.00341796875,
+                  -0.005340576171875
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000272482633590698,
+                "support_force_tangent_3d_n": 14.1106128692627,
+                "tick": 21600
+              },
+              {
+                "local_x_m": [
+                  0.0032958984375,
+                  0.00189971923828125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00129348784685135,
+                "support_force_tangent_3d_n": -4.16371822357178,
+                "tick": 22200
+              },
+              {
+                "local_x_m": [
+                  0.0048675537109375,
+                  0.003326416015625
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000846870243549347,
+                "support_force_tangent_3d_n": -9.60874557495117,
+                "tick": 22800
+              },
+              {
+                "local_x_m": [
+                  -0.002044677734375,
+                  -0.001983642578125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00259075313806534,
+                "support_force_tangent_3d_n": 7.346510887146,
+                "tick": 23400
+              },
+              {
+                "local_x_m": [
+                  0.0089263916015625,
+                  0.0050506591796875
+                ],
+                "relative_tangent_speed_3d_m_s": 0.0013655349612236,
+                "support_force_tangent_3d_n": -14.673900604248,
+                "tick": 24000
+              },
+              {
+                "local_x_m": [
+                  0.0015411376953125,
+                  0.00052642822265625
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000309903174638748,
+                "support_force_tangent_3d_n": -1.64978504180908,
+                "tick": 24600
+              },
+              {
+                "local_x_m": [
+                  0.0008544921875,
+                  -0.000762939453125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00121748447418213,
+                "support_force_tangent_3d_n": 2.93416976928711,
+                "tick": 25200
+              },
+              {
+                "local_x_m": [
+                  0.001708984375,
+                  0.000946044921875
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00178959593176842,
+                "support_force_tangent_3d_n": -3.85115146636963,
+                "tick": 25800
+              },
+              {
+                "local_x_m": [
+                  0.0026092529296875,
+                  0.0007476806640625
+                ],
+                "relative_tangent_speed_3d_m_s": -0.000617377460002899,
+                "support_force_tangent_3d_n": -1.5617847442627,
+                "tick": 26400
+              },
+              {
+                "local_x_m": [
+                  0.00293731689453125,
+                  0.000152587890625
+                ],
+                "relative_tangent_speed_3d_m_s": -0.000866040587425232,
+                "support_force_tangent_3d_n": 0.244200229644775,
+                "tick": 27000
+              },
+              {
+                "local_x_m": [
+                  -0.0001068115234375,
+                  -0.0006103515625
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00217648595571518,
+                "support_force_tangent_3d_n": 0.0372409820556641,
+                "tick": 27600
+              },
+              {
+                "local_x_m": [
+                  0.0040283203125,
+                  0.0040283203125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00507976301014423,
+                "support_force_tangent_3d_n": -7.12391138076782,
+                "tick": 28200
+              },
+              {
+                "local_x_m": [
+                  0.001739501953125,
+                  -0.001434326171875
+                ],
+                "relative_tangent_speed_3d_m_s": 0.0114635676145554,
+                "support_force_tangent_3d_n": -4.76970672607422,
+                "tick": 28800
+              },
+              {
+                "local_x_m": [
+                  0.00387191772460938,
+                  0.000728607177734375
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00128087587654591,
+                "support_force_tangent_3d_n": -1.01041197776794,
+                "tick": 29400
+              },
+              {
+                "local_x_m": [
+                  0.0063018798828125,
+                  0.0037689208984375
+                ],
+                "relative_tangent_speed_3d_m_s": -0.000741235911846161,
+                "support_force_tangent_3d_n": -9.58418846130371,
+                "tick": 30000
+              },
+              {
+                "local_x_m": [
+                  0.0020751953125,
+                  -0.00579833984375
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00152432918548584,
+                "support_force_tangent_3d_n": 14.6071374416351,
+                "tick": 30600
+              },
+              {
+                "local_x_m": [
+                  0.0073699951171875,
+                  0.004974365234375
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00226506590843201,
+                "support_force_tangent_3d_n": -11.7456912994385,
+                "tick": 31200
+              },
+              {
+                "local_x_m": [
+                  0.000950098037719727,
+                  0.000308990478515625
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000321878120303154,
+                "support_force_tangent_3d_n": -1.07575356960297,
+                "tick": 31800
+              },
+              {
+                "local_x_m": [
+                  -0.001068115234375,
+                  -0.0034942626953125
+                ],
+                "relative_tangent_speed_3d_m_s": -0.000617511570453644,
+                "support_force_tangent_3d_n": 9.85002517700195,
+                "tick": 32400
+              },
+              {
+                "local_x_m": [
+                  0.008819580078125,
+                  0.0087890625
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00446366891264915,
+                "support_force_tangent_3d_n": -20.3859150409698,
+                "tick": 33000
+              },
+              {
+                "local_x_m": [
+                  0.0007171630859375,
+                  -0.0037689208984375
+                ],
+                "relative_tangent_speed_3d_m_s": -0.00252266973257065,
+                "support_force_tangent_3d_n": 12.0673656463623,
+                "tick": 33600
+              },
+              {
+                "local_x_m": [
+                  0.000948905944824219,
+                  0.000248908996582031
+                ],
+                "relative_tangent_speed_3d_m_s": -0.000793601386249065,
+                "support_force_tangent_3d_n": -0.0748276710510254,
+                "tick": 34200
+              },
+              {
+                "local_x_m": [
+                  0.0093841552734375,
+                  0.0048065185546875
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000197693705558777,
+                "support_force_tangent_3d_n": -13.1145000457764,
+                "tick": 34800
+              },
+              {
+                "local_x_m": [
+                  -0.0037841796875,
+                  -0.00567626953125
+                ],
+                "relative_tangent_speed_3d_m_s": 0.00059596449136734,
+                "support_force_tangent_3d_n": 14.9226784706116,
+                "tick": 35400
+              },
+              {
+                "local_x_m": [
+                  0.0069427490234375,
+                  0.003814697265625
+                ],
+                "relative_tangent_speed_3d_m_s": 0.000278949737548828,
+                "support_force_tangent_3d_n": -10.5639934539795,
+                "tick": 36000
+              }
+            ],
+            "sampled_fixed_ticks": 35880,
+            "simulated_seconds": 599.999999999783
+          },
+          "repeated_tethers": {
+            "actual_ticks": 5403,
+            "cycles_per_domain": 120,
+            "max_kinetic_energy_j": [
+              0.157500003697351,
+              0.157500003697351
+            ],
+            "max_pair_momentum_kg_m_s": [
+              0.00000274181365966797,
+              0.00000274181365966797
+            ],
+            "max_tension_n": [
+              29.0925578475002,
+              29.0925578475002
+            ]
+          },
+          "scaling": [
+            {
+              "actual_ticks": 600,
+              "elapsed_wall_us": 226481,
+              "headless_whole_loop_wall_us_per_tick": 377.468333333333,
+              "start_tick": 41562,
+              "suits_per_domain": 4,
+              "total_active_suits": 8
+            },
+            {
+              "actual_ticks": 600,
+              "elapsed_wall_us": 623211,
+              "headless_whole_loop_wall_us_per_tick": 1038.685,
+              "start_tick": 42195,
+              "suits_per_domain": 16,
+              "total_active_suits": 32
+            },
+            {
+              "actual_ticks": 600,
+              "elapsed_wall_us": 2157062,
+              "headless_whole_loop_wall_us_per_tick": 3595.10333333333,
+              "start_tick": 42828,
+              "suits_per_domain": 64,
+              "total_active_suits": 128
+            }
+          ],
+          "simulated_seconds": 723.833333333333
+        },
+        "retained_failures": [],
+        "suite": "actors_soak"
+      },
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\entropy-physical-toolchain\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\_temp\\es-physical-stage",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/physical/actors_support_momentum.gd"
+      ],
+      "working_directory": null,
+      "returncode": 1,
+      "elapsed_s": 0.39000000000010004,
+      "timed_out": false,
+      "script_errors": [
+        "ERROR: ACTORS: locomotion exchanges linear momentum with dynamic support",
+        "ERROR: ACTORS: planar support motor closes force and torque couple within 2 kg m2/s",
+        "ERROR: ACTORS: volumetric support motor closes force and torque couple within 2 kg m2/s"
+      ],
+      "log": "actors_support_momentum.log",
+      "suite": "actors_support_momentum",
+      "required": false,
+      "timing_mode": "accelerated_fixed_fps_60",
+      "result": {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 6,
+        "failures": 3,
+        "metrics": {
+          "dynamic_support_angular_momentum_kg_m2_s": [
+            384.104643946519,
+            374.841491699219
+          ],
+          "dynamic_support_momentum_kg_m_s": [
+            23.3165645599365,
+            23.3279876708984
+          ]
+        },
+        "retained_failures": [
+          "locomotion exchanges linear momentum with dynamic support",
+          "planar support motor closes force and torque couple within 2 kg m2/s",
+          "volumetric support motor closes force and torque couple within 2 kg m2/s"
+        ],
+        "suite": "actors_support_momentum"
+      },
+      "status": "FAIL"
+    },
+    {
+      "command": [
+        "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\entropy-physical-toolchain\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\a\\_temp\\es-physical-stage",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/physical/actors_support_exchange_experiment.gd"
+      ],
+      "working_directory": null,
+      "returncode": 1,
+      "elapsed_s": 0.48499999999989996,
+      "timed_out": false,
+      "script_errors": [
+        "ERROR: ACTORS: support_first pair force/torque closure within 2 kg m2/s",
+        "ERROR: ACTORS: support_first no-force flush retains angular closure",
+        "ERROR: ACTORS: actor_first pair force/torque closure within 2 kg m2/s",
+        "ERROR: ACTORS: actor_first no-force flush retains angular closure"
+      ],
+      "log": "actors_support_exchange_experiment.log",
+      "suite": "actors_support_exchange_experiment",
+      "required": false,
+      "timing_mode": "accelerated_fixed_fps_60",
+      "result": {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 18,
+        "failures": 4,
+        "metrics": {
+          "actor_first": {
+            "actual_ticks": 138,
+            "flushed": {
+              "angular_momentum_kg_m2_s": [
+                9.81504970217236,
+                9.88629150390625
+              ],
+              "linear_momentum_kg_m_s": [
+                0.000244505441514775,
+                0.000192124556633644
+              ]
+            },
+            "initial": {
+              "angular_momentum_kg_m2_s": [
+                0,
+                0
+              ],
+              "linear_momentum_kg_m_s": [
+                0.0000022409949451685,
+                0.00000198043608179432
+              ]
+            },
+            "loaded": {
+              "angular_momentum_kg_m2_s": [
+                9.89306645702828,
+                9.90667724609375
+              ],
+              "linear_momentum_kg_m_s": [
+                0.000213835810427554,
+                0.0000505447387695313
+              ]
+            },
+            "max_publication_delay_ticks": [
+              0,
+              0
+            ],
+            "support_exchange_samples": [
+              131,
+              131
+            ]
+          },
+          "support_first": {
+            "actual_ticks": 138,
+            "flushed": {
+              "angular_momentum_kg_m2_s": [
+                9.79322525623047,
+                9.8687744140625
+              ],
+              "linear_momentum_kg_m_s": [
+                0.000335742137394845,
+                0.000183264346560463
+              ]
+            },
+            "initial": {
+              "angular_momentum_kg_m2_s": [
+                0,
+                0
+              ],
+              "linear_momentum_kg_m_s": [
+                0.00000263680703938007,
+                2.5497683964204e-7
+              ]
+            },
+            "loaded": {
+              "angular_momentum_kg_m2_s": [
+                9.87127410524846,
+                9.88912963867188
+              ],
+              "linear_momentum_kg_m_s": [
+                0.000366230815416202,
+                0.000518802320584655
+              ]
+            },
+            "max_publication_delay_ticks": [
+              0,
+              0
+            ],
+            "support_exchange_samples": [
+              132,
+              132
+            ]
+          }
+        },
+        "retained_failures": [
+          "support_first pair force/torque closure within 2 kg m2/s",
+          "support_first no-force flush retains angular closure",
+          "actor_first pair force/torque closure within 2 kg m2/s",
+          "actor_first no-force flush retains angular closure"
+        ],
+        "status": "isolated_candidate_not_selected_actor",
+        "suite": "actors_support_exchange_experiment"
+      },
+      "status": "FAIL"
+    }
+  ],
+  "scope": "Source-bound fresh hosted evidence for e220 only. Later identity-host guards and diagnostic telemetry are not qualified by these results.",
+  "selection": "Support exchange remains isolated: angular-momentum assertions failed with the existing 2 kg m2/s threshold. No tolerance changed.",
+  "hardware_performance_accepted": false
+}

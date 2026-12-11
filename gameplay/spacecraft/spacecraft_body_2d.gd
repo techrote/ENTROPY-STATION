@@ -54,6 +54,7 @@ func configure(vessel_id: String, stable_id: String, entity_generation: int = 0)
 func _ready() -> void:
     if not _configured:
         configure("utility_shuttle", "ship:" + str(get_instance_id()))
+    _publish_native_mass_properties()
 
 func hull_basis() -> Basis:
     return Basis(Vector3(0, 0, 1), -global_rotation)
@@ -85,7 +86,24 @@ func _apply_mass_properties() -> void:
         shape.shape = rectangle
         shape.position = to_canvas(module.position_m)
         add_child(shape)
+    _publish_native_mass_properties()
     queue_redraw()
+
+func _publish_native_mass_properties() -> void:
+    if not is_inside_tree():
+        return
+    # Godot Rapier 0.36.1 defers custom mass properties without setting its
+    # pending flag. An immediate impulse otherwise uses the previous native
+    # mass/inertia, even though the public getters already report the new values.
+    # Reset marks that flag; explicit server setters restore our authored COM
+    # and inertia; a zero impulse forces the pending native recomputation.
+    # This is one synchronous publication transaction, with no elapsed tick.
+    var rid: RID = get_rid()
+    PhysicsServer2D.body_reset_mass_properties(rid)
+    PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_MASS, mass)
+    PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS, center_of_mass)
+    PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_INERTIA, inertia)
+    PhysicsServer2D.body_apply_central_impulse(rid, Vector2.ZERO)
 
 func _physics_process(delta: float) -> void:
     var started_us: int = Time.get_ticks_usec()

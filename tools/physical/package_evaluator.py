@@ -88,6 +88,14 @@ def main() -> int:
         for label,flags in [("import",["--editor","--import"]),
                             ("stage_settings",["--script","res://tools/physical/prepare_export.gd"]),
                             ("engine_notices",["--script","res://tools/physical/write_engine_notices.gd"])]:
+            removed_override_sha256=None
+            if label=="stage_settings":
+                override=stage/"override.cfg"
+                previous_layout=stage/"export-project-layout.json"
+                if override.is_file():
+                    removed_override_sha256=sha256(override)
+                elif previous_layout.is_file():
+                    removed_override_sha256=json.loads(previous_layout.read_text(encoding="utf-8")).get("removed_override_sha256")
             row=run_logged(command+flags,args.output/(label+".log"),timeout=300)
             report["checks"].append(row)
             if row["returncode"] or row["script_errors"]:
@@ -96,7 +104,10 @@ def main() -> int:
             if label=="stage_settings":
                 manifest=json.loads((stage/"physical-source-files.json").read_text(encoding="utf-8"))
                 layout={"source_sha256":manifest["project.godot"],"generated_sha256":sha256(stage/"project.godot"),
-                        "generator":"tools/physical/prepare_export.gd","generator_sha256":sha256(stage/"tools/physical/prepare_export.gd")}
+                        "generator":"tools/physical/prepare_export.gd","generator_sha256":sha256(stage/"tools/physical/prepare_export.gd"),
+                        "removed_override_sha256":removed_override_sha256,
+                        "generator_source_path":"tools/physical/prepare_export.gd",
+                        "generator_source_sha256":manifest["tools/physical/prepare_export.gd"]}
                 (stage/"export-project-layout.json").write_text(json.dumps(layout,indent=2)+"\n",encoding="utf-8")
         report["stage_integrity_after_configuration"]=verify_stage(stage)
         name="Physical Windows" if target=="windows" else "Physical Linux"
@@ -137,6 +148,8 @@ def main() -> int:
         shutil.copy2(stage/"artifacts/physical/Godot-embedded-notices.txt",notices/"Godot-embedded-notices.txt")
         provenance={"schema_version":1,"source":staged["source"],"engine":args.engine,"dependency_receipt":staged["dependencies"],
                     "templates":report["templates"],"native_library_layout":report["native_library_layout"],
+                    "generated_configuration":staged.get("generated_configuration",{}),
+                    "configuration_layout":json.loads((stage/"export-project-layout.json").read_text(encoding="utf-8")),
                     "derived_notice_audit":report["derived_notice_audit"],
                     "generated_project_sha256":sha256(stage/"project.godot"),"generated_export_presets_sha256":sha256(stage/"export_presets.cfg"),
                     "disposition":"EXPERIMENTAL_DRAFT_HOLD","owner_acceptance":"NOT_RUN"}
@@ -155,7 +168,8 @@ def main() -> int:
             "Walk right, jump over training cargo and steps, then E at the amber airlock. C releases the berth. WASD translates, Space/Ctrl moves vertically, arrows or held RMB look, Q/Z rolls. Shift brakes, F changes assistance. N guides approach to the salvage berth; C captures a suitable aligned berth. E disembarks at low speed. B arms boots, T attaches a tether, R retracts, G grips the survey core. Carry it toward the vessel and release equipment before boarding. F1 lists all controls; F5 restarts.\n\n"
             "The left panel retains vessel selection, assistance, gravity, pitch inversion and sensitivity. Controller: left/right sticks, A/LB vertical, X interact, B dock, Y boots, RB brake, D-pad equipment.\n\n"
             "Default renderer: Forward+. The Windows compatibility launcher is an explicit diagnostic alternative. Hosted headless and software-rendered evidence does not establish TITAN RTX throughput or owner control feel.\n\n"
-            "High-speed opposing-body CCD remains unqualified. This is original diagnostic laboratory geometry, not the final layered artwork. See PROVENANCE.json, EXPORT-QUALIFICATION.json, MANIFEST.json and notices. No public project license or production release is implied.\n",encoding="utf-8")
+            "High-speed opposing-body CCD remains unqualified. This is original diagnostic laboratory geometry, not the final layered artwork. See OWNER-GUIDE.md, PROVENANCE.json, EXPORT-QUALIFICATION.json, MANIFEST.json and notices. No public project license or production release is implied.\n",encoding="utf-8")
+        shutil.copy2(stage/"docs/physics/owner-evaluation.md",product/"OWNER-GUIDE.md")
         payload={p.relative_to(product).as_posix():{"sha256":sha256(p),"bytes":p.stat().st_size} for p in sorted(product.rglob("*")) if p.is_file()}
         (product/"MANIFEST.json").write_text(json.dumps({"source":staged["source"],"files":payload},indent=2)+"\n",encoding="utf-8")
         intermediate=args.output/("unqualified-"+target+".zip")

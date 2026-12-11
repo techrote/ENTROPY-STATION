@@ -48,6 +48,21 @@ func capture(label: String) -> void:
     var frame: Image=root.get_texture().get_image()
     check(not frame.is_empty(),"rendered_frame_present:"+label)
     check(frame.save_png(capture_directory.path_join(label+".png"))==OK,"rendered_frame_saved:"+label)
+    # Real viewport previews allow review even if the development executor is unavailable.
+    # Originals remain the seven full-resolution PNGs in the evidence artifact.
+    if label in ["01-interior-arrival","03-utility-cockpit","05-tethered-eva"]:
+        var preview: Image=frame.duplicate()
+        preview.resize(960,540,Image.INTERPOLATE_LANCZOS)
+        var png: PackedByteArray=preview.save_png_to_buffer()
+        var digest: HashingContext=HashingContext.new()
+        digest.start(HashingContext.HASH_SHA256)
+        digest.update(png)
+        print("ES_RENDER_PREVIEW_BEGIN ",JSON.stringify({"label":label,"bytes":png.size(),
+            "sha256":digest.finish().hex_encode(),"width":960,"height":540,"source":"actual_viewport"}))
+        var encoded: String=Marshalls.raw_to_base64(png)
+        for offset: int in range(0,encoded.length(),4096):
+            print("ES_RENDER_PREVIEW_DATA ",label," ",offset," ",encoded.substr(offset,4096))
+        print("ES_RENDER_PREVIEW_END ",label)
 
 func fly_actor_to(target: Vector3,limit: int=600) -> bool:
     var start: int=Engine.get_physics_frames()

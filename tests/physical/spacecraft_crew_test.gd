@@ -66,6 +66,30 @@ func collider_count(body) -> int:
             count += 1
     return count
 
+func native_impulse_probe(body: Variant, dimensions: int, mass_kg: float) -> Dictionary:
+    # Read native velocities immediately: wrapper inverse_mass is only a cache
+    # and reported the new mass even during the retained 2400/2500kg failure.
+    var native_v := Vector3.ZERO
+    var native_w := Vector3.ZERO
+    var expected_w := Vector3.ZERO
+    if dimensions == 3:
+        body.linear_velocity = Vector3.ZERO
+        body.angular_velocity = Vector3.ZERO
+        expected_w = body.global_basis.x * 0.01
+        body.apply_central_impulse(Vector3(mass_kg, 0, 0))
+        body.apply_torque_impulse(body.global_basis.x * float(body.inertia.x) * 0.01)
+        native_v = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
+        native_w = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+    else:
+        body.linear_velocity = Vector2.ZERO
+        body.angular_velocity = 0.0
+        expected_w = Vector3(0, 0, 0.01)
+        body.apply_central_impulse(Vector2(mass_kg * SHIP2.PPM, 0))
+        body.apply_torque_impulse(-float(body.inertia) * 0.01)
+        native_v = SHIP2.to_si(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY))
+        native_w = Vector3(0, 0, -float(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)))
+    return {"linear_velocity": native_v, "angular_error": native_w.distance_to(expected_w)}
+
 func dimension_tests(dimensions: int) -> void:
     var label: String = str(dimensions) + "d:"
     var body: Variant = SHIP3.new() if dimensions == 3 else SHIP2.new()
@@ -74,6 +98,9 @@ func dimension_tests(dimensions: int) -> void:
     body.collision_layer = 0
     body.collision_mask = 0
     root.add_child(body)
+    var entry_impulse: Dictionary = native_impulse_probe(body, dimensions, 2400.0)
+    check((entry_impulse.linear_velocity as Vector3).distance_to(Vector3(1, 0, 0)) < 0.005, label + "tree_entry_publishes_native_mass")
+    check(float(entry_impulse.angular_error) < 0.00001, label + "tree_entry_publishes_native_inertia")
     if dimensions == 3:
         body.global_position = Vector3(8, 4, 0)
         body.global_basis = Basis(Vector3.UP, 0.31)
@@ -88,6 +115,17 @@ func dimension_tests(dimensions: int) -> void:
     var initial: Dictionary = pose(body, dimensions)
     var before: Dictionary = momentum(body, dimensions)
     var original_state: Variant = body.export_physical_state()
+    body._publish_native_mass_properties()
+    var republished_v: Vector3
+    var republished_w: Vector3
+    if dimensions == 3:
+        republished_v = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
+        republished_w = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+    else:
+        republished_v = SHIP2.to_si(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY))
+        republished_w = Vector3(0, 0, -float(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)))
+    check(republished_v.distance_to(initial.velocity_m_s) < 0.000001 and republished_w.distance_to(initial.spin_rad_s) < 0.000001, label + "mass_publication_applies_no_momentum")
+    check(JSON.stringify(body.export_physical_state()) == JSON.stringify(original_state), label + "mass_publication_preserves_explicit_payload")
     var count_before: int = collider_count(body)
     var actor_p: Vector3 = initial.position_m + Vector3(5, 1, 0 if dimensions == 2 else 2)
     var actor_v := Vector3(0.4, 0.7, 0 if dimensions == 2 else -0.6)
@@ -138,20 +176,22 @@ func dimension_tests(dimensions: int) -> void:
     check((canceled_pose.velocity_m_s as Vector3).distance_to(seated_pose.velocity_m_s) < 0.00001 and (canceled_pose.spin_rad_s as Vector3).distance_to(seated_pose.spin_rad_s) < 0.00001, label + "cancel_exit_restores_both_velocities")
     check(JSON.stringify(body.export_physical_state()) == JSON.stringify(seated_state), label + "cancel_exit_restores_full_payload")
 
-    if dimensions == 3:
-        body.linear_velocity = Vector3.ZERO
-        body.angular_velocity = Vector3.ZERO
-        body.apply_central_impulse(Vector3(2500, 0, 0))
-    else:
-        body.linear_velocity = Vector2.ZERO
-        body.angular_velocity = 0.0
-        body.apply_central_impulse(Vector2(2500 * SHIP2.PPM, 0))
+    var impulse_now: Dictionary = native_impulse_probe(body, dimensions, 2500.0)
+    metrics[label + "same_tick_occupied_linear_velocity_m_s"] = impulse_now.linear_velocity.x
+    metrics[label + "same_tick_occupied_angular_error_rad_s"] = impulse_now.angular_error
+    check((impulse_now.linear_velocity as Vector3).distance_to(Vector3(1, 0, 0)) < 0.005, label + "same_tick_native_crew_mass")
+    check(float(impulse_now.angular_error) < 0.00001, label + "same_tick_native_crew_inertia")
     await ticks(3)
     var native_velocity: Vector3 = pose(body, dimensions).velocity_m_s
     metrics[label + "native_crew_mass_impulse_velocity_m_s"] = native_velocity.x
     check(native_velocity.distance_to(Vector3(1, 0, 0)) < 0.005, label + "native_solver_uses_crew_mass")
     check(not bool(body.cancel_boarding("crew:astronaut", 0).accepted), label + "boarding_rollback_refuses_advanced_solver")
     body.disembark("crew:astronaut", 0)
+    var departure_impulse: Dictionary = native_impulse_probe(body, dimensions, 2400.0)
+    metrics[label + "same_tick_departed_linear_velocity_m_s"] = departure_impulse.linear_velocity.x
+    metrics[label + "same_tick_departed_angular_error_rad_s"] = departure_impulse.angular_error
+    check((departure_impulse.linear_velocity as Vector3).distance_to(Vector3(1, 0, 0)) < 0.005, label + "same_tick_native_departed_mass")
+    check(float(departure_impulse.angular_error) < 0.00001, label + "same_tick_native_departed_inertia")
     await ticks()
     check(not bool(body.cancel_disembark("crew:astronaut", 0).accepted), label + "departure_rollback_refuses_advanced_solver")
     var bad: Dictionary = actor.duplicate(true)

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "evidence_class": "retained_runtime_failure_and_source_cause",
+  "workflow_run": 48692694600,
+  "source_prefix": "612",
+  "failed_checks": [
+    "2d:native_solver_uses_crew_mass",
+    "3d:native_solver_uses_crew_mass"
+  ],
+  "observed_both_platforms": {
+    "applied_impulse_n_s": 2500,
+    "reported_occupied_mass_kg": 2500,
+    "previous_mass_kg": 2400,
+    "observed_velocity_m_s": 1.04166674613953,
+    "expected_velocity_m_s": 1
+  },
+  "source": {
+    "repository": "appsinacup/godot-rapier-physics",
+    "commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "paths": [
+      "src/bodies/rapier_body.rs",
+      "src/servers/rapier_physics_server_impl.rs",
+      "src/bodies/rapier_direct_body_state_impl.rs",
+      "src/rapier_wrapper/body.rs"
+    ]
+  },
+  "causal_chain": [
+    "mass_properties_changed calls apply_mass_properties(false) when custom COM and inertia are both set.",
+    "That branch does not set mass_properties_update_pending.",
+    "force_mass_update called before impulses only recomputes if the pending flag is set.",
+    "set_additional_mass_properties updates native mass only on recomputation or a later simulation step.",
+    "Public inverse_mass reads the updated wrapper cache and is not a native mass publication oracle."
+  ],
+  "correction": "Synchronous PhysicsServer reset, explicit reassertion of authored mass/COM/inertia, then zero central impulse to force pending native recomputation. Initial tree entry and every vessel mass/shape publication use this path.",
+  "regression": "Immediate same-tick native linear and angular velocity observations after occupied and departed impulses, followed by the existing elapsed-step response check. No test sleep or tolerance relaxation.",
+  "qualification": "Correction pending fresh hosted runtime results."
+}

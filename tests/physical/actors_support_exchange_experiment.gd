@@ -344,6 +344,104 @@ func _adversarial_handles() -> void:
 		body.queue_free()
 	await process_frame
 
+func _contact_free_exchange(actor_first: bool) -> void:
+	var origin := Vector3(600.0, 0.0, 0.0)
+	var a2: RigidBody2D
+	var a3: RigidBody3D
+	if actor_first:
+		a2 = _cargo2(origin + Vector3(0.0, 1.4, 0.0))
+		a3 = _cargo3(origin + Vector3(0.0, 1.4, 0.0))
+	var b2: RigidBody2D = _cargo2(origin)
+	var b3: RigidBody3D = _cargo3(origin)
+	if not actor_first:
+		a2 = _cargo2(origin + Vector3(0.0, 1.4, 0.0))
+		a3 = _cargo3(origin + Vector3(0.0, 1.4, 0.0))
+	a2.inertia = 30.4133333333333 * 64.0 * 64.0
+	a3.inertia = Vector3(29.56, 5.12, 29.56)
+	b2.mass = 1000.0
+	b3.mass = 1000.0
+	b2.inertia = b2.mass * 401.0 / 12.0 * 64.0 * 64.0
+	b3.inertia = Vector3(17.0, 416.0, 401.0) * b3.mass / 12.0
+	for body: Node in [a2, a3, b2, b3]:
+		body.set("collision_layer", 0)
+		body.set("collision_mask", 0)
+		body.set("can_sleep", false)
+	var drive = preload("res://tests/physical/actors_pair_force_driver.gd").new()
+	drive.actor_2d = a2
+	drive.actor_3d = a3
+	drive.support_2d = b2
+	drive.support_3d = b3
+	world.add_child(drive)
+	await _step(4)
+	var initial: Dictionary = _measure_pair(a2, b2, a3, b3, origin)
+	drive.enabled = true
+	await _step(120)
+	drive.enabled = false
+	var loaded: Dictionary = _measure_pair(a2, b2, a3, b3, origin)
+	await _step(6)
+	var flushed: Dictionary = _measure_pair(a2, b2, a3, b3, origin)
+	var label: String = "contact_free_actor_first" if actor_first else "contact_free_support_first"
+	_check(drive.applied_ticks > 0 and absf(drive.applied_seconds - float(drive.applied_ticks) / float(Engine.physics_ticks_per_second)) < 0.000001, label + " actual pair-force callback duration is measured")
+	_check(loaded.linear_momentum_kg_m_s[0] < 0.05 and loaded.linear_momentum_kg_m_s[1] < 0.05, label + " loaded linear momentum closes within 0.05 Ns")
+	_check(loaded.angular_momentum_kg_m2_s[0] < 0.05 and loaded.angular_momentum_kg_m2_s[1] < 0.05, label + " loaded torque closes within 0.05 kg m2/s")
+	_check(flushed.linear_momentum_kg_m_s[0] < 0.05 and flushed.linear_momentum_kg_m_s[1] < 0.05, label + " no-force linear momentum remains closed")
+	_check(flushed.angular_momentum_kg_m2_s[0] < 0.05 and flushed.angular_momentum_kg_m2_s[1] < 0.05, label + " no-force angular momentum remains closed")
+	var impulse_x: float = drive.force_n.x * drive.applied_seconds
+	_check(absf(Actor2.canonical(a2.linear_velocity).x - impulse_x / a2.mass) < 0.002 and absf(a3.linear_velocity.x - impulse_x / a3.mass) < 0.002, label + " both actors receive the measured force impulse")
+	_check(absf(Actor2.canonical(b2.linear_velocity).x + impulse_x / b2.mass) < 0.002 and absf(b3.linear_velocity.x + impulse_x / b3.mass) < 0.002, label + " both supports receive the opposite measured impulse")
+	metrics[label] = {"initial": initial, "loaded": loaded, "flushed": flushed, "applied_ticks": drive.applied_ticks,
+		"applied_seconds": drive.applied_seconds, "force_n": Actor3._array(drive.force_n), "own_torque_nm": Actor3._array(drive.torque_nm),
+		"contacts_enabled": false, "actor_callbacks_present": false}
+	for body: Node in [drive, a2, a3, b2, b3]:
+		body.queue_free()
+	await _step(3)
+
+func _rotation_state(body2: RigidBody2D, body3: RigidBody3D) -> Dictionary:
+	var angular2: float = -body2.angular_velocity * body2.inertia / (64.0 * 64.0)
+	var basis: Basis = body3.global_basis.orthonormalized()
+	var angular3: Vector3 = basis * (body3.inertia * (basis.transposed() * body3.angular_velocity))
+	var direct: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(body3.get_rid())
+	var server_angular := Vector3.ZERO
+	if direct != null:
+		server_angular = direct.inverse_inertia_tensor.inverse() * direct.angular_velocity
+	return {"angular_2d_kg_m2_s": angular2, "angular_3d_kg_m2_s": Actor3._array(angular3),
+		"angular_3d_vector": angular3, "kinetic_3d_j": 0.5 * body3.angular_velocity.dot(angular3),
+		"server_angular_3d_kg_m2_s": Actor3._array(server_angular), "server_available": direct != null}
+
+func _free_rotation_controls() -> void:
+	var rotor2: RigidBody2D = _cargo2(Vector3(700.0, 30.0, 0.0))
+	var rotor3: RigidBody3D = _cargo3(Vector3(700.0, 30.0, 0.0))
+	rotor2.inertia = 30.4133333333333 * 64.0 * 64.0
+	rotor3.inertia = Vector3(29.56, 5.12, 29.56)
+	for body: Node in [rotor2, rotor3]:
+		body.set("collision_layer", 0)
+		body.set("collision_mask", 0)
+		body.set("can_sleep", false)
+	await _step(3)
+	rotor2.angular_velocity = -0.7
+	rotor3.angular_velocity = Vector3(0.4, 0.7, 0.2)
+	await _step(1)
+	var first: Dictionary = _rotation_state(rotor2, rotor3)
+	var start: int = Engine.get_physics_frames()
+	await _step(600)
+	var last: Dictionary = _rotation_state(rotor2, rotor3)
+	var actual_ticks: int = Engine.get_physics_frames() - start
+	var drift2: float = absf(float(last.angular_2d_kg_m2_s) - float(first.angular_2d_kg_m2_s))
+	var drift3: float = Vector3(last.angular_3d_vector).distance_to(first.angular_3d_vector)
+	var energy_drift: float = absf(float(last.kinetic_3d_j) - float(first.kinetic_3d_j)) / maxf(float(first.kinetic_3d_j), 0.000001)
+	_check(actual_ticks >= 600, "free rotation samples at least 600 actual physics ticks")
+	_check(drift2 < 0.0001, "torque-free planar body preserves scalar angular momentum")
+	_check(drift3 < 0.05, "torque-free anisotropic volumetric body preserves world angular momentum")
+	_check(energy_drift < 0.005, "torque-free anisotropic kinetic energy changes by less than 0.5 percent")
+	first.erase("angular_3d_vector")
+	last.erase("angular_3d_vector")
+	metrics.free_rotation = {"initial": first, "final": last, "actual_ticks": actual_ticks,
+		"seconds": float(actual_ticks) / float(Engine.physics_ticks_per_second), "angular_momentum_drift_kg_m2_s": [drift2, drift3],
+		"kinetic_energy_relative_change": energy_drift, "contacts_enabled": false, "external_torques": false}
+	rotor2.queue_free()
+	rotor3.queue_free()
+	await _step(3)
+
 func _run() -> void:
 	var backend2: String = PhysicsServer2D.get_class()
 	var backend3: String = PhysicsServer3D.get_class()
@@ -353,6 +451,9 @@ func _run() -> void:
 	var before: int = get_node_count()
 	await _case(false)
 	await _case(true)
+	await _contact_free_exchange(false)
+	await _contact_free_exchange(true)
+	await _free_rotation_controls()
 	_check(get_node_count() == before, "both creation orders retire all bodies")
 	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors_support_exchange_experiment",
 		"checks": checks, "failures": failures, "retained_failures": retained_failures,
@@ -387,7 +488,32 @@ func _measure_pair(suit2: RigidBody2D, pad2: RigidBody2D, suit3: RigidBody3D, pa
 	for body: RigidBody3D in [suit3, pad3]:
 		var basis: Basis = body.global_basis.orthonormalized()
 		l3 += (body.global_position - origin).cross(body.linear_velocity * body.mass) + basis * (body.inertia * (basis.inverse() * body.angular_velocity))
-	return {"linear_momentum_kg_m_s": [p2.length(), p3.length()], "angular_momentum_kg_m2_s": [absf(l2), l3.length()]}
+	var raw_p2 := Vector3.ZERO
+	var raw_p3 := Vector3.ZERO
+	var raw_l2: float = 0.0
+	var raw_l3 := Vector3.ZERO
+	var raw_available: bool = true
+	for body: RigidBody2D in [suit2, pad2]:
+		var state: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+		if state == null or state.inverse_mass <= 0.0 or state.inverse_inertia <= 0.0:
+			raw_available = false
+			continue
+		var com: Vector3 = Actor2.canonical(state.transform.origin + state.center_of_mass)
+		var momentum: Vector3 = Actor2.canonical(state.linear_velocity) / state.inverse_mass
+		raw_p2 += momentum
+		raw_l2 += (com - origin).cross(momentum).z - state.angular_velocity / state.inverse_inertia / (64.0 * 64.0)
+	for body: RigidBody3D in [suit3, pad3]:
+		var state: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(body.get_rid())
+		if state == null or state.inverse_mass <= 0.0:
+			raw_available = false
+			continue
+		var com: Vector3 = state.transform.origin + state.center_of_mass
+		var momentum: Vector3 = state.linear_velocity / state.inverse_mass
+		raw_p3 += momentum
+		raw_l3 += (com - origin).cross(momentum) + state.inverse_inertia_tensor.inverse() * state.angular_velocity
+	return {"linear_momentum_kg_m_s": [p2.length(), p3.length()], "angular_momentum_kg_m2_s": [absf(l2), l3.length()],
+		"direct_server_available": raw_available, "direct_server_linear_momentum_kg_m_s": [raw_p2.length(), raw_p3.length()],
+		"direct_server_angular_momentum_kg_m2_s": [absf(raw_l2), raw_l3.length()]}
 
 func _case(actor_first: bool) -> void:
 	var origin := Vector3(500.0, 0.0, 0.0)
@@ -433,7 +559,12 @@ func _case(actor_first: bool) -> void:
 	_check(suit2.support_exchange_sample_count > 0 and suit3.support_exchange_sample_count > 0 and suit2.support_exchange_max_delay_ticks <= 1 and suit3.support_exchange_max_delay_ticks <= 1, order + " support publication delay at most one fixed tick")
 	metrics[order] = {"initial": initial, "loaded": loaded, "flushed": flushed, "actual_ticks": Engine.get_physics_frames() - started,
 		"support_exchange_samples": [suit2.support_exchange_sample_count, suit3.support_exchange_sample_count],
-		"max_publication_delay_ticks": [suit2.support_exchange_max_delay_ticks, suit3.support_exchange_max_delay_ticks]}
+		"max_publication_delay_ticks": [suit2.support_exchange_max_delay_ticks, suit3.support_exchange_max_delay_ticks],
+		"diagnostics": {"max_node_server_position_error_m": [suit2.support_exchange_node_lag_m, suit3.support_exchange_node_lag_m],
+			"max_declared_server_inertia_relative_error": [suit2.support_exchange_inertia_error, suit3.support_exchange_inertia_error],
+			"predicted_unclosed_angular_impulse_nms": [Actor2._array(suit2.support_exchange_unclosed_angular_impulse), Actor3._array(suit3.support_exchange_unclosed_angular_impulse)],
+			"missing_direct_states": [suit2.support_exchange_missing_direct_states, suit3.support_exchange_missing_direct_states],
+			"phase_trace_2d": suit2.support_exchange_phase_trace.duplicate(true), "phase_trace_3d": suit3.support_exchange_phase_trace.duplicate(true)}}
 	for body: Node in [suit2, suit3, pad2, pad3]:
 		body.queue_free()
 	await _step(3)
