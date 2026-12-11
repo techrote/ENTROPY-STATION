@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only analysis of already-published original native controls; no new application qualification",
+  "source_comparison": {
+    "only_native_source_differences": [
+      "src/dynamics/ccd/ccd_solver.rs",
+      "src/dynamics/ccd/sweeps.rs",
+      "src/pipeline/physics_pipeline/substep.rs"
+    ],
+    "feature_unions_equal": true,
+    "immutable_probe_equal": true
+  },
+  "controls": [
+    {
+      "build_receipt": {
+        "path": "state-joints-v2-stock120/momentum-build.json",
+        "sha256": "8e638e5b37d503a3ab7c465c3292fc39c7f6a5be66595a39f4631d4f7747118c"
+      },
+      "raw_trace": {
+        "path": "state-joints-v2-stock120/trajectories.jsonl.gz",
+        "sha256": "589bc6f65bb591d565a171518ade34f14b27f64aba50835af36450c313db0b56"
+      },
+      "executable_sha256": "c7ba20e1397d47e1df156fbe813e6195c335457f2388ea9734401c0c5a80c769",
+      "probe_source_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+      "mode": "state-joints-v2",
+      "ccd_mode": "stock",
+      "cases": [
+        {
+          "case": "utility_60hz_head_on",
+          "samples": 60,
+          "angular_limit_kg_m2_s": 0.001,
+          "phases": [
+            "synchronized native RigidBodySet after completed pipeline step (tick0 before motion)"
+          ],
+          "active_contact_tick_interval": [
+            2,
+            20
+          ],
+          "first_physical_H_failure_tick": 8,
+          "ccd_active_at_first_failure": [
+            false,
+            false
+          ],
+          "peak_native_pose_com_disagreement_m": 0.0,
+          "peak_pair_P_change_kg_m_s": 0.0,
+          "peak_physical_H_change_kg_m2_s": 0.0020245259359789203,
+          "peak_effective_H_change_kg_m2_s": 0.00219349223844163,
+          "peak_H_projection_disagreement_kg_m2_s": 0.000460417181346116,
+          "after_contact_physical_H_variation_kg_m2_s": 0.00021957104620595584
+        },
+        {
+          "case": "cutter_60hz_head_on",
+          "samples": 60,
+          "angular_limit_kg_m2_s": 0.001,
+          "phases": [
+            "synchronized native RigidBodySet after completed pipeline step (tick0 before motion)"
+          ],
+          "active_contact_tick_interval": [
+            2,
+            16
+          ],
+          "first_physical_H_failure_tick": 4,
+          "ccd_active_at_first_failure": [
+            false,
+            false
+          ],
+          "peak_native_pose_com_disagreement_m": 0.0,
+          "peak_pair_P_change_kg_m_s": 0.0,
+          "peak_physical_H_change_kg_m2_s": 0.00220297382088514,
+          "peak_effective_H_change_kg_m2_s": 0.0029583954190401584,
+          "peak_H_projection_disagreement_kg_m2_s": 0.0012742992629020458,
+          "after_contact_physical_H_variation_kg_m2_s": 0.0006505235623854006
+        },
+        {
+          "case": "cutter_240hz_head_on",
+          "samples": 240,
+          "angular_limit_kg_m2_s": 0.001,
+          "phases": [
+            "synchronized native RigidBodySet after completed pipeline step (tick0 before motion)"
+          ],
+          "active_contact_tick_interval": [
+            2,
+            35
+          ],
+          "first_physical_H_failure_tick": 5,
+          "ccd_active_at_first_failure": [
+            false,
+            false
+          ],
+          "peak_native_pose_com_disagreement_m": 0.0,
+          "peak_pair_P_change_kg_m_s": 0.0,
+          "peak_physical_H_change_kg_m2_s": 0.0023484556250011573,
+          "peak_effective_H_change_kg_m2_s": 0.002549425768003903,
+          "peak_H_projection_disagreement_kg_m2_s": 0.00073735818633839,
+          "after_contact_physical_H_variation_kg_m2_s": 0.0005417341367042248
+        }
+      ]
+    },
+    {
+      "build_receipt": {
+        "path": "state-joints-v2-original120/momentum-build.json",
+        "sha256": "8da69a76faaa075b653585a3ab4ea4933b3e6054fbd76ad1b8e9d683822c6775"
+      },
+      "raw_trace": {
+        "path": "state-joints-v2-original120/trajectories.jsonl.gz",
+        "sha256": "d7ef901c9e3529799a9069020da70b6c9e82c43260e1d72a80fa2b0f381272f7"
+      },
+      "executable_sha256": "c23a6ff162efba45bd44d864af231cae3e29ea4b9b7a3b2ae29c104ea35b192f",
+      "probe_source_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+      "mode": "state-joints-v2",
+      "ccd_mode": "prior",
+      "cases": [
+        {
+          "case": "utility_60hz_head_on",
+          "samples": 60,
+          "angular_limit_kg_m2_s": 0.001,
+          "phases": [
+            "synchronized native RigidBodySet after completed pipeline step (tick0 before motion)"
+          ],
+          "active_contact_tick_interval": [
+            1,
+            15
+          ],
+          "first_physical_H_failure_tick": null,
+          "ccd_active_at_first_failure": null,
+          "peak_native_pose_com_disagreement_m": 0.0,
+          "peak_pair_P_change_kg_m_s": 0.0,
+          "peak_physical_H_change_kg_m2_s": 5.90559095030585e-05,
+          "peak_effective_H_change_kg_m2_s": 0.0001220703125,
+          "peak_H_projection_disagreement_kg_m2_s": 9.694078426036867e-05,
+          "after_contact_physical_H_variation_kg_m2_s": 4.1721307496800364e-05
+        },
+        {
+          "case": "cutter_60hz_head_on",
+          "samples": 60,
+          "angular_limit_kg_m2_s": 0.001,
+          "phases": [
+            "synchronized native RigidBodySet after completed pipeline step (tick0 before motion)"
+          ],
+          "active_contact_tick_interval": [
+            1,
+            15
+          ],
+          "first_physical_H_failure_tick": null,
+          "ccd_active_at_first_failure": null,
+          "peak_native_pose_com_disagreement_m": 0.0,
+          "peak_pair_P_change_kg_m_s": 0.0,
+          "peak_physical_H_change_kg_m2_s": 0.00040013348677203885,
+          "peak_effective_H_change_kg_m2_s": 0.00070870709518116,
+          "peak_H_projection_disagreement_kg_m2_s": 0.000559352082196223,
+          "after_contact_physical_H_variation_kg_m2_s": 0.00034397604905110575
+        },
+        {
+          "case": "cutter_240hz_head_on",
+          "samples": 240,
+          "angular_limit_kg_m2_s": 0.001,
+          "phases": [
+            "synchronized native RigidBodySet after completed pipeline step (tick0 before motion)"
+          ],
+          "active_contact_tick_interval": [
+            1,
+            52
+          ],
+          "first_physical_H_failure_tick": null,
+          "ccd_active_at_first_failure": null,
+          "peak_native_pose_com_disagreement_m": 0.0,
+          "peak_pair_P_change_kg_m_s": 0.0,
+          "peak_physical_H_change_kg_m2_s": 0.0002573777484826678,
+          "peak_effective_H_change_kg_m2_s": 0.00048828125,
+          "peak_H_projection_disagreement_kg_m2_s": 0.0005313007224003741,
+          "after_contact_physical_H_variation_kg_m2_s": 0.00020309017676822805
+        }
+      ]
+    }
+  ],
+  "observations": [
+    "All compared samples are synchronized after a completed native pipeline step. Native COM and pose-reconstructed COM agree exactly in these three fixtures.",
+    "The stock-CCD physical H breaches begin during active contacts with both CCD-active flags false, after contact begins one public step later than in the prior-CCD control. Pair P changes remain exactly zero in these fixtures.",
+    "Both physical-inertia and native-effective-inertia H exceed the original bound in stock CCD. A native-effective accessor discrepancy alone cannot explain those failures.",
+    "Post-contact H projection varies. These unchanged logs do not expose private momentum caches or per-substep lever arms and therefore do not distinguish all accumulation error from output projection/rounding."
+  ],
+  "source_review": [
+    "Finite unconstrained dynamic contacts refresh both impulse arms from one common world point and the same gathered solver poses in the unchanged contact momentum patch.",
+    "State-v2 preserves separate per-body momentum coordinates; constraints and caps are folded from actual solver velocity increments. No pair-wide angular residual redistribution exists.",
+    "Pose, velocity, mass or COM invalidation reconstructs each body's retained state. CCD-specific truncation is not established as the cause by these traces; a changed contact history is established."
+  ],
+  "decision": "Retain all six unexpected stock checks as adverse. Qualify the final composed exact source with unchanged original populations; do not relax tolerances or normalize reported residuals."
+}

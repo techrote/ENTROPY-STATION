@@ -167,6 +167,11 @@ The original `stock`, `contacts`, `transport` and `coupled` byte sequences remai
 available and unchanged. CCD, Parry geometry and Godot API compatibility remain
 separately selected mechanisms.
 
+The later independently selectable translation/planar-state successor and its
+fresh actual-application support results are documented in
+[native-momentum-state-v2-005.md](native-momentum-state-v2-005.md). It preserves
+these v1 controls and does not erase this document's adverse results.
+
 The native build tool retains exact original/resolved locks, crate checksums,
 compiler profile, features, source hashes and executable identities. Research
 binaries are not installed into selected application dependencies. Full wrapper,
