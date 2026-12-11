@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVATION_ONLY_NATIVE_TRAJECTORIES_IDENTICAL",
+  "scope": "D032 causal diagnostic only; no corrective source selected",
+  "ci_run": 48835327565,
+  "artifact_id": 16553185692,
+  "base_local_original120_equals_CI_parsed_records": true,
+  "diagnostic_original_observations_identical": true,
+  "original_scenarios": 20,
+  "original_sample_count": 2640,
+  "expected_native_positive_checks": 114,
+  "gyro_disabled_negative_checks_retained": 2,
+  "case_summary": [
+    {
+      "case": "cutter_60hz_head_on",
+      "valid_cached_samples": 59,
+      "total_samples": 60,
+      "first_valid_tick": 1,
+      "private_final_pair_H": 0.00017993793743076016,
+      "private_peak_pair_H": 0.00018020638398472816,
+      "original_native_final_physical_H": 0.000305379270987033
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "valid_cached_samples": 119,
+      "total_samples": 120,
+      "first_valid_tick": 1,
+      "private_final_pair_H": 0.0002875774279520275,
+      "private_peak_pair_H": 0.0002875774279520275,
+      "original_native_final_physical_H": 0.0004400028670210258
+    },
+    {
+      "case": "utility_60hz_head_on",
+      "valid_cached_samples": 59,
+      "total_samples": 60,
+      "first_valid_tick": 1,
+      "private_final_pair_H": 2.737433606236171e-05,
+      "private_peak_pair_H": 2.737433606236171e-05,
+      "original_native_final_physical_H": 5.1186946507186804e-05
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "valid_cached_samples": 119,
+      "total_samples": 120,
+      "first_valid_tick": 1,
+      "private_final_pair_H": 4.671139222547692e-06,
+      "private_peak_pair_H": 4.671139222547692e-06,
+      "original_native_final_physical_H": 3.4632493566277844e-05
+    }
+  ],
+  "actual_application_comparison": [
+    {
+      "profile": "cutter-broadside-60",
+      "selected_samples": 7,
+      "native_tick_offset": 4,
+      "positions_velocities_spins_f32_bitwise_equal": true,
+      "maximum_published_quaternion_difference": 6.828569922256716e-08,
+      "actual_original_H_norm_from_stored_vector": 0.0012463731601966637
+    },
+    {
+      "profile": "cutter-broadside-120",
+      "selected_samples": 8,
+      "native_tick_offset": 4,
+      "positions_velocities_spins_f32_bitwise_equal": true,
+      "maximum_published_quaternion_difference": 6.14390612705885e-08,
+      "actual_original_H_norm_from_stored_vector": 0.0014711878409660584
+    }
+  ],
+  "original_CI_native_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+  "base_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+  "observed_raw_sha256": "babd921cb8ba43d8d13411ad405a6fbec984867985e0d0b383dabaf8c6103650",
+  "diagnostic_executable_sha256": "26eb1be16c82de1fa0412c831fad1ede210d39c135919325e17ba10617985957",
+  "important_limit": "Private retained state, native f64 oracles and actual Godot original readout are separate measures. Small private residual does not waive failed actual0.001 gates. Initial authored-velocity phase invalid caches are excluded explicitly; all later retained states are observed without mutation.",
+  "next": "Investigate native inertia/orientation publication consistency with general per-body mathematics; no scenario gates, tolerance changes or pair-wide residual repair."
+}

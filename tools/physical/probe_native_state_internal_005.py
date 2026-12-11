@@ -83,9 +83,10 @@ def main() -> int:
         native = work / "rapier3d/src/dynamics/rigid_body.rs"
         before = digest(native)
         text = native.read_text()
-        if text.count("impl RigidBody {\n") != 1:
+        anchor = "impl RigidBody {\n    fn new() -> Self {"
+        if text.count(anchor) != 1:
             raise ValueError("Native observation insertion point is not unique")
-        native.write_text(text.replace("impl RigidBody {\n", "impl RigidBody {\n" + GETTER, 1))
+        native.write_text(text.replace(anchor, "impl RigidBody {\n" + GETTER + "\n    fn new() -> Self {", 1))
         receipt["changes"].append({"path": native.relative_to(work).as_posix(), "before_sha256": before,
                                     "after_sha256": digest(native), "change": "Read-only public cache snapshot method only"})
         text = original_probe.read_text()
