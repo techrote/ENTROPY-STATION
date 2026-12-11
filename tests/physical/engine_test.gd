@@ -163,7 +163,10 @@ func _run() -> void:
 	check(resting3.get_contact_count() > 0, "3d_contact_reported")
 	check(absf(resting2.linear_velocity.y / PPM) < 0.1, "2d_resting_contact_stability")
 	check(absf(resting3.linear_velocity.y) < 0.1, "3d_resting_contact_stability")
-	# A 600 m/s body moves ten metres per tick towards a 4 cm wall.
+	# Requested 300 m/s stays below the stock normalized 400 m/s solver cap.
+	# The historical 600 m/s request was capped; it did not witness 600 m/s impact.
+	metrics["wall_ccd_requested_speed_m_s"] = 300.0
+	metrics["normalized_solver_speed_cap_m_s"] = ProjectSettings.get_setting("physics/rapier/solver/normalized_max_linear_velocity", 400.0)
 	var thin2 := wall2(Vector2(0, 30), Vector2(0.04, 4.0), 4)
 	var thin3 := wall3(Vector3(0, 30, 0), Vector3(0.04, 4.0, 4.0), 4)
 	var fast2 := body2(Vector2(-4, 30), 0.05, 4)
@@ -171,11 +174,11 @@ func _run() -> void:
 	fast2.continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
 	fast3.continuous_cd = true
 	await ticks(2)
-	fast2.linear_velocity = Vector2(600.0 * PPM, 0)
-	fast3.linear_velocity = Vector3(600.0, 0, 0)
+	fast2.linear_velocity = Vector2(300.0 * PPM, 0)
+	fast3.linear_velocity = Vector3(300.0, 0, 0)
 	await ticks(5)
-	check(fast2.position.x / PPM <= 0.02, "2d_ccd_600m_s_4cm_wall", fast2.position.x / PPM, "<=0.02m")
-	check(fast3.position.x <= 0.02, "3d_ccd_600m_s_4cm_wall", fast3.position.x, "<=0.02m")
+	check(fast2.position.x / PPM <= 0.02, "2d_ccd_requested_300m_s_4cm_wall", fast2.position.x / PPM, "<=0.02m")
+	check(fast3.position.x <= 0.02, "3d_ccd_requested_300m_s_4cm_wall", fast3.position.x, "<=0.02m")
 	var ray2 := PhysicsRayQueryParameters2D.create(Vector2(-2, 30) * PPM, Vector2(2, 30) * PPM, 4)
 	ray2.exclude = [fast2.get_rid()]
 	var ray3 := PhysicsRayQueryParameters3D.create(Vector3(-2, 30, 0), Vector3(2, 30, 0), 4)
