@@ -368,6 +368,7 @@ func _run() -> void:
 	finish(identity)
 
 func adversarial(generation: int) -> int:
+	await pose_publication_checks()
 	await transfer_admission_checks()
 	# Recovered hardening checks need a fresh run; they do not inherit the lost
 	# checkpoint's 181-check observation.
@@ -503,6 +504,72 @@ func adversarial(generation: int) -> int:
 	refusing.refuse_freeze = false
 	coordinator.retire_entity("test:freeze", 0)
 	return generation
+
+func pose_publication_checks() -> void:
+	var quarter_turn: float = PI * 0.5
+	check(coordinator.register_frame("test:turned3d",
+		Transform3D(Basis(Vector3.RIGHT, -quarter_turn), Vector3(20, 0, 0)))["accepted"]
+		and coordinator.register_frame("test:turned2d",
+		Transform3D(Basis(Vector3(0, 0, 1), -quarter_turn), Vector3(20, 0, 0)))["accepted"],
+		"pose_publication_frames_registered")
+	for destination in ["3d", "2d"]:
+		var source_domain: String = "2d" if destination == "3d" else "3d"
+		var value: Dictionary = record(source_domain)
+		value["entity_id"] = "test:pose_publish_" + destination
+		value["pose_m"]["quaternion_xyzw"] = [0.0, 0.0, 0.0, 1.0]
+		value["linear_velocity_m_s"] = [0.0, 0.0, 0.0]
+		value["angular_velocity_rad_s"] = [0.0, 0.0, 0.0]
+		factory_mode = "normal"
+		var source: Node = make2(value) if source_domain == "2d" else make3(value)
+		(host2 if source_domain == "2d" else host3).add_child(source)
+		check(coordinator.register_entity(value, source)["accepted"], destination + "_pose_fixture_registered")
+		var command: Dictionary = request(destination, 0)
+		command["entity_id"] = value["entity_id"]
+		command["target_sector_id"] = "test:turned" + destination
+		coordinator.request_transfer(command)
+		var completed: Array = await advance()
+		var committed: bool = completed.size() == 1 and completed[0]["status"] == "committed"
+		check(committed, destination + "_rotated_frame_real_transfer_before_impulse", completed)
+		if not committed:
+			coordinator.retire_entity(value["entity_id"], 0)
+			continue
+		var target: Node = coordinator.current_body(value["entity_id"])
+		var rid: RID = target.call("get_rid")
+		var impulse: Vector3 = Vector3(0, 4, 0)
+		var offset: Vector3 = Vector3(1, 0, 0)
+		if destination == "3d":
+			var native_pose: Transform3D = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_TRANSFORM)
+			var target_pose: Transform3D = target.get("transform")
+			check(native_pose.is_equal_approx(target_pose), "3d_final_pose_published_at_public_server_boundary")
+			var before_v: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
+			var before_w: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+			PhysicsServer3D.body_apply_impulse(rid, impulse, offset)
+			var after_v: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
+			var after_w: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+			var basis: Basis = target_pose.basis
+			var diagonal: Vector3 = target.get("inertia")
+			var local_impulse: Vector3 = basis.inverse() * offset.cross(impulse)
+			var expected_w: Vector3 = basis * Vector3(local_impulse.x / diagonal.x,
+				local_impulse.y / diagonal.y, local_impulse.z / diagonal.z)
+			check((after_v - before_v).distance_to(impulse / 4.0) < 0.0001,
+				"3d_same_tick_handoff_linear_impulse_response", U.array3(after_v - before_v), U.array3(impulse / 4.0))
+			check((after_w - before_w).distance_to(expected_w) < 0.0001,
+				"3d_same_tick_handoff_rotated_anisotropic_inertia_response",
+				U.array3(after_w - before_w), U.array3(expected_w))
+		else:
+			var native_pose: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+			var target_pose: Transform2D = target.get("transform")
+			check(native_pose.is_equal_approx(target_pose), "2d_final_pose_published_at_public_server_boundary")
+			var before_v: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			var before_w: float = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+			PhysicsServer2D.body_apply_impulse(rid, U.to_canvas(impulse), U.to_canvas(offset))
+			var after_v: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			var after_w: float = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+			check(U.from_canvas(after_v - before_v).distance_to(impulse / 4.0) < 0.0001,
+				"2d_same_tick_handoff_linear_impulse_response", U.array3(U.from_canvas(after_v - before_v)), U.array3(impulse / 4.0))
+			check(absf(-(after_w - before_w) - 2.0) < 0.0001,
+				"2d_same_tick_handoff_offset_impulse_response", -(after_w - before_w), 2.0)
+		check(coordinator.retire_entity(value["entity_id"], 1)["accepted"], destination + "_pose_fixture_retired")
 
 func transfer_admission_checks() -> void:
 	var value: Dictionary = record()

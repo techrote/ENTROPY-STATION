@@ -169,6 +169,11 @@ func apply_record(record: Dictionary) -> bool:
 			if minf(inertia.x, minf(inertia.y, inertia.z)) <= 0.0:
 				return false
 			body.set("inertia", inertia)
+	# Node transform setters may defer their server notification until the next
+	# tree flush. Publish the final canonical pose before ownership or a caller
+	# can issue a same-tick impulse. This does not reset or override COM policy.
+	if body.is_inside_tree():
+		body.call("force_update_transform")
 	return true
 
 func set_authority(enabled: bool) -> bool:
