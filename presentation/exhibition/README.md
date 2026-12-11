@@ -65,10 +65,32 @@ renderer source edits. Read the [art collection notes](../../content/architectur
 and [Blender foundry description](../../art_source/FOUNDRY-002.md) for its histories,
 visual grammar and reproduction details. The [Habitat/Vault refinement record](../../art_source/HABITAT-VAULT-REFINEMENT.md)
 preserves the selected broken pressure structure and asymmetric machinery cradle, their
-frozen base recipe, additive recipe and unchanged before/after Godot captures. The five
-selected packs and shared paintings occupy 82,092,990 source bytes, excluding import
+frozen base recipe, additive recipe and unchanged before/after Godot captures. The
+[Exterior refinement record](../../art_source/APPROACH-REFINEMENT.md) preserves the
+selected fractured docking structure and its matched comparison. The five selected packs
+and shared paintings occupy 80,057,721 source bytes, excluding import
 metadata and review evidence. Review captures are retained but excluded from native
 resource import; they are not runtime texture dependencies.
+
+## Live survey craft
+
+The exterior includes **SILT-9**, an original, compact survey/salvage tug with a
+weathered hull, repair straps, coupling jaws, a work lamp and two separate exhaust
+mounts. It is real geometry in the same depth buffer as the baked foreground.
+Its autonomous exhibition path is explicitly a visual fixture. Space pauses that
+fixture along with the astronaut preview.
+
+The Effects control disables the tug's exhaust, illumination and luminous cores
+while retaining its hull. Non-Lit inspection temporarily hides the entire craft;
+returning to Lit restores the requested effects and quality. Leaving the exterior
+retires its model, materials, pose presenter and exhaust regions. Its resource
+statistics appear separately from environmental effects in the laboratory and
+benchmark receipts.
+
+[Survey-tug integration notes](SURVEY_TUG.md) document the original model, completed
+hull-pose contract, two bounded actuator bindings, replay fences and exact component
+evidence. This is a compact presentation exemplar, not a physical vessel simulation
+or a finished hero asset.
 
 ## What the compositor does
 
@@ -115,7 +137,9 @@ display white. These are composited, filtered maps, not a raw texel inspector.
 An environment manifest can be opened from the project without changing renderer code.
 Invalid metadata or resources retain the current valid scene and produce an error
 receipt. The editor's **Entropy Orbital Foundry** plugin offers a separate authoring
-preview with one shared viewport.
+preview with one shared viewport. Its actual map selector uses a reversible neutral
+display for data, restores the ordinary Filmic look for Lit, and retains selected
+map and response controls through reload or validation rejection.
 
 | Profile | Intended scaling |
 |---|---|
@@ -211,6 +235,12 @@ the fixture source. Later records retain entity, sector, generation, tick and se
 fences. Missing updates hold the latest completed pose; presentation never predicts
 authoritative motion. A scene transition deliberately restores the labelled fixture
 until an integration owner binds the next sector.
+
+For the exterior craft, explicitly bind the sector, vessel and two actual actuator
+IDs with `configure_survey_tug_source(sector_id, expected_entity, thruster_ids)`, then
+submit completed hull-basis samples with `submit_survey_tug_snapshot(record, tick, sequence)`.
+A rejected or stale packet does not take control from the fixture. Accepted input
+interpolates to a completed pose and then holds it; it does not extrapolate motion.
 
 The [spatial FX interface](../fx/README.md) accepts thruster, breach, electrical, machinery,
 atmosphere and structural events. Source IDs and finite bounded parameters are validated.

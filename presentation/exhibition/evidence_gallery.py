@@ -85,7 +85,7 @@ def main():
     analysis = read_json(root / "analysis/analysis.json")
     exhibition = read_json(root / "exhibition/exhibition-render.json")
     captions = {item["file"]: item for item in exhibition.get("images", [])}
-    paths = sorted(path for group in ("exhibition", "compositor", "fx", "donor", "motion", "inspection", "benchmark", "art-comparison")
+    paths = sorted(path for group in ("exhibition", "compositor", "fx", "donor", "motion", "inspection", "tug", "tug-integration", "authoring", "benchmark", "art-comparison")
                    for path in (root / group).glob("*.png"))
     if not paths:
         raise RuntimeError("No actual rendered PNGs exist; refusing an empty evidence gallery")
@@ -111,6 +111,9 @@ def main():
     source = qualification.get("source_commit", "unrecorded")
     tree = qualification.get("source_tree", "unrecorded")
     comparisons = [
+        ("art-comparison/exterior-before.png", "art-comparison/exterior-selected.png",
+         "Exterior art refinement", "Prior repeated docking posts", "Selected fractured structure",
+         "Matched camera, actor and light with effects disabled. The unchanged painted orbital vista is framed by sparse independently rendered docking structures."),
         ("art-comparison/habitat-before.png", "art-comparison/habitat-selected.png",
          "Habitat art refinement", "Prior full-HD art", "Selected refinement",
          "Unchanged painted vista; deliberately revised Blender geometry and lighting. Live particle phases are not locked."),
@@ -159,6 +162,9 @@ def main():
                          ("donor", "Independent donor and preserved adverse results"),
                          ("motion", "Fractional camera motion and actor coverage"),
                          ("inspection", "Neutral data inspection and preserved adverse control"),
+                         ("tug", "Original survey tug and completed-pose integration"),
+                         ("tug-integration", "Survey tug inside the shipped exhibition"),
+                         ("authoring", "Actual authoring preview and editor controls"),
                          ("art-comparison", "Preserved art alternatives"),
                          ("benchmark", "Sustained benchmark captures")):
         subset = [item for item in images if item["file"].startswith(group + "/") and item not in selected]

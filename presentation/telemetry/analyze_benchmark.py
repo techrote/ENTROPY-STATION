@@ -467,6 +467,7 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
         "observation": {key: index.get(key) for key in (
             "status", "cancelled", "errors", "requested_dwell_s", "single_initial_warmup_s",
             "warmup_observation", "boundary_observations", "archive_phase_totals", "render_timestamp_alignment",
+            "streamer_shutdown_observation",
             "capture_wall_duration_s", "actual_readback_size", "logical_viewport_size",
             "requested_readback_size", "readback_performed", "requested_rendering_method",
             "frame_cap", "vsync_mode", "transition_drained", "duration_semantics")},

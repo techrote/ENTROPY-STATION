@@ -49,6 +49,29 @@ rerun its ImageGen edits or claim that those newer images passed the game render
 The existing optional three-PNG study has separate actual game-side rendered
 qualification.
 
+## Later donor experiments reviewed at the final intake
+
+A further read-only comparison through
+[`59704a57b7d55f700c7d9c201c3c8da0c461d7fe`](https://github.com/techrote/entsta-maps/commit/59704a57b7d55f700c7d9c201c3c8da0c461d7fe)
+found three new commits: the Thaw Register concept, its separated lift capsule,
+and the Gyre aperture eclipse study. The parent inspected the actual lift and
+eclipse comparison JPEGs in addition to the source notes. No donor files or
+branches were modified.
+
+| Candidate | Observed presentation and declared source limits | Intake decision |
+|---|---|---|
+| Thaw Register lift | The fixed-coordinate two-pose comparison makes the orange cabin legible against the ice and rails. Source, overlay and backing are all 1024×1536. The donor reports true partial alpha but no fully opaque pixels, a faint halo, changed mounting ears, backing redraw outside the capsule and baked steam/light that does not follow it. | Useful movable-layer authoring study. Keep outside the selected runtime catalogue until localized backing repair, alpha policy, rail-face occlusion and continuous travel/landing access are authored and reviewed. Two offline poses do not qualify a playable lift. |
+| Gyre eclipse aperture | The masked view preserves the wheel scene and gives the small aperture a dark planet limb. The source notes explicitly distinguish the raw ImageGen redraw from its localized RGB comparison. The mask is a fixed-view composition footprint, not a calibrated depth silhouette. | Useful far-scenery variation. Keep outside the runtime catalogue until an overscanned far layer and independent rim occluder support actual camera motion. No normal or metric-depth data is inferred. |
+
+Sources:
+[Thaw Register concept](https://github.com/techrote/entsta-maps/blob/59704a57b7d55f700c7d9c201c3c8da0c461d7fe/batches/ongoing-concepts/2026-12-11T0200Z-thaw-register/README.md);
+[lift source notes and actual comparison](https://github.com/techrote/entsta-maps/blob/59704a57b7d55f700c7d9c201c3c8da0c461d7fe/experiments/layer-separation/2026-12-11T0220Z-thaw-register-lift/README.md);
+[eclipse source notes and actual comparison](https://github.com/techrote/entsta-maps/blob/59704a57b7d55f700c7d9c201c3c8da0c461d7fe/experiments/layer-variations/2026-12-11T0240Z-gyre-eclipse/README.md).
+
+This review does not independently recompute the donor's pixel metrics or claim
+game-side rendering of those later experiments. The pinned Fossil Exchange study
+remains the actual independently supplied runtime integration example.
+
 ## Contract for subsequent packs
 
 An additional pack can be introduced through a v2 manifest and the authoring

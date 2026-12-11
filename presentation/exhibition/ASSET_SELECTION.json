@@ -10,8 +10,8 @@
   ],
   "samples": 32,
   "denoising": true,
-  "indexed_pack_bytes": 69763905,
-  "selection": "Original full-HD collection with independently reviewed Habitat/Vault refinement, selected for exact cumulative native/rendered qualification. Hardware acceptance remains separate.",
+  "indexed_pack_bytes": 67728636,
+  "selection": "Original full-HD collection with independently reviewed Habitat/Vault and exterior refinements; exact source, before/after evidence and superseded packs retained. Final cumulative qualification binds this selection; hardware acceptance remains separate.",
   "environment_count": 5,
   "layers_per_environment": 5,
   "hardware_acceptance": "PENDING_OWNER_HARDWARE",
@@ -60,23 +60,27 @@
     },
     {
       "id": "orbital_approach",
-      "art_source_commit": "0cf920767e069a24bf7db906e2914214dbf31766",
-      "pack_tree": "d9048582260036e4ba69a05cba3efef9662bce90",
-      "evidence_tree": "48012e19e1592216ece2072c85654ae9599bc1be",
-      "source_run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014961",
-      "indexed_bytes": 13200361,
-      "manifest_blob": "7987c3ceeb2271187e0e0be224584aa5d42b0d3a",
-      "evidence_path": "art_source/evidence/foundry-48685014961/orbital_approach"
+      "art_source_commit": "b8248b26d8aedca0d6ef383037e4124ca4be5306",
+      "pack_tree": "eca045bd695c965b425ec247cbc74977ce17eafa",
+      "evidence_tree": "51c324f602c82aa751c3a1bbd2691badccd04cd0",
+      "source_run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48698480829",
+      "indexed_bytes": 11165092,
+      "manifest_blob": "36e399ba7471ce7d24b888a236dbab2e013efc66",
+      "evidence_path": "art_source/evidence/approach-48698480829"
     }
   ],
   "independent_report": "res://art_source/evidence/selected_collection.json",
-  "combined_art_bytes_excluding_import_metadata_and_evidence": 82092990,
+  "combined_art_bytes_excluding_import_metadata_and_evidence": 80057721,
   "recipes": [
     {
       "path": "art_source/build_orbitals.py",
       "revision": "ES-FOUNDRY-002.3",
       "sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
-      "frozen_source_commit": "bb5c5f6c333699015a2ab8d150c62fc48eb3079a"
+      "frozen_source_commit": "bb5c5f6c333699015a2ab8d150c62fc48eb3079a",
+      "selected_environments": [
+        "ossuary_conduit",
+        "salvage_hangar"
+      ]
     },
     {
       "path": "art_source/refine_habitat_vault.py",
@@ -90,6 +94,17 @@
       ],
       "metadata_postprocess": "art_source/finalize_refinement_selection.py",
       "metadata_revision": "ES-HV-METADATA-1"
+    },
+    {
+      "path": "art_source/refine_orbital_approach.py",
+      "revision": "ES-FOUNDRY-002.5-APPROACH1",
+      "sha256": "0b9c8df6ee4748be72d3578865fd642fdc2cfef3d2dacd745861036706480ff7",
+      "source_commit": "88050f1a467768d04a7b7db55324e7ac41ff3630",
+      "base_recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+      "selected_environments": [
+        "orbital_approach"
+      ],
+      "candidate_count": 1
     }
   ],
   "superseded_pack_selection": [
@@ -112,6 +127,16 @@
       "indexed_bytes": 18181730,
       "manifest_blob": "e65b5790ef3c2438cf6e24045f285bec79f4ca04",
       "evidence_path": "art_source/evidence/foundry-48686497702/biomechanical_vault"
+    },
+    {
+      "id": "orbital_approach",
+      "art_source_commit": "0cf920767e069a24bf7db906e2914214dbf31766",
+      "pack_tree": "d9048582260036e4ba69a05cba3efef9662bce90",
+      "evidence_tree": "48012e19e1592216ece2072c85654ae9599bc1be",
+      "source_run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014961",
+      "indexed_bytes": 13200361,
+      "manifest_blob": "7987c3ceeb2271187e0e0be224584aa5d42b0d3a",
+      "evidence_path": "art_source/evidence/foundry-48685014961/orbital_approach"
     }
   ]
 }

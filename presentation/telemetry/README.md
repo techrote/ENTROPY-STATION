@@ -222,3 +222,21 @@ wall interval. Boundary phases reduce contamination without proving exact
 alignment. The analyzer retains all values and computes separate exact
 populations for every phase. Inspect the whole trace and boundary populations
 when assessing long observations; compare `sustained_motion` deliberately.
+
+## Streamer reference observations
+
+Each scenario receipt includes copied `streamer_before` and `streamer_after`
+status records. They expose the active/requested ticket, queued replacement,
+in-flight and high-water request counts, prepared texture references and their
+logical RGBA8 size estimate. The runner also retains status before and after the
+shutdown transition drain. These sparse observations do not allocate per frame
+and contain no texture or node references.
+
+An idle streamer should have no active ticket, no queued request, no in-flight
+requests, no prepared textures and zero prepared bytes. The focused orchestration
+gate checks those invariants after ordinary, swept and cancelled handoffs. These
+are controller reference observations before the stage is destroyed. GPU memory
+residency, driver cache retirement and final node destruction require separate
+evidence; a stable or rising rendering-memory counter alone proves neither a
+leak nor residency reclamation. The whole-campaign analyzer retains these records
+with each scenario and in `observation.streamer_shutdown_observation`.

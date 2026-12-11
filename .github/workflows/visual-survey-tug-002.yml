@@ -1,0 +1,87 @@
+name: ES-VISUAL-002 original survey tug qualification
+on:
+  push:
+    branches: [work/visual-survey-tug-002]
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-survey-tug-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  survey-tug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ES_TUG_RENDER: ${{ !contains(github.event.head_commit.message, '[alias-only]') }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Acquire pinned shared engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Prepare explicit software Vulkan
+        if: hashFiles('tests/visual/fx_tug_render_probe.gd') != '' && !contains(github.event.head_commit.message, '[alias-only]')
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers
+          python - <<'PY'
+          import glob, os
+          paths=glob.glob("/usr/share/vulkan/icd.d/*lvp*.json")
+          if len(paths)!=1: raise RuntimeError("Expected one explicit lavapipe driver")
+          with open(os.environ["GITHUB_ENV"],"a") as out:
+              out.write("VK_ICD_FILENAMES="+paths[0]+"\n")
+              out.write("LIBGL_ALWAYS_SOFTWARE=1\nLP_NUM_THREADS=4\n")
+          PY
+      - name: Qualify bounded lifecycle and actual candidate when present
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0,"presentation/exhibition")
+          from run_checks import run
+          from source_identity import snapshot_source
+          root=pathlib.Path.cwd()
+          out=root/"out/survey-tug-evidence"
+          out.mkdir(parents=True,exist_ok=True)
+          engine=os.environ["ES_GODOT"]
+          before=snapshot_source(root)
+          tests=[]
+          headless=[engine,"--headless","--audio-driver","Dummy","--path",str(root)]
+          tests.append(run(headless+["--editor","--import"],"native-import",out,360))
+          tests.append(run(headless+["--script","res://tests/visual/fx_tug_smoke.gd","--","--output="+str(out/"functional")],"tug-lifecycle",out,180))
+          if (root/"tests/visual/fx_tug_render_probe.gd").exists() and os.environ.get("ES_TUG_RENDER","true") == "true":
+              command=["xvfb-run","-a","-s","-screen 0 1920x1080x24",engine,"--audio-driver","Dummy","--path",str(root),
+                  "--rendering-method","forward_plus","--rendering-driver","vulkan","--resolution","1920x1080",
+                  "--script","res://tests/visual/fx_tug_render_probe.gd","--","--output="+str(out/"rendered")]
+              tests.append(run(command,"tug-rendered-candidate",out,480))
+          after=snapshot_source(root)
+          tests.append({"name":"source-identity","passed":before["canonical_source_clean"] and after["canonical_source_clean"] and before["canonical_inventory_sha256"]==after["canonical_inventory_sha256"]})
+          receipt={"schema_version":1,"status":"PASS" if all(t["passed"] for t in tests) else "FAIL",
+              "source_commit":before["source_commit"],"source_tree":before["source_tree"],"tests":tests,
+              "source_verification_start":before,"source_verification_end":after,
+              "selected_exterior_source":"b8248b26d8aedca0d6ef383037e4124ca4be5306",
+              "selected_exterior_tree":"eca045bd695c965b425ec247cbc74977ce17eafa",
+              "scope":"Original presentation geometry and contract fixture; rendered evidence is explicit software Vulkan.",
+              "physical_simulation_integration":False,"hardware_performance_acceptance":"NOT_CLAIMED"}
+          (out/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"status":receipt["status"],"source_commit":receipt["source_commit"]}))
+          raise SystemExit(0 if receipt["status"]=="PASS" else 1)
+          PY
+      - name: Preserve candidate and adverse evidence
+        if: always()
+        run: |
+          if [ -d out/survey-tug-evidence ]; then
+            mkdir -p presentation/exhibition/evidence/tug-${{ github.run_id }}
+            cp -a out/survey-tug-evidence/. presentation/exhibition/evidence/tug-${{ github.run_id }}/
+            git config user.name "Entropy Visual Qualification"
+            git config user.email "261801702+techrote@users.noreply.github.com"
+            git add -f presentation/exhibition/evidence/tug-${{ github.run_id }}
+            git commit -m "Survey tug candidate evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-survey-tug-evidence-002-${{ github.run_id }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-survey-tug-${{ github.sha }}
+          path: out/survey-tug-evidence/
+          retention-days: 30
+          if-no-files-found: error

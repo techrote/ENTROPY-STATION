@@ -51,7 +51,7 @@ def main():
              "tests/visual/compositor-streaming.gd","tests/visual/compositor-snapshots.gd",
              "tests/visual/compositor-inspection-smoke.gd",
              "tests/visual/foundry_import_smoke.gd",
-             "tests/visual/fx_smoke.gd","tests/visual/exhibition_smoke.gd"]
+             "tests/visual/fx_smoke.gd","tests/visual/fx_tug_smoke.gd","tests/visual/exhibition_smoke.gd"]
     for script in scripts:
         receipt["tests"].append(run(headless+["--script",script],Path(script).stem,out,240))
     receipt["tests"].append(run([sys.executable,"tests/visual/source_identity_test.py"],"source-content-gate",out))
@@ -76,6 +76,7 @@ def main():
         base=[args.godot,"--audio-driver","Dummy","--path",str(ROOT),"--rendering-method","forward_plus","--rendering-driver","vulkan","--resolution","1920x1080"]
         rendered=[("compositor-render",base+["--script","tests/visual/compositor-render.gd"]),
                   ("fx-render",base+["--script","tests/visual/fx_render_probe.gd","--","--output="+str(out/"fx")]),
+                  ("tug-render",base+["--script","tests/visual/fx_tug_render_probe.gd","--","--output="+str(out/"tug")]),
                   ("exhibition-render",base+["--script","tests/visual/exhibition_render_suite.gd","--","--output="+str(out/"exhibition")]),
                   ("exhibition-benchmark",base+["--disable-vsync","--script","presentation/telemetry/exhibition_benchmark.gd",
                    "--","--seconds=30","--warmup=3","--quality=balanced","--output="+str(out/"benchmark")])]
@@ -94,6 +95,12 @@ def main():
         inspection_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"inspection")
         receipt["tests"].append(run(base+["--script","tests/visual/compositor-inspection-render.gd"],
                                    "compositor-inspection-render",out,240,inspection_env))
+        authoring_env=render_env.copy()
+        authoring_env["ES_FOUNDRY_EVIDENCE_DIR"]=str(out/"authoring")
+        authoring_base=base.copy()
+        authoring_base[authoring_base.index("--resolution")+1]="720x1080"
+        receipt["tests"].append(run(authoring_base+["--script","tests/visual/foundry_dock_render.gd"],
+                                   "foundry-dock-render",out,240,authoring_env))
     receipt["source_verification_end"]=snapshot_source(ROOT)
     verified=receipt["source_verification_end"]
     receipt["source_commit_end"]=verified["source_commit"]
