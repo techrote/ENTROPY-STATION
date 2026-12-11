@@ -206,7 +206,13 @@
     "actual_checkout": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
     "receipt": "evidence/scoped-wrapper-003/director-pair-review.json",
     "global_physics_qualified": false,
-    "product_guide": "delegated-completion-002-products.md"
+    "product_guide": "delegated-completion-002-products.md",
+    "later_diagnostics": {
+      "motion_progress72_504": "D063_PENDING_DIAGNOSTIC_BACKFILL",
+      "query_contract54_216": "D063_PENDING_DIAGNOSTIC_BACKFILL",
+      "distinct_measured_phase_population": "Original216scenarios/1080checks PASS",
+      "qualification_transfer": false
+    }
   },
   "selectable_source_configurations": [
     {
@@ -322,6 +328,20 @@
       "verification": "Each remote part Gitblob equals local bytes; immutable source archive and final manifest verified. No full remote re-download claimed.",
       "limit": "52 compiled executable members retain hashes/index and original Actions locations; their bytes are not in this source/scientific archive.",
       "preservation": "Pointer only; no duplicate bulk archive in assigned PR"
+    },
+    {
+      "commit": "047031bd393d35cbb73946b0ce4d43bc3c8b072e",
+      "manifest": "docs/physics/evidence/collision-completion-002/ci-completion011012-raw-archive.json",
+      "archive_bytes": 20478192,
+      "sha256": "d5eb8151a8b528347e27d3609023bc0327d083baf4223a0bd5a56f2bce3f0a15",
+      "parts": 11,
+      "original_artifact_paths": 482,
+      "unique_content_hashes": 179,
+      "input_artifacts": 5,
+      "compiled_executable_members_not_in_archive": 27,
+      "verification": "Archive source hash, every remote part Git identity and final manifest verified",
+      "limit": "Compiled executable entries are indexed/hashed; their bytes remain only in original Actions artifacts",
+      "preservation": "Independent evidence branch; pointer only on assigned PR"
     }
   ],
   "post_selection_research": {
@@ -329,7 +349,7 @@
     "A": "D057_REJECTED",
     "B_and_AB": "D058_REJECTED",
     "C": {
-      "status": "D061_D062_SCIENTIFIC_ADJUDICATION_CLOSED_BOTH_REJECTED",
+      "status": "CLOSED_D061_D062_REJECTED_FULL_SCIENCE_AND_COST_PUBLISHED",
       "source": "f5c98f33856c180514333be5ce82432f26acb001",
       "run": 48876415279,
       "routes": [
@@ -349,8 +369,24 @@
         "selected_complete_stall_ticks": 239,
         "native990_failures": 12,
         "common_frame960_failures": 28,
-        "cost_status": "PENDING_FULL_AUTHENTICATION",
-        "wrapper_authorized": false
+        "cost_status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "wrapper_authorized": false,
+        "matched_cost": {
+          "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+          "final_artifact": {
+            "artifact_id": 16571685145,
+            "bytes": 25682498,
+            "sha256": "87af2aff91b609bc22e49a64ff187c29305aac0d3ff72dd731c5e35ebdc9f3cb"
+          },
+          "science_members_identical": 121,
+          "medians_s": {
+            "baseline": 1.5319872090000217,
+            "candidate": 68.24998795799999
+          },
+          "candidate_to_baseline_median_ratio": 44.54997245215186,
+          "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+          "receipt": "A+B+C-matched-native-cost.json"
+        }
       },
       "BC": {
         "artifact": 16570921834,
@@ -364,8 +400,24 @@
         "common_frame960_failures": 29,
         "query_contract_failures": 6,
         "query_contract_checks": 216,
-        "cost_status": "PENDING_FULL_AUTHENTICATION",
-        "wrapper_authorized": false
+        "cost_status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "wrapper_authorized": false,
+        "matched_cost": {
+          "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+          "final_artifact": {
+            "artifact_id": 16570937029,
+            "bytes": 25599469,
+            "sha256": "e4bb265feb033dfb888fe25c786818baa24fe1d4d7646089f24e6c989936be8c"
+          },
+          "science_members_identical": 111,
+          "medians_s": {
+            "baseline": 2.6863030225000557,
+            "candidate": 91.35352288850004
+          },
+          "candidate_to_baseline_median_ratio": 34.00715486054148,
+          "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+          "receipt": "B+C-matched-native-cost.json"
+        }
       },
       "independent_native_review": {
         "source": "416fba03ceef87c1f708539928b0ed3701bfe2de",
@@ -381,10 +433,27 @@
         "query_checks_each": 216,
         "progress_failures_each": 50,
         "progress_checks_each": 504,
-        "cost_limit": "Final matched cost receipt pending; physical rejection already established independently"
+        "cost_limit": "Completed matched native fixture timing is published in8d5506ac; same-worker D047 comparisons only, not app/frame time or inter-variant ranking."
+      },
+      "final_collision_receipt": {
+        "source": "8d5506acd6401c696861c7f249c002edf8af2792",
+        "path": "docs/physics/evidence/collision-completion-002/ci-geometry-axis-012/director-receipt.json"
       }
     },
     "receipt_guide": "delegated-completion-002-recovery.json",
-    "new_wrapper_authorized": false
+    "new_wrapper_authorized": false,
+    "D063": {
+      "status": "AUTHORISED_DIAGNOSTIC_BACKFILL_ONLY",
+      "source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+      "populations": [
+        "added72case/504check motion progress",
+        "added54case/216check query contract"
+      ],
+      "method": "Reuse authenticated D047 native sources/existing control; compile only missing standalone probes if necessary",
+      "wrapper_rebuild": false,
+      "physical_change": false,
+      "broad_rerun": false,
+      "D055_scope_unchanged": true
+    }
   }
 }

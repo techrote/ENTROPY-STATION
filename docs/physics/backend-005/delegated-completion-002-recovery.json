@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
-  "recorded_utc": "2026-12-11 21:25:34 UTC",
+  "recorded_utc": "2026-12-11 21:35:13 UTC",
   "repository": "techrote/ENTROPY-STATION",
   "pr": {
     "number": 4,
@@ -70,7 +70,8 @@
     "geometry_axis_C_native_source": "f5c98f33856c180514333be5ce82432f26acb001",
     "geometry_axis_C_static_peer": "c27041544fbe91c6293f5de5d58d74c25f4ccde6",
     "rejected_collision_composition_7b": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
-    "geometry_axis_C_native_peer": "416fba03ceef87c1f708539928b0ed3701bfe2de"
+    "geometry_axis_C_native_peer": "416fba03ceef87c1f708539928b0ed3701bfe2de",
+    "geometry_axis_C_collision_final": "8d5506acd6401c696861c7f249c002edf8af2792"
   },
   "rejected": [
     "first adaptive gap: tumble regression",
@@ -91,10 +92,10 @@
     "D062 B+C f5c98f33:50/504 progress failures/max240stall;13/990,29/960,6/216query adverse; same72progress raw asABC"
   ],
   "active_next": [
-    "D055 is the sole selected and delivered comparable pair; global HOLD unchanged",
-    "D057 A, D058 B/AB and D061/D062 ABC/BC scientific adjudications are closed as rejected",
-    "No further physical variant, wrapper build or integration authorized",
-    "Retain any completing matched-cost output and final raw archive as evidence only; final source/product/PR handoff ready"
+    "D055 remains sole selected delivered pair; D057/58/61/62 rejected experiments are fully closed",
+    "D063 bounded D047504/216 baseline diagnostics pending; hold final stable pointer for measured receipt",
+    "No wrapper build, physical change, new variant or broad campaign authorised",
+    "All004–012 raw science/source/cost archives durable on separate branches; executable-byte limits explicit"
   ],
   "records": {
     "ledger": "delegated-completion-002-decisions.md",
@@ -160,7 +161,21 @@
     },
     "global_acceptance": false,
     "gui_acceptance": "NOT_RUN",
-    "owner_acceptance": "NOT_RUN"
+    "owner_acceptance": "NOT_RUN",
+    "later_diagnostic_coverage": {
+      "motion_progress72_504": "D063_PENDING_DIAGNOSTIC_BACKFILL",
+      "query_contract54_216": "D063_PENDING_DIAGNOSTIC_BACKFILL",
+      "distinct_measured_phase_population": "Original216scenarios/1080checks PASS",
+      "qualification_transfer": false
+    },
+    "separate_spin_donor_lifecycle_limit": {
+      "source": "9c02ad765a877760a52e705b23ef03678afd91fc",
+      "scope": "D021 versus D021+spin donor native preservation comparison; not a new D047 application qualification",
+      "checks": 42,
+      "pass": 41,
+      "unchanged_fail": 1,
+      "adverse": "Point-impulse effective angular momentum0.001330725 exceeds unchanged0.001 bound"
+    }
   },
   "collision_raw_archive": {
     "commit": "e3c38c1c164b568df4b785d38e37a4eafa0591c8",
@@ -210,7 +225,7 @@
     }
   },
   "geometry_axis_D060": {
-    "status": "D061_D062_SCIENTIFIC_ADJUDICATION_CLOSED_BOTH_REJECTED",
+    "status": "CLOSED_D061_D062_REJECTED_FULL_SCIENCE_AND_COST_PUBLISHED",
     "source": "f5c98f33856c180514333be5ce82432f26acb001",
     "run": 48876415279,
     "routes": [
@@ -230,8 +245,24 @@
       "selected_complete_stall_ticks": 239,
       "native990_failures": 12,
       "common_frame960_failures": 28,
-      "cost_status": "PENDING_FULL_AUTHENTICATION",
-      "wrapper_authorized": false
+      "cost_status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+      "wrapper_authorized": false,
+      "matched_cost": {
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "final_artifact": {
+          "artifact_id": 16571685145,
+          "bytes": 25682498,
+          "sha256": "87af2aff91b609bc22e49a64ff187c29305aac0d3ff72dd731c5e35ebdc9f3cb"
+        },
+        "science_members_identical": 121,
+        "medians_s": {
+          "baseline": 1.5319872090000217,
+          "candidate": 68.24998795799999
+        },
+        "candidate_to_baseline_median_ratio": 44.54997245215186,
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "receipt": "A+B+C-matched-native-cost.json"
+      }
     },
     "BC": {
       "artifact": 16570921834,
@@ -245,8 +276,24 @@
       "common_frame960_failures": 29,
       "query_contract_failures": 6,
       "query_contract_checks": 216,
-      "cost_status": "PENDING_FULL_AUTHENTICATION",
-      "wrapper_authorized": false
+      "cost_status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+      "wrapper_authorized": false,
+      "matched_cost": {
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "final_artifact": {
+          "artifact_id": 16570937029,
+          "bytes": 25599469,
+          "sha256": "e4bb265feb033dfb888fe25c786818baa24fe1d4d7646089f24e6c989936be8c"
+        },
+        "science_members_identical": 111,
+        "medians_s": {
+          "baseline": 2.6863030225000557,
+          "candidate": 91.35352288850004
+        },
+        "candidate_to_baseline_median_ratio": 34.00715486054148,
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "receipt": "B+C-matched-native-cost.json"
+      }
     },
     "independent_native_review": {
       "source": "416fba03ceef87c1f708539928b0ed3701bfe2de",
@@ -262,7 +309,11 @@
       "query_checks_each": 216,
       "progress_failures_each": 50,
       "progress_checks_each": 504,
-      "cost_limit": "Final matched cost receipt pending; physical rejection already established independently"
+      "cost_limit": "Completed matched native fixture timing is published in8d5506ac; same-worker D047 comparisons only, not app/frame time or inter-variant ranking."
+    },
+    "final_collision_receipt": {
+      "source": "8d5506acd6401c696861c7f249c002edf8af2792",
+      "path": "docs/physics/evidence/collision-completion-002/ci-geometry-axis-012/director-receipt.json"
     }
   },
   "collision_raw_archive_008_010": {
@@ -323,5 +374,32 @@
       "source": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
       "path": "docs/physics/evidence/collision-completion-002/ci-causal-010-B/director-receipt.json"
     }
+  },
+  "collision_raw_archive_011_012": {
+    "commit": "047031bd393d35cbb73946b0ce4d43bc3c8b072e",
+    "manifest": "docs/physics/evidence/collision-completion-002/ci-completion011012-raw-archive.json",
+    "archive_bytes": 20478192,
+    "sha256": "d5eb8151a8b528347e27d3609023bc0327d083baf4223a0bd5a56f2bce3f0a15",
+    "parts": 11,
+    "original_artifact_paths": 482,
+    "unique_content_hashes": 179,
+    "input_artifacts": 5,
+    "compiled_executable_members_not_in_archive": 27,
+    "verification": "Archive source hash, every remote part Git identity and final manifest verified",
+    "limit": "Compiled executable entries are indexed/hashed; their bytes remain only in original Actions artifacts",
+    "preservation": "Independent evidence branch; pointer only on assigned PR"
+  },
+  "active_D063": {
+    "status": "AUTHORISED_DIAGNOSTIC_BACKFILL_ONLY",
+    "source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+    "populations": [
+      "added72case/504check motion progress",
+      "added54case/216check query contract"
+    ],
+    "method": "Reuse authenticated D047 native sources/existing control; compile only missing standalone probes if necessary",
+    "wrapper_rebuild": false,
+    "physical_change": false,
+    "broad_rerun": false,
+    "D055_scope_unchanged": true
   }
 }
