@@ -7,6 +7,8 @@ dimension packages retain separate paths and unmodified native binaries.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import errno
 import hashlib
 import json
 import os
@@ -38,12 +40,62 @@ def sha256(path):
     return digest.hexdigest()
 
 
+@contextmanager
+def cache_publication_lock(path, timeout=120):
+    """Serialize cache publication across threads and processes on both hosts.
+
+    Atomic replacement alone is insufficient on Windows: another installer can
+    be reading the old destination while replacement and its verification both
+    receive sharing violations. The OS releases this advisory lock if an
+    installer dies; an abandoned lock file does not block the next installer.
+    Keep the lock outside the extracted tree so it is never part of a package.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+b") as stream:
+        if os.name == "nt":
+            import msvcrt
+            def lock():
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            def unlock():
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            def lock():
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            def unlock():
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+        deadline = time.monotonic() + timeout
+        while True:
+            try:
+                lock()
+                break
+            except OSError as exc:
+                if exc.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                    raise
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("Dependency cache publication lock: " + str(path)) from exc
+                time.sleep(0.025)
+        try:
+            yield
+        finally:
+            unlock()
+
+
 def acquire(asset, cache_dir):
     """Return (archive_path, immutable-byte verification receipt)."""
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     # Digest namespace prevents same-name SHA512 files or a changed asset colliding.
     target = cache_dir / (asset["sha256"][:16] + "-" + asset["name"])
+    with cache_publication_lock(target.with_name(target.name + ".lock")):
+        return _acquire_locked(asset, target)
+
+
+def _acquire_locked(asset, target):
+    cache_dir = target.parent
     reused = target.is_file() and sha256(target) == asset["sha256"]
     if not reused:
         last_error = None
@@ -105,6 +157,12 @@ def extract_archive(archive, destination):
     """
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
+    lock_path = destination.parent / ("." + destination.name + ".extract.lock")
+    with cache_publication_lock(lock_path):
+        return _extract_archive_locked(archive, destination)
+
+
+def _extract_archive_locked(archive, destination):
     with zipfile.ZipFile(archive) as z:
         for info in z.infolist():
             target = safe_member(info, destination)

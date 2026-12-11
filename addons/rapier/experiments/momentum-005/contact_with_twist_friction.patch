@@ -1,0 +1,112 @@
+--- a/src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs
++++ b/src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs
+@@ -425,0 +426,103 @@
++
++    /// ES005: refresh the common-point impulse geometry for finite-mass pairs.
++    /// Static/frontier lanes retain the historical stack-stability path.
++    fn refresh_dynamic_jacobians(&self, bodies: &SolverBodies, constraint: &mut ContactWithTwistFriction<SimdReal>) {
++        let poses1 = bodies.gather_poses(constraint.solver_vel1);
++        let poses2 = bodies.gather_poses(constraint.solver_vel2);
++        let dynamic = SimdReal::from(array![|lane| (constraint.solver_vel1[lane] != u32::MAX
++            && constraint.solver_vel2[lane] != u32::MAX) as u32 as Real]).simd_gt(SimdReal::zero());
++        // Only unconstrained finite masses are a closed pair. Locked,
++        // static and kinematic/frontier lanes keep their original path.
++        let dynamic = dynamic & poses1.im.x.simd_gt(SimdReal::zero())
++            & poses1.im.y.simd_gt(SimdReal::zero())
++            & poses2.im.x.simd_gt(SimdReal::zero())
++            & poses2.im.y.simd_gt(SimdReal::zero());
++        #[cfg(feature = "dim3")]
++        let dynamic = dynamic & poses1.im.z.simd_gt(SimdReal::zero())
++            & poses2.im.z.simd_gt(SimdReal::zero());
++        let imsum = poses1.im + poses2.im;
++        #[cfg(feature="dim2")]
++        let tangents = constraint.dir1.orthonormal_basis();
++        #[cfg(feature="dim3")]
++        let tangents = [constraint.tangent1, constraint.dir1.gcross(constraint.tangent1)];
++
++        for k in 0..constraint.num_contacts as usize {
++            let info = &self.infos[k];
++            let p1 = poses1.transform_point(info.local_p1);
++            let p2 = poses2.transform_point(info.local_p2);
++            let common = (p1 + p2) * SimdReal::splat(0.5);
++            let dp1 = common - poses1.translation;
++            let dp2 = common - poses2.translation;
++            let normal = &mut constraint.normal_part[k];
++            let td1 = dp1.gcross(constraint.dir1);
++            let td2 = dp2.gcross(-constraint.dir1);
++            let it1 = poses1.ii.transform_vector(td1);
++            let it2 = poses2.ii.transform_vector(td2);
++            let active = SimdReal::from(array![|lane| (constraint.manifold_contact_id[k][lane] != u8::MAX) as u32 as Real]).simd_gt(SimdReal::zero());
++            let denom = constraint.dir1.gdot(imsum.component_mul(&constraint.dir1))
++                + it1.gdot(td1) + it2.gdot(td2);
++            normal.torque_dir1 = td1.select(dynamic, normal.torque_dir1);
++            normal.torque_dir2 = td2.select(dynamic, normal.torque_dir2);
++            normal.ii_torque_dir1 = it1.select(dynamic, normal.ii_torque_dir1);
++            normal.ii_torque_dir2 = it2.select(dynamic, normal.ii_torque_dir2);
++            normal.r = utils::simd_inv(denom).select(active, SimdReal::zero()).select(dynamic, normal.r);
++
++        }
++
++
++        let p1 = poses1.transform_point(self.local_friction_center1);
++        let p2 = poses2.transform_point(self.local_friction_center2);
++        let common = (p1 + p2) * SimdReal::splat(0.5);
++        let dp1 = common - poses1.translation;
++        let dp2 = common - poses2.translation;
++        let tangent = &mut constraint.tangent_part;
++        tangent.dp1 = dp1.select(dynamic, tangent.dp1);
++        tangent.dp2 = dp2.select(dynamic, tangent.dp2);
++        for j in 0..2 {
++            let td1 = dp1.gcross(tangents[j]);
++            let td2 = dp2.gcross(-tangents[j]);
++            let it1 = poses1.ii.transform_vector(td1);
++            let it2 = poses2.ii.transform_vector(td2);
++            let denom = tangents[j].gdot(imsum.component_mul(&tangents[j]))
++                + it1.gdot(td1) + it2.gdot(td2);
++            tangent.torque_dir1[j] = td1.select(dynamic, tangent.torque_dir1[j]);
++            tangent.torque_dir2[j] = td2.select(dynamic, tangent.torque_dir2[j]);
++            tangent.ii_torque_dir1[j] = it1.select(dynamic, tangent.ii_torque_dir1[j]);
++            tangent.ii_torque_dir2[j] = it2.select(dynamic, tangent.ii_torque_dir2[j]);
++            tangent.r[j] = denom.select(dynamic, tangent.r[j]);
++        }
++        let r2 = SimdReal::splat(2.0) * (tangent.ii_torque_dir1[0].gdot(tangent.torque_dir1[1])
++            + tangent.ii_torque_dir2[0].gdot(tangent.torque_dir2[1]));
++        tangent.r[2] = r2.select(dynamic,tangent.r[2]);
++        constraint.ii1 = poses1.ii;
++        constraint.ii2 = poses2.ii;
++        let twist_denom = (poses1.ii.transform_vector(constraint.dir1)
++            + poses2.ii.transform_vector(constraint.dir1)).gdot(constraint.dir1);
++        constraint.twist_part.r = utils::simd_inv(twist_denom).select(dynamic,constraint.twist_part.r);
++
++
++        #[cfg(feature = "block-solver")]
++        for pair in 0..constraint.num_contacts as usize / 2 {
++            let k0 = pair * 2;
++            let k1 = k0 + 1;
++            let pair_active = SimdReal::from(array![|lane|
++                (constraint.manifold_contact_id[k1][lane] != u8::MAX) as u32 as Real])
++                .simd_gt(SimdReal::zero());
++            let n0 = &constraint.normal_part[k0];
++            let n1 = &constraint.normal_part[k1];
++            let k12 = constraint.dir1.gdot(imsum.component_mul(&constraint.dir1))
++                + n0.ii_torque_dir1.gdot(n1.torque_dir1)
++                + n0.ii_torque_dir2.gdot(n1.torque_dir2);
++            let k11 = utils::simd_inv(n0.r);
++            let k22 = utils::simd_inv(n1.r);
++            let conditioned = (k11 * k22 - k12 * k12)
++                .simd_gt(SimdReal::splat(BLOCK_SOLVER_MIN_CONDITION) * k11 * k22);
++            let block = conditioned & pair_active;
++            let old = n0.r_mat_elts;
++            constraint.normal_part[k0].r_mat_elts = [
++                k12.select(dynamic, old[0]),
++                SimdReal::splat(1.0).select(block, SimdReal::zero()).select(dynamic, old[1]),
++            ];
++        }
++    }
++
+@@ -433,0 +537 @@
++        self.refresh_dynamic_jacobians(bodies, constraint);
+@@ -535,0 +640 @@
++        self.refresh_dynamic_jacobians(bodies, constraint);
+@@ -572,0 +678 @@
++        self.refresh_dynamic_jacobians(bodies, constraint);

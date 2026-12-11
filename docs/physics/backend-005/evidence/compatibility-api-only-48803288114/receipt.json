@@ -1,0 +1,92 @@
+{
+  "source_commit": "5ddc6f8bbcff9995de63652f31c54c6a8e808f89",
+  "run_id": 48803288114,
+  "artifacts": [
+    {
+      "id": 16533417073,
+      "name": "windows",
+      "sha256": "bc44309ac63f98506d8b200aaed2861276c1426099f09fe968d47045fd778fd7",
+      "verified_sha256": "bc44309ac63f98506d8b200aaed2861276c1426099f09fe968d47045fd778fd7",
+      "bytes": 8249857,
+      "stock_status": "CORE_FAIL",
+      "stock_failures": [
+        "import"
+      ],
+      "build_status": "BUILD_FAILED",
+      "build_failure": "RuntimeError: build-3d-runtime failed; retained D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\compatibility\\native\\build-3d-runtime.log",
+      "native_build_receipt_sha256": "73e1bfef90bfd7548d8fd2a75be0f596a9e6b2cdbfc68097346754fcf52ed629",
+      "native_files": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/godot_rapier.dll",
+          "sha256": "2285f633e19945d1ac01a2f782714f10c2de121d7ba3b5daa3ab16fdbab6a72f",
+          "bytes": 11464704
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/godot_rapier.dll",
+          "sha256": "217de17cbf500ce3b10925fd1f30d4f1fe70412e22cae173e9dd0402a9e9c30e",
+          "bytes": 11539968
+        }
+      ],
+      "raw_logs": {
+        "native/build-3d-runtime.log": {
+          "path": "windows/build-3d-runtime.log",
+          "sha256": "035289631707d8d2cde5dc99af6abe7b66ffe4810498bc73d4faa06ac96cbc3e",
+          "bytes": 1801
+        },
+        "stock/import.log": {
+          "path": "windows/import.log",
+          "sha256": "4e0fcf1c8e7c30236b1061c4aa3c83b5f9c7a4a45a321717956faf3ffca6192d",
+          "bytes": 11416
+        }
+      }
+    },
+    {
+      "id": 16532566955,
+      "name": "linux",
+      "sha256": "e89445699978e8779a6f16e6c888e16bea3bce4cab179b8427a01645d3366d66",
+      "verified_sha256": "e89445699978e8779a6f16e6c888e16bea3bce4cab179b8427a01645d3366d66",
+      "bytes": 8464262,
+      "stock_status": "CORE_FAIL",
+      "stock_failures": [
+        "import"
+      ],
+      "build_status": "BUILD_FAILED",
+      "build_failure": "RuntimeError: build-3d-runtime failed; retained /home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/compatibility/native/build-3d-runtime.log",
+      "native_build_receipt_sha256": "f2cdb94c70ed8eb38080cf151f20690626b3484ee5cec79347d8484275b859e1",
+      "native_files": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/libgodot_rapier.so",
+          "sha256": "e1cfb8d96029657efefaf19ea6152487b32c35a7a3cf6efe5040f13c34a24343",
+          "bytes": 11673056
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/libgodot_rapier.so",
+          "sha256": "20a5745f8b65cc85814223e5e5fb750569fb75f26e90247264d87f6787d3b188",
+          "bytes": 11750080
+        }
+      ],
+      "raw_logs": {
+        "native/build-3d-runtime.log": {
+          "path": "linux/build-3d-runtime.log",
+          "sha256": "9c84b982bcdd77dab2cb4524e5f207ac527ceee94caab72fe964231a37229f3a",
+          "bytes": 1814
+        },
+        "stock/import.log": {
+          "path": "linux/import.log",
+          "sha256": "8eb59f1e028ae9aeabb380fb2b1c3258c7d2f7664f3e987d1329304bce72b61b",
+          "bytes": 11222
+        }
+      }
+    }
+  ],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "interpretation": "An unchanged stock 4.8 editor fails at removed foldingRange method binding. A complete generated 4.8 API rebuild then separately fails at two required non-Jolt virtuals; this intermediate attempt is not a qualified native package."
+}

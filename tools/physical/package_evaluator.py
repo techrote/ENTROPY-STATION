@@ -13,7 +13,7 @@ from install_dependencies import install_templates
 import audit_licenses
 from run_lab import stage_project,run_logged,record_import_metadata,sha256,ROOT
 from stage_integrity import verify_stage
-from native_candidate import verify_native_override
+from native_candidate import verify_native_override, collect_rust_runtime_notices
 
 def namespace_export_libraries(stage: Path, dependencies: dict) -> list[dict]:
     ledger=stage/"export-library-layout.json"
@@ -189,6 +189,13 @@ def main() -> int:
             shutil.copy2(stage/"native-candidate.json",product/"NATIVE-CANDIDATE.json")
             shutil.copy2(stage/"native-candidate-build.json",product/"NATIVE-BUILD.json")
             shutil.copytree(stage/"native-candidate-sources",notices/"native-candidate-source")
+            native_build=json.loads((stage/"native-candidate-build.json").read_text(encoding="utf-8"))
+            source_notices=stage/"native-candidate-sources/toolchain-notices"
+            if source_notices.is_dir():
+                shutil.copytree(source_notices,notices/"Rust-standard-library")
+                report["rust_standard_library_notices"]=json.loads((source_notices/"notice-manifest.json").read_text(encoding="utf-8"))
+            else:
+                report["rust_standard_library_notices"]=collect_rust_runtime_notices(notices/"Rust-standard-library",native_build["rustc"])
         shutil.copy2(stage/"physical-source-files.json",product/"SOURCE-FILES.json")
         if target=="windows":
             (product/"000PLAY.bat").write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nstart "" /wait "%~dp0EntropyStation.exe" %*\r\n')

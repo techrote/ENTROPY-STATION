@@ -10,6 +10,7 @@ import json
 from pathlib import Path, PurePosixPath
 import platform
 import shutil
+import subprocess
 
 
 def digest(path: Path) -> str:
@@ -43,6 +44,38 @@ def read_json(path: Path) -> dict:
     if not isinstance(data, dict):
         raise ValueError("Candidate record must be a JSON object")
     return data
+
+
+def collect_rust_runtime_notices(output: Path, expected_rustc: str, toolchain: str = "1.94.0") -> dict:
+    """Retain the compiler distribution's original standard-library notices.
+
+    This is a conservative notice inventory, not a native linkage map. The exact
+    compiler identity must match the build receipt; a newer installed Rust cannot
+    silently supply a different standard-library notice set.
+    """
+    command = ["rustc", "+" + toolchain]
+    actual = subprocess.check_output(command + ["--version", "--verbose"], text=True, timeout=30).strip()
+    if actual != expected_rustc.strip():
+        raise ValueError("Packaging Rust compiler differs from native build receipt")
+    sysroot = Path(subprocess.check_output(command + ["--print", "sysroot"], text=True, timeout=30).strip())
+    source = sysroot / "share/doc/rust"
+    required = source / "COPYRIGHT-library.html"
+    if not required.is_file() or not (source / "licenses").is_dir():
+        raise ValueError("Pinned Rust standard-library original notices are missing")
+    output.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(required, output / required.name)
+    files = [required]
+    for path in sorted((source / "licenses").glob("*")):
+        if path.is_file():
+            target = output / path.relative_to(source)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+            files.append(path)
+    receipt = {"schema_version": 1, "rustc": actual,
+               "scope": "Original compiler-distribution standard-library copyright and conservative license-text inventory; not a linkage map",
+               "files": {path.relative_to(source).as_posix(): {"sha256": digest(path), "bytes": path.stat().st_size} for path in files}}
+    (output / "notice-manifest.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    return receipt
 
 
 def checked_file(root: Path, path: str, sha256: str, size: int | None = None) -> Path:

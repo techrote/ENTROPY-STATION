@@ -36,6 +36,28 @@ class DependencyConcurrencyTests(unittest.TestCase):
         self.assertEqual((self.destination / "engine").read_bytes(), payload)
         self.assertEqual(sorted(p.name for p in self.destination.iterdir()), ["engine"])
 
+    def test_independent_installers_share_the_cache_publication_lock(self):
+        payload = bytes(range(256)) * 8192
+        self.archive_bytes(payload)
+        script = ("import sys; from pathlib import Path; "
+                  "sys.path.insert(0, sys.argv[1]); "
+                  "from install_dependencies import extract_archive; "
+                  "extract_archive(Path(sys.argv[2]), Path(sys.argv[3]))")
+        command = [sys.executable, "-c", script, str(Path(__file__).resolve().parents[2] / "tools/physical"),
+                   str(self.archive), str(self.destination)]
+        children = [subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE) for _ in range(4)]
+        try:
+            for child in children:
+                stdout, stderr = child.communicate(timeout=30)
+                self.assertEqual(child.returncode, 0, (stdout, stderr))
+        finally:
+            for child in children:
+                if child.poll() is None:
+                    child.kill()
+                    child.wait(timeout=5)
+        self.assertEqual((self.destination / "engine").read_bytes(), payload)
+        self.assertEqual(sorted(p.name for p in self.destination.iterdir()), ["engine"])
+
     def test_interrupted_member_never_truncates_previous_dependency(self):
         self.archive_bytes(b"replacement bytes")
         self.destination.mkdir()

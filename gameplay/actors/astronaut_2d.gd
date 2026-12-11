@@ -1,6 +1,10 @@
 extends RigidBody2D
 ## One planar authoritative suit body. All public kinematics and forces use SI.
 const Session = preload("res://gameplay/actors/actor_session.gd")
+const SupportExchange = preload("res://gameplay/actors/support_exchange.gd")
+## Candidate C is opt-in; the selected predecessor remains the default reference.
+@export var reciprocal_dynamic_support: bool = OS.get_cmdline_user_args().has("--es-reciprocal-support")
+var support_exchange = SupportExchange.new()
 const PPM: float = 64.0
 var entity_id: String = "astronaut:unassigned"
 var sector_id: String = "physical:interior"
@@ -41,6 +45,7 @@ static func canonical(value: Vector2) -> Vector3:
 	return Vector3(value.x / PPM, -value.y / PPM, 0.0)
 
 func configure(id: String, position_m: Vector3 = Vector3.ZERO, profile_id: String = "salvager") -> void:
+	support_exchange.clear()
 	entity_id = id
 	session.configure(profile_id)
 	position = canvas(position_m)
@@ -131,6 +136,8 @@ func _refresh_participation() -> void:
 	collision_layer = _saved_layer if participates else 0
 	collision_mask = _saved_mask if participates else 0
 	set_physics_process(participates)
+	if not participates:
+		support_exchange.clear()
 	if seated:
 		session.mode = "seated"
 		session.boots_armed = false
@@ -206,6 +213,7 @@ func import_physical_state(value: Dictionary) -> bool:
 		return false
 	if not session.import_state(value):
 		return false
+	support_exchange.clear()
 	release_tether()
 	release_object()
 	_magnetic_hold_body = null
@@ -359,9 +367,13 @@ func apply_hazard_force(force_n: Vector3, damage_amount: float = 0.0) -> bool:
 	session.damage += damage_amount
 	return true
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if authority_active and not has_canonical_simulation_host():
 		set_physics_authority(false)
+	if reciprocal_dynamic_support:
+		support_exchange.publish(self, delta)
+	else:
+		support_exchange.clear()
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if not has_canonical_simulation_host():
@@ -403,15 +415,25 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if not grounded and not magnetic and not climbing:
 		angular_accel *= scale
 	session.propellant_ns = maxf(0.0, session.propellant_ns - thrust_cost * scale)
-	state.apply_central_force(canvas(plan.acceleration_m_s2 * mass))
-	state.apply_torque(-angular_accel.z * inertia)
-	_react(_support, -Vector3(plan.support_accel_m_s2) * mass, false)
-	if grounded or magnetic or climbing:
-		_react_torque(_support, angular_accel.z * inertia)
+	var paired_support: bool = reciprocal_dynamic_support and (grounded or magnetic or climbing) and not _support.is_empty() and SupportExchange.dynamic_surface(_support.collider)
+	if paired_support:
+		var support_force: Vector3 = Vector3(plan.support_accel_m_s2) * mass
+		var jump_impulse: Vector3 = Vector3(plan.jump_delta_m_s) * mass if bool(plan.jumped) else Vector3.ZERO
+		var canonical_torque := Vector3(0.0, 0.0, angular_accel.z * inertia / (PPM * PPM))
+		support_exchange.prepare(self, _support.collider, support_force, canonical_torque, jump_impulse, magnetic)
+		state.apply_central_force(canvas((Vector3(plan.acceleration_m_s2) * mass) - support_force))
+	else:
+		support_exchange.clear()
+		state.apply_central_force(canvas(plan.acceleration_m_s2 * mass))
+		state.apply_torque(-angular_accel.z * inertia)
+		_react(_support, -Vector3(plan.support_accel_m_s2) * mass, false)
+		if grounded or magnetic or climbing:
+			_react_torque(_support, angular_accel.z * inertia)
+		if bool(plan.jumped):
+			var impulse: Vector3 = plan.jump_delta_m_s * mass
+			state.apply_central_impulse(canvas(impulse))
+			_react(_support, -impulse, true)
 	if bool(plan.jumped):
-		var impulse: Vector3 = plan.jump_delta_m_s * mass
-		state.apply_central_impulse(canvas(impulse))
-		_react(_support, -impulse, true)
 		session.boots_armed = false
 		magnetic = false
 		grounded = false

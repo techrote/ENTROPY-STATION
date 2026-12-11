@@ -1,0 +1,163 @@
+{
+  "removed_methods": [
+    {
+      "class": "GDScriptTextDocument",
+      "method": "codeLens",
+      "previous_hash": 3877611628
+    },
+    {
+      "class": "GDScriptTextDocument",
+      "method": "colorPresentation",
+      "previous_hash": 3877611628
+    },
+    {
+      "class": "GDScriptTextDocument",
+      "method": "foldingRange",
+      "previous_hash": 3877611628
+    }
+  ],
+  "changed_method_hashes": [
+    {
+      "class": "DisplayServer",
+      "method": "get_display_cutouts",
+      "previous_hash": 3995934104,
+      "current_hash": 1388654637,
+      "compatibility_hashes": [
+        3995934104
+      ]
+    },
+    {
+      "class": "DisplayServer",
+      "method": "get_display_safe_area",
+      "previous_hash": 410525958,
+      "current_hash": 2439012528,
+      "compatibility_hashes": [
+        410525958
+      ]
+    },
+    {
+      "class": "Image",
+      "method": "compress",
+      "previous_hash": 2975424957,
+      "current_hash": 3872125418,
+      "compatibility_hashes": [
+        2975424957,
+        4094210332
+      ]
+    },
+    {
+      "class": "Image",
+      "method": "compress_from_channels",
+      "previous_hash": 4212890953,
+      "current_hash": 2576825933,
+      "compatibility_hashes": [
+        4212890953,
+        279105990
+      ]
+    },
+    {
+      "class": "Image",
+      "method": "generate_mipmaps",
+      "previous_hash": 1633102583,
+      "current_hash": 991832544,
+      "compatibility_hashes": [
+        1633102583
+      ]
+    },
+    {
+      "class": "OpenXRSpatialEntityExtension",
+      "method": "create_spatial_context",
+      "previous_hash": 1874506473,
+      "current_hash": 1586751596,
+      "compatibility_hashes": [
+        1874506473
+      ]
+    },
+    {
+      "class": "RenderingDevice",
+      "method": "texture_create_shared_from_slice",
+      "previous_hash": 1808971279,
+      "current_hash": 1274035419,
+      "compatibility_hashes": [
+        1808971279,
+        864132525
+      ]
+    },
+    {
+      "class": "Skeleton3D",
+      "method": "reset_bone_pose",
+      "previous_hash": 1286410249,
+      "current_hash": 4023243586,
+      "compatibility_hashes": [
+        1286410249
+      ]
+    },
+    {
+      "class": "Skeleton3D",
+      "method": "reset_bone_poses",
+      "previous_hash": 3218959716,
+      "current_hash": 107499316,
+      "compatibility_hashes": [
+        3218959716
+      ]
+    }
+  ],
+  "header_before": {
+    "version_major": 4,
+    "version_minor": 7,
+    "version_patch": 2,
+    "version_status": "stable",
+    "version_build": "official",
+    "version_full_name": "Godot Engine v4.7.2.stable.official",
+    "precision": "single"
+  },
+  "header_after": {
+    "version_major": 4,
+    "version_minor": 8,
+    "version_patch": 0,
+    "version_status": "stable",
+    "version_build": "official",
+    "version_full_name": "Godot Engine v4.8.stable.official",
+    "precision": "single"
+  },
+  "schema_version": 1,
+  "scope": "Actual official engine generated extension API comparison; not corrected binary qualification",
+  "observed_utc": "2026-12-11T14:35:58.993152+00:00",
+  "unchanged_stock_editor": "REPRODUCED_FAIL",
+  "original_failure": {
+    "class": "GDScriptTextDocument",
+    "method": "foldingRange",
+    "method_hash": 3877611628
+  },
+  "upstream_wrapper": {
+    "commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "version": "0.36.1",
+    "latest_release_observed": "0.36.1"
+  },
+  "references": [
+    "https://github.com/godotengine/godot-builds/releases/tag/4.8-stable",
+    "https://github.com/appsinacup/godot-rapier-physics/releases/tag/v0.36.1"
+  ],
+  "engine_api_witnesses": [
+    {
+      "engine": "4.7.2-stable",
+      "platform": "Linux x86_64",
+      "archive_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+      "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+      "extension_api_sha256": "d0e4c08c03b165156dabe6bfb6a906baf0069189f62035341230a246c86d6986",
+      "interface_sha256": "640b48188708ba0016f8d7ace9e0e1d3279a41fa1226c59ff3193b15538bd254",
+      "source_commit": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "source_tree": "8cce5a783df3eb396336ecfb9331aaab0c172807"
+    },
+    {
+      "engine": "4.8-stable",
+      "platform": "Linux x86_64",
+      "archive_sha256": "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893",
+      "engine_binary_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+      "extension_api_sha256": "c0be5e2f1eaf3243e32acaf7bce04c591bcae6a6cab1246c446db9c6e3e81af5",
+      "interface_sha256": "c312ed1dfe6bba973018f0937b38220069467c000ee2aa3f23c34997b56f299a",
+      "source_commit": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+      "source_tree": "1ff017bb39d2346cbd3721701a2f175b82545d07"
+    }
+  ]
+}

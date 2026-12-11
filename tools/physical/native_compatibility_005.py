@@ -1,12 +1,15 @@
 """Rebuild the pinned Rapier wrapper with the selected engine's complete API.
 
-No collision, solver or application code is changed. Runtime/export and
+No collision or solver code is changed. Godot 4.8's mandatory Jolt-only angular
+target methods explicitly preserve the documented non-Jolt behavior and warn.
+Runtime/export and
 documentation-enabled editor libraries are built separately for each dimension.
 Each package is explicitly experimental and must be independently qualified.
 """
 from __future__ import annotations
 import argparse
 import difflib
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -19,9 +22,42 @@ import traceback
 
 from install_dependencies import acquire, extract_archive, load_lock, sha256
 from run_lab import ROOT, run_logged, source_identity
+from native_candidate import collect_rust_runtime_notices
 
 WRAPPER_COMMIT = "7bd25b62de20078419f059e6a157df5ded350902"
 RUST_TOOLCHAIN = "1.94.0"
+WRAPPER_3D_SHA256 = "1783ae75113ad64fbaad550cc5b27e39124cf5586403fde48ea4611041d2c6f5"
+
+
+def apply_godot48_contract(wrapper: Path, output: Path) -> dict:
+    relative = "src/servers/rapier_physics_server_3d.rs"
+    original = subprocess.check_output(["git", "show", "HEAD:" + relative], cwd=wrapper)
+    if hashlib.sha256(original).hexdigest() != WRAPPER_3D_SHA256:
+        raise RuntimeError("Godot 4.8 wrapper adaptation source hash mismatch")
+    fragment = ROOT / "addons/rapier/experiments/compatibility-005/godot48_non_jolt_6dof.rs.inc"
+    marker = "    fn generic_6dof_joint_set_param("
+    text = original.decode("utf-8")
+    if text.count(marker) != 1:
+        raise RuntimeError("Godot 4.8 wrapper adaptation site changed")
+    candidate = text.replace(marker, fragment.read_text(encoding="utf-8") + marker, 1).encode("utf-8")
+    path = wrapper / relative
+    if path.read_bytes() not in (original, candidate):
+        raise RuntimeError("Refusing to overwrite unrelated wrapper 3D changes")
+    path.write_bytes(candidate)
+    for directory, data in (("wrapper-original", original), ("wrapper-candidate", candidate)):
+        target = output / directory / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    (output / "wrapper-compatibility.patch").write_text("".join(difflib.unified_diff(
+        text.splitlines(True), candidate.decode("utf-8").splitlines(True),
+        fromfile="original/" + relative, tofile="candidate/" + relative)), encoding="utf-8")
+    contract = ROOT / "docs/physics/backend-005/godot-48-required-6dof-contract.json"
+    shutil.copy2(contract, output / "godot-48-required-6dof-contract.json")
+    return {"path": relative, "original_sha256": WRAPPER_3D_SHA256, "candidate_sha256": sha256(path),
+            "fragment_sha256": sha256(fragment), "native_solver_changed": False,
+            "authenticated_engine_contract_sha256": sha256(contract),
+            "contract": "Godot 4.8 documents quaternion 6DOF targets as Jolt-only; non-Jolt getter returns identity, setter explicitly warns and preserves legacy axis controls",
+            "reference": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/doc/classes/PhysicsServer3D.xml"}
 
 
 def write_json(path: Path, value: dict) -> None:
@@ -89,6 +125,7 @@ def build(args) -> int:
     receipt = {"schema_version": 1, "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
                "candidate_id": identifier, "status": "BUILDING", "disposition": "EXPERIMENTAL_DRAFT_HOLD",
                "source": source_identity(ROOT), "host": platform.platform(), "target": target,
+               "builder_source_sha256": sha256(Path(__file__)),
                "wrapper_commit": WRAPPER_COMMIT, "engine_version": args.engine,
                "runtime_version": version, "profile": args.profile, "native_physics_source_changed": False,
                "root_version_identity_changed": True, "editor_documentation_enabled": True,
@@ -97,6 +134,7 @@ def build(args) -> int:
     try:
         receipt["rustc"] = command(["rustc", "+" + RUST_TOOLCHAIN, "--version", "--verbose"], "rustc", output, receipt)
         receipt["cargo"] = command(["cargo", "+" + RUST_TOOLCHAIN, "--version", "--verbose"], "cargo", output, receipt)
+        receipt["rust_standard_library_notices"] = collect_rust_runtime_notices(output / "toolchain-notices", receipt["rustc"], RUST_TOOLCHAIN)
         engine, archive_receipt = acquire_engine(args.engine, args.cache.resolve(), host)
         receipt["engine_archive"] = archive_receipt
         receipt["engine_binary_sha256"] = sha256(engine)
@@ -125,8 +163,12 @@ def build(args) -> int:
         original_manifest = subprocess.check_output(["git", "show", "HEAD:Cargo.toml"], cwd=wrapper)
         candidate_manifest = original_manifest.decode("utf-8").replace('version = "0.36.1"', 'version = "' + version + '"', 1)
         changed = command(["git", "diff", "--name-only", "HEAD"], "existing-source-delta", output, receipt, wrapper).splitlines()
-        if any(p not in ("Cargo.toml", "Cargo.lock") for p in changed):
+        if any(p not in ("Cargo.toml", "Cargo.lock", "src/servers/rapier_physics_server_3d.rs") for p in changed):
             raise RuntimeError("Unexpected existing native source modifications")
+        if args.engine == "4.8-stable":
+            receipt["wrapper_api_adaptation"] = apply_godot48_contract(wrapper, output)
+        elif "src/servers/rapier_physics_server_3d.rs" in changed:
+            raise RuntimeError("Godot 4.7 reference requires an unmodified wrapper implementation")
         (wrapper / "Cargo.toml").write_text(candidate_manifest, encoding="utf-8", newline="\n")
         root_lock = 'name = "godot-rapier"\nversion = "0.36.1"'
         lock_text = original_lock.decode("utf-8")
@@ -198,7 +240,9 @@ def build(args) -> int:
                     "files": files,
                     "source_files": [{"path": p.relative_to(output).as_posix(), "sha256": sha256(p), "bytes": p.stat().st_size}
                                      for p in sorted(output.rglob("*")) if p.is_file() and
-                                     (p.name.startswith("Cargo.") or p.name in ("wrapper.patch", "wrapper-LICENSE", "extension_api.json", "gdextension_interface.h"))]}
+                                     (p.name.startswith("Cargo.") or "toolchain-notices" in p.parts or
+                                      "wrapper-original" in p.parts or "wrapper-candidate" in p.parts or
+                                      p.name in ("wrapper.patch", "wrapper-compatibility.patch", "wrapper-LICENSE", "extension_api.json", "gdextension_interface.h", "godot-48-required-6dof-contract.json"))]}
         write_json(output / "native-candidate.json", manifest)
         print("ES_NATIVE_CANDIDATE " + json.dumps({"manifest": str(output / "native-candidate.json"), "status": receipt["status"], "files": files}), flush=True)
         return 0

@@ -6,12 +6,15 @@ on:
       - ".github/workflows/physical-compatibility-005.yml"
       - "tools/physical/native_compatibility_005.py"
       - "tools/physical/native_candidate.py"
+      - "tools/physical/native_editor_probe.py"
       - "tools/physical/qualify.py"
       - "tools/physical/package_evaluator.py"
       - "tools/physical/stage_integrity.py"
       - "tools/physical/audit_licenses.py"
       - "tests/physical/native_candidate_identity.gd"
+      - "tests/physical/godot48_compatibility_test.gd"
       - "tests/physical/export_smoke.gd"
+      - "addons/rapier/experiments/compatibility-005/**"
   workflow_dispatch:
 permissions:
   contents: read

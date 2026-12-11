@@ -34,5 +34,12 @@ class ExportedResultTests(unittest.TestCase):
                 self.assertFalse(valid_exported_result(dict(self.actual,**{key:value}),"4.7.2-stable"))
         self.assertFalse(valid_exported_result({},"4.7.2-stable"))
 
+    def test_native_candidate_export_requires_both_exact_versions(self):
+        expected="0.36.1-es-api-custom-4-8-005"
+        actual=dict(self.actual,engine="4.8-stable (official)",rapier_version_2d=expected,rapier_version_3d=expected)
+        self.assertTrue(valid_exported_result(actual,"4.8-stable",expected))
+        for key in ("rapier_version_2d","rapier_version_3d"):
+            self.assertFalse(valid_exported_result(dict(actual,**{key:"0.36.1"}),"4.8-stable",expected))
+
 if __name__=="__main__":
     unittest.main()

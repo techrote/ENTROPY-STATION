@@ -22,7 +22,9 @@ from native_ccd_experiment import (
     apply_explicit_ccd_activation, extract_crate,
 )
 from native_collision_005 import apply_capsule_parallel_patch, apply_swept_index_patch
-from native_compatibility_005 import command, acquire_engine, write_json
+from native_compatibility_005 import command, acquire_engine, write_json, apply_godot48_contract
+from native_candidate import collect_rust_runtime_notices
+from native_momentum_005 import apply_momentum_patch, MODES as MOMENTUM_MODES
 from run_lab import ROOT, source_identity
 
 MODES = ("stock-rebuild", "hit-gap-all", "capsule", "capsule-bvh")
@@ -43,7 +45,7 @@ def verify_local_lock(original: bytes, resolved: bytes, local_names: set[str]):
             raise RuntimeError("Expected one authenticated local native source: " + name)
 
 
-def prepare_sources(work: Path, output: Path, cache: Path, mode: str):
+def prepare_sources(work: Path, output: Path, cache: Path, mode: str, momentum_mode: str = "stock"):
     """Authenticate original archives, extract disposable sources and patch independently."""
     sources, derivations = {}, []
     for dimension, checksum in CRATES.items():
@@ -68,6 +70,8 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str):
                                         "activation":apply_explicit_ccd_activation(source,dimension,output)})
             if mode == "capsule-bvh":
                 derivation["patches"].append(apply_swept_index_patch(source,output,dimension))
+        if momentum_mode != "stock":
+            derivation["patches"].append(apply_momentum_patch(source, momentum_mode, output / (name+"-momentum")))
         sources[name] = source
         derivations.append(derivation)
     if mode in ("capsule", "capsule-bvh"):
@@ -101,17 +105,21 @@ def build(args):
     host = {"Linux":"linux","Windows":"windows"}[platform.system()]
     target = {"linux":"x86_64-unknown-linux-gnu","windows":"x86_64-pc-windows-msvc"}[host]
     identifier = "es-collision-"+args.mode+"-005-godot"+args.engine.removesuffix("-stable").replace(".","-")
+    if args.momentum_mode != "stock":
+        identifier += "-momentum-" + args.momentum_mode
     version = "0.36.1-"+identifier
     receipt = {"schema_version":1,"mission":"ES-PHYSICAL-BACKEND-RENAISSANCE-005",
         "candidate_id":identifier,"status":"BUILDING","disposition":"EXPERIMENTAL_DRAFT_HOLD",
         "source":source_identity(ROOT),"host":platform.platform(),"target":target,"profile":args.profile,
-        "mode":args.mode,"wrapper_commit":WRAPPER_COMMIT,"engine_version":args.engine,
-        "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild",
+        "mode":args.mode,"momentum_mode":args.momentum_mode,"wrapper_commit":WRAPPER_COMMIT,"engine_version":args.engine,
+        "builder_source_sha256":sha256(Path(__file__)),
+        "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild" or args.momentum_mode!="stock",
         "editor_documentation_enabled":True,"selected_backend_changed":False,"owner_hardware_qualified":False}
     started=time.monotonic()
     try:
         receipt["rustc"]=command(["rustc","+"+RUST_TOOLCHAIN,"--version","--verbose"],"rustc",output,receipt)
         receipt["cargo"]=command(["cargo","+"+RUST_TOOLCHAIN,"--version","--verbose"],"cargo",output,receipt)
+        receipt["rust_standard_library_notices"]=collect_rust_runtime_notices(output/"toolchain-notices",receipt["rustc"],RUST_TOOLCHAIN)
         engine, engine_archive=acquire_engine(args.engine,cache,host)
         receipt["engine_archive"]=engine_archive
         receipt["engine_binary_sha256"]=sha256(engine)
@@ -128,12 +136,14 @@ def build(args):
         if command(["git","rev-parse","HEAD"],"source-identity",output,receipt,wrapper)!=WRAPPER_COMMIT:
             raise RuntimeError("Wrapper source identity mismatch")
         receipt["wrapper_tree"]=command(["git","rev-parse","HEAD^{tree}"],"source-tree",output,receipt,wrapper)
+        if args.engine == "4.8-stable":
+            receipt["wrapper_api_adaptation"]=apply_godot48_contract(wrapper,output)
         original_lock=(wrapper/"Cargo.lock").read_bytes();original_manifest=(wrapper/"Cargo.toml").read_bytes()
         (output/"Cargo.original.lock").write_bytes(original_lock)
         (output/"Cargo.original.toml").write_bytes(original_manifest)
         receipt["original_cargo_lock_sha256"]=sha256(output/"Cargo.original.lock")
         command(["cargo","+"+RUST_TOOLCHAIN,"fetch","--locked"],"fetch-original-locked",output,receipt,wrapper)
-        sources, receipt["native_source_derivation"]=prepare_sources(work,output,cache,args.mode)
+        sources, receipt["native_source_derivation"]=prepare_sources(work,output,cache,args.mode,args.momentum_mode)
         manifest=original_manifest.decode().replace('version = "0.36.1"','version = "'+version+'"',1)
         manifest+='\n[patch.crates-io]\n'+''.join(name+' = { path = '+json.dumps(str(path))+' }\n' for name,path in sources.items())
         (wrapper/"Cargo.toml").write_text(manifest,encoding="utf-8",newline="\n")
@@ -180,7 +190,7 @@ def build(args):
             for p in sorted(output.rglob("*")) if p.is_file() and "binaries" not in p.parts and p.suffix not in (".log",) and not p.name.startswith("native-build")]
         candidate={"schema_version":1,"candidate_id":identifier,"engine_version":args.engine,"platform":host,
             "runtime_version":version,"disposition":"EXPERIMENTAL_DRAFT_HOLD","status":"BUILT_NOT_QUALIFIED",
-            "native_physics_source_changed":args.mode!="stock-rebuild","wrapper_commit":WRAPPER_COMMIT,
+            "native_physics_source_changed":receipt["native_physics_source_changed"],"wrapper_commit":WRAPPER_COMMIT,
             "build_receipt":{"path":"native-build.json","sha256":sha256(output/"native-build.json")},
             "files":files,"source_files":source_files}
         write_json(output/"native-candidate.json",candidate)
@@ -198,6 +208,7 @@ def build(args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode",choices=MODES,default="capsule-bvh")
+    parser.add_argument("--momentum-mode",choices=MOMENTUM_MODES,default="stock",help="Independently selected native momentum experiment; original f32 angular failures remain HOLD")
     parser.add_argument("--engine",choices=["4.7.2-stable","4.8-stable"],default="4.7.2-stable")
     parser.add_argument("--work",type=Path,required=True);parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--cache",type=Path,required=True);parser.add_argument("--jobs",type=int,default=1)

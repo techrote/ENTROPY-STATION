@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "upstream_rapier_version": "0.36.1",
+  "disposition": "RESEARCH_HOLD",
+  "sources": {
+    "src/dynamics/solver/staged_island_solver/worker.rs": {
+      "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+      "modified_sha256": "c30fe15bbd4d1e79dba925aab73e92d6666b4519997f5842d1754d5a1f1aa4fc",
+      "patch": "worker.patch",
+      "patch_sha256": "ae42fb9497ae0e7d27793e6a79a686fff1669ba006c3f81bf0d5af501271db55"
+    },
+    "src/dynamics/solver/velocity_solver.rs": {
+      "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+      "modified_sha256": "af08d4095bfc2a8b228089d1602fea76e509d147260a73691e3b0e4bb79c116e",
+      "patch": "velocity_solver.patch",
+      "patch_sha256": "cf15f59b4015f8ed7a5e462cfef9f79a9a4ca7f93707f3c73ac65c98f4712fe8"
+    },
+    "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs": {
+      "original_sha256": "f1d273d32942f6c71706119eeef839b3f3e06ad94eb05073dfca55338c976d01",
+      "modified_sha256": "86aec6a8a649f5c842261d85289c70cb9dbd1949e5fc04de76d4e0487afe7cc4",
+      "patch": "contact_with_coulomb_friction.patch",
+      "patch_sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b"
+    },
+    "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs": {
+      "original_sha256": "1ae23e76b0e5d67e30eb96bafc679abdfc209dea9746f1be8cab2af96d7cb219",
+      "modified_sha256": "8750be637fb75aaaf159cc008a5751791d177e52d5a1b107ea70c19d64ef2ab0",
+      "patch": "contact_with_twist_friction.patch",
+      "patch_sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+# ES-PHYSICAL-005 collision corrections — experimental / HOLD
+
+Two independently selectable native corrections improve the recovered
+`relative-convex-hit-gap-all` experiment: a qualified parallel capsule manifold,
+and spatially indexed relative CCD discovery. Selected application dependencies
+and mission 004 remain unchanged. Native momentum closure remains open.
+
+## Authenticated starting point
+
+The selected application is `d8ffd76e46248f51ccffbf2d2e2f374ec29ae956`.
+The recovered experimental source is
+`117959308538c42655174e1b36933e6f851061e1`. The original hit-confirmed sweep
+fragment and orchestration are preserved verbatim. The later experimental
+fixture is also preserved verbatim as `engine_collision_native_001.gd`, Git blob
+`61ff072ddc0f829af0d01878f4f66178ca18bb8f`; the selected application's older
+`engine_collision_adverse.gd` is unchanged.
+
+Artifact 16478664908 was downloaded and verified against SHA-256
+`9ee023c6220212b271aa6e8c904664d8b118c43620143af776062946af505f8f`.
+Its original Rapier 0.36.1 and Parry 0.31.1 archives, locks, patches and raw
+trajectories were recovered. The separately authenticated native momentum
+instrument was rebuilt with Rust 1.94.0 and the exact original wrapper feature
+union. It reproduced the original 120 checks / 16 failures across 20 scenarios,
+including exactly matching hull angular residuals. A subsequent original-source
+rebuild produced the same raw native output bytes.
+
+## Parallel capsule contact
+
+Parry3D's original aligned capsule manifold selects one endpoint from a whole
+interval of equally close segment points. In the original 100 kg astronaut
+fixture, the resulting 0.58 m lever arm creates about 4.12694 rad/s of initial
+spin. A single-contact solve cannot represent the parallel line of support.
+
+The correction clips the common segment interval and creates two endpoint
+contacts, with distinct tracked feature identities. It is restricted to lateral
+axes parallel within a 1e-5-radian numerical tolerance. Skew, endpoint-only,
+degenerate and other original one-point cases keep their original geometry.
+Transitions retire unmatched warm-start data. Actual colliders, mass, inertia,
+solver tuning, impulses and post-step poses are not replaced or repaired.
+
+| Original native fixture | Previous peak sampled overlap | Corrected peak sampled overlap | Unchanged bound |
+| --- | ---: | ---: | ---: |
+| Capsule, 60 Hz | 46.504759 mm | 0.094069 mm | 5 mm |
+| Capsule, 120 Hz | 46.504929 mm | 0.094069 mm | 5 mm |
+| Capsule, 240 Hz | 60.910147 mm | 0.069878 mm | 5 mm |
+
+Each corrected capsule case has zero final pair angular-momentum residual in
+the original synchronized native oracle. The other 17 native scenario
+trajectories remain exactly equal. All 16 original hull/free-rotor failed
+checks remain failed; no broader conservation claim follows from this patch.
+The depth metric measures actual capsule segments at completed native steps.
+It does not establish full between-sample rotating-capsule nonpenetration.
+
+The direct native diagnostic passes 191 checks, including antiparallel axes,
+partial/endpoint overlap, unequal capsules, near-parallel boundaries, zero/short
+segments, arbitrary common rotations, swapped pair order, positive separation,
+and persistent two-point → one-point → absent contact. A separate comparison
+finds all 128 fresh nonparallel manifold geometries exactly equal to unmodified
+Parry3D.
+
+## Relative swept candidate index
+
+The predecessor scans every enabled collider for each bullet. The correction
+builds an ephemeral BVH of eligible target swept bounds once per CCD phase.
+Pre-solve bounds use the same force/velocity prediction as both pair casts;
+post-solve bounds use that phase's solved endpoints after nonbullet clamps.
+The shared broadphase is not modified. A phase with no bullet origins avoids
+the extra index entirely.
+
+Candidate results are sorted in original enabled-collider iteration order.
+This preserves the predecessor's finite-precision sequential TOI reductions
+and filter order. Pair masks, hooks, true uninflated hit confirmation, positive
+gap and original tolerances remain in place. Rotation and compounds retain
+their existing skip boundaries in this selected candidate.
+
+The exact index core is compiled separately against Parry2D and Parry3D. It
+matches exhaustive ordered AABB candidates in sparse, dense and opposing-sweep
+populations from zero to 2,048 colliders, with no missed independently computed
+translating circle/sphere hits. The 2D diagnostic passes 42 checks and includes
+nonmonotonic identifiers representing recycled handle ordering.
+
+Indexed and exhaustive native implementations produce exactly equal serialized
+body states and contact impulses over 512 steps across eight scope controls:
+idle, masked, sensors, compounds, rotating bodies, ordinary convex contact,
+0.25 mm near misses, and body retirement/reuse. These are equivalence witnesses,
+not new physical acceptance for rotating or compound CCD. The 20 original native
+momentum trajectories likewise retain exact output equality when only discovery
+is changed. Candidate counts and separate matched AABB-query timings are retained;
+one-shot timings during compilation are not accepted throughput measurements.
+
+## Reproduction and evidence
+
+`tools/physical/native_collision_005.py` applies strict source-hash-checked
+patches independently. `native_collision_build_005.py` builds `stock-rebuild`,
+`hit-gap-all`, `capsule`, or `capsule-bvh` packages with four distinct
+dimension/role libraries, full generated APIs, original/resolved locks,
+authenticated crate archives and source/binary provenance.
+
+`native_collision_qualify_005.py --native-candidate <manifest> --stage <fresh>
+--output <reports> --cache <isolated-cache>` runs the recovered historical matrix.
+Default scope requires exactly 23 profiles and 3,737 historical assertions.
+It records requested and observed incoming velocities independently, verifies
+stage bytes before each profile and after restoring overrides, and distinguishes
+completed adverse physics (exit 1) from incomplete infrastructure/identity
+evidence (exit 2). Native custom builds and actual Godot/Windows qualification
+must be assessed separately from these initial standalone native observations.
+
+The machine-readable index is
+[collision-005-native.json](evidence/collision-005-native.json).
+The accompanying approximately 2 MB
+[raw evidence archive](evidence/collision-005-native-observations.zip) retains
+full native before/after trajectories, manifold and candidate observations,
+source patches, original source/locks and build logs. Exact hashes appear in
+the index. `analyze_collision_005.py` independently regenerates the capsule
+comparison from the two native logs without altering any original bound.

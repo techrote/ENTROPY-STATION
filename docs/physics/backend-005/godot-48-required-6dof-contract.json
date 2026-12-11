@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "engine_commit": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+  "engine_api_sha256": "c0be5e2f1eaf3243e32acaf7bce04c591bcae6a6cab1246c446db9c6e3e81af5",
+  "official_documentation": {
+    "url": "https://raw.githubusercontent.com/godotengine/godot/6b1d9928daae3867beddb1110a99468b4b09cf34/doc/classes/PhysicsServer3D.xml",
+    "sha256": "a972d399a545fa4f6dea6f57ca909b87e96ef82a17df8395702fe9bb757603c4",
+    "methods": [
+      {
+        "name": "generic_6dof_joint_get_angular_target_rotation",
+        "return": {
+          "type": "Quaternion"
+        },
+        "parameters": [
+          {
+            "index": "0",
+            "name": "joint",
+            "type": "RID"
+          }
+        ],
+        "description": "Returns the target angular orientation of a generic 6DOF joint as a body-space quaternion describing the desired orientation of body B relative to body A. [b]Note:[/b] Only for Jolt backend. Other 3D physics backends return the identity quaternion."
+      },
+      {
+        "name": "generic_6dof_joint_set_angular_target_rotation",
+        "return": {
+          "type": "void"
+        },
+        "parameters": [
+          {
+            "index": "0",
+            "name": "joint",
+            "type": "RID"
+          },
+          {
+            "index": "1",
+            "name": "target_rotation",
+            "type": "Quaternion"
+          }
+        ],
+        "description": "Sets the target angular orientation of a generic 6DOF joint as a body-space quaternion describing the desired orientation of body B relative to body A. [b]Note:[/b] Only for Jolt backend. Other 3D physics backends may ignore this value."
+      }
+    ]
+  },
+  "actual_engine_required_virtuals": [
+    {
+      "name": "_generic_6dof_joint_set_angular_target_rotation",
+      "is_const": false,
+      "is_static": false,
+      "is_required": true,
+      "is_vararg": false,
+      "is_virtual": true,
+      "hash": 514574805,
+      "arguments": [
+        {
+          "name": "joint",
+          "type": "RID"
+        },
+        {
+          "name": "target_rotation",
+          "type": "Quaternion"
+        }
+      ]
+    },
+    {
+      "name": "_generic_6dof_joint_get_angular_target_rotation",
+      "is_const": true,
+      "is_static": false,
+      "is_required": true,
+      "is_vararg": false,
+      "is_virtual": true,
+      "hash": 3909263396,
+      "return_value": {
+        "type": "Quaternion"
+      },
+      "arguments": [
+        {
+          "name": "joint",
+          "type": "RID"
+        }
+      ]
+    }
+  ],
+  "observed_plain_api_custom_build": "E0046: IPhysicsServer3DExtension requires both methods; preserving this source-level blocker separately from the original editor method-binding panic",
+  "candidate_contract": "Explicitly warn when the new quaternion setter is used, return identity quaternion, preserve existing Rapier per-axis spring and motor implementation. No quaternion-drive capability is claimed."
+}
