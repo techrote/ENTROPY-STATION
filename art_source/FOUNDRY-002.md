@@ -1,7 +1,7 @@
 # ES-FOUNDRY-002 — original layered orbital collection
 
 > **Current selection uses separate recipes.** This page documents the frozen
-> ES-FOUNDRY-002.3 base, including superseded Habitat/Vault designs. Do not run its
+> ES-FOUNDRY-002.3 base, including superseded Habitat/Vault/Exterior designs. Do not run its
 > default all-five build into the selected content tree. Reproduce in isolated
 > output directories and follow the exact selection in
 > [ASSET_SELECTION.json](../presentation/exhibition/ASSET_SELECTION.json).
@@ -11,9 +11,10 @@
 > - **Habitat and Vault:** `refine_habitat_vault.py`, then depth conversion and
 >   `finalize_refinement_selection.py --phase calibrate` after staging both packs
 >   in a project containing the authenticated recipes.
-> - **Exterior:** the isolated `refine_orbital_approach.py` candidate is under
->   review. Until selected, its original immutable pack remains authoritative.
->   See [APPROACH-REFINEMENT.md](APPROACH-REFINEMENT.md) for candidate scope.
+> - **Exterior:** selected `refine_orbital_approach.py`, revision
+>   **ES-FOUNDRY-002.5-APPROACH1**, followed by depth conversion and import presets.
+>   See [APPROACH-REFINEMENT.md](APPROACH-REFINEMENT.md) for its exact source,
+>   retained AI input, one-candidate comparison and reproduction command.
 >
 > The frozen base table below describes its historical geometry. Current
 > selected composition and source hashes are recorded in

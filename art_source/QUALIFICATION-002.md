@@ -1,14 +1,16 @@
 # Selected orbital collection — foundry qualification
 
-**Disposition: Experimental / Draft / HOLD.** Five original layered environment packs are selected. Ossuary, Hangar and Exterior use the frozen ES-FOUNDRY-002.3 recipe; Habitat and Vault use the additive, authenticated ES-FOUNDRY-002.4-HV1 refinement. All Blender plates are 1920×1080, rendered with 32 samples and qualified linear auxiliary output. The two refinements were selected after the parent and foundry specialist independently reviewed actual Godot before/after captures.
+**Disposition: Experimental / Draft / HOLD.** Five original layered environment packs are selected. Ossuary and Hangar use the frozen ES-FOUNDRY-002.3 recipe; Habitat and Vault use the additive, authenticated ES-FOUNDRY-002.4-HV1 refinement; Exterior uses the additive ES-FOUNDRY-002.5-APPROACH1 recipe. All Blender plates are 1920×1080, rendered with 32 samples and qualified linear auxiliary output. The three refined environments were selected after the parent and foundry specialist independently reviewed actual Godot before/after captures.
 
-The machine-readable [selected_collection.json](evidence/selected_collection.json) binds the current packs to exact commits, trees, manifest/index blobs, recipe hashes, camera calibration and receipts. It preserves the superseded Habitat/Vault selection separately. The [environment art bible](../content/architecture/README.md) describes the original locations; the [authoring instructions](../addons/entropy_authoring/README.md) explain how to introduce another pack without changing renderer source.
+The machine-readable [selected_collection.json](evidence/selected_collection.json) binds the current packs to exact commits, trees, manifest/index blobs, recipe hashes, camera calibration and receipts. It preserves the superseded Habitat/Vault/Exterior selections separately. The [environment art bible](../content/architecture/README.md) describes the original locations; the [authoring instructions](../addons/entropy_authoring/README.md) explain how to introduce another pack without changing renderer source.
 
 ## Selected source and artwork
 
 The frozen base is `art_source/build_orbitals.py`, **ES-FOUNDRY-002.3**, SHA-256 `8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6`, source checkpoint [bb5c5f6](https://github.com/techrote/ENTROPY-STATION/commit/bb5c5f6c333699015a2ab8d150c62fc48eb3079a). Its neutral data-output correction precedes every selected full-HD render.
 
 Habitat and Vault use `art_source/refine_habitat_vault.py`, **ES-FOUNDRY-002.4-HV1**, SHA-256 `cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675`, source checkpoint [9b63e55](https://github.com/techrote/ENTROPY-STATION/commit/9b63e55a6ebc0fb0d877ee2c2350e1e1cbae7cae). The wrapper authenticates the frozen base before importing it. It changes source geometry, local materials and artistic lighting while retaining exact camera, straight-alpha and neutral normal/depth export. The base and wrapper remain unchanged after selection.
+
+Exterior uses `art_source/refine_orbital_approach.py`, **ES-FOUNDRY-002.5-APPROACH1**, SHA-256 `0b9c8df6ee4748be72d3578865fd642fdc2cfef3d2dacd745861036706480ff7`, source checkpoint [88050f1](https://github.com/techrote/ENTROPY-STATION/commit/88050f1a467768d04a7b7db55324e7ac41ff3630). It authenticates the same frozen base, retains the perspective/data exporter and original AI pixels, and replaces only the docking geometry and local artistic lighting. Exactly one full-HD candidate was produced and selected. Current reproduction is split by these three recipes; the base all-five default does not reproduce the selected collection.
 
 All selected renders used official Blender 4.3.2, Cycles CPU, two render threads, 32 samples and OpenImageDenoise. The archive digest is `4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6`. The following times measure offline production, not game frame rate. The recipe's object counter counts mesh constructions; it excludes curve primitives, cameras and lights.
 
@@ -18,9 +20,9 @@ All selected renders used official Blender 4.3.2, Cycles CPU, two render threads
 | The Weight of Lost Suns | Side orthographic | 556 | 286.777 | 13,781,706 | [e1d99d3](https://github.com/techrote/ENTROPY-STATION/commit/e1d99d37f69e09f6bdd3a78062f2281b1d6a9485) |
 | A House Without Breath | Side orthographic | 205 | 136.934 | 12,829,462 | [fb21505](https://github.com/techrote/ENTROPY-STATION/commit/fb215057c7260e44eb1716f6933f0d48859183aa) |
 | The Unwritten Organ | Oblique orthographic | 194 | 166.131 | 14,463,871 | [fb21505](https://github.com/techrote/ENTROPY-STATION/commit/fb215057c7260e44eb1716f6933f0d48859183aa) |
-| The Broken Meridian | Perspective | 540 | 196.421 | 13,200,361 | [0cf9207](https://github.com/techrote/ENTROPY-STATION/commit/0cf920767e069a24bf7db906e2914214dbf31766) |
+| The Broken Meridian | Perspective | 405 | 107.122 | 11,165,092 | [b8248b2](https://github.com/techrote/ENTROPY-STATION/commit/b8248b26d8aedca0d6ef383037e4124ca4be5306) |
 
-Each environment contains one original AI-assisted radiance painting and four independently rendered Blender collections: remote structure, architecture, infrastructure and foreground. Paintings retain their native 1672×941 pixels and exact provenance; they receive no inferred normals or metric depth. The twenty Blender colour plates are genuine transparent RGBA at 1920×1080, each with camera-space RGB normals, authored geometric depth, emissive and roughness channels.
+Each environment contains one original AI-assisted radiance painting and four independently rendered Blender collections: remote structure, architecture, infrastructure and foreground. Paintings retain their native 1672×941 pixels and source identities; they receive no inferred normals or metric depth. Four retain their full generation prompts. The exterior retains a prompt summary only: its exact original prompt is unavailable, and the summary is explicitly not verbatim or a deterministic regeneration procedure. The exact exterior PNG bytes, Git blob, generation method and rights statement remain preserved; reproduction uses those pixels. The twenty Blender colour plates are genuine transparent RGBA at 1920×1080, each with camera-space RGB normals, authored geometric depth, emissive and roughness channels.
 
 Each pack includes independent proxy geometry, anchors, local lights, spatial FX regions, traversal bounds and links to adjacent locations. The exhibition circuit is reversible. Traversal and FX identities explicitly say `visual_mock`; no authoritative physics or habitat integration is asserted.
 
@@ -40,6 +42,18 @@ The selected Habitat uses broken offset pressure fragments, sparse mismatched se
 Both captures are actual Godot 4.7.2 Forward+ through Mesa llvmpipe Vulkan at 1920×1080. Each capture receipt reports five layers, 21 textures, ten plane triangles, no per-layer full-resolution viewports and zero render-suite failures. This is software-rendered artistic evidence, not hardware performance acceptance. Captures precede the metadata-only anchor correction; their layer pixels, lights and projection are unchanged by that correction.
 
 The parent and foundry specialist selected both revisions after viewing the full-resolution frames. Their dark edges preserve the distant focal composition. Procedural foreground surfaces still have less microdetail than the painted radiance; this remains an artistic limitation. No foreground brightening was applied merely to reveal source geometry.
+
+The original Exterior's repeated brown ribbed wall and tall lamp posts obscured the orbital vista and read as a terrestrial fence. The selected single candidate removes that band in favor of sparse fractured docking trusses, keyed couplings, asymmetric service hardware and local cable harnesses. Cool weathered alloy frames large real apertures. The dark foreground is intentionally restrained; the distant ruined rings regain the dominant scale.
+
+The exterior workflow [48698480829](https://github.com/techrote/ENTROPY-STATION/actions/runs/48698480829) captured the original and candidate under the same actual Godot camera, actor and survey light. Transient FX were disabled for the matched pair and enabled in a separate presentation frame. The decoded-pixel hashes, source commits, camera dictionary and exact PNG blobs are retained in [approach-selection.json](evidence/approach-selection.json).
+
+| Exterior comparison | Exact image | Actual preview source |
+| --- | --- | --- |
+| Matched original | [Before](evidence/approach-48698480829/approach-before/orbital-approach-before.png) | `88050f1a467768d04a7b7db55324e7ac41ff3630`, tree `6ca58541a3a64dac399a3a5d05a1cebc4e3ded86` |
+| Matched selected | [After](evidence/approach-48698480829/approach-after/orbital-approach-after.png) | `3c4aeae8739bcacd217e95b7656ef9c612c17d50`, tree `53bd01c66b34a718adcf44a214c8304faeb7cf6a` |
+| Selected presentation | [FX enabled](evidence/approach-48698480829/approach-after/orbital-approach-after-presentation.png) | Same selected source; only effect visibility differs |
+
+The original reference frame from source `6ec2fd6` is also retained at [approach-original-6ec2/05-orbital_approach.png](evidence/approach-original-6ec2/05-orbital_approach.png). Parent and foundry independently inspected all exterior comparison frames and selected the candidate. The exact AI SHA-256 `fa98dff76fcf2f4433bd47fb1b007e6c036478034e80c0e576e34028640e136c` was unchanged. The workflow's content-scope receipt proves no other selected pack changed. Its Godot 4.7.2 Forward+ llvmpipe render returned zero failures; this is actual software-rendered composition evidence, not accelerated hardware qualification.
 
 Earlier adverse corridor art at [51662f2](https://github.com/techrote/ENTROPY-STATION/tree/51662f2d5c06bfd2548f2cffc678f043186e3d04/content/architecture) preserves the repetitive low-detail first pass. A later wood-grain defect caused by object-normalized texture coordinates was corrected using world-metre Geometry.Position coordinates, finer pitting and cooler graphite surfaces. Those source checkpoints remain in Git.
 
@@ -79,6 +93,8 @@ Optional AO/material extraction was qualified separately on a 640×360 eight-sam
 
 These are authored source dimensions before edge bevel, not measurements inferred from pixels. Each catwalk has 96 grating bars at 0.33 m spacing, nominal size [0.09,0.07,0.1] m. The floor remains a free-float/visual-mock reference. Existing independent proxies are approximate authoring intent; no authoritative collision/contact simulation is claimed.
 
+The selected exterior records its machinery controller at [-11.8,-3.6,0.12] m, deck center [0,-5.8,-0.3] m, nominal deck size [32,0.38,1.2] m and grating top -5.545 m. Its visual-mock floor remains -5.5 m with explicit 0.045 m clearance. The service-nozzle FX region is authored at [12.08,-3.0,0.25] m. These references are included directly by the additive exterior recipe; no later calibration mutation is needed.
+
 The additive environment v2 schema preserves shared baseline v1 compatibility. Validation covers actual image headers/dimensions, colour spaces, data alignment, finite numeric bounds, cameras, provenance, lights, FX, traversal and proxy references. Indexed file verification checks paths, byte counts and SHA-256. Malformed paths, encoded traversal, symlink escapes and unsafe metadata destinations are rejected. Invalid Godot authoring-preview requests preserve the last valid environment.
 
 The dock uses one viewport for the whole environment, with layer solo/visibility, auxiliary views, continuous camera pan, local lighting and statistics. Another environment requires a manifest, assets and a catalogue row; it does not require renderer changes.
@@ -87,7 +103,7 @@ The dock uses one viewport for the whole environment, with layer solo/visibility
 
 Reviewed import presets preserve full RGB camera normals and linear data, enable mipmaps, disable automatic 3D overrides, use lossless PNG and uncompressed float EXR, and apply alpha-border correction only to colour/emissive data. They preserve native UID/remap sections and never alter source pixels.
 
-The first three selected original art jobs and the two-job recovery completed actual-file validation, conversion, presets and native Godot import. The selected refinement run [48693282954](https://github.com/techrote/ENTROPY-STATION/actions/runs/48693282954) completed the same gates plus actual Godot comparison for both packs. Its evidence directories force-commit native import/render logs and complete intake receipts.
+The first three selected original art jobs and the two-job recovery completed actual-file validation, conversion, presets and native Godot import. The selected refinement run [48693282954](https://github.com/techrote/ENTROPY-STATION/actions/runs/48693282954) completed the same gates plus actual Godot comparison for both packs. Its evidence directories force-commit native import/render logs and complete intake receipts. The selected exterior run 48698480829 also passed depth conversion, index validation, reviewed import presets, actual native import, five-pack validation, matched-camera comparison and one-pack scope verification. Its complete native import/render logs remain beside the images.
 
 Earlier failures remain documented: initial archive requests returned HTTP 403; a bounded prefetch with a transparent project User-Agent and the same authenticated digest resolved acquisition. The next run rendered both packs successfully but Godot scanned Blender startup `.blend` files in the temporary tool cache. Creating `out/.gdignore` before acquisition corrected this pipeline defect. No rendered layer or map was discarded to conceal a data failure.
 
@@ -99,9 +115,9 @@ Portable packaging reads canonical Git blobs through `git cat-file --batch`, ver
 
 ## Storage and remaining boundaries
 
-The current selection contains 69,763,905 indexed pack bytes plus 12,329,085 shared radiance bytes: **82,092,990 bytes** combined (78.29 MiB), excluding native import metadata and evidence. It contains 130 indexed files, twenty transparent Blender plates and five shared paintings. The revised Habitat/Vault reduce stored art size while retaining full-HD maps and independent layers. This remains above the initial soft 60 MB aim.
+The current selection contains 67,728,636 indexed pack bytes plus 12,329,085 shared radiance bytes: **80,057,721 bytes** combined (76.35 MiB), excluding native import metadata and evidence. It contains 130 indexed files, twenty transparent Blender plates and five shared paintings. The revised Habitat/Vault/Exterior reduce stored art size while retaining full-HD maps and independent layers. This remains above the initial soft 60 MB aim.
 
-Depth storage is 3,493,715 source PNG16 bytes and 3,475,211 selected float EXR bytes. Retained PNG sources need not be decoded during gameplay. No temporary Blender cache or intermediate scene dump is committed; the authenticated recipes and seeds remain editable/reproducible. Optional `.blend` archives can be retained separately by authors.
+Depth storage is 3,184,988 source PNG16 bytes and 3,066,700 selected float EXR bytes. Retained PNG sources need not be decoded during gameplay. No temporary Blender cache or intermediate scene dump is committed; the authenticated recipes and seeds remain editable/reproducible. Optional `.blend` archives can be retained separately by authors.
 
 The conservative RGBA-with-mipmaps estimate is about 229,575,211 bytes per environment; actual native formats and cache policy affect residency. It is not driver-reported VRAM. Parent integration owns texture residency, transition pacing, retirement and long-duration presentation qualification.
 
