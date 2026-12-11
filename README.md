@@ -6,16 +6,26 @@ Explore orbitals that belong to prehistory from the protagonist's perspective: c
 
 An independent Godot desktop game inspired by the deep-time archaeological themes of Alastair Reynolds' *Revenger* trilogy and the cybergrunge atmosphere of *Revelation Space*. Original setting, characters, terminology and art; not an adaptation.
 
-## ES-FOUNDATION-000
+## Current authoritative direction — ES-DESIGN-002
+
+**One side-on 2D physical game.** CyberSand-style spacecraft, indoor drones, Gyrocrate-like rolling actors, wheeled vehicles and other selectable physical actors share the planar gameplay architecture. Interiors may be explored predominantly or entirely through drones/vehicles. High-fidelity pre-rendered transparent layers, hybrid live 3D models and spatial FX provide depth without a third gameplay axis. No pixel engine or independent free-axis 3D flight game.
+
+- [Corrected owner design (12 decisions)](docs/design/ES-DESIGN-002.md) — **supersedes incompatible earlier specifications**.
+- [Unified 2D gameplay contract](docs/architecture/2D-GAMEPLAY.md)
+- [Perspective and environment admission, eight owner references](docs/architecture/ENVIRONMENT-ADMISSION.md)
+- [Corrective playable milestone / 007](docs/development/ES-007-RECLAMATION.md)
+- [Independent orbital atlas](https://github.com/techrote/entsta-maps)
+
+## ES-FOUNDATION-000 (historical bootstrap)
 
 Shared architecture and dependency-free boot shell for three parallel foundation missions. Not a playable expedition, not an engine qualification, and not a production release.
 
-- [Owner-approved design](docs/design/ES-DESIGN-001.md)
-- [Architecture and shared contracts](docs/architecture/ES-FOUNDATION-000.md)
+- [Original questionnaire / historical design](docs/design/ES-DESIGN-001.md)
+- [Historical foundation architecture](docs/architecture/ES-FOUNDATION-000.md)
 - [Data and coordinate contracts](docs/architecture/contracts.md)
 - [Visual authoring](docs/architecture/layered-environments.md)
 - [Physics donor intake](docs/research/cybersand-donors.md)
-- [Mission coordination and acceptance](docs/development/parallel-foundation.md)
+- [Historical foundation mission coordination](docs/development/parallel-foundation.md)
 - [Dependency manifest](dependencies.lock.json)
 - [Evidence and qualification status](docs/evidence/ES-FOUNDATION-000.md)
 - [Agent instructions](AGENTS.md)
@@ -32,10 +42,10 @@ Install official Godot 4.7.2 stable (standard, not .NET) from https://godotengin
 
 Replace godot with your executable path, and python3 with py -3 on Windows where appropriate. Forward+ is the intended desktop renderer. Headless execution is functional evidence only. A Compatibility override may be used for diagnosis, never as proof of the visual target.
 
-The shell intentionally has no physics backend, imported CyberSand code, third-party art or native binaries. Its status panel is a foundation indicator, not a gameplay demo. Rapier2D and Rapier3D must both be independently qualified before activation.
+The shell intentionally has no physics backend, imported CyberSand code, third-party art or native binaries. Its status panel is a foundation indicator, not a gameplay demo. The corrected production requirement is a qualified Rapier2D gameplay authority; Rapier3D is not a gameplay admission requirement.
 
 ## Development
 
-Start from the verified shared main commit. Three isolated draft branches implement physical foundation, layered visuals and habitat simulation. No independent merges; converge in a dedicated integration branch. See AGENTS.md.
+Read ES-DESIGN-002 and AGENTS.md first. Prior missions 001–006 remain isolated donor/research work; the next product mission is 2D gameplay reclamation, not a blind mergedown. Preserve selected source evidence and qualify one coherent playable district before expansion. No game implementation merge without explicit owner approval.
 
 Public repository; no public project licence selected yet. See LICENSE_STATUS.md.

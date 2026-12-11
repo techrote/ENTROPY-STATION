@@ -1,5 +1,7 @@
 # ES-FOUNDATION-000 — Shared architecture
 
+> **Historical foundation architecture — not the current gameplay mandate.** Read [ES-DESIGN-002](../design/ES-DESIGN-002.md), [2D-GAMEPLAY](2D-GAMEPLAY.md) and [ENVIRONMENT-ADMISSION](ENVIRONMENT-ADMISSION.md) first. The original dual-dimensional gameplay and mandatory co-loading/transfer acceptance below are superseded. Preserve compatible authority, units, persistence and presentation contracts; no free-axis 3D gameplay or mandatory 3D/2D transfers in the corrected product.
+
 Status: architectural baseline; all production qualification pending.
 
 ## Authorities

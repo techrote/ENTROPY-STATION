@@ -1,6 +1,6 @@
 # Contribution and integration
 
-1. Read AGENTS.md and docs/development/parallel-foundation.md.
+1. Read AGENTS.md, docs/design/ES-DESIGN-002.md, docs/architecture/2D-GAMEPLAY.md and docs/development/ES-007-RECLAMATION.md. Historical foundation documentation is not an active conflicting instruction.
 2. Branch from the exact current shared foundation. Keep commits reviewable and use the assigned write scope.
 3. Add tests for changed contracts; run the static validator and available Godot smoke tests. Record failures as well as passes.
 4. Attach an evidence index, source/art provenance, dependency changes, runnable launch instructions and known limitations to a draft pull request.

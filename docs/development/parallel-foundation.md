@@ -1,5 +1,7 @@
 # Foundation programme and ownership
 
+> **Historical 001–004 programme.** This record preserves prior scopes and qualification requirements. The owner correction [ES-DESIGN-002](../design/ES-DESIGN-002.md) and [ES-007 reclamation](ES-007-RECLAMATION.md) supersede conflicting active mandates, especially separate 3D gameplay, mandatory dual-domain loading/transfers and independent demonstrations. Do not relaunch the old programme as the production plan.
+
 Each of 001–003: Astra Pro supervising parent + exactly three actual specialist subagents, approximately five hours of substantive engineering where execution permits. No simulated subagents, time claims or automatic merges. Work in parallel from exact ES-FOUNDATION-000 main commit. Coordinate through shared contracts and draft PRs.
 
 | Mission | Branch | Primary write scope |

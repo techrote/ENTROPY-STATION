@@ -1,5 +1,7 @@
 # ES-DESIGN-001 — Owner decisions and creative charter
 
+> **Historical original questionnaire.** [ES-DESIGN-002](ES-DESIGN-002.md), the owner correction of 11 December 2026, supersedes every conflicting choice or interpretation below. In particular, #6/#12 do not authorise 3D gameplay, #13 does not mandate a humanoid explorer, and the former foundation plan does not define current acceptance. The original 30 selections are retained verbatim as historical evidence; compatible requirements remain in effect.
+
 Owner questionnaire, 10 December 2026. All 30 choices are normative intent; implementation remains incremental.
 
 ## Premise
