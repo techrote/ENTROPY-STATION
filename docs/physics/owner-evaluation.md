@@ -9,7 +9,8 @@ product.
 ## Start
 
 Extract the complete evaluator archive. On Windows run `000PLAY.bat`; on Linux
-make `play.sh` executable if needed and run it. Keep the executable, data pack and
+run `chmod +x play.sh EntropyStation.x86_64` if extraction loses executable
+permissions, then run `./play.sh`. Keep the executable, data pack and
 both native libraries together. The package carries its source and dependency
 identities, payload manifest, original third-party notices and the result from
 running a fresh extraction. No engine installation is required.
@@ -127,7 +128,10 @@ numerical reports and failures. A successful main-scene smoke test establishes
 portable startup and simultaneous backend loading; the full source suites and
 rendered route carry the broader gameplay evidence.
 
-Opposing high-speed dynamic-body CCD remains unqualified. Magnetic attachment to
+Opposing dynamic contacts remain unqualified, including the tested ordinary
+EVA, utility-shuttle and cutter speeds. The isolated native experiment still
+retains 3D capsule penetration and hull angular-momentum failures; its custom
+binaries are not selected. Magnetic attachment to
 dynamic supports retains a separate angular-momentum investigation. Tethers are
 single compliant segments without obstacle wrapping. Arbitrarily transformed
 physical host nodes, occupied or constrained vessel dimension transfers and

@@ -187,11 +187,11 @@ def main() -> int:
             launcher.chmod(0o755)
         (product/"START-HERE.md").write_text(
             "# ENTROPY STATION — physical evaluator\n\nExperimental / Draft / HOLD.\n\n"
-            "Extract the whole folder. Windows: run 000PLAY.bat. Linux: make play.sh executable if needed, then run it. Keep all files together; no engine installation is required.\n\n"
+            "Extract the whole folder. Windows: run 000PLAY.bat. Linux: if extraction loses executable permissions, run chmod +x play.sh EntropyStation.x86_64, then ./play.sh. Keep all files together; no engine installation is required.\n\n"
             "Walk right, jump over training cargo and steps, then E at the amber airlock. C releases the berth. WASD translates, Space/Ctrl moves vertically, arrows or held RMB look, Q/Z rolls. Shift brakes, F changes assistance. N guides approach to the salvage berth; C captures a suitable aligned berth. E disembarks at low speed. B arms boots, T attaches a tether, R retracts, G grips the survey core. Carry it toward the vessel and release equipment before boarding. F1 lists all controls; F5 restarts. F6 records 60 seconds of normal gameplay; Open captures reveals its timing report.\n\n"
             "The left panel retains vessel selection, assistance, gravity, pitch inversion and sensitivity. Controller: left/right sticks, A/LB vertical, X interact, B dock, Y boots, RB brake, D-pad equipment.\n\n"
             "Default renderer: Forward+. The Windows compatibility launcher is an explicit diagnostic alternative. Hosted headless and software-rendered evidence does not establish TITAN RTX throughput or owner control feel.\n\n"
-            "High-speed opposing-body CCD remains unqualified. This is original diagnostic laboratory geometry, not the final layered artwork. See OWNER-GUIDE.md, PROVENANCE.json, EXPORT-QUALIFICATION.json, MANIFEST.json and notices. No public project license or production release is implied.\n",encoding="utf-8")
+            "Opposing dynamic contacts remain unqualified, including tested normal EVA and vessel speeds; see the retained capsule-depth and hull-momentum failures. This is original diagnostic laboratory geometry, not the final layered artwork. See OWNER-GUIDE.md, PROVENANCE.json, EXPORT-QUALIFICATION.json, MANIFEST.json and notices. No public project license or production release is implied.\n",encoding="utf-8")
         shutil.copy2(stage/"docs/physics/owner-evaluation.md",product/"OWNER-GUIDE.md")
         payload={p.relative_to(product).as_posix():{"sha256":sha256(p),"bytes":p.stat().st_size} for p in sorted(product.rglob("*")) if p.is_file()}
         (product/"MANIFEST.json").write_text(json.dumps({"source":staged["source"],"files":payload},indent=2)+"\n",encoding="utf-8")
@@ -247,7 +247,14 @@ def main() -> int:
             inventory=failed_audit.parent/"crate-inventory.json"
             if inventory.is_file(): shutil.copy2(inventory,args.output/"native-crate-inventory.json")
     (args.output/"export-qualification.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"status":report["status"],"source":report["source"],"failures":report["failures"],"archive":report.get("archive"),"native_notice_audit":report.get("native_notice_audit"),"exception_traceback":report.get("exception_traceback"),"report":str(args.output/"export-qualification.json")},indent=2),flush=True)
+    # Surface successful audit/extracted-program evidence as well as failure diagnostics.
+    notice=report.get("derived_notice_audit") or report.get("native_notice_audit") or {}
+    print(json.dumps({"status":report["status"],"source":report["source"],"failures":report["failures"],
+        "archive":report.get("archive"),"native_notice_audit":{key:notice.get(key) for key in
+            ("status","registry_crates","expected_registry_crates","unresolved","manifest_sha256")},
+        "exported_result":report.get("exported_result"),"payload_files_verified":report.get("payload_files_verified"),
+        "extracted_from_zip":report.get("extracted_from_zip"),"extracted_path_contains_spaces":report.get("extracted_path_contains_spaces"),
+        "exception_traceback":report.get("exception_traceback"),"report":str(args.output/"export-qualification.json")},indent=2),flush=True)
     return 0 if report["status"]=="PASS" else 1
 
 if __name__=="__main__":

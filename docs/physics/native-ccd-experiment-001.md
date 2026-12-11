@@ -177,7 +177,7 @@ The nominal fixtures use original capsule and bare catalogue box hull dimensions
 | Windows relative pair | 16480027698 | 6a7bf3d730d86a7501241f9edd6d7e6633d2b143f433104bb6a1e755214d66ae |
 | Windows positive gap | 16478708081 | ecdce69144124f095b3456f83151531210a0859ca55563f2df2792d49b9ad7bd |
 
-## New isolated hit-confirmed modes: source prepared, qualification pending
+## Hit-confirmed mode design (results follow below)
 
 `relative-convex-hit-gap` adds an independent translational cast of the **uninflated physical shapes**, with target distance zero, over the entire proposed normalized [0,1] interval. Only a converged, finite future physical hit may admit the separate positive-gap proxy clamp. The relative displacement is target minus mover, expressed in the first collider's start frame. The query uses the full horizon even if another candidate has already reduced the best stopping fraction. A no-hit, unsupported, unconverged, or initial-overlap query does not create an experimental collision. These unresolved paths remain limitations.
 
@@ -205,7 +205,7 @@ The true-shape predicate removes the introduced 0.25 mm false-impact regression 
 
 With explicit activation below the fast-motion threshold, the 2D capsule and both 2D hulls pass the existing depth and conservation checks. The 3D capsule retains peak overlap 46.505 / 46.505 / 60.910 mm at 60 / 120 / 240 Hz. The utility hull's 3D peak becomes 0.115 / 0.013 / 0.017 mm, and the cutter's 1.134 / 0.178 / 2.035 mm. Those hull depths satisfy the unchanged 5 mm bound, but angular momentum still fails: utility residual norms approximately 25.94 / 9.96 / 9.09 N m s; cutter 141.23 / 60.19 / 23.72 N m s. Linear momentum and no-energy-creation checks pass. Continued rebound/spin censors some one-second settling observations.
 
-The angular-momentum oracle uses synchronized public PhysicsDirectBodyState callbacks. The wrapper caches its public transform. These residuals remain observed boundary discrepancies; they do not yet establish a deep-native solver defect or absence of gyroscopic handling. A separate native-state probe will distinguish observation phase from integration error. Original gates and failures remain unchanged.
+The original angular-momentum oracle uses public PhysicsDirectBodyState callbacks, whose transform access can read cached wrapper state. The completed [native-state probe](native-momentum-probe-001.md), exact source `c139cd8dafd453d363ff29e7ba10b030de8a3fa1`, reads synchronized Rapier states and reproduces the six hull residuals within 0.000547 kg m²/s of these public final errors. It returns 1 with 16 failures in 120 checks across eight of twenty scenarios. Cached Godot poses therefore cannot explain away the matched hull failures. Actual gyroscopic handling is enabled in every nominal case. A separate collision-disabled anisotropic rotor still drifts 4.427239 kg m²/s with gyro enabled, so these data do not identify contact solving as the sole cause. Original gates, selected backend bytes and failures remain unchanged.
 
 | Hit-gated artifact | ID | Uploaded ZIP SHA256 |
 | --- | --- | --- |

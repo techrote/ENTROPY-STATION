@@ -15,7 +15,11 @@ var retained_failures: Array[String] = []
 var world: Node
 
 func _initialize() -> void:
+	_phase("initialize")
 	call_deferred("_run")
+
+func _phase(label: String) -> void:
+	print("ES_ACTOR_PHASE " + JSON.stringify({"phase": label, "physics_tick": Engine.get_physics_frames(), "checks": checks, "failures": failures, "monotonic_ms": Time.get_ticks_msec()}))
 
 func _check(value: bool, message: String) -> void:
 	checks += 1
@@ -433,11 +437,13 @@ func _coordinate_host_boundaries() -> void:
 	metrics.coordinate_host_cases = cases
 
 func _run() -> void:
+	_phase("run_entered")
 	var backend2: String = PhysicsServer2D.get_class()
 	var backend3: String = PhysicsServer3D.get_class()
 	_check("Rapier" in backend2, "actual Rapier2D required, observed " + backend2)
 	_check("Rapier" in backend3, "actual Rapier3D required, observed " + backend3)
 	_pure()
+	_phase("pure_complete")
 	world = Node.new()
 	root.add_child(world)
 	_floor2(Vector3(-40.0, -0.5, 0.0), Vector2(24.0, 1.0))
@@ -460,7 +466,9 @@ func _run() -> void:
 	eva3.session.translation_assist = false
 	eva3.session.rotation_assist = false
 	world.add_child(eva3)
+	_phase("force_integration_begin")
 	var force_ticks: int = await _step(120, [[eva2, {"move": Vector3.RIGHT}], [eva3, {"move": Vector3.RIGHT}]])
+	_phase("force_integration_complete")
 	var v2: Vector3 = Actor2.canonical(eva2.linear_velocity)
 	var v3: Vector3 = eva3.linear_velocity
 	var force_seconds: float = float(force_ticks) / float(Engine.physics_ticks_per_second)
@@ -481,6 +489,7 @@ func _run() -> void:
 	_near(eva3.linear_velocity.x, v3.x, 0.03, "3D coast retains linear momentum")
 	_check(Actor2.canonical(walker2.global_position).x > -38.0, "2D grounded traversal")
 	_check(walker3.global_position.x > -38.0, "3D grounded traversal")
+	_phase("coast_and_walk_complete")
 	var before2: float = Actor2.canonical(walker2.global_position).y
 	var before3: float = walker3.global_position.y
 	await _step(1, [[walker2, {"jump": true}], [walker3, {"jump": true}]])
@@ -490,6 +499,7 @@ func _run() -> void:
 	await _step(60, [[eva2, {"brake": true}], [eva3, {"brake": true}]])
 	_check(Actor2.canonical(eva2.linear_velocity).length() < v2.length() - 2.0, "2D emergency translation recovery")
 	_check(eva3.linear_velocity.length() < v3.length() - 2.0, "3D emergency translation recovery")
+	_phase("jump_and_brake_complete")
 	var wall2: StaticBody2D = _floor2(Vector3(-0.2, 15.0, 0.0), Vector2(0.4, 15.0), true)
 	var wall3: StaticBody3D = _floor3(Vector3(-0.2, 15.0, 0.0), Vector3(0.4, 15.0, 10.0), true)
 	var magnet2 = Actor2.new()
@@ -509,6 +519,7 @@ func _run() -> void:
 	await _step(60, [[magnet2, {"move": Vector3.RIGHT}], [magnet3, {"move": Vector3.RIGHT}]])
 	_check(Actor2.canonical(magnet2.global_position).y < 14.0, "2D magnetic wall traversal")
 	_check(magnet3.global_position.y < 14.0, "3D magnetic wall traversal")
+	_phase("magnetic_traversal_complete")
 	wall2.set_meta("es_magnetic", false)
 	wall3.set_meta("es_magnetic", false)
 	await _step(4)
@@ -542,6 +553,7 @@ func _run() -> void:
 	cargo3.queue_free()
 	await _step(4)
 	_check(not tow2.session.tether.active and not tow3.session.tether.active, "anchor retirement releases both dimensional tethers")
+	_phase("dynamic_tether_complete")
 	var record: Dictionary = eva2.export_physical_state()
 	record.inventory_ids = ["salvage:relay"]
 	record.equipment_ids = ["suit:test-boots", "tether:test"]
@@ -573,18 +585,37 @@ func _run() -> void:
 	_check(eva2.snapshot().state.physical_inertia_kg_m2[2] > 0.0 and eva3.snapshot().state.physical_inertia_kg_m2[0] > 0.0, "crew snapshots carry physical inertia for boarding momentum")
 	_check(eva2.snapshot().state.adapter.equipment_ids.size() == 3, "2D schema snapshot exposes persistent adapter payload")
 	_check(eva3.snapshot().pose_m.quaternion_xyzw.size() == 4, "3D schema snapshot exposes full orientation")
+	_phase("adversarial_traversal_begin")
 	await _adversarial_traversal()
+	_phase("adversarial_traversal_complete")
+	_phase("adversarial_handles_begin")
 	await _adversarial_handles()
+	_phase("adversarial_handles_complete")
+	_phase("ground_recovery_begin")
 	await _ground_recovery()
+	_phase("ground_recovery_complete")
+	_phase("occupancy_restore_and_clearance_begin")
 	await _occupancy_restore_and_clearance()
+	_phase("occupancy_restore_and_clearance_complete")
+	_phase("coordinate_host_boundaries_begin")
 	await _coordinate_host_boundaries()
+	_phase("coordinate_host_boundaries_complete")
+	_phase("snapshot_pose_publication_begin")
 	await _snapshot_pose_publication()
+	_phase("snapshot_pose_publication_complete")
+	_phase("compact_admission_boundaries_begin")
 	await _compact_admission_boundaries()
+	_phase("compact_admission_boundaries_complete")
+	_phase("coordinator_physical_observations_begin")
 	await _coordinator_physical_observations()
+	_phase("coordinator_physical_observations_complete")
 	metrics.test_physics_ticks = Engine.get_physics_frames()
+	_phase("world_retirement_begin")
 	world.queue_free()
 	await process_frame
+	_phase("world_retirement_complete")
 	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors", "checks": checks, "failures": failures, "retained_failures": retained_failures, "backend_2d": backend2, "backend_3d": backend3, "metrics": metrics}))
+	_phase("result_emitted_before_quit")
 	quit(0 if failures == 0 else 1)
 
 func _native_actor_kinematics(body: Variant, planar: bool) -> Dictionary:
@@ -762,6 +793,7 @@ func _coordinator_physical_observations() -> void:
 	var reference_fields := {"inventory_ref": "inventory:observation", "equipment_ref": "equipment:observation", "damage_ref": "damage:observation"}
 	for key: String in reference_fields:
 		initial.state[key] = reference_fields[key]
+	_phase("metadata_source_registration_begin")
 	var registration: Dictionary = coordinator.register_entity(initial, source)
 	_check(registration.get("accepted", false), "actor metadata actual body registered")
 	if not registration.get("accepted", false):
@@ -780,7 +812,9 @@ func _coordinator_physical_observations() -> void:
 		"target_sector_id": sector3, "requested_tick": Engine.get_physics_frames() + 1, "capture_policy": "reject"})
 	_check(queued.get("accepted", false), "actor metadata 2D to 3D request queued")
 	await _step(1)
+	_phase("metadata_volume_commit_begin")
 	var receipts: Array = coordinator.advance_fixed_tick(Engine.get_physics_frames())
+	_phase("metadata_volume_commit_returned")
 	_check(receipts.size() == 1 and receipts[0].get("status", "") == "committed", "actor metadata real ownership transfer commits")
 	if receipts.size() != 1 or receipts[0].get("status", "") != "committed":
 		coordinator.retire_entity(id, source.generation)
@@ -809,6 +843,7 @@ func _coordinator_physical_observations() -> void:
 	destination.session.inventory_ids.append("salvage:observation-recovered")
 	destination.session.damage = 0.4
 	await _step(8, [[destination, {"crouch": true}]])
+	_phase("metadata_compact_snapshot_begin")
 	var compact: Dictionary = coordinator.snapshot(id)
 	var live_compact: Dictionary = destination.snapshot()
 	_check(not compact.is_empty() and compact.state.physical_geometry.status == "compact_geometry_not_represented", "coordinator observes real compact geometry instead of prior standing metadata")
@@ -823,12 +858,15 @@ func _coordinator_physical_observations() -> void:
 		"target_sector_id": sector2, "requested_tick": Engine.get_physics_frames() + 1, "capture_policy": "reject"})
 	_check(refused_request.get("accepted", false), "compact transfer enters the fixed-tick admission queue")
 	await _step(1, [[destination, {"crouch": true}]])
+	_phase("metadata_compact_refusal_begin")
 	var refused: Array = coordinator.advance_fixed_tick(Engine.get_physics_frames())
+	_phase("metadata_compact_refusal_returned")
 	_check(refused.size() == 1 and refused[0].get("status", "") == "rejected" and refused[0].get("reason", "") == "compact_geometry_not_represented", "coordinator propagates the actual compact admission reason")
 	_check(coordinator.current_body(id) == destination and destination.generation == compact_generation and coordinator.active_authorities(id) == 1, "compact refusal preserves body generation and singular ownership")
 	var after_refusal: Dictionary = coordinator.snapshot(id)
 	_check(after_refusal.state.adapter == compact.state.adapter and after_refusal.state.physical_geometry == compact.state.physical_geometry, "compact refusal leaves adapter state and shape unchanged")
 	await _step(6, [[destination, {"crouch": false}]])
+	_phase("metadata_standing_snapshot_begin")
 	var standing: Dictionary = coordinator.snapshot(id)
 	_check(standing.state.physical_geometry.status == "standing_settled" and Session.read_vector(standing.state.physical_geometry.com_local_m).length() < 0.00001, "coordinator standing observation refreshes after the actual shape settles")
 	_check(standing.state.physical_geometry == destination.snapshot().state.physical_geometry and destination.can_transfer_domain("2d"), "standing metadata and transfer re-admission agree")
@@ -838,7 +876,9 @@ func _coordinator_physical_observations() -> void:
 		"target_sector_id": sector2, "requested_tick": Engine.get_physics_frames() + 1, "capture_policy": "reject"})
 	_check(return_request.get("accepted", false), "standing actor queues a physical planar return")
 	await _step(1, [[destination, {"crouch": false}]])
+	_phase("metadata_planar_return_begin")
 	var returned: Array = coordinator.advance_fixed_tick(Engine.get_physics_frames())
+	_phase("metadata_planar_return_finished")
 	_check(returned.size() == 1 and returned[0].get("status", "") == "committed", "standing actor returns to a real planar body")
 	if returned.size() == 1 and returned[0].get("status", "") == "committed":
 		var planar: Variant = coordinator.current_body(id)

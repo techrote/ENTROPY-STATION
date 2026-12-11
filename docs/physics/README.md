@@ -4,22 +4,34 @@ Experimental / Draft / HOLD. This branch develops ENTROPY STATION's physical
 gameplay foundation. The shared shell, production engine lock, contracts and
 sibling presentation/habitat work remain separate.
 
-## Qualified product and retained limits
+## Qualified runtime reference and publication evidence
 
-The exact passing evaluator checkpoint `518fdd23f47491b00ef84a9880378b100000aaaf`
-(tree `234ed0b0a15be9ddced333b7a536573684848a44`) passed all ten jobs in
-[run48700523348](https://github.com/techrote/ENTROPY-STATION/actions/runs/48700523348):
-1,545 core checks on each OS,21 actor-soak checks,59 rendered checks and extracted
-Windows/Linux executable checks. Later qualified products, if selected, are
-identified explicitly in the delivery index and PR; a newer branch head alone
-is not a product qualification.
+The frozen runtime checkpoint `a93d8aa87a9941dba20f68c15c483c2a569a5f19`
+(tree `a5ef07f429e257d15d3a4267df9df58e0e1cd81c`) has completed
+[run 48701863491](https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491):
+**1,633 core checks per OS**, 21 actor-soak checks, 62 Python helper tests,
+59 Linux rendered checks and extracted Windows/Linux executable qualification.
+The original Windows actor process timed out at 300.156 seconds without a result;
+an unchanged job retry passed 473 primary checks in 18.594 seconds. The cause
+remains unexplained. Both observations and artifact identities are retained.
 
-The source remains Draft/HOLD. The stock newer-engine editor incompatibility,
-dynamic contact/CCD limits and magnetic support momentum discrepancy are retained.
-The native experiment has improved matched round-body and near-miss cases on
-both OS, but ordinary-speed3D capsule contacts and hull angular-momentum
-observations remain adverse. Its custom binaries are not selected. See
-[native evidence and scope](native-ccd-experiment-001.md).
+The [mission report](mission-report.md) describes implementation, measured results
+and open physical limits. The [delivery index](delivery-index.json) binds the
+frozen runtime reference, earlier clean passing evaluator, reports and recovery
+sources. The final publication additionally carries sparse actor phase logging,
+packaging-report visibility and documentation. Its own exact-source CI and
+selected portable products are linked in
+[Draft PR 1](https://github.com/techrote/ENTROPY-STATION/pull/1);
+a newer branch head alone is never product qualification.
+
+The source remains **Experimental / Draft / HOLD**. Godot 4.8 with stock
+Rapier 0.36.1 fails editor import on both OS. Opposing dynamic contacts remain
+adverse at tested normal EVA and vessel speeds as well as high speed.
+Custom CCD research binaries remain unselected. The synchronized
+[native momentum probe](native-momentum-probe-001.md) reproduces hull angular
+errors; cached public transforms do not explain them away. Magnetic attachment
+to a dynamic support also retains a separate conservation failure. Owner hardware
+throughput and human control feel remain unmeasured.
 
 ## Run the orbital recovery expedition
 
@@ -102,8 +114,11 @@ Supplementary scenes are:
 - scenes/laboratories/physical/actors_lab.tscn
 - scenes/laboratories/physical/spacecraft_lab.tscn
 
-Use run_lab.py --prepare-only --stage PATH, then launch the recorded engine with
---path PATH and the desired res:// scene path. The source project stays intact.
+Use `python tools/physical/run_lab.py --prepare-only --stage ../entropy-physical-stage`,
+then launch the recorded engine with `--path ../entropy-physical-stage` and the
+desired `res://` scene path. The stage must be empty and outside the checkout
+and its ancestors; reusing a nonempty stage is refused. The source project
+stays intact.
 
 ## Qualification and evidence
 
