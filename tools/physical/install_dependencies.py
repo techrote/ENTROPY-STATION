@@ -46,9 +46,13 @@ def acquire(asset, cache_dir):
     target = cache_dir / (asset["sha256"][:16] + "-" + asset["name"])
     reused = target.is_file() and sha256(target) == asset["sha256"]
     if not reused:
-        temporary = target.with_suffix(target.suffix + ".part")
         last_error = None
         for attempt in range(3):
+            # Independent stages may share an authenticated archive cache. A
+            # fixed .part name lets one downloader truncate another's bytes.
+            handle, name = tempfile.mkstemp(prefix=target.name + ".", suffix=".part", dir=cache_dir)
+            os.close(handle)
+            temporary = Path(name)
             try:
                 request = urllib.request.Request(
                     asset["url"], headers={"User-Agent": "EntropyStation-PhysicalQualification/1"}
@@ -65,11 +69,11 @@ def acquire(asset, cache_dir):
                 break
             except (urllib.error.URLError, OSError) as exc:
                 last_error = exc
-                if temporary.exists():
-                    temporary.unlink()
                 if attempt == 2:
                     raise RuntimeError(f"Dependency acquisition failed: {asset['name']}") from last_error
                 time.sleep(1 + attempt)
+            finally:
+                temporary.unlink(missing_ok=True)
     return target, {
         "name": asset["name"], "url": asset["url"],
         "expected_sha256": asset["sha256"], "actual_sha256": sha256(target),
@@ -92,6 +96,13 @@ def safe_member(info, destination):
 
 
 def extract_archive(archive, destination):
+    """Publish complete members atomically, preserving an identical live engine.
+
+    Opening an existing executable for writing fails with ETXTBSY on Linux and
+    can break concurrent launches elsewhere. Compare against the authenticated
+    archive, then replace only different bytes through a unique sibling file.
+    ZIP CRC validation completes before a replacement becomes visible.
+    """
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive) as z:
@@ -101,8 +112,33 @@ def extract_archive(archive, destination):
                 target.mkdir(parents=True, exist_ok=True)
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
-            with z.open(info) as source, target.open("wb") as out:
-                shutil.copyfileobj(source, out)
+            if target.is_file() and target.stat().st_size == info.file_size:
+                with z.open(info) as source, target.open("rb") as existing:
+                    identical = True
+                    while chunk := source.read(1024 * 1024):
+                        if existing.read(len(chunk)) != chunk:
+                            identical = False
+                            break
+                if identical:
+                    continue
+            handle, name = tempfile.mkstemp(prefix=target.name + ".", suffix=".extracting", dir=target.parent)
+            temporary = Path(name)
+            try:
+                with os.fdopen(handle, "wb") as out, z.open(info) as source:
+                    shutil.copyfileobj(source, out)
+                # Preserve ordinary executable permissions without carrying
+                # privileged archive bits into an extracted dependency.
+                mode = ((info.external_attr >> 16) & 0o777) or 0o644
+                temporary.chmod(mode)
+                try:
+                    temporary.replace(target)
+                except PermissionError:
+                    # On Windows another installer may already have published
+                    # and started these exact bytes since the initial check.
+                    if not target.is_file() or sha256(target) != sha256(temporary):
+                        raise
+            finally:
+                temporary.unlink(missing_ok=True)
     return destination
 
 

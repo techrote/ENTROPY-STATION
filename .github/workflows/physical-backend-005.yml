@@ -1,0 +1,71 @@
+name: ES-PHYSICAL-005 application comparison
+on:
+  push:
+    branches: [renaissance/physical-backend-005]
+    paths:
+      - .github/workflows/physical-backend-005.yml
+      - tools/physical/backend_005_ci.json
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+concurrency:
+  group: es-physical-005-application-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    name: Application ${{ matrix.variant }} / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        variant: [reference, candidate]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.variant == 'reference' && 'd8ffd76e46248f51ccffbf2d2e2f374ec29ae956' || github.sha }}
+      - name: Validate source, foundation and provenance helpers
+        run: |
+          python tools/validate_foundation.py
+          python -m compileall -q tools/physical tests/physical
+          python -m unittest discover -s tests/physical -p "test_*.py" -v
+      - name: Run all original physical checks with authenticated stock dependencies
+        run: python tools/physical/qualify.py --engine 4.7.2-stable --stage "${{ runner.temp }}/es-005-core" --cache "${{ runner.temp }}/es-005-toolchain" --output artifacts/physical/core
+      - name: Preserve long-duration and adverse support observations
+        if: ${{ always() && !cancelled() }}
+        run: python tools/physical/extended_qualification.py --stage "${{ runner.temp }}/es-005-core" --output artifacts/physical/extended
+      - name: Render the complete expedition at normal timing
+        if: ${{ always() && !cancelled() && runner.os == 'Linux' }}
+        run: python tools/physical/render_evidence.py --stage "${{ runner.temp }}/es-005-core" --output artifacts/physical/rendered
+      - name: Retain exact-source evidence, including failed scientific cases
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backend005-application-${{ matrix.variant }}-${{ matrix.os }}
+          path: artifacts/physical
+          if-no-files-found: error
+          retention-days: 30
+  export:
+    name: Portable candidate / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Export and execute the complete native product after ZIP extraction
+        run: python tools/physical/package_evaluator.py --engine 4.7.2-stable --stage "${{ runner.temp }}/es-005-export" --output artifacts/portable
+      - name: Retain portable evaluator, notices and byte receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backend005-portable-stock-${{ matrix.os }}
+          path: artifacts/portable
+          if-no-files-found: error
+          retention-days: 30
