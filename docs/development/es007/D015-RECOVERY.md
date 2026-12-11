@@ -33,3 +33,17 @@ Each particle manager owns a private RNG and ephemeral state. World bounds are14
 The channel normal is an image-space luminance gradient, not measured depth. The emissive channel is a warm/cyan chroma-luminance estimate, not calibrated light output. The live3D spindle uses geometric normals and no3D physical bodies. Sparks, gas/steam, plasma, smoke and directional thruster trails are bounded Canvas effects attached to accepted observations, not a volumetric fluid simulation.
 
 The pre-D015 rendered route traversed spacecraft contact/dock, drone service passage, electrical restoration and both ground families. Its save gate correctly rejected a reused test slot (expected revision0, actual2); integration isolated that harness slot. Its software renderer statistics and imagery remain historical and must not be relabelled as final D015 evidence.
+
+## CI commands and derived-asset separation
+
+The numerical maps are derived build outputs. Keep tracked canonical source bytes unchanged for the staging Git-blob check. These helpers use Python's standard library only:
+
+    godot --headless --path . --script art_source/reclamation/bake_material_channels.gd
+    python tools/reclamation/configure_material_channels.py --project .
+    godot --headless --path . --editor --quit
+    python tools/reclamation/manifest_material_channels.py --project . --output <evidence>/derived-material-channels.json
+    godot --headless --path . --script tests/reclamation/fx_qualification_007.gd
+
+The bake writes20 PNGs below art_source/reclamation/channels and material_channels.json beside generation.json. The configure helper creates their ordinary lossless mipmapped Godot import descriptors. The manifest helper checks50 input/output identity and exact-UV registration conditions, records source Git-blob identities, output SHA256/Git-blob identities and generator SHA256, and never rewrites tracked assets.json. Include those derived files and the generated manifest in staging.
+
+Run tests/reclamation/visual_route_007.gd under the existing render helper/Xvfb after integration's isolated-slot fix. Publish02-physical-berth.png and03-powered-interior.png plus rendered-frames.json to an isolated evidence branch keyed by exact product source SHA. Frame metadata includes actual selected-camera agreement, native worker key, adapter, physical tick, and cumulative causal-FX counts. They remain software-rendered evidence, separate from owner hardware.
