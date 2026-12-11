@@ -577,8 +577,145 @@ func _run() -> void:
 	await _ground_recovery()
 	await _occupancy_restore_and_clearance()
 	await _coordinate_host_boundaries()
+	await _snapshot_pose_publication()
+	await _compact_admission_boundaries()
 	metrics.test_physics_ticks = Engine.get_physics_frames()
 	world.queue_free()
 	await process_frame
 	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors", "checks": checks, "failures": failures, "retained_failures": retained_failures, "backend_2d": backend2, "backend_3d": backend3, "metrics": metrics}))
 	quit(0 if failures == 0 else 1)
+
+func _native_actor_kinematics(body: Variant, planar: bool) -> Dictionary:
+	if planar:
+		var state: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+		if state != null:
+			return {"available": true, "position": Actor2.canonical(state.transform.origin),
+				"basis": Basis(Vector3.BACK, -state.transform.get_rotation()), "velocity": Actor2.canonical(state.linear_velocity),
+				"spin": Vector3(0.0, 0.0, -state.angular_velocity), "com_local": Actor2.canonical(state.center_of_mass_local)}
+	else:
+		var state: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(body.get_rid())
+		if state != null:
+			return {"available": true, "position": state.transform.origin, "basis": state.transform.basis,
+				"velocity": state.linear_velocity, "spin": state.angular_velocity, "com_local": state.center_of_mass_local}
+	return {"available": false, "position": Vector3.ZERO, "basis": Basis.IDENTITY, "velocity": Vector3.ZERO,
+		"spin": Vector3.ZERO, "com_local": Vector3.ZERO}
+
+func _snapshot_pose_publication() -> void:
+	var observations: Array[Dictionary] = []
+	for planar: bool in [true, false]:
+		for stage: String in ["active", "inactive", "seated"]:
+			var body: Variant = Actor2.new() if planar else Actor3.new()
+			body.configure("test:published-pose:" + stage + (":2d" if planar else ":3d"), Vector3(340.0, 30.0, 0.0), "inertial")
+			body.set_gravity(Vector3.ZERO)
+			world.add_child(body)
+			await _step(3)
+			for changed_mass: float in [200.0, 60.0]:
+				if stage == "inactive":
+					body.set_physics_authority(false)
+				elif stage == "seated":
+					_check(body.enter_vehicle("ship:publication-probe"), stage + " native publication test seats actor")
+				var record: Dictionary = body.snapshot()
+				var point := Vector3(355.0, 32.0, 0.0 if planar else -4.0)
+				var q: Quaternion = Quaternion(Vector3.BACK if planar else Vector3(1.0, 2.0, 3.0).normalized(), 0.65)
+				var velocity := Vector3(2.0, -1.0, 0.0 if planar else 0.5)
+				var spin: Vector3 = Vector3(0.0, 0.0, 0.3) if planar else Vector3(0.4, -0.2, 0.3)
+				record.mass_kg = changed_mass
+				record.pose_m.position_xyz = Actor3._array(point)
+				record.pose_m.quaternion_xyzw = [q.x, q.y, q.z, q.w]
+				record.linear_velocity_m_s = Actor3._array(velocity)
+				record.angular_velocity_rad_s = Actor3._array(spin)
+				var label: String = stage + ("_2d_" if planar else "_3d_") + str(changed_mass)
+				_check(body.import_snapshot(record), label + " changed-mass/pose snapshot imported")
+				if stage == "inactive":
+					_check(body.freeze and body.collision_layer == 0 and not body.visible, label + " import preserves inactive exclusion")
+					_check(body.set_physics_authority(true), label + " authority reactivation accepted")
+				elif stage == "seated":
+					_check(body.freeze and body.collision_layer == 0 and not body.visible and body.session.vehicle_id == "ship:publication-probe", label + " import preserves seated exclusion")
+					_check(body.exit_vehicle(point, velocity, {"orientation": q, "angular_velocity_rad_s": spin}), label + " complete departure publishes actor participation")
+				var before: Dictionary = _native_actor_kinematics(body, planar)
+				_check(before.available, label + " direct state available without elapsed tick")
+				var expected_basis := Basis(q)
+				var axes_error: float = maxf(Vector3(before.basis.x).distance_to(expected_basis.x), maxf(Vector3(before.basis.y).distance_to(expected_basis.y), Vector3(before.basis.z).distance_to(expected_basis.z)))
+				var pose_error: float = Vector3(before.position).distance_to(point)
+				_check(pose_error < 0.00001 and axes_error < 0.00001, label + " same-tick native pose uses imported axes")
+				_check(Vector3(before.velocity).distance_to(velocity) < 0.00001 and Vector3(before.spin).distance_to(spin) < 0.00001, label + " publication preserves declared velocity and spin")
+				var angular_impulse: Vector3 = Vector3(0.0, 0.0, 3.0) if planar else Vector3(1.0, 2.0, 3.0)
+				if planar:
+					body.apply_central_impulse(Actor2.canvas(Vector3(changed_mass, 0.0, 0.0)))
+					body.apply_torque_impulse(-angular_impulse.z * 64.0 * 64.0)
+				else:
+					body.apply_central_impulse(Vector3(changed_mass, 0.0, 0.0))
+					body.apply_torque_impulse(angular_impulse)
+				var after: Dictionary = _native_actor_kinematics(body, planar)
+				var velocity_error: float = (Vector3(after.velocity) - Vector3(before.velocity)).distance_to(Vector3.RIGHT)
+				var spin_change: Vector3 = Vector3(after.spin) - Vector3(before.spin)
+				var measured_angular_impulse: Vector3
+				if planar:
+					measured_angular_impulse = Vector3(0.0, 0.0, spin_change.z * float(body.inertia) / (64.0 * 64.0))
+				else:
+					measured_angular_impulse = expected_basis * (Vector3(body.inertia) * (expected_basis.transposed() * spin_change))
+				var angular_error: float = measured_angular_impulse.distance_to(angular_impulse)
+				_check(after.available and velocity_error < 0.00001, label + " immediate impulse uses changed mass")
+				_check(angular_error < 0.0002, label + " immediate torque impulse uses imported inertia axes")
+				_check(int(body.center_of_mass_mode) == 0 and Vector3(after.com_local).length() < 0.00001, label + " automatic standing COM is preserved")
+				observations.append({"label": label, "mass_kg": changed_mass, "pose_error_m": pose_error,
+					"basis_axis_error": axes_error, "unit_velocity_increment_error_m_s": velocity_error,
+					"angular_impulse_error_nms": angular_error, "com_local_m": Actor3._array(after.com_local)})
+			body.queue_free()
+			await _step(3)
+	metrics.snapshot_pose_publication = observations
+
+func _compact_admission_boundaries() -> void:
+	var observations: Array[Dictionary] = []
+	for planar: bool in [true, false]:
+		var body: Variant = Actor2.new() if planar else Actor3.new()
+		body.configure("test:compact-admission:" + ("2d" if planar else "3d"), Vector3(380.0, 40.0, 0.0), "inertial")
+		body.set_gravity(Vector3.ZERO)
+		world.add_child(body)
+		_check(body.vehicle_admission_status().accepted and body.domain_transfer_admission("3d" if planar else "2d").accepted, "fresh standing capsule admitted without an extra physics tick")
+		await _step(3)
+		var standing_record: Dictionary = body.snapshot()
+		await _step(8, [[body, {"crouch": true}]])
+		var compact_record: Dictionary = body.snapshot()
+		var geometry: Dictionary = compact_record.state.physical_geometry
+		var before_state: Dictionary = body.export_physical_state()
+		var before_pose: Dictionary = _native_actor_kinematics(body, planar)
+		_check(geometry.status == "compact_geometry_not_represented" and absf(float(geometry.height_m) - 1.15) < 0.00001, "actual compact capsule remains available in presentation snapshot")
+		var transfer: Dictionary = body.domain_transfer_admission("3d" if planar else "2d")
+		var boarding: Dictionary = body.vehicle_admission_status()
+		_check(not transfer.accepted and transfer.reason == "compact_geometry_not_represented" and not body.can_transfer_domain("3d" if planar else "2d"), "compact transfer rejected with explicit geometry reason")
+		_check(not boarding.accepted and boarding.reason == "compact_geometry_not_represented" and not body.enter_vehicle("ship:blocked-compact"), "compact boarding rejected before occupancy")
+		_check(not body.import_snapshot(compact_record), "compact presentation record cannot silently restore as standing")
+		_check(not body.import_snapshot(standing_record), "full snapshot cannot overwrite an unsettled compact target")
+		_check(body.export_physical_state() == before_state and body.session.vehicle_id.is_empty() and Vector3(_native_actor_kinematics(body, planar).position).distance_to(before_pose.position) < 0.00001, "compact admission refusals preserve authoritative state")
+		_check(int(body.center_of_mass_mode) == 0 and Vector3(before_pose.com_local).distance_to(Vector3(0.0, -0.325, 0.0)) < 0.00001, "compact geometry retains its actual automatic COM")
+		var clone: Variant = Actor2.new() if planar else Actor3.new()
+		clone.configure("test:compact-clone:" + ("2d" if planar else "3d"), Vector3(390.0, 40.0, 0.0), "inertial")
+		clone.set_gravity(Vector3.ZERO)
+		world.add_child(clone)
+		var clone_before: Dictionary = clone.export_physical_state()
+		var clone_identity: String = clone.entity_id
+		var clone_position: Variant = clone.position
+		_check(not clone.import_snapshot(compact_record) and clone.export_physical_state() == clone_before and clone.entity_id == clone_identity and clone.position == clone_position and absf(float(clone._height_m) - 1.8) < 0.00001, "new standing target rejects unsupported compact source without mutation")
+		_feed(body, {"crouch": false})
+		# Exercise the real two-query stand-up path before its deferred shape writes run.
+		if planar:
+			body._update_compact(false, Actor2.canonical(body.global_position), body.global_transform)
+			body._update_compact(false, Actor2.canonical(body.global_position), body.global_transform)
+		else:
+			body._update_compact(false, body.global_transform)
+			body._update_compact(false, body.global_transform)
+		var pending: Dictionary = body.physical_geometry_state()
+		_check(pending.status == "physical_shape_not_settled" and not body.vehicle_admission_status().accepted and not body.can_transfer_domain("3d" if planar else "2d"), "deferred stand-up shape remains fenced until publication")
+		await _step(6, [[body, {"crouch": false}]])
+		var settled: Dictionary = body.physical_geometry_state()
+		_check(settled.status == "standing_settled" and Vector3(Session.read_vector(settled.com_local_m)).length() < 0.00001, "standing geometry and automatic COM settle physically")
+		_check(body.vehicle_admission_status().accepted and body.can_transfer_domain("3d" if planar else "2d"), "standing actor becomes admissible again")
+		_check(body.enter_vehicle("ship:standing-ready"), "settled standing actor can board")
+		_check(body.exit_vehicle(Vector3(382.0, 40.0, 0.0), Vector3.ZERO), "settled actor can disembark after geometry recovery")
+		observations.append({"domain": "2d" if planar else "3d", "compact": geometry, "pending": pending, "settled": settled})
+		body.queue_free()
+		clone.queue_free()
+		await _step(3)
+	metrics.compact_admission = observations
+

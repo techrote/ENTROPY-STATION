@@ -142,3 +142,26 @@ Before the latest outage, the exact local seat/clearance implementation at dc745
 The later local moving-frame/boot implementation passed the 21-check soak: 43,430 actual ticks, 723.83 simulated seconds, 600 seconds on the translating/rotating support, 120 loaded rope attachment cycles per domain, node retirement, and 4/16/64 suits per domain. Maximum planted drift was about 0.03058 m in 2D and 0.01108 m in 3D; attachment remained present throughout 35,880 sampled support ticks. Rope pair momentum stayed within approximately 2.75e-6 N·s in that tested creation order.
 
 Those are historical observations, not substitute receipts for reconstructed bytes. `actors-recovery-status.json` identifies reconstruction status and pending raw-evidence recovery. The open dynamic-support case remains an explicit blocker. Headless timing reports whole host-loop cost per actual tick and cannot establish TITAN RTX rendered throughput or Windows owner control acceptance.
+
+## Same-tick pose publication and compact-geometry admission
+
+Accepted full-snapshot imports now flush pending transforms in both dimensions. Re-enabling an actor or disembarking also publishes its current transform before returning. This corrects a measured same-tick pose lag; it does not change locomotion, support force, tether, grip or flight formulas. Automatic centre-of-mass calculation remains enabled. The selected actors do not use the spacecraft custom-COM mass reset: actual 200 kg and 60 kg impulse probes already showed correct mass response under the actor's automatic-COM path.
+
+A standing astronaut's body origin is the supported mass-reference point for domain transfer and crew boarding. Compact traversal offsets its capsule and automatic COM. The current shared actor state does not describe that compact shape as a reconstructable physical body, so compact or still-changing geometry is explicitly refused at these admission boundaries.
+
+| API or field | Meaning |
+|---|---|
+| `physical_geometry_state()` | Current height, standing height, local COM, and standing/compact/pending status. |
+| `domain_transfer_admission(destination)` | Read-only `{accepted, reason}` admission, including physical attachments, authority and geometry. |
+| `can_transfer_domain(destination)` | Compatible boolean delegation to structured admission. |
+| `vehicle_admission_status()` | Read-only boarding preflight; call before adding crew mass to a ship. |
+| `snapshot().state.physical_geometry` | Additive presentation metadata: `status`, `height_m`, `standing_height_m`, `com_local_m`. |
+| `standing_settled` | Full standing capsule, zero child offset and supported COM reference. Freshly constructed centred standing bodies need no artificial extra tick. |
+| `compact_geometry_not_represented` | Ordinary compact presentation snapshots remain available; transfer, boarding and full-snapshot import are refused. |
+| `physical_shape_not_settled` | Deferred height/offset or mass-centroid publication is still pending after a stance change. Admission resumes when the actual shape settles. |
+
+Full-snapshot import also refuses an explicitly unsupported geometry record, or a currently compact/pending target, before mutating identity, equipment or physical state. It does not silently recreate a compact presentation record as a standing body. Resource/equipment-only adapter payloads retain their existing interface. A future compact-domain handoff must explicitly carry shape and COM semantics before widening this bound.
+
+The new primary cohort adds actual same-tick native-response observations for standing, inactive/reactivated and seated/disembarked actors at 200 kg and 60 kg in both dimensions. It checks pose, rotated inertia response, preserved velocity/spin, automatic COM and physical exclusion while inactive. Additional real crouch/stand cases check presentation snapshots, explicit refusal, rejection atomicity, the deferred-shape interval and safe re-admission. All former 297 checks remain. This source revision requires fresh qualification; prior passing counts are not a result for it.
+
+The underlying adverse support experiment remains unselected. Source `0be4f57f198fb4ca3096c14a8dbb78498221207f` executed 148 experimental checks with 26 retained failures on both operating systems, while its then-selected actors passed 297/297, laboratory 15/15 and sustained checks 21/21. Exact rows and the contact/timestep analysis are retained in the evidence index and `actors-support-angular-investigation.md`.

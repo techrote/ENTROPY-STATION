@@ -130,6 +130,8 @@ func _refresh_participation() -> void:
 		_support.clear()
 	elif session.mode == "seated":
 		session.mode = "drift"
+	if participates and is_inside_tree():
+		force_update_transform()
 
 func set_authority_active(active: bool) -> bool:
 	return set_physics_authority(active)
@@ -137,10 +139,54 @@ func set_authority_active(active: bool) -> bool:
 func has_active_constraints() -> bool:
 	return magnetic or session.tether.active or _valid(_grabbed) != null or not session.vehicle_id.is_empty()
 
-func can_transfer_domain(_destination_domain: String) -> bool:
+func physical_geometry_state() -> Dictionary:
+	var standing_height: float = float(session.profile.height_m)
+	var compact: bool = not is_equal_approx(_height_m, standing_height)
+	var com := Vector3.ZERO
+	if is_inside_tree():
+		var direct: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(get_rid())
+		if direct != null:
+			com = direct.center_of_mass_local
+	var pending: bool = _shape == null or _collision == null
+	if not pending:
+		pending = absf(_shape.height - standing_height) > 0.00001 or _collision.position.length() > 0.00001 or com.length() > 0.00001
+	var status: String = "compact_geometry_not_represented" if compact else ("physical_shape_not_settled" if pending else "standing_settled")
+	return {"status": status, "height_m": _height_m, "standing_height_m": standing_height, "com_local_m": _array(com)}
+
+func domain_transfer_admission(_destination_domain: String) -> Dictionary:
 	if not has_canonical_simulation_host():
+		return {"accepted": false, "reason": "nonidentity_simulation_host"}
+	if not authority_active:
+		return {"accepted": false, "reason": "inactive_physical_authority"}
+	if has_active_constraints():
+		return {"accepted": false, "reason": "physical_attachment_active"}
+	var geometry: Dictionary = physical_geometry_state()
+	return {"accepted": geometry.status == "standing_settled", "reason": geometry.status}
+
+func can_transfer_domain(destination_domain: String) -> bool:
+	return bool(domain_transfer_admission(destination_domain).accepted)
+
+func vehicle_admission_status() -> Dictionary:
+	if not has_canonical_simulation_host():
+		return {"accepted": false, "reason": "nonidentity_simulation_host"}
+	if not authority_active:
+		return {"accepted": false, "reason": "inactive_physical_authority"}
+	if not session.vehicle_id.is_empty():
+		return {"accepted": false, "reason": "vehicle_occupancy_active"}
+	if session.tether.active or _valid(_grabbed) != null:
+		return {"accepted": false, "reason": "physical_attachment_active"}
+	var geometry: Dictionary = physical_geometry_state()
+	return {"accepted": geometry.status == "standing_settled", "reason": geometry.status}
+
+func _snapshot_geometry_supported(state: Dictionary) -> bool:
+	if not state.has("physical_geometry"):
+		return true
+	var geometry: Variant = state.physical_geometry
+	if not geometry is Dictionary or str(geometry.get("status", "")) != "standing_settled":
 		return false
-	return not has_active_constraints()
+	var recorded_height: Variant = geometry.get("height_m")
+	var recorded_com: Variant = Session.read_vector(geometry.get("com_local_m"))
+	return (recorded_height is int or recorded_height is float) and is_finite(float(recorded_height)) and absf(float(recorded_height) - float(session.profile.height_m)) <= 0.00001 and recorded_com != null and Vector3(recorded_com).length() <= 0.00001
 
 func export_physical_state() -> Dictionary:
 	return session.export_state()
@@ -164,16 +210,20 @@ func snapshot() -> Dictionary:
 		"physics_domain": "3d", "generation": generation,
 		"pose_m": {"position_xyz": _array(position), "quaternion_xyzw": [q.x, q.y, q.z, q.w]},
 		"linear_velocity_m_s": _array(linear_velocity), "angular_velocity_rad_s": _array(angular_velocity),
-		"mass_kg": mass, "state": {"adapter": export_physical_state(), "pose_frame": "sector_local_canonical", "simulation_host": "identity", "physical_inertia_kg_m2": _array(inertia), "mode": session.mode,
+		"mass_kg": mass, "state": {"adapter": export_physical_state(), "pose_frame": "sector_local_canonical", "simulation_host": "identity", "physical_geometry": physical_geometry_state(), "physical_inertia_kg_m2": _array(inertia), "mode": session.mode,
 		"grounded": grounded, "magnetic": magnetic, "climbing": climbing, "tether": session.tether.snapshot(), "grip": grip_state()}}
 
 func import_snapshot(record: Dictionary) -> bool:
 	if not has_canonical_simulation_host():
 		return false
+	if physical_geometry_state().status != "standing_settled":
+		return false
 	var parsed: Dictionary = Session.read_record(record, "3d")
 	if parsed.is_empty():
 		return false
 	var payload: Dictionary = record.get("state", {})
+	if not _snapshot_geometry_supported(payload):
+		return false
 	var adapter: Variant = payload.get("adapter", payload)
 	if not adapter is Dictionary or not import_physical_state(adapter):
 		return false
@@ -185,12 +235,12 @@ func import_snapshot(record: Dictionary) -> bool:
 	angular_velocity = parsed.spin
 	inertia *= float(parsed.mass) / mass
 	mass = float(parsed.mass)
+	if is_inside_tree():
+		force_update_transform()
 	return true
 
 func enter_vehicle(id: String) -> bool:
-	if not has_canonical_simulation_host():
-		return false
-	if not authority_active or id.is_empty() or not session.vehicle_id.is_empty() or session.tether.active or _valid(_grabbed) != null:
+	if id.is_empty() or not bool(vehicle_admission_status().accepted):
 		return false
 	session.vehicle_id = id
 	_refresh_participation()
