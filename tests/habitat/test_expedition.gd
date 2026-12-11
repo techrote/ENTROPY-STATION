@@ -207,6 +207,55 @@ func _ui() -> void:
 	_check(scene._profile.item_count==3,"Survival profiles remain accessible in the playable scene")
 	_check(scene._speed.item_count==4,"Time controls are visible and accessible")
 	_check(scene._actions.get_child_count()>0 and scene._exits.get_child_count()>0,"Actions and connected hatches are usable UI controls")
+	scene._profile.item_selected.emit(1)
+	_check(scene.model.status().difficulty=="standard","Visible difficulty control changes actual survival model")
+	scene._speed.item_selected.emit(2)
+	_check(scene.model.time_scale==5.0,"Visible time control changes actual scheduling rate")
+	var key: InputEventKey = InputEventKey.new()
+	key.pressed=true
+	key.physical_keycode=KEY_TAB
+	var chart_before: bool = scene.habitat_view.chart_mode
+	scene._input(key)
+	_check(scene.habitat_view.chart_mode!=chart_before,"Tab switches the actual district chart while controls can hold focus")
+	key.physical_keycode=KEY_J
+	scene._input(key)
+	_check(scene._tabs.current_tab==2,"Journal hotkey reveals recorded operational knowledge")
+	key.physical_keycode=KEY_ESCAPE
+	var paused_before: bool = scene.model.paused
+	scene._input(key)
+	_check(scene.model.paused!=paused_before,"Pause hotkey controls the simulation authority")
+	scene.queue_free()
+	await process_frame
+
+func _capture_campaign(expedition: RefCounted) -> void:
+	var directory: String = ""
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--habitat-capture-dir="):
+			directory=argument.trim_prefix("--habitat-capture-dir=")
+	if directory.is_empty():
+		return
+	if not _check(DisplayServer.get_name()!="headless","Rendered campaign capture requires an actual display backend"):
+		return
+	DirAccess.make_dir_recursive_absolute(directory)
+	var scene: Control = load("res://scenes/laboratories/habitat/habitat_lab.tscn").instantiate()
+	root.add_child(scene)
+	await process_frame
+	var restored: Dictionary = scene.model.restore(expedition.snapshot())
+	if not _ok(restored,"Rendered demonstration adopts the actual completed expedition"):
+		scene.queue_free()
+		return
+	scene.model.paused=true
+	scene._refresh()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var result: Error = root.get_texture().get_image().save_png(directory.path_join("restored-refuge.png"))
+	_check(result==OK,"Save actual restored-refuge render")
+	scene.habitat_view.chart_mode=true
+	scene.habitat_view.queue_redraw()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	result=root.get_texture().get_image().save_png(directory.path_join("district-chart.png"))
+	_check(result==OK,"Save actual explored-district render")
 	scene.queue_free()
 	await process_frame
 
@@ -214,5 +263,6 @@ func _run() -> void:
 	var expedition: RefCounted = _campaign()
 	_persistence(expedition)
 	await _ui()
+	await _capture_campaign(expedition)
 	print(JSON.stringify({"suite":"habitat_integrated_expedition","checks":checks,"failures":failures,"findings":findings,"evidence":"actual graph plus generated world plus gameplay plus filesystem; headless functionality only"}))
 	quit(0 if failures.is_empty() else 1)

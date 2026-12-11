@@ -1,6 +1,6 @@
 extends RefCounted
 ## Original provisional observations, not a finalized historical canon.
-const CONTENT_VERSION: int = 2
+const CONTENT_VERSION: int = 3
 
 static func rooms() -> Array:
 	return [

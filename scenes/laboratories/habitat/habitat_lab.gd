@@ -11,6 +11,7 @@ const AMBER = Color("#efbd79")
 var model = Expedition.new()
 var habitat_view = null
 var _telemetry: RichTextLabel
+var _warnings: Label
 var _inventory: RichTextLabel
 var _journal: RichTextLabel
 var _systems: RichTextLabel
@@ -20,6 +21,8 @@ var _clock: Label
 var _pause: Button
 var _actions: VBoxContainer
 var _exits: VBoxContainer
+var _action_scroll: ScrollContainer
+var _exit_controls: Dictionary = {}
 var _tabs: TabContainer
 var _profile: OptionButton
 var _speed: OptionButton
@@ -50,7 +53,7 @@ func _ready() -> void:
 		elif arg == "--habitat-chart":
 			habitat_view.chart_mode = true
 	# Reopening the evaluator resumes the exact saved state. A corrupt file is not overwritten.
-	if _capture_path.is_empty() and FileAccess.file_exists(Expedition.SAVE_PATH):
+	if _capture_path.is_empty() and (FileAccess.file_exists(Expedition.SAVE_PATH) or FileAccess.file_exists(Expedition.SAVE_PATH+".previous")):
 		var resumed: Dictionary = model.load_from()
 		if not resumed.get("ok",false):
 			_status.text = "Saved expedition needs attention. The original file is preserved; F9 retries recovery."
@@ -159,10 +162,16 @@ func _build_interface() -> void:
 	side.add_child(readout_title)
 	_telemetry = _rich(146)
 	side.add_child(_telemetry)
+	_warnings = Label.new()
+	_warnings.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_warnings.modulate = AMBER
+	_warnings.add_theme_font_size_override("font_size",14)
+	side.add_child(_warnings)
 	_tabs = TabContainer.new()
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	side.add_child(_tabs)
 	var action_scroll: ScrollContainer = ScrollContainer.new()
+	_action_scroll = action_scroll
 	action_scroll.name = "Actions"
 	action_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_tabs.add_child(action_scroll)
@@ -312,6 +321,11 @@ func _refresh() -> void:
 		float(survival.get("oxygen_mol",0.0)),int(round(float(survival.get("suit_integrity",1.0))*100)),
 		float(survival.get("battery_j",0.0))/1000.0,int(round(float(survival.get("health",100.0))))]
 	_objective.text = str(status.get("objective","Explore and restore the district."))
+	var warning_rows: PackedStringArray = []
+	for warning in status.get("warnings",[]):
+		warning_rows.append(str(warning))
+	_warnings.text = "\n".join(warning_rows)
+	_warnings.visible = not warning_rows.is_empty()
 	_clock.text = "%02d:%02d elapsed%s" % [int(model.elapsed_s)/60,int(model.elapsed_s)%60," · %.1fs queued" % model.pending_s if model.pending_s>0.5 else ""]
 	_pause.text = "Continue · Esc" if model.paused else "Pause · Esc"
 	_profile.select(maxi(0,["relaxed","standard","demanding"].find(str(status.get("difficulty","relaxed")))))
@@ -364,6 +378,7 @@ func _refresh_actions() -> void:
 	_action_signature = signature
 	_clear(_actions)
 	_clear(_exits)
+	_exit_controls.clear()
 	for row in actions:
 		var button: Button = _button(str(row.label),_action.bind(str(row.id),str(row.get("target_id","")),row.get("params",{})))
 		button.disabled = not bool(row.get("enabled",true))
@@ -375,6 +390,7 @@ func _refresh_actions() -> void:
 	for edge in exits:
 		var group: VBoxContainer = VBoxContainer.new()
 		_exits.add_child(group)
+		_exit_controls[str(edge.target_id)] = group
 		var label: Label = Label.new()
 		label.text = ("› " if edge.target_id == _selected_exit else "") + str(edge.label)
 		label.modulate = AMBER if edge.target_id == _selected_exit else TEXT
@@ -443,6 +459,8 @@ func _focus_exit(id: String) -> void:
 			_selected_exit = id
 			_tabs.current_tab = 0
 			_refresh()
+			if _exit_controls.has(id):
+				_action_scroll.call_deferred("ensure_control_visible",_exit_controls[id])
 			return
 	_status.text = "Move through connected hatches to survey that location."
 

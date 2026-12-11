@@ -19,12 +19,20 @@ Exactly three actual specialist agents were started. Each owns separate paths. S
 
 ## Execution recovery
 
-The shared executor disconnected after successful intake and worktree creation, before implementation. Development continued using authenticated GitHub tree and commit operations. CI on Windows and Linux is the runtime authority during this outage. Untested source is explicitly work in progress, never a passing qualification.
+The shared executor disconnected after successful intake and worktree creation, before implementation. Development continued using authenticated GitHub tree and commit operations. Windows/Linux CI qualified the initial implementation during this interval. The executor subsequently recovered, allowing direct local runtime experiments, actual expedition tests and rendered inspection.
 
-This is a progress checkpoint. Detailed test results and exact candidate identities are recorded in the eventual qualification report. No merge is authorised.
+The cumulative expedition, corrected failure recovery, construction route, portable workflow and independent source recovery are now implemented. Detailed test results and exact candidate identities are recorded in [qualification.md](qualification.md), with the runnable guide in [README.md](README.md). Publication is [Draft PR #3](https://github.com/techrote/ENTROPY-STATION/pull/3). No merge is authorised.
 
 ## Expedition
 
 The provisional Sepulchral Anchorage district demonstrates arrival, pressure inspection, connected traversal, fault diagnosis, salvage, coolant and power restoration, operational knowledge, inhabitant response, a restored refuge, and save/resume. Settings remain accessible. The mission-specific scene is launched independently of the coordination-owned bootstrap.
 
 The habitat laboratory uses a continuous inspection controller without rigid-body authority; mission 001 supplies physical astronaut/ship integration in convergence. Placeholder environment manifests are replaceable by mission 002's art without rebuilding simulation topology.
+
+## Source and delivery custody
+
+Shell Git reads worked, but direct authenticated push was unavailable. Selected complete trees were therefore published through the authenticated GitHub connector, with exact tree equality checked before the assigned reference advanced. The original local/source-test identities remain recoverable through the verified [source checkpoint bundle](recovery/README.md). No sibling branch or shared project/schema file was changed.
+
+The first full portable checkpoint passed 1,305 assertions on each of Windows and Linux. The refined eight-suite local product passed 1,611. Each final portable is independently gated by its own complete CI run and contains its source/engine identity and file manifest. Software-rendered reference images are explicitly separate from hardware acceptance.
+
+Temporary disk exhaustion during documentation/capture preparation was resolved by removing only this mission's generated evaluator copies after their hashes and extracted-launch evidence were preserved. Source, logs and receipts were retained.

@@ -78,6 +78,20 @@ An additional transactional boundary review reaches **236 checks with no failure
 
 The independent clock and impact review reaches **253 checks with no failures**. Gameplay restore now requires its completed elapsed time to match both survival and autonomous inhabitants, and refuses an impact history extending beyond that saved clock. Construction has no separate cumulative clock: its finite beacon battery and electrical-dissipation ledger are advanced only through the gameplay interval.
 
+### Playable construction and survival feedback
+
+Run the independent actual-world integration suite with:
+
+    godot --headless --path . --script tests/habitat/test_player_construction.gd
+
+This suite starts the production laboratory scene and activates its connected action buttons, including bound recipe and beacon-state parameters. The explorer walks between actual generated hatches while the physical simulation runs. Recovered finite resources pay for a workshop cache, a survey shelter and a working beacon. Tests cover cache deposits and retrieval, matching carried/container masses, three actual disk-save checkpoints, knowledge prerequisites, finite beacon power and isolation, survivor sensor observations, suit servicing, and the spare-battery tradeoff. No room pressure, resource inventory or knowledge is injected by the test.
+
+The first route passed 215 checks. Independent review then found a genuine irreversible player-route failure: content revision 2 offered cache and beacon construction on the only refuge shelter mount, before indistinguishably labelled alternatives. A new regression produced four failures before the content correction. Revision 3 reserves that stable berth for shelter and supplies readable labels for all existing mounts. Gameplay actions use those authored labels, with a readable stable-ID suffix for earlier content; machinery diagnostics use the same fallback principle. Legacy saved placements retain their original definitions and locations.
+
+The final suite passes **248 checks**. It resumes independent copies of the same real pre-construction disk checkpoint and proves that choosing the first offered cache or the first offered beacon still allows a shelter, with each branch paying its own finite costs. It also verifies that actual low-pressure/radiation alarms appear in Field Instruments and clear in the restored refuge. A real unauthorized sentinel encounter produces a fresh physical request, which is delivered within its 120-tick lifetime; a later real request retained past that lifetime is discarded. No synthetic attack or unconfirmed impact is used.
+
+The exact command, source hashes, runtime output, numerical end state and adverse content regression are retained in [player-construction-qualification.json](player-construction-qualification.json). This is headless UI-signal and coupled-world functional evidence. Operating-system input, rendered presentation, hardware performance and physical combat remain separate qualifications.
+
 ### Confirmed physical impacts
 
 The integration signature is `damage_adapter.apply_impact(receipt, survival, current_tick, target_physics_generation)`. The caller must supply its actual fixed-tick clock and the target body's current generation from mission 001. This module cannot infer or manufacture those authorities. A normalized confirmed impact is:

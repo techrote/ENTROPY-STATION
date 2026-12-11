@@ -28,6 +28,7 @@ EXPECTED = [
     "tests/habitat/test_expedition.gd",
     "tests/habitat/test_world_integration_edges.gd",
     "tests/habitat/test_cascade_recovery.gd",
+    "tests/habitat/test_player_construction.gd",
 ]
 BAD_LOG = ("SCRIPT ERROR:", "Parse Error:", "Compile Error:", "ERROR:")
 RESULTS = []
@@ -117,7 +118,14 @@ def publish_receipt(info):
     info["disposition"] = "Experimental / Draft / HOLD"
     (OUT / "qualification.json").write_text(json.dumps(info, indent=2)+"\n", encoding="utf-8")
 
+def require_unchanged_source(info):
+    current = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+    dirty = subprocess.run(["git","diff","--quiet","HEAD","--"],cwd=ROOT).returncode != 0
+    if current != info["source_commit"] or dirty:
+        raise RuntimeError("Source changed during qualification; no portable may claim the earlier identity")
+
 def package(exe, info):
+    require_unchanged_source(info)
     system = platform.system().lower()
     target = OUT / ("ES-Habitat-003-" + system)
     # Only this generated evaluator is replaced; never reuse stale tracked files.
@@ -126,16 +134,16 @@ def package(exe, info):
     target.mkdir()
     source = target / "project"
     source.mkdir(exist_ok=True)
-    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+    tracked = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "-z", info["source_commit"]],
+                                      cwd=ROOT).decode().split("\0")
     for name in tracked:
         if not name or name.startswith(".github/"):
             continue
-        src = ROOT / name
-        if not src.is_file():
-            raise RuntimeError("Missing tracked source: " + name)
         dst = source / name
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
+        # Publish the selected Git object bytes, not a mutable working copy or
+        # platform-specific automatic line-ending conversion.
+        dst.write_bytes(subprocess.check_output(["git","show",info["source_commit"]+":"+name],cwd=ROOT))
     for binary in exe.parent.iterdir():
         if binary.is_file():
             shutil.copy2(binary, target / binary.name)
@@ -176,6 +184,7 @@ def package(exe, info):
     if not run([str(target/exe.name), "--headless", "--path", str(source), "--scene", SCENE,
                 "--quit-after", "5"], "portable-final-boot", cwd=target):
         raise RuntimeError("Final portable file set did not launch")
+    require_unchanged_source(info)
     info["portable_directory"] = target.name
     if system == "linux":
         info["portable_archive"] = target.name + ".tar.gz"

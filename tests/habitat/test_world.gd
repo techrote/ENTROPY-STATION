@@ -17,9 +17,40 @@ func _check(condition: bool, label: String) -> void:
 func _entity(id: String = "test:explorer") -> Dictionary:
 	return {"schema_version": 1, "entity_id": id, "sector_id": "anchorage:dock", "kind": "explorer", "physics_domain": "none", "generation": 0, "pose_m": {"position_xyz": [1.0, 1.0, 0.0], "quaternion_xyzw": [0.0, 0.0, 0.0, 1.0]}, "linear_velocity_m_s": [0.0, 0.0, 0.0], "angular_velocity_rad_s": [0.0, 0.0, 0.0], "mass_kg": 92.0, "state": {"inventory": {}}}
 
+func _construction_progression(world: Dictionary) -> void:
+	_check(world.content_version == 3 and world.content_catalog[0].version == 3, "reserved shelter content revision is explicit")
+	var slots: Dictionary = {}
+	for slot in world.construction_slots:
+		slots[slot.id] = slot
+	_check(slots["anchorage:refuge_slot"].allowed == ["shelter"], "optional equipment cannot occupy the only shelter berth")
+	_check(slots["anchorage:refuge_slot"].position_m == [4.0, 1.0, 0.0], "shelter mounting identity and physical anchor stay stable")
+	_check(slots["anchorage:refuge_storage_mount"].allowed == ["storage"] and slots["anchorage:refuge_beacon_mount"].allowed == ["beacon"], "separate refuge equipment mounts remain usable")
+	_check(slots["anchorage:refuge_aux_slot"].allowed == ["storage", "beacon"], "existing auxiliary mounting permissions remain available")
+	var unsafe: Dictionary = world.duplicate(true)
+	unsafe.construction_slots[0].allowed = ["shelter", "storage", "beacon"]
+	_check(not GENERATOR.validate(unsafe).ok, "new content cannot regress to a shared sole shelter mount")
+	unsafe = world.duplicate(true)
+	unsafe.construction_slots.remove_at(0)
+	_check(not GENERATOR.validate(unsafe).ok, "new content cannot omit its reserved refuge berth")
+	var legacy: Dictionary = world.duplicate(true)
+	legacy.content_version = 2
+	legacy.content_catalog[0].version = 2
+	legacy.construction_slots[0].allowed = ["shelter", "storage", "beacon"]
+	for slot in legacy.construction_slots:
+		slot.erase("label")
+	var historical: String = JSON_CONTRACT.canonical(legacy)
+	_check(GENERATOR.validate(legacy).ok, "saved revision two permissions remain readable")
+	_check(JSON_CONTRACT.canonical(legacy) == historical, "legacy content validation does not relocate or rewrite mounting definitions")
+	unsafe = world.duplicate(true)
+	unsafe.content_version = 999
+	_check(not GENERATOR.validate(unsafe).ok, "unknown content revision requires explicit migration")
+	unsafe.content_version = []
+	_check(not GENERATOR.validate(unsafe).ok, "hostile content revision type is rejected before conversion")
+
 func _run() -> void:
 	var world: Dictionary = GENERATOR.generate(31003)
 	_check(GENERATOR.validate(world).ok, "default district validates with real content")
+	_construction_progression(world)
 	_check(world.sectors.size() == 10 and world.graph.compartments.size() == 10, "ten persistent compartments")
 	_check(world.traversal.size() > world.sectors.size() - 1, "alternative routes exist")
 	_check(world.graph.connections.size() == world.traversal.size() + 1, "explicit vacuum boundary distinct from traversal")

@@ -614,7 +614,10 @@ func available_actions(room_id: String = "") -> Array:
 	for id: String in _environment.get("machines", {}):
 		var machine: Dictionary = _environment.machines[id]
 		if str(machine.get("compartment_id", machine.get("sector_id", ""))) == room:
-			actions.append(_action("diagnose", "Diagnose " + str(machine.get("label", id)), id, local, "Local access required", "Identify actual power, damage and thermal state."))
+			var machine_label: String = str(machine.get("label", "")).strip_edges()
+			if machine_label.is_empty():
+				machine_label = id.get_slice(":", id.get_slice_count(":") - 1).replace("_", " ").capitalize()
+			actions.append(_action("diagnose", "Diagnose " + machine_label, id, local, "Local access required", "Identify actual power, damage and thermal state."))
 	if room == _role("switchroom"):
 		actions.append(_action("replace_fuse", "Replace generator fuse", "anchorage:generator", local and diagnosed.has("anchorage:generator") and inventory.can_pay({"fuse": 1}) and bool(_environment.get("machines", {}).get("anchorage:generator", {}).get("damaged", true)), "Diagnose the generator and recover a service fuse", "Restore the damaged generator component."))
 		actions.append(_action("isolate_generator", "Isolate overheated generator", "anchorage:generator", local, "Local access required", "Disconnect the hot source so the reserve circuit can run the coolant pump."))
@@ -639,23 +642,26 @@ func available_actions(room_id: String = "") -> Array:
 	for slot_id: String in construction.slots:
 		if str(construction.slots[slot_id].sector_id) == room:
 			var slot: Dictionary = construction.slots[slot_id]
+			var mount_label: String = str(slot.get("label", "")).strip_edges()
+			if mount_label.is_empty():
+				mount_label = slot_id.get_slice(":", slot_id.get_slice_count(":") - 1).replace("_", " ").capitalize()
 			if construction.placements.has(slot_id):
 				var entity: Dictionary = construction.placements[slot_id]
 				if entity.kind == "storage":
-					actions.append(_action("store_items", "Cache recovered equipment", slot_id, local, "Local cache access required", "Moves carried alloy, couplers and data cores into this persistent cache; retains repair and survival supplies."))
-					actions.append(_action("retrieve_items", "Retrieve cached equipment", slot_id, local and not entity.state.stored_items.is_empty(), "The local cache is empty", "Transfers available cache contents back into carried inventory."))
+					actions.append(_action("store_items", "Cache recovered equipment · " + mount_label, slot_id, local, "Local cache access required", "Moves carried alloy, couplers and data cores into this persistent cache; retains repair and survival supplies."))
+					actions.append(_action("retrieve_items", "Retrieve cached equipment · " + mount_label, slot_id, local and not entity.state.stored_items.is_empty(), "The local cache is empty", "Transfers available cache contents back into carried inventory."))
 				if entity.kind == "beacon":
 					var enable: bool = not bool(entity.state.enabled)
-					actions.append(_action("set_beacon", "Enable service beacon" if enable else "Isolate service beacon", slot_id, local and (not enable or float(entity.state.battery_j) > 0.0), "Local access and battery energy required", "The 2 W sensor broadcasts actual local hazards to the survivor.", {"enabled": enable}))
+					actions.append(_action("set_beacon", ("Enable service beacon" if enable else "Isolate service beacon") + " · " + mount_label, slot_id, local and (not enable or float(entity.state.battery_j) > 0.0), "Local access and battery energy required", "The 2 W sensor broadcasts actual local hazards to the survivor.", {"enabled": enable}))
 			for recipe: String in slot.allowed:
 				if recipe == "shelter":
 					var safe: bool = _habitable(_room_state(room)) and float(safe_dwell_s.get(room, 0.0)) >= SAFE_DWELL_SECONDS
 					var compatible: bool = not construction.placements.has(slot_id) or construction.placements[slot_id].kind == "shelter"
-					actions.append(_action("establish_refuge", "Establish survey shelter", slot_id, local and compatible and safe and not safe_compartments.has(room) and (construction.placements.has(slot_id) or inventory.can_pay(CONSTRUCTION.RECIPES.shelter.cost)), "Requires a free shelter mount, 30 seconds of safe atmosphere and shelter materials", "Create a persistent foothold at the surveyed mounting point."))
+					actions.append(_action("establish_refuge", "Establish survey shelter · " + mount_label, slot_id, local and compatible and safe and not safe_compartments.has(room) and (construction.placements.has(slot_id) or inventory.can_pay(CONSTRUCTION.RECIPES.shelter.cost)), "Requires a free shelter mount, 30 seconds of safe atmosphere and shelter materials", "Create a persistent foothold at the surveyed mounting point."))
 				elif CONSTRUCTION.RECIPES.has(recipe) and not construction.placements.has(slot_id):
 					var checked: Dictionary = construction.check_placement(recipe, slot_id, room, knowledge, _room_state(room))
 					var can_build: bool = local and checked.ok and inventory.can_pay(CONSTRUCTION.RECIPES[recipe].cost)
-					actions.append(_action("construct", "Construct " + str(CONSTRUCTION.RECIPES[recipe].label), slot_id, can_build, "Requires compatible knowledge, resources and an unused mounting point", "Uses resources to place a persistent functional module.", {"recipe": recipe}))
+					actions.append(_action("construct", "Construct " + str(CONSTRUCTION.RECIPES[recipe].label) + " · " + mount_label, slot_id, can_build, "Requires compatible knowledge, resources and an unused mounting point", "Uses resources to place a persistent functional module.", {"recipe": recipe}))
 	return actions
 
 func status() -> Dictionary:

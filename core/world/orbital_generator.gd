@@ -63,12 +63,12 @@ static func generate(seed: int = 31003) -> Dictionary:
 	_add_route(sectors[4], sectors[9], "scar_access", connections, traversal, "entry", "service")
 	connections.append({"id": "anchorage:scar_breach", "a": roles.scar, "b": "vacuum", "area_m2": 0.002, "open_fraction": 1.0})
 	var slots: Array = [
-		{"id": "anchorage:refuge_slot", "sector_id": roles.refuge, "position_m": [4.0, 1.0, 0.0], "allowed": ["shelter", "storage", "beacon"]},
-		{"id": "anchorage:workshop_slot", "sector_id": roles.workshop, "position_m": [6.0, 1.0, 0.0], "allowed": ["storage", "beacon"]},
-		{"id": "anchorage:refuge_aux_slot", "sector_id": roles.refuge, "position_m": [9.0, 1.0, 0.0], "allowed": ["storage", "beacon"]},
-		{"id": "anchorage:workshop_beacon_mount", "sector_id": roles.workshop, "position_m": [12.0, 1.0, 0.0], "allowed": ["beacon"]},
-		{"id": "anchorage:refuge_storage_mount", "sector_id": roles.refuge, "position_m": [6.5, 1.0, 0.0], "allowed": ["storage"]},
-		{"id": "anchorage:refuge_beacon_mount", "sector_id": roles.refuge, "position_m": [12.5, 1.0, 0.0], "allowed": ["beacon"]}
+		{"id": "anchorage:refuge_slot", "label": "Primary refuge berth", "sector_id": roles.refuge, "position_m": [4.0, 1.0, 0.0], "allowed": ["shelter"]},
+		{"id": "anchorage:workshop_slot", "label": "Workshop equipment pad", "sector_id": roles.workshop, "position_m": [6.0, 1.0, 0.0], "allowed": ["storage", "beacon"]},
+		{"id": "anchorage:refuge_aux_slot", "label": "Refuge auxiliary rack", "sector_id": roles.refuge, "position_m": [9.0, 1.0, 0.0], "allowed": ["storage", "beacon"]},
+		{"id": "anchorage:workshop_beacon_mount", "label": "Workshop signal mount", "sector_id": roles.workshop, "position_m": [12.0, 1.0, 0.0], "allowed": ["beacon"]},
+		{"id": "anchorage:refuge_storage_mount", "label": "Refuge storage rack", "sector_id": roles.refuge, "position_m": [6.5, 1.0, 0.0], "allowed": ["storage"]},
+		{"id": "anchorage:refuge_beacon_mount", "label": "Refuge signal mount", "sector_id": roles.refuge, "position_m": [12.5, 1.0, 0.0], "allowed": ["beacon"]}
 	]
 	var world: Dictionary = {
 		"schema_version": 1, "generation_version": GENERATION_VERSION, "namespace": "anchorage", "seed": seed & 0x7fffffff,
@@ -141,6 +141,8 @@ static func validate(world: Variant, check_content: bool = true) -> Dictionary:
 		return {"ok": false, "errors": errors}
 	if not JSON_CONTRACT.is_integer(world.schema_version) or not JSON_CONTRACT.is_integer(world.generation_version) or world.schema_version != 1 or world.generation_version != GENERATION_VERSION:
 		errors.append("unsupported world/generator version")
+	if not JSON_CONTRACT.is_integer(world.get("content_version", 1)) or int(world.get("content_version", 1)) < 1 or int(world.get("content_version", 1)) > DEFINITION.CONTENT_VERSION:
+		errors.append("unsupported world content version")
 	if not JSON_CONTRACT.is_integer(world.get("seed")) or float(world.get("seed", -1.0)) < 0.0 or float(world.get("seed", 2147483648.0)) > 2147483647.0:
 		errors.append("invalid generation seed")
 	if not world.world_id is String or str(world.world_id).is_empty():
@@ -280,6 +282,22 @@ static func validate(world: Variant, check_content: bool = true) -> Dictionary:
 			continue
 		if not _within_sector(slot.get("position_m"), sector_ids[slot.sector_id]) or not slot.get("allowed") is Array or slot.allowed.is_empty():
 			errors.append("invalid construction slot")
+	# New content protects the expedition's only shelter opportunity. Historical
+	# saves retain their own authored permissions and occupied mounting identities.
+	if int(world.get("content_version", 1)) >= 3:
+		var reserved_shelter: bool = false
+		var other_storage: bool = false
+		var other_beacon: bool = false
+		for slot in world.get("construction_slots", []):
+			if not slot is Dictionary or slot.get("sector_id") != world.roles.get("refuge") or not slot.get("allowed") is Array:
+				continue
+			if slot.allowed == ["shelter"]:
+				reserved_shelter = true
+			else:
+				other_storage = other_storage or "storage" in slot.allowed
+				other_beacon = other_beacon or "beacon" in slot.allowed
+		if not reserved_shelter or not other_storage or not other_beacon:
+			errors.append("refuge requires a reserved shelter berth and separate equipment mounts")
 	var environment_ids: Dictionary = {}
 	for package in world.environment_packages:
 		if not _row_id(package, "environment_id", all_ids, errors, "environment"):

@@ -9,6 +9,7 @@ var findings: Dictionary = {}
 var witnessed_events: Array = []
 var witnessed_sequence: int = 0
 var physical_request_counts: Dictionary = {}
+var witnessed_actions: Array = []
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -76,7 +77,20 @@ func _go(expedition: RefCounted, alias: String) -> bool:
 	return _ok(expedition.set_hatch(str(edge.connection_id), false), "Reseal pressure boundary behind explorer")
 
 func _action(expedition: RefCounted, action: String, target: String = "") -> bool:
-	var result: Dictionary = expedition.perform(action, target)
+	# This is the same public action collection the playable scene turns into
+	# buttons. Execute its exact public parameters, not a hidden backend action.
+	var offered: Dictionary = {}
+	for candidate in expedition.actions():
+		if str(candidate.id) == action and str(candidate.get("target_id", "")) == target:
+			offered = candidate
+	if not _check(not offered.is_empty(), "Recovery interaction is offered in the current room: " + action):
+		return false
+	if not _check(bool(offered.get("enabled", false)), "Recovery interaction is enabled in the current room: " + action):
+		return false
+	witnessed_actions.append({"action_id": offered.id, "target_id": offered.target_id, "label": offered.label,
+		"sector_id": expedition.current_sector_id(), "time_s": expedition.elapsed_s, "enabled": offered.enabled,
+		"params": offered.get("params", {}).duplicate(true)})
+	var result: Dictionary = expedition.perform(str(offered.id), str(offered.target_id), offered.get("params", {}))
 	_capture(expedition)
 	return _ok(result, "Local player recovery action " + action)
 
@@ -217,6 +231,7 @@ func _run() -> void:
 	_campaign()
 	findings.witnessed_events = witnessed_events
 	findings.physical_request_counts = physical_request_counts
+	findings.witnessed_actions = witnessed_actions
 	print(JSON.stringify({"suite": "habitat_actual_world_cascade_recovery", "checks": checks, "failures": failures,
 		"findings": findings, "evidence": "Actual generated world, graph, player resource actions, autonomous responses and filesystem; headless only"}))
 	quit(0 if failures.is_empty() else 1)

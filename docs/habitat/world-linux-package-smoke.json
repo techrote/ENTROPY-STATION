@@ -1,0 +1,23 @@
+{
+  "audit": "Linux published-tar extraction and actual launcher smoke",
+  "recorded_at_utc": "2026-12-11T00:32:41.856825+00:00",
+  "archive_sha256": "21e092aa0b758ee42885092395c9e3f5c52ba662b0d0656f7ef03d59b67a444f",
+  "archive_bytes": 78191092,
+  "packaged_source_commit": "dd109f35976dc955c90265104ed811108662b68e",
+  "packaged_source_tree": "7834a2392e3ec1770c1e494b4ea300b4dad2f0da",
+  "manifest_files_checked": 146,
+  "manifest_failures": [],
+  "launcher_mode_after_extraction": "0o755",
+  "engine_mode_after_extraction": "0o755",
+  "command": [
+    "/tmp/es-world-portable-audit-xjxnb8th/ES-Habitat-003-linux/000PLAY.sh",
+    "--headless",
+    "--quit-after",
+    "5"
+  ],
+  "working_directory": "/tmp/es-world-portable-audit-xjxnb8th/unrelated-working-directory",
+  "exit_code": 0,
+  "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n",
+  "stderr": "",
+  "qualification": "Fresh archive extraction preserves execute modes and exact file hashes; the actual launcher starts the shipped headless scene from an unrelated directory. This is not GPU or hardware play qualification."
+}
