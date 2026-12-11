@@ -1,0 +1,20 @@
+..................E............
+======================================================================
+ERROR: test_missing_gpu_field_is_not_invented_as_null (__main__.TraceAnalysisTest.test_missing_gpu_field_is_not_invented_as_null)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/tests/visual/fx_trace_analysis_test.py", line 249, in test_missing_gpu_field_is_not_invented_as_null
+    self.capture.save()
+  File "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/tests/visual/fx_trace_analysis_test.py", line 126, in save
+    writer.writerows(chunk["samples"])
+  File "/usr/lib/python3.12/csv.py", line 167, in writerows
+    return self.writer.writerows(map(self._dict_to_list, rowdicts))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/csv.py", line 159, in _dict_to_list
+    raise ValueError("dict contains fields not in fieldnames: "
+ValueError: dict contains fields not in fieldnames: 'gpu_ms'
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.083s
+
+FAILED (errors=1)
