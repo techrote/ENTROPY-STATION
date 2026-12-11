@@ -387,7 +387,32 @@ func _measure_pair(suit2: RigidBody2D, pad2: RigidBody2D, suit3: RigidBody3D, pa
 	for body: RigidBody3D in [suit3, pad3]:
 		var basis: Basis = body.global_basis.orthonormalized()
 		l3 += (body.global_position - origin).cross(body.linear_velocity * body.mass) + basis * (body.inertia * (basis.inverse() * body.angular_velocity))
-	return {"linear_momentum_kg_m_s": [p2.length(), p3.length()], "angular_momentum_kg_m2_s": [absf(l2), l3.length()]}
+	var raw_p2 := Vector3.ZERO
+	var raw_p3 := Vector3.ZERO
+	var raw_l2: float = 0.0
+	var raw_l3 := Vector3.ZERO
+	var raw_available: bool = true
+	for body: RigidBody2D in [suit2, pad2]:
+		var state: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+		if state == null or state.inverse_mass <= 0.0 or state.inverse_inertia <= 0.0:
+			raw_available = false
+			continue
+		var com: Vector3 = Actor2.canonical(state.transform.origin + state.center_of_mass)
+		var momentum: Vector3 = Actor2.canonical(state.linear_velocity) / state.inverse_mass
+		raw_p2 += momentum
+		raw_l2 += (com - origin).cross(momentum).z - state.angular_velocity / state.inverse_inertia / (64.0 * 64.0)
+	for body: RigidBody3D in [suit3, pad3]:
+		var state: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(body.get_rid())
+		if state == null or state.inverse_mass <= 0.0:
+			raw_available = false
+			continue
+		var com: Vector3 = state.transform.origin + state.center_of_mass
+		var momentum: Vector3 = state.linear_velocity / state.inverse_mass
+		raw_p3 += momentum
+		raw_l3 += (com - origin).cross(momentum) + state.inverse_inertia_tensor.inverse() * state.angular_velocity
+	return {"linear_momentum_kg_m_s": [p2.length(), p3.length()], "angular_momentum_kg_m2_s": [absf(l2), l3.length()],
+		"direct_server_available": raw_available, "direct_server_linear_momentum_kg_m_s": [raw_p2.length(), raw_p3.length()],
+		"direct_server_angular_momentum_kg_m2_s": [absf(raw_l2), raw_l3.length()]}
 
 func _case(actor_first: bool) -> void:
 	var origin := Vector3(500.0, 0.0, 0.0)
@@ -433,7 +458,12 @@ func _case(actor_first: bool) -> void:
 	_check(suit2.support_exchange_sample_count > 0 and suit3.support_exchange_sample_count > 0 and suit2.support_exchange_max_delay_ticks <= 1 and suit3.support_exchange_max_delay_ticks <= 1, order + " support publication delay at most one fixed tick")
 	metrics[order] = {"initial": initial, "loaded": loaded, "flushed": flushed, "actual_ticks": Engine.get_physics_frames() - started,
 		"support_exchange_samples": [suit2.support_exchange_sample_count, suit3.support_exchange_sample_count],
-		"max_publication_delay_ticks": [suit2.support_exchange_max_delay_ticks, suit3.support_exchange_max_delay_ticks]}
+		"max_publication_delay_ticks": [suit2.support_exchange_max_delay_ticks, suit3.support_exchange_max_delay_ticks],
+		"diagnostics": {"max_node_server_position_error_m": [suit2.support_exchange_node_lag_m, suit3.support_exchange_node_lag_m],
+			"max_declared_server_inertia_relative_error": [suit2.support_exchange_inertia_error, suit3.support_exchange_inertia_error],
+			"predicted_unclosed_angular_impulse_nms": [Actor2._array(suit2.support_exchange_unclosed_angular_impulse), Actor3._array(suit3.support_exchange_unclosed_angular_impulse)],
+			"missing_direct_states": [suit2.support_exchange_missing_direct_states, suit3.support_exchange_missing_direct_states],
+			"phase_trace_2d": suit2.support_exchange_phase_trace.duplicate(true), "phase_trace_3d": suit3.support_exchange_phase_trace.duplicate(true)}}
 	for body: Node in [suit2, suit3, pad2, pad3]:
 		body.queue_free()
 	await _step(3)
