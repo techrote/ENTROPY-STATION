@@ -237,13 +237,51 @@
   },
   "sustained": {
     "run_id": 48705197798,
-    "status": "RUNNING",
+    "status": "PASS",
+    "analysis_status": "VERIFIED_COMPLETE_OBSERVATION",
+    "source_commit": "5bfd274c4b246b636493f83805b0adccfd10a3c1",
+    "source_tree": "b5435d71d769793507e77a0de493beb6ae2f362e",
     "requested_dwell_seconds": 900,
-    "planned_environment_quality_pairs": 15,
+    "actual_scenario_dwell_seconds": 902.4472770000001,
+    "capture_wall_seconds": 1113.273404,
+    "completed_environment_quality_pairs": 15,
     "renderer_classification": "software_rendered",
     "hardware_acceptance": false,
     "evidence_branch": "work/visual-sustained-evidence-002-48705197798",
-    "evidence_path": "presentation/telemetry/evidence/sustained-48705197798"
+    "evidence_commit": "e0eb6d13719354fa0fc5bc1cb4a50d479e53c45a",
+    "evidence_path": "presentation/telemetry/evidence/sustained-48705197798",
+    "evidence_tree": "a4b3f3a7deec11ba356dc087b2eb0ae7c1ceee14",
+    "artifact": {
+      "id": 16484301340,
+      "name": "ES-Visual002-sustained-5bfd274c4b246b636493f83805b0adccfd10a3c1",
+      "size_in_bytes": 4274936,
+      "url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16484301340",
+      "archive_download_url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16484301340/zip",
+      "expired": false,
+      "created_at": "2026-12-11T03:41:24Z",
+      "expires_at": "2027-01-10T03:41:23Z",
+      "updated_at": "2026-12-11T03:41:24Z",
+      "digest": "sha256:ea77302e4a589f937808e31b2df46f55cfd0eb5efa69fce575435cd87beae9e7",
+      "workflow_run": {
+        "id": 48705197798,
+        "repository_id": 1491955485,
+        "head_repository_id": 1491955485,
+        "head_branch": "work/visual-sustained-002",
+        "head_sha": "5bfd274c4b246b636493f83805b0adccfd10a3c1"
+      }
+    },
+    "raw_frames": 2867,
+    "raw_chunks": 16,
+    "complete_history": true,
+    "source_binding": "MATCHED_WRAPPER_OUTPUT_DIRECTORY",
+    "parent_rollup": "SUSTAINED-RESULTS.json",
+    "independent_review": "INDEPENDENT-SUSTAINED-REVIEW.md",
+    "ring_overflow_exercised": false,
+    "ring_capacity": 36000,
+    "independent_raw_files_verified": 32,
+    "independent_distribution_comparisons": 228,
+    "context_records": 75,
+    "independent_runner_sha256": "aaa2c7e5a746b4aa7f5fd11feee96e6042fa3b7500879d77987e08ce490f2d51"
   },
   "foundation": {
     "run_id": 48704471414,
@@ -401,14 +439,16 @@
       "run": 48702227018,
       "checks": 74,
       "status": "PASS",
-      "path": "art_source/evidence/foundry-dock-48702227018"
+      "path": "art_source/evidence/foundry-dock-48702227018",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48702227018"
     },
     {
       "scope": "Actual EditorPlugin scroll reachability and lifecycle",
       "run": 48702878223,
       "checks": 37,
       "status": "PASS",
-      "path": "art_source/evidence/foundry-dock-48702878223"
+      "path": "art_source/evidence/foundry-dock-48702878223",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48702878223"
     },
     {
       "scope": "Runtime authoring dock controls",
@@ -416,13 +456,15 @@
       "checks": 67,
       "status": "PASS_COMPONENT",
       "parent_run_status": "FAIL",
-      "notes": "Full-editor observer timed out; component results independent."
+      "notes": "Full-editor observer timed out; component results independent.",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701283633"
     },
     {
       "scope": "Standalone actual EditorPlugin with compositor absent",
       "run": 48701283633,
       "checks": 21,
-      "status": "PASS_COMPONENT"
+      "status": "PASS_COMPONENT",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701283633"
     },
     {
       "scope": "Actual exhibition tug integration",
@@ -430,7 +472,8 @@
       "lifecycle_checks": 84,
       "rendered_checks": 44,
       "status": "PASS",
-      "evidence_commit": "b3025de0e57c3c91d890c64c7898c4c2346ba9d6"
+      "evidence_commit": "b3025de0e57c3c91d890c64c7898c4c2346ba9d6",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48702248688"
     },
     {
       "scope": "Actual habitat donor data boundary",
@@ -439,7 +482,10 @@
       "actual_donor_checks": 71,
       "status": "PASS",
       "donor_commit": "12ad0396b05654d37366b87aebfe781201632dbc",
-      "donor_implementation_merged": false
+      "donor_implementation_merged": false,
+      "evidence_commit": "038f80446ef73bfa970bb2e15efd493a4d4a58c1",
+      "evidence_path": "presentation/fx/evidence/runtime-boundary-48695704143",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48695704143"
     },
     {
       "scope": "Neutral inspection and fractional camera motion",
@@ -447,20 +493,27 @@
       "lifecycle_checks": 120,
       "rendered_checks": 61,
       "motion_checks": 201,
-      "status": "PASS"
+      "status": "PASS",
+      "evidence_commit": "8cb77a3c3bc85e59798228a1a86d51811e2fd1e2",
+      "evidence_path": "presentation/layered/evidence/inspection-run-48697584737",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48697584737"
     },
     {
       "scope": "Corrected survey tug effects off",
       "run": 48700595613,
       "functional_checks": 75,
       "rendered_checks": 40,
-      "status": "PASS"
+      "status": "PASS",
+      "evidence_commit": "8dad17a2ea908b40ddf50525f6072067bb976123",
+      "evidence_path": "presentation/exhibition/evidence/tug-48700595613",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48700595613"
     },
     {
       "scope": "Survey tug actual actuator aliases",
       "run": 48701547227,
       "functional_checks": 91,
-      "status": "PASS"
+      "status": "PASS",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701547227"
     }
   ],
   "siblings": {
@@ -468,14 +521,19 @@
     "physical_snapshot_function_unchanged_from": "beb3691f7379983e181f2507b9ba377179baeffd",
     "habitat_actual_runtime_source": "12ad0396b05654d37366b87aebfe781201632dbc",
     "authoritative_simulations_merged": false,
-    "exhibition_fixture_authority": "presentation_only"
+    "exhibition_fixture_authority": "presentation_only",
+    "latest_physical_pr_head": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+    "runtime_changed_since_previous_review": false,
+    "late_review": "LATE-INTAKE-REVIEW.json"
   },
   "donor": {
     "repository": "techrote/entsta-maps",
     "writes_performed": false,
     "selected_optional_study": "f282718d1e9c7c8b7d2036788542c5c8253f7fd7",
-    "latest_reviewed": "59704a57b7d55f700c7d9c201c3c8da0c461d7fe",
-    "in_main_catalogue": false
+    "latest_reviewed": "a0946b365c5940e4b3b16c7825b2fbb2ea44f5f7",
+    "in_main_catalogue": false,
+    "newest_study_decision": "Preserve as a reviewed future donor study; no new art imported into qualified five-environment product.",
+    "late_review": "LATE-INTAKE-REVIEW.json"
   },
   "evidence_grafts": [
     {
@@ -489,6 +547,10 @@
     {
       "path": "presentation/exhibition/evidence/delivery-48704471111-Linux-x64",
       "sha": "efd5fd64429a3cfc254d79c2148565ce66c80de8"
+    },
+    {
+      "path": "presentation/telemetry/evidence/sustained-48705197798",
+      "sha": "a4b3f3a7deec11ba356dc087b2eb0ae7c1ceee14"
     }
   ],
   "checksum_scope": {
@@ -522,5 +584,44 @@
     "actual_specialist_count": 3,
     "main_or_sibling_branches_mutated": false,
     "codex_work_launched": false
-  }
+  },
+  "independent_review": {
+    "reviewed_checkpoint": "c62c6821b374ac682dd7d8a42b1e36f1616bb8d9",
+    "correction_checkpoint": "c2881f6b3b452e8b756f717cf12d0b2bd934de45",
+    "source_inventory_entries": 716,
+    "selected_source_markdown_links": 15,
+    "relative_report_links": 3,
+    "gallery_images": 117,
+    "gallery_static_targets": 263,
+    "gallery_comparisons": 11,
+    "reviewers": [
+      "compositor",
+      "foundry"
+    ],
+    "reported_corrections": [
+      "Motion uses0.1source-pixel increments, not0.001m",
+      "Donor has1RGB backing and2RGBA bridges",
+      "Canonical inventory hash excludes mode; modes checked separately",
+      "Sustained completion/consolidation wording remains conditional while pending"
+    ],
+    "product_edits_required": false
+  },
+  "parent_visual_review": "PARENT-VISUAL-REVIEW.json",
+  "gallery_offline_review": {
+    "network_fetch_required": false,
+    "remote_scripts": false,
+    "static_targets_verified": 263,
+    "entry": "presentation/exhibition/evidence/run-48704471103/gallery/index.html",
+    "scope": "Source inspection confirms static relative resources and inline slider handling; no browser execution claim."
+  },
+  "delivery_documents": [
+    "ES-VISUAL-002-FINAL-REPORT.md",
+    "RECOVERY-INDEX.json",
+    "SOURCE-INVENTORY.json",
+    "INDEPENDENT-DELIVERY-AUDIT.md",
+    "INDEPENDENT-SUSTAINED-REVIEW.md",
+    "SUSTAINED-RESULTS.json",
+    "LATE-INTAKE-REVIEW.json",
+    "PARENT-VISUAL-REVIEW.json"
+  ]
 }

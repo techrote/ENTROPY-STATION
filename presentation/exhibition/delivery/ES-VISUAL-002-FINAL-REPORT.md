@@ -123,7 +123,7 @@ SILT-9 is an original live survey/salvage tug in the exterior: 44 mesh instances
 
 The real exhibition exposes source configuration, completed hull snapshot submission and separate tug statistics. Completed positions/orientations are already in sector space. Explicit entity and actuator bindings avoid guessing physical nozzle identity; actual `thruster:N` identifiers can be mapped to the two visual nozzles. Interpolation is bounded and does not extrapolate. Invalid/stale records do not retire a valid fixture, and a valid completed physical snapshot can take over presentation.
 
-The physical implementation was reviewed through `a93d8aa87a9941dba20f68c15c483c2a569a5f19`; its snapshot function remained byte-identical to the previously observed `beb3691f…` boundary. This is source compatibility review, not cumulative physical gameplay qualification.
+The physical implementation was reviewed through `a93d8aa87a9941dba20f68c15c483c2a569a5f19`; its snapshot function remained byte-identical to the previously observed `beb3691f…` boundary. The final read also inspected PR #1 at `d8ffd76e46248f51ccffbf2d2e2f374ec29ae956`: its four intervening commits change documentation, test instrumentation and packaging only; no physical runtime file changed. This is source compatibility review, not cumulative physical gameplay qualification.
 
 An isolated actual habitat donor run at `12ad0396b05654d37366b87aebfe781201632dbc` executed real pressure-flow and machine-state output. The unchanged presentation adapter consumed those outputs with explicit aperture placement and tick/generation/sequence fences. The expanded adapter suite passed 440 checks and the actual donor probe passed 71. Only two authenticated donor files were staged in a temporary project and removed; no habitat solver was merged into this product.
 
@@ -150,7 +150,56 @@ The selected short rendered benchmark also passed independent full-history analy
 
 ## Sustained lifecycle campaign
 
-The selected-source 900-second campaign is currently running in [48705197798](https://github.com/techrote/ENTROPY-STATION/actions/runs/48705197798). It requests all five environments at Full, Balanced and Performance, with sixty seconds of sustained dwell per pair. Completion and hardware acceptance are not claimed in this checkpoint. Its whole raw history and resource observations will be reviewed before final delivery.
+[Run 48705197798](https://github.com/techrote/ENTROPY-STATION/actions/runs/48705197798) completed successfully on the same selected source/tree. The final raw evidence is committed at `e0eb6d13719354fa0fc5bc1cb4a50d479e53c45a` and available as [artifact 16484301340](https://github.com/techrote/ENTROPY-STATION/actions/runs/48705197798/artifacts/16484301340), 4,274,936 bytes.
+
+| Observation | Actual result |
+| --- | --- |
+| Planned coverage | Five environments × Full/Balanced/Performance = 15 distinct pairs |
+| Requested sustained dwell | 900 seconds total |
+| Sum of actual scenario dwell | 902.447277 seconds |
+| Complete capture wall duration | 1,113.273404 seconds |
+| Acquisition process elapsed | 1,121.6439 seconds; native import was a separate 30.2207-second gate |
+| Actual readback | 1920×1080, Forward+/Vulkan, explicit llvmpipe software renderer |
+| Raw history | 2,867 frames, 16 chunks, serials 0–2866; zero missing/duplicate frames or archive-write failures |
+| Sustained-motion population | 2,425 frames |
+| Archive analysis | VERIFIED_COMPLETE_OBSERVATION; every JSON/CSV hash, serial and wall interval reconciled |
+| Engine errors / source mutation | Zero errors; identical 716-file canonical inventory before/after |
+| Hardware performance acceptance | Not claimed |
+
+The independent spatial reviewer separately fetched all 32 raw JSON/CSV files, recomputed their SHA256s, reconciled every frame and 75 immutable contexts, verified the runner and five manifest hashes against selected Git source, and matched 228 distribution comparisons against the production analyzer. [SUSTAINED-RESULTS.json](SUSTAINED-RESULTS.json) retains a compact parent rollup; the complete raw archive and analyzer outputs are consolidated unchanged under `presentation/telemetry/evidence/sustained-48705197798/`.
+
+All 15 scenarios retained five artwork layers, 21 unique artwork textures and zero per-layer full-resolution viewports. Requested effects remained enabled and below their budgets. Across 32 sparse streamer observations, the controller was idle with no in-flight requests, prepared texture references or prepared bytes. High-water requests were 4 against a configured limit of 4. These are reference/request lifecycle observations; they do not establish driver residency reclamation.
+
+The tug appeared only in the three exterior scenarios. Its fixture advanced within the same generation during each dwell: tick 64→1200 at Full, 65→1433 at Balanced and 65→1497 at Performance. The generations were 1, 2 and 3 respectively. Its two exhaust regions used 192/124/66 particles and 2 nozzle lights plus 1 work lamp, with fixed 44 mesh instances, 37 unique mesh resources and 8 explicit materials. All 12 interior scenario receipts had empty tug model/pose records and zero exhaust capacity. Both departures are established by lifecycle receipts; dedicated earlier rendered probes supply the visual retirement and occlusion comparisons. The long-run screenshots show only its initial interior and final exterior. Its 2,867 frames fit inside the 36,000-frame live ring, so this run did not exercise ring overflow; earlier reduced-capacity orchestration tests cover that behaviour.
+
+Fixture ticks are presentation records under the engine's delta policy, not physical wall-clock simulation. All recorded tug bodies/authority/extrapolation remain zero/false. Within each dwell the engine's texture counter was unchanged. The first dwell's buffer estimate increased 3,672 bytes; the remaining dwell buffer estimates were unchanged. Observed texture estimates ranged 347,713,792–385,622,528 bytes and video estimates 425,490,112–463,675,040 bytes. These observations do not prove absence of all leaks or measure real driver residency.
+
+### Retained software frame observations
+
+The following exact per-environment distributions are computed from verified `sustained_motion` frames. Each cell is **wall p50 / p99 in milliseconds**. These measurements describe this software Vulkan host; they are not estimates of TITAN RTX performance and were not used to remove artwork or effects.
+
+| Environment | Full | Balanced | Performance |
+| --- | ---: | ---: | ---: |
+| Ossuary Conduit | 442.252 / 460.711 | 364.897 / 391.502 | 346.843 / 377.009 |
+| Weight of Lost Suns | 448.770 / 472.678 | 365.798 / 398.455 | 348.561 / 372.325 |
+| House Without Breath | 405.173 / 436.886 | 338.792 / 368.379 | 325.161 / 345.484 |
+| Unwritten Organ | 443.956 / 468.631 | 342.414 / 369.926 | 329.960 / 354.053 |
+| Broken Meridian | 420.390 / 450.354 | 345.720 / 376.632 | 332.961 / 364.119 |
+
+The complete sustained population has wall p50/p95/p99/max 359.528/450.920/462.111/489.322 ms. All adverse phases remain in the archive:
+
+| Phase | Frames | Summed frame intervals, seconds | Maximum wall interval, ms |
+| --- | ---: | ---: | ---: |
+| capture_boundary | 6 | 3.385 | 1179.107 |
+| capture_export | 30 | 11.346 | 455.442 |
+| initial_warmup | 9 | 32.804 | 27206.890 |
+| sustained_motion | 2425 | 902.408 | 489.322 |
+| transition | 341 | 141.926 | 5318.802 |
+| transition_boundary | 56 | 21.075 | 466.801 |
+
+Initial warmup observed at least 8 drawn frames; the first capture boundary observed 4; all 14 transition boundaries observed 3. Raw phase populations also include sampler boundary intervals, so their frame counts need not equal those observer minima. The retained warmup maximum is 27.207 seconds and transition maximum 5.319 seconds. These observations are reported separately from sustained work; initial compilation was not made an optimization objective. Two GPU/render-CPU samples remain unavailable rather than being replaced with zero.
+
+GPU/render-CPU timestamp retrieval can lag wall intervals. No same-row causal alignment, utilization or bandwidth claim is made. The raw runner continues to say `UNRECORDED_SOURCE_CHECKOUT`; the analyzer explicitly binds the qualified commit/tree through the wrapper's matching original output directory (`MATCHED_WRAPPER_OUTPUT_DIRECTORY`). Fifteen minutes of requested dwell is a bounded lifecycle observation, not an hours-long soak or owner-hardware admission.
 
 
 ## Retained adverse results and limitations
@@ -165,9 +214,9 @@ The report preserves failed or inferior observations rather than treating succes
 - Artistic comparisons retain earlier repeated habitat elements, the radial vault motif and crowded exterior posts. The selected refinements improve composition but do not make the procedural foreground as intricate as the distant paintings.
 - Optional depth reconstruction can stretch silhouettes and cannot reconstruct hidden surfaces. Baked lighting and tone-mapped emission limit physical relighting.
 - Logical texture totals and engine memory counters are not driver residency, bandwidth or utilization. A stable counter does not prove reclamation; a rising counter alone does not prove a leak.
-- The requested fifteen-minute campaign, even if completed, is not an hours-long soak. Cumulative physical/habitat gameplay, target-GPU throughput, ordinary Windows graphical startup and broad driver coverage remain outside this delivery's measured claims.
+- Fifteen minutes of observed presentation is not an hours-long soak. Cumulative physical/habitat gameplay, target-GPU throughput, ordinary Windows graphical startup and broad driver coverage remain outside this delivery's measured claims.
 
-The independent artwork repository was inspected and left untouched. The optional Fossil Exchange donor study authenticates three unchanged source plates (one RGB backing and two RGBA bridge images) at `f282718d1e9c7c8b7d2036788542c5c8253f7fd7`, outside the five-location catalogue. Its known redraw seams and illustrative placement remain declared. Later donor work was reviewed through `59704a57b7d55f700c7d9c201c3c8da0c461d7fe`; registration mismatches and RGB-only reskins were not promoted into qualified geometry or auxiliary data. [Donor review](https://github.com/techrote/ENTROPY-STATION/blob/5bfd274c4b246b636493f83805b0adccfd10a3c1/presentation/exhibition/DONOR-REVIEW-002.md).
+The independent artwork repository was inspected and left untouched. The optional Fossil Exchange donor study authenticates three unchanged source plates (one RGB backing and two RGBA bridge images) at `f282718d1e9c7c8b7d2036788542c5c8253f7fd7`, outside the five-location catalogue. Its known redraw seams and illustrative placement remain declared. Later donor work was reviewed through `a0946b365c5940e4b3b16c7825b2fbb2ea44f5f7`. The newest Tattered Orrery concept and sail-separation comparison were read and visually inspected. Their own record declares registration drift, altered adjoining structures and uncalibrated projection; the cutout remains a study, not a selected replacement. Registration mismatches and RGB-only reskins were not promoted into qualified geometry or auxiliary data. [Donor review](https://github.com/techrote/ENTROPY-STATION/blob/5bfd274c4b246b636493f83805b0adccfd10a3c1/presentation/exhibition/DONOR-REVIEW-002.md).
 
 ## Hardware evaluation and recovery
 
@@ -183,7 +232,7 @@ Loading, warmup, transitions and checkpoint work add wall-clock time and remain 
 
 [RECOVERY-INDEX.json](RECOVERY-INDEX.json) identifies the selected source, baseline, native packages, complete source inventory, final raw evidence, recipes, component receipts and remaining acceptance boundaries. [SOURCE-INVENTORY.json](SOURCE-INVENTORY.json) lists every selected tracked path, Git blob, mode and byte size. [INDEPENDENT-DELIVERY-AUDIT.md](INDEPENDENT-DELIVERY-AUDIT.md) records the separate manifest and receipt reconciliation.
 
-The evidence branch currently consolidates final native and rendered evidence without rewriting raw contents. Sustained evidence will be added after qualification. It is a recovery/documentation successor, not a newly qualified product. Use the selected source archive or its evaluator for product reproduction. Native artifact records expire on 11 March 2027; the rendered and sustained Actions artifacts have thirty-day retention. Committed source, recipes, indexed screenshots and raw receipts remain recoverable through their immutable Git commits.
+The evidence branch consolidates the final native, rendered and sustained evidence trees without rewriting their raw contents. It is a recovery/documentation successor, not a newly qualified product. Use the selected source archive or its evaluator for product reproduction. Native artifact records expire on 11 March 2027; the rendered and sustained Actions artifacts have thirty-day retention. Committed source, recipes, indexed screenshots and raw receipts remain recoverable through their immutable Git commits.
 
 Windows textual receipt copies in Git are canonical LF, whereas raw package/artifact copies retain CRLF. The independent review proved that LF→CRLF reconstruction reproduces all four recorded raw-package byte counts and SHA256s exactly. Linux Git copies match directly. Retention hashes authenticate the raw ZIP/`delivery-receipts` bytes; Git stores their text-equivalent canonical representation. This distinction does not affect the product source or ZIP integrity.
 
