@@ -20,7 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PATCH_ROOT = ROOT / "addons/rapier/experiments/momentum-005"
-MODES = ("stock", "contacts", "transport", "coupled", "joints-v1", "coupled-joints-v1", "state-v1", "state-joints-v1")
+MODES = ("stock", "contacts", "transport", "coupled", "joints-v1", "coupled-joints-v1",
+         "state-v1", "state-joints-v1", "state-v2", "state-joints-v2")
 CONTACT_PREFIX = "src/dynamics/solver/contact_constraint/"
 EXTENDED_CASES = {
     "free_60", "free_120", "free_240", "free_spin10", "free_spin30", "free_spin100",
@@ -94,6 +95,9 @@ def apply_momentum_patch(crate_root: Path, mode: str = "coupled", reports: Path 
     state-v1: current contacts plus native persistent angular-momentum state and
       numerically accurate world inertia construction/accessor arithmetic.
     state-joints-v1: state-v1 plus the independent joint correction.
+    state-v2: state-v1 plus retained native linear/planar momentum and a
+      compensated centre-of-mass integration coordinate.
+    state-joints-v2: state-v2 plus the independent joint correction.
     stock: no changes. Native Real remains the selected crate's f32 or f64.
 
     All selected files are authenticated and all outputs prepared before any
@@ -106,7 +110,7 @@ def apply_momentum_patch(crate_root: Path, mode: str = "coupled", reports: Path 
     source_index = json.loads((PATCH_ROOT / "source-index.json").read_text(encoding="utf-8"))
     additional_indices = []
     selected_sources = {}
-    base_mode = ("contacts" if mode in ("state-v1", "state-joints-v1") else
+    base_mode = ("contacts" if mode.startswith("state-") else
                  "coupled" if mode == "coupled-joints-v1" else "stock" if mode == "joints-v1" else mode)
     for relative, spec in source_index["sources"].items():
         is_contact = relative.startswith(CONTACT_PREFIX)
@@ -114,10 +118,12 @@ def apply_momentum_patch(crate_root: Path, mode: str = "coupled", reports: Path 
             continue
         selected_sources[relative] = spec
     extra_names = []
-    if mode in ("joints-v1", "coupled-joints-v1", "state-joints-v1"):
+    if mode in ("joints-v1", "coupled-joints-v1", "state-joints-v1", "state-joints-v2"):
         extra_names.append("joint-v1-source-index.json")
     if mode in ("state-v1", "state-joints-v1"):
         extra_names.append("state-v1-source-index.json")
+    if mode in ("state-v2", "state-joints-v2"):
+        extra_names.append("state-v2-source-index.json")
     for name in extra_names:
         extra_path = PATCH_ROOT / name
         extra_index = json.loads(extra_path.read_text(encoding="utf-8"))
@@ -150,7 +156,9 @@ def apply_momentum_patch(crate_root: Path, mode: str = "coupled", reports: Path 
         "changes": changes,
         "scope": "Native integration and selected finite-pair contact/joint Jacobians; no script state projection",
         "limitations": [
-            ("Original f32 nominal and gyro-on cases pass in state-v1 research; gyro-off negative and broader controls retain failures"
+            ("State-v2 is an independently qualified successor; do not reuse state-v1 qualification or relabel recovered prototypes"
+             if mode in ("state-v2", "state-joints-v2") else
+             "Original f32 nominal and gyro-on cases pass in state-v1 research; gyro-off negative and broader controls retain failures"
              if mode in ("state-v1", "state-joints-v1") else
              "Original f32 0.001 kg m2/s gates retain failures; no global selection"),
             "f64 is a separately labelled precision control, not a Godot migration",
