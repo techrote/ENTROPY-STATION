@@ -2,7 +2,7 @@
   "schema_version": 2,
   "environment_id": "es:biomechanical_vault",
   "title": "The Unwritten Organ",
-  "description": "Pale load-bearing organs enclose a mechanism whose anatomy no longer reveals its purpose.",
+  "description": "A service cradle wraps a surviving organ of unknown purpose; incompatible repairs cling to its calcified bones.",
   "projection": "oblique",
   "extent_m": [
     32.0,
@@ -69,7 +69,7 @@
       "surface_kind": "baked_lit_color",
       "normal_space": "camera_opengl",
       "normal_strength": 0.65,
-      "emission_strength": 1.6,
+      "emission_strength": 0.38,
       "roughness": 0.8,
       "lit": true,
       "maps": {
@@ -80,8 +80,8 @@
       },
       "depth_encoding": {
         "mode": "linear_offset",
-        "min_m": -2.667218,
-        "max_m": 3.083109,
+        "min_m": -5.551596,
+        "max_m": 5.55011,
         "reference": "authored_geometry"
       },
       "depth_subdivisions": 32,
@@ -108,7 +108,7 @@
       "surface_kind": "baked_lit_color",
       "normal_space": "camera_opengl",
       "normal_strength": 0.65,
-      "emission_strength": 1.6,
+      "emission_strength": 0.38,
       "roughness": 0.8,
       "lit": true,
       "maps": {
@@ -119,8 +119,8 @@
       },
       "depth_encoding": {
         "mode": "linear_offset",
-        "min_m": -4.732792,
-        "max_m": 3.847439,
+        "min_m": -5.629881,
+        "max_m": 5.640151,
         "reference": "authored_geometry"
       },
       "depth_subdivisions": 32,
@@ -147,7 +147,7 @@
       "surface_kind": "baked_lit_color",
       "normal_space": "camera_opengl",
       "normal_strength": 0.65,
-      "emission_strength": 1.6,
+      "emission_strength": 0.65,
       "roughness": 0.8,
       "lit": true,
       "maps": {
@@ -158,7 +158,7 @@
       },
       "depth_encoding": {
         "mode": "linear_offset",
-        "min_m": -4.814775,
+        "min_m": -4.965739,
         "max_m": 4.650015,
         "reference": "authored_geometry"
       },
@@ -186,7 +186,7 @@
       "surface_kind": "baked_lit_color",
       "normal_space": "camera_opengl",
       "normal_strength": 0.65,
-      "emission_strength": 1.6,
+      "emission_strength": 0.38,
       "roughness": 0.8,
       "lit": true,
       "maps": {
@@ -197,8 +197,8 @@
       },
       "depth_encoding": {
         "mode": "linear_offset",
-        "min_m": -5.67554,
-        "max_m": 5.820468,
+        "min_m": -5.870554,
+        "max_m": 5.506313,
         "reference": "authored_geometry"
       },
       "depth_subdivisions": 32,
@@ -259,12 +259,12 @@
         5
       ],
       "color": [
-        1,
-        0.62,
-        0.3
+        0.78,
+        0.83,
+        0.73
       ],
-      "energy": 1.8,
-      "range_m": 14
+      "energy": 1.35,
+      "range_m": 12
     },
     {
       "id": "cold_fill",
@@ -274,12 +274,12 @@
         4
       ],
       "color": [
-        0.25,
-        0.6,
-        0.8
+        0.26,
+        0.44,
+        0.47
       ],
-      "energy": 1.1,
-      "range_m": 12
+      "energy": 0.68,
+      "range_m": 11
     }
   ],
   "fx_regions": [
@@ -301,7 +301,7 @@
         12,
         5
       ],
-      "intensity": 0.25,
+      "intensity": 0.16,
       "colour": [
         0.7,
         0.8,
@@ -314,8 +314,8 @@
       "id": "unknown_reaction",
       "kind": "plasma",
       "position_m": [
-        0,
-        1,
+        2.0,
+        1.2,
         -2.2
       ],
       "direction_xyz": [
@@ -324,15 +324,15 @@
         0
       ],
       "extent_m": [
-        2,
-        2,
-        1
-      ],
-      "intensity": 0.5,
-      "colour": [
-        0.36,
-        0.7,
+        1.1,
+        1.4,
         0.8
+      ],
+      "intensity": 0.18,
+      "colour": [
+        0.24,
+        0.38,
+        0.36
       ],
       "enabled": true,
       "source_entity_id": "visual_mock:biomechanical_vault:unknown_reaction"
@@ -341,8 +341,8 @@
       "id": "residual_field",
       "kind": "distortion",
       "position_m": [
-        0,
-        1,
+        2.0,
+        1.2,
         -2.0
       ],
       "direction_xyz": [
@@ -351,11 +351,11 @@
         0
       ],
       "extent_m": [
-        3,
-        3,
-        1
+        2.0,
+        2.4,
+        0.8
       ],
-      "intensity": 0.3,
+      "intensity": 0.12,
       "colour": [
         0.7,
         0.8,
@@ -389,11 +389,11 @@
   },
   "provenance": {
     "type": "original_procedural_blender",
-    "recipe": "res://art_source/build_orbitals.py",
-    "recipe_revision": "ES-FOUNDRY-002.3",
+    "recipe": "res://art_source/refine_habitat_vault.py",
+    "recipe_revision": "ES-FOUNDRY-002.4-HV1",
     "seed": 99173,
     "blender_version": "4.3.2",
-    "recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+    "recipe_sha256": "cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675",
     "rights": "Original project-authored geometry and procedural materials; no third-party art. Public project licence is not yet selected.",
     "auxiliary_truth": "Normal and position passes from authored 3D geometry. Roughness AOV uses the exact shader roughness signal including its procedural variation. No monocular estimates.",
     "beauty_semantics": "AgX tone-mapped baked illumination, not pure reflectance. Runtime relighting is an artistic approximation.",
@@ -428,15 +428,26 @@
       "horizontal_extent_at_target_m": 32.0,
       "vertical_extent_at_target_m": 18.0
     },
-    "render_seconds": 174.11,
+    "render_seconds": 166.131,
     "source_assets": [
       {
         "path": "res://content/architecture/shared/biomechanical_vault_vista.png",
-        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "role": "unlit painted remote radiance; no geometric auxiliary channels",
         "source": "original ImageGen contribution coordinated by parent",
         "sha256": "706b30e3daa74926b818a5e2f670c5ac46824b8bca28ab892633eb2452792623"
       }
     ],
+    "base_recipe": {
+      "path": "res://art_source/build_orbitals.py",
+      "sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+      "revision": "ES-FOUNDRY-002.3"
+    },
+    "refinement": {
+      "intent": "Reduce repeated geometric screens and nonpurposeful lights; preserve layered depth and true authored auxiliary maps.",
+      "prior_source_commit": "aa09c42ee20bba11c3610dd5d83288673b03835f",
+      "prior_render_evidence_commit": "6967b6148d8f93e7a39e0bd6e6fc142c4469b4ce",
+      "changes": "Asymmetric calcified cradle, broken lamellae and localized failed service harnesses; no luminous radial wheel."
+    },
     "depth_conversion": {
       "tool": "res://art_source/convert_depth.py",
       "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
@@ -447,11 +458,11 @@
       "files": [
         {
           "source": "remote_depth.png",
-          "source_sha256": "16929c00f13f220ce9f19264c618bc244a1a7ab5ac1988215309b59b929bfe29",
+          "source_sha256": "f5cb9be7276f56b44bd84e6a390e80ee6d0b08586f5ca5dc14ac25a87c6e224b",
           "destination": "remote_depth.exr",
-          "destination_sha256": "f1d181fcb7ef9e7869670bb95378e60a47fc0e20ecf32b1caf048d953a2a42b3",
-          "source_bytes": 318938,
-          "destination_bytes": 374337,
+          "destination_sha256": "d9d2661e0a9c0b00460aa783d685107fe5cc0142a5b26390a151003613d92827",
+          "source_bytes": 208455,
+          "destination_bytes": 267095,
           "dimensions_px": [
             1920,
             1080
@@ -504,11 +515,11 @@
         },
         {
           "source": "architecture_depth.png",
-          "source_sha256": "54e1ffa1a7bd719c71d475905b91787d41bd4994f234ae5db69afac1f39e066a",
+          "source_sha256": "07254bf86a265c2205aa17c92847d3aea1aed303919838a59483e9f95d332955",
           "destination": "architecture_depth.exr",
-          "destination_sha256": "70ed9124f9d25c62a553632d3e4e3476254c59acd0d2ca9ed5889c43436e6631",
-          "source_bytes": 647517,
-          "destination_bytes": 936740,
+          "destination_sha256": "d725e61107e9d49acba9eae6ef894be076f8e4f96390f31bf0c5998aeb0dad85",
+          "source_bytes": 334504,
+          "destination_bytes": 461836,
           "dimensions_px": [
             1920,
             1080
@@ -521,51 +532,51 @@
                 0,
                 0
               ],
-              "uint16": 1778,
-              "linear_value": 0.02713054093232624
+              "uint16": 6570,
+              "linear_value": 0.1002517738612955
             },
             {
               "pixel": [
                 640,
                 360
               ],
-              "uint16": 1778,
-              "linear_value": 0.02713054093232624
+              "uint16": 6570,
+              "linear_value": 0.1002517738612955
             },
             {
               "pixel": [
                 960,
                 540
               ],
-              "uint16": 38799,
-              "linear_value": 0.5920347905699245
+              "uint16": 6570,
+              "linear_value": 0.1002517738612955
             },
             {
               "pixel": [
                 1280,
                 720
               ],
-              "uint16": 1778,
-              "linear_value": 0.02713054093232624
+              "uint16": 6570,
+              "linear_value": 0.1002517738612955
             },
             {
               "pixel": [
                 1919,
                 1079
               ],
-              "uint16": 1778,
-              "linear_value": 0.02713054093232624
+              "uint16": 6570,
+              "linear_value": 0.1002517738612955
             }
           ],
           "layer_id": "architecture"
         },
         {
           "source": "infrastructure_depth.png",
-          "source_sha256": "6aec718cf65105b08613db99aef5e5530083301f0792def4afd089aa6c70a281",
+          "source_sha256": "3f8fd91b24cbeed2ccd84633e41a086405138e176e2f83f5698e074571aa312e",
           "destination": "infrastructure_depth.exr",
-          "destination_sha256": "7886cf33f8bb705f1ff7eb6e3e10c3e83f312ded3111325594926575785b3530",
-          "source_bytes": 336980,
-          "destination_bytes": 337239,
+          "destination_sha256": "fe4607ae0c9a6e0dc23abbb877daf493b5c1e3d52d43024abdebde7acb9fa178",
+          "source_bytes": 218594,
+          "destination_bytes": 198126,
           "dimensions_px": [
             1920,
             1080
@@ -578,51 +589,51 @@
                 0,
                 0
               ],
-              "uint16": 27799,
-              "linear_value": 0.4241855497062638
+              "uint16": 28391,
+              "linear_value": 0.4332188906691081
             },
             {
               "pixel": [
                 640,
                 360
               ],
-              "uint16": 27799,
-              "linear_value": 0.4241855497062638
+              "uint16": 28391,
+              "linear_value": 0.4332188906691081
             },
             {
               "pixel": [
                 960,
                 540
               ],
-              "uint16": 27799,
-              "linear_value": 0.4241855497062638
+              "uint16": 28391,
+              "linear_value": 0.4332188906691081
             },
             {
               "pixel": [
                 1280,
                 720
               ],
-              "uint16": 27799,
-              "linear_value": 0.4241855497062638
+              "uint16": 28391,
+              "linear_value": 0.4332188906691081
             },
             {
               "pixel": [
                 1919,
                 1079
               ],
-              "uint16": 27799,
-              "linear_value": 0.4241855497062638
+              "uint16": 28391,
+              "linear_value": 0.4332188906691081
             }
           ],
           "layer_id": "infrastructure"
         },
         {
           "source": "foreground_depth.png",
-          "source_sha256": "55f8247691d7d6aed1bcafaaf314b3c27e0fb07e5510b989a592a8c2a53ef41d",
+          "source_sha256": "3fdf238b62ad47b8327837bfa31ecc517adc9c9d30cac0087bb04065386380d1",
           "destination": "foreground_depth.exr",
-          "destination_sha256": "6abf6f1592df510535730c40ed02535f5af22d9912e300e32c39f3f1adb217db",
-          "source_bytes": 320102,
-          "destination_bytes": 439596,
+          "destination_sha256": "e86906f027bf67bfa13d179a1ab9fc2a3088b160bf1fbdda94f5fd10c4cf783a",
+          "source_bytes": 132266,
+          "destination_bytes": 141788,
           "dimensions_px": [
             1920,
             1080
@@ -635,40 +646,40 @@
                 0,
                 0
               ],
-              "uint16": 48316,
-              "linear_value": 0.7372549019607844
+              "uint16": 47059,
+              "linear_value": 0.7180743114366369
             },
             {
               "pixel": [
                 640,
                 360
               ],
-              "uint16": 48316,
-              "linear_value": 0.7372549019607844
+              "uint16": 49946,
+              "linear_value": 0.7621271076523994
             },
             {
               "pixel": [
                 960,
                 540
               ],
-              "uint16": 48316,
-              "linear_value": 0.7372549019607844
+              "uint16": 49946,
+              "linear_value": 0.7621271076523994
             },
             {
               "pixel": [
                 1280,
                 720
               ],
-              "uint16": 48316,
-              "linear_value": 0.7372549019607844
+              "uint16": 49946,
+              "linear_value": 0.7621271076523994
             },
             {
               "pixel": [
                 1919,
                 1079
               ],
-              "uint16": 48316,
-              "linear_value": 0.7372549019607844
+              "uint16": 12616,
+              "linear_value": 0.19250782024872207
             }
           ],
           "layer_id": "foreground"
