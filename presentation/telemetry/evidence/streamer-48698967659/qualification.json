@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "source_commit": "96feb5e6eb90a13025654f8044289028cd2ed849",
+  "source_tree": "8d206ba5b88217dd0a61f1ce6e27ea7334d1936a",
+  "source_verification_start": {
+    "schema_version": 1,
+    "source_commit": "96feb5e6eb90a13025654f8044289028cd2ed849",
+    "source_tree": "8d206ba5b88217dd0a61f1ce6e27ea7334d1936a",
+    "canonical_source_clean": true,
+    "tracked_files": 587,
+    "hashed_working_files": 587,
+    "checked_working_bytes": 137746710,
+    "canonical_inventory_sha256": "b48add2c5d9b385711586b16af1f79c9e298271645261476423f1aedba05dbe2",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.549
+  },
+  "source_verification_end": {
+    "schema_version": 1,
+    "source_commit": "96feb5e6eb90a13025654f8044289028cd2ed849",
+    "source_tree": "8d206ba5b88217dd0a61f1ce6e27ea7334d1936a",
+    "canonical_source_clean": true,
+    "tracked_files": 587,
+    "hashed_working_files": 587,
+    "checked_working_bytes": 137746710,
+    "canonical_inventory_sha256": "b48add2c5d9b385711586b16af1f79c9e298271645261476423f1aedba05dbe2",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.283
+  },
+  "tests": [
+    {
+      "name": "native-import",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 27.062,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--editor",
+        "--import"
+      ],
+      "log": "native-import.log",
+      "log_sha256": "704b0f27a09b94b3d728b69e5d68e9e5fdfaf93caf0daeffeed56dc5b60f19c9"
+    },
+    {
+      "name": "streamer-orchestration",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 22.4902,
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/fx_benchmark_check.py",
+        "--godot",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--output",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/streamer-observations/orchestration"
+      ],
+      "log": "streamer-orchestration.log",
+      "log_sha256": "9f262c820f2c7756aff501dbf791f839100601b139abc621d4a909150856fcfe"
+    },
+    {
+      "name": "analyzer-integrity",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.2585,
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/fx_trace_analysis_test.py"
+      ],
+      "log": "analyzer-integrity.log",
+      "log_sha256": "9ae9445110e988870e5404464143093300b3e020c255d5fab099fd8f000d6eaf"
+    },
+    {
+      "name": "source-identity",
+      "passed": true
+    }
+  ],
+  "evidence_kind": "headless_streamer_reference_orchestration",
+  "hardware_performance_acceptance": "NOT_CLAIMED"
+}
