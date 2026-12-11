@@ -220,6 +220,7 @@ def main():
               "tool_sha256": sha(Path(__file__).read_bytes()), "artifacts": reviews,
               "comparison_labels": {"control": args.compare_control, "successor": args.compare_successor},
               "transport_comparison": comparisons,
+              "transport_comparison_performed": bool(comparisons),
               "expected_successor_source_delta_verified": bool(args.expected_successor_change),
               "scope": "Independent review of existing Linux native120 CI evidence; no new build, application acceptance or global candidate selection",
               "geometry_admission": args.geometry_disposition,
@@ -232,7 +233,8 @@ def main():
                "comparison_labels": result["comparison_labels"],
                "transport_closed_checks": sum(len(x["checks_closed"]) for x in comparisons),
                "transport_new_failed_checks": sum(len(x["checks_newly_failed"]) for x in comparisons),
-               "comparison_only_native_source_change": "rapier3d/src/dynamics/ccd/ccd_solver.rs",
+               "transport_comparison_performed": result["transport_comparison_performed"],
+               "comparison_only_native_source_change": "rapier3d/src/dynamics/ccd/ccd_solver.rs" if comparisons else None,
                "expected_successor_source_delta_verified": result["expected_successor_source_delta_verified"],
                "geometry_admission": result["geometry_admission"], "physical_global_selection": False}
     write(args.output / "director-review.json", compact)

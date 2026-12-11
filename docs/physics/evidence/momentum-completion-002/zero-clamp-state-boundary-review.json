@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "scope": "Targeted source and existing native120 witness review; no new execution or resolved-wrapper-feature audit",
+  "source": {
+    "commit": "79eff58b3f8337adaf69ca6e03e2aa29845264a7",
+    "tree": "726aff31cb12753e7d7b74406558b4cb8aa794f6",
+    "dirty": false
+  },
+  "artifact_id": 16561154606,
+  "outer_sha256": "9a55883f04871806893e3cc012dae06a5fc60c6101a8cde1abe5a0703cac38fa",
+  "source_archive_sha256": "ed9630a6619335f5513cebf628f2316db674075513f61a0bddb464bc8293d7d6",
+  "source_inventory_sha256": "33d934034a9f22e0142959dde683bf159709cff4dd70c3d7969a67d3a3557c22",
+  "verified_native_source_files": 1039,
+  "D021_state_pipeline_sources_unchanged": [
+    {
+      "path": "src/dynamics/rigid_body.rs",
+      "sha256": "a4b2534925b8362676b757da4a3b9009d0211f58c088527fd56645ee507f60c6",
+      "byte_identical_to_D021": true
+    },
+    {
+      "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+      "sha256": "b1fd36fc21bbd7bb64c13946cba4dac2a00f11fb31114fa406205781d3ad7d8d",
+      "byte_identical_to_D021": true
+    },
+    {
+      "path": "src/pipeline/physics_pipeline/substep.rs",
+      "sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0",
+      "byte_identical_to_D021": true
+    }
+  ],
+  "independent_CCD_donor_reapplication": {
+    "correction": "internal-ccd-spin-transport-v1",
+    "applied": true,
+    "source": "src/dynamics/ccd/ccd_solver.rs",
+    "input": "Authenticated continuation observer CCD solver",
+    "original_sha256": "80fb68dbdda1aed1c1c8592014aa9fdd1897d058109cfdf397ca8c9fd43b51cb",
+    "modified_sha256": "a350842c39aedc75513616b6ae329ea7b21cd91d1f2e97bdfdfa9cb14ed7e4c1",
+    "patch_sha256": "4db804f98e701f6f4e6a04120450115f65067d6a049dc88c6e36a631ae0c8a47",
+    "tool_sha256": "8a137e66606f012c8370a2236cc93171036c8b48bf0f48e784f6a85aa804bf9f",
+    "scope": "Internal dynamic changed-orientation CCD clamp only; validated per-body retained spin, no pair or orbital residual repair",
+    "authored_state_semantics_changed": false,
+    "linear_velocity_changed": false,
+    "collision_fraction_or_queries_changed": false,
+    "selected_backend_changed": false
+  },
+  "original120_raw_sha256": "a21e7744d9e8f249884c6b3af225615f5c2a98a021674ff5aee63f31936ebd74",
+  "positive_checks": 114,
+  "positive_passed": 114,
+  "gyro_negative_passed": 4,
+  "gyro_expected_failed": 2,
+  "full_peer_review_limitation": "v3 archive omits separate feature-audit/native-wrapper-feature-audit.json; no fresh feature-audit completion claimed",
+  "geometry_disposition": "Rejected by D050; existing Wren/progress/no-response adversity remains authoritative",
+  "static_boundary": {
+    "writeback": "TranslationState.expected_pose records integrated next_position",
+    "clamp": "Internal CCD replaces next_position; d52 preserves per-body spin if orientation changed",
+    "publication": "advance_to_final_positions publishes clamped pose and updates worldCOM",
+    "next_solver_fill": "expected_pose mismatch reconstructs translation state from published velocity and held worldCOM; no fully integrated COM reuse",
+    "remaining_risks": [
+      "Repeated invalidation discards sub-ULP retained linear-momentum compensation",
+      "Finite substep time can elapse with zero body motion; lack of resolving contacts can repeat this indefinitely within the per-step budget"
+    ],
+    "not_a_fix": "No cache retarget, unearned translation, orbital or pair residual repair proposed"
+  }
+}
