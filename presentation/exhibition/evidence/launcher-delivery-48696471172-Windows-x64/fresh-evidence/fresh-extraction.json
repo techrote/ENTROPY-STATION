@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "classification": "fresh_extracted_native_os_shipped_launcher_headless",
+  "archive": "ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb.zip",
+  "archive_sha256": "880946190b5be3ae3e7f500878e73f2b7b7a49095f438968ecfcee22e0f3d763",
+  "source_commit": "3f0d850cb0cb5c2599ec74ae7f373da36eebc90b",
+  "source_tree": "8a7ee4b31c064df7688a713531e4f5ea1e34f768",
+  "verified_files": 827,
+  "verified_bytes": 562623317,
+  "platform": "Windows-x64",
+  "extraction_root": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh extracted launcher parent\\extracted evaluator with spaces",
+  "package_root": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh extracted launcher parent\\extracted evaluator with spaces\\ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb",
+  "exit_code": 0,
+  "engine_error_count": 0,
+  "scene_probe_ran": true,
+  "hardware_rendered_acceptance": false,
+  "ordinary_graphical_startup_measured": false,
+  "launcher": {
+    "schema_version": 1,
+    "status": "PASS",
+    "classification": "native_os_shipped_launcher_headless_layout",
+    "platform": "Windows",
+    "launcher": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh extracted launcher parent\\extracted evaluator with spaces\\ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb\\000PLAY.bat",
+    "launcher_sha256": "02f8d0323451ada28fd58b06194b01e7ae346247fa64d29db68049415e2619fd",
+    "mode": "--portable-smoke",
+    "command": "\"C:\\Windows\\System32\\cmd.exe\" /d /s /c \"\"D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh extracted launcher parent\\extracted evaluator with spaces\\ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb\\000PLAY.bat\" \"--portable-smoke\" \"--launcher-witness=argument with spaces\" \"--launcher-marker=ES_PORTABLE_LAUNCHER_V1\" \"--launcher-literal=semi;colon&literal\" \"--launcher-empty=\"\"",
+    "caller_cwd": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\es-portable-unrelated-cwd-jjo0370c",
+    "caller_cwd_unrelated_to_package": true,
+    "package_path_contains_spaces": true,
+    "fixed_diagnostic_command_observed": true,
+    "expected_user_arguments": [
+      "--portable-smoke",
+      "--launcher-witness=argument with spaces",
+      "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+      "--launcher-literal=semi;colon&literal",
+      "--launcher-empty="
+    ],
+    "actual_user_arguments": [
+      "--portable-smoke",
+      "--launcher-witness=argument with spaces",
+      "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+      "--launcher-literal=semi;colon&literal",
+      "--launcher-empty="
+    ],
+    "user_arguments_preserved": true,
+    "project_root": "D:/a/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces/ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb/project/",
+    "project_root_matches_package": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "engine_error_count": 0,
+    "scene_probe_ran": true,
+    "scene_assertions_passed": true,
+    "scene_probe": {
+      "checks": 6,
+      "classification": "native_os_headless_layout_validation",
+      "failures": [],
+      "invocation": {
+        "engine_arguments": [
+          "--script",
+          "res://tests/visual/portable_smoke.gd"
+        ],
+        "headless": true,
+        "project_root": "D:/a/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces/ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb/project/",
+        "user_arguments": [
+          "--portable-smoke",
+          "--launcher-witness=argument with spaces",
+          "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+          "--launcher-literal=semi;colon&literal",
+          "--launcher-empty="
+        ]
+      },
+      "rendered_hardware_acceptance": false
+    },
+    "hardware_rendered_acceptance": false,
+    "ordinary_graphical_startup_measured": false,
+    "log": "out\\fresh-evidence\\fresh-extraction.log",
+    "scope": "Actual shipped launcher, native OS, unrelated caller cwd, fixed headless scene/streaming diagnostic; not hardware or ordinary gameplay acceptance."
+  },
+  "log": "fresh-extraction.log",
+  "status": "PASS"
+}
