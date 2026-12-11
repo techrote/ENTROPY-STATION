@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "tests": [
+    {
+      "name": "import-presets-apply",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.1137,
+      "command": [
+        "/usr/bin/python",
+        "addons/entropy_authoring/apply_import_presets.py",
+        "--project",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--output",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/native-evidence/import-presets-before.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/biomechanical_vault/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/orbital_approach/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/ossuary_conduit/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/pressure_habitat/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/salvage_hangar/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/donor_fossil_exchange/intact.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/donor_fossil_exchange/breached.json"
+      ],
+      "log": "import-presets-apply.log",
+      "log_sha256": "885b65815d3e081d6173e2783d267c9043b53972034ff0b3448fcc2233556820"
+    },
+    {
+      "name": "import",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 27.6334,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--editor",
+        "--import"
+      ],
+      "log": "import.log",
+      "log_sha256": "214a781e4575c6f62c5b04ea6a0ab5c5820ac85fda6194c05dca1df763842809"
+    },
+    {
+      "name": "import-presets-check",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.0709,
+      "command": [
+        "/usr/bin/python",
+        "addons/entropy_authoring/apply_import_presets.py",
+        "--project",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--check",
+        "--output",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/native-evidence/import-presets-after.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/biomechanical_vault/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/orbital_approach/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/ossuary_conduit/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/pressure_habitat/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/salvage_hangar/environment.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/donor_fossil_exchange/intact.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/donor_fossil_exchange/breached.json"
+      ],
+      "log": "import-presets-check.log",
+      "log_sha256": "5d98eba524b98cbe4a3e6e93c114235b184d2677bc93ff42b35873251e1f7afb"
+    },
+    {
+      "name": "smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.1505,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/foundation/smoke.gd"
+      ],
+      "log": "smoke.log",
+      "log_sha256": "c8a300ae2cacf0b3272e95a6a12ccf61ddd60151c8430d87daa3bb457b0ff42c"
+    },
+    {
+      "name": "compositor-smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.3463,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/visual/compositor-smoke.gd"
+      ],
+      "log": "compositor-smoke.log",
+      "log_sha256": "4a7ea9c214bf5f1d446035139e9afda3672f2f282378325084f2dcff5158b675"
+    },
+    {
+      "name": "compositor-streaming",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.5292,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/visual/compositor-streaming.gd"
+      ],
+      "log": "compositor-streaming.log",
+      "log_sha256": "7924294406b803c02efeb7d2d5cd35d2861995bced25fd441fc85b714da19577"
+    },
+    {
+      "name": "compositor-snapshots",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.1496,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/visual/compositor-snapshots.gd"
+      ],
+      "log": "compositor-snapshots.log",
+      "log_sha256": "15f34ea544f708a8e2b0ffb6195c39dfc714e96d581eadccbf59f83a380be9cb"
+    },
+    {
+      "name": "compositor-inspection-smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 1.174,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/visual/compositor-inspection-smoke.gd"
+      ],
+      "log": "compositor-inspection-smoke.log",
+      "log_sha256": "b1291b570c7c9d6a0fd593894df573df689908e8118ef634c80873f650c9fe4d"
+    },
+    {
+      "name": "foundry_import_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.2434,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/visual/foundry_import_smoke.gd"
+      ],
+      "log": "foundry_import_smoke.log",
+      "log_sha256": "ccabb88fa0234905420320411f1c6952c0c97fbde9f12e7d6ac5318355e546bf"
+    },
+    {
+      "name": "fx_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.2439,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/visual/fx_smoke.gd"
+      ],
+      "log": "fx_smoke.log",
+      "log_sha256": "9ca1335abec70aed80330b792fdde46e36294eea430e82fa716258644c0e6ff8"
+    },
+    {
+      "name": "fx_tug_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.8008,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/visual/fx_tug_smoke.gd"
+      ],
+      "log": "fx_tug_smoke.log",
+      "log_sha256": "3d496ccef5f26d72b6743a3c36a6b7fd0fa884d59d6e62cdedef6e85f3d5d72c"
+    },
+    {
+      "name": "exhibition_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 5.7382,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/visual/exhibition_smoke.gd"
+      ],
+      "log": "exhibition_smoke.log",
+      "log_sha256": "ae1935a2434352609b32c329b5bbd561bcbec2cc4293f086fdcf5ef7685e115e"
+    },
+    {
+      "name": "exhibition_tug_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 2.299,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "tests/visual/exhibition_tug_smoke.gd"
+      ],
+      "log": "exhibition_tug_smoke.log",
+      "log_sha256": "c0ec21264e7376f5a3701caab2665aa1d31528401d40b5324b6bffbb1a53a964"
+    },
+    {
+      "name": "source-content-gate",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.2513,
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/source_identity_test.py"
+      ],
+      "log": "source-content-gate.log",
+      "log_sha256": "655eb1a26a76296b34356e15a051ec87f8bfe122b29b2d8190354086175c578e"
+    },
+    {
+      "name": "trace-analysis-integrity",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.1044,
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/fx_trace_analysis_test.py"
+      ],
+      "log": "trace-analysis-integrity.log",
+      "log_sha256": "9ae9445110e988870e5404464143093300b3e020c255d5fab099fd8f000d6eaf"
+    },
+    {
+      "name": "python-importer",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.0679,
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/foundry_validation_test.py"
+      ],
+      "log": "python-importer.log",
+      "log_sha256": "1e9d28a76d938cf37d26f6161b1d0a4b4dbe04eda302a83fce705bce60d8479a"
+    },
+    {
+      "name": "data-pipeline",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 2.4179,
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/foundry_data_pipeline_test.py",
+        "--godot",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--receipt",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/native-evidence/native-texture-precision.json"
+      ],
+      "log": "data-pipeline.log",
+      "log_sha256": "d4bcce9999848e25f2ababfe01b00cb65d950f4798bc2fcc9f8e0f5a204309e7"
+    },
+    {
+      "name": "benchmark-orchestration",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 22.8708,
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/fx_benchmark_check.py",
+        "--godot",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--output",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/native-evidence/benchmark-orchestration"
+      ],
+      "log": "benchmark-orchestration.log",
+      "log_sha256": "7fbe5f1ac2dce99217027d723dc700dae92f62aa6669657829214ee6159e26b2"
+    },
+    {
+      "name": "actual-assets",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.1337,
+      "command": [
+        "/usr/bin/python",
+        "addons/entropy_authoring/validate_environment.py",
+        "--project",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--verify-index",
+        "--output",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/native-evidence/asset-validation.json"
+      ],
+      "log": "actual-assets.log",
+      "log_sha256": "111091ae92b5e6fe84b928a04e435557610aa717f89e443cc2a8a1ffc1cb2acb"
+    },
+    {
+      "name": "donor-assets",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.0532,
+      "command": [
+        "/usr/bin/python",
+        "addons/entropy_authoring/validate_environment.py",
+        "--project",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--verify-index",
+        "--output",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/native-evidence/donor-validation.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/donor_fossil_exchange/intact.json",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/content/architecture/donor_fossil_exchange/breached.json"
+      ],
+      "log": "donor-assets.log",
+      "log_sha256": "83de9203ff22514e2d7a153396f82121a06d842b488f10787a9affe4a24c9c16"
+    },
+    {
+      "name": "source-identity",
+      "passed": true,
+      "scope": "Committed source remains clean and identical through native import and qualification."
+    }
+  ],
+  "target_hardware_acceptance": "NOT_QUALIFIED",
+  "source_verification_start": {
+    "schema_version": 1,
+    "source_commit": "aa15904a5bdd289fe3759abf346317d155c0d12f",
+    "source_tree": "f3058138df333350c43e205dbd1fe6046dfd380f",
+    "canonical_source_clean": true,
+    "tracked_files": 716,
+    "hashed_working_files": 716,
+    "checked_working_bytes": 148534202,
+    "canonical_inventory_sha256": "604c279b5270b9e130ed1f9634066031027556843ade4eb9568dfcdf72608be3",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.4739
+  },
+  "source_commit": "aa15904a5bdd289fe3759abf346317d155c0d12f",
+  "source_tree": "f3058138df333350c43e205dbd1fe6046dfd380f",
+  "source_dirty": false,
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "source_verification_end": {
+    "schema_version": 1,
+    "source_commit": "aa15904a5bdd289fe3759abf346317d155c0d12f",
+    "source_tree": "f3058138df333350c43e205dbd1fe6046dfd380f",
+    "canonical_source_clean": true,
+    "tracked_files": 716,
+    "hashed_working_files": 716,
+    "checked_working_bytes": 148534202,
+    "canonical_inventory_sha256": "604c279b5270b9e130ed1f9634066031027556843ade4eb9568dfcdf72608be3",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.3054
+  },
+  "source_commit_end": "aa15904a5bdd289fe3759abf346317d155c0d12f",
+  "source_tree_end": "f3058138df333350c43e205dbd1fe6046dfd380f",
+  "source_status_end": "",
+  "source_unchanged": true,
+  "status": "PASS"
+}
