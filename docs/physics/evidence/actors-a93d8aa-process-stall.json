@@ -138,12 +138,384 @@
     "purpose": "Locate a future initialization, cohort, transfer, await or cleanup stall. This is instrumentation, not a demonstrated fix.",
     "changes_to_controllers": false,
     "changes_to_assertions_or_tolerances": false,
-    "changes_to_deadlines": false
+    "changes_to_deadlines": false,
+    "checkpoint": "50c959875a90019906a7d4f508718ced3dc84845",
+    "runtime_status": "Pending the parent's next combined hosted run. Unchanged retry predates instrumentation."
   },
   "unchanged_retry": {
     "requested_job_id": 149703179899,
-    "latest_windows_job_id": 149706271688,
-    "status": "in_progress_when_checkpoint_prepared"
+    "successful_job_id": 149706271688,
+    "status": "COMPLETED_PASS_WITH_PRIOR_UNEXPLAINED_STALL",
+    "source_unchanged": true,
+    "primary_row": {
+      "suite": "actors",
+      "pass": true,
+      "result": {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 473,
+        "failures": 0,
+        "metrics": {
+          "climb_2d_m": 1.36665830612183,
+          "climb_3d_m": 1.36665830612183,
+          "compact_admission": [
+            {
+              "compact": {
+                "com_local_m": [
+                  0,
+                  -0.324999988079071,
+                  0
+                ],
+                "height_m": 1.15,
+                "standing_height_m": 1.8,
+                "status": "compact_geometry_not_represented"
+              },
+              "domain": "2d",
+              "pending": {
+                "com_local_m": [
+                  0,
+                  -0.324999988079071,
+                  0
+                ],
+                "height_m": 1.8,
+                "standing_height_m": 1.8,
+                "status": "physical_shape_not_settled"
+              },
+              "settled": {
+                "com_local_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "height_m": 1.8,
+                "standing_height_m": 1.8,
+                "status": "standing_settled"
+              }
+            },
+            {
+              "compact": {
+                "com_local_m": [
+                  0,
+                  -0.324999988079071,
+                  0
+                ],
+                "height_m": 1.15,
+                "standing_height_m": 1.8,
+                "status": "compact_geometry_not_represented"
+              },
+              "domain": "3d",
+              "pending": {
+                "com_local_m": [
+                  0,
+                  -0.324999988079071,
+                  0
+                ],
+                "height_m": 1.8,
+                "standing_height_m": 1.8,
+                "status": "physical_shape_not_settled"
+              },
+              "settled": {
+                "com_local_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "height_m": 1.8,
+                "standing_height_m": 1.8,
+                "status": "standing_settled"
+              }
+            }
+          ],
+          "coordinate_host_cases": [
+            {
+              "ancestor_transform": "translation",
+              "domain": "2d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "rotation",
+              "domain": "2d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "scale",
+              "domain": "2d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "distant_origin_translation",
+              "domain": "2d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "translation",
+              "domain": "3d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "rotation",
+              "domain": "3d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "scale",
+              "domain": "3d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "distant_origin_translation",
+              "domain": "3d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            }
+          ],
+          "coordinator_physical_observations": {
+            "carried_volume": [
+              29.5599994659424,
+              5.11999988555908,
+              30.4133338928223
+            ],
+            "compact": {
+              "com_local_m": [
+                0,
+                -0.324999988079071,
+                0
+              ],
+              "height_m": 1.15,
+              "standing_height_m": 1.8,
+              "status": "compact_geometry_not_represented"
+            },
+            "compact_reason": "compact_geometry_not_represented",
+            "initial_planar": [
+              0,
+              0,
+              30.4133338928223
+            ],
+            "returned_planar": [
+              0,
+              0,
+              30.4133338928223
+            ],
+            "standing": {
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "height_m": 1.8,
+              "standing_height_m": 1.8,
+              "status": "standing_settled"
+            },
+            "transfer_generations": [
+              1,
+              2
+            ],
+            "transferred_volume": [
+              29.5599994659424,
+              5.11999988555908,
+              30.4133338928223
+            ]
+          },
+          "force_integration_actual_ticks": 127,
+          "force_integration_seconds": 2.11666666666667,
+          "grip_pair_momentum_2d_kg_m_s": 0,
+          "grip_pair_momentum_3d_kg_m_s": 0,
+          "ground_recovery_error_degrees": [
+            [
+              0.0559529119041136,
+              0.0906540841965445
+            ],
+            [
+              0.0559529119041136,
+              0.034264020096038
+            ]
+          ],
+          "linear_acceleration_2d_m_s2": 2.79999800554411,
+          "linear_acceleration_3d_m_s2": 2.79999800554411,
+          "snapshot_pose_publication": [
+            {
+              "angular_impulse_error_nms": 7.15255737304688e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "active_2d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 2.38418579101563e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "active_2d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 7.15255737304688e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "inactive_2d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 2.38418579101563e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "inactive_2d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 7.15255737304688e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "seated_2d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 2.38418579101563e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "seated_2d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 3.57627868652344e-7,
+              "basis_axis_error": 2.98023223876953e-8,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "active_3d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 6.33606077826698e-7,
+              "basis_axis_error": 2.98023223876953e-8,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "active_3d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 3.57627868652344e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "inactive_3d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 7.56298163651081e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "inactive_3d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 3.57627868652344e-7,
+              "basis_axis_error": 2.98023223876953e-8,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "seated_3d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 6.33606077826698e-7,
+              "basis_axis_error": 2.98023223876953e-8,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "seated_3d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            }
+          ],
+          "test_physics_ticks": 1098,
+          "tether_total_momentum_2d_kg_m_s": 0,
+          "tether_total_momentum_3d_kg_m_s": 0
+        },
+        "retained_failures": [],
+        "suite": "actors"
+      },
+      "elapsed_s": 18.594000000000023,
+      "timed_out": false,
+      "aborted_script_error": false
+    },
+    "artifact": {
+      "artifact_id": 16480414764,
+      "sha256": "136f755e45eba9effb319cb09ae4d98e684a1e8e62d4a35ea13dea1dc2267419",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/artifacts/16480414764",
+      "integrity_scope": "Identity and SHA256 reported by actions/upload-artifact in the authenticated job log; artifact archive not independently re-downloaded in this specialist session."
+    },
+    "script_error_count": 0,
+    "phase_markers_present": false
   },
   "conclusion": "Windows primary has no assertion result for the original attempt. Startup versus mid-suite phase and root cause are undetermined. A subsequent pass cannot prove a hang fix; preserve the failed attempt."
 }
