@@ -131,6 +131,16 @@ def main() -> None:
     parser.add_argument("--blender", action="store_true")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
+    # Godot's filesystem scanner does not use Git's ignore rules. In-project
+    # tool caches include Blender startup .blend files and must never become
+    # game resources during native editor import.
+    output_root = (ROOT / "out").resolve()
+    if args.cache.resolve().is_relative_to(output_root):
+        ignored = output_root / ".gdignore"
+        if ignored.is_symlink():
+            raise RuntimeError("Output ignore marker must be a regular file")
+        if not ignored.exists():
+            ignored.write_bytes(b"")
     receipt = install_blender(args.cache) if args.blender else install_godot(args.cache)
     path = args.cache / (receipt["kind"] + "-receipt.json")
     path.write_text(json.dumps(receipt, indent=2) + "\n")

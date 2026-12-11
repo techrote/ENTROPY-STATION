@@ -51,7 +51,7 @@ def main():
     qualification = read_json(root / "qualification.json")
     exhibition = read_json(root / "exhibition/exhibition-render.json")
     captions = {item["file"]: item for item in exhibition.get("images", [])}
-    paths = sorted(path for group in ("exhibition", "compositor", "fx", "donor", "benchmark")
+    paths = sorted(path for group in ("exhibition", "compositor", "fx", "donor", "motion", "benchmark")
                    for path in (root / group).glob("*.png"))
     if not paths:
         raise RuntimeError("No actual rendered PNGs exist; refusing an empty evidence gallery")
@@ -95,7 +95,7 @@ def main():
                 '<img loading="lazy" src="' + e(image_url(item["file"])) + '" width="' + str(item["width"]) +
                 '" height="' + str(item["height"]) + '" alt="' + e(item["purpose"]) + '"></a><figcaption><strong>' +
                 e(item["environment_id"] or Path(item["file"]).stem.replace("-", " ")) + '</strong><p>' +
-                e(item["purpose"]) + '</p><small>' + e(str(item["width"]) + " × " + str(item["height"]) +
+                e(item["purpose"]) + '</p><small>' + e(str(item["width"]) + " × " + str(item["height"])) +
                 ' · ' + e(item["file"]) + '</small></figcaption></figure>')
     compare_html = []
     for first, second, title, left, right, note in valid_comparisons:
@@ -113,11 +113,13 @@ def main():
                          ("compositor", "Projection, coverage and calibrated data"),
                          ("fx", "Spatial effects at actual depth"),
                          ("donor", "Independent donor and preserved adverse results"),
+                         ("motion", "Fractional camera motion and actor coverage"),
                          ("benchmark", "Sustained benchmark captures")):
         subset = [item for item in images if item["file"].startswith(group + "/") and item not in selected]
         if subset:
+            viewer = '<p><a href="../motion/motion-viewer.html">Open the paused, manual phase viewer</a></p>' if group == "motion" and (root / "motion/motion-viewer.html").is_file() else ""
             records.append('<details><summary>' + e(title) + ' <small>(' + str(len(subset)) +
-                           ' captures)</small></summary><div class="grid">' +
+                           ' images)</small></summary>' + viewer + '<div class="grid">' +
                            "".join(card(item) for item in subset) + '</div></details>')
     tests = "".join('<tr><td>' + e(test["name"]) + '</td><td>' +
                     ("PASS" if test.get("passed") else "FAIL") + '</td><td>' +
@@ -144,10 +146,10 @@ code{font-size:.85rem;overflow-wrap:anywhere}footer{color:var(--muted);border-to
     page = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ENTROPY STATION — rendered evidence</title><style>""" + style + """</style></head><body><header>
 <div class="kicker">ES-LAYERED-VISUAL-RENAISSANCE-002 · DRAFT / HOLD</div>
-<h1>The Sepulchral Anchorage</h1><p class="intro">Actual Godot captures of pre-rendered orbital architecture, live actors and spatial effects.
+<h1>The Sepulchral Anchorage</h1><p class="intro">Actual Godot captures and labelled comparison sheets for pre-rendered orbital architecture, live actors and spatial effects.
 This offline gallery preserves the rendered pixels and their source receipts. It is a review surface, not a simulation or a performance certification.</p>
 <div class="chips"><span>Qualification: """ + e(status) + "</span><span>" + e(renderer.get("classification", "unclassified renderer")) + \
-        "</span><span>" + str(len(images)) + """ original PNG captures</span><span>Hardware acceptance: pending</span></div>
+        "</span><span>" + str(len(images)) + """ PNG evidence images</span><span>Hardware acceptance: pending</span></div>
 <nav><a href="#collection">Five environments</a><a href="#comparisons">Matched comparisons</a><a href="#records">Diagnostic records</a><a href="#identity">Source and gates</a></nav>
 </header><main><section id="collection"><h2>Five environments</h2><p>Open any image to inspect its unchanged native pixels.</p><div class="grid">""" + \
         "".join(card(item) for item in selected) + """</div></section><section id="comparisons"><h2>Matched comparisons</h2>

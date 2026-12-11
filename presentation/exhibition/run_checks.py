@@ -84,6 +84,10 @@ def main():
             donor_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"donor")
             receipt["tests"].append(run(base+["--script","tests/visual/compositor-donor-render.gd"],
                                        "compositor-donor-render",out,240,donor_env))
+        motion_env=render_env.copy()
+        motion_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"motion")
+        receipt["tests"].append(run(base+["--script","tests/visual/compositor-motion-render.gd"],
+                                   "compositor-motion-render",out,240,motion_env))
     receipt["source_verification_end"]=snapshot_source(ROOT)
     verified=receipt["source_verification_end"]
     receipt["source_commit_end"]=verified["source_commit"]
