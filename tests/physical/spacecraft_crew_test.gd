@@ -245,12 +245,30 @@ func unsupported_host_tests(dimensions: int) -> void:
         host.queue_free()
         await process_frame
 
+func distant_origin_guard_test() -> void:
+    for dimensions in [2, 3]:
+        var host = Node3D.new() if dimensions == 3 else Node2D.new()
+        root.add_child(host)
+        host.position = Vector3(0.01, 0, 0) if dimensions == 3 else Vector2(0.64, 0)
+        var body = SHIP3.new() if dimensions == 3 else SHIP2.new()
+        body.configure("utility_shuttle", "crew:distant-frame")
+        body.model.command.assist = false
+        body.collision_layer = 0
+        body.collision_mask = 0
+        host.add_child(body)
+        body.position = Vector3(10000, 0, 0) if dimensions == 3 else Vector2(640000, 0)
+        var result: Dictionary = body.board("crew:fixture", 0)
+        check(not bool(result.accepted) and result.reason == "unsupported_boarding_host_transform" and absf(body.mass - 2400.0) < 0.001, str(dimensions) + "d:small_host_offset_cannot_hide_in_relative_large_pose_tolerance")
+        host.queue_free()
+        await process_frame
+
 func _run() -> void:
     await dimension_tests(2)
     await dimension_tests(3)
     await docked_frame_test()
     await unsupported_host_tests(2)
     await unsupported_host_tests(3)
+    await distant_origin_guard_test()
     print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "spacecraft_crew", "checks": checks, "failures": failures,
         "backend_2d": PhysicsServer2D.get_class(), "backend_3d": PhysicsServer3D.get_class(),
         "metrics": metrics, "retained_failures": retained_failures,

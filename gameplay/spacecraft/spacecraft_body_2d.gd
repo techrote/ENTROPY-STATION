@@ -159,10 +159,14 @@ func _restore_occupancy(saved: Dictionary) -> void:
     crew_payload = saved.crew_payload.duplicate(true)
     _boarding_rollback = saved.boarding_rollback.duplicate(true)
 
+
+func has_supported_physical_host() -> bool:
+    return is_inside_tree() and global_position.distance_to(position) <= PPM * 0.000001 and global_transform.x.is_equal_approx(transform.x) and global_transform.y.is_equal_approx(transform.y)
+
 func board(actor_id: String, expected_generation: int, actor_state: Dictionary = {}) -> Dictionary:
     if expected_generation != generation or not authoritative:
         return {"accepted": false, "reason": "stale_generation_or_authority"}
-    if not is_inside_tree() or not global_transform.is_equal_approx(transform):
+    if not has_supported_physical_host():
         return {"accepted": false, "reason": "unsupported_boarding_host_transform"}
     if not actor_state.is_empty() and (actor_state.get("physics_domain") != "2d" or actor_state.get("sector_id") != sector_id):
         return {"accepted": false, "reason": "crew_coordinate_frame_mismatch"}
@@ -211,7 +215,7 @@ func cancel_boarding(actor_id: String, expected_generation: int) -> Dictionary:
 func preview_disembark(actor_id: String, expected_generation: int) -> Dictionary:
     if not authoritative or expected_generation != generation or occupant_id != actor_id or actor_id.is_empty() or crew_payload.is_empty():
         return {"accepted": false, "reason": "occupancy_mismatch"}
-    if not is_inside_tree() or not global_transform.is_equal_approx(transform):
+    if not has_supported_physical_host():
         return {"accepted": false, "reason": "unsupported_boarding_host_transform"}
     var modules: Array = []
     for module in model.definition.modules:
