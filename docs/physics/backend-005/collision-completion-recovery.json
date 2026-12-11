@@ -1,126 +1,68 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
-  "recorded_utc": "2026-12-11T17:18:01.691533+00:00",
-  "recovered_collision_commit": "3b80b7c8e17e04c6245595dfeafd269eddb59c5a",
-  "recovered_completion_commit": "27c856fd0c0e01b1c5ce46dada7bbc6b0a8479c2",
-  "source_checkpoint_before_record": "bed85c416909e1eb760d76fb8b604e9b6d2654ac",
-  "selected_new_candidate": null,
-  "completed": [
-    {
-      "correction": "independent native build options for empty-manifold, rotational admission and gap continuation",
-      "commit": "bed85c416909e1eb760d76fb8b604e9b6d2654ac"
-    },
-    {
-      "experiment": "adaptive positive-gap first198/990 run",
-      "status": "ADVERSE_UNSELECTED",
-      "failed_checks": 32,
-      "reference_failed_checks": 37,
-      "evidence": "docs/physics/evidence/collision-completion-002/gap-continuation-first.json",
-      "limitation": "Opposed tumble penetration worsens; aggregate failure reduction not acceptance"
-    }
-  ],
-  "next": [
-    "Publish exact surviving source immediately; keep lost raw evidence explicitly unqualified",
-    "Requalify capsule candidate into persistent source/evidence paths",
-    "Replay frozen cumulative D021 exact source on original198/990 separately from actual3737",
-    "Retain first adaptive-gap candidate as rejected; no original population or tolerance changes"
-  ],
-  "preservation": {
-    "historical_populations_unchanged": true,
-    "historical_tolerances_unchanged": true,
-    "physical_colliders_unchanged": true,
-    "mission004_dependencies_changed": false
+  "recorded_utc": "2026-12-11T20:07:48.814873+00:00",
+  "disposition": "DRAFT_HOLD_NO_MERGE",
+  "historical_populations_and_tolerances_unchanged": true,
+  "mission004_dependencies_unchanged": true,
+  "qualified_scoped_candidate": {
+    "source": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+    "evidence": "81533faca9b735b79378e04096ab47970c66683a",
+    "parent_decision": "D047 scoped actual-wrapper/OS qualification only",
+    "native_original990_failed_checks": 44,
+    "native_common_frame960_failed_checks": 57,
+    "native_positive120": 114,
+    "gyro_disabled_expected_failures": 2,
+    "native_geometry191_index42_capsule298_phase1080_support720": "PASS",
+    "linux_wrapper_source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+    "linux_artifact": 16563596592,
+    "linux_collision_audit": "d198cfc6c6f5b913d0349b71e1bf303005cd1e26",
+    "linux_collision_receipt": "docs/physics/evidence/collision-completion-002/d047-linux-audit/receipt.json",
+    "linux_all1039_native_files_and_all750_collision_records": "EXACTLY_EQUAL_TO_SCOPED_NATIVE_REFERENCE",
+    "limitation": "No new failed checks or worsening of adverse depth cases; largest retained within-bound increase2.9206276um and smaller increases retained. Application and Windows audits are separate."
   },
-  "publication_owner": "delivery specialist; map local Git lineage to exact remote tree/blob identity",
-  "latest_local_source_checkpoint": "792b21b2b574e1e6abb72d3e19fcb05ab91443cd",
-  "last_authenticated_remote_checkpoint": "8fa020ca557656f48a32b329ae7ddfc8a0e41c15",
-  "host_reset_evidence_gap": "docs/physics/evidence/collision-completion-002/host-reset-recovery/observed-runs.json",
-  "latest_published_source": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
-  "latest_focused_source": "940f0587c22e2feaee2da6a50d8003c2095ab6be",
-  "focused_evidence": "5aaba6ad33801a3c205aafad9876bdccf7bf5cc7",
-  "current_evidence": "docs/physics/evidence/collision-completion-002/ci-scope-007/receipt.json",
-  "actual_d021_advanced": {
-    "linux_run": 48839673374,
-    "windows_run": 48841381480,
-    "checks": 990,
-    "failures": 54,
-    "cross_os_raw_identical": true
-  },
-  "causal_run": 48844541929,
-  "causal_status": "COMPLETE_ADVERSE_UNSELECTED",
-  "causal_failure_counts": {
-    "normal": 51,
-    "rotation": 41,
-    "normal-rotation": 34,
-    "empty-capsule": 43,
-    "empty-capsule-normal-rotation": 27
-  },
-  "next_actions": [
-    "Publish D043 evidence and exact scoped source",
-    "Qualify original120/990/191/42/1080 and additional298/720/960 unchanged",
-    "Verify pure noncapsule trajectories equal D021 control; retain any numerical/physical adversity",
-    "Only request wrapper qualification if scoped per-case no-regression gates pass"
-  ],
-  "remaining_blockers": [
-    "Rotation-containing variants worsen wren_yaw15_60hz and yaw tight near-miss despite lower totals",
-    "Original support/app composite candidate unqualified; parent D031 rejected D021 global candidate",
-    "Normal refresh scoped validity remains pending phase/support/app acceptance"
-  ],
-  "latest_published_evidence": "9eab6829aaed9bc5abd03f149faffc6e3efb7ab5",
-  "active_experiment": {
-    "name": "capsule applicable empty-manifold scope isolation",
-    "parent_decision": "D043",
-    "status": "NATIVE_SCOPED_PASS_D047_ACTUAL_APP_PENDING",
-    "scope": "3D capsule/capsule only; original 2D and noncapsule empty policy restored",
-    "workflow": ".github/workflows/physical-collision-scope-007.yml",
-    "transport_control": "separate geometry-only and exact d52c057 donor versions",
-    "substep_limit_changed": false,
-    "run": 48855591582,
-    "geometry_artifact": 16560665861,
-    "spin_artifact": 16559434314,
-    "original990_failures": 44,
-    "additional_frame960_failures": 57,
-    "noncapsule_records_unchanged": 132,
-    "total_records_compared": 750
-  },
-  "active_composition": {
-    "parent_decision": "D040",
-    "donor": "d52c057d542b1ec92da293e3707c9649973f94bb",
-    "scope": "Native qualification only; no PR/global selection",
-    "workflow": ".github/workflows/physical-collision-spin-006.yml",
-    "geometry_control_run": 48850871359,
-    "flags": "--extra-cohorts --ccd-momentum-transport; collision derivation separately recorded",
-    "donor_provenance": "docs/physics/evidence/collision-completion-002/ci-spin-006/donor-provenance.json",
-    "status": "COMPLETE_REJECTED_D043",
-    "run": 48851641426,
+  "rejected_v3": {
+    "source": "79eff58b3f8337adaf69ca6e03e2aa29845264a7",
+    "parent_decision": "D050 REJECTED",
+    "run": 48860485703,
+    "full_artifact": 16561154606,
+    "full_original990_failures": 19,
+    "full_common_frame960_failures": 35,
     "original120_positive_pass": 114,
     "gyro_disabled_expected_failures": 2,
-    "narrowed990_failures": 43,
-    "full990_failures": 27,
-    "narrowed_frame_wren_depth_m": [
-      0.07028676229860098,
-      0.0828372625354743
+    "adversity": [
+      "Wren15/60 depth0.048838533433616105m to0.13460747691886343m",
+      "New Wren45/240 no-response; repeated zero clamps",
+      "Progress504 aggregate27 conceals new frozen/common-motion failures; max239ticks retained"
     ],
-    "full_wren_depth_m": [
-      0.048838533433616105,
-      0.1383239337748967
-    ]
+    "query_contract_status": "INCOMPLETE: stale default Cargo binary reused; tag/count guard failed. Explicit unique bin retry in current observer workflow."
   },
-  "hard_rotation_next": {
-    "parent_review": "D046",
-    "problem": "A certified future collision cannot turn uncertain positive-prefix failure into permission for a full step",
-    "required": "Explicit conservative caller behavior; true no-hit and initial-overlap semantics; bounded8substeps and eventual contact response",
-    "selected": false,
-    "source_status": "READY_FOR_FROZEN_NATIVE_CI",
-    "source_sweeps_sha256": "4eda1f01ad7efb0d628b34739756d3bd3c8128895f0fedfb0ec3420f5fc6f14a",
-    "workflow": ".github/workflows/physical-collision-contract-008.yml",
-    "policy": "After confirmed future hit, prefix uncertainty returns explicit hold0 or earlier certified positive prefix; None only confirmed initial overlap. Canonical rotating gap direction; positive roots prefix-certified.",
-    "additional_contract": "54actual-native query cases/216checks including uncertainty, no representable pose progress, overlap, touch, no-hit, near-miss, large origin, nonfinite request",
-    "additional_progress": "72common-velocity contact/recontact cases/504checks, masked controls and final-quarter motion; no original tests or tolerances changed",
-    "first_build": "docs/physics/evidence/collision-completion-002/ci-contract-008-first-build/receipt.json",
-    "first_run": 48859722908,
-    "first_source": "6182fe0b2b52d754a589125737cf8f23a0a4700b",
-    "correction": "Pinned ShapeIntersection.intersecting accessor; original control remains under first run, retry only failed native variants"
-  }
+  "current_task": {
+    "parent_decision": "D051 observer-only causal investigation",
+    "workflow": ".github/workflows/physical-collision-observer-009.yml",
+    "source_status": "SOURCE_IN_THIS_COMMIT_AWAITING_NATIVE_QUALIFICATION",
+    "cases": [
+      "wren_yaw15_60hz",
+      "wren_yaw45_240hz"
+    ],
+    "gates": [
+      "Authenticate exact frozen79 source and actual feature union",
+      "Require unobserved and observed complete records byte-identical to original79",
+      "Trace broadphase candidate, physical admission, safe prefix, actual clamp time and empty manifold reuse",
+      "Retain all query-contract/compiler failures; do not implement next physics variant before causal conclusion"
+    ],
+    "hypothesis": "20mm empty-cache drift allowance survives19.738mm motion into contact reach; repeated conservative holds may prevent resolving manifold. Separate penetrating admission divergence remains to trace."
+  },
+  "permanent_raw_archive": {
+    "commit": "e3c38c1c164b568df4b785d38e37a4eafa0591c8",
+    "manifest": "docs/physics/evidence/collision-completion-002/ci-completion004007-raw-archive.json",
+    "sha256": "d0f85d15107b36c783586ffb0f55bb555ba39911bdb9783e2edb63e3e8f14855",
+    "parts": 55,
+    "contents": "All004\u2013007 raw traces/logs/source/receipts; executables additionally remain namedActions artifacts"
+  },
+  "next": [
+    "Finish boundedD051 trace and publish exact evidence before correction",
+    "Keep D047 wrapper source untouched and integrate only parent-authorized donors through delivery",
+    "Retain original990/frame adversity without aggregate acceptance; no tolerance changes"
+  ]
 }

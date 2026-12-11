@@ -1,0 +1,71 @@
+name: ES-PHYSICAL-005 Frozen CCD and contact-cache observer
+on:
+  push:
+    branches: [renaissance/physical-backend-005-collision-observer-ci-009]
+    paths:
+      - .github/workflows/physical-collision-observer-009.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  CARGO_INCREMENTAL: "0"
+concurrency:
+  group: es-collision-observer-009-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Authenticate exact rejected79 source artifact
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, urllib.request
+          from pathlib import Path
+          url='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/16561154606'
+          req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+          with urllib.request.urlopen(req,timeout=60) as response:record=json.load(response)
+          assert record['name']=='collision-contract008-empty-capsule-scoped-normal-rotation-continuation-v3-79eff58b3f8337adaf69ca6e03e2aa29845264a7'
+          assert record['digest']=='sha256:9a55883f04871806893e3cc012dae06a5fc60c6101a8cde1abe5a0703cac38fa' and not record['expired']
+          assert record['workflow_run']['id']==48860485703 and record['workflow_run']['head_sha']=='79eff58b3f8337adaf69ca6e03e2aa29845264a7'
+          Path(os.environ['RUNNER_TEMP'],'observer-upstream-artifact.json').write_text(json.dumps(record,indent=2)+'\n')
+          print('Frozen rejected79 artifact authenticated',record['id'])
+      - name: Download exact source and original adverse evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: collision-contract008-empty-capsule-scoped-normal-rotation-continuation-v3-79eff58b3f8337adaf69ca6e03e2aa29845264a7
+          run-id: 48860485703
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/observer-upstream
+      - name: Install exact native compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Qualify unique query target and exact-record observer replay
+        run: python tools/physical/native_collision_observer_replay_005.py --upstream "${{ runner.temp }}/observer-upstream" --root "${{ runner.temp }}/collision-observer009" --jobs 2
+      - name: Preserve upstream identity and observed outcome
+        if: always()
+        shell: python
+        run: |
+          import json,os,shutil
+          from pathlib import Path
+          output=Path(os.environ['RUNNER_TEMP'],'collision-observer009','evidence');output.mkdir(parents=True,exist_ok=True)
+          record=Path(os.environ['RUNNER_TEMP'],'observer-upstream-artifact.json')
+          if record.is_file():shutil.copy2(record,output/record.name)
+          path=output/'observer-replay.json';result=json.loads(path.read_text()) if path.is_file() else {'status':'MISSING'}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+              f.write('## Frozen observer replay — no physical selection\n\n')
+              f.write(json.dumps({k:result.get(k) for k in ('status','failure','query_contracts','query_contract_failure','runs')})+'\n')
+              f.write('D047 remains independent. Rejected79 raw failures are retained; observer identity is a separate gate.\n')
+      - name: Publish exact observer source, binaries and raw traces
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collision-observer009-${{ github.sha }}
+          path: ${{ runner.temp }}/collision-observer009/evidence
+          if-no-files-found: error
+          retention-days: 30
