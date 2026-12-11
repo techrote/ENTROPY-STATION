@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "ADVERSE_NOT_GLOBALLY_SELECTED",
+  "source_commit": "783194e1d51a4d90044822ea941452f90aaadaa8",
+  "physical_source_equal_to": "bf0f6e15d832aac19f76c39a9f5760a8ac40b807",
+  "artifact_id": 16553185692,
+  "artifact_sha256": "6baff83478065321c43ec1cdc9b7bafe59eded9410fb453a87ecbd371a5db92c",
+  "mode": "historical capsule-BVH + state-joints-v2 + cooperative; all new collision flags disabled",
+  "core_required_checks": 1910,
+  "core_required_failures": 0,
+  "unpaired_control_checks": 6,
+  "unpaired_control_failures": 3,
+  "exact_native_momentum120": {
+    "positive_checks": 114,
+    "positive_failures": 0,
+    "gyro_off_passing_checks": 4,
+    "gyro_off_intended_failing_checks": 2,
+    "all_original_bounds_unchanged": true
+  },
+  "full_application_collision": {
+    "checks": 3737,
+    "v1_failures": 1,
+    "v2_failures": 2,
+    "new_failure_ids": [
+      "cutter-broadside-120::ERROR: ES moving CCD: 3d_head_on_28.0_angular_momentum"
+    ],
+    "improved_failure_ids": [],
+    "observations": [
+      {
+        "profile": "cutter-broadside-60",
+        "case": "3d_head_on_28.0",
+        "unchanged_H_bound": 0.001,
+        "v1": {
+          "H_vector": [
+            -0.0003204345703125,
+            -0.0009765625,
+            0.00018310546875
+          ],
+          "H_norm": 0.0010439732960874832,
+          "ccd_active_sample_count": 120,
+          "contact_sample_count": 60
+        },
+        "v2": {
+          "H_vector": [
+            0.000244140625,
+            -0.001220703125,
+            -6.103515625e-05
+          ],
+          "H_norm": 0.0012463731601966637,
+          "ccd_active_sample_count": 120,
+          "contact_sample_count": 60
+        }
+      },
+      {
+        "profile": "cutter-broadside-120",
+        "case": "3d_head_on_28.0",
+        "unchanged_H_bound": 0.001,
+        "v1": {
+          "H_vector": [
+            0.000244140625,
+            0.000244140625,
+            0.0
+          ],
+          "H_norm": 0.00034526698300124393,
+          "ccd_active_sample_count": 240,
+          "contact_sample_count": 78
+        },
+        "v2": {
+          "H_vector": [
+            6.103515625e-05,
+            0.00146484375,
+            -0.0001220703125
+          ],
+          "H_norm": 0.0014711878409660584,
+          "ccd_active_sample_count": 240,
+          "contact_sample_count": 86
+        }
+      }
+    ]
+  },
+  "advanced198_990": "PENDING_EXACT_SOURCE_CI",
+  "repeated_launches": {
+    "count": 12,
+    "checks": 3618,
+    "failures": 0,
+    "timeouts": 0,
+    "requested_native_threads": [
+      1,
+      2
+    ]
+  },
+  "portable": "Both actual Linux launchers freshly re-extracted and7/7 smoke pass; reciprocal mode verified; no owner hardware acceptance",
+  "original_fixture_match": true
+}
