@@ -1,0 +1,864 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-11T16:49:29.759014+00:00",
+  "status": "PASS",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "fresh_evidence": "Retained artifact byte authentication and optional Linux exported smoke only",
+  "historical_application_suites_rerun": false,
+  "owner_hardware_acceptance": "NOT_RUN",
+  "evaluators": [
+    {
+      "artifact_id": 16540502392,
+      "artifact_name": "cooperative005-stock-rebuild-windows-2025",
+      "artifact_sha256": "b14e6af9fcced9c63a2f9c0a33d257034f329a4c5ddf8cc2f01da99247d598e7",
+      "artifact_bytes": 115727892,
+      "run_id": 48810539056,
+      "source_commit": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16540502392",
+      "fresh_authentication": "PASS",
+      "platform": "windows",
+      "engine": "4.7.2-stable",
+      "source_tree": "8d7b3f7a9910ada47ccf52b05de6f408823b0b97",
+      "source_content_sha256": "9fad01f575bd56eedb7cb2b19eabdd69c13a305763085d1959da7acc232a56ba",
+      "candidate_id": "es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+      "runtime_version": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+      "native_manifest_sha256": "70c8e353ecf53858b0a025b01ace124a997ad3015d875477a9ef2fd2eb09c53a",
+      "native_build": {
+        "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/native-build.json",
+        "sha256": "38a4240edebdcd6c040f5ac2ef7ae7281c225bd032bfb78e6bf9b8646a3f6f6a",
+        "bytes": 51467
+      },
+      "native_libraries": [
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/2d/runtime/godot_rapier.dll",
+          "sha256": "9a2b1428f275e1b4f4ac2b88f635906f645fe64602ed18839a221d1876bfff69",
+          "bytes": 11383296
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/2d/editor/godot_rapier.dll",
+          "sha256": "c30ddd5604c155cfd737e6f2d94a1d1c1a60c09d41ed2368912b9cc1d9ae2e0c",
+          "bytes": 11458048
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/3d/runtime/godot_rapier.dll",
+          "sha256": "85acad1e572768c77c81ba730f137cb5391f517cc11ad5a88533aa6f1ccbfbcf",
+          "bytes": 12631552
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/3d/editor/godot_rapier.dll",
+          "sha256": "5dd38294578fdc54861e5923fc89eb95aaf62d03e697ae501f88fadebe425c36",
+          "bytes": 12707328
+        }
+      ],
+      "native_source_witnesses_verified": 47,
+      "historical_application": {
+        "status": "CORE_PASS",
+        "core_checks": 1633,
+        "core_failures": 0,
+        "additional_checks": 0,
+        "native_identity": [
+          {
+            "identity_scope": "editor_registered_extension_classes",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join"
+          },
+          {
+            "identity_scope": "active_runtime_physics_servers",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join"
+          }
+        ],
+        "adverse_collision": {
+          "checks": 207,
+          "failures": 32
+        }
+      },
+      "historical_full_collision_matrix": {
+        "status": "COMPLETE_ADVERSE",
+        "checks": 3737,
+        "failures": 474
+      },
+      "historical_export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.7.2-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+          "rapier_version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "extracted_path_contains_spaces": true
+      },
+      "portable_archive": {
+        "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/portable/ENTROPY-STATION-Physical-windows-4.7.2-stable-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join-70c8e353ecf5.zip",
+        "sha256": "aa6111f3a7abdf596aba7cd67de5352930151784d58b452c29a415f18507f6ab",
+        "bytes": 81754955
+      },
+      "portable_payload_files_verified": 432,
+      "portable_executable_and_libraries": [
+        {
+          "path": "EntropyStation/EntropyStation.console.exe",
+          "sha256": "52bdcae9068e8d23b840e5c63b0c1798ffe2cb66144e5c4bc7af11fb8c8600df",
+          "bytes": 188928
+        },
+        {
+          "path": "EntropyStation/EntropyStation.exe",
+          "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+          "bytes": 109268480
+        },
+        {
+          "path": "EntropyStation/EntropyStation.pck",
+          "sha256": "2c32017b3f627418d1a3277ac4f58f7f548f5cc01bf1423e7eefed44245120ed",
+          "bytes": 25385956
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier2d.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "9a2b1428f275e1b4f4ac2b88f635906f645fe64602ed18839a221d1876bfff69",
+          "bytes": 11383296
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier3d.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "85acad1e572768c77c81ba730f137cb5391f517cc11ad5a88533aa6f1ccbfbcf",
+          "bytes": 12631552
+        }
+      ],
+      "launchers": [
+        "EntropyStation/000PLAY.bat",
+        "EntropyStation/PLAY-COMPATIBILITY.bat"
+      ]
+    },
+    {
+      "artifact_id": 16539119291,
+      "artifact_name": "cooperative005-capsule-bvh-windows-2025",
+      "artifact_sha256": "90c63297da13295c2475e023482ee40a6b2fccda89f0b428967950b42cb62094",
+      "artifact_bytes": 105177422,
+      "run_id": 48810539056,
+      "source_commit": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16539119291",
+      "fresh_authentication": "PASS",
+      "platform": "windows",
+      "engine": "4.7.2-stable",
+      "source_tree": "8d7b3f7a9910ada47ccf52b05de6f408823b0b97",
+      "source_content_sha256": "9fad01f575bd56eedb7cb2b19eabdd69c13a305763085d1959da7acc232a56ba",
+      "candidate_id": "es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+      "runtime_version": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+      "native_manifest_sha256": "5583c8aff5d58169fa3c0a73c43f24a7e0a4d17207956a43ac606b1eb345a173",
+      "native_build": {
+        "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/native-build.json",
+        "sha256": "11dd82c85460c43023bc6847af6744a5d1489f07fcc8e4fd9f9a87876bdd0d97",
+        "bytes": 57186
+      },
+      "native_libraries": [
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/2d/runtime/godot_rapier.dll",
+          "sha256": "b7cbc594535be543ab9cee625825b58a02fce2072e32b10085d28ec7846ecae1",
+          "bytes": 11394048
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/2d/editor/godot_rapier.dll",
+          "sha256": "8ea81832f728b5dee47a5db663025adcd3d0edf539c5912ed739576cb2b62945",
+          "bytes": 11470336
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/3d/runtime/godot_rapier.dll",
+          "sha256": "7448e7dff8e1b04c3055a1c00b6647988c6478ff423e37a6c61729c07af214ae",
+          "bytes": 12647936
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/3d/editor/godot_rapier.dll",
+          "sha256": "41577bd3fc3b3e4ec3f6f599370fefdf85ad71e7f1a82b099a97d43b84ceaf89",
+          "bytes": 12724736
+        }
+      ],
+      "native_source_witnesses_verified": 74,
+      "historical_application": {
+        "status": "CORE_PASS",
+        "core_checks": 1633,
+        "core_failures": 0,
+        "additional_checks": 0,
+        "native_identity": [
+          {
+            "identity_scope": "editor_registered_extension_classes",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join"
+          },
+          {
+            "identity_scope": "active_runtime_physics_servers",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join"
+          }
+        ],
+        "adverse_collision": {
+          "checks": 207,
+          "failures": 0
+        }
+      },
+      "historical_full_collision_matrix": {
+        "status": "COMPLETE_ADVERSE",
+        "checks": 3737,
+        "failures": 6
+      },
+      "historical_export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.7.2-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+          "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "extracted_path_contains_spaces": true
+      },
+      "portable_archive": {
+        "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/portable/ENTROPY-STATION-Physical-windows-4.7.2-stable-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join-5583c8aff5d5.zip",
+        "sha256": "83e26bb12ae90fa4412ad5f77134710c8dde4e866848ae87da2a3af28ffb43ad",
+        "bytes": 82569287
+      },
+      "portable_payload_files_verified": 459,
+      "portable_executable_and_libraries": [
+        {
+          "path": "EntropyStation/EntropyStation.console.exe",
+          "sha256": "52bdcae9068e8d23b840e5c63b0c1798ffe2cb66144e5c4bc7af11fb8c8600df",
+          "bytes": 188928
+        },
+        {
+          "path": "EntropyStation/EntropyStation.exe",
+          "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+          "bytes": 109268480
+        },
+        {
+          "path": "EntropyStation/EntropyStation.pck",
+          "sha256": "5ff3db0a9d296dedf16f5fecda22a267ed3f8ddcb4015ce39301f7800d1ea213",
+          "bytes": 25401892
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier2d.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "b7cbc594535be543ab9cee625825b58a02fce2072e32b10085d28ec7846ecae1",
+          "bytes": 11394048
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier3d.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "7448e7dff8e1b04c3055a1c00b6647988c6478ff423e37a6c61729c07af214ae",
+          "bytes": 12647936
+        }
+      ],
+      "launchers": [
+        "EntropyStation/000PLAY.bat",
+        "EntropyStation/PLAY-COMPATIBILITY.bat"
+      ]
+    },
+    {
+      "artifact_id": 16538990104,
+      "artifact_name": "cooperative005-stock-rebuild-ubuntu-24.04",
+      "artifact_sha256": "f32dede04e4efef1dbe8574fe702a0e0dea4770554fda5bd23134388c09e9c2a",
+      "artifact_bytes": 108284646,
+      "run_id": 48810539056,
+      "source_commit": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16538990104",
+      "fresh_authentication": "PASS",
+      "platform": "linux",
+      "engine": "4.7.2-stable",
+      "source_tree": "8d7b3f7a9910ada47ccf52b05de6f408823b0b97",
+      "source_content_sha256": "d15f6eb68ddffa59a74cae23610b9c6fd041b69e4671241c03c902ff72bf1eee",
+      "candidate_id": "es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+      "runtime_version": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+      "native_manifest_sha256": "bc1ad24696e8e7910bc42072e859c8380abe9f608eee68fdffb3ed9de5dc1dd7",
+      "native_build": {
+        "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/native-build.json",
+        "sha256": "01525547100dfac58e686f7620e7a2a94e88d6004b526f9d7104e35c123e9ca2",
+        "bytes": 50209
+      },
+      "native_libraries": [
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/2d/runtime/libgodot_rapier.so",
+          "sha256": "e9a80264be936a2dea62bd9d6f4fc8c971d0ce0a26dfc62c47352cded6cbd714",
+          "bytes": 11602328
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/2d/editor/libgodot_rapier.so",
+          "sha256": "19ef44dec1f11ad3e20ddb0e2c7fc1bdf455b5d9c6559ca5f166ba1daa41854f",
+          "bytes": 11679096
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/3d/runtime/libgodot_rapier.so",
+          "sha256": "a08b29a41f172f8a53c90b901931a9984a0942684e7f6704b4fb598dbafbc229",
+          "bytes": 12875936
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/3d/editor/libgodot_rapier.so",
+          "sha256": "0603d5976f2b9a925d511ccb8890e34ab2d9045cd274f8585f894e638d736c03",
+          "bytes": 12952680
+        }
+      ],
+      "native_source_witnesses_verified": 47,
+      "historical_application": {
+        "status": "CORE_PASS",
+        "core_checks": 1633,
+        "core_failures": 0,
+        "additional_checks": 0,
+        "native_identity": [
+          {
+            "identity_scope": "editor_registered_extension_classes",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join"
+          },
+          {
+            "identity_scope": "active_runtime_physics_servers",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join"
+          }
+        ],
+        "adverse_collision": {
+          "checks": 207,
+          "failures": 32
+        }
+      },
+      "historical_full_collision_matrix": {
+        "status": "COMPLETE_ADVERSE",
+        "checks": 3737,
+        "failures": 474
+      },
+      "historical_export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.7.2-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+          "rapier_version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "extracted_path_contains_spaces": true
+      },
+      "portable_archive": {
+        "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/portable/ENTROPY-STATION-Physical-linux-4.7.2-stable-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join-bc1ad24696e8.zip",
+        "sha256": "1e85537bd0b103ac684fd1afdc09e88a99c31513011151bcf2e7b96754b12438",
+        "bytes": 72325211
+      },
+      "portable_payload_files_verified": 430,
+      "portable_executable_and_libraries": [
+        {
+          "path": "EntropyStation/EntropyStation.pck",
+          "sha256": "c345c04c2ec973740d9fb387c28bf4ff45cd77de6107f19214dc62d74505e0cd",
+          "bytes": 25383076
+        },
+        {
+          "path": "EntropyStation/EntropyStation.x86_64",
+          "sha256": "d9f79ab89b5ae369aeed11c6052d402e8218cd503bf85b4a235f9c30c46a7c63",
+          "bytes": 73519416
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier2d.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "e9a80264be936a2dea62bd9d6f4fc8c971d0ce0a26dfc62c47352cded6cbd714",
+          "bytes": 11602328
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier3d.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "a08b29a41f172f8a53c90b901931a9984a0942684e7f6704b4fb598dbafbc229",
+          "bytes": 12875936
+        }
+      ],
+      "launchers": [
+        "EntropyStation/EntropyStation.sh",
+        "EntropyStation/play.sh"
+      ],
+      "fresh_linux_export": {
+        "returncode": 0,
+        "log": "16538990104-fresh-export.log",
+        "path_contains_spaces": true,
+        "command": [
+          "/workspace/scratch/63dbffe3448c/es005 fresh extracted 66pfkwz_/EntropyStation/EntropyStation.x86_64",
+          "--headless",
+          "--fixed-fps",
+          "60",
+          "--",
+          "--physical-export-smoke"
+        ],
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.7.2-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+          "rapier_version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        }
+      }
+    },
+    {
+      "artifact_id": 16536089855,
+      "artifact_name": "cooperative005-capsule-bvh-ubuntu-24.04",
+      "artifact_sha256": "94ea530931542f066782876a43383c49d5dada42d429561c6e834d227f607f10",
+      "artifact_bytes": 96440057,
+      "run_id": 48810539056,
+      "source_commit": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16536089855",
+      "fresh_authentication": "PASS",
+      "platform": "linux",
+      "engine": "4.7.2-stable",
+      "source_tree": "8d7b3f7a9910ada47ccf52b05de6f408823b0b97",
+      "source_content_sha256": "d15f6eb68ddffa59a74cae23610b9c6fd041b69e4671241c03c902ff72bf1eee",
+      "candidate_id": "es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+      "runtime_version": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+      "native_manifest_sha256": "f5ed5ae4f10263e91a53040f98237aa75abeb6b3a5240c668711677b55f32f4e",
+      "native_build": {
+        "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/native-build.json",
+        "sha256": "d9b06fbc3ee13fbccce90efa922f27956b89a69a70759236a49db42631c05c4f",
+        "bytes": 55845
+      },
+      "native_libraries": [
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/2d/runtime/libgodot_rapier.so",
+          "sha256": "938075763e11f8b3b0d27d5a140c58f8f4f6e1e085142ae85c210f126453fab6",
+          "bytes": 11612984
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/2d/editor/libgodot_rapier.so",
+          "sha256": "2fba8d0d3a370a6d0ed514495f6b4baf6c749e8c04538222e55cced785da89b8",
+          "bytes": 11689816
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/3d/runtime/libgodot_rapier.so",
+          "sha256": "8d2302ec15e182b28dc68e841ee3a5234f7e7fdb1d1744318be11b2371114af2",
+          "bytes": 12896552
+        },
+        {
+          "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/native/binaries/3d/editor/libgodot_rapier.so",
+          "sha256": "71dd8531d9a63ab9ca8b43945f99545d4e89228a53329dbd5bd51b903abc072f",
+          "bytes": 12974208
+        }
+      ],
+      "native_source_witnesses_verified": 74,
+      "historical_application": {
+        "status": "CORE_PASS",
+        "core_checks": 1633,
+        "core_failures": 0,
+        "additional_checks": 0,
+        "native_identity": [
+          {
+            "identity_scope": "editor_registered_extension_classes",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join"
+          },
+          {
+            "identity_scope": "active_runtime_physics_servers",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join"
+          }
+        ],
+        "adverse_collision": {
+          "checks": 207,
+          "failures": 0
+        }
+      },
+      "historical_full_collision_matrix": {
+        "status": "COMPLETE_ADVERSE",
+        "checks": 3737,
+        "failures": 6
+      },
+      "historical_export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.7.2-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+          "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "extracted_path_contains_spaces": true
+      },
+      "portable_archive": {
+        "path": "ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/portable/ENTROPY-STATION-Physical-linux-4.7.2-stable-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join-f5ed5ae4f102.zip",
+        "sha256": "6af65ef3581042848c2dde7c61dfb727131ebd1a2dcf2062e5500bce056b77bc",
+        "bytes": 73136710
+      },
+      "portable_payload_files_verified": 457,
+      "portable_executable_and_libraries": [
+        {
+          "path": "EntropyStation/EntropyStation.pck",
+          "sha256": "9bd438d252fe92db7ae7c471d839cafffaeec219e66eb564d251b498a4b65b81",
+          "bytes": 25398644
+        },
+        {
+          "path": "EntropyStation/EntropyStation.x86_64",
+          "sha256": "d9f79ab89b5ae369aeed11c6052d402e8218cd503bf85b4a235f9c30c46a7c63",
+          "bytes": 73519416
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier2d.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "938075763e11f8b3b0d27d5a140c58f8f4f6e1e085142ae85c210f126453fab6",
+          "bytes": 11612984
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier3d.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "8d2302ec15e182b28dc68e841ee3a5234f7e7fdb1d1744318be11b2371114af2",
+          "bytes": 12896552
+        }
+      ],
+      "launchers": [
+        "EntropyStation/EntropyStation.sh",
+        "EntropyStation/play.sh"
+      ],
+      "fresh_linux_export": {
+        "returncode": 0,
+        "log": "16536089855-fresh-export.log",
+        "path_contains_spaces": true,
+        "command": [
+          "/workspace/scratch/63dbffe3448c/es005 fresh extracted ccjka44a/EntropyStation/EntropyStation.x86_64",
+          "--headless",
+          "--fixed-fps",
+          "60",
+          "--",
+          "--physical-export-smoke"
+        ],
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.7.2-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+          "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-cooperative-join",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        }
+      }
+    },
+    {
+      "artifact_id": 16537967387,
+      "artifact_name": "physical-005-compatibility-windows-2025",
+      "artifact_sha256": "0deac96d9d4b70cc953ef964e0e025f93b2a15f0c93aa3c883a71d4a541dc99d",
+      "artifact_bytes": 92419570,
+      "run_id": 48808326194,
+      "source_commit": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16537967387",
+      "fresh_authentication": "PASS",
+      "platform": "windows",
+      "engine": "4.8-stable",
+      "source_tree": "2714702845fc1836ee4e7fb6c8aa732f8acea0b7",
+      "source_content_sha256": "d43385820ee4d5b2f5b47239f9bb1971b0fde36ae0b605bb8cf9e6b2b99a63cf",
+      "candidate_id": "es-api-custom-4-8-005",
+      "runtime_version": "0.36.1-es-api-custom-4-8-005",
+      "native_manifest_sha256": "6d607ccc7bcd4c8ae2ca52929d09f7866d2dc0af797e91824b24df7b4000a772",
+      "native_build": {
+        "path": "native/native-build.json",
+        "sha256": "f594712f22ea0698b49a7a60f09f5b8591201dd272e18dd97028825b8734c56e",
+        "bytes": 40765
+      },
+      "native_libraries": [
+        {
+          "path": "native/binaries/2d/runtime/godot_rapier.dll",
+          "sha256": "8eef5d5fe78f768ab79046447b1d6d3f66bc4e3559c37ae8cc057c319a64a8c6",
+          "bytes": 11464704
+        },
+        {
+          "path": "native/binaries/2d/editor/godot_rapier.dll",
+          "sha256": "f0157d5573c79b9c6e7a94910cf7ac3d71672dd6dc5c300cf8f00e2466bfc987",
+          "bytes": 11539968
+        },
+        {
+          "path": "native/binaries/3d/runtime/godot_rapier.dll",
+          "sha256": "1f4673e4163cc7e125d46d7f740b672b99a68b0d32acd1c085ab0d3341d6e08a",
+          "bytes": 12719104
+        },
+        {
+          "path": "native/binaries/3d/editor/godot_rapier.dll",
+          "sha256": "dac3be01850554a251e9adcf0467a3ff5a44e8612b64324a584f35e1139a47ff",
+          "bytes": 12794368
+        }
+      ],
+      "native_source_witnesses_verified": 26,
+      "historical_application": {
+        "status": "CORE_PASS",
+        "core_checks": 1633,
+        "core_failures": 0,
+        "additional_checks": 43,
+        "native_identity": [
+          {
+            "identity_scope": "editor_registered_extension_classes",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-api-custom-4-8-005",
+            "version_3d": "0.36.1-es-api-custom-4-8-005"
+          },
+          {
+            "identity_scope": "active_runtime_physics_servers",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-api-custom-4-8-005",
+            "version_3d": "0.36.1-es-api-custom-4-8-005"
+          }
+        ],
+        "adverse_collision": {
+          "checks": 207,
+          "failures": 32
+        }
+      },
+      "historical_full_collision_matrix": null,
+      "historical_export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.8-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+          "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "extracted_path_contains_spaces": true
+      },
+      "portable_archive": {
+        "path": "portable/ENTROPY-STATION-Physical-windows-4.8-stable-es-api-custom-4-8-005-6d607ccc7bcd.zip",
+        "sha256": "4f1ef689f74a9942e1b5db37e0378b202e8c2028d42bf5714ab9b0752cd9847d",
+        "bytes": 76001253
+      },
+      "portable_payload_files_verified": 411,
+      "portable_executable_and_libraries": [
+        {
+          "path": "EntropyStation/EntropyStation.console.exe",
+          "sha256": "807045fc41f3a28a2340e142399b9985c39de764fee3f07dcd682da0596e9abe",
+          "bytes": 193225
+        },
+        {
+          "path": "EntropyStation/EntropyStation.exe",
+          "sha256": "582330ed96d4981bc408e6db5cf2c46033c5e46c43254f229a6ab1ee1711f9eb",
+          "bytes": 104544768
+        },
+        {
+          "path": "EntropyStation/EntropyStation.pck",
+          "sha256": "5eb3a484b80dcad13875e21bb3f5eff43fc2f28db3dcd4162dfa8bfaffbf736a",
+          "bytes": 12097104
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier2d.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "8eef5d5fe78f768ab79046447b1d6d3f66bc4e3559c37ae8cc057c319a64a8c6",
+          "bytes": 11464704
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier3d.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "1f4673e4163cc7e125d46d7f740b672b99a68b0d32acd1c085ab0d3341d6e08a",
+          "bytes": 12719104
+        }
+      ],
+      "launchers": [
+        "EntropyStation/000PLAY.bat",
+        "EntropyStation/PLAY-COMPATIBILITY.bat"
+      ]
+    },
+    {
+      "artifact_id": 16536357476,
+      "artifact_name": "physical-005-compatibility-ubuntu-24.04",
+      "artifact_sha256": "6dbb1980f607b56f5a8bf10c5ca5be69424e2604760ec0ba9a33e91a42d5737f",
+      "artifact_bytes": 86084842,
+      "run_id": 48808326194,
+      "source_commit": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16536357476",
+      "fresh_authentication": "PASS",
+      "platform": "linux",
+      "engine": "4.8-stable",
+      "source_tree": "2714702845fc1836ee4e7fb6c8aa732f8acea0b7",
+      "source_content_sha256": "6ae010a4abf383bece63ac3e5688d9f0a98c8e8accf7eb5c67cd810b8bb9252f",
+      "candidate_id": "es-api-custom-4-8-005",
+      "runtime_version": "0.36.1-es-api-custom-4-8-005",
+      "native_manifest_sha256": "f82eaf2cfcfa777494acfef28f3da9e9dc7878c94460e8e575c5e260f1401838",
+      "native_build": {
+        "path": "native/native-build.json",
+        "sha256": "98c50fed57eb12d8a3a5611cf93d99d2b462a5a23aad29ad4041c2a66fa47f93",
+        "bytes": 39699
+      },
+      "native_libraries": [
+        {
+          "path": "native/binaries/2d/runtime/libgodot_rapier.so",
+          "sha256": "e1cfb8d96029657efefaf19ea6152487b32c35a7a3cf6efe5040f13c34a24343",
+          "bytes": 11673056
+        },
+        {
+          "path": "native/binaries/2d/editor/libgodot_rapier.so",
+          "sha256": "20a5745f8b65cc85814223e5e5fb750569fb75f26e90247264d87f6787d3b188",
+          "bytes": 11750080
+        },
+        {
+          "path": "native/binaries/3d/runtime/libgodot_rapier.so",
+          "sha256": "3047bcee779248b226aab874e62a14d0e78f726fc9d83f462d5270207f1056d4",
+          "bytes": 12951224
+        },
+        {
+          "path": "native/binaries/3d/editor/libgodot_rapier.so",
+          "sha256": "ea7a340a2108af9ca199869e04563498e6b154d2115407842fd1fcb3cc5fa2b0",
+          "bytes": 13029264
+        }
+      ],
+      "native_source_witnesses_verified": 26,
+      "historical_application": {
+        "status": "CORE_PASS",
+        "core_checks": 1633,
+        "core_failures": 0,
+        "additional_checks": 43,
+        "native_identity": [
+          {
+            "identity_scope": "editor_registered_extension_classes",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-api-custom-4-8-005",
+            "version_3d": "0.36.1-es-api-custom-4-8-005"
+          },
+          {
+            "identity_scope": "active_runtime_physics_servers",
+            "checks": 5,
+            "failures": 0,
+            "version_2d": "0.36.1-es-api-custom-4-8-005",
+            "version_3d": "0.36.1-es-api-custom-4-8-005"
+          }
+        ],
+        "adverse_collision": {
+          "checks": 207,
+          "failures": 32
+        }
+      },
+      "historical_full_collision_matrix": null,
+      "historical_export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.8-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+          "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "extracted_path_contains_spaces": true
+      },
+      "portable_archive": {
+        "path": "portable/ENTROPY-STATION-Physical-linux-4.8-stable-es-api-custom-4-8-005-f82eaf2cfcfa.zip",
+        "sha256": "ada2099e3106282e0857b51c3e016f6634ec5794d5f6e55755ef90ddfed4153b",
+        "bytes": 69063044
+      },
+      "portable_payload_files_verified": 409,
+      "portable_executable_and_libraries": [
+        {
+          "path": "EntropyStation/EntropyStation.pck",
+          "sha256": "c0531a43b480db2dd9298f2d84dd92a67aa5e976ecebfed15a63facdada7453b",
+          "bytes": 12094752
+        },
+        {
+          "path": "EntropyStation/EntropyStation.x86_64",
+          "sha256": "b82e14a8372e07ac58abf333459175bbe2c156e2c66258390dcc7adb4900a535",
+          "bytes": 75827976
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier2d.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "e1cfb8d96029657efefaf19ea6152487b32c35a7a3cf6efe5040f13c34a24343",
+          "bytes": 11673056
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier3d.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "3047bcee779248b226aab874e62a14d0e78f726fc9d83f462d5270207f1056d4",
+          "bytes": 12951224
+        }
+      ],
+      "launchers": [
+        "EntropyStation/EntropyStation.sh",
+        "EntropyStation/play.sh"
+      ],
+      "fresh_linux_export": {
+        "returncode": 0,
+        "log": "16536357476-fresh-export.log",
+        "path_contains_spaces": true,
+        "command": [
+          "/workspace/scratch/63dbffe3448c/es005 fresh extracted 7ywhf107/EntropyStation/EntropyStation.x86_64",
+          "--headless",
+          "--fixed-fps",
+          "60",
+          "--",
+          "--physical-export-smoke"
+        ],
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.8-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+          "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        }
+      }
+    }
+  ]
+}
