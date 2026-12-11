@@ -167,7 +167,7 @@ def main() -> int:
                "qualified_run": RUN, "qualified_jobs": JOBS, "artifact_hashes": ARTIFACTS,
                "delivery_source_commit": os.environ.get("GITHUB_SHA"), "delivery_run": os.environ.get("GITHUB_RUN_ID"),
                "native_groups_per_os": 24, "rendered_groups": 34, "verified_assets": verified,
-               "status": "VERIFIED_EXISTING_DRAFT", "rebuild_performed": False}
+               "status": "VERIFIED_EXISTING_DRAFT" if release["draft"] else "VERIFIED_EXISTING_PRERELEASE", "rebuild_performed": False}
     (args.output / "RECOVERY_RECEIPT.json").write_text(json.dumps(receipt, indent=2) + "\n")
     existing_tag = subprocess.run(["gh", "api", f"repos/{REPO}/git/ref/tags/{TAG}"],
                                   text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -192,6 +192,14 @@ def main() -> int:
             time.sleep(2)
     require(target["sha"] == PRODUCT and target["commit"]["tree"]["sha"] == TREE, "Published tag is not the qualified commit/tree")
     require({a["name"] for a in published["assets"]} == set(expected), "Publication changed the asset set")
+    # GitHub gives a draft temporary untagged download URLs. Refresh them from
+    # the published release before producing the user-facing final receipt.
+    published_assets = {a["name"]: a for a in published["assets"]}
+    for row in verified:
+        actual = published_assets[row["name"]]
+        require(actual["size"] == row["bytes"] and (actual.get("digest") in (None, row["digest"])),
+                "Published asset identity changed: " + row["name"])
+        row["url"] = actual["browser_download_url"]
     receipt.update(status="PUBLISHED", url=published["html_url"], tag_target=target["sha"])
     (args.output / "PUBLISHED_RELEASE.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps({"status": "PUBLISHED", "url": published["html_url"], "source_commit": PRODUCT,
