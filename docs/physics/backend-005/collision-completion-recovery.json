@@ -111,6 +111,12 @@
     "parent_review": "D046",
     "problem": "A certified future collision cannot turn uncertain positive-prefix failure into permission for a full step",
     "required": "Explicit conservative caller behavior; true no-hit and initial-overlap semantics; bounded8substeps and eventual contact response",
-    "selected": false
+    "selected": false,
+    "source_status": "READY_FOR_FROZEN_NATIVE_CI",
+    "source_sweeps_sha256": "938cda14f0a45e2c518a7ef9afde2e504721f5fd7bf24e0f237d9f874f63d412",
+    "workflow": ".github/workflows/physical-collision-contract-008.yml",
+    "policy": "After confirmed future hit, prefix uncertainty returns explicit hold0 or earlier certified positive prefix; None only confirmed initial overlap. Canonical rotating gap direction; positive roots prefix-certified.",
+    "additional_contract": "54actual-native query cases/216checks including uncertainty, no representable pose progress, overlap, touch, no-hit, near-miss, large origin, nonfinite request",
+    "additional_progress": "72common-velocity contact/recontact cases/504checks, masked controls and final-quarter motion; no original tests or tolerances changed"
   }
 }

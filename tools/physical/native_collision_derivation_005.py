@@ -8,7 +8,8 @@ from pathlib import Path
 DERIVATIONS = ("none", "normal", "rotation", "normal-rotation", "empty-capsule", "empty-capsule-scoped", "empty-capsule-normal",
                "empty-capsule-normal-rotation", "normal-rotation-continuation",
                "empty-capsule-normal-rotation-continuation", "normal-rotation-continuation-v2",
-               "empty-capsule-normal-rotation-continuation-v2")
+               "empty-capsule-normal-rotation-continuation-v2", "normal-rotation-continuation-v3",
+               "empty-capsule-scoped-normal-rotation-continuation-v3")
 
 
 def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict:
@@ -22,7 +23,7 @@ def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict
             rows.append(apply_empty_contact_recycle(sources["rapier" + dimension], reports, dimension))
         rows += [apply_capsule_speculative_support(sources["parry3d"], reports),
                  apply_capsule_feature_refresh(sources["rapier3d"], reports)]
-    if name == "empty-capsule-scoped":
+    if name.startswith("empty-capsule-scoped"):
         from native_capsule_empty_scope_005 import apply_capsule_empty_scope
         for dimension in ("2d", "3d"):
             rows.append(apply_capsule_empty_scope(sources["rapier" + dimension], reports, dimension))
@@ -37,9 +38,12 @@ def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict
         from native_safe_continuation_005 import apply_safe_continuation, expose_safe_continuation_counts
         rows += [apply_safe_continuation(sources["rapier3d"], reports),
                  expose_safe_continuation_counts(sources["rapier3d"], reports)]
-    if name.endswith("continuation-v2"):
+    if name.endswith(("continuation-v2", "continuation-v3")):
         from native_plane_continuation_005 import apply_plane_continuation
         rows.append(apply_plane_continuation(sources["rapier3d"],reports))
+    if name.endswith("continuation-v3"):
+        from native_conservative_continuation_005 import apply_conservative_continuation
+        rows.append(apply_conservative_continuation(sources["rapier3d"],reports))
     return {"name":name, "patches":rows, "status":"STANDALONE_DERIVED_SOURCE_NOT_A_NEW_WRAPPER_PACKAGE",
             "input_native_libraries_modified":False, "solver_parameters_changed":False,
             "historical_instruments_changed":False, "adaptive_gap_selected":False}

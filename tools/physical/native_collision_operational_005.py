@@ -150,14 +150,19 @@ def build_run(args):
         from native_collision_frame_probe_005 import frame_probe_source
         frame_extra = frame_probe_source(fragment)
         combined += b"\n" + frame_extra
+        from native_collision_progress_probe_005 import progress_probe_source
+        progress_extra = progress_probe_source(fragment)
+        combined += b"\n" + progress_extra
         (project / "src/combined.rs").write_bytes(combined)
         entry = "capsule_support_runtime_main" if args.cohort == "support" else "operational_main"
         if normal_observer is not None:
             entry = "normal_refresh_observed_main"
-        (project / "src/main.rs").write_text('#![recursion_limit="512"]\n#[path="combined.rs"]\n#[allow(dead_code)]\nmod probe;\nfn main(){match std::env::var("ES_COLLISION_EXTRA_ENTRY").as_deref(){Ok("support")=>probe::capsule_support_runtime_main(),Ok("frame")=>probe::collision_frame_main(),_=>probe::' + entry + '()}}\n')
+        (project / "src/main.rs").write_text('#![recursion_limit="512"]\n#[path="combined.rs"]\n#[allow(dead_code)]\nmod probe;\nfn main(){match std::env::var("ES_COLLISION_EXTRA_ENTRY").as_deref(){Ok("support")=>probe::capsule_support_runtime_main(),Ok("frame")=>probe::collision_frame_main(),Ok("progress")=>probe::collision_progress_main(),_=>probe::' + entry + '()}}\n')
         for source in (historical, fragment): shutil.copy2(source, output / source.name)
         receipt["instruments"] = {"historical_sha256": sha256(historical), "additional_sha256": sha256(fragment),
             "combined_sha256": sha256(project / "src/combined.rs"), "historical_prefix_unmodified": combined.startswith(historical.read_bytes())}
+        (output / "additional-progress-probe.rs").write_bytes(progress_extra)
+        receipt["instruments"]["additional_progress_probe_sha256"] = sha256(output / "additional-progress-probe.rs")
         if runtime_extra is not None:
             shutil.copy2(runtime_extra, output / runtime_extra.name)
             receipt["instruments"]["support_runtime_sha256"] = sha256(runtime_extra)

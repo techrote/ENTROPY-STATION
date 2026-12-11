@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--experimental-derivation", choices=DERIVATIONS, default="none")
     parser.add_argument("--extra-cohorts", action="store_true", help="Run original phase1080, additional capsule720 and rigid-frame960 on the same native binary")
     parser.add_argument("--ccd-momentum-transport", action="store_true", help="Compose independently qualified spin donor after collision patches, before actual source inventory")
+    parser.add_argument("--progress-cohort", action="store_true", help="Run separate72/504 common-velocity contact progress cases")
     args = parser.parse_args()
     upstream, root = args.upstream.resolve(), args.root.resolve()
     if root == ROOT or root.is_relative_to(ROOT) or ROOT.is_relative_to(root):
@@ -99,11 +100,17 @@ def main():
             report["additional_cohorts"] = run_additional_cohorts(root / "operational-work", evidence / "operational", evidence / "additional")
             from native_collision_derived_geometry_005 import run_derived_geometry
             report["independent_geometry_and_discovery"] = run_derived_geometry(root / "operational-work",evidence / "operational",evidence / "geometry",root / "target",args.jobs)
+        if args.progress_cohort:
+            from native_collision_progress_005 import run_progress
+            report["additional_contact_progress"] = run_progress(root / "operational-work",evidence / "operational",evidence / "progress")
         if args.experimental_derivation != "none" or args.ccd_momentum_transport:
             report["actual_derived_source_archive"] = archive_sources(root / "operational-work", evidence)
             from native_collision_derived_momentum_005 import run_original_momentum
             report["original_synchronized_momentum120"] = run_original_momentum(root / "operational-work",
                 evidence / "operational", evidence / "original120", root / "target", args.jobs)
+        if args.experimental_derivation.endswith("continuation-v3"):
+            from native_continuation_contract_005 import run_contracts
+            report["additional_prefix_query_contracts"] = run_contracts(root / "operational-work",evidence / "operational",evidence / "query-contract",root / "target",args.jobs)
         command = [sys.executable, str(ROOT / "tools/physical/audit_native_wrapper_features_005.py"),
             "--native-candidate", str(manifest), "--native-source-work", str(source),
             "--oracle-build", str(upstream / "native-oracle/momentum-build.json"),

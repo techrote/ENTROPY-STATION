@@ -8,6 +8,7 @@ PAIR_PREDECESSORS = {
     "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016": "original",
     "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5": "empty-manifold",
     "99239ff87419ed0dd7d4642c817c2ea41656014c8ff3430b725e9fa65dbd36bd": "narrowed-capsule940f0587",
+    "103aac56e5cc000efb60cc674b1450b815f0a368c95284a7b6fe752ef7495b8b": "D047-scoped-capsule2b251ecf",
 }
 
 
