@@ -99,6 +99,13 @@ func apply_environment_state(state: Dictionary) -> void:
 	_last_restoration_serial=maxi(_last_restoration_serial,serial)
 	queue_redraw()
 
+func reset_transients(restoration_serial: int=-1) -> void:
+	# Called only after the app has accepted a coherent world restore. This
+	# resets presentation, not the saved transaction or environmental authority.
+	_fx_credit.clear()
+	_last_restoration_serial=restoration_serial
+	if is_instance_valid(_fx):_fx.clear_ephemeral()
+
 func set_camera(camera: Camera2D) -> void:
 	_camera = camera
 

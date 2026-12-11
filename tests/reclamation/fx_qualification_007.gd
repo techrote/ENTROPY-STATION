@@ -81,6 +81,9 @@ func _run() -> void:
 	_check("power loss and return cannot replay the same accepted transaction",_count(district._fx,"spark")==24)
 	var actual_origin: Vector2 = district._pressure_jet_origin("main_gate",{"open_fraction":0.1,"physical_aperture":{"position_px":[3712,1694.4]}})
 	_check("gas origin lies in actual partial physical opening",actual_origin.y>=1774.4 and actual_origin.y<=1792.0,actual_origin.y)
+	district.reset_transients(1)
+	district.apply_environment_state({"restoration_serial":1})
+	_check("restored paid receipt baselines without replay and clears particles",_count(district._fx,"spark")==24 and int(district.fx_diagnostics().active)==0)
 	var steam_before := _count(district._fx,"steam")
 	var plasma_before := _count(district._fx,"plasma")
 	active.connections.main_gate.signed_flow_mol_s=0.0;active.connections.main_gate.pressure_delta_pa=0.0;active.gravity_power_fraction=0.0;active.gravity_mps2=0.0
