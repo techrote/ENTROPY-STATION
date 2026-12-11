@@ -9,6 +9,7 @@ const SHIP2 = preload("res://gameplay/spacecraft/spacecraft_body_2d.gd")
 const LINKS = preload("res://gameplay/spacecraft/mechanical_links.gd")
 const GEOMETRY = preload("res://scenes/laboratories/physical/lab_geometry.gd")
 const INPUT = preload("res://scenes/laboratories/physical/input_bridge.gd")
+const POSE_HISTORY = preload("res://core/physics_domains/pose_history.gd")
 const PLAYER: String = "astronaut:salvager"
 const SHIP_ID: String = "spacecraft:player"
 const INTERIOR: String = "physical:interior"
@@ -19,6 +20,7 @@ const VESSEL_NAMES: Array[String] = ["Utility shuttle","Salvage tug","Survey cut
 var coordinator = COORDINATOR.new()
 var mechanics = LINKS.new()
 var input_bridge = INPUT.new()
+var pose_history = POSE_HISTORY.new()
 var actor: Node
 var ship: RigidBody3D
 var interior: Node2D
@@ -168,6 +170,7 @@ func _spawn_vessel(vessel_id: String) -> void:
         if not bool(retired.get("accepted",false)):
             initialization_error = "vessel_retirement:" + str(retired.get("reason","unknown"))
             return
+        pose_history.retire(SHIP_ID,ship.generation)
         _ship_generation += 1
     ship = SHIP.new()
     ship.configure(vessel_id,SHIP_ID,_ship_generation)
@@ -275,6 +278,7 @@ func _physics_process(delta: float) -> void:
         if bool(admitted.get("accepted",false)): actor.submit_input(command)
         if actor is RigidBody3D and navigation_assist: navigation_assist = false
     _witness_progress()
+    _publish_presentation(tick)
     control_samples_us.append(float(Time.get_ticks_usec() - began))
     if control_samples_us.size() > 3600: control_samples_us.pop_front()
 
@@ -626,3 +630,33 @@ func _refresh_hud() -> void:
     _status.text="PHYSICAL STATE\n\n%s / generation %d\nSpeed %.2f m/s\nSuit %s\nShip %.0f kg\nEnergy %.1f MJ\nDock %s\nGuidance %s\nTether %s\n\nF1 controls / F5 reset" % [domain,actor.generation,speed,str(actor.session.mode),ship.mass,ship.model.energy_j/1000000.0,"secured" if ship.docked else "free","on" if navigation_assist else "off","attached" if actor.session.tether.active else "free"]
     _prompt.text=_message
     _assist_check.set_pressed_no_signal(pilot_assist if seated else actor.session.translation_assist)
+
+func _publish_presentation(tick: int) -> void:
+    var position_m: Vector3=actor_position_m()
+    var q: Quaternion
+    var velocity: Vector3
+    var spin: Vector3
+    if actor is RigidBody2D:
+        q=Quaternion(Vector3(0,0,1),-actor.rotation)
+        velocity=Vector3(actor.linear_velocity.x/64.0,-actor.linear_velocity.y/64.0,0)
+        spin=Vector3(0,0,-actor.angular_velocity)
+    else:
+        q=actor.global_basis.orthonormalized().get_rotation_quaternion()
+        velocity=actor.linear_velocity
+        spin=actor.angular_velocity
+    pose_history.observe({"entity_id":PLAYER,"generation":actor.generation,
+        "physics_domain":"2d" if actor is RigidBody2D else "3d","sector_id":actor.sector_id,
+        "pose_m":{"position_xyz":[position_m.x,position_m.y,position_m.z],"quaternion_xyzw":[q.x,q.y,q.z,q.w]},
+        "linear_velocity_m_s":[velocity.x,velocity.y,velocity.z],"angular_velocity_rad_s":[spin.x,spin.y,spin.z]},tick)
+    var transform: Transform3D=ship.hull_transform()
+    q=transform.basis.get_rotation_quaternion()
+    position_m=transform.origin
+    velocity=ship.velocity_at_hull_point(Vector3.ZERO)
+    spin=ship.angular_velocity
+    pose_history.observe({"entity_id":SHIP_ID,"generation":ship.generation,"physics_domain":"3d","sector_id":ship.sector_id,
+        "pose_m":{"position_xyz":[position_m.x,position_m.y,position_m.z],"quaternion_xyzw":[q.x,q.y,q.z,q.w]},
+        "linear_velocity_m_s":[velocity.x,velocity.y,velocity.z],"angular_velocity_rad_s":[spin.x,spin.y,spin.z]},tick)
+
+func presentation_state(fraction: float) -> Dictionary:
+    return {"actor":pose_history.sample(PLAYER,fraction),"vessel_hull":pose_history.sample(SHIP_ID,fraction),
+        "presentation_only":true,"authoritative":false}
