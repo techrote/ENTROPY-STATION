@@ -1,0 +1,164 @@
+# Runs only on the explicitly selected campaign branch or manual dispatch.
+# Keeping this workflow in the selected source allows an exact-source campaign
+# without adding a workflow-only commit after evaluator qualification.
+name: ES-VISUAL-002 sustained lifecycle observation
+on:
+  push:
+    branches: [work/visual-sustained-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-sustained-002-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  sustained:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install explicit software Vulkan surface
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers vulkan-tools
+      - name: Acquire pinned shared-baseline engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Pin software renderer identity
+        run: |
+          python - <<'PY'
+          import glob, os
+          drivers = glob.glob("/usr/share/vulkan/icd.d/*lvp*.json")
+          if len(drivers) != 1: raise RuntimeError("Expected one explicit lavapipe driver")
+          with open(os.environ["GITHUB_ENV"], "a") as out:
+              out.write("VK_ICD_FILENAMES="+drivers[0]+"\n")
+              out.write("LIBGL_ALWAYS_SOFTWARE=1\n")
+              out.write("LP_NUM_THREADS=4\n")
+          PY
+      - name: Five-scene, three-profile 900-second rendered lifecycle campaign
+        run: |
+          xvfb-run -a -s "-screen 0 1920x1080x24" python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "presentation/exhibition")
+          from run_checks import run
+          from source_identity import snapshot_source
+          root = pathlib.Path.cwd()
+          out = root/"out/sustained-evidence"
+          out.mkdir(parents=True, exist_ok=True)
+          before = snapshot_source(root)
+          receipt = {"schema_version":1,"source_commit":before["source_commit"],
+              "source_tree":before["source_tree"],"source_dirty":not before["canonical_source_clean"],
+              "source_verification_start":before,"tests":[],
+              "scope":"Five-scene, three-profile rendered lifecycle observation; software Vulkan, not hardware acceptance",
+              "hardware_performance_acceptance":"NOT_CLAIMED"}
+          engine = os.environ["ES_GODOT"]
+          tests = receipt["tests"]
+          tests.append(run([engine,"--headless","--audio-driver","Dummy","--path",str(root),"--editor","--import"],
+                           "native-import",out,360))
+          command = [engine,"--audio-driver","Dummy","--path",str(root),"--rendering-method","forward_plus",
+              "--rendering-driver","vulkan","--resolution","1920x1080","--disable-vsync",
+              "--script","res://presentation/telemetry/exhibition_benchmark.gd","--",
+              "--seconds=900","--warmup=5","--quality=balanced","--environment=all","--sweep-quality",
+              "--output="+str(out/"benchmark")]
+          tests.append(run(command,"sustained-campaign",out,1500))
+          try:
+              index = json.loads((out/"benchmark/benchmark_index.json").read_text(encoding="utf-8"))
+              assert index["status"] == "COMPLETED_OBSERVATION", "Campaign did not complete"
+              assert index["actual_readback_size"] == [1920,1080], "Actual readback differs from full HD"
+              assert index["renderer_classification"] == "software_rendered", "Unexpected renderer identity"
+              assert len(index["scenarios"]) == 15, "Expected five environments across three profiles"
+              assert len({s["environment_id"] for s in index["scenarios"]}) == 5, "Repeated scene is not full coverage"
+              assert {s["quality"] for s in index["scenarios"]} == {"full","balanced","performance"}
+              assert len({(s["environment_id"],s["quality"]) for s in index["scenarios"]}) == 15, "Each environment/profile pair must occur once"
+              assert all(s["dwell_s"] >= 60 for s in index["scenarios"])
+              assert index["transition_drained"] and index["raw_history_complete_on_disk"]
+              assert index["warmup_observation"]["observed_rendered_frames"] >= 8
+              assert len(index["boundary_observations"]) == 15
+              assert all(b["observed_rendered_frames"] >= b["minimum_rendered_frames"] for b in index["boundary_observations"])
+              assert [b["scenario_index"] for b in index["boundary_observations"]] == list(range(15))
+              assert index["boundary_observations"][0]["phase"] == "capture_boundary"
+              assert index["boundary_observations"][0]["observed_rendered_frames"] >= 4
+              assert all(b["phase"] == "transition_boundary" and b["observed_rendered_frames"] >= 3
+                         for b in index["boundary_observations"][1:])
+              assert all(r["actual_dwell_s"] >= r["scenario"]["dwell_s"] for r in index["scenario_receipts"])
+              assert all(r["spatial_fx"]["enabled"] and
+                         r["spatial_fx"]["particle_capacity"] <= r["spatial_fx"]["particle_budget"] and
+                         r["spatial_fx"]["light_capacity"] <= r["spatial_fx"]["light_budget"] and
+                         r["compositor"]["full_resolution_layer_viewports"] == 0
+                         for r in index["scenario_receipts"])
+              for r in index["scenario_receipts"]:
+                  tug = r["survey_tug"]
+                  expected_active = r["scenario"]["environment_id"] == "es:orbital_approach"
+                  assert tug["active"] == expected_active and tug["simulation_authority"] is False
+                  assert tug["physics_bodies"] == 0 and tug["extrapolation"] is False
+                  exhaust = tug.get("exhaust", {})
+                  if expected_active:
+                      assert tug["source_mode"] == "visual_fixture" and tug["render_enabled"] and tug["effects_enabled"]
+                      assert tug["model"]["mesh_instances"] > 0 and tug["pose"]
+                      assert tug["quality"] == r["scenario"]["quality"]
+                      assert exhaust["quality"] == {"full":"high","balanced":"balanced","performance":"low"}[tug["quality"]]
+                      assert exhaust["enabled"] and exhaust["region_count"] == 2 and exhaust["retained_pool_slots"] == 0
+                      assert exhaust["particle_capacity"] == {"full":192,"balanced":124,"performance":66}[tug["quality"]]
+                      assert exhaust["light_capacity"] == 2 and tug["model"]["local_lights"] == 1
+                      assert r["survey_tug_before"]["fixture_generation"] == tug["fixture_generation"]
+                      assert r["survey_tug_before"]["fixture_tick"] < tug["fixture_tick"]
+                      assert exhaust["particle_capacity"] <= tug["maximum_nozzle_particles"]
+                      assert exhaust["light_capacity"] + tug["model"]["local_lights"] <= tug["maximum_local_lights"]
+                  else:
+                      assert tug["source_mode"] == "retired" and not tug["model"] and not tug["pose"]
+                      assert exhaust.get("particle_capacity",0) == 0 and exhaust.get("light_capacity",0) == 0
+              streamer_samples = [index["streamer_shutdown_observation"]["after_transition_drain"]]
+              for r in index["scenario_receipts"]:
+                  streamer_samples.extend((r["streamer_before"], r["streamer_after"]))
+              assert all(s["available"] and s["status"]["idle"] and
+                         s["status"]["inflight_texture_requests"] == 0 and
+                         s["status"]["prepared_textures"] == 0 and
+                         s["status"]["prepared_rgba8_estimate_bytes"] == 0 and
+                         s["status"]["high_water_requests"] <= s["status"]["max_concurrent_requests"] <= 8
+                         for s in streamer_samples)
+              tests.append({"name":"complete-rendered-lifecycle-coverage","passed":True,
+                  "phase_totals":index["archive_phase_totals"],
+                  "resource_observations":[{"environment_id":r["scenario"]["environment_id"],"quality":r["scenario"]["quality"],
+                      "render_before":r["render_counters_before"],"render_after":r["render_counters_after"],
+                      "compositor":r["compositor"],"spatial_fx":r["spatial_fx"],"actor":r["actor"],
+                      "survey_tug_before":r["survey_tug_before"],"survey_tug":r["survey_tug"],
+                      "streamer_before":r["streamer_before"],"streamer_after":r["streamer_after"]}
+                      for r in index["scenario_receipts"]],
+                  "memory_interpretation":"Engine counters and logical estimates only; driver caching/residency is not inferred."})
+          except (OSError, ValueError, KeyError, TypeError, AssertionError) as exc:
+              tests.append({"name":"complete-rendered-lifecycle-coverage","passed":False,"error":str(exc)})
+          after = snapshot_source(root)
+          receipt["source_verification_end"] = after
+          tests.append({"name":"source-identity","passed":before["canonical_source_clean"] and
+              after["canonical_source_clean"] and before["source_commit"] == after["source_commit"] and
+              before["source_tree"] == after["source_tree"] and
+              before["canonical_inventory_sha256"] == after["canonical_inventory_sha256"]})
+          receipt["status"] = "PASS" if all(t["passed"] for t in tests) else "FAIL"
+          (out/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"status":receipt["status"],"source_commit":receipt["source_commit"],
+                            "scope":receipt["scope"],"output":str(out)}))
+          raise SystemExit(0 if receipt["status"] == "PASS" else 1)
+          PY
+      - name: Verify and recompute every raw frame including adverse phases
+        if: always()
+        run: python presentation/telemetry/analyze_benchmark.py out/sustained-evidence/benchmark/benchmark_index.json --qualification out/sustained-evidence/qualification.json --output out/sustained-evidence/analysis
+      - name: Preserve exact-source lifecycle observations
+        if: always()
+        run: |
+          if [ -d out/sustained-evidence ]; then
+            mkdir -p presentation/telemetry/evidence/sustained-${{ github.run_id }}
+            cp -a out/sustained-evidence/. presentation/telemetry/evidence/sustained-${{ github.run_id }}/
+            git config user.name "Entropy Visual Qualification"
+            git config user.email "261801702+techrote@users.noreply.github.com"
+            git add -f presentation/telemetry/evidence
+            git commit -m "Software Vulkan sustained lifecycle evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-sustained-evidence-002-${{ github.run_id }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-sustained-${{ github.sha }}
+          path: |
+            out/sustained-evidence/
+            out/visual-toolchain/godot-receipt.json
+          retention-days: 30
+          if-no-files-found: error

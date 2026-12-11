@@ -1,0 +1,57 @@
+{
+  "source": {
+    "commit": "f04627b5d5d9eeb24a9ae714fee7a3cb64c296a4",
+    "tree": "a5de21def8dd44952585b4ac1ea41f8097dcffe3",
+    "dirty": false
+  },
+  "status": "FAIL",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cause": "Checkpoint contained intermediate hull preflight and route changes; independent immutable staging rejected delivery. No package published.",
+  "gates": [
+    {
+      "suite": "import_or_smoke",
+      "pass": true,
+      "returncode": 0
+    },
+    {
+      "suite": "tests/expedition/application_test.gd",
+      "pass": false,
+      "returncode": 1
+    },
+    {
+      "suite": "tests/expedition/habitat_bridge_test.gd",
+      "pass": true,
+      "returncode": 0
+    },
+    {
+      "suite": "tests/expedition/habitat_native_campaign.gd",
+      "pass": false,
+      "returncode": 1
+    },
+    {
+      "suite": "tests/expedition/physical_route_test.gd",
+      "pass": true,
+      "returncode": 0
+    },
+    {
+      "suite": "tests/expedition/physical_state_test.gd",
+      "pass": true,
+      "returncode": 0
+    },
+    {
+      "suite": "tests/expedition/physical_transaction_test.gd",
+      "pass": true,
+      "returncode": 0
+    },
+    {
+      "suite": "tests/expedition/presentation_boundary.gd",
+      "pass": false,
+      "returncode": 1
+    },
+    {
+      "suite": "import_or_smoke",
+      "pass": true,
+      "returncode": 0
+    }
+  ]
+}

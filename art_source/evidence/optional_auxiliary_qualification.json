@@ -1,0 +1,29 @@
+{
+  "blender": "4.3.2",
+  "reports": [
+    {
+      "environment_id": "ossuary_conduit",
+      "layers": 4,
+      "seconds": 15.317,
+      "recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6"
+    }
+  ],
+  "evidence_class": "offline Blender CPU source extraction",
+  "resolution_px": [
+    640,
+    360
+  ],
+  "samples": 8,
+  "denoiser": "OpenImageDenoise from official Blender 4.3.2",
+  "validation_ok": true,
+  "material_mask_encoding": {
+    "R": "authored shader metalness",
+    "G": "emissive material flag",
+    "B": "calcium-alloy/ceramic material flag"
+  },
+  "limitations": [
+    "AO includes only geometry in each independently rendered collection.",
+    "PNG8 data may include Blender output dithering of approximately one code value and antialiased coverage at boundaries.",
+    "Optional auxiliary maps were qualified on a 640x360 pilot; they are not automatically shipped or loaded for every full-HD environment."
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "status": "PASS",
+  "phase": "post",
+  "hardware_owner_acceptance": false,
+  "verifier_sha256": "72fd8d120947ecfc38c0b6196b0cfe7bf89c688e46f46e1e0f8f516ec91513dd",
+  "planned_local_outage_execution": "NOT_RUN; executor offline; no gameplay started",
+  "product": {
+    "source": {
+      "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+      "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+      "dirty": false,
+      "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+      "file_count": 1073
+    },
+    "profile": {
+      "schema_version": 1,
+      "id": "rapier-workers-1",
+      "requested_threads": 1,
+      "default_threads": 2,
+      "experimental": true,
+      "setting_key": "physics/rapier/solver/num_threads",
+      "source": {
+        "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+        "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+        "dirty": false,
+        "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+        "file_count": 1073
+      },
+      "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+      "rapier_tag": "v0.36.1",
+      "rapier_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+      "generated_override_sha256": "b070fe1d45a421ef801d05b2604a6add4cf37588b1db1a7f8ab869430ae9bb2d",
+      "configuration_change": {
+        "setting_key": "physics/rapier/solver/num_threads",
+        "default_threads": 2,
+        "requested_threads": 1,
+        "only_setting_changed": true,
+        "installed_override_sha256": "2207b0cca85df85b5c93978ab6557569edc114d02260c3a36eb712ed3a8bb38c",
+        "configured_override_before_scene_sha256": "7e2ce213a6b74cbb99ceb9c0210fd5911c1729ab2f1e7fb5c63820fd3418924c"
+      },
+      "qualification_claim": "Not asserted by configuration; see exact-stage qualification results",
+      "hardware_acceptance": false
+    },
+    "actual_ci_configuration": {
+      "backend_2d": "RapierPhysicsServer2D",
+      "backend_3d": "RapierPhysicsServer3D",
+      "checks": 23,
+      "evidence_class": "actual_godot_configuration_observation",
+      "failures": [],
+      "hardware_acceptance": false,
+      "observed_threads": 1,
+      "physics_ticks_per_second": 60,
+      "profile_id": "rapier-workers-1",
+      "requested_threads": 1,
+      "source_commit": "7c9cba4a2b75b048848d0f8842d1db606421b303"
+    },
+    "suite_count": 44,
+    "suites": [
+      "tests/expedition/application_test.gd",
+      "tests/expedition/habitat_application_campaign.gd",
+      "tests/expedition/habitat_bridge_test.gd",
+      "tests/expedition/habitat_native_campaign.gd",
+      "tests/expedition/habitat_near_goal_navigation.gd",
+      "tests/expedition/native_configuration_test.gd",
+      "tests/expedition/physical_constraints_test.gd",
+      "tests/expedition/physical_route_test.gd",
+      "tests/expedition/physical_state_test.gd",
+      "tests/expedition/physical_transaction_test.gd",
+      "tests/expedition/physical_vessels_test.gd",
+      "tests/expedition/presentation_boundary.gd",
+      "tests/expedition/presentation_scar_route.gd",
+      "tests/foundation/smoke.gd",
+      "tests/physical/engine_test.gd",
+      "tests/physical/domains_test.gd",
+      "tests/physical/interpolation_test.gd",
+      "tests/physical/actors_test.gd",
+      "tests/physical/spacecraft_test.gd",
+      "tests/physical/spacecraft_crew_test.gd",
+      "tests/physical/spacecraft_state_test.gd",
+      "tests/physical/spacecraft_assembly_test.gd",
+      "tests/physical/spacecraft_hatch_test.gd",
+      "tests/physical/spacecraft_scaling_test.gd",
+      "tests/physical/expedition_test.gd",
+      "tests/physical/expedition_variants_test.gd",
+      "tests/physical/actors_lab_smoke.gd",
+      "tests/habitat/test_infrastructure.gd",
+      "tests/habitat/test_world.gd",
+      "tests/habitat/test_persistence.gd",
+      "tests/habitat/test_gameplay.gd",
+      "tests/habitat/test_expedition.gd",
+      "tests/habitat/test_world_integration_edges.gd",
+      "tests/habitat/test_cascade_recovery.gd",
+      "tests/habitat/test_player_construction.gd",
+      "tests/visual/compositor-smoke.gd",
+      "tests/visual/compositor-streaming.gd",
+      "tests/visual/compositor-snapshots.gd",
+      "tests/visual/compositor-inspection-smoke.gd",
+      "tests/visual/foundry_import_smoke.gd",
+      "tests/visual/fx_smoke.gd",
+      "tests/visual/fx_tug_smoke.gd",
+      "tests/visual/exhibition_smoke.gd",
+      "tests/visual/exhibition_tug_smoke.gd"
+    ],
+    "manifest_file_count": 2108,
+    "manifest_sha256": "cec15ca6dc0b4a452496a4f251c877b031bba1a3f84a189144b5ae94562345a8",
+    "engine": "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/Independent one-worker shipped launch/Fresh owner extraction with spaces/EntropyStation/engine/Godot_v4.7.2-stable_linux.x86_64",
+    "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+    "project": "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/Independent one-worker shipped launch/Fresh owner extraction with spaces/EntropyStation/project",
+    "source_file_count": 1073,
+    "archive_sha256": "be92b318dadaff0784e29d77850ab800b8ecb927e295880e54437ac0134d6271",
+    "artifact_id": 16548976888,
+    "artifact_digest_sha256": "a6a0315a3ecb09fdde53cfefdb6200be49288cb926514b382415da3741222140",
+    "ci_run_id": 48830039107,
+    "ci_job_id": 150141643095,
+    "loaded_script_expected": {
+      "campaign": "bc24a12c6a6b06b43553b4e9b6d2f43b43b1afac2f9f36136b32c1d203fe149c",
+      "base_route": "a6ada59ac3cf3ab2d847bac6956a62ecb3b3931ffe06656117faf957daeb7375",
+      "application": "5b4575602a317d709e6f5612fd6c57c7377ea161ba9ae7b5c38726293330f4de",
+      "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+      "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+      "soundscape": "14151ccee12b7dfba092bbde52f96b77a80c5f15b922b822ee8213520f12417e"
+    },
+    "view_expected": "9e63657753ee9ad16cb01af964aff7f9f76e31c46e751d33cf37f2c2839fc8e3"
+  },
+  "campaign": {
+    "assertions": 228,
+    "failures": [],
+    "physics_ticks": 24630,
+    "wall_elapsed_s": 488.681722,
+    "queued_operation_count": 51,
+    "operations_by_action": {
+      "hatch": 36,
+      "observe": 2,
+      "decipher": 2,
+      "salvage": 3,
+      "repair_coolant": 1,
+      "refill_coolant": 1,
+      "diagnose": 1,
+      "replace_fuse": 1,
+      "reset_breaker": 1,
+      "restore_ventilation": 1,
+      "authenticate_security": 1,
+      "establish_refuge": 1
+    },
+    "completed_physical_receipts_by_type": {
+      "inventory_mass_update_request": 7,
+      "construction_attachment_request": 1
+    },
+    "completion": {
+      "ancient_knowledge": true,
+      "approach": true,
+      "boarded_station": true,
+      "coolant_knowledge": true,
+      "expedition_complete": true,
+      "persistent_foothold": true,
+      "physical_owner_acceptance": false,
+      "returned_to_ship": true,
+      "secured_ship": true,
+      "valuable_equipment_recovered": true
+    },
+    "screen_observations": {
+      "consecutive_outside": 0,
+      "max_consecutive_outside": 0,
+      "outside_frames": 0,
+      "prolonged_samples": [],
+      "sampled_frames": 3708
+    },
+    "captures": [
+      {
+        "file": "01-docked-at-anchorage.png",
+        "sha256": "51f7b2c8734dfe7a16f2294ef34d8687fa6cf76b85a8c95cd989e73bcfc8fb8e",
+        "tick": 818,
+        "environment_id": "es:orbital_approach"
+      },
+      {
+        "file": "02-exterior-airlock.png",
+        "sha256": "fd33151d1d242db1454bac61b2e31a60b723a378bba87afa8a8c67085afc0ceb",
+        "tick": 1930,
+        "environment_id": "es:orbital_approach"
+      },
+      {
+        "file": "03-workshop-evidence.png",
+        "sha256": "6b605c733ffdc7bfebac8b75baf46211fe42e9df597c0f9a54e74a4c376184a0",
+        "tick": 3776,
+        "environment_id": "es:salvage_hangar"
+      },
+      {
+        "file": "04-older-service-way.png",
+        "sha256": "bf4f3eefef019ab6484190b04670b1423e4a03032116ee5ddb5320523c735df2",
+        "tick": 5951,
+        "environment_id": "es:pressure_habitat"
+      },
+      {
+        "file": "04b-restored-coolant-gallery.png",
+        "sha256": "3a9ec3b43603a1e707e1f9d3b479610878f8fa5dbe1c23c677b8afb302b3bd5f",
+        "tick": 8952,
+        "environment_id": "es:ossuary_conduit"
+      },
+      {
+        "file": "04c-archive-palimpsest.png",
+        "sha256": "7e64694698084fd93dfde460a7d12b91a1550ff2595b110e1e51c95dbb93bd73",
+        "tick": 13173,
+        "environment_id": "es:biomechanical_vault"
+      },
+      {
+        "file": "05-ancient-installation.png",
+        "sha256": "dd466b608733b869c3312abc14c3d16ee9c6388ead8df526da0a71a8be5e394d",
+        "tick": 14316,
+        "environment_id": "es:biomechanical_vault"
+      },
+      {
+        "file": "06-restored-foothold.png",
+        "sha256": "3cc0962c1b7dc6be0954a7c93a1a99689b46dae3db88133592b4132f91446ad1",
+        "tick": 17566,
+        "environment_id": "es:pressure_habitat"
+      },
+      {
+        "file": "07-returned-with-knowledge.png",
+        "sha256": "4e1147cb6117638920fa8ae5317e89702e663bbf0eb00420b5fc80bbbbe1fd13",
+        "tick": 24631,
+        "environment_id": "es:orbital_approach"
+      }
+    ],
+    "saved_checkpoints": [
+      {
+        "phase": "approach",
+        "source_uri": "user://es-expedition-004-native/run-2c425bc8a374c0be/approach.json",
+        "file": "approach.json",
+        "sha256": "417d94ef607fdd3bf17e369c8b722398c1970c01fd98785e02efdd9937c73c17",
+        "bytes": 81796
+      },
+      {
+        "phase": "eva",
+        "source_uri": "user://es-expedition-004-native/run-2c425bc8a374c0be/eva.json",
+        "file": "eva.json",
+        "sha256": "4d7bab7c9400a1159f6adc67c11829ebb9648768e88a43749f270e74a43ddb0a",
+        "bytes": 129927
+      },
+      {
+        "phase": "foothold",
+        "source_uri": "user://es-expedition-004-native/run-2c425bc8a374c0be/foothold.json",
+        "file": "foothold.json",
+        "sha256": "aa3b7fc541242a9e02684739d7ca9c60552fa8bab407d477e2aabf350825dac2",
+        "bytes": 186418
+      },
+      {
+        "phase": "restored-power",
+        "source_uri": "user://es-expedition-004-native/run-2c425bc8a374c0be/restored-power.json",
+        "file": "restored-power.json",
+        "sha256": "535c447b5ba8c954ff632b572499738219c04a5cc7b72f445c11d04d53053cab",
+        "bytes": 163815
+      },
+      {
+        "phase": "returned",
+        "source_uri": "user://es-expedition-004-native/run-2c425bc8a374c0be/returned.json",
+        "file": "returned.json",
+        "sha256": "a26b83602b26355db56b33ff637a2881ec194717c50735dbd6b0dcb5aa08ec29",
+        "bytes": 206230
+      },
+      {
+        "phase": "workshop",
+        "source_uri": "user://es-expedition-004-native/run-2c425bc8a374c0be/workshop.json",
+        "file": "workshop.json",
+        "sha256": "f29d091a4c3515dda82a392d297f41d80d0823deb84b10565bd7a12959079255",
+        "bytes": 139288
+      }
+    ],
+    "checkpoint_validation_scope": "Byte copies; actual campaign reloads approach and foothold through the application",
+    "presentation": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "frames": 3910,
+      "p50_ms": 102.632,
+      "p95_ms": 161.577,
+      "p99_ms": 292.528,
+      "renderer": "forward_plus"
+    },
+    "no_fixed_historical_assertion_count": true
+  }
+}

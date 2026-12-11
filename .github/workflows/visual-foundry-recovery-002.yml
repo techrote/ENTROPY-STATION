@@ -1,0 +1,122 @@
+name: ES-VISUAL-002 foundry acquisition recovery
+on:
+  push:
+    branches: [renaissance/layered-visual-002]
+    paths:
+      - .github/workflows/visual-foundry-recovery-002.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-foundry-recovery-002-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  render-original:
+    name: Original ${{ matrix.environment }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        environment:
+          - salvage_hangar
+          - biomechanical_vault
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Acquire checksum-pinned official Blender
+        run: python presentation/exhibition/bootstrap_tools.py --blender
+      - name: Acquire pinned engine for native import metadata
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Authenticate frozen recipe and original rear artwork
+        env:
+          ES_ENVIRONMENT: ${{ matrix.environment }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, shutil, subprocess
+          recipe = Path("art_source/build_orbitals.py")
+          digest = hashlib.sha256(recipe.read_bytes()).hexdigest()
+          expected = "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6"
+          if digest != expected: raise RuntimeError("Frozen recipe changed; review before rerender")
+          target = Path("out/foundry/content/architecture/shared")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          shutil.copytree("content/architecture/shared", target,
+                          ignore=shutil.ignore_patterns("*.import"))
+          receipt = {
+              "source_commit": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              "source_tree": subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+              "recipe_sha256": digest, "environment": os.environ["ES_ENVIRONMENT"],
+              "resolution_px": [1920,1080], "samples": 32, "denoising": "OpenImageDenoise",
+              "classification": "offline_original_Blender_render",
+              "hardware_gameplay_acceptance": False
+          }
+          Path("out/foundry-intake.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+      - name: Render independent RGBA layers and calibrated maps
+        run: |
+          "$ES_BLENDER" -b -t 2 --python-exit-code 1 --python art_source/build_orbitals.py -- \
+            --output-root out/foundry --resolution 1920 --samples 32 \
+            --environments ${{ matrix.environment }} --work-dir out/render-internal
+      - name: Validate real pixels, dimensions, manifest paths and digests
+        run: |
+          python art_source/convert_depth.py --project out/foundry --output out/depth-conversion.json \
+            out/foundry/content/architecture/${{ matrix.environment }}/environment.json
+          python addons/entropy_authoring/apply_import_presets.py --project out/foundry --output out/import-presets.json \
+            out/foundry/content/architecture/${{ matrix.environment }}/environment.json
+          python addons/entropy_authoring/validate_environment.py --project out/foundry \
+            --verify-index --output out/foundry-validation.json
+      - name: Complete native import remaps without shipping caches
+        run: |
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0,"presentation/exhibition")
+          from run_checks import run
+          Path("out/foundry/project.godot").write_text('config_version=5\n[application]\nconfig/name="ES Art Import"\n[rendering]\nrenderer/rendering_method="forward_plus"\n')
+          result = run([os.environ["ES_GODOT"],"--headless","--audio-driver","Dummy","--path",str(Path("out/foundry").resolve()),"--editor","--import"],"foundry-native-import",Path("out"),300)
+          if not result["passed"]: raise SystemExit(1)
+          PY
+      - name: Publish authenticated original art on an isolated evidence branch
+        env:
+          ES_ENVIRONMENT: ${{ matrix.environment }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, shutil
+          name = os.environ["ES_ENVIRONMENT"]
+          source = Path("out/foundry/content/architecture") / name
+          target = Path("content/architecture") / name
+          if target.exists(): shutil.rmtree(target)
+          shutil.copytree(source,target)
+          recipes = Path("out/foundry/art_source")
+          if recipes.exists(): shutil.copytree(recipes,"art_source",dirs_exist_ok=True)
+          evidence = Path("art_source/evidence/foundry-${{ github.run_id }}") / name
+          evidence.mkdir(parents=True,exist_ok=True)
+          for path in ["out/foundry-intake.json","out/foundry-validation.json","out/visual-toolchain/blender-receipt.json","out/render-internal/render_receipt.json","out/depth-conversion.json","out/import-presets.json","out/foundry-native-import.log"]:
+              shutil.copy2(path,evidence/Path(path).name)
+          PY
+          git config user.name "Entropy Original Artwork Foundry"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add content/architecture/${{ matrix.environment }} art_source
+          git commit -m "ES-VISUAL-002 full-HD ${{ matrix.environment }} from ${{ github.sha }}"
+          git push origin HEAD:work/visual-art-002-${{ github.run_id }}-${{ matrix.environment }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-art-${{ matrix.environment }}-${{ github.sha }}
+          path: |
+            out/foundry/content/architecture/${{ matrix.environment }}/
+            out/foundry/art_source/
+            out/foundry-intake.json
+            out/foundry-validation.json
+            out/render-internal/render_receipt.json
+            out/depth-conversion.json
+            out/import-presets.json
+            out/foundry-native-import.log
+            out/visual-toolchain/blender-receipt.json
+          retention-days: 30
+          if-no-files-found: error
+

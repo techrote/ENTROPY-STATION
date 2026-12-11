@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "package_id": "es:donor_fossil_exchange",
+  "disposition": "Optional laboratory concept study; outside the selected five-environment catalogue.",
+  "source_repository": "https://github.com/techrote/entsta-maps",
+  "source_commit": "f282718d1e9c7c8b7d2036788542c5c8253f7fd7",
+  "source_catalogue": "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/catalogue.json",
+  "source_workflow": "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/WORKFLOW.md",
+  "source_records": [
+    "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/experiments/layer-separation/2026-12-11T0020Z-fossil-exchange/README.md",
+    "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/experiments/layer-variations/2026-12-11T0040Z-fossil-exchange-bridge-breach/README.md"
+  ],
+  "original_concept": {
+    "id": "ES-004",
+    "title": "The Fossil Exchange",
+    "path": "batches/interior-districts/es-004-the-fossil-exchange.png",
+    "git_blob": "9c22fae5485a5a45710b3fd0bc0170c0da867886",
+    "generation_method": "Original ImageGen generation, followed by independently edited backing and intact RGBA extraction; breached variant edited from the intact RGBA plate. Exact prompts retained in the pinned source catalogue and experiment records."
+  },
+  "rights": "Owner-supplied original ImageGen artwork from techrote/entsta-maps, authorized for this ENTROPY STATION donor intake. The pinned donor revision has no general public license file; this package does not assert an additional redistribution license.",
+  "public_license_status": "No LICENSE file at the pinned donor revision.",
+  "intake_operations": [
+    "Copied the exact three PNG Git blobs without re-encoding.",
+    "Renamed only the game-side paths.",
+    "Authored additive v2 manifests for optional unlit two-plane composition.",
+    "Computed SHA-256 from source PNG bytes and inspected native PNG IHDR dimensions/bit depth/colour type."
+  ],
+  "source_assets": [
+    {
+      "path": "res://content/architecture/donor_fossil_exchange/clean_backing.png",
+      "git_blob": "7a40857a35f618e15418d4742dcf81dd5c4bce5b",
+      "bytes": 2543834,
+      "sha256": "9917fbf2319f756d7b21b243db09eb8a2834ab6f80dbb3775f85eb70fa29fb8f",
+      "width": 1536,
+      "height": 1024,
+      "png_bit_depth": 8,
+      "png_colour_type": 2,
+      "source_path": "experiments/layer-separation/2026-12-11T0020Z-fossil-exchange/clean-backing.png",
+      "source_url": "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/experiments/layer-separation/2026-12-11T0020Z-fossil-exchange/clean-backing.png"
+    },
+    {
+      "path": "res://content/architecture/donor_fossil_exchange/bridge_intact.png",
+      "git_blob": "f969c223931dfb18c39828a5f037e88322b484f0",
+      "bytes": 947765,
+      "sha256": "809e6f7e00690e4f4df651dcdbba84f63c4614387b53add57a885e2d892ea0a8",
+      "width": 1536,
+      "height": 1024,
+      "png_bit_depth": 8,
+      "png_colour_type": 6,
+      "source_path": "experiments/layer-separation/2026-12-11T0020Z-fossil-exchange/lower-bridge.rgba.png",
+      "source_url": "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/experiments/layer-separation/2026-12-11T0020Z-fossil-exchange/lower-bridge.rgba.png"
+    },
+    {
+      "path": "res://content/architecture/donor_fossil_exchange/bridge_breached.png",
+      "git_blob": "a6df858a4ae26adbd8e40587a83631c72bbbe37d",
+      "bytes": 987015,
+      "sha256": "504e320942eb277bea687c573cee98b387ab658e676835b06a7bcc4323d9492e",
+      "width": 1536,
+      "height": 1024,
+      "png_bit_depth": 8,
+      "png_colour_type": 6,
+      "source_path": "experiments/layer-variations/2026-12-11T0040Z-fossil-exchange-bridge-breach/bridge-breached.rgba.png",
+      "source_url": "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/experiments/layer-variations/2026-12-11T0040Z-fossil-exchange-bridge-breach/bridge-breached.rgba.png"
+    }
+  ],
+  "pixel_contract": {
+    "dimensions_px": [
+      1536,
+      1024
+    ],
+    "colour_space": "srgb",
+    "source_alpha": "straight",
+    "backing_png_colour_type": 2,
+    "bridge_png_colour_type": 6,
+    "source_bit_depth": 8,
+    "native_aspect_ratio": [
+      3,
+      2
+    ],
+    "resized": false,
+    "cropped": false,
+    "alpha_rewritten": false
+  },
+  "donor_alpha_receipts": {
+    "measurement_authority": "Values reported by the pinned donor experiment records. The independent game-side rendered probe verifies these counts from the original PNG data before rendering.",
+    "intact": {
+      "zero_pixels": 1385860,
+      "partial_pixels": 187004,
+      "opaque_pixels": 0,
+      "maximum_alpha_byte": 254,
+      "alpha_at_least_250_pixels": 143148,
+      "alpha_at_least_16_bounds_inclusive": [
+        197,
+        766,
+        1535,
+        945
+      ]
+    },
+    "breached": {
+      "zero_pixels": 1391991,
+      "partial_pixels": 180873,
+      "opaque_pixels": 0
+    },
+    "opening_roi": {
+      "x": 950,
+      "y": 835,
+      "width": 120,
+      "height": 55,
+      "alpha_less_than_16_intact": 0,
+      "alpha_less_than_16_breached": 5720
+    },
+    "upper_unchanged_region": "Donor straight-alpha composites are identical above native y=740.",
+    "variant_anchor_mean_abs_rgb_255": {
+      "left": 9.16,
+      "right": 13.63,
+      "edited_middle": 35.22,
+      "scope": "Values quoted from the donor's own anchor windows; game probe records its explicitly named readback windows separately."
+    }
+  },
+  "runtime_placement": {
+    "projection": "side orthographic",
+    "extent_artistic_m": [
+      30,
+      20
+    ],
+    "camera_position_artistic_m": [
+      0,
+      0,
+      32
+    ],
+    "camera_target_artistic_m": [
+      0,
+      0,
+      0
+    ],
+    "vertical_size_artistic_m": 20,
+    "backing": {
+      "depth_artistic_m": 12,
+      "parallax": 0.35,
+      "coverage": "opaque"
+    },
+    "bridge": {
+      "depth_artistic_m": -1.2,
+      "parallax": 1.12,
+      "coverage": "cutout",
+      "alpha_cutoff": 0.42
+    },
+    "calibration_status": "Unmeasured placement for visual inspection. Source artwork supplies no camera intrinsics, source geometry, or physical reference dimensions."
+  },
+  "authority": {
+    "collision_geometry": "none",
+    "interaction_geometry": "none",
+    "door_or_machinery_anchors": "none",
+    "traversal": "none",
+    "simulation_events": "none",
+    "auxiliary_channels": "none"
+  },
+  "known_adverse_results": [
+    "The extracted intact bridge adds a left ramp relative to the original flattened concept.",
+    "The backing reconstructs concealed architecture by inference.",
+    "The breached bridge redraws terminal details and is not a seamless damage-state replacement.",
+    "Separate artistic parallax can expose the retained connection and registration seams."
+  ],
+  "qualification": {
+    "source_bytes": "Git blobs authenticated at the source revision; SHA-256 and native headers independently computed during intake.",
+    "rendered_probe": "res://tests/visual/compositor-donor-render.gd",
+    "rendered_results": "Separate exact-source CI receipts; this provenance record does not claim a rendered pass.",
+    "hardware_performance": "No hardware frame-rate qualification from donor intake."
+  }
+}

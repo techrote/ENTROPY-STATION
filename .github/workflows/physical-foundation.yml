@@ -1,0 +1,85 @@
+name: ES-PHYSICAL-001 isolated qualification
+on:
+  push:
+    branches:
+      - renaissance/physical-foundation-001
+  workflow_dispatch:
+    inputs:
+      include_engine_candidate:
+        description: "Also rerun the isolated stock 4.8 compatibility candidate"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+concurrency:
+  group: es-physical-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    name: ${{ matrix.lane }} / ${{ matrix.os }} / ${{ matrix.engine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        engine: ${{ fromJSON(inputs.include_engine_candidate && '["4.7.2-stable","4.8-stable"]' || '["4.7.2-stable"]') }}
+        lane: [domains, actors, spacecraft, expedition]
+        include:
+          - lane: domains
+            arguments: --suite engine --suite domains --suite interpolation --adverse-collisions
+          - lane: actors
+            arguments: --suite actors --suite actors_lab
+          - lane: spacecraft
+            arguments: --suite spacecraft --suite spacecraft_crew --suite spacecraft_state --suite spacecraft_assembly --suite spacecraft_hatch --suite spacecraft_scaling
+          - lane: expedition
+            arguments: --suite expedition --suite expedition_variants
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Preserve foundation contracts and verify process/provenance helpers
+        run: |
+          python tools/validate_foundation.py
+          python -m compileall -q tools/physical tests/physical
+          python -m unittest discover -s tests/physical -p "test_*.py" -v
+      - name: Authenticate and qualify assigned physical subsystem
+        run: python tools/physical/qualify.py --engine ${{ matrix.engine }} --stage "${{ runner.temp }}/es-physical-stage" --output artifacts/physical/core ${{ matrix.arguments }}
+      - name: Long-duration support and retained momentum experiments
+        if: ${{ always() && !cancelled() && matrix.lane == 'actors' }}
+        run: python tools/physical/extended_qualification.py --stage "${{ runner.temp }}/es-physical-stage" --output artifacts/physical/extended
+      - name: Render cumulative expedition with normal timing
+        if: ${{ always() && !cancelled() && runner.os == 'Linux' && matrix.lane == 'expedition' }}
+        run: python tools/physical/render_evidence.py --stage "${{ runner.temp }}/es-physical-stage" --output artifacts/physical/rendered
+      - name: Retain subsystem evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-${{ matrix.lane }}-${{ matrix.os }}-${{ matrix.engine }}
+          path: artifacts/physical
+          if-no-files-found: error
+          retention-days: 30
+  export:
+    name: Export / ${{ matrix.os }} / ${{ matrix.engine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        engine: ${{ fromJSON(inputs.include_engine_candidate && '["4.7.2-stable","4.8-stable"]' || '["4.7.2-stable"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify packaging source syntax
+        run: python -m compileall -q tools/physical
+      - name: Export and run actual native main scene from a fresh extraction
+        run: python tools/physical/package_evaluator.py --engine ${{ matrix.engine }} --stage "${{ runner.temp }}/es-export-stage" --output artifacts/portable
+      - name: Retain native evaluator or exact failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-export-${{ matrix.os }}-${{ matrix.engine }}
+          path: artifacts/portable
+          if-no-files-found: error
+          retention-days: 30

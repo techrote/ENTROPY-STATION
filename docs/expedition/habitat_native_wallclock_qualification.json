@@ -1,0 +1,907 @@
+{
+  "command": [
+    "godot",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    ".",
+    "--script",
+    "tests/expedition/habitat_native_campaign.gd"
+  ],
+  "source_identity_note": "Worktree ordinary-cadence run. The campaign and bridge scripts were unchanged during execution; sibling-owned physical and presentation files were not locked. The common committed-stage evaluator is the final immutable-source authority.",
+  "checkpoint_commit": "f04627b5d5d9eeb24a9ae714fee7a3cb64c296a4",
+  "unchanged_campaign_bridge_sha256": {
+    "tests/expedition/habitat_native_campaign.gd": "202fc37b3ff8e0f3207c7ca4e7e1ac5d5edd5e073c4cf1591bfc74c115c7ca38",
+    "gameplay/expedition/expedition_bridge.gd": "7bf0394d6e3b6a665dbda78f7d7895012afc90080e1e9d60333ec5afdedc0e37",
+    "gameplay/expedition/physical_habitat_gameplay.gd": "303d0ddcea5df818a2e68b71649bd866e149174e8773824adcd3b3d7a2ae7abb"
+  },
+  "log_sha256": "6af4811f62c68f9f018d4350d050d700656d5b0f643b5759aee01ffeb088e156",
+  "parse_or_runtime_errors": [],
+  "result": {
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 214,
+    "evidence_scope": "actual production physical body plus habitat route; headless",
+    "failures": [],
+    "findings": {
+      "actual_physics_ticks": 19713,
+      "compartment_receipts": [
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:dock",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0457086563110352,
+            0.924196720123291,
+            0.0
+          ],
+          "tick": 1975,
+          "to_sector_id": "anchorage:vestibule",
+          "world_position_m": [
+            14.045708656311,
+            0.924196720123291,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:vestibule",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.00232887268066406,
+            0.904031753540039,
+            0.0
+          ],
+          "tick": 2289,
+          "to_sector_id": "anchorage:workshop",
+          "world_position_m": [
+            23.0023288726807,
+            0.904031753540039,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:workshop",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            2.31838226318359,
+            -0.292566299438477,
+            0.0
+          ],
+          "tick": 3999,
+          "to_sector_id": "anchorage:service_bypass",
+          "world_position_m": [
+            30.3183822631836,
+            15.7074337005615,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:service_bypass",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            7.13026428222656,
+            15.6974239349365,
+            0.0
+          ],
+          "tick": 5394,
+          "to_sector_id": "anchorage:workshop",
+          "world_position_m": [
+            30.1302642822266,
+            15.6974239349365,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:workshop",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0047149658203125,
+            0.904069542884827,
+            0.0
+          ],
+          "tick": 6846,
+          "to_sector_id": "anchorage:switchroom",
+          "world_position_m": [
+            40.0047149658203,
+            0.904069542884827,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:switchroom",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0193367004394531,
+            0.917196571826935,
+            0.0
+          ],
+          "tick": 7287,
+          "to_sector_id": "anchorage:coolant_gallery",
+          "world_position_m": [
+            54.0193367004395,
+            0.917196571826935,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:coolant_gallery",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            13.9799461364746,
+            0.90349280834198,
+            0.0
+          ],
+          "tick": 7813,
+          "to_sector_id": "anchorage:switchroom",
+          "world_position_m": [
+            53.9799461364746,
+            0.90349280834198,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:switchroom",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0208663940429688,
+            0.90338921546936,
+            0.0
+          ],
+          "tick": 8517,
+          "to_sector_id": "anchorage:coolant_gallery",
+          "world_position_m": [
+            54.020866394043,
+            0.90338921546936,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:coolant_gallery",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0561447143554688,
+            0.914229691028595,
+            0.0
+          ],
+          "tick": 9146,
+          "to_sector_id": "anchorage:archive",
+          "world_position_m": [
+            73.0561447143555,
+            0.914229691028595,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:archive",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0135726928710938,
+            1.09858191013336,
+            0.0
+          ],
+          "tick": 10276,
+          "to_sector_id": "anchorage:machine_vault",
+          "world_position_m": [
+            90.0135726928711,
+            1.09858191013336,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:machine_vault",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0040130615234375,
+            1.11402940750122,
+            0.0
+          ],
+          "tick": 11690,
+          "to_sector_id": "anchorage:refuge",
+          "world_position_m": [
+            110.004013061523,
+            1.11402940750122,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:refuge",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            19.9471817016602,
+            0.923797607421875,
+            0.0
+          ],
+          "tick": 14128,
+          "to_sector_id": "anchorage:machine_vault",
+          "world_position_m": [
+            109.94718170166,
+            0.923797607421875,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:machine_vault",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            16.9197463989258,
+            1.1004900932312,
+            0.0
+          ],
+          "tick": 15415,
+          "to_sector_id": "anchorage:archive",
+          "world_position_m": [
+            89.9197463989258,
+            1.1004900932312,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:archive",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            18.953857421875,
+            1.09999227523804,
+            0.0
+          ],
+          "tick": 16842,
+          "to_sector_id": "anchorage:coolant_gallery",
+          "world_position_m": [
+            72.953857421875,
+            1.09999227523804,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:coolant_gallery",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            13.9851608276367,
+            0.903932332992554,
+            0.0
+          ],
+          "tick": 17412,
+          "to_sector_id": "anchorage:switchroom",
+          "world_position_m": [
+            53.9851608276367,
+            0.903932332992554,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:switchroom",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            16.9806747436523,
+            0.903565049171448,
+            0.0
+          ],
+          "tick": 17899,
+          "to_sector_id": "anchorage:workshop",
+          "world_position_m": [
+            39.9806747436523,
+            0.903565049171448,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:workshop",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            8.9925365447998,
+            1.70289599895477,
+            0.0
+          ],
+          "tick": 18509,
+          "to_sector_id": "anchorage:vestibule",
+          "world_position_m": [
+            22.9925365447998,
+            1.70289599895477,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:vestibule",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            13.9722213745117,
+            0.901676774024963,
+            0.0
+          ],
+          "tick": 18949,
+          "to_sector_id": "anchorage:dock",
+          "world_position_m": [
+            13.9722213745117,
+            0.901676774024963,
+            0.0
+          ]
+        }
+      ],
+      "completion": {
+        "ancient_knowledge": true,
+        "approach": true,
+        "boarded_station": true,
+        "coolant_knowledge": true,
+        "expedition_complete": true,
+        "persistent_foothold": true,
+        "physical_owner_acceptance": false,
+        "returned_to_ship": true,
+        "secured_ship": true,
+        "valuable_equipment_recovered": true
+      },
+      "conservation": {
+        "energy_residual_j": -4.76837158203125e-06,
+        "ledger": {
+          "battery_charge_j": 0.0,
+          "battery_discharge_j": 3938.39999999977,
+          "combustion_heat_j": 0.0,
+          "electrical_consumed_j": 409954.400000014,
+          "electrical_generated_j": 406016.0,
+          "external_energy_in_j": 902257.777777812,
+          "external_energy_out_j": 28988815.9713831,
+          "external_mass_in_kg": 0.0,
+          "external_mass_out_kg": 26.222299430489,
+          "gas_external_in_mol": {},
+          "gas_external_out_mol": {
+            "N2": 101.433714773836,
+            "O2": 26.9633925348173
+          },
+          "initial_energy_j": 4510669957.47747,
+          "initial_mass_kg": 4359.72178352298,
+          "mechanical_work_out_j": 226822.400000007,
+          "radiated_heat_j": 619330.282211176
+        },
+        "mass_residual_kg": 1.81898940354586e-12,
+        "totals": {
+          "energy_j": 4482583399.28386,
+          "gas_mol": {
+            "N2": 118033.60101249,
+            "O2": 31376.0205223074
+          },
+          "mass_kg": 4333.49948409249
+        }
+      },
+      "diagnostic_skipped_approach_reload": false,
+      "elapsed_s": 328.200000000006,
+      "final_position_m": [
+        -1.41476519388561e-07,
+        1.55459304096439e-07,
+        -27.2482604980469
+      ],
+      "flight_end_m": [
+        -8.2516173449676e-08,
+        4.95566432334726e-08,
+        -27.2482604980469
+      ],
+      "inventory": {
+        "items": {
+          "ancient_coupler": 1,
+          "battery": 1.0,
+          "coolant_canister": 1,
+          "coolant_patch": 0,
+          "data_core": 1,
+          "fuse": 0,
+          "medkit": 1.0,
+          "metal": 4,
+          "oxygen_cartridge": 1.0,
+          "sealant": 2,
+          "sensor": 1.0
+        },
+        "ledger": [
+          {
+            "credit": {
+              "battery": 1.0,
+              "medkit": 1.0,
+              "oxygen_cartridge": 1.0,
+              "sealant": 1.0,
+              "sensor": 1.0
+            },
+            "debit": {},
+            "id": "initial",
+            "reason": "expedition provisioning"
+          },
+          {
+            "credit": {
+              "fuse": 1.0,
+              "metal": 4.0,
+              "sealant": 2.0
+            },
+            "debit": {},
+            "id": "salvage:anchorage:workshop_salvage",
+            "reason": "recover Workshop spares"
+          },
+          {
+            "credit": {
+              "coolant_canister": 1.0,
+              "coolant_patch": 1.0,
+              "metal": 2.0
+            },
+            "debit": {},
+            "id": "salvage:anchorage:bypass_salvage",
+            "reason": "recover Abandoned maintenance satchel"
+          },
+          {
+            "credit": {},
+            "debit": {
+              "coolant_patch": 1
+            },
+            "id": "action:5:repair_pipe:anchorage:coolant_return",
+            "reason": "infrastructure repair_pipe"
+          },
+          {
+            "credit": {},
+            "debit": {
+              "fuse": 1
+            },
+            "id": "action:7:repair_machine:anchorage:generator",
+            "reason": "infrastructure repair_machine"
+          },
+          {
+            "credit": {
+              "ancient_coupler": 1.0,
+              "data_core": 1.0
+            },
+            "debit": {},
+            "id": "salvage:anchorage:vault_salvage",
+            "reason": "recover Recoverable coupler assembly"
+          },
+          {
+            "credit": {},
+            "debit": {
+              "metal": 2,
+              "sealant": 1
+            },
+            "id": "construct:anchorage:refuge_slot",
+            "reason": "construct shelter"
+          }
+        ],
+        "schema_version": 1,
+        "transactions": {
+          "action:5:repair_pipe:anchorage:coolant_return": true,
+          "action:7:repair_machine:anchorage:generator": true,
+          "construct:anchorage:refuge_slot": true,
+          "salvage:anchorage:bypass_salvage": true,
+          "salvage:anchorage:vault_salvage": true,
+          "salvage:anchorage:workshop_salvage": true
+        }
+      },
+      "last_events": [
+        {
+          "entity_id": "player:explorer",
+          "event_type": "hatch",
+          "generation": 3,
+          "message": "Closed Borrowed Workshop. Connected gas continues to evolve.",
+          "payload": {},
+          "schema_version": 1,
+          "sequence": 150,
+          "tick": 18636,
+          "time_s": 310.600000000002
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "infrastructure_command",
+          "generation": 3,
+          "message": "infrastructure command",
+          "payload": {
+            "entity_id": "anchorage:hatch:main_0",
+            "event_type": "infrastructure_command",
+            "generation": 39,
+            "graph_id": "anchorage:habitat",
+            "payload": {
+              "action": "set_connection",
+              "command_sequence": 1000035,
+              "source_id": "habitat-ui"
+            },
+            "schema_version": 1,
+            "sequence": 3365,
+            "tick": 18828
+          },
+          "schema_version": 1,
+          "sequence": 151,
+          "tick": 18828,
+          "time_s": 313.800000000003
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "hatch",
+          "generation": 3,
+          "message": "Opened Mooring Vestibule. Connected gas continues to evolve.",
+          "payload": {},
+          "schema_version": 1,
+          "sequence": 152,
+          "tick": 18828,
+          "time_s": 313.800000000003
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "traversal",
+          "generation": 3,
+          "message": "Entered Mooring Vestibule",
+          "payload": {
+            "entity_id": "player:explorer",
+            "event_type": "traversal",
+            "generation": 32,
+            "message": "Entered Mooring Vestibule",
+            "payload": {
+              "from": "anchorage:vestibule",
+              "to": "anchorage:dock"
+            },
+            "schema_version": 1,
+            "sequence": 47,
+            "tick": 18924,
+            "time_s": 315.400000000003
+          },
+          "schema_version": 1,
+          "sequence": 153,
+          "tick": 18924,
+          "time_s": 315.400000000003
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "physical_crossing",
+          "generation": 3,
+          "message": "Entered Mooring Vestibule through the connected physical route.",
+          "payload": {
+            "physical_generation": 3,
+            "physical_tick": 18949
+          },
+          "schema_version": 1,
+          "sequence": 154,
+          "tick": 18924,
+          "time_s": 315.400000000003
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "infrastructure_command",
+          "generation": 3,
+          "message": "infrastructure command",
+          "payload": {
+            "entity_id": "anchorage:hatch:main_0",
+            "event_type": "infrastructure_command",
+            "generation": 40,
+            "graph_id": "anchorage:habitat",
+            "payload": {
+              "action": "set_connection",
+              "command_sequence": 1000036,
+              "source_id": "habitat-ui"
+            },
+            "schema_version": 1,
+            "sequence": 3397,
+            "tick": 18990
+          },
+          "schema_version": 1,
+          "sequence": 155,
+          "tick": 18990,
+          "time_s": 316.500000000003
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "hatch",
+          "generation": 3,
+          "message": "Closed Worn Processional Seal. Connected gas continues to evolve.",
+          "payload": {},
+          "schema_version": 1,
+          "sequence": 156,
+          "tick": 18990,
+          "time_s": 316.500000000003
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "save",
+          "generation": 4,
+          "message": "Committed expedition revision 1, including physical ownership and finite resources.",
+          "payload": {},
+          "schema_version": 1,
+          "sequence": 157,
+          "tick": 19692,
+          "time_s": 328.200000000006
+        }
+      ],
+      "physical_ledger": {
+        "board": true,
+        "dock": true,
+        "eva": true,
+        "flight": true,
+        "interior": true,
+        "recover": false,
+        "return": false,
+        "secure": true
+      },
+      "physical_receipts": [
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3503,
+          "tick": 19645
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3504,
+          "tick": 19651
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3505,
+          "tick": 19657
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3506,
+          "tick": 19663
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3507,
+          "tick": 19669
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3508,
+          "tick": 19675
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3509,
+          "tick": 19681
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3510,
+          "tick": 19687
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3511,
+          "tick": 19693
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3512,
+          "tick": 19699
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3513,
+          "tick": 19705
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3514,
+          "tick": 19711
+        }
+      ],
+      "refuge": {
+        "energy_j": 109115612.809439,
+        "fire_w": 0.0,
+        "gas_mol": {
+          "N2": 13672.3876082205,
+          "O2": 3634.43214902064
+        },
+        "generation": 0.0,
+        "id": "anchorage:refuge",
+        "oxygen_partial_pa": 18479.2570080352,
+        "pressure_pa": 87996.4619430246,
+        "radiation_sv_s": 0.0,
+        "temperature_k": 303.316077906686,
+        "volume_m3": 496.0
+      },
+      "stage": "traverse dock"
+    },
+    "hardware_owner_acceptance": false,
+    "suite": "habitat_native_campaign"
+  }
+}

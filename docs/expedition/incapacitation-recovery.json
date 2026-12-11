@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scope": "Declared terminal-damage fixture at the actual application boundary; no physical attack or campaign success is inferred. Before run used immutable 2ea00e production app and isolated XDG_DATA_HOME; after run used current app source.",
+  "source_base_commit": "2ea00e9aabf449ffd52332fc0d288d903aa88d8e",
+  "observations": [
+    {
+      "phase": "before",
+      "production_app_sha256": "a6d30f872075d5f6738028288f39a584e94db325ba1e97571b0c5ccc452ed0c4",
+      "boundary_test_sha256": "d382f636522f4961c3b0f6e86c5280704f4aea488aa2bfb0d067a65a1e77ebdf",
+      "result": {
+        "checks": 51,
+        "failures": [
+          "Terminal injury pauses before automatic checkpoint scheduling",
+          "Resume cannot move an incapacitated explorer",
+          "Incapacitation cannot replace the committed manual checkpoint"
+        ],
+        "hardware_acceptance": false,
+        "test_checkpoint_directory": "user://expedition-004-tests/application-66f7bb42f773a868"
+      },
+      "log_sha256": "f6b4f1ae6e9013883d4486ffb0791aad7b2b0939dab6d00f35d868c57176f39b",
+      "log": "application-incapacitation-before.log"
+    },
+    {
+      "phase": "after",
+      "production_app_sha256": "42c39f18ae2c4ad2ae269f6ad5ffb6ea8bbc43c56f6ca52a5ec3bd3bf0b18131",
+      "boundary_test_sha256": "d382f636522f4961c3b0f6e86c5280704f4aea488aa2bfb0d067a65a1e77ebdf",
+      "result": {
+        "checks": 51,
+        "failures": [],
+        "hardware_acceptance": false,
+        "test_checkpoint_directory": "user://expedition-004-tests/application-e89372108143b902"
+      },
+      "log_sha256": "7e9714606503515c98690fce5d7e97664f96c3848dd4cb2b7367d731eccb0496",
+      "log": "application-incapacitation-review.log"
+    }
+  ],
+  "hardware_acceptance": false
+}

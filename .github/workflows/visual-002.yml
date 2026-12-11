@@ -1,0 +1,64 @@
+name: ES-VISUAL-002 rendered qualification
+on:
+  push:
+    branches: [renaissance/layered-visual-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-002-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render-probes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Compile evidence tools before acquisition
+        run: python -m py_compile presentation/exhibition/evidence_gallery.py presentation/telemetry/analyze_benchmark.py
+      - name: Install software Vulkan render surface
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers vulkan-tools
+      - name: Acquire pinned shared-baseline engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Identify actual software renderer
+        run: |
+          python - <<'PY'
+          import glob, os
+          drivers = glob.glob("/usr/share/vulkan/icd.d/*lvp*.json")
+          if len(drivers) != 1: raise RuntimeError("Expected one explicit lavapipe driver")
+          with open(os.environ["GITHUB_ENV"],"a") as out:
+              out.write("VK_ICD_FILENAMES="+drivers[0]+"\n")
+              out.write("LIBGL_ALWAYS_SOFTWARE=1\n")
+              out.write("LP_NUM_THREADS=4\n")
+          PY
+      - name: Functional and actual rendered gates
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" python presentation/exhibition/run_checks.py --godot "$ES_GODOT" --render --output out/visual-evidence
+      - name: Verify every benchmark frame and recompute distributions
+        if: always()
+        run: python presentation/telemetry/analyze_benchmark.py out/visual-evidence/benchmark/benchmark_index.json --qualification out/visual-evidence/qualification.json --output out/visual-evidence/analysis
+      - name: Build offline gallery from actual rendered pixels
+        if: always()
+        run: python presentation/exhibition/evidence_gallery.py --evidence out/visual-evidence
+      - name: Publish immutable rendered evidence, including adverse results
+        if: always()
+        run: |
+          if [ -d out/visual-evidence ]; then
+            mkdir -p presentation/exhibition/evidence/run-${{ github.run_id }}
+            cp -a out/visual-evidence/. presentation/exhibition/evidence/run-${{ github.run_id }}/
+            git config user.name "Entropy Visual Qualification"
+            git config user.email "261801702+techrote@users.noreply.github.com"
+            git add -f presentation/exhibition/evidence
+            git commit -m "ES-VISUAL-002 rendered evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-rendered-002-${{ github.run_id }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-rendered-${{ github.sha }}
+          path: |
+            out/visual-evidence/
+            out/visual-toolchain/godot-receipt.json
+          retention-days: 30
+          if-no-files-found: error

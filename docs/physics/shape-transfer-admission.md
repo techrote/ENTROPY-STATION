@@ -1,0 +1,9 @@
+# Shape-aware transfer admission
+
+The optional body hook `domain_transfer_admission(destination: String) -> Dictionary` returns `{accepted: bool, reason: String}`. The body adapter evaluates it at the transaction boundary before capture, destination construction, source freezing or ownership publication. A refusal's nonempty reason is carried into the ordinary rejected transfer receipt. The boolean field must be an actual bool; a malformed response or a reason longer than 128 characters yields `invalid_source_transfer_admission`. Empty refusal reasons fall back to `source_adapter_refused_transfer`.
+
+Actors use this boundary to reject compact geometry that is not represented in the canonical transfer state (`compact_geometry_not_represented`) and pending deferred shape/mass edits (`physical_shape_not_settled`). The actor implementation owns those physical-state decisions. Snapshots remain available for diagnostics and persistence. The coordinator does not reinterpret a compact collider as a standing collider.
+
+Existing controllers without the structured hook retain the `can_transfer_domain(destination)` boolean path, with a strict boolean result. Generic bodies retain the active-constraint metadata guard. The structured hook takes precedence so its specific reason cannot be hidden behind a generic boolean refusal. Queued requests are evaluated against the body state when their fixed-tick transaction executes.
+
+The domain suite adds a real-body fixture that exercises two specific refusals, malformed/overlong replies, rejection before a destination factory call, preservation of the live source and generation, and a subsequent allowed 2D-to-3D transfer after the fixture becomes admissible. These 21 checks require fresh hosted qualification; source construction is not runtime evidence. The shared entity schema, dependency lock, and selected physics binaries are unchanged.

@@ -1,0 +1,251 @@
+{
+  "status": "PASS",
+  "kit": {
+    "name": "ENTROPY-STATION-004-Recovery-Kit.zip",
+    "bytes": 1416575,
+    "sha256": "3b45535d8c9e5b065d8937b8036ff29a9891804970aa030771170510e7abab6e"
+  },
+  "source_commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+  "source_tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+  "full_restorations": {
+    "windows": {
+      "status": "PASS",
+      "target_files_compared": 2110,
+      "all_bytes_equal_to_selected_archive": true,
+      "all_file_modes_equal_to_selected_archive": true,
+      "exact_file_set": true,
+      "base_zip_unchanged": true,
+      "native_or_game_execution": false,
+      "host_platform": "linux",
+      "restoration_receipt": {
+        "status": "PASS",
+        "platform_payload": "windows",
+        "destination": "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/windows restored exact payload",
+        "base_archive_sha256": "d8869abda7b87ec6e275a44a82414098d4d0e576aee9ff7ca09fc753429f7932",
+        "base_archive_modified": false,
+        "target_archive_sha256": "8bb2b5d6545a2aae5ccd48409f42e9834a76432ef60a432cadf1ef517861e465",
+        "target_manifest_sha256": "f2aff9d71bb8cd366df0021489006889b112769b2cf1348e4734475c62586b79",
+        "target_source": {
+          "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+          "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+          "dirty": false,
+          "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+          "file_count": 1073
+        },
+        "verification": {
+          "files_checked": 2110,
+          "exact_file_set": true,
+          "all_file_bytes": true,
+          "mode_policy": "exact POSIX permission bits",
+          "all_representable_modes": true
+        },
+        "kit_sha256": "3b45535d8c9e5b065d8937b8036ff29a9891804970aa030771170510e7abab6e",
+        "tool_sha256": "4bfc6a315a81b1bae253785f76c38a734c5aef60991bd30982c3a2d6a46bb282",
+        "published_only_after_complete_verification": true,
+        "native_or_game_execution": false,
+        "zip_container_identity_claimed": false,
+        "elapsed_s": 5.445809816001201,
+        "utc": "2026-12-11T17:39:16.568705+00:00"
+      },
+      "command_record": {
+        "returncode": 0,
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/recover.py",
+          "--kit",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/ENTROPY-STATION-004-Recovery-Kit.zip",
+          "--platform",
+          "windows",
+          "--base",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-bases/ENTROPY-STATION-004-Windows-97d8007f983a.zip",
+          "--destination",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/windows restored exact payload"
+        ],
+        "log": "windows-full-restoration.log",
+        "log_sha256": "be678606db978c12df1076d486a8714195e5ac6437db25149f892cc3deb8ea24"
+      }
+    },
+    "linux": {
+      "status": "PASS",
+      "target_files_compared": 2109,
+      "all_bytes_equal_to_selected_archive": true,
+      "all_file_modes_equal_to_selected_archive": true,
+      "exact_file_set": true,
+      "base_zip_unchanged": true,
+      "native_or_game_execution": false,
+      "host_platform": "linux",
+      "restoration_receipt": {
+        "status": "PASS",
+        "platform_payload": "linux",
+        "destination": "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/linux restored exact payload",
+        "base_archive_sha256": "dc7889aa375cd1e8cae7d0740ce9d22a822c861e81c77b2ad8d83d59af0c6724",
+        "base_archive_modified": false,
+        "target_archive_sha256": "be92b318dadaff0784e29d77850ab800b8ecb927e295880e54437ac0134d6271",
+        "target_manifest_sha256": "cec15ca6dc0b4a452496a4f251c877b031bba1a3f84a189144b5ae94562345a8",
+        "target_source": {
+          "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+          "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+          "dirty": false,
+          "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+          "file_count": 1073
+        },
+        "verification": {
+          "files_checked": 2109,
+          "exact_file_set": true,
+          "all_file_bytes": true,
+          "mode_policy": "exact POSIX permission bits",
+          "all_representable_modes": true
+        },
+        "kit_sha256": "3b45535d8c9e5b065d8937b8036ff29a9891804970aa030771170510e7abab6e",
+        "tool_sha256": "4bfc6a315a81b1bae253785f76c38a734c5aef60991bd30982c3a2d6a46bb282",
+        "published_only_after_complete_verification": true,
+        "native_or_game_execution": false,
+        "zip_container_identity_claimed": false,
+        "elapsed_s": 5.168985972999508,
+        "utc": "2026-12-11T17:39:23.952200+00:00"
+      },
+      "command_record": {
+        "returncode": 0,
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/recover.py",
+          "--kit",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/ENTROPY-STATION-004-Recovery-Kit.zip",
+          "--platform",
+          "linux",
+          "--base",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-bases/ENTROPY-STATION-004-Linux-d7aaa1ed91ad.zip",
+          "--destination",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/linux restored exact payload"
+        ],
+        "log": "linux-full-restoration.log",
+        "log_sha256": "3a6557f52ab37f645d94124bb1d6328a641c5af27f90eed56096648beae073d1"
+      }
+    }
+  },
+  "refusal_checks": [
+    {
+      "case": "wrong_base_sha",
+      "status": "PASS_REFUSAL",
+      "observation": {
+        "returncode": 1,
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/recover.py",
+          "--kit",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/ENTROPY-STATION-004-Recovery-Kit.zip",
+          "--platform",
+          "windows",
+          "--base",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/wrong-base.bin",
+          "--destination",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/refused-wrong-base"
+        ],
+        "log": "wrong-base-refusal.log",
+        "log_sha256": "78e354640ea2ba0256a749599efa7e0b9e1defff4acc4079a572bd7774b4a52c"
+      }
+    },
+    {
+      "case": "existing_destination",
+      "status": "PASS_REFUSAL",
+      "observation": {
+        "returncode": 1,
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/recover.py",
+          "--kit",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/ENTROPY-STATION-004-Recovery-Kit.zip",
+          "--platform",
+          "windows",
+          "--base",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-bases/ENTROPY-STATION-004-Windows-97d8007f983a.zip",
+          "--destination",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/refused-existing"
+        ],
+        "log": "existing-destination-refusal.log",
+        "log_sha256": "76c9ff74aed93396e37b0d1bac4257084699bc800ae724f2e741e3b25dc1c257"
+      }
+    },
+    {
+      "case": "unsafe-path",
+      "status": "PASS_REFUSAL",
+      "input_fixture_sha256": "4031ea26219c7e2d810861e9524ac6302f28999502ebd71b2c18d936f3e2253c",
+      "observation": {
+        "returncode": 1,
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/recover.py",
+          "--kit",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/unsafe-path-kit.zip",
+          "--platform",
+          "windows",
+          "--base",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-bases/ENTROPY-STATION-004-Windows-97d8007f983a.zip",
+          "--destination",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/refused-unsafe-path"
+        ],
+        "log": "unsafe-path-refusal.log",
+        "log_sha256": "a74bb9161602f810ae43dfc8843d22fec745f1c50a1d0e9ccfb72a393bff3f5e"
+      }
+    },
+    {
+      "case": "duplicate-name",
+      "status": "PASS_REFUSAL",
+      "input_fixture_sha256": "fc42219f42c11e8169c9e6f48f8ad1f4456da191eb2fb17016f7b10b6842ea1c",
+      "observation": {
+        "returncode": 1,
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/recover.py",
+          "--kit",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/duplicate-name-kit.zip",
+          "--platform",
+          "windows",
+          "--base",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-bases/ENTROPY-STATION-004-Windows-97d8007f983a.zip",
+          "--destination",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/refused-duplicate-name"
+        ],
+        "log": "duplicate-name-refusal.log",
+        "log_sha256": "876820c909573bb048148f905caa1d78e679e2c3a42827e9cd6313b7614f560b"
+      }
+    },
+    {
+      "case": "same_length_corrupt_replacement",
+      "status": "PASS_REFUSAL",
+      "input_fixture_sha256": "98741043a77c8141ef5c885619fdfa92513201205c52dffa5e8ab48cd33ef250",
+      "observation": {
+        "returncode": 1,
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/recover.py",
+          "--kit",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/corrupt-payload-kit.zip",
+          "--platform",
+          "windows",
+          "--base",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-bases/ENTROPY-STATION-004-Windows-97d8007f983a.zip",
+          "--destination",
+          "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/recovery-validation-7c9cba4/refused-corrupt-payload"
+        ],
+        "log": "corrupt-payload-refusal.log",
+        "log_sha256": "49f35b4141a0513d483e1ee276e65c6113571db324d818a9f6ca6deace44909e"
+      }
+    },
+    {
+      "case": "atomic_publish_existing_destination",
+      "status": "PASS_REFUSAL",
+      "mechanism": "Linux renameat2(RENAME_NOREPLACE)",
+      "source_and_destination_preserved": true
+    }
+  ],
+  "refusal_check_count": 6,
+  "elapsed_s": 15.767266204999032,
+  "recovery_tool_sha256": "4bfc6a315a81b1bae253785f76c38a734c5aef60991bd30982c3a2d6a46bb282",
+  "validation_source_sha256": "7b0776db82411c3d832020e73c6fd23caccae3ea55bc0cb257413558d3142299",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "host_platform": "linux",
+  "native_or_game_execution": false,
+  "zip_container_reconstruction_claimed": false,
+  "product_payloads_identical_to_selected_archives": true
+}

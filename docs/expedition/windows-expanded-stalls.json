@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "FAIL_RETAINED",
+  "source": {
+    "commit": "3b2894e9e9321def1ebe9e235dd77db8240b6da7",
+    "tree": "cbe3d99c135046a84860a41b2f7b83c2274dac29",
+    "dirty": false,
+    "content_sha256": "4eec792d55eedeb5a52dcf0643f1d53c15d3da4d40637c6ea53a6fa3adeb555b",
+    "file_count": 1038
+  },
+  "run_id": 48818186402,
+  "job_id": 150099500104,
+  "artifact_id": 16542614944,
+  "artifact_sha256": "52f021cee14636c1273d6800f41896add75368ebf3976edef509668429a09e3e",
+  "failures": [
+    {
+      "suite": "tests/expedition/habitat_application_campaign.gd",
+      "returncode": 124,
+      "elapsed_s": 900.1719999999999,
+      "timed_out": true,
+      "timeout_s": 900,
+      "script_errors": [],
+      "raw_log": "tests_expedition_habitat_application_campaign.gd.log",
+      "raw_log_sha256": "4fa3ad3b4bc592662585686beba7d5d780701b5beda0aea409d77124dd326b02"
+    },
+    {
+      "suite": "tests/physical/spacecraft_scaling_test.gd",
+      "returncode": 124,
+      "elapsed_s": 360.172,
+      "timed_out": true,
+      "timeout_s": 360,
+      "script_errors": [],
+      "raw_log": "tests_physical_spacecraft_scaling_test.gd.log",
+      "raw_log_sha256": "9ffb4e6f1ebab817b394e05c7ea0a1a5a0b5c465db942b94c4b3872d0d916356"
+    },
+    {
+      "suite": "tests/physical/expedition_test.gd",
+      "returncode": 124,
+      "elapsed_s": 360.125,
+      "timed_out": true,
+      "timeout_s": 360,
+      "script_errors": [],
+      "raw_log": "tests_physical_expedition_test.gd.log",
+      "raw_log_sha256": "3b2f7c89190b0bdec66cbe898e4d798126eb7a170b5d5ea11a3f3bb17d90901b"
+    }
+  ],
+  "engine": "Godot4.7.2 official ed1daf0bf",
+  "backend": "stock Rapier0.36.1",
+  "requested_native_workers": 2,
+  "interpretation": "Native processes exceeded unchanged deadlines with no script error. This does not identify an exact blocked stack or prove a native cause. Independent one-worker full-qualification control uses the same binary combination; previous failures remain failed.",
+  "coordination_comment": "https://github.com/techrote/ENTROPY-STATION/pull/4#issuecomment-7627607261",
+  "hardware_acceptance": false
+}

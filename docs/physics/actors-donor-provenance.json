@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "behavioral_reference_only_no_donor_implementation_copied",
+  "repository": "https://github.com/techrote/cybersand",
+  "reference_commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "rights": "Public project licence and redistribution permission not established; all ES actor implementation is original.",
+  "recovery_caveat": "Exact frozen files reauthenticated through GitHub after outage; donor implementation remains behavioral reference only.",
+  "inspected": [
+    {
+      "name": "player_acrobat_controller.gd",
+      "bytes": 12551,
+      "sha256": "9cf4d6a65a9c8d7ee1c94179c53aaaf4e118662b52e4ad9469c78deef3fb04a7",
+      "path": "godot/scripts/player_acrobat_controller.gd",
+      "git_blob_sha": "6276c7d5aeb2b0128c48a4cc7ec2c4e7d5e18e82",
+      "previous_hash_match": true,
+      "hash_status": "Reauthenticated exact GitHub UTF-8 content; SHA256 implementation passed empty and abc known answers."
+    },
+    {
+      "name": "physical_actor_rig.gd",
+      "bytes": 101471,
+      "sha256": "694af757cc295e724d3d480f22444647f59a863ed06a1e568de1f4de2f912a16",
+      "path": "godot/scripts/physical_actor_rig.gd",
+      "git_blob_sha": "5a1cbc7bd74ebbf59367a11b80aef43e4f40998f",
+      "previous_hash_match": true,
+      "hash_status": "Reauthenticated exact GitHub UTF-8 content; SHA256 implementation passed empty and abc known answers."
+    },
+    {
+      "name": "actor_rig_motor.gd",
+      "bytes": 57408,
+      "sha256": "2a876dcd7e7dd9b9506dd278f81090f1fab011b7bc8006886d2d4d796f6b5c90",
+      "path": "godot/scripts/actor_rig_motor.gd",
+      "git_blob_sha": "0273f5bf5d32eea914a346bbb8c8b6506869ef2a",
+      "previous_hash_match": true,
+      "hash_status": "Reauthenticated exact GitHub UTF-8 content; SHA256 implementation passed empty and abc known answers."
+    },
+    {
+      "name": "actor_rig_actuation.gd",
+      "bytes": 12268,
+      "sha256": "78ba62edbffcf9af9e0f4f1b35831dd29d5ad67bc60e7b2ecbfd78fee59ae251",
+      "path": "godot/scripts/actor_rig_actuation.gd",
+      "git_blob_sha": "70c472641ff59bf43f77e2027a00dcc7200eb2cd",
+      "previous_hash_match": true,
+      "hash_status": "Reauthenticated exact GitHub UTF-8 content; SHA256 implementation passed empty and abc known answers."
+    },
+    {
+      "name": "physical_flight_controller.gd",
+      "bytes": 7407,
+      "sha256": "47ce24b4253d8e4f7aee2d79bc329d2589fa416d258125c540a999e0151e7b4d",
+      "hash_status": "Reauthenticated exact GitHub UTF-8 content; SHA256 implementation passed empty and abc known answers.",
+      "path": "godot/scripts/physical_flight_controller.gd",
+      "git_blob_sha": "6e0f752ad42d1945c3724db71ba055ce171e096f",
+      "previous_hash_match": null
+    },
+    {
+      "name": "physical_flight_profile.gd",
+      "bytes": 9567,
+      "sha256": "82e9e7f156c29d9baf0fd4c6ac36ff6a130467e4209b7b28d22030554f57a440",
+      "path": "godot/scripts/physical_flight_profile.gd",
+      "git_blob_sha": "e41835eeef657bee0e1d67c59e9c8a741e216ff9",
+      "previous_hash_match": true,
+      "hash_status": "Reauthenticated exact GitHub UTF-8 content; SHA256 implementation passed empty and abc known answers."
+    },
+    {
+      "name": "player_vehicle_controller.gd",
+      "bytes": 6328,
+      "sha256": "c20ab7420bde632b2d77efe1e17f3bc82910d2b8f07e1612890f05fac624f6d2",
+      "path": "godot/scripts/player_vehicle_controller.gd",
+      "git_blob_sha": "589fd0c4a1ce97b7cbc58cde5260eaf1be02abe4",
+      "previous_hash_match": true,
+      "hash_status": "Reauthenticated exact GitHub UTF-8 content; SHA256 implementation passed empty and abc known answers."
+    }
+  ],
+  "lessons": [
+    "Separate actuation, profile and state from body adapters.",
+    "Bound translation and rotational assistance while retaining inertial flight.",
+    "Preserve contact-scoped jumps, finite recovery authority and object reaction.",
+    "Reject pixel terrain/cell collision, material rendering and Workbench dependencies."
+  ]
+}

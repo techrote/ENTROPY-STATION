@@ -1,0 +1,196 @@
+name: ES-EXPEDITION-004 cumulative evaluator
+on:
+  push:
+    branches: [integration/expedition-convergence-004]
+    paths:
+      - 'project.godot'
+      - 'addons/rapier/**'
+      - 'scenes/**'
+      - 'core/**'
+      - 'content/**'
+      - 'physics/**'
+      - 'gameplay/**'
+      - 'simulation/**'
+      - 'presentation/**'
+      - 'tests/**'
+      - 'tools/expedition/**'
+      - 'tools/physical/**'
+      - 'tools/validate_foundation.py'
+      - '.github/workflows/expedition-004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: es-expedition-004-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  launcher_history:
+    name: Retain prior Windows launcher-path evidence
+    # One historical retrieval only; future product builds do not depend on
+    # this expiring artifact. The correction commit explicitly requests it.
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ES004-PATH-RECOVERY]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 16540562006
+          run-id: 48816069410
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: recovered-windows
+          merge-multiple: true
+      - name: Retain original startup receipt and failed qualification
+        shell: python
+        run: |
+          import json, pathlib, shutil
+          source=pathlib.Path('recovered-windows')
+          target=pathlib.Path('artifacts/windows-launch-path-history')
+          target.mkdir(parents=True,exist_ok=True)
+          for name in ('fresh-launch.log','qualification.json','source-import-diagnostics.json'):
+              shutil.copy2(source/name,target/name)
+          marker='ES_EXPEDITION_SMOKE='
+          rows=[json.loads(line[len(marker):]) for line in (source/'fresh-launch.log').read_text(encoding='utf-8').splitlines() if line.startswith(marker)]
+          assert len(rows)==1
+          observed=rows[0]
+          summary={'source_artifact':16540562006,'source_run':48816069410,
+              'original_artifact_sha256':'63d53e28ace2bb21681eaaead40a3a29d1cc41ca7ce84ad78ef43ec39a2a4fb0',
+              'source_commit':'d7aaa1ed91ad72ee43851551a3c7b8cbc9558a98',
+              'historical_status':'FAIL','startup_checks':observed.get('checks'),
+              'startup_failures':observed.get('failures'),'reported_project_root':observed.get('project_root'),
+              'arguments':observed.get('user_arguments'),
+              'interpretation':'Historical startup receipt only. Previous path-comparison refusal remains failed; current package must independently pass its actual directory-identity check.'}
+          (target/'recovery-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+          print(json.dumps(summary,indent=2))
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: expedition-004-prior-launcher-evidence-${{ github.sha }}
+          path: artifacts/windows-launch-path-history
+          if-no-files-found: error
+          retention-days: 30
+  integrated:
+    name: Integrated expedition / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/es-004-cache
+          key: es-004-dependencies-${{ runner.os }}-${{ hashFiles('addons/rapier/*.json') }}
+      - name: Qualify cumulative route and fresh native portable launcher
+        run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 stage" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/expedition --package --early-evaluator
+      - name: Retain evaluator and all adverse evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: expedition-004-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/expedition
+          if-no-files-found: error
+          retention-days: 30
+  donors:
+    name: Preserved donor suites / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify retained foundation and process/provenance helpers
+        shell: python
+        run: |
+          import json, pathlib, subprocess, sys
+          commands=[
+              [sys.executable,'tools/validate_foundation.py'],
+              [sys.executable,'-m','unittest','discover','-s','tests/physical','-p','test_*.py','-v'],
+              [sys.executable,'tests/visual/source_identity_test.py'],
+              [sys.executable,'tests/visual/fx_trace_analysis_test.py'],
+              [sys.executable,'tests/visual/foundry_validation_test.py'],
+          ]
+          results=[]
+          for command in commands:
+              result={'command':command,'returncode':subprocess.call(command)}
+              results.append(result)
+              print(json.dumps(result),flush=True)
+          output=pathlib.Path('artifacts/donors/helper-command-results.json')
+          output.parent.mkdir(parents=True,exist_ok=True)
+          output.write_text(json.dumps(results,indent=2)+'\n')
+          sys.exit(1 if any(result['returncode']!=0 for result in results) else 0)
+      - name: Run independent original populations on cumulative source
+        if: ${{ !cancelled() }}
+        run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 donors" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/donors --donors
+      - name: Retain original long-duration support and adverse experiments
+        if: ${{ always() && !cancelled() }}
+        run: python tools/physical/extended_qualification.py --stage "${{ runner.temp }}/ES 004 donors" --output artifacts/donors/extended
+      - name: Retain all donor evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: expedition-004-donors-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/donors
+          if-no-files-found: error
+          retention-days: 30
+  worker_profile_one:
+    name: Experimental one-worker full qualification / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/es-004-cache
+          key: es-004-dependencies-${{ runner.os }}-${{ hashFiles('addons/rapier/*.json') }}
+      - name: Verify every retained helper with explicit exit aggregation
+        shell: python
+        run: |
+          import json, pathlib, subprocess, sys
+          commands=[
+              [sys.executable,'tools/validate_foundation.py'],
+              [sys.executable,'-m','unittest','discover','-s','tests/physical','-p','test_*.py','-v'],
+              [sys.executable,'tests/visual/source_identity_test.py'],
+              [sys.executable,'tests/visual/fx_trace_analysis_test.py'],
+              [sys.executable,'tests/visual/foundry_validation_test.py'],
+          ]
+          results=[]
+          for command in commands:
+              result={'command':command,'returncode':subprocess.call(command)}
+              results.append(result)
+              print(json.dumps(result),flush=True)
+          output=pathlib.Path('artifacts/workers1/helper-command-results.json')
+          output.parent.mkdir(parents=True,exist_ok=True)
+          output.write_text(json.dumps(results,indent=2)+'\n')
+          sys.exit(1 if any(result['returncode']!=0 for result in results) else 0)
+      - name: Qualify full cumulative and donor populations with explicit one-worker profile
+        if: ${{ !cancelled() }}
+        run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 workers1" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/workers1 --native-worker-threads 1 --donors --package
+      - name: Retain unchanged extended qualification on this profile
+        if: ${{ always() && !cancelled() }}
+        run: python tools/physical/extended_qualification.py --stage "${{ runner.temp }}/ES 004 workers1" --output artifacts/workers1/extended
+      - name: Retain separately labelled profile and every adverse result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: expedition-004-workers1-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/workers1
+          if-no-files-found: error
+          retention-days: 30

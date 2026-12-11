@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "review": "ES-004 final packaging boundary review",
+  "reviewer_role": "physical_traversal specialist",
+  "evidence_class": "source_review_not_native_qualification",
+  "base_commit": "d7aaa1ed91ad72ee43851551a3c7b8cbc9558a98",
+  "reviewed_files": {
+    "tools/expedition/evaluate.py": "24e9b9d0401f9069f5153c49a69197ee3095498dcb335cbcea127a12f66ab026",
+    "tools/expedition/delivery_policy.py": "a9a3cafc14920c61f18b9d46e71774b424b2f75a10e82e47832bf9bc587ff64d",
+    "tests/physical/test_expedition_delivery_policy.py": "7ac983aef414af40eef71d057439542e4368b52a83b960e9f2bb0f21b58275b0",
+    "docs/expedition/early-evaluator-policy.md": "ad38be7d059831d42565c389294dd1f61245c87eb00f25398912865a5e9174d7",
+    "tools/physical/run_lab.py": "5147f779964f0eeca6d1ade6f1ef3bd0a7c982e48a2ced6c50f2768e83328350",
+    "tools/physical/stage_integrity.py": "619892957e51aada15308914da6253389677f2e529077c5d277d3b13e951417e"
+  },
+  "findings_addressed": [
+    {
+      "id": "recorded_timeout_boundary",
+      "result": "CONFIRMED_BY_SOURCE_REVIEW",
+      "evidence": "checked() records timeout_s; early policy requires exactly 360 seconds plus elapsed_s>=360, return code 124, timed_out true, no reported errors and no error abort. Two shortened-time scenarios are present in the refusal test."
+    },
+    {
+      "id": "post_qualification_byte_integrity",
+      "result": "CONFIRMED_BY_SOURCE_REVIEW",
+      "evidence": "evaluate.py calls verify_stage after all requested suites and actual application smoke. Receipt inequality raises before packaging. delivery_decision independently requires the post-test receipt to equal the initial accepted receipt; missing, changed and refused cases are covered in the test source."
+    },
+    {
+      "id": "failed_fresh_launcher_quarantine",
+      "result": "CONFIRMED_BY_SOURCE_REVIEW",
+      "evidence": "An exception from verify_archive renames the newly created ZIP with REJECTED-, writes rejected-package.json with owner_deliverable false and source/archive hashes, then re-raises. A successful delivery receipt is written only after verify_archive returns."
+    }
+  ],
+  "other_read_checks": [
+    "The required population is the complete current 11 cumulative suites; duplicate suite names are refused.",
+    "All result failures are considered. Ordinary ERROR assertions are included by run_logged in script_errors.",
+    "Early admission retains failed qualification and a nonzero evaluator exit; a failing suite is never relabelled passed.",
+    "The archive includes an explicit early README label, QUALIFICATION.json, raw logs and source-import diagnostics.",
+    "Native code, worker defaults, test tolerances and process deadlines are unchanged by the reviewed packaging diff."
+  ],
+  "test_execution_this_review": {
+    "native_tests_run": false,
+    "python_tests_run": false,
+    "test_source_reviewed": true,
+    "parent_reported_policy_result": "9/9 passed; reported by supervising parent, not independently rerun in this review"
+  },
+  "remaining_limits": [
+    "Source review is not a new portable-package or native-backend pass.",
+    "Actual fresh extracted-launcher verification is required on each produced platform package.",
+    "Intermittent native stalls and physical owner acceptance remain unresolved."
+  ],
+  "retained_comparison": {
+    "path": "docs/expedition/windows-vessel-stall-comparison-2ea00e.json",
+    "sha256": "7b26271544d6194b10a05d336bc22d8d8b6f884151bb913ea05679ebb920ca0e",
+    "operation": "byte-identical copy of previously reported scratch comparison"
+  },
+  "physical_owner_acceptance": false
+}

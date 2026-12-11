@@ -1,0 +1,1769 @@
+{
+  "schema_version": 1,
+  "mission": "ES-EXPEDITION-CONVERGENCE-004",
+  "selected_visual_commit": "5bfd274c4b246b636493f83805b0adccfd10a3c1",
+  "selected_visual_tree": "b5435d71d769793507e77a0de493beb6ae2f362e",
+  "scope": "Canonical authored architecture, auxiliary maps, source provenance and manifests. Platform-generated texture import remaps are covered separately by the staging ledger.",
+  "preservation": "Every listed file exactly matches the selected donor Git blob. No resampling or artwork replacement.",
+  "structural_plates": 20,
+  "radiance_backgrounds": 5,
+  "environments": [
+    {
+      "id": "es:ossuary_conduit",
+      "title": "The Ossuary Conduit",
+      "manifest": "content/architecture/ossuary_conduit/environment.json",
+      "projection": "side",
+      "layers": [
+        {
+          "id": "astral",
+          "source_kind": "AI radiance background",
+          "albedo": "content/architecture/shared/ossuary_conduit_vista.png",
+          "maps": {},
+          "depth_m": 22.0,
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "alpha_mode": "opaque"
+        },
+        {
+          "id": "remote",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/ossuary_conduit/remote.png",
+          "maps": {
+            "normal": "content/architecture/ossuary_conduit/remote_normal.png",
+            "depth": "content/architecture/ossuary_conduit/remote_depth.exr",
+            "emissive": "content/architecture/ossuary_conduit/remote_emissive.png",
+            "roughness": "content/architecture/ossuary_conduit/remote_roughness.png"
+          },
+          "depth_m": 10.0,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "architecture",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/ossuary_conduit/architecture.png",
+          "maps": {
+            "normal": "content/architecture/ossuary_conduit/architecture_normal.png",
+            "depth": "content/architecture/ossuary_conduit/architecture_depth.exr",
+            "emissive": "content/architecture/ossuary_conduit/architecture_emissive.png",
+            "roughness": "content/architecture/ossuary_conduit/architecture_roughness.png"
+          },
+          "depth_m": 4.5,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "infrastructure",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/ossuary_conduit/infrastructure.png",
+          "maps": {
+            "normal": "content/architecture/ossuary_conduit/infrastructure_normal.png",
+            "depth": "content/architecture/ossuary_conduit/infrastructure_depth.exr",
+            "emissive": "content/architecture/ossuary_conduit/infrastructure_emissive.png",
+            "roughness": "content/architecture/ossuary_conduit/infrastructure_roughness.png"
+          },
+          "depth_m": 0.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "foreground",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/ossuary_conduit/foreground.png",
+          "maps": {
+            "normal": "content/architecture/ossuary_conduit/foreground_normal.png",
+            "depth": "content/architecture/ossuary_conduit/foreground_depth.exr",
+            "emissive": "content/architecture/ossuary_conduit/foreground_emissive.png",
+            "roughness": "content/architecture/ossuary_conduit/foreground_roughness.png"
+          },
+          "depth_m": -2.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        }
+      ]
+    },
+    {
+      "id": "es:salvage_hangar",
+      "title": "The Weight of Lost Suns",
+      "manifest": "content/architecture/salvage_hangar/environment.json",
+      "projection": "side",
+      "layers": [
+        {
+          "id": "astral",
+          "source_kind": "AI radiance background",
+          "albedo": "content/architecture/shared/salvage_hangar_vista.png",
+          "maps": {},
+          "depth_m": 22.0,
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "alpha_mode": "opaque"
+        },
+        {
+          "id": "remote",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/salvage_hangar/remote.png",
+          "maps": {
+            "normal": "content/architecture/salvage_hangar/remote_normal.png",
+            "depth": "content/architecture/salvage_hangar/remote_depth.exr",
+            "emissive": "content/architecture/salvage_hangar/remote_emissive.png",
+            "roughness": "content/architecture/salvage_hangar/remote_roughness.png"
+          },
+          "depth_m": 10.0,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "architecture",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/salvage_hangar/architecture.png",
+          "maps": {
+            "normal": "content/architecture/salvage_hangar/architecture_normal.png",
+            "depth": "content/architecture/salvage_hangar/architecture_depth.exr",
+            "emissive": "content/architecture/salvage_hangar/architecture_emissive.png",
+            "roughness": "content/architecture/salvage_hangar/architecture_roughness.png"
+          },
+          "depth_m": 4.5,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "infrastructure",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/salvage_hangar/infrastructure.png",
+          "maps": {
+            "normal": "content/architecture/salvage_hangar/infrastructure_normal.png",
+            "depth": "content/architecture/salvage_hangar/infrastructure_depth.exr",
+            "emissive": "content/architecture/salvage_hangar/infrastructure_emissive.png",
+            "roughness": "content/architecture/salvage_hangar/infrastructure_roughness.png"
+          },
+          "depth_m": 0.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "foreground",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/salvage_hangar/foreground.png",
+          "maps": {
+            "normal": "content/architecture/salvage_hangar/foreground_normal.png",
+            "depth": "content/architecture/salvage_hangar/foreground_depth.exr",
+            "emissive": "content/architecture/salvage_hangar/foreground_emissive.png",
+            "roughness": "content/architecture/salvage_hangar/foreground_roughness.png"
+          },
+          "depth_m": -2.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        }
+      ]
+    },
+    {
+      "id": "es:pressure_habitat",
+      "title": "A House Without Breath",
+      "manifest": "content/architecture/pressure_habitat/environment.json",
+      "projection": "side",
+      "layers": [
+        {
+          "id": "astral",
+          "source_kind": "AI radiance background",
+          "albedo": "content/architecture/shared/pressure_habitat_vista.png",
+          "maps": {},
+          "depth_m": 22.0,
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "alpha_mode": "opaque"
+        },
+        {
+          "id": "remote",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/pressure_habitat/remote.png",
+          "maps": {
+            "normal": "content/architecture/pressure_habitat/remote_normal.png",
+            "depth": "content/architecture/pressure_habitat/remote_depth.exr",
+            "emissive": "content/architecture/pressure_habitat/remote_emissive.png",
+            "roughness": "content/architecture/pressure_habitat/remote_roughness.png"
+          },
+          "depth_m": 10.0,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "architecture",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/pressure_habitat/architecture.png",
+          "maps": {
+            "normal": "content/architecture/pressure_habitat/architecture_normal.png",
+            "depth": "content/architecture/pressure_habitat/architecture_depth.exr",
+            "emissive": "content/architecture/pressure_habitat/architecture_emissive.png",
+            "roughness": "content/architecture/pressure_habitat/architecture_roughness.png"
+          },
+          "depth_m": 4.5,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "infrastructure",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/pressure_habitat/infrastructure.png",
+          "maps": {
+            "normal": "content/architecture/pressure_habitat/infrastructure_normal.png",
+            "depth": "content/architecture/pressure_habitat/infrastructure_depth.exr",
+            "emissive": "content/architecture/pressure_habitat/infrastructure_emissive.png",
+            "roughness": "content/architecture/pressure_habitat/infrastructure_roughness.png"
+          },
+          "depth_m": 0.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "foreground",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/pressure_habitat/foreground.png",
+          "maps": {
+            "normal": "content/architecture/pressure_habitat/foreground_normal.png",
+            "depth": "content/architecture/pressure_habitat/foreground_depth.exr",
+            "emissive": "content/architecture/pressure_habitat/foreground_emissive.png",
+            "roughness": "content/architecture/pressure_habitat/foreground_roughness.png"
+          },
+          "depth_m": -2.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        }
+      ]
+    },
+    {
+      "id": "es:biomechanical_vault",
+      "title": "The Unwritten Organ",
+      "manifest": "content/architecture/biomechanical_vault/environment.json",
+      "projection": "oblique",
+      "layers": [
+        {
+          "id": "astral",
+          "source_kind": "AI radiance background",
+          "albedo": "content/architecture/shared/biomechanical_vault_vista.png",
+          "maps": {},
+          "depth_m": 22.0,
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "alpha_mode": "opaque"
+        },
+        {
+          "id": "remote",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/biomechanical_vault/remote.png",
+          "maps": {
+            "normal": "content/architecture/biomechanical_vault/remote_normal.png",
+            "depth": "content/architecture/biomechanical_vault/remote_depth.exr",
+            "emissive": "content/architecture/biomechanical_vault/remote_emissive.png",
+            "roughness": "content/architecture/biomechanical_vault/remote_roughness.png"
+          },
+          "depth_m": 10.0,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "architecture",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/biomechanical_vault/architecture.png",
+          "maps": {
+            "normal": "content/architecture/biomechanical_vault/architecture_normal.png",
+            "depth": "content/architecture/biomechanical_vault/architecture_depth.exr",
+            "emissive": "content/architecture/biomechanical_vault/architecture_emissive.png",
+            "roughness": "content/architecture/biomechanical_vault/architecture_roughness.png"
+          },
+          "depth_m": 4.5,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "infrastructure",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/biomechanical_vault/infrastructure.png",
+          "maps": {
+            "normal": "content/architecture/biomechanical_vault/infrastructure_normal.png",
+            "depth": "content/architecture/biomechanical_vault/infrastructure_depth.exr",
+            "emissive": "content/architecture/biomechanical_vault/infrastructure_emissive.png",
+            "roughness": "content/architecture/biomechanical_vault/infrastructure_roughness.png"
+          },
+          "depth_m": 0.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "foreground",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/biomechanical_vault/foreground.png",
+          "maps": {
+            "normal": "content/architecture/biomechanical_vault/foreground_normal.png",
+            "depth": "content/architecture/biomechanical_vault/foreground_depth.exr",
+            "emissive": "content/architecture/biomechanical_vault/foreground_emissive.png",
+            "roughness": "content/architecture/biomechanical_vault/foreground_roughness.png"
+          },
+          "depth_m": -2.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        }
+      ]
+    },
+    {
+      "id": "es:orbital_approach",
+      "title": "The Broken Meridian",
+      "manifest": "content/architecture/orbital_approach/environment.json",
+      "projection": "perspective",
+      "layers": [
+        {
+          "id": "astral",
+          "source_kind": "AI radiance background",
+          "albedo": "content/architecture/shared/orbital_vista.png",
+          "maps": {},
+          "depth_m": 22.0,
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "alpha_mode": "opaque"
+        },
+        {
+          "id": "remote",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/orbital_approach/remote.png",
+          "maps": {
+            "normal": "content/architecture/orbital_approach/remote_normal.png",
+            "depth": "content/architecture/orbital_approach/remote_depth.exr",
+            "emissive": "content/architecture/orbital_approach/remote_emissive.png",
+            "roughness": "content/architecture/orbital_approach/remote_roughness.png"
+          },
+          "depth_m": 10.0,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "architecture",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/orbital_approach/architecture.png",
+          "maps": {
+            "normal": "content/architecture/orbital_approach/architecture_normal.png",
+            "depth": "content/architecture/orbital_approach/architecture_depth.exr",
+            "emissive": "content/architecture/orbital_approach/architecture_emissive.png",
+            "roughness": "content/architecture/orbital_approach/architecture_roughness.png"
+          },
+          "depth_m": 4.5,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "infrastructure",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/orbital_approach/infrastructure.png",
+          "maps": {
+            "normal": "content/architecture/orbital_approach/infrastructure_normal.png",
+            "depth": "content/architecture/orbital_approach/infrastructure_depth.exr",
+            "emissive": "content/architecture/orbital_approach/infrastructure_emissive.png",
+            "roughness": "content/architecture/orbital_approach/infrastructure_roughness.png"
+          },
+          "depth_m": 0.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        },
+        {
+          "id": "foreground",
+          "source_kind": "transparent Blender structural plate",
+          "albedo": "content/architecture/orbital_approach/foreground.png",
+          "maps": {
+            "normal": "content/architecture/orbital_approach/foreground_normal.png",
+            "depth": "content/architecture/orbital_approach/foreground_depth.exr",
+            "emissive": "content/architecture/orbital_approach/foreground_emissive.png",
+            "roughness": "content/architecture/orbital_approach/foreground_roughness.png"
+          },
+          "depth_m": -2.8,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "alpha_mode": "cutout"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "content/architecture/README.md": {
+      "bytes": 10990,
+      "sha256": "15d7bedc689b27618a4dcadb0f8147f57e35e769a2ea6c939d7d42f6e1b080cd",
+      "selected_git_blob": "84ee8d0779a0813ba694711350b53f7c30521655"
+    },
+    "content/architecture/biomechanical_vault/architecture.png": {
+      "bytes": 1233919,
+      "sha256": "e6fb4fda5071d745f7ea07dd8d1be15db597a67e1dd148ed136e21ecb8d3b85d",
+      "selected_git_blob": "88e14e5951a08f98b25ae6c94aef9382560f7110",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/biomechanical_vault/architecture_depth.exr": {
+      "bytes": 461836,
+      "sha256": "d725e61107e9d49acba9eae6ef894be076f8e4f96390f31bf0c5998aeb0dad85",
+      "selected_git_blob": "f66633cbbd7d679f1f8bea0dcdbca5256a99d75d"
+    },
+    "content/architecture/biomechanical_vault/architecture_depth.png": {
+      "bytes": 334504,
+      "sha256": "07254bf86a265c2205aa17c92847d3aea1aed303919838a59483e9f95d332955",
+      "selected_git_blob": "f6801fbad8dab72935021a2f224ba145d45cee8c",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/architecture_emissive.png": {
+      "bytes": 769381,
+      "sha256": "4ac5878d3db45af4a82ad138f906b8c31a2d204b2746c9c91c885a77ecbef33d",
+      "selected_git_blob": "215363bbeebbf31176ceb9751a79a19c66832e7b",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/biomechanical_vault/architecture_normal.png": {
+      "bytes": 1216504,
+      "sha256": "59d4e52dace1610f468cc4ef12659f0ef578bfd05b750d8179ad89b2019b7ec1",
+      "selected_git_blob": "c2e47e659093837e5f1ab94db3b33808ae5fc244",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/architecture_roughness.png": {
+      "bytes": 292682,
+      "sha256": "4236293e8a37e250de552f7f0b5dbba9fcd2786ca98ec535b260210b2687c11e",
+      "selected_git_blob": "45a12b71f30b7e5f04da8eb65bb0b3b6e54f64b7",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/asset_index.json": {
+      "bytes": 4272,
+      "sha256": "e132198bb9c729f552582413751302c4708ad477d2cfe51f7f3f31bce9b1079b",
+      "selected_git_blob": "19777f34f84bab0c079c0dcedcf78e9ffbf181a6"
+    },
+    "content/architecture/biomechanical_vault/environment.json": {
+      "bytes": 20178,
+      "sha256": "aa566b1f5897befc345942a5053fa1046d3e6045bab904ec157d2a3bb1f49d36",
+      "selected_git_blob": "9f36f7cf518d914dea2840856147d445c87a712e"
+    },
+    "content/architecture/biomechanical_vault/foreground.png": {
+      "bytes": 913454,
+      "sha256": "a4a85e50ece65fff011aa3af6cc2b790ea23c1d7c4a7cb444d03f9ab9475d2f7",
+      "selected_git_blob": "66865e4a90691682a81c012a929d838d385ed547",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/biomechanical_vault/foreground_depth.exr": {
+      "bytes": 141788,
+      "sha256": "e86906f027bf67bfa13d179a1ab9fc2a3088b160bf1fbdda94f5fd10c4cf783a",
+      "selected_git_blob": "d6ef1c1deccb326ed27a26437ef20c0213f9f331"
+    },
+    "content/architecture/biomechanical_vault/foreground_depth.png": {
+      "bytes": 132266,
+      "sha256": "3fdf238b62ad47b8327837bfa31ecc517adc9c9d30cac0087bb04065386380d1",
+      "selected_git_blob": "d8f03cde0c960d664567b8c751d22ad14bc34c93",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/foreground_emissive.png": {
+      "bytes": 769381,
+      "sha256": "3e7fcfb6e161d07ded86a94be5e3e7de97f66b62388bd0966be0b6e40b106f75",
+      "selected_git_blob": "7cc136a1111f4b859d9d6893380e42c2dafb537e",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/biomechanical_vault/foreground_normal.png": {
+      "bytes": 882274,
+      "sha256": "11fd1d1ce10b82902f38d877b94f354d71bb579300783322b5dc8b09324af189",
+      "selected_git_blob": "1a470cdca6c00866ba6b9dfd4a7e5b78c6d006cc",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/foreground_roughness.png": {
+      "bytes": 122798,
+      "sha256": "484c06f34eae5e0d3ffe32903e832b97093ddf69d0dd4486e0ea1faa30a45d0c",
+      "selected_git_blob": "9710697cb5643f1f84136ff663c0841381600e01",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/infrastructure.png": {
+      "bytes": 1056663,
+      "sha256": "22b0a418c66416e43f073240f94046c0df791d8fcb4fec5e4e513536ff759706",
+      "selected_git_blob": "b4eb18fe3e1bac0db6fe9825e9af9ab767f79be9",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/biomechanical_vault/infrastructure_depth.exr": {
+      "bytes": 198126,
+      "sha256": "fe4607ae0c9a6e0dc23abbb877daf493b5c1e3d52d43024abdebde7acb9fa178",
+      "selected_git_blob": "a71027819c2c9d64fee05c7abadcf7d056cc9ba4"
+    },
+    "content/architecture/biomechanical_vault/infrastructure_depth.png": {
+      "bytes": 218594,
+      "sha256": "3f8fd91b24cbeed2ccd84633e41a086405138e176e2f83f5698e074571aa312e",
+      "selected_git_blob": "b4ee69f0ea984c048b46f7cdbb2dfab830579748",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/infrastructure_emissive.png": {
+      "bytes": 769831,
+      "sha256": "2b1c4fd73f13a6c2363fe52e6bba5d3c75bcf40fcb698a66fdfec405e87c7208",
+      "selected_git_blob": "a67471a95a0874ea8711f45af95f93ea651cbe92",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/biomechanical_vault/infrastructure_normal.png": {
+      "bytes": 969627,
+      "sha256": "99835f476b14e39febc48a4d9beafdb5f343616e62862baac9d17e18fc27be73",
+      "selected_git_blob": "f489998f8feb20ee6b8041b4db7b1c07a0699840",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/infrastructure_roughness.png": {
+      "bytes": 196774,
+      "sha256": "7cca865d415ee27a212a08dbb9855462de6f0e924c48cb0756532d66642de0f0",
+      "selected_git_blob": "fdca67d13b174b7040238789016f9e71651d7034",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/proxies.json": {
+      "bytes": 412,
+      "sha256": "3b14dd7213f4db26dda1d4b9a68942353f335295a4f2292915a0ea371740c6eb",
+      "selected_git_blob": "1a9a5e6b5ecd189106ab9caa778607f195ba222d"
+    },
+    "content/architecture/biomechanical_vault/remote.png": {
+      "bytes": 1130456,
+      "sha256": "14bfe1716bb38ec797997077cccf8eb3edab8426e58e617f51ee718b602603b8",
+      "selected_git_blob": "b1102a96aec50903eada0e942bab955730a0bd8f",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/biomechanical_vault/remote_depth.exr": {
+      "bytes": 267095,
+      "sha256": "d9d2661e0a9c0b00460aa783d685107fe5cc0142a5b26390a151003613d92827",
+      "selected_git_blob": "29e68af3ee4c822c7e43349d9203cf5f835a116b"
+    },
+    "content/architecture/biomechanical_vault/remote_depth.png": {
+      "bytes": 208455,
+      "sha256": "f5cb9be7276f56b44bd84e6a390e80ee6d0b08586f5ca5dc14ac25a87c6e224b",
+      "selected_git_blob": "4558bbaba73ebac34559398462bc974ab0da2679",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/remote_emissive.png": {
+      "bytes": 769381,
+      "sha256": "4c2185f0b76e2352d49aa2883983181ef9d9eb231affa066ed3c29d97e6d8a90",
+      "selected_git_blob": "957624c6d8b46d18c8a0d4347ce2c4b8c23ad8ae",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/biomechanical_vault/remote_normal.png": {
+      "bytes": 1151516,
+      "sha256": "2e088ec4d93f041d21a66dbd236f4e65dea04ad75b64b8bef41efcf5caede211",
+      "selected_git_blob": "c77d121ffb6fe18edcf9f69f743840e78be13c7d",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/biomechanical_vault/remote_roughness.png": {
+      "bytes": 235976,
+      "sha256": "0d1c3c30a07455200388ef628fe91b98fad377580811c3cc679a3c804da091f1",
+      "selected_git_blob": "0e3545de66cc11c722a5fc97da1faa5f64a42cc4",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/catalogue.json": {
+      "bytes": 2463,
+      "sha256": "a69fe002cafeb15a42b1604cc0c86067cbf3f5fa963bd8a735e6acec53ce2d69",
+      "selected_git_blob": "cea52f52506741cbdd4f216dc8ae998938f8b659"
+    },
+    "content/architecture/donor_fossil_exchange/README.md": {
+      "bytes": 4371,
+      "sha256": "8651cc93f98d3935a105f7fc109230e71a391d4039900cdcbf5d4899e49876bb",
+      "selected_git_blob": "b305ee91a7a626ce024007717234ab05551961cb"
+    },
+    "content/architecture/donor_fossil_exchange/asset_index.json": {
+      "bytes": 1485,
+      "sha256": "91d1141139a9fb038a49f594daa50788a27630f846c234616a477b238298ffc0",
+      "selected_git_blob": "b8829a89f018b8d7efa1c6ebb887067f654aea96"
+    },
+    "content/architecture/donor_fossil_exchange/breached.json": {
+      "bytes": 5274,
+      "sha256": "41b795ce9028e9fb3f25e177a50ac44a935fa1ba09d1a0b823959465a58bd086",
+      "selected_git_blob": "492a7018d91363152db084f637a6db20375eb2dd"
+    },
+    "content/architecture/donor_fossil_exchange/bridge_breached.png": {
+      "bytes": 987015,
+      "sha256": "504e320942eb277bea687c573cee98b387ab658e676835b06a7bcc4323d9492e",
+      "selected_git_blob": "a6df858a4ae26adbd8e40587a83631c72bbbe37d",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/donor_fossil_exchange/bridge_intact.png": {
+      "bytes": 947765,
+      "sha256": "809e6f7e00690e4f4df651dcdbba84f63c4614387b53add57a885e2d892ea0a8",
+      "selected_git_blob": "f969c223931dfb18c39828a5f037e88322b484f0",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/donor_fossil_exchange/clean_backing.png": {
+      "bytes": 2543834,
+      "sha256": "9917fbf2319f756d7b21b243db09eb8a2834ab6f80dbb3775f85eb70fa29fb8f",
+      "selected_git_blob": "7a40857a35f618e15418d4742dcf81dd5c4bce5b",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/donor_fossil_exchange/intact.json": {
+      "bytes": 5268,
+      "sha256": "4ceac05538ab951946b57254e2b05698fc981627f31fb05769daecb9dfcf9593",
+      "selected_git_blob": "1564e7ffe4b4628032750f92fab26041b36f2622"
+    },
+    "content/architecture/donor_fossil_exchange/provenance.json": {
+      "bytes": 7384,
+      "sha256": "d7513229ddf5fdd6b815934557a62572de2443a820bb7c0b089b38203dbfae1f",
+      "selected_git_blob": "4e0d28fd1db60cbdc6fed87f3c168c73611787da"
+    },
+    "content/architecture/orbital_approach/architecture.png": {
+      "bytes": 1063418,
+      "sha256": "47f5c8c55a77bf223c0d933d7d88b9372df96fc4c1b3d32cd8a0131664653d08",
+      "selected_git_blob": "7f2df849f095876709aeadf564ae5fc4a58f6a68",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/orbital_approach/architecture_depth.exr": {
+      "bytes": 200757,
+      "sha256": "d020d15bdfc73c8a1255939fd01f3f56c86ba78ab189b715789e37eb5d27774e",
+      "selected_git_blob": "97bf555b330d86c62b7385f3b8b400b7f0a02985"
+    },
+    "content/architecture/orbital_approach/architecture_depth.png": {
+      "bytes": 226764,
+      "sha256": "8fb49399d12bd0ee1289725b66cfb201b0529b313f9cddf1c60612d91507bfdb",
+      "selected_git_blob": "a39e26128312c055be66335cfa20c43d3272ed15",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/architecture_emissive.png": {
+      "bytes": 769381,
+      "sha256": "aa0883e4df0b12f8d3c41affa3f89fa2348b2982347d60fc71d5aca2e429e53d",
+      "selected_git_blob": "131f65fa43216e8cb7ce0624fd92cc623cc73891",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/orbital_approach/architecture_normal.png": {
+      "bytes": 1042758,
+      "sha256": "b9e5ebfe9d10c41847b27a058692d74bba5b76200f16c67d3f80bacb3b98a939",
+      "selected_git_blob": "235b6d74fc3ecf57334dfa5d01bfbd9ad876dcbf",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/architecture_roughness.png": {
+      "bytes": 228694,
+      "sha256": "9f909ebc48b65f2d25cb2d8764d4a09a3929ecfc5a4237b7e2455e8e0e87648b",
+      "selected_git_blob": "2dc68c8ea01ba7057d7ff844461850356e75a626",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/asset_index.json": {
+      "bytes": 4259,
+      "sha256": "ee72cb6177505fd9c403c344143ab8ec13bc693102f4ce2f52abf209a627119b",
+      "selected_git_blob": "3f287b81325d3d9791b69472d4acff98e3129f92"
+    },
+    "content/architecture/orbital_approach/environment.json": {
+      "bytes": 18563,
+      "sha256": "5dd548ee857c70986ea2f28e387b5271318eac71b7672454d103d6b6d101ddf0",
+      "selected_git_blob": "36e399ba7471ce7d24b888a236dbab2e013efc66"
+    },
+    "content/architecture/orbital_approach/foreground.png": {
+      "bytes": 702940,
+      "sha256": "cd6b9b9c31a637c9dbf1f1f800065142585c00f6817929f348684b6b63f0f771",
+      "selected_git_blob": "89e952d89dc4f4a41e23a30e7a9a0d9402e51619",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/orbital_approach/foreground_depth.exr": {
+      "bytes": 50659,
+      "sha256": "2a02ef3ddf4c39d91549c86bf694f3f16aa0f652bd335b32a1cc8a88df0bc29c",
+      "selected_git_blob": "466dadda5417b186fb320684eaa830b3343665b4"
+    },
+    "content/architecture/orbital_approach/foreground_depth.png": {
+      "bytes": 89327,
+      "sha256": "469ecc4cdc1dbecaaa8992e39093e1cbaa6210aa365acef7ba2de63a677cd8b9",
+      "selected_git_blob": "5f03761f3c86f15ab1f3e640d94dca876647c2fb",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/foreground_emissive.png": {
+      "bytes": 769381,
+      "sha256": "5f35ef6ed5c0c8a9e491ee1b44aac787363b312277e791365d5be37cedad3d42",
+      "selected_git_blob": "d4ac501ee1b77df1d6eaa5affb771703fceace75",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/orbital_approach/foreground_normal.png": {
+      "bytes": 745531,
+      "sha256": "01fd32005a62db41909c8a3686da3871046b2a49d4d32cf07e2f7574527cc184",
+      "selected_git_blob": "ad0c9fb3fa723d781bf44d5f79336c42f030ac60",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/foreground_roughness.png": {
+      "bytes": 54010,
+      "sha256": "88a1d3d02fc2695fac0fbc53c6d6cdc24c79059506cee4d4d4cf9c1cc58025dd",
+      "selected_git_blob": "b9f56662b5afe42a220d12a396bf9b44e0a6a270",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/infrastructure.png": {
+      "bytes": 805720,
+      "sha256": "7db0bb34516877b50a2cd9da3dfd02b0d2816deb6b786504c1d201f462bbf568",
+      "selected_git_blob": "904a71c83a6e34a04b8ed12ffdb2a2a451d06451",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/orbital_approach/infrastructure_depth.exr": {
+      "bytes": 87633,
+      "sha256": "86b5edfcc27f9a6d0b5bde286293caad183ae8ce2362378ecbf3a220f3823305",
+      "selected_git_blob": "28e155fc7aa86f19862c455bbff118fad86671b1"
+    },
+    "content/architecture/orbital_approach/infrastructure_depth.png": {
+      "bytes": 121161,
+      "sha256": "88cd6967f5f14422f60ced52cf95ca4fc0cda63247a5abc01c74850750697e3f",
+      "selected_git_blob": "4bc8dc273305aa4ed45c67b50ce848b249abab20",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/infrastructure_emissive.png": {
+      "bytes": 770348,
+      "sha256": "29c6383e9bbba0fb6b02c1328f1743c515c2c5e876efe11fa3d3ed4d09d2e51d",
+      "selected_git_blob": "2dd7f32dacc27b920d7dc94f3e46df8cedbc7d40",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/orbital_approach/infrastructure_normal.png": {
+      "bytes": 847217,
+      "sha256": "2bdd3a1ae74aff57595e44431b15a94c04c13f375c3729994dc1814f880558f2",
+      "selected_git_blob": "e9543200f6170e2db978dc2c5dee52664ed6e0be",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/infrastructure_roughness.png": {
+      "bytes": 115589,
+      "sha256": "c8935b4a84750f6676025a858b0193808dd25c3e51ccbdd43d5d82ceff89e154",
+      "selected_git_blob": "515bbef17213b3c3517b9b46d076e36800fb386e",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/proxies.json": {
+      "bytes": 412,
+      "sha256": "3b14dd7213f4db26dda1d4b9a68942353f335295a4f2292915a0ea371740c6eb",
+      "selected_git_blob": "1a9a5e6b5ecd189106ab9caa778607f195ba222d"
+    },
+    "content/architecture/orbital_approach/remote.png": {
+      "bytes": 710963,
+      "sha256": "acd1641bb0a1d6b963c467ddaaef8b5b015af82ae3b6cd9046ae2f89fbef5f9b",
+      "selected_git_blob": "0443ecc40a359b428522c2c68036f6a1d33065ae",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/orbital_approach/remote_depth.exr": {
+      "bytes": 51202,
+      "sha256": "513bef39708280a2404e8c7d5e91380e510d25e02071bed8d000f4063e8096b5",
+      "selected_git_blob": "e241f3f2812d712d28377e64da6d0d5ddd2728ae"
+    },
+    "content/architecture/orbital_approach/remote_depth.png": {
+      "bytes": 92048,
+      "sha256": "154c78a05e05f6a66ea413dd2f9f12f063096032bb41bbf1ce2ce4a2e16aea33",
+      "selected_git_blob": "11cebe1682b314a764f53bece2396755d2cf559a",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/remote_emissive.png": {
+      "bytes": 769381,
+      "sha256": "4c86c195832af779da334e69bedbd66a875e470ca368edcd0a8b973bb6aacbc3",
+      "selected_git_blob": "70cbc4483c22ac4e1ce79ce9a050f8660fc43f40",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/orbital_approach/remote_normal.png": {
+      "bytes": 762874,
+      "sha256": "a13f87492d96a5e8e63a4d6be2c3682ae5cc5e5b247f1c0a605136004b2c2b26",
+      "selected_git_blob": "1d5dd1ae3cf8229e9fd8d8efc307e4f2f9c65f02",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/orbital_approach/remote_roughness.png": {
+      "bytes": 68361,
+      "sha256": "2a581a3bb6b4ef74fd33b86a5a0605999fc12ed56f87d9d3f69c12d1ccf20ae8",
+      "selected_git_blob": "e3994f047e485c2675df5da334fda92cda662dc8",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/architecture.png": {
+      "bytes": 1550046,
+      "sha256": "a749ed268072da0c930b8e3217661d17a5f43a1b57f909cdd329021a041513e0",
+      "selected_git_blob": "7de0293a66683859c37368c52f7f8b3c0129b299",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/ossuary_conduit/architecture_depth.exr": {
+      "bytes": 298743,
+      "sha256": "4b313ca955ffecc97100d8f657e97b3a7822dd90c41a83b54b5cfbe98e8bc797",
+      "selected_git_blob": "a0bb0a3dd939a79619e18a6ebd2ff1892eacdf8f"
+    },
+    "content/architecture/ossuary_conduit/architecture_depth.png": {
+      "bytes": 262407,
+      "sha256": "795a36caee35515b22816a3e14858958686aed4d53da01ba301dfb1315a14484",
+      "selected_git_blob": "f5f05eda072c197f6f29fd3d40c060515fa11c9e",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/architecture_emissive.png": {
+      "bytes": 769381,
+      "sha256": "fbd3c9f08ec1c686f11d3fdb5e37d38224f4d61b70ab32ec4bc7830a956255b9",
+      "selected_git_blob": "680fb7b728c98b294a4a0645169596e2d0d6f968",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/ossuary_conduit/architecture_normal.png": {
+      "bytes": 1401641,
+      "sha256": "6d0ad5a252b34b08416dc5818fdc1f8bdd02f4f0b280eec3e946d66ba5c0ff93",
+      "selected_git_blob": "bc65ae87a5f2067a2f93e5f05d2ef405e728462f",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/architecture_roughness.png": {
+      "bytes": 455133,
+      "sha256": "96c123eec8c661e09354bba9563ea9d4db1fb229f072e14c46105102f32437d7",
+      "selected_git_blob": "499706e0b457b0e0f7e2cdc421a03a2435df043f",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/asset_index.json": {
+      "bytes": 4267,
+      "sha256": "4dd9d14d58dc218d53431809d382f66c327b261092403249da69ebdd3f1ab745",
+      "selected_git_blob": "e789f713bee4a4e78582ae8fb4fa012e6ce9469a"
+    },
+    "content/architecture/ossuary_conduit/environment.json": {
+      "bytes": 17263,
+      "sha256": "39f9481004474c92a7752f105babc532499749c7546c02482d7f4444cbc8e56b",
+      "selected_git_blob": "1e5b57c1cfb39e656db3ef011de3b994ee0ced93"
+    },
+    "content/architecture/ossuary_conduit/foreground.png": {
+      "bytes": 1073246,
+      "sha256": "4bb2c77278cf105df65c41286b7f8ba773b367ab81bd6ab1eb03ab61adb92ffd",
+      "selected_git_blob": "a5a32b1aa420ff2d70dec16c10f81afec0a1a394",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/ossuary_conduit/foreground_depth.exr": {
+      "bytes": 102993,
+      "sha256": "9cf763c00a0c96974cfd534abfbb450c161f2b453288e87e0fa3bb11fd29e2b6",
+      "selected_git_blob": "b6327dc0af7d16b8c2e5e58eab8db488a5cc95d5"
+    },
+    "content/architecture/ossuary_conduit/foreground_depth.png": {
+      "bytes": 126795,
+      "sha256": "44f92addf67c4eea607d3898f55a5c4dee32d4cc8dea2807e55dcc6fd21ec7f4",
+      "selected_git_blob": "e202696260c86c82fe981561500d1592225c0bb3",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/foreground_emissive.png": {
+      "bytes": 769381,
+      "sha256": "81a9b5ef088b85504b40c8d9fd83d3ebb57aaaaa7ad3a5e6af95f54b6de6a22a",
+      "selected_git_blob": "66775ce2bb0a255330703f1b5e45df8e85bd196c",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/ossuary_conduit/foreground_normal.png": {
+      "bytes": 950479,
+      "sha256": "4b419b1facb4f49b682c5201faf36c2ffc5715d12f181f8f8012fa79990da44f",
+      "selected_git_blob": "321c07bdbcc7637d486407a89c1cc10c7952f9c3",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/foreground_roughness.png": {
+      "bytes": 184128,
+      "sha256": "2dc26139a6f6a59ebdc536cd361b6563661f58d9f9c7b886fc9adfc8a5e82842",
+      "selected_git_blob": "cce9f2707c91779f8de35efc889f4341de196034",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/infrastructure.png": {
+      "bytes": 984190,
+      "sha256": "3049cb461f8e0f704becc5a64b890a84aef0a65544408daf713d1187c5c84966",
+      "selected_git_blob": "9ccba53fd077a548da10d6308990485b1e2650be",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/ossuary_conduit/infrastructure_depth.exr": {
+      "bytes": 91283,
+      "sha256": "7cfd208847ea00361ad98c8d5a9c4cee1f36d1535369ec9e46942d459a0835da",
+      "selected_git_blob": "fa9d7639aaaa1d1badaf723fa4b65c33ff5a4dbb"
+    },
+    "content/architecture/ossuary_conduit/infrastructure_depth.png": {
+      "bytes": 118146,
+      "sha256": "1c73e6592d361ef48470870332f2a0a46c6b89b3a078fe052a886266a4224871",
+      "selected_git_blob": "ef965b5da688e8611b42d36718494c48546dfa38",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/infrastructure_emissive.png": {
+      "bytes": 783095,
+      "sha256": "5cebb0497ef1a26601659f35fea7d799c5e219963d32054a836da3dcb3312ed4",
+      "selected_git_blob": "d43a55253d9687e68843d843eefdd8b7f7cd5884",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/ossuary_conduit/infrastructure_normal.png": {
+      "bytes": 955356,
+      "sha256": "7be22c3e5fcc7649849605cf4771ae70cf1cb5f6c20425a439dee3df3183c640",
+      "selected_git_blob": "6981464fe5a8d48c97d68bda33ffe192b33ef871",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/infrastructure_roughness.png": {
+      "bytes": 151290,
+      "sha256": "9540f052a89471703b095fd038c6f869fbc19c5f0e18314e0180137c063e10fa",
+      "selected_git_blob": "714ea211efa68ce0b234228f00274f1c0fbc60e9",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/proxies.json": {
+      "bytes": 412,
+      "sha256": "3b14dd7213f4db26dda1d4b9a68942353f335295a4f2292915a0ea371740c6eb",
+      "selected_git_blob": "1a9a5e6b5ecd189106ab9caa778607f195ba222d"
+    },
+    "content/architecture/ossuary_conduit/remote.png": {
+      "bytes": 1586896,
+      "sha256": "f622648f48ff7ed80b2dca51fef8393177d7ea68cb3da6ccffc87987e1c8123d",
+      "selected_git_blob": "18e9e103a7d1619f0a4ca048c08430e325f0c96e",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/ossuary_conduit/remote_depth.exr": {
+      "bytes": 113074,
+      "sha256": "78072da9b710fbc1d6f0f15f29126e7c5df1953cb33190b5c8cfc7a1aa923991",
+      "selected_git_blob": "97d3bdb512c050f20af07e2c2ed4c3b45eb01d43"
+    },
+    "content/architecture/ossuary_conduit/remote_depth.png": {
+      "bytes": 137118,
+      "sha256": "2ce6130f9e44aea2bb96adec262cf32286d9d6a8d21b7e3a8cb1c94c2d684541",
+      "selected_git_blob": "23b91f57a43ba0d38d36a35726e1f6e1416ebaaf",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/remote_emissive.png": {
+      "bytes": 771134,
+      "sha256": "4fa514db9aa1c04a77ca7b7e3e97989c05c241190549a155ba959d576efa858c",
+      "selected_git_blob": "e147a61546dddf0b741df3d1d83bb3291fd9d509",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/ossuary_conduit/remote_normal.png": {
+      "bytes": 1357609,
+      "sha256": "337cd70bcbc584687c17a69d2539707ab1d0b2a602dec8f5b6ad7ee68533f8d1",
+      "selected_git_blob": "4cceb9c63867a87667ca552842440b08874e9e6a",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/ossuary_conduit/remote_roughness.png": {
+      "bytes": 477266,
+      "sha256": "9bb5067269a631f48722cdc09b46dd82c62b3fc49fabd36fdff1f9f30f34c228",
+      "selected_git_blob": "b1de499bd9c135960be52fa298503ebe6d96cdf6",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/architecture.png": {
+      "bytes": 1279868,
+      "sha256": "b15664921984440cfed4c9d25cf73f6f19a3df3e1f531843514733fde64ee760",
+      "selected_git_blob": "e052981f5d0e600e18fb8ee20e4848d053a14463",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/pressure_habitat/architecture_depth.exr": {
+      "bytes": 263113,
+      "sha256": "a3f82e0063eb0c29910a04536450214bf865a29f1a146d418cad0cc72a6841c4",
+      "selected_git_blob": "940438c11a1e71e6c835a394f70381e438c48ca5"
+    },
+    "content/architecture/pressure_habitat/architecture_depth.png": {
+      "bytes": 237382,
+      "sha256": "20834fc832aa2724ffc8ca65789b24e6fd42710a6ff028dba366da34baea4b8d",
+      "selected_git_blob": "fb594c2a95be09bf6a38556547b2bc898ed934b2",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/architecture_emissive.png": {
+      "bytes": 769381,
+      "sha256": "0f0fbbcb638543fbc1f92cbee806a80dab8ae1963146a41eafe094e2f5c9f9eb",
+      "selected_git_blob": "258173a2dba0e560a43520a3bba909e2b379f9cd",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/pressure_habitat/architecture_normal.png": {
+      "bytes": 1164819,
+      "sha256": "fa085ef340346f5d30258e202a0654aa83e4681bd9779d4b2918fafcf85b50ee",
+      "selected_git_blob": "2f656216fd0697a467e3c5058c9de55e092fe432",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/architecture_roughness.png": {
+      "bytes": 284553,
+      "sha256": "42ae31d6be2a3bd508060f7913bec88ea7929c22d9a1b819a2e2fda0fe2a867c",
+      "selected_git_blob": "18299999cd1fbc777dd5c2dfc11633a3dc60a5f7",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/asset_index.json": {
+      "bytes": 4263,
+      "sha256": "107548184f139dd90d9b73a517e4ddf499bed2f1dc8e89521855fe944e20ebe3",
+      "selected_git_blob": "2123093c4d6bb73daa07d001ccf34c952c5e968a"
+    },
+    "content/architecture/pressure_habitat/environment.json": {
+      "bytes": 19792,
+      "sha256": "82906a05688e7872a02ef4bf91ad6102955d1e2ce0a080c4a06d8ee5141ea5b5",
+      "selected_git_blob": "cdcd12946cd65daa6ee4501504c049e404c9c397"
+    },
+    "content/architecture/pressure_habitat/foreground.png": {
+      "bytes": 885657,
+      "sha256": "4e2560c817e5a4e2d94dff1c98c45bc152b2656dfe70e9ade5d6f78b4e99d2bf",
+      "selected_git_blob": "346a54388a1d87b5d9c5e9e2517c378393b2692e",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/pressure_habitat/foreground_depth.exr": {
+      "bytes": 98022,
+      "sha256": "1d4719fe5d4eec229bfe46c8afcb7c512590c285598cbfb4a398d2c129ceb64d",
+      "selected_git_blob": "dff24e61eb7835ea135131adba50e9b84f7d8f3c"
+    },
+    "content/architecture/pressure_habitat/foreground_depth.png": {
+      "bytes": 112414,
+      "sha256": "681e75af362ae359d7b49962cc0466389017ca40499dea46bc82dc831bc0baa8",
+      "selected_git_blob": "0a9d8043886325a6f6186bb01a0f99d2c1d8175c",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/foreground_emissive.png": {
+      "bytes": 769381,
+      "sha256": "9393df8d04705ae41848f643625bba6c7a9c4c840c4f3bed8466151b17c7f013",
+      "selected_git_blob": "499022d33f2e6208845778415d99a836d50cc240",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/pressure_habitat/foreground_normal.png": {
+      "bytes": 824767,
+      "sha256": "25fb9190f9140ea6f02fd1d36eafccd02b5e0613290d83266d515403f63a9c68",
+      "selected_git_blob": "f7468d038ce679d825c43ca4fa9ba9ac2d5bdbb1",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/foreground_roughness.png": {
+      "bytes": 103986,
+      "sha256": "9d334839ebe44408c5db4c6fa6060f0d4130a0ce96aae9bd82693fcdc83add06",
+      "selected_git_blob": "e5e4eb1c3ced261a1ed1aea0f7e41b22163666d9",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/infrastructure.png": {
+      "bytes": 786913,
+      "sha256": "6f01ba50f1bc1b7e9424ffb0a82b6eb19d17524c3c5c22351cff28bcaadb7eae",
+      "selected_git_blob": "f5222b9c14e594b9ddb435a252fd0e59d91c38c6",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/pressure_habitat/infrastructure_depth.exr": {
+      "bytes": 59984,
+      "sha256": "e19f1c52782029a6e6799b934adefd6ec31a2e4b5a76be7ca3919e0a5f561d28",
+      "selected_git_blob": "6676857c75a57ac3fa5b68606d93977674008267"
+    },
+    "content/architecture/pressure_habitat/infrastructure_depth.png": {
+      "bytes": 93665,
+      "sha256": "440194e198b51e4158dec3494beccf6b28af564912ceed00954a4a6c8c4244af",
+      "selected_git_blob": "765fcc99f196f95e5b207fb3d7ea7b9ff02b8c89",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/infrastructure_emissive.png": {
+      "bytes": 770724,
+      "sha256": "678d782866aa83f49b9a70c4f890e92dfec610fd27dd85228c14f7382c7988e3",
+      "selected_git_blob": "a5fa8180426a49e800b693fead4d07e7750a27c7",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/pressure_habitat/infrastructure_normal.png": {
+      "bytes": 834241,
+      "sha256": "1cd7bd33ec498109cdcc8dca089b4230699c7138db5f98f443e9a15d24d0c801",
+      "selected_git_blob": "d4aa65ee06c2599b03da6e8843bffef20b97190f",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/infrastructure_roughness.png": {
+      "bytes": 99685,
+      "sha256": "858398a49da16c50709e26c520baa078e7b03846abded6cb382c6d64dcf44ee6",
+      "selected_git_blob": "0b86fa74f3620d3d5b45f4ccaf9dd95e237a8d79",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/proxies.json": {
+      "bytes": 412,
+      "sha256": "3b14dd7213f4db26dda1d4b9a68942353f335295a4f2292915a0ea371740c6eb",
+      "selected_git_blob": "1a9a5e6b5ecd189106ab9caa778607f195ba222d"
+    },
+    "content/architecture/pressure_habitat/remote.png": {
+      "bytes": 1031084,
+      "sha256": "192b2432c185e9e579ec8624115d74c6fae983ffbcb6c205f1eb00db1a4b59d4",
+      "selected_git_blob": "11304724883aa6b4e53e894f0fe41371eccda4b4",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/pressure_habitat/remote_depth.exr": {
+      "bytes": 200730,
+      "sha256": "6a8b97cac8eb1570db78ec4e8ce203cfcdd1cc14ba14714896f7baa7eb423535",
+      "selected_git_blob": "4fbc00c1b06317e6fa0f1f561f9dfa8a2b972140"
+    },
+    "content/architecture/pressure_habitat/remote_depth.png": {
+      "bytes": 185468,
+      "sha256": "8264d0c169d9a95a8d965de03f17f1242230da13cc11d6e250a5f6fec9ba1bfa",
+      "selected_git_blob": "fd5934290b5edf2feb0497dbfb953d6c0f0e20a0",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/remote_emissive.png": {
+      "bytes": 769381,
+      "sha256": "353994c7009ab3b6fb52c077b4a65fde1fc43962c1d9501ba45640a6f7d2c7f1",
+      "selected_git_blob": "7b4da160d78fa71a9a9824d898a366c80578cb95",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/pressure_habitat/remote_normal.png": {
+      "bytes": 985616,
+      "sha256": "259fe86df56e3e3e308b184b751fdd8476004da930d587f4f7124a38ae74c064",
+      "selected_git_blob": "7c1a8f048f7db84ae1c047f7a1cf2fcf40d2ed4b",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/pressure_habitat/remote_roughness.png": {
+      "bytes": 198424,
+      "sha256": "90dba18fd48859eb4b17705af42a423f915e5755cf246c61acad42a30e53abcd",
+      "selected_git_blob": "7d184e117beaf94158638b107661cc8cbc82d6b7",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/architecture.png": {
+      "bytes": 1231196,
+      "sha256": "04d2fc088d9dd673e24b5a770354a07707cb2434d651532f11e5efeaecf3cd4a",
+      "selected_git_blob": "f5a1c53166043cb78cd99ac167af15e4a360d365",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/salvage_hangar/architecture_depth.exr": {
+      "bytes": 44558,
+      "sha256": "2baa9b33ff8c5307779c15659e9814669c3380074629a8b92315fbece3289363",
+      "selected_git_blob": "aa3dc5ee73b4100c97724c2434cd103b41614e02"
+    },
+    "content/architecture/salvage_hangar/architecture_depth.png": {
+      "bytes": 73396,
+      "sha256": "3e0aff44a723de9701b95b5afae97e220ce5ae06d02b9f96ab6e37b1b9f25a99",
+      "selected_git_blob": "cc1b864eb88dab37007561ae9f0f3aa4c99498b4",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/architecture_emissive.png": {
+      "bytes": 770574,
+      "sha256": "123d7fd5c48157b97ee40c7116306dabaf38700fd1e1dce124da718cba674e53",
+      "selected_git_blob": "9652854f89da3ae707efbb1ca13b6e21414e66b7",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/salvage_hangar/architecture_normal.png": {
+      "bytes": 1079563,
+      "sha256": "3f83494ae1d444a2451d5f29ed073f5b099c165f1acfd2a3b1039a652917fcb5",
+      "selected_git_blob": "93c7addea95fd49c12f868f06b742ad2795ff700",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/architecture_roughness.png": {
+      "bytes": 243270,
+      "sha256": "dee8763afe3e9d5533953d4e808a62d0e5a285f9191198dc62d60ebc9494e232",
+      "selected_git_blob": "8a95761cc4d1571a595358074a185f0d6e25b9f2",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/asset_index.json": {
+      "bytes": 4262,
+      "sha256": "54766e4a3e178b99ea921bd094cc7d1d8bc7b1749d75ff28bbdf1ff3b670f641",
+      "selected_git_blob": "9acf31e5000c61484965d22f89faa809f6b33a44"
+    },
+    "content/architecture/salvage_hangar/environment.json": {
+      "bytes": 17175,
+      "sha256": "2fe8ed3f69d8e2330cd192695773c23185865f615cc3e87199c1d6eeed7b27c1",
+      "selected_git_blob": "6ce174b193d455664350205d6848f9ea6ab6fbc5"
+    },
+    "content/architecture/salvage_hangar/foreground.png": {
+      "bytes": 1184963,
+      "sha256": "6d61ee161701864fbfb4b0ca61ad422010dd8e664f0c66c2391adc6e1a1366e1",
+      "selected_git_blob": "52d0f7f5b41676ad5f6b89bfa64f8f75c3092bae",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/salvage_hangar/foreground_depth.exr": {
+      "bytes": 74248,
+      "sha256": "3403209a7324ca6f490699c6b905d9dc201329228a41534af04594acd489aa42",
+      "selected_git_blob": "c49f27ad348b70d668c9492b63ed796a252883ee"
+    },
+    "content/architecture/salvage_hangar/foreground_depth.png": {
+      "bytes": 94846,
+      "sha256": "fb645900f73a8fc98b6ef50c3f054805b4045efbed67e88083d302337b80ccc5",
+      "selected_git_blob": "cdea3cff1c02ae5ea3059c6fee50af3b7a4bfbad",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/foreground_emissive.png": {
+      "bytes": 769381,
+      "sha256": "32042d8d7932c7775b4a82b9dba55303e15f78568b000b9c8b2c795d1b1bb087",
+      "selected_git_blob": "4565494622021d16aa64e4d80cf3889a9aaf04e9",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/salvage_hangar/foreground_normal.png": {
+      "bytes": 1057181,
+      "sha256": "4391390046948cc00a06e0e37b51b2bcea8194fbb12c03e13bbae95f60af3795",
+      "selected_git_blob": "03c9039a1379f760b87cbec6edd8059824c589ea",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/foreground_roughness.png": {
+      "bytes": 243441,
+      "sha256": "4db9af331bd89a30b6cd8f99659775794e13007299e2d784974ee9387481c086",
+      "selected_git_blob": "15388109835c9ffdb50b84bdbad8fe7a8096679f",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/infrastructure.png": {
+      "bytes": 929156,
+      "sha256": "56cfad2a0239b57cfdb0c0baaa729f3c0592913c6390ac3b6b5781b59210b3e3",
+      "selected_git_blob": "ad899e8f44621a02393c97966ef9c1eecab893ad",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/salvage_hangar/infrastructure_depth.exr": {
+      "bytes": 63828,
+      "sha256": "e4ce559565ef80ed4c7cbf689b4dd1593de60b5281b180b0063702f3f1fede18",
+      "selected_git_blob": "9a27ba69b89cae21ee79e3de2569c6446b1f0e2b"
+    },
+    "content/architecture/salvage_hangar/infrastructure_depth.png": {
+      "bytes": 95013,
+      "sha256": "4e468d0f0346ac6f1af4d6a3b2472955590b9763ceaeaf117e7d3fa37d3e14d7",
+      "selected_git_blob": "f96ff43603c2b71ff614a95044be4d34c59dea36",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/infrastructure_emissive.png": {
+      "bytes": 785363,
+      "sha256": "e41fe4a4b9bc839cbde9682101c4f30f22fd5d0b2e4520405c447d5b8735f111",
+      "selected_git_blob": "51f849cc89285874265f9691b2d1e345f6fb48a1",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/salvage_hangar/infrastructure_normal.png": {
+      "bytes": 898967,
+      "sha256": "f3a8d3e0a2d7562bc050a69a5bb3da26763a63e3464e14dcd0ad6e29f8dd1786",
+      "selected_git_blob": "43ae1adb0ddb1c3fdbfebd6223f137eda46966b4",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/infrastructure_roughness.png": {
+      "bytes": 132618,
+      "sha256": "47f65239e05d615e1f0e2fc9bd08915c18432e6fec108b12ef7785832a09fb9d",
+      "selected_git_blob": "6f7c61e7e7712c3a4e4d9f3db9350eed29ea9ab6",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/proxies.json": {
+      "bytes": 412,
+      "sha256": "3b14dd7213f4db26dda1d4b9a68942353f335295a4f2292915a0ea371740c6eb",
+      "selected_git_blob": "1a9a5e6b5ecd189106ab9caa778607f195ba222d"
+    },
+    "content/architecture/salvage_hangar/remote.png": {
+      "bytes": 1280339,
+      "sha256": "a10085fe1b31c89451ec41f1d7ddb9c8ce230b887e378d9e75fe201caa4fd6ae",
+      "selected_git_blob": "cd789a3dd8a8e697d3c35ab15a630da181c0cb80",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/salvage_hangar/remote_depth.exr": {
+      "bytes": 197028,
+      "sha256": "571a3dcf3d80f2a76fbf2008d73a253b2813461db293f578874ffb7e0887241f",
+      "selected_git_blob": "d2f1ed064decab265b9315f5ee07b73209284529"
+    },
+    "content/architecture/salvage_hangar/remote_depth.png": {
+      "bytes": 225219,
+      "sha256": "10a7e1e0f27e7085428490ba25459d4c4a8ba3adcc621d000a6bf105edbeaf2f",
+      "selected_git_blob": "182dc976420b54ba37947ffe08a0e017040ccda9",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/remote_emissive.png": {
+      "bytes": 769381,
+      "sha256": "5a39a33118f8d10d9c9cac5236d9b09f3ac6297a9e45b53e180ddfe091d44fe7",
+      "selected_git_blob": "42dd2960e384774d034f4a02e7510729faff937e",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 6
+    },
+    "content/architecture/salvage_hangar/remote_normal.png": {
+      "bytes": 1188278,
+      "sha256": "4b8332bce1a28be23fbca810413b28a12b4f68a11d8da9eb4ba71c248959e4b7",
+      "selected_git_blob": "f9784b5bf5f281ec1c5f453f1bd43e3ef438e654",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/salvage_hangar/remote_roughness.png": {
+      "bytes": 332312,
+      "sha256": "dc7f6d5a93f63c22c7fdf268a0361085e6d3ff3396dcfa0c80b591f0b5165d4f",
+      "selected_git_blob": "bc9ef6abf258af33e8c541a03494a7ab2c54d33e",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/shared/biomechanical_vault_vista.png": {
+      "bytes": 2490528,
+      "sha256": "706b30e3daa74926b818a5e2f670c5ac46824b8bca28ab892633eb2452792623",
+      "selected_git_blob": "83835ac639755702a4d7d3d1e67844cb986a23d2",
+      "dimensions_px": [
+        1672,
+        941
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/shared/biomechanical_vault_vista.provenance.json": {
+      "bytes": 2311,
+      "sha256": "8196a4438e4b10eb9f584e0bde0801114b2bfd36fadb39d5e65b4b25648fd1a4",
+      "selected_git_blob": "783b401251e53413a2d1df04e344d3a402925f22"
+    },
+    "content/architecture/shared/orbital_vista.png": {
+      "bytes": 2248414,
+      "sha256": "fa98dff76fcf2f4433bd47fb1b007e6c036478034e80c0e576e34028640e136c",
+      "selected_git_blob": "a2a713b294ef7c045aaf56e0ff15aa85090e2f02",
+      "dimensions_px": [
+        1672,
+        941
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/shared/orbital_vista.provenance.json": {
+      "bytes": 1680,
+      "sha256": "10a35b057bbe300bc52025e352cca5effa97f3ecbd16b1ed9ae299b078c55641",
+      "selected_git_blob": "e483aeec690aa8aaf171d195feecd16f50434730"
+    },
+    "content/architecture/shared/ossuary_conduit_vista.png": {
+      "bytes": 2256015,
+      "sha256": "eea7105e9c604fb6bf3849ce334b4f0838690d6a44770416654d03cad3f7c48c",
+      "selected_git_blob": "9887ac324ab16aea0db00926cf1f7c326452e1fe",
+      "dimensions_px": [
+        1672,
+        941
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/shared/ossuary_conduit_vista.provenance.json": {
+      "bytes": 2202,
+      "sha256": "b5e30eee77ce5ae6dcc8b5a08067afb1619cdd23bbb2915a3ac85ed9e975a9d1",
+      "selected_git_blob": "6b505bb70f266777e768d9e1b2887d011b3697a1"
+    },
+    "content/architecture/shared/pressure_habitat_vista.png": {
+      "bytes": 3059968,
+      "sha256": "bfa51ba2733c1aebfe010e1af780d75f1b52e7da6576acf9d5f8a07e45cc830a",
+      "selected_git_blob": "c3d23ead2be95878e84bf8d9adc287211453aa85",
+      "dimensions_px": [
+        1672,
+        941
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/shared/pressure_habitat_vista.provenance.json": {
+      "bytes": 2346,
+      "sha256": "d00b151c8298fc53a95739910445d87a49353b6eedca7a53e3f745e348146e0e",
+      "selected_git_blob": "dfe04edb0b8108b2f1495286238c933a0cf7a8f1"
+    },
+    "content/architecture/shared/salvage_hangar_vista.png": {
+      "bytes": 2274160,
+      "sha256": "c5076cc43b34ca2ade8b75da04299c72f36c6b850ad61c88c91ecf64e42be444",
+      "selected_git_blob": "795da4f6e3de12fd7ea4e25ca1a970813f73dc98",
+      "dimensions_px": [
+        1672,
+        941
+      ],
+      "png_colour_type": 2
+    },
+    "content/architecture/shared/salvage_hangar_vista.provenance.json": {
+      "bytes": 2305,
+      "sha256": "2e8263ca13b483f838b0192d82f6be3797b965b7390eedd252da5dc64704a0c4",
+      "selected_git_blob": "f730acb65117ac682b306bd4527e5d3b607d085c"
+    }
+  }
+}

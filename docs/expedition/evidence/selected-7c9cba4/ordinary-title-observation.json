@@ -1,0 +1,181 @@
+{
+  "status": "PASS",
+  "scope": "No-argument shipped launcher main-scene/title observation; no game instrumentation or synthetic input",
+  "source": {
+    "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+    "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+    "dirty": false,
+    "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+    "file_count": 1073
+  },
+  "archive_sha256": "be92b318dadaff0784e29d77850ab800b8ecb927e295880e54437ac0134d6271",
+  "native_worker_profile_files": {
+    "NATIVE-WORKER-PROFILE.json": {
+      "sha256": "70b22930a59ededd8e5d99e14d4801bc5f7f2bcc1803659c8f89e9930468da56",
+      "record": {
+        "configuration": {
+          "schema_version": 1,
+          "id": "rapier-workers-1",
+          "requested_threads": 1,
+          "default_threads": 2,
+          "experimental": true,
+          "setting_key": "physics/rapier/solver/num_threads",
+          "source": {
+            "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+            "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+            "dirty": false,
+            "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+            "file_count": 1073
+          },
+          "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+          "rapier_tag": "v0.36.1",
+          "rapier_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+          "generated_override_sha256": "b070fe1d45a421ef801d05b2604a6add4cf37588b1db1a7f8ab869430ae9bb2d",
+          "configuration_change": {
+            "setting_key": "physics/rapier/solver/num_threads",
+            "default_threads": 2,
+            "requested_threads": 1,
+            "only_setting_changed": true,
+            "installed_override_sha256": "2207b0cca85df85b5c93978ab6557569edc114d02260c3a36eb712ed3a8bb38c",
+            "configured_override_before_scene_sha256": "7e2ce213a6b74cbb99ceb9c0210fd5911c1729ab2f1e7fb5c63820fd3418924c"
+          },
+          "qualification_claim": "Not asserted by configuration; see exact-stage qualification results",
+          "hardware_acceptance": false
+        },
+        "actual_godot_observation": {
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 23,
+          "evidence_class": "actual_godot_configuration_observation",
+          "failures": [],
+          "hardware_acceptance": false,
+          "observed_threads": 1,
+          "physics_ticks_per_second": 60,
+          "profile_id": "rapier-workers-1",
+          "requested_threads": 1,
+          "source_commit": "7c9cba4a2b75b048848d0f8842d1db606421b303"
+        },
+        "qualification_status": "PASS",
+        "hardware_acceptance": false
+      }
+    },
+    "project/native-worker-profile.json": {
+      "sha256": "e1b943c1d56416f48388f0494bad7a922c7617685342bed68e9f6e3ec24b8fec",
+      "record": {
+        "schema_version": 1,
+        "id": "rapier-workers-1",
+        "requested_threads": 1,
+        "default_threads": 2,
+        "experimental": true,
+        "setting_key": "physics/rapier/solver/num_threads",
+        "source": {
+          "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+          "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+          "dirty": false,
+          "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+          "file_count": 1073
+        },
+        "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+        "rapier_tag": "v0.36.1",
+        "rapier_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+        "generated_override_sha256": "b070fe1d45a421ef801d05b2604a6add4cf37588b1db1a7f8ab869430ae9bb2d",
+        "configuration_change": {
+          "setting_key": "physics/rapier/solver/num_threads",
+          "default_threads": 2,
+          "requested_threads": 1,
+          "only_setting_changed": true,
+          "installed_override_sha256": "2207b0cca85df85b5c93978ab6557569edc114d02260c3a36eb712ed3a8bb38c",
+          "configured_override_before_scene_sha256": "7e2ce213a6b74cbb99ceb9c0210fd5911c1729ab2f1e7fb5c63820fd3418924c"
+        },
+        "qualification_claim": "Not asserted by configuration; see exact-stage qualification results",
+        "hardware_acceptance": false
+      }
+    }
+  },
+  "command": [
+    "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/Independent one-worker shipped launch/Fresh owner extraction with spaces/EntropyStation/000PLAY.sh"
+  ],
+  "unrelated_caller": "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/Unrelated title caller with spaces 83m3oj65",
+  "process_witness": {
+    "pid": 21,
+    "executable": "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/Independent one-worker shipped launch/Fresh owner extraction with spaces/EntropyStation/engine/Godot_v4.7.2-stable_linux.x86_64",
+    "working_directory": "/workspace/library-files/entropy-station-004-evaluation-tmp-795998/Independent one-worker shipped launch/Fresh owner extraction with spaces/EntropyStation/project",
+    "arguments": [
+      "./engine/Godot_v4.7.2-stable_linux.x86_64",
+      "--path",
+      "project",
+      "--rendering-method",
+      "forward_plus",
+      "--rendering-driver",
+      "vulkan",
+      "--resolution",
+      "1920x1080",
+      "res://scenes/expedition/anchorage.tscn",
+      "--"
+    ]
+  },
+  "observations": {
+    "launcher_called_directly_without_arguments": true,
+    "unrelated_caller": true,
+    "actual_bundled_engine_executed": true,
+    "actual_project_cwd": true,
+    "actual_main_scene_in_process_arguments": true,
+    "no_external_script_or_smoke_or_headless": true,
+    "ordinary_vulkan_forward_plus": true,
+    "ordinary_audio_driver_unoverridden": true,
+    "still_running_at_bounded_observation_end": true,
+    "original_screen_captures_available": true,
+    "all_manifest_bytes_unchanged": true
+  },
+  "errors": [],
+  "screen_capture_errors": [],
+  "screen_captures": [
+    {
+      "file": "actual-launcher-frame-00.png",
+      "width": 1920,
+      "height": 1080,
+      "sampled_colours": 227,
+      "sha256": "0b44a90dc098a0137887f81ed573cebcf9a54c4ad8dfd69bccd0f5a764558095",
+      "monotonic_s": 11752.798942713,
+      "source": "unmodified X11 root capture during shipped launcher execution"
+    },
+    {
+      "file": "actual-launcher-frame-01.png",
+      "width": 1920,
+      "height": 1080,
+      "sampled_colours": 227,
+      "sha256": "0b44a90dc098a0137887f81ed573cebcf9a54c4ad8dfd69bccd0f5a764558095",
+      "monotonic_s": 11753.665060543,
+      "source": "unmodified X11 root capture during shipped launcher execution"
+    },
+    {
+      "file": "actual-launcher-frame-02.png",
+      "width": 1920,
+      "height": 1080,
+      "sampled_colours": 227,
+      "sha256": "0b44a90dc098a0137887f81ed573cebcf9a54c4ad8dfd69bccd0f5a764558095",
+      "monotonic_s": 11754.547051611,
+      "source": "unmodified X11 root capture during shipped launcher execution"
+    }
+  ],
+  "seconds": 10.111132341000484,
+  "termination": {
+    "requested_by_observer": true,
+    "forced_kill": false,
+    "returncode": -15,
+    "natural_successful_exit_claimed": false
+  },
+  "visual_title_confirmation": "Original pixels retained for independent visual inspection",
+  "prelaunch_manifest": {
+    "files_checked": 2108,
+    "failures": []
+  },
+  "postlaunch_manifest": {
+    "files_checked": 2108,
+    "failures": []
+  },
+  "audio": "Ordinary engine audio driver with isolated PulseAudio null sink; audible quality not measured",
+  "hardware_acceptance": false,
+  "human_play_session": false,
+  "observer_sha256": "0bc4d55c1a1bfae7fa34d9b36d072cfa85d82bb53509876ee76863cbe046190e"
+}

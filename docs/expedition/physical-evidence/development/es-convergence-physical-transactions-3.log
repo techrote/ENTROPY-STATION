@@ -1,0 +1,37 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.36.1[39m[0m
+[92mPHYSICS ENGINE 3D: Rapier3D v0.36.1[39m[0m
+ERROR: paid physical attachment batch: { "ok": false, "transaction_id": "transaction:build", "receipts": [], &"reason": "placement_body_stage_refused" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/expedition/physical_transaction_test.gd:14)
+       [1] run (res://tests/expedition/physical_transaction_test.gd:59)
+       [2] ticks (res://tests/expedition/physical_transaction_test.gd:19)
+ERROR: real construction body exists
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/expedition/physical_transaction_test.gd:14)
+       [1] run (res://tests/expedition/physical_transaction_test.gd:60)
+       [2] ticks (res://tests/expedition/physical_transaction_test.gd:19)
+ERROR: construction has actual fixed mount joint
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/expedition/physical_transaction_test.gd:14)
+       [1] run (res://tests/expedition/physical_transaction_test.gd:61)
+       [2] ticks (res://tests/expedition/physical_transaction_test.gd:19)
+ERROR: construction removed carried material mass
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/expedition/physical_transaction_test.gd:14)
+       [1] run (res://tests/expedition/physical_transaction_test.gd:62)
+       [2] ticks (res://tests/expedition/physical_transaction_test.gd:19)
+ERROR: one constructed identity after restore
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/expedition/physical_transaction_test.gd:14)
+       [1] run (res://tests/expedition/physical_transaction_test.gd:68)
+       [2] ticks (res://tests/expedition/physical_transaction_test.gd:19)
+ES_EXPEDITION_PHYSICAL_TRANSACTION_RESULT {"backend_2d":"RapierPhysicsServer2D","backend_3d":"RapierPhysicsServer3D","checks":14,"evidence_class":"declared_initial_state_native_transaction_fixture","failures":["paid physical attachment batch: { \"ok\": false, \"transaction_id\": \"transaction:build\", \"receipts\": [], &\"reason\": \"placement_body_stage_refused\" }","real construction body exists","construction has actual fixed mount joint","construction removed carried material mass","one constructed identity after restore"]}

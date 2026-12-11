@@ -1,0 +1,31 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.36.1[39m[0m
+[92mPHYSICS ENGINE 3D: Rapier3D v0.36.1[39m[0m
+ERROR: seated physical state validates: { "ok": false, "reason": "unknown_saved_berth" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/expedition/physical_state_test.gd:10)
+       [1] run (res://tests/expedition/physical_state_test.gd:23)
+       [2] ticks (res://tests/expedition/physical_state_test.gd:14)
+ERROR: restore seated actor and spacecraft: { "ok": false, "reason": "unknown_saved_berth" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/expedition/physical_state_test.gd:10)
+       [1] run (res://tests/expedition/physical_state_test.gd:32)
+       [2] ticks (res://tests/expedition/physical_state_test.gd:14)
+ERROR: replaced old actor retired
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/expedition/physical_state_test.gd:10)
+       [1] run (res://tests/expedition/physical_state_test.gd:34)
+       [2] ticks (res://tests/expedition/physical_state_test.gd:14)
+ERROR: load generation fences previous commands
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/expedition/physical_state_test.gd:10)
+       [1] run (res://tests/expedition/physical_state_test.gd:35)
+       [2] ticks (res://tests/expedition/physical_state_test.gd:14)
+ES_EXPEDITION_PHYSICAL_STATE_RESULT {"backend_2d":"RapierPhysicsServer2D","backend_3d":"RapierPhysicsServer3D","checks":16,"failures":["seated physical state validates: { \"ok\": false, \"reason\": \"unknown_saved_berth\" }","restore seated actor and spacecraft: { \"ok\": false, \"reason\": \"unknown_saved_berth\" }","replaced old actor retired","load generation fences previous commands"],"hardware_acceptance":false,"tick":26}

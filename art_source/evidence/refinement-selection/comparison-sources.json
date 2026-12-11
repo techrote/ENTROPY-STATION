@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "purpose": "Original full-HD rendered before/after art review; no image editing, resampling or auxiliary-map inference.",
+  "source_pixels_modified": false,
+  "images": [
+    {
+      "output": "habitat-before.png",
+      "source_path": "art_source/evidence/refinement-selection/before-pressure_habitat.png",
+      "git_blob": "95765fc3920425b93e6239e9a23fce0d6bc89c5f",
+      "rendered_source_commit": "6b306695b6d14f1b36398491d625c2edb09b3386",
+      "run_id": 48691930742,
+      "environment_id": "es:pressure_habitat",
+      "purpose": "Prior full-HD habitat: repeated hex grid and lamp pattern dominate the refuge vista."
+    },
+    {
+      "output": "habitat-selected.png",
+      "source_path": "art_source/evidence/refinement-48693282954/pressure_habitat/godot-comparison/03-pressure_habitat.png",
+      "git_blob": "4d3ba2bef6c0d68a5d4da8e715adf8e49deed742",
+      "rendered_source_commit": "aaed3eba361d833589998d0e393383569ee6abae",
+      "run_id": 48693282954,
+      "environment_id": "es:pressure_habitat",
+      "purpose": "Selected habitat refinement: broken pressure fragments and sparse service equipment preserve the refuge vista."
+    },
+    {
+      "output": "vault-before.png",
+      "source_path": "art_source/evidence/refinement-selection/before-biomechanical_vault.png",
+      "git_blob": "f93d2ae7b4feb3ca8abfeed2de29fb850dcb7411",
+      "rendered_source_commit": "6b306695b6d14f1b36398491d625c2edb09b3386",
+      "run_id": 48691930742,
+      "environment_id": "es:biomechanical_vault",
+      "purpose": "Prior full-HD vault: bright radial wheel and repeating lamps obscure the distant focal mechanism."
+    },
+    {
+      "output": "vault-selected.png",
+      "source_path": "art_source/evidence/refinement-48693282954/biomechanical_vault/godot-comparison/04-biomechanical_vault.png",
+      "git_blob": "fbd871eaf12cf0adb751c0ca90025a5abfbdac4e",
+      "rendered_source_commit": "971746791ba8124a138cccc84501075bbd2c91f9",
+      "run_id": 48693282954,
+      "environment_id": "es:biomechanical_vault",
+      "purpose": "Selected vault refinement: asymmetric dark cradle and localized service harnesses frame the cold distant aperture."
+    },
+    {
+      "output": "exterior-before.png",
+      "source_path": "art_source/evidence/approach-48698480829/approach-before/orbital-approach-before.png",
+      "git_blob": "ac7de58528a8a1db85a59e135bc323355060e7e6",
+      "rendered_source_commit": "88050f1a467768d04a7b7db55324e7ac41ff3630",
+      "run_id": 48698480829,
+      "environment_id": "es:orbital_approach",
+      "purpose": "Prior exterior: repeated tall docking posts restrict the orbital vista.",
+      "rendered_source_tree": "6ca58541a3a64dac399a3a5d05a1cebc4e3ded86",
+      "decoded_pixel_sha256": "7a699fb8e004f07ce3a9d070f70c2a1420de3310abfeec20a756008ad4e97918"
+    },
+    {
+      "output": "exterior-selected.png",
+      "source_path": "art_source/evidence/approach-48698480829/approach-after/orbital-approach-after.png",
+      "git_blob": "51d11ea1dd33d8021cce1ffd816e379aebe7d26d",
+      "rendered_source_commit": "3c4aeae8739bcacd217e95b7656ef9c612c17d50",
+      "rendered_source_tree": "53bd01c66b34a718adcf44a214c8304faeb7cf6a",
+      "run_id": 48698480829,
+      "environment_id": "es:orbital_approach",
+      "purpose": "Selected exterior: sparse fractured docking trusses, asymmetric couplings and restrained lamps preserve the open void.",
+      "decoded_pixel_sha256": "460d2d70da61d7bc631e4b0021b2974cca33bc830ff0664b320447d0f39f2605"
+    }
+  ],
+  "limitations": [
+    "All frames are actual Godot4.7.2 Forward+/Vulkan software readbacks, not hardware performance evidence.",
+    "The source camera/actor/light pose is matched. Habitat/Vault free-running particle phases are not locked; the Exterior before/after pair disables effects.",
+    "Source artwork and geometry intentionally differ between prior and selected views. These are artistic comparisons, not a numerical renderer-equivalence test.",
+    "Habitat/Vault captures precede a metadata-only machinery-anchor correction; their texture pixels, lights and camera are unchanged. Exterior comparison provenance is recorded per image."
+  ]
+}

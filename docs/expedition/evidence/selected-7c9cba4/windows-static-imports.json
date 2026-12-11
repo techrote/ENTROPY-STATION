@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "PASS_STATIC_IMPORT_REVIEW",
+  "archive_sha256": "8bb2b5d6545a2aae5ccd48409f42e9834a76432ef60a432cadf1ef517861e465",
+  "pe_import_inspection_sha256": "e9257fa57a277dbdf5a781e71c1fce4896798eac1b14708057767dc1424b791b",
+  "binary_count": 6,
+  "case_insensitive_unique_imports": 35,
+  "windows_desktop_system_dlls": [
+    "advapi32.dll",
+    "avrt.dll",
+    "bcrypt.dll",
+    "bcryptprimitives.dll",
+    "crypt32.dll",
+    "dbghelp.dll",
+    "dwmapi.dll",
+    "dwrite.dll",
+    "dxgi.dll",
+    "gdi32.dll",
+    "hid.dll",
+    "imm32.dll",
+    "iphlpapi.dll",
+    "kernel32.dll",
+    "msvcrt.dll",
+    "ntdll.dll",
+    "ole32.dll",
+    "oleaut32.dll",
+    "shcore.dll",
+    "shell32.dll",
+    "shlwapi.dll",
+    "uiautomationcore.dll",
+    "user32.dll",
+    "winmm.dll",
+    "ws2_32.dll",
+    "wsock32.dll"
+  ],
+  "windows_api_set_contracts": [
+    "api-ms-win-core-processthreads-l1-1-0.dll",
+    "api-ms-win-core-registry-l1-1-0.dll",
+    "api-ms-win-core-synch-l1-2-0.dll",
+    "api-ms-win-core-version-l1-1-0.dll",
+    "api-ms-win-core-version-l1-1-1.dll",
+    "api-ms-win-core-winrt-error-l1-1-1.dll",
+    "api-ms-win-core-winrt-l1-1-0.dll",
+    "api-ms-win-security-base-l1-1-0.dll",
+    "api-ms-win-security-lsalookup-l2-1-0.dll"
+  ],
+  "required_non_system_runtime_imports": [],
+  "vc_or_gcc_redistributable_imports": [],
+  "conclusion": "No undeclared non-system shared runtime was observed in the static imports of either Godot executable or any of the four selected Rapier DLLs. The msvcrt.dll import is the legacy Windows system CRT, not VCRUNTIME140.dll or MSVCP140.dll.",
+  "scope": "Static PE import tables only. This does not enumerate runtime LoadLibrary targets, exercise Vulkan on owner hardware, or claim that every Windows device implements every API set. The actual extracted Windows CI launcher evidence is recorded separately.",
+  "primary_sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/apiindex/api-set-loader-operation",
+      "support": "API-set import names resolve through the operating-system loader schema and are not standalone files that the game should bundle."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cpp/windows/determining-which-dlls-to-redistribute",
+      "support": "Distinguishes Visual C++ redistributable runtime libraries from operating-system DLLs; notes that runtime LoadLibrary dependencies can be absent from linker imports."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/sbscs/fixing-an-existing-application-using-a-private-assembly",
+      "support": "Identifies MSVCRT.DLL as a protected Windows system file."
+    }
+  ],
+  "native_execution_performed_by_inspector": false
+}

@@ -1,0 +1,131 @@
+{
+  "probe": "exact-foundry-oblique-normal-basis",
+  "blender_version": "4.3.2",
+  "recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+  "camera_position_m": [
+    7.5,
+    3.0,
+    32.0
+  ],
+  "camera_basis_columns": [
+    [
+      0.9736163020133972,
+      0.0,
+      -0.2281913161277771
+    ],
+    [
+      -0.020742284134030342,
+      0.9958601593971252,
+      -0.08850041031837463
+    ],
+    [
+      0.22724664211273193,
+      0.09089864790439606,
+      0.969585657119751
+    ]
+  ],
+  "normal_file": "calibration_normal_0001.png",
+  "expected": [
+    {
+      "world_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "camera_normal": [
+        0.9736163020133972,
+        -0.020742284134030342,
+        0.22724664211273193
+      ],
+      "encoded_linear_rgb": [
+        0.9868081510066986,
+        0.48962885793298483,
+        0.613623321056366
+      ],
+      "pixel_xy_top_left": [
+        16,
+        16
+      ]
+    },
+    {
+      "world_normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "camera_normal": [
+        0.0,
+        0.9958601593971252,
+        0.09089864790439606
+      ],
+      "encoded_linear_rgb": [
+        0.5,
+        0.9979300796985626,
+        0.545449323952198
+      ],
+      "pixel_xy_top_left": [
+        48,
+        16
+      ]
+    },
+    {
+      "world_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "camera_normal": [
+        -0.2281913161277771,
+        -0.08850041031837463,
+        0.969585657119751
+      ],
+      "encoded_linear_rgb": [
+        0.38590434193611145,
+        0.4557497948408127,
+        0.9847928285598755
+      ],
+      "pixel_xy_top_left": [
+        80,
+        16
+      ]
+    }
+  ],
+  "output_settings": [
+    {
+      "file": "calibration_",
+      "view_transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": -0.550000011920929,
+      "gamma": 1.0
+    },
+    {
+      "file": "calibration_normal_",
+      "view_transform": "Raw",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    {
+      "file": "calibration_depth_",
+      "view_transform": "Raw",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    {
+      "file": "calibration_emissive_",
+      "view_transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": -0.550000011920929,
+      "gamma": 1.0
+    },
+    {
+      "file": "calibration_roughness_",
+      "view_transform": "Raw",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    }
+  ],
+  "scope": "Authored world-normal conversion through the exact foundry compositor graph; no estimated geometry."
+}

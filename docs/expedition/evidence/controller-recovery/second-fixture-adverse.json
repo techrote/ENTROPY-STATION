@@ -1,0 +1,585 @@
+{
+  "status": "FAIL",
+  "result": {
+    "actual_ticks": 2479,
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 19,
+    "ci7_blocker_identity": "unknown; this fixture does not infer that identity",
+    "evidence_class": "declared_initial_state_real_physics_controller_regression",
+    "failures": [
+      "ordinary recovery clears the entire declared obstacle and returns to physical support"
+    ],
+    "fixture": {
+      "arrival_horizontal_m": 0.22,
+      "arrival_speed_m_s": 0.55,
+      "arrival_vertical_m": 0.32,
+      "attempt_budget": 1800,
+      "block_centre_m": [
+        5.42000007629395,
+        0.349999994039536,
+        0.0
+      ],
+      "block_size_m": [
+        0.0799999982118607,
+        0.699999988079071
+      ],
+      "goal_m": [
+        5.78999996185303,
+        1.10000002384186,
+        0.0
+      ],
+      "initial_m": [
+        5.0,
+        1.20000004768372,
+        0.0
+      ]
+    },
+    "hardware_acceptance": false,
+    "loaded_controller_sha256": "8bc114efc7dd40075742f8a3a7bf4c625de15001793a0ba78903727d975d44a7",
+    "loaded_test_sha256": "52daa98148cd84e4632164b6cad98dfe7026f2c038d4fabd2d60c2c8bfd718ef",
+    "suite": "habitat_near_goal_navigation",
+    "trials": [
+      {
+        "final_actor": {
+          "angular_velocity_rad_s": [
+            0.0,
+            0.0,
+            0.136151611804962
+          ],
+          "entity_id": "player:explorer",
+          "generation": 1,
+          "kind": "astronaut",
+          "linear_velocity_m_s": [
+            0.200341045856476,
+            -0.161411732435226,
+            0.0
+          ],
+          "mass_kg": 100.0,
+          "physics_domain": "2d",
+          "pose_m": {
+            "position_xyz": [
+              5.08371877670288,
+              0.894626557826996,
+              0.0
+            ],
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.0681640654802322,
+              0.997674107551575
+            ]
+          },
+          "schema_version": 1,
+          "sector_id": "physical:interior",
+          "state": {
+            "adapter": {
+              "boots_armed": false,
+              "damage": 0.0,
+              "equipment_ids": [
+                "suit:eva",
+                "suit:boots",
+                "suit:tether"
+              ],
+              "inventory_ids": [],
+              "profile_id": "salvager",
+              "propellant_ns": 42000.0,
+              "rotation_assist": true,
+              "schema_version": 1,
+              "translation_assist": true,
+              "vehicle_id": ""
+            },
+            "climbing": false,
+            "grip": {
+              "active": false
+            },
+            "grounded": true,
+            "magnetic": false,
+            "mode": "walk",
+            "physical_geometry": {
+              "com_local_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "height_m": 1.8,
+              "standing_height_m": 1.8,
+              "status": "standing_settled"
+            },
+            "physical_inertia_kg_m2": [
+              0.0,
+              0.0,
+              30.4133338928223
+            ],
+            "pose_frame": "sector_local_canonical",
+            "simulation_host": "identity",
+            "tether": {
+              "active": false,
+              "anchor_id": "",
+              "broken": false,
+              "rest_length_m": 5.0,
+              "spool_work_j": 0.0,
+              "tension_n": 0.0
+            }
+          }
+        },
+        "initial_actor": {
+          "angular_velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "entity_id": "player:explorer",
+          "generation": 1,
+          "kind": "astronaut",
+          "linear_velocity_m_s": [
+            0.0,
+            -0.163500025868416,
+            0.0
+          ],
+          "mass_kg": 100.0,
+          "physics_domain": "2d",
+          "pose_m": {
+            "position_xyz": [
+              5.0,
+              0.899938464164734,
+              0.0
+            ],
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "schema_version": 1,
+          "sector_id": "physical:interior",
+          "state": {
+            "adapter": {
+              "boots_armed": false,
+              "damage": 0.0,
+              "equipment_ids": [
+                "suit:eva",
+                "suit:boots",
+                "suit:tether"
+              ],
+              "inventory_ids": [],
+              "profile_id": "salvager",
+              "propellant_ns": 42000.0,
+              "rotation_assist": true,
+              "schema_version": 1,
+              "translation_assist": true,
+              "vehicle_id": ""
+            },
+            "climbing": false,
+            "grip": {
+              "active": false
+            },
+            "grounded": true,
+            "magnetic": false,
+            "mode": "walk",
+            "physical_geometry": {
+              "com_local_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "height_m": 1.8,
+              "standing_height_m": 1.8,
+              "status": "standing_settled"
+            },
+            "physical_inertia_kg_m2": [
+              0.0,
+              0.0,
+              30.4133338928223
+            ],
+            "pose_frame": "sector_local_canonical",
+            "simulation_host": "identity",
+            "tether": {
+              "active": false,
+              "anchor_id": "",
+              "broken": false,
+              "rest_length_m": 5.0,
+              "spool_work_j": 0.0,
+              "tension_n": 0.0
+            }
+          }
+        },
+        "legacy_gate": true,
+        "navigation_failure": {
+          "last_plan": "{ \"acceleration_m_s2\": (12.0, -9.81, 0.0), \"angular_accel_rad_s2\": (0.0, 0.0, 8.190269), \"jump_delta_m_s\": (0.0, 0.0, 0.0), \"support_accel_m_s2\": (12.0, 0.0, 0.0), \"propulsion_accel_m_s2\": (0.0, 0.0, 0.0), \"mode\": \"walk\", \"jumped\": false }",
+          "location": {
+            "aboard": false,
+            "authoritative": true,
+            "base_mass_kg": 100.0,
+            "entity_id": "player:explorer",
+            "generation": 1,
+            "grip_active": false,
+            "grounded": true,
+            "inventory_mass_kg": 0.0,
+            "is_interior": true,
+            "magnetic": false,
+            "mass_kg": 100.0,
+            "mode": "walk",
+            "physical_sector_id": "physical:interior",
+            "physics_domain": "2d",
+            "position_m": [
+              5.08371877670288,
+              0.894626557826996,
+              0.0
+            ],
+            "room_index": 0,
+            "schema_version": 1,
+            "sector_id": "anchorage:dock",
+            "sector_origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tether_active": false,
+            "tick": 1946,
+            "vehicle_id": "",
+            "world_position_m": [
+              5.08371877670288,
+              0.894626557826996,
+              0.0
+            ]
+          },
+          "mode": "walk",
+          "position_m": [
+            5.08371877670288,
+            0.894626557826996,
+            0.0
+          ],
+          "propellant_ns": 42000.0,
+          "stage": "legacy recovery gate",
+          "target_m": [
+            5.78999996185303,
+            1.10000002384186,
+            0.0
+          ],
+          "velocity_px": "(12.82183, 10.33035)"
+        },
+        "observations": {
+          "accepted_native_jump_plans": [],
+          "first_ray_blocker": {
+            "entity_id": "fixture:near_goal_block",
+            "hit_m": [
+              5.38000011444092,
+              0.349938452243805,
+              0.0
+            ],
+            "sample": {
+              "grounded": true,
+              "horizontal_error_m": 0.789999961853027,
+              "mode": "walk",
+              "position_m": [
+                5.0,
+                0.899938464164734,
+                0.0
+              ],
+              "speed_m_s": 0.163500025868416,
+              "tick": 77
+            }
+          },
+          "last_sample": {
+            "grounded": true,
+            "horizontal_error_m": 0.706281185150146,
+            "mode": "walk",
+            "position_m": [
+              5.08371877670288,
+              0.894626557826996,
+              0.0
+            ],
+            "speed_m_s": 0.257274717092514,
+            "tick": 1946
+          },
+          "max_height_m": 0.899938464164734,
+          "max_horizontal_error_m": 0.789999961853027,
+          "min_horizontal_error_m": 0.705825805664062,
+          "observations": 1870
+        },
+        "reached_existing_arrival_predicate": false
+      },
+      {
+        "final_actor": {
+          "angular_velocity_rad_s": [
+            0.0,
+            0.0,
+            7.36698275431991e-05
+          ],
+          "entity_id": "player:explorer",
+          "generation": 1,
+          "kind": "astronaut",
+          "linear_velocity_m_s": [
+            -0.4961778819561,
+            -0.163499236106873,
+            0.0
+          ],
+          "mass_kg": 100.0,
+          "physics_domain": "2d",
+          "pose_m": {
+            "position_xyz": [
+              5.8586049079895,
+              0.899938106536865,
+              0.0
+            ],
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -6.14512509855558e-06,
+              1.0
+            ]
+          },
+          "schema_version": 1,
+          "sector_id": "physical:interior",
+          "state": {
+            "adapter": {
+              "boots_armed": false,
+              "damage": 0.0,
+              "equipment_ids": [
+                "suit:eva",
+                "suit:boots",
+                "suit:tether"
+              ],
+              "inventory_ids": [],
+              "profile_id": "salvager",
+              "propellant_ns": 40695.1870590627,
+              "rotation_assist": true,
+              "schema_version": 1,
+              "translation_assist": true,
+              "vehicle_id": ""
+            },
+            "climbing": false,
+            "grip": {
+              "active": false
+            },
+            "grounded": true,
+            "magnetic": false,
+            "mode": "walk",
+            "physical_geometry": {
+              "com_local_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "height_m": 1.8,
+              "standing_height_m": 1.8,
+              "status": "standing_settled"
+            },
+            "physical_inertia_kg_m2": [
+              0.0,
+              0.0,
+              30.4133338928223
+            ],
+            "pose_frame": "sector_local_canonical",
+            "simulation_host": "identity",
+            "tether": {
+              "active": false,
+              "anchor_id": "",
+              "broken": false,
+              "rest_length_m": 5.0,
+              "spool_work_j": 0.0,
+              "tension_n": 0.0
+            }
+          }
+        },
+        "initial_actor": {
+          "angular_velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "entity_id": "player:explorer",
+          "generation": 1,
+          "kind": "astronaut",
+          "linear_velocity_m_s": [
+            0.0,
+            -0.163500025868416,
+            0.0
+          ],
+          "mass_kg": 100.0,
+          "physics_domain": "2d",
+          "pose_m": {
+            "position_xyz": [
+              5.0,
+              0.899938464164734,
+              0.0
+            ],
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "schema_version": 1,
+          "sector_id": "physical:interior",
+          "state": {
+            "adapter": {
+              "boots_armed": false,
+              "damage": 0.0,
+              "equipment_ids": [
+                "suit:eva",
+                "suit:boots",
+                "suit:tether"
+              ],
+              "inventory_ids": [],
+              "profile_id": "salvager",
+              "propellant_ns": 42000.0,
+              "rotation_assist": true,
+              "schema_version": 1,
+              "translation_assist": true,
+              "vehicle_id": ""
+            },
+            "climbing": false,
+            "grip": {
+              "active": false
+            },
+            "grounded": true,
+            "magnetic": false,
+            "mode": "walk",
+            "physical_geometry": {
+              "com_local_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "height_m": 1.8,
+              "standing_height_m": 1.8,
+              "status": "standing_settled"
+            },
+            "physical_inertia_kg_m2": [
+              0.0,
+              0.0,
+              30.4133338928223
+            ],
+            "pose_frame": "sector_local_canonical",
+            "simulation_host": "identity",
+            "tether": {
+              "active": false,
+              "anchor_id": "",
+              "broken": false,
+              "rest_length_m": 5.0,
+              "spool_work_j": 0.0,
+              "tension_n": 0.0
+            }
+          }
+        },
+        "legacy_gate": false,
+        "navigation_failure": {},
+        "observations": {
+          "accepted_native_jump_plans": [
+            {
+              "grounded": false,
+              "horizontal_error_m": 0.789999961853027,
+              "mode": "airborne",
+              "position_m": [
+                5.0,
+                0.899938464164734,
+                0.0
+              ],
+              "speed_m_s": 4.04145193099976,
+              "tick": 2019
+            },
+            {
+              "grounded": false,
+              "horizontal_error_m": 0.695181846618652,
+              "mode": "airborne",
+              "position_m": [
+                5.09481811523438,
+                0.915282666683197,
+                0.0
+              ],
+              "speed_m_s": 4.03697443008423,
+              "tick": 2121
+            },
+            {
+              "grounded": false,
+              "horizontal_error_m": 0.692007541656494,
+              "mode": "airborne",
+              "position_m": [
+                5.09799242019653,
+                0.907007336616516,
+                0.0
+              ],
+              "speed_m_s": 4.0375862121582,
+              "tick": 2215
+            },
+            {
+              "grounded": false,
+              "horizontal_error_m": 0.799368858337402,
+              "mode": "airborne",
+              "position_m": [
+                4.99063110351562,
+                0.838071525096893,
+                0.0
+              ],
+              "speed_m_s": 4.10556125640869,
+              "tick": 2305
+            },
+            {
+              "grounded": false,
+              "horizontal_error_m": 0.228629589080811,
+              "mode": "airborne",
+              "position_m": [
+                6.01862955093384,
+                0.858419299125671,
+                0.0
+              ],
+              "speed_m_s": 4.11849737167358,
+              "tick": 2358
+            }
+          ],
+          "first_ray_blocker": {
+            "entity_id": "fixture:near_goal_block",
+            "hit_m": [
+              5.38000011444092,
+              0.349938452243805,
+              0.0
+            ],
+            "sample": {
+              "grounded": true,
+              "horizontal_error_m": 0.789999961853027,
+              "mode": "walk",
+              "position_m": [
+                5.0,
+                0.899938464164734,
+                0.0
+              ],
+              "speed_m_s": 0.163500025868416,
+              "tick": 2018
+            }
+          },
+          "last_sample": {
+            "grounded": true,
+            "horizontal_error_m": 0.0686049461364746,
+            "mode": "walk",
+            "position_m": [
+              5.8586049079895,
+              0.899938106536865,
+              0.0
+            ],
+            "speed_m_s": 0.522421777248383,
+            "tick": 2447
+          },
+          "max_height_m": 1.7796573638916,
+          "max_horizontal_error_m": 0.83066987991333,
+          "min_horizontal_error_m": 0.0108075141906738,
+          "observations": 430
+        },
+        "post_braking_capsule_left_m": 5.30653765665187,
+        "post_braking_horizontal_error_m": 0.163462162017822,
+        "reached_existing_arrival_predicate": true,
+        "settled_position_m": [
+          5.62653779983521,
+          1.7445627450943,
+          0.0
+        ]
+      }
+    ],
+    "wall_elapsed_s": 42.402747
+  },
+  "scope": "Development fixture added a post-arrival horizontal capsule-clearance assertion beyond the original campaign arrival contract. The legacy-versus-corrected unchanged-arrival comparison succeeded; the additional post-arrival observation failed and is retained.",
+  "policy": "Final regression measures the unchanged arrival predicate directly and preserves the post-braking position/clearance as observations. This does not qualify arbitrary native contact behavior or identify the CI7 blocker."
+}

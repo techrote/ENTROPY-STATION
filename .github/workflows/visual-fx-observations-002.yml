@@ -1,0 +1,61 @@
+name: ES-VISUAL-002 sparse streamer observations
+on:
+  push:
+    branches: [work/visual-fx-observations-002]
+permissions:
+  contents: read
+jobs:
+  focused-observations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Acquire pinned engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Qualify ordinary, swept and cancelled streamer observations
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "presentation/exhibition")
+          from run_checks import run
+          from source_identity import snapshot_source
+          root = pathlib.Path.cwd()
+          out = root/"out/streamer-observations"
+          out.mkdir(parents=True, exist_ok=True)
+          before = snapshot_source(root)
+          tests = []
+          engine = os.environ["ES_GODOT"]
+          tests.append(run([engine,"--headless","--audio-driver","Dummy","--path",str(root),"--editor","--import"],"native-import",out,360))
+          tests.append(run([sys.executable,"tests/visual/fx_benchmark_check.py","--godot",engine,"--output",str(out/"orchestration")],"streamer-orchestration",out,180))
+          tests.append(run([sys.executable,"tests/visual/fx_trace_analysis_test.py"],"analyzer-integrity",out,90))
+          after = snapshot_source(root)
+          tests.append({"name":"source-identity","passed":before["canonical_source_clean"] and after["canonical_source_clean"] and before["canonical_inventory_sha256"]==after["canonical_inventory_sha256"]})
+          receipt = {"schema_version":1,"status":"PASS" if all(t["passed"] for t in tests) else "FAIL",
+            "source_commit":before["source_commit"],"source_tree":before["source_tree"],
+            "source_verification_start":before,"source_verification_end":after,"tests":tests,
+            "evidence_kind":"headless_streamer_reference_orchestration","hardware_performance_acceptance":"NOT_CLAIMED"}
+          (out/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"status":receipt["status"],"source_commit":receipt["source_commit"]}))
+          raise SystemExit(0 if receipt["status"]=="PASS" else 1)
+          PY
+      - name: Preserve actual observations and adverse logs
+        if: always()
+        run: |
+          if [ -d out/streamer-observations ]; then
+            mkdir -p presentation/telemetry/evidence/streamer-${{ github.run_id }}
+            cp -a out/streamer-observations/. presentation/telemetry/evidence/streamer-${{ github.run_id }}/
+            git config user.name "Entropy Visual Qualification"
+            git config user.email "261801702+techrote@users.noreply.github.com"
+            git add -f presentation/telemetry/evidence/streamer-${{ github.run_id }}
+            git commit -m "Sparse streamer reference evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-fx-streamer-evidence-002-${{ github.run_id }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-streamer-${{ github.sha }}
+          path: out/streamer-observations/
+          retention-days: 30
+          if-no-files-found: error

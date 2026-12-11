@@ -1,3 +1,11 @@
+# ENTROPY STATION — Cumulative Expedition
+
+**ES-004 · Experimental / Draft / HOLD.** The integration branch now opens the Sepulchral Anchorage application. [Start here: portable evaluator, controls, walkthrough and limitations](docs/expedition/README.md). The original three laboratories and their independent qualification suites are preserved.
+
+Godot 4.7.2 / stock Rapier v0.36.1; Forward+ / Vulkan. The selected portable products use the explicitly qualified one-worker profile. [Final owner guide and evidence](docs/expedition/final-report.md) · [Selected product identities](docs/expedition/selected-product.json). Physical owner acceptance remains pending. Do not merge this branch into main.
+
+---
+
 # ENTROPY STATION
 
 **Archaeological space survival, physical exploration and cybergrunge science fiction.**
@@ -6,9 +14,9 @@ Explore orbitals that belong to prehistory from the protagonist's perspective: c
 
 An independent Godot desktop game inspired by the deep-time archaeological themes of Alastair Reynolds' *Revenger* trilogy and the cybergrunge atmosphere of *Revelation Space*. Original setting, characters, terminology and art; not an adaptation.
 
-## ES-FOUNDATION-000
+## Retained ES-FOUNDATION-000 baseline
 
-Shared architecture and dependency-free boot shell for three parallel foundation missions. Not a playable expedition, not an engine qualification, and not a production release.
+The original baseline supplied shared architecture and a dependency-free boot shell for the three foundation missions. The baseline alone was not a playable expedition. This integration branch now starts the cumulative application described above; the original architecture and bootstrap remain available independently.
 
 - [Owner-approved design](docs/design/ES-DESIGN-001.md)
 - [Architecture and shared contracts](docs/architecture/ES-FOUNDATION-000.md)
@@ -20,11 +28,11 @@ Shared architecture and dependency-free boot shell for three parallel foundation
 - [Evidence and qualification status](docs/evidence/ES-FOUNDATION-000.md)
 - [Agent instructions](AGENTS.md)
 
-## Run the bootstrap
+## Run the retained bootstrap
 
-Install official Godot 4.7.2 stable (standard, not .NET) from https://godotengine.org/download/archive/4.7.2-stable/. Open the repository's project.godot and press F6 on the bootstrap scene or F5 for the main scene. Alternatively:
+The portable product is the recommended first evaluation. For source development, use official Godot 4.7.2 stable (standard, not .NET) and the authenticated dependencies described in the expedition documentation. F5 starts the cumulative expedition. To inspect the retained bootstrap alone, open `scenes/foundation/bootstrap.tscn` and press F6, or run:
 
-    godot --path .
+    godot --path . res://scenes/foundation/bootstrap.tscn
     python3 tools/validate_foundation.py
     godot --headless --path . --editor --import
     godot --headless --path . --script tests/foundation/smoke.gd
@@ -32,10 +40,23 @@ Install official Godot 4.7.2 stable (standard, not .NET) from https://godotengin
 
 Replace godot with your executable path, and python3 with py -3 on Windows where appropriate. Forward+ is the intended desktop renderer. Headless execution is functional evidence only. A Compatibility override may be used for diagnosis, never as proof of the visual target.
 
-The shell intentionally has no physics backend, imported CyberSand code, third-party art or native binaries. Its status panel is a foundation indicator, not a gameplay demo. Rapier2D and Rapier3D must both be independently qualified before activation.
+The historical bootstrap status panel remains a foundation indicator. Both actual Rapier domains and the selected layered artwork are active in the separately qualified cumulative application.
+
+## Visual exhibition candidate
+
+The `renaissance/layered-visual-002` branch adds **The Sepulchral Anchorage**, a five-location layered-art exhibition with a live model, spatial FX, continuous parallax and accessible visual/quality controls. It remains experimental / Draft / HOLD.
+
+- [Run the exhibition and portable evaluators](presentation/exhibition/README.md)
+- [Environment collection and original art](content/architecture/README.md)
+- [Authoring/import workflow](addons/entropy_authoring/README.md)
+- [Renderer and hybrid actor contract](presentation/layered/README.md)
+- [Sustained benchmark and frame evidence](presentation/telemetry/README.md)
+
+From this branch, run `godot --path . res://scenes/laboratories/visual/exhibition.tscn`.
+The exhibition remains an independent laboratory; the cumulative expedition is this branch's project entry point.
 
 ## Development
 
-Start from the verified shared main commit. Three isolated draft branches implement physical foundation, layered visuals and habitat simulation. No independent merges; converge in a dedicated integration branch. See AGENTS.md.
+The three authenticated donor branches remain preserved. Cumulative development lives on `integration/expedition-convergence-004`, with separate native-backend and future-art missions. No independent merge into main; see AGENTS.md and the selected product report.
 
 Public repository; no public project licence selected yet. See LICENSE_STATUS.md.

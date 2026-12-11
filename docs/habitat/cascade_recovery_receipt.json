@@ -1,0 +1,143 @@
+{
+  "source_commit": "e917172650cd04c96583b80ce57a83c29707cf99",
+  "test_source_sha256": "61e52ae9321df97c1533f14c6809fe602b43881093c328ab8cda9583d00a1bd2",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "command": [
+    "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    ".",
+    "--script",
+    "tests/habitat/test_cascade_recovery.gd"
+  ],
+  "returncode": 0,
+  "host_elapsed_s": 7.545376636997389,
+  "evidence_scope": "Actual generated world, graph, player resource actions, autonomous responses and filesystem; headless only",
+  "checks": 121,
+  "failures": [],
+  "fault": {
+    "elapsed_s": 383.500000000019,
+    "coolant_kg": 0.0,
+    "generator_temperature_k": 364.806262639823,
+    "generator_tripped": true,
+    "breaker_closed": false,
+    "generator_enabled": false
+  },
+  "cooling": {
+    "battery_after_j": 333723.599999955,
+    "battery_before_j": 355323.599999955,
+    "cooled_generator_k": 332.589488127924,
+    "duration_s": 27.0
+  },
+  "recovery": {
+    "elapsed_s": 578.200000000063,
+    "refuge_pressure_pa": 89286.6894829851,
+    "refuge_oxygen_partial_pa": 18750.2047914269,
+    "refuge_temperature_k": 293.630408537569,
+    "player_health": 99.9996044560248,
+    "mass_residual_kg": -2.72848410531878e-12,
+    "energy_residual_j": 9.5367431640625e-07,
+    "robot_isolated": true,
+    "coolant_canister_remaining": 0
+  },
+  "witnessed_events": [
+    {
+      "entity_id": "player:explorer",
+      "event_type": "robot_isolation",
+      "generation": 5,
+      "message": "robot_isolation",
+      "payload": {
+        "entity_id": "anchorage:maintenance_robot",
+        "event_type": "robot_isolation",
+        "generation": 13,
+        "payload": {
+          "machine_id": "anchorage:generator"
+        },
+        "schema_version": 1,
+        "sequence": 17,
+        "tick": 22884,
+        "time_s": 381.400000000018
+      },
+      "schema_version": 1,
+      "sequence": 53,
+      "tick": 22884,
+      "time_s": 381.400000000018
+    },
+    {
+      "entity_id": "player:explorer",
+      "event_type": "thermal_trip",
+      "generation": 5,
+      "message": "thermal trip",
+      "payload": {
+        "entity_id": "anchorage:generator",
+        "event_type": "thermal_trip",
+        "generation": 15,
+        "graph_id": "anchorage:habitat",
+        "payload": {
+          "circuit_id": "anchorage:service_bus",
+          "temperature_k": 365.030845514529
+        },
+        "schema_version": 1,
+        "sequence": 3861,
+        "tick": 22890
+      },
+      "schema_version": 1,
+      "sequence": 54,
+      "tick": 22890,
+      "time_s": 381.500000000018
+    },
+    {
+      "entity_id": "player:explorer",
+      "event_type": "inhabitant_moved",
+      "generation": 5,
+      "message": "inhabitant_moved",
+      "payload": {
+        "entity_id": "anchorage:survivor",
+        "event_type": "inhabitant_moved",
+        "generation": 14,
+        "payload": {
+          "from": "anchorage:coolant_gallery",
+          "reason": "hazard_evacuation",
+          "to": "anchorage:switchroom"
+        },
+        "schema_version": 1,
+        "sequence": 19,
+        "tick": 23016,
+        "time_s": 383.600000000019
+      },
+      "schema_version": 1,
+      "sequence": 62,
+      "tick": 23016,
+      "time_s": 383.600000000019
+    },
+    {
+      "entity_id": "player:explorer",
+      "event_type": "inhabitant_moved",
+      "generation": 5,
+      "message": "inhabitant_moved",
+      "payload": {
+        "entity_id": "anchorage:survivor",
+        "event_type": "inhabitant_moved",
+        "generation": 14,
+        "payload": {
+          "from": "anchorage:switchroom",
+          "reason": "hazard_evacuation",
+          "to": "anchorage:coolant_gallery"
+        },
+        "schema_version": 1,
+        "sequence": 20,
+        "tick": 23196,
+        "time_s": 386.600000000019
+      },
+      "schema_version": 1,
+      "sequence": 63,
+      "tick": 23196,
+      "time_s": 386.600000000019
+    }
+  ],
+  "physical_request_counts": {
+    "construction_attachment_request": 1,
+    "inventory_mass_update_request": 7,
+    "pressure_flow_request": 5901
+  }
+}

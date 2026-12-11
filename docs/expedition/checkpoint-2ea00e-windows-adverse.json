@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "candidate_commit": "2ea00e9aabf449ffd52332fc0d288d903aa88d8e",
+  "candidate_tree": "949b05348026768a10bd24c81e4c12b136d96070",
+  "workflow_run": 48811116809,
+  "windows_integrated": {
+    "job": 150074430080,
+    "status": "FAIL",
+    "failed_gates": [
+      {
+        "command": [
+          "D:\\a\\_temp\\es-004-cache\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "D:\\a\\_temp\\ES 004 stage",
+          "--script",
+          "res://tests/expedition/physical_vessels_test.gd"
+        ],
+        "working_directory": null,
+        "returncode": 124,
+        "process_returncode": 1,
+        "elapsed_s": 360.1249999999999,
+        "timed_out": true,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "tests_expedition_physical_vessels_test.gd.log",
+        "pass": false,
+        "suite": "tests/expedition/physical_vessels_test.gd"
+      }
+    ],
+    "evidence_artifact": 16535269524,
+    "artifact_sha256": "0a3aa8f9b48c4a7a6820a591a852675b06588e5a22184743effbde4e932fd593"
+  },
+  "windows_independent": {
+    "job": 150074430227,
+    "status": "PASS",
+    "scope": "Runs the same cumulative populations followed by all retained donor suites and separate extended qualification",
+    "evidence_artifact": 16536143754,
+    "artifact_sha256": "8ac4daa91866a65925c4272b0778eb3ca78a0d99690f0efd4c424a296b6b372c"
+  },
+  "import_metadata": {
+    "status": "PASS",
+    "transformations": 137,
+    "eol_only": 137,
+    "canonical_authored_values_and_source_images_unchanged": true
+  },
+  "interpretation": "Both integrated Windows attempts completed the full native expedition and all other cumulative populations, then the unchanged five-vessel population timed out during salvage-tug flight. The first stopped after its 300-tick heartbeat; the second after600. The same population passed in the independent Windows donor job. No native stall correction is established. All original deadlines and populations remain retained.",
+  "hardware_owner_acceptance": false,
+  "windows_retry": {
+    "job": 150084704884,
+    "attempt": 2,
+    "status": "FAIL",
+    "failed_gates": [
+      {
+        "command": [
+          "D:\\a\\_temp\\es-004-cache\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "D:\\a\\_temp\\ES 004 stage",
+          "--script",
+          "res://tests/expedition/physical_vessels_test.gd"
+        ],
+        "working_directory": null,
+        "returncode": 124,
+        "process_returncode": 1,
+        "elapsed_s": 360.1410000000001,
+        "timed_out": true,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "tests_expedition_physical_vessels_test.gd.log",
+        "pass": false,
+        "suite": "tests/expedition/physical_vessels_test.gd"
+      }
+    ],
+    "evidence_artifact": 16538543629,
+    "artifact_sha256": "05312d8133880905d3a7ba530197c923a66d3e8803faf8be22634ab3daa49cfa",
+    "observed_last_progress": "salvage_tug flight 600 ticks",
+    "native_expedition_pass": true,
+    "native_expedition_seconds": 332.67199999999997
+  }
+}

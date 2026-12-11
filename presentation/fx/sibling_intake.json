@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only pinned sibling interface authentication; no donor implementation copied",
+  "observed_at_utc": "2026-12-11",
+  "source_imported": false,
+  "sibling_runtime_integration_qualified": false,
+  "notes": [
+    "Historical function-section witnesses remain below with their original source identities and limitations.",
+    "Current review used exact Git blobs at the two recorded revisions. Synthetic reconstructed envelope values are boundary tests, not runtime outputs from either sibling.",
+    "No source was imported, no sibling branch was changed, and no live cumulative simulation qualification is claimed."
+  ],
+  "current_review": {
+    "physical_commit": "beb3691f7379983e181f2507b9ba377179baeffd",
+    "habitat_commit": "12ad0396b05654d37366b87aebfe781201632dbc",
+    "evidence_class": "source_interface_inspection_and_synthetic_boundary_fixtures",
+    "sibling_runtime_integration_qualified": false,
+    "files": [
+      {
+        "path": "docs/physics/integration.md",
+        "blob": "8f5b33f27e6c21298c406807ef2157c29c951aa3"
+      },
+      {
+        "path": "gameplay/actors/astronaut_3d.gd",
+        "blob": "f8ae953de55db55776415ce4b03f749ca57bd9b4",
+        "functions": [
+          "snapshot"
+        ]
+      },
+      {
+        "path": "gameplay/spacecraft/spacecraft_body_3d.gd",
+        "blob": "910a482de90e38a039515d86d64584828cfef3d9",
+        "functions": [
+          "snapshot",
+          "hull_transform",
+          "entity_record"
+        ]
+      },
+      {
+        "path": "docs/habitat/integration.md",
+        "blob": "64034c4ae8477d6c383310ae993d6864793e0922"
+      },
+      {
+        "path": "simulation/habitat/habitat_simulation.gd",
+        "blob": "a955a1bf49b18ba9a210a849320cd08f4b3f7edc",
+        "functions": [
+          "_emit",
+          "machine",
+          "_gas_step"
+        ]
+      },
+      {
+        "path": "simulation/habitat/gas_physics.gd",
+        "blob": "6a08e7eae4d115eaa44368b7913a085ffac52469",
+        "functions": [
+          "initialise",
+          "flow_mol_s",
+          "transfer"
+        ]
+      }
+    ],
+    "findings": [
+      "Current habitat pressure-flow requests contain connection_id and pressure_delta_pa inside payload and carry their own canonical tick/sequence/generation.",
+      "The flat legacy input remains accepted only as an explicit separate shape; mixed flat/payload flow fields are rejected.",
+      "The current spacecraft live snapshot orientation is the hull frame. Its persistent entity_record pose is explicitly physical_principal_axes and cannot be silently consumed as a hull transform.",
+      "The physical engine reference remains Godot 4.7.2; no shared pin or sibling source was imported.",
+      "Habitat sector geometry/pressure topology remains authoritative to its owner. Art packs are not drop-in geometry conversions for arbitrary existing room extents."
+    ]
+  },
+  "historical_sections": [
+    {
+      "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
+      "path": "gameplay/actors/astronaut_2d.gd",
+      "function": "snapshot",
+      "blob": "a0d09e5b381eeadf3568f97590a6b6f485627d75",
+      "section_sha256": "c41e7c50c34fb29c99f288c8224601a17c8aebff52acdc47f7dcf8f0cd7c404f",
+      "observed_section_matches_commit": false,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
+      "path": "gameplay/actors/astronaut_3d.gd",
+      "function": "snapshot",
+      "blob": "7a0bda39de435a38bb6c646c9cc9db8b9781f3a8",
+      "section_sha256": "45ce5e08b2b312b734b16cf20a47703ff8e0a7387071ca6a58fe656d20b6fd1e",
+      "observed_section_matches_commit": false,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
+      "path": "gameplay/spacecraft/spacecraft_body_2d.gd",
+      "function": "snapshot",
+      "blob": "19bb7e2b858f2b7fef237822241233b74954b8b9",
+      "section_sha256": "bb7df774ecad10f3216fbf0aa47883be0d60d9f130f044ba6335e22d85bed47c",
+      "observed_section_matches_commit": true,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
+      "path": "gameplay/spacecraft/spacecraft_body_3d.gd",
+      "function": "snapshot",
+      "blob": "237d2db816701b6a1e423e89cf1b6f242f29c170",
+      "section_sha256": "fc9b2f6528b49c3b0ba9324a0279a4c7a7ada85479b91b685c9a0ce18e9ada25",
+      "observed_section_matches_commit": true,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "31360c36b4ec26457dde48f972b82f4c4121316d",
+      "path": "simulation/habitat/habitat_simulation.gd",
+      "function": "_emit",
+      "blob": "e8b554c6fdde598bfc432d148d81173f5f4c374c",
+      "section_sha256": "1b83dc225e60b8dfa1a320c56431e34a27d90ba69db44c1495e2e67dc2833cb6",
+      "observed_section_matches_commit": true,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "31360c36b4ec26457dde48f972b82f4c4121316d",
+      "path": "simulation/habitat/habitat_simulation.gd",
+      "function": "machine",
+      "blob": "e8b554c6fdde598bfc432d148d81173f5f4c374c",
+      "section_sha256": "7691c925f2739e87f33d480d8c67bce5b97b98dbf7e9db9a05b2bfc6402a4df3",
+      "observed_section_matches_commit": true,
+      "consumed_identity_pose_fields_match": true
+    }
+  ]
+}

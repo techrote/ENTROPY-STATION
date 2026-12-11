@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "suite": "qualified_authoring_dock_components",
+  "status": "PASS_COMPONENT_QUALIFICATION",
+  "disposition": "Experimental / Draft / HOLD",
+  "hardware_acceptance": false,
+  "product_source_commit": "8332bc0b57726e331166fc26b8f134bfd408f45d",
+  "product_source_tree": "77ff601077ab23f23497167f20165e3367e4dc42",
+  "product_files": [
+    {
+      "path": "addons/entropy_authoring/authoring_dock.gd",
+      "git_blob": "318f025e1c56c080a5856cae34e03bcac2f544c6"
+    },
+    {
+      "path": "addons/entropy_authoring/preview_display.gd",
+      "git_blob": "c777edfc072c1093e8e8c1dda3a4bb3885b34888"
+    },
+    {
+      "path": "addons/entropy_authoring/plugin.gd",
+      "git_blob": "74bcec890f5b3f9acd1c34ecd44ba77b3ffdc850"
+    },
+    {
+      "path": "presentation/layered/layered_environment.gd",
+      "git_blob": "49f200c42e70fb5d15f3ad73cf465049c55c16d5"
+    }
+  ],
+  "source_notes": [
+    "Dock, local display policy and renderer blobs are identical across all four component results.",
+    "The final plugin change adds only a vertical ScrollContainer around the same Dock; its actual editor reachability and complete wrapper/child lifecycle were qualified separately.",
+    "The renderer change from parent e9446321 is one @tool annotation. Guard and Materials retain static access without broad tool annotations.",
+    "Final documentation corrects the qualification-only plugin_lifecycle caption by mode; raw receipts remain unchanged."
+  ],
+  "components": [
+    {
+      "id": "runtime_map_controls",
+      "source_commit": "d99ba67b4cf4c555fefd8e09f1e91f667f06314d",
+      "run": 48701283633,
+      "status": "PASS",
+      "checks": 67,
+      "failures": [],
+      "evidence_commit": "fe1d1676e9a95c118f905b03c82a45adeb09d265",
+      "receipt": "art_source/evidence/foundry-dock-48701283633/runtime/dock-result.json",
+      "receipt_git_blob": "cdecf0e3a83a86901876e6ff29259b08337f9a1f",
+      "scope": "Actual dock load/map/Clear controls; independent neutral pixels, valid reload, invalid retention and Lit restoration. Runtime host does not instantiate the EditorPlugin wrapper."
+    },
+    {
+      "id": "standalone_editor",
+      "source_commit": "d99ba67b4cf4c555fefd8e09f1e91f667f06314d",
+      "run": 48701283633,
+      "status": "PASS",
+      "checks": 21,
+      "failures": [],
+      "evidence_commit": "fe1d1676e9a95c118f905b03c82a45adeb09d265",
+      "receipt": "art_source/evidence/foundry-dock-48701283633/standalone/dock-result.json",
+      "receipt_git_blob": "e31bda944c28bc792caf9da43eea3d8e128eaaaf",
+      "scope": "Actual EditorPlugin with compositor physically absent: genuine asset validation, map choice, rejection, Clear and disable/reenable. This predates the separately qualified UI wrapper."
+    },
+    {
+      "id": "actual_editor_maps",
+      "source_commit": "40bc2499e07a647b90d93a2adeb7afada1a7981a",
+      "run": 48702227018,
+      "status": "PASS",
+      "checks": 74,
+      "failures": [],
+      "evidence_commit": "5209b1aa94133367aeefede6e7678e99906d76fb",
+      "receipt": "art_source/evidence/foundry-dock-48702227018/editor/dock-result.json",
+      "receipt_git_blob": "c1cbf0b0b1a8052aa374d8699517fadafe3a81a4",
+      "scope": "Real EditorPlugin, actual renderer instance and all map/reload/rejection/Clear assertions, plus plugin disable/reenable. Test-only explicit editor draw scheduling recovered the earlier wait."
+    },
+    {
+      "id": "actual_editor_scroll",
+      "source_commit": "8332bc0b57726e331166fc26b8f134bfd408f45d",
+      "run": 48702878223,
+      "status": "PASS",
+      "checks": 37,
+      "failures": [],
+      "evidence_commit": "0e49c3c7646b3dace67b49a7315433d62ab1a81e",
+      "receipt": "art_source/evidence/foundry-dock-48702878223/editor-scroll/dock-result.json",
+      "receipt_git_blob": "a4debf4baf5ccb5998165b28608b697974ca9a4c",
+      "scope": "Focused wrapper accessibility: actual valid load, neutral depth selection, vertical reachability/no horizontal overlap, final foreground toggle, Lit restoration, Clear and both wrapper/child disable/reenable. Does not repeat the full pixel/rejection suite."
+    }
+  ],
+  "pixel_comparisons": {
+    "runtime": {
+      "normal": {
+        "changed": 0,
+        "mean_abs_rgb": 0,
+        "samples": 13804,
+        "stride_px": 3
+      },
+      "depth": {
+        "changed": 0,
+        "mean_abs_rgb": 0,
+        "samples": 13804,
+        "stride_px": 3
+      },
+      "former_normal": {
+        "changed": 13804,
+        "mean_abs_rgb": 0.0500927108876905,
+        "samples": 13804,
+        "stride_px": 3
+      },
+      "former_depth": {
+        "changed": 13804,
+        "mean_abs_rgb": 0.0583212652846247,
+        "samples": 13804,
+        "stride_px": 3
+      }
+    },
+    "editor": {
+      "normal": {
+        "changed": 0,
+        "mean_abs_rgb": 0,
+        "samples": 6264,
+        "stride_px": 3
+      },
+      "depth": {
+        "changed": 0,
+        "mean_abs_rgb": 0,
+        "samples": 6264,
+        "stride_px": 3
+      },
+      "former_normal": {
+        "changed": 6264,
+        "mean_abs_rgb": 0.093081542526849,
+        "samples": 6264,
+        "stride_px": 3
+      },
+      "former_depth": {
+        "changed": 6264,
+        "mean_abs_rgb": 0.111214003596049,
+        "samples": 6264,
+        "stride_px": 3
+      }
+    },
+    "result": "Normal and depth actual-control full RGBA8 hashes equal the independent neutral-reference hashes in both runtime and real editor."
+  },
+  "scroll_layout": {
+    "last_layer": "[P: (10.0, 846.0), S: (338.0, 33.0)]",
+    "report": "[P: (10.0, 920.0), S: (338.0, 150.0)]",
+    "scroll_max": 1197,
+    "scroll_page": 471,
+    "scroll_vertical": 726,
+    "wrapper": "[P: (10.0, 599.0), S: (352.0, 471.0)]"
+  },
+  "screenshots": [
+    {
+      "role": "before_scroll_wrapper",
+      "path": "art_source/evidence/foundry-dock-48702227018/editor/12-actual-dock-controls.png",
+      "git_blob": "d8a3c20c33e62d5f362aca11872f5d3225d29fd0",
+      "source_commit": "40bc2499e07a647b90d93a2adeb7afada1a7981a"
+    },
+    {
+      "role": "after_top",
+      "path": "art_source/evidence/foundry-dock-48702878223/editor-scroll/scroll-01-map-controls.png",
+      "git_blob": "c8707a41b1fa4cdd4bfdce7668d9c3b542c82038",
+      "decoded_rgba8_sha256": "2a6dfb09987c3f9361b205076bc26d913eba418877fe0cd9c32c6d39a314f72e"
+    },
+    {
+      "role": "after_bottom",
+      "path": "art_source/evidence/foundry-dock-48702878223/editor-scroll/scroll-03-last-layer-and-report.png",
+      "git_blob": "620ba2c33ed7b113f8b5dc6bf8591991ba1f2868",
+      "decoded_rgba8_sha256": "f5922da0dddc3c3f5b08fe57ba086ae1fadfb51a40abfe63f80a35c9245b98fb"
+    }
+  ],
+  "adverse": {
+    "run": 48701283633,
+    "overall_status": "FAIL",
+    "component": "actual_editor_maps",
+    "reason": "The first full-editor harness waited for further frame_post_draw after its fifth capture and reached the existing 240-second bound, with zero engine errors. Runtime and standalone components passed.",
+    "preserved_partial_images": 5,
+    "correction": "Request a real RenderingServer.force_draw(false) after process_frame only in editor qualification. No timeout increase, product-map changes or gate waiver."
+  },
+  "receipt_caption_correction": "The raw standalone and editor-scroll receipts inherited a generic lifecycle caption. Their actual focused scopes are listed above; the final observer now prints mode-specific captions. Raw checks, captures and source identities are retained unchanged.",
+  "shared_project_settings": "Unchanged; only isolated generated project.godot files enable the real editor and qualification plugins.",
+  "cumulative_invocation": {
+    "environment": "ES_FOUNDRY_EVIDENCE_DIR=<absolute out/visual-evidence/authoring>",
+    "script": "tests/visual/foundry_dock_render.gd",
+    "arguments": [
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "<root>",
+      "--rendering-method",
+      "forward_plus",
+      "--rendering-driver",
+      "vulkan",
+      "--resolution",
+      "720x1080",
+      "--script",
+      "tests/visual/foundry_dock_render.gd"
+    ],
+    "expected": "67 checks, zero failures and engine errors; actual viewport PNGs. Run only under cumulative --render."
+  },
+  "limitations": [
+    "Software Vulkan and native editor correctness do not qualify owner GPU throughput.",
+    "Map views retain compositing coverage/filtering; depth ranges are per layer and emission response clips above display white.",
+    "Each component retains its actual executed source; parent cumulative qualification binds the final integrated branch."
+  ]
+}

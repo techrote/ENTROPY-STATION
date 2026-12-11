@@ -1,0 +1,32 @@
+{
+  "source_commit": "d37b0f43633034fa72d22ac84f3c8a1e3ee63c9d",
+  "source_sha256": {
+    "scenes/expedition/anchorage.gd": "97b983810f21ce96040a89d8cd71d7d752a45c108ed326450de2912cbfbabe21",
+    "scenes/expedition/soundscape.gd": "14151ccee12b7dfba092bbde52f96b77a80c5f15b922b822ee8213520f12417e",
+    "tests/expedition/application_test.gd": "4882049ceed433a5f0c454e4cb28ba8d06f572297bf5b16d29e499816e9d8532"
+  },
+  "command": [
+    "godot",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    ".",
+    "--script",
+    "tests/expedition/application_test.gd"
+  ],
+  "result": {
+    "checks": 39,
+    "failures": [
+      "Read-only distance updates retain the user's action button",
+      "Read-only instrument updates preserve keyboard action focus",
+      "Resume refuses a fault-latched habitat instead of moving physics with frozen infrastructure",
+      "Application allows SaveStore recovery when the primary file is missing",
+      "Failed Continue from title cannot start an unintended autosaving expedition",
+      "Deep restore refusal also preserves title and leaves no active fresh world"
+    ],
+    "hardware_acceptance": false
+  },
+  "log_sha256": "3ce9a054215d6dab05eacbe0cd5c0318606b69a56cd302064bf722b4ba02d9b4",
+  "scope": "Actual application and native owners, with explicitly declared UI distance projection and fault-latch fixtures; malformed saves are rejection fixtures, not campaign progression."
+}

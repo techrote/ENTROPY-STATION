@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "classification": "preserved_failed_full_native_return; confirmed test-controller near-goal recovery blind zone; physical cause of blocked convergence unresolved",
+  "source": {
+    "commit": "6204bb3efec50afbc5958b553e6131aa018e5d70",
+    "tree": "bb2a8f74796515f0df6c5d8b3a7130ba2bc7b56f",
+    "dirty": false,
+    "content_sha256": "fd51044e1523935222ceb6176bb7584103ca6bb9d6354d36ce5a53ba344e3862",
+    "file_count": 1039
+  },
+  "ci": {
+    "run_id": 48821012295,
+    "job_id": 150109520469,
+    "artifact_id": 16545015030,
+    "outer_sha256": "fffc5c9c3d686c71ad4d5320eb42b43ba9699d76818618b976475e07032fff5b",
+    "all_original_materialized_members_hash_verified": true
+  },
+  "failed_suite": {
+    "name": "habitat_native_campaign",
+    "checks": 197,
+    "failures": [
+      "walk to registered hatch vestibule"
+    ],
+    "log_sha256": "b29ec0e25fa0e76a1d096000434d9337a1f5a8b42772f237ace5607112e7bbf9",
+    "returncode": 1,
+    "timed_out": false,
+    "script_errors": [],
+    "wrapper_elapsed_s": 328.98672188300003,
+    "actual_physics_ticks": 19701,
+    "infrastructure_time_s": 328.000000000006,
+    "navigation_failure": {
+      "last_plan": "{ \"acceleration_m_s2\": (-5.409384, -9.81, 0.0), \"angular_accel_rad_s2\": (0.0, 0.0, -7.691843), \"jump_delta_m_s\": (0.0, 0.0, 0.0), \"support_accel_m_s2\": (-5.409384, 0.0, 0.0), \"propulsion_accel_m_s2\": (0.0, 0.0, 0.0), \"mode\": \"walk\", \"jumped\": false }",
+      "location": {
+        "aboard": false,
+        "authoritative": true,
+        "base_mass_kg": 100.0,
+        "entity_id": "player:explorer",
+        "generation": 3,
+        "grip_active": false,
+        "grounded": true,
+        "inventory_mass_kg": 27.55,
+        "is_interior": true,
+        "magnetic": false,
+        "mass_kg": 127.550003051758,
+        "mode": "walk",
+        "physical_sector_id": "physical:interior",
+        "physics_domain": "2d",
+        "position_m": [
+          1.80497360229492,
+          0.895811975002289,
+          0.0
+        ],
+        "room_index": 2,
+        "schema_version": 1,
+        "sector_id": "anchorage:workshop",
+        "sector_origin_m": [
+          23.0,
+          0.0,
+          0.0
+        ],
+        "tether_active": false,
+        "tick": 19702,
+        "vehicle_id": "",
+        "world_position_m": [
+          24.8049736022949,
+          0.895811975002289,
+          0.0
+        ]
+      },
+      "mode": "walk",
+      "position_m": [
+        24.8049736022949,
+        0.895811975002289,
+        0.0
+      ],
+      "propellant_ns": 26460.2637063266,
+      "stage": "traverse vestibule",
+      "target_m": [
+        24.5,
+        1.09999990463257,
+        0.0
+      ],
+      "velocity_px": "(-3.806803, 9.846817)"
+    },
+    "completion_at_failure": {
+      "ancient_knowledge": true,
+      "approach": true,
+      "boarded_station": true,
+      "coolant_knowledge": true,
+      "expedition_complete": true,
+      "persistent_foothold": true,
+      "physical_owner_acceptance": false,
+      "returned_to_ship": false,
+      "secured_ship": true,
+      "valuable_equipment_recovered": true
+    }
+  },
+  "derived_facts": {
+    "target_horizontal_error_m": 0.30497360229490056,
+    "target_vertical_error_m": 0.20418792963028087,
+    "final_speed_m_s": 0.16495409081983312,
+    "unchanged_arrival_horizontal_tolerance_m": 0.22,
+    "unchanged_arrival_vertical_tolerance_m": 0.32,
+    "unchanged_arrival_speed_m_s": 0.55,
+    "unchanged_navigation_attempt_budget": 1800,
+    "only_horizontal_arrival_condition_failed_at_final_sample": true,
+    "obstacle_and_stall_recovery_activation_requires_horizontal_error_gt_m": 0.8,
+    "final_sample_in_recovery_blind_zone": true,
+    "distance_to_real_hatch_centre_m": 1.8740691741588735,
+    "physical_nearby_hatch_range_m": 3.0,
+    "distance_to_authored_workshop_entry_control_m": 1.0103598793808626,
+    "habitat_hatch_control_reach_m": 2.8,
+    "next_hatch_request_issued": false,
+    "scope": "Distances are derived from recorded pose and authenticated geometry. No live opening or recovery was performed at the failure state."
+  },
+  "comparison": {
+    "same_job_actual_application": {
+      "checks": 215,
+      "failures": [],
+      "physics_ticks": 19809,
+      "loaded_source": {
+        "application": "5b4575602a317d709e6f5612fd6c57c7377ea161ba9ae7b5c38726293330f4de",
+        "base_route": "f0a88b7b254c8817d6f90bd38950afcb298dce6423d07a6f888171b059888f1f",
+        "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+        "campaign": "bc24a12c6a6b06b43553b4e9b6d2f43b43b1afac2f9f36136b32c1d203fe149c",
+        "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+        "soundscape": "14151ccee12b7dfba092bbde52f96b77a80c5f15b922b822ee8213520f12417e"
+      },
+      "returned_to_ship": true,
+      "log_sha256": "14fd03ee1431fce86195ef6b6d53f38b6ed2255f6018c7ea66da6d0682e3ee24"
+    },
+    "d7_rendered_actual_application": {
+      "checks": 228,
+      "failures": [],
+      "loaded_source": {
+        "application": "5b4575602a317d709e6f5612fd6c57c7377ea161ba9ae7b5c38726293330f4de",
+        "base_route": "f0a88b7b254c8817d6f90bd38950afcb298dce6423d07a6f888171b059888f1f",
+        "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+        "campaign": "bc24a12c6a6b06b43553b4e9b6d2f43b43b1afac2f9f36136b32c1d203fe149c",
+        "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+        "soundscape": "14151ccee12b7dfba092bbde52f96b77a80c5f15b922b822ee8213520f12417e"
+      },
+      "returned_to_ship": true,
+      "log_sha256": "d2f47ffb16498065f3e21be3713575f5dd05bb8d915ce4f5d16aecec83c88a54"
+    }
+  },
+  "assessment": {
+    "observed": "The bounded test controller failed to converge to its west-hatch approach waypoint after the preserved refuge reload. Both physical and habitat clocks continued, and the test exited with its explicit assertion failure. The actual hatch transaction was not attempted.",
+    "confirmed_test_defect": "Existing recovery is disabled for horizontal waypoint error in (0.22, 0.8] metres, although that error has not satisfied the arrival condition. At the recorded endpoint both the feet-ray trigger and stalled-progress counter were disabled.",
+    "unproven_hypotheses": [
+      "A moved workshop crate or dry cache may have obstructed the final approach.",
+      "Stock native dynamic contact or friction may have contributed."
+    ],
+    "missing_witnesses": [
+      "Final cargo and source-body poses",
+      "Support collider identity and point",
+      "Low-ray hit identity and position",
+      "Contact manifold",
+      "Per-step command/pose history during the final approach"
+    ],
+    "limits": "Successful app/rendered runs do not erase this failed native cohort or prove the failure state was human-recoverable. It is distinct from the previously observed unresponsive native-process stalls. The exact physical cause remains unresolved.",
+    "future_change_authorized_by_parent": "Test-driver recovery activation only, preserving existing arrival tolerances, attempt budget and physical admissions; focused real-physics old-versus-corrected regression. No runtime/native change or full-route rerun is part of this read-only diagnosis."
+  },
+  "no_runtime_or_native_edits_in_analysis": true,
+  "no_rerun_performed_in_analysis": true,
+  "hardware_acceptance": false
+}

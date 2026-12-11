@@ -1,0 +1,132 @@
+{
+  "source_commit": "e917172650cd04c96583b80ce57a83c29707cf99",
+  "source_tree": "6f3ed6d6af98635a91eed0e1bf864e19ac93bd57",
+  "test_path": "tests/habitat/test_world_integration_edges.gd",
+  "test_sha256": "b0f207be0df576ceee65aab2eaf0c49e8f35d5d6601944605a279db66b36f60f",
+  "recorded_at_utc": "2026-12-11T00:20:31.112675+00:00",
+  "exit_code": 1,
+  "receipt": {
+    "checks": 77,
+    "evidence": "Independent cumulative boundary review using actual graph, gameplay, save and residency models",
+    "failures": [
+      "Foreign valid physical graph identity rejected",
+      "Foreign valid physical graph identity leaves all live authorities unchanged",
+      "Individually valid graph rewired against authored traversal rejected",
+      "Individually valid graph rewired against authored traversal leaves all live authorities unchanged",
+      "Physical volume disagrees with authored compartment rejected",
+      "Physical volume disagrees with authored compartment leaves all live authorities unchanged",
+      "Residency focus disagrees with the explorer rejected",
+      "Residency focus disagrees with the explorer leaves all live authorities unchanged",
+      "Residency clock advances beyond completed physical time rejected",
+      "Residency clock advances beyond completed physical time leaves all live authorities unchanged",
+      "Persisted event watermark precedes its actual log rejected",
+      "Persisted event watermark precedes its actual log leaves all live authorities unchanged",
+      "Non-event value inside persisted event log rejected",
+      "Non-event value inside persisted event log leaves all live authorities unchanged",
+      "Duplicated persisted event sequence rejected",
+      "Duplicated persisted event sequence leaves all live authorities unchanged",
+      "UI mutation sequence precedes physical replay fence rejected",
+      "UI mutation sequence precedes physical replay fence leaves all live authorities unchanged",
+      "Gameplay mutation sequence precedes physical replay fence rejected",
+      "Gameplay mutation sequence precedes physical replay fence leaves all live authorities unchanged",
+      "Finite input whose scaled duration overflows is rejected",
+      "Scaled-time overflow cannot poison persistent debt",
+      "Overflow rejection occurs before any physical or gameplay mutation"
+    ],
+    "restore_cases": [
+      {
+        "accepted": true,
+        "case": "Foreign valid physical graph identity",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Individually valid graph rewired against authored traversal",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Physical volume disagrees with authored compartment",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Residency focus disagrees with the explorer",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Residency clock advances beyond completed physical time",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Persisted event watermark precedes its actual log",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Non-event value inside persisted event log",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Duplicated persisted event sequence",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "UI mutation sequence precedes physical replay fence",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Gameplay mutation sequence precedes physical replay fence",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Explorer identity generation disagrees across authorities",
+        "preserved": true,
+        "receipt": {
+          "ok": false,
+          "reason": "Saved player generation fences disagree"
+        }
+      }
+    ],
+    "suite": "world_integration_edges"
+  },
+  "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n{\"checks\":77,\"evidence\":\"Independent cumulative boundary review using actual graph, gameplay, save and residency models\",\"failures\":[\"Foreign valid physical graph identity rejected\",\"Foreign valid physical graph identity leaves all live authorities unchanged\",\"Individually valid graph rewired against authored traversal rejected\",\"Individually valid graph rewired against authored traversal leaves all live authorities unchanged\",\"Physical volume disagrees with authored compartment rejected\",\"Physical volume disagrees with authored compartment leaves all live authorities unchanged\",\"Residency focus disagrees with the explorer rejected\",\"Residency focus disagrees with the explorer leaves all live authorities unchanged\",\"Residency clock advances beyond completed physical time rejected\",\"Residency clock advances beyond completed physical time leaves all live authorities unchanged\",\"Persisted event watermark precedes its actual log rejected\",\"Persisted event watermark precedes its actual log leaves all live authorities unchanged\",\"Non-event value inside persisted event log rejected\",\"Non-event value inside persisted event log leaves all live authorities unchanged\",\"Duplicated persisted event sequence rejected\",\"Duplicated persisted event sequence leaves all live authorities unchanged\",\"UI mutation sequence precedes physical replay fence rejected\",\"UI mutation sequence precedes physical replay fence leaves all live authorities unchanged\",\"Gameplay mutation sequence precedes physical replay fence rejected\",\"Gameplay mutation sequence precedes physical replay fence leaves all live authorities unchanged\",\"Finite input whose scaled duration overflows is rejected\",\"Scaled-time overflow cannot poison persistent debt\",\"Overflow rejection occurs before any physical or gameplay mutation\"],\"restore_cases\":[{\"accepted\":true,\"case\":\"Foreign valid physical graph identity\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Individually valid graph rewired against authored traversal\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Physical volume disagrees with authored compartment\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Residency focus disagrees with the explorer\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Residency clock advances beyond completed physical time\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Persisted event watermark precedes its actual log\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Non-event value inside persisted event log\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Duplicated persisted event sequence\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"UI mutation sequence precedes physical replay fence\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Gameplay mutation sequence precedes physical replay fence\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":false,\"case\":\"Explorer identity generation disagrees across authorities\",\"preserved\":true,\"receipt\":{\"ok\":false,\"reason\":\"Saved player generation fences disagree\"}}],\"suite\":\"world_integration_edges\"}\n",
+  "stderr": "ERROR: Foreign valid physical graph identity rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:42)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Foreign valid physical graph identity leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:42)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Individually valid graph rewired against authored traversal rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:46)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Individually valid graph rewired against authored traversal leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:46)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Physical volume disagrees with authored compartment rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:49)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Physical volume disagrees with authored compartment leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:49)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Residency focus disagrees with the explorer rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:53)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Residency focus disagrees with the explorer leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:53)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Residency clock advances beyond completed physical time rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:56)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Residency clock advances beyond completed physical time leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:56)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Persisted event watermark precedes its actual log rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:59)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Persisted event watermark precedes its actual log leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:59)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Non-event value inside persisted event log rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:62)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Non-event value inside persisted event log leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:62)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Duplicated persisted event sequence rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:65)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Duplicated persisted event sequence leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:65)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: UI mutation sequence precedes physical replay fence rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:69)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: UI mutation sequence precedes physical replay fence leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:69)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Gameplay mutation sequence precedes physical replay fence rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:73)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Gameplay mutation sequence precedes physical replay fence leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:73)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:165)\nERROR: Finite input whose scaled duration overflows is rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _scheduler_and_rollback (res://tests/habitat/test_world_integration_edges.gd:128)\n       [2] _run (res://tests/habitat/test_world_integration_edges.gd:166)\nERROR: Scaled-time overflow cannot poison persistent debt\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _scheduler_and_rollback (res://tests/habitat/test_world_integration_edges.gd:129)\n       [2] _run (res://tests/habitat/test_world_integration_edges.gd:166)\nERROR: Overflow rejection occurs before any physical or gameplay mutation\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _scheduler_and_rollback (res://tests/habitat/test_world_integration_edges.gd:130)\n       [2] _run (res://tests/habitat/test_world_integration_edges.gd:166)\n",
+  "classification": "Preserved pre-correction adverse result; not a passing candidate"
+}

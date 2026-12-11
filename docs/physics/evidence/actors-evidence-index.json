@@ -1,0 +1,247 @@
+{
+  "schema_version": 2,
+  "status": "BOUNDED_FUNCTIONAL_OBSERVATIONS_PASSED; DYNAMIC_SUPPORT_CONSERVATION_HOLD; PRIOR_PROCESS_STALL_UNEXPLAINED",
+  "current_qualification": {
+    "source_commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+    "source_tree": "a5ef07f429e257d15d3a4267df9df58e0e1cd81c",
+    "actor_checkpoint": "2ef8b519cb91d51d9d7100f5be258a78233e1958",
+    "run_id": 48701863491,
+    "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491",
+    "engine": "Godot 4.7.2 stable",
+    "extension": "Godot Rapier v0.36.1",
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "exact_results": "docs/physics/evidence/actors-a93d8aa-both-platforms.json",
+    "source_blobs": [
+      {
+        "path": "gameplay/actors/astronaut_2d.gd",
+        "git_blob_sha": "e122eff7a4455b9e73ba6189d0d1f8a952e537fe"
+      },
+      {
+        "path": "gameplay/actors/astronaut_3d.gd",
+        "git_blob_sha": "6102d58bc4dbd3a7e0b3e40487d9b65a7e98f97f"
+      },
+      {
+        "path": "tests/physical/actors_test.gd",
+        "git_blob_sha": "111718ad3e90739e2e11a75ea44afa5071167597"
+      }
+    ],
+    "platforms": [
+      {
+        "os": "Ubuntu 24.04",
+        "job_id": 149703180244,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703180244",
+        "script_errors": 0,
+        "attempt_note": "initial successful observation",
+        "primary_elapsed_s": 18.47889176999999,
+        "artifact": {
+          "artifact_id": 16481706607,
+          "sha256": "a70ccd15e5b6781c5723c6cf0302a36f86b9391ddef38a0d435b18baf3094a4b",
+          "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/artifacts/16481706607",
+          "integrity_scope": "Identity and SHA256 reported by actions/upload-artifact in the authenticated job log; artifact archive not independently re-downloaded in this specialist session."
+        },
+        "actors": {
+          "checks": 473,
+          "failures": 0
+        },
+        "actors_lab": {
+          "checks": 15,
+          "failures": 0
+        },
+        "actors_soak": {
+          "checks": 21,
+          "failures": 0
+        },
+        "selected_support_adverse": {
+          "checks": 6,
+          "failures": 3
+        },
+        "isolated_support_experiment": {
+          "checks": 148,
+          "failures": 18
+        }
+      },
+      {
+        "os": "Windows 2025",
+        "job_id": 149706271688,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149706271688",
+        "script_errors": 0,
+        "attempt_note": "unchanged retry after an original primary timeout; cause not fixed",
+        "primary_elapsed_s": 18.594000000000023,
+        "artifact": {
+          "artifact_id": 16480414764,
+          "sha256": "136f755e45eba9effb319cb09ae4d98e684a1e8e62d4a35ea13dea1dc2267419",
+          "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/artifacts/16480414764",
+          "integrity_scope": "Identity and SHA256 reported by actions/upload-artifact in the authenticated job log; artifact archive not independently re-downloaded in this specialist session."
+        },
+        "actors": {
+          "checks": 473,
+          "failures": 0
+        },
+        "actors_lab": {
+          "checks": 15,
+          "failures": 0
+        },
+        "actors_soak": {
+          "checks": 21,
+          "failures": 0
+        },
+        "selected_support_adverse": {
+          "checks": 6,
+          "failures": 3
+        },
+        "isolated_support_experiment": {
+          "checks": 148,
+          "failures": 18
+        }
+      }
+    ],
+    "native_pose_response_maxima": {
+      "position_error_m": 0,
+      "basis_axis_error": 2.98023223876953e-8,
+      "unit_velocity_increment_error_m_s": 0,
+      "angular_impulse_error_nms": 7.56298163651081e-7,
+      "observations_per_platform": 12,
+      "masses_kg": [
+        200,
+        60
+      ],
+      "modes": [
+        "active",
+        "inactive/reactivated",
+        "seated/disembarked"
+      ]
+    },
+    "geometry_admission": {
+      "fresh_standing_admitted_without_extra_tick": true,
+      "compact_snapshot_remains_available": true,
+      "compact_or_pending_transfer_and_boarding": "rejected_before_mutation",
+      "unsupported_compact_snapshot_restore": "rejected_before_mutation",
+      "observed_compact_com_local_m": [
+        0,
+        -0.324999988079071,
+        0
+      ],
+      "settled_com_local_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    "source_scope": "Successful observations belong to these exact actor/test bytes. Windows initially timed out with no marker; the unchanged retry passed. The later phase-logging test checkpoint needs its own combined run and is not a demonstrated stall fix.",
+    "core_observation_checkpoint": "aca348ed13805c37a65138e7aa523d0ebc8c8253",
+    "live_metadata_roundtrip": {
+      "checks_added": 44,
+      "source_and_return_planar_alias_kg_m2": [
+        0,
+        0,
+        30.4133338928223
+      ],
+      "transferred_volume_and_carried_canonical_inertia_kg_m2": [
+        29.5599994659424,
+        5.11999988555908,
+        30.4133338928223
+      ],
+      "generations": [
+        1,
+        2
+      ],
+      "single_owner": true,
+      "receipt_coordinator_and_actor_agree": true,
+      "compact_geometry_and_com_observed_live": true,
+      "compact_transfer_reason": "compact_geometry_not_represented",
+      "persistent_adapter_and_outer_references_preserved": true
+    }
+  },
+  "admission_boundaries": {
+    "disposition": "Experimental / Draft / HOLD",
+    "dynamic_support_conservation": "OPEN; selected adverse3/6fail and isolated18/148fail remain retained; no experimental support controller selected",
+    "godot_4_8": "NOT_QUALIFIED; stock pinned extension fails editor method binding before actor suites",
+    "owner_gpu_performance": "NOT_QUALIFIED; hosted/headless loop timing is not TITAN RTX gameplay throughput",
+    "human_control_feel": "OWNER_EVALUATION_REQUIRED",
+    "compact_transfer": "NOT_REPRESENTED; standing/settled geometry required",
+    "articulated_character": "CAPSULE_ACTOR_FOUNDATION; full articulated ragdoll is not claimed",
+    "process_stall": "OPEN; initial Windows300.156s timeout followed by unchanged18.594s pass; phase instrumentation added for future localization."
+  },
+  "retained_evidence": [
+    {
+      "path": "docs/physics/evidence/actors-e220-windows472.json",
+      "scope": "fresh reconstructed-source Windows runtime; old155-check actor and original support experiment"
+    },
+    {
+      "path": "docs/physics/evidence/actors-e220-linux472.json",
+      "scope": "matching Linux runtime"
+    },
+    {
+      "path": "docs/physics/evidence/actors-612490-both-platforms.json",
+      "scope": "297-check canonical-host actor admission"
+    },
+    {
+      "path": "docs/physics/evidence/actors-beb369-both-platforms.json",
+      "scope": "36-check support telemetry and independent controls;8 retained failures"
+    },
+    {
+      "path": "docs/physics/evidence/actors-0be4f57-both-platforms.json",
+      "scope": "148-check timestep/contact/import probes;26 retained failures before pose correction"
+    },
+    {
+      "path": "docs/physics/evidence/actors-57654da-both-platforms.json",
+      "scope": "prior429-check pose/geometry correction and148/18 retained adverse rows"
+    },
+    {
+      "path": "docs/physics/actors-support-angular-investigation.md",
+      "scope": "causal investigation and pinned source interpretation; thresholds unchanged"
+    },
+    {
+      "path": "docs/physics/actors-donor-provenance.json",
+      "scope": "original implementation and behavioral-reference provenance"
+    },
+    {
+      "path": "docs/physics/evidence/actors-a93d8aa-both-platforms.json",
+      "scope": "current473-check actor live-metadata observations, bothOS15/21pass,148/18 retained adverse rows, source blobs and original Windows timeout"
+    },
+    {
+      "path": "docs/physics/evidence/actors-a93d8aa-process-stall.json",
+      "scope": "separate original300.156s timeout and unchanged18.594s retry; artifacts and diagnostic instrumentation; no fixed-cause claim"
+    }
+  ],
+  "historical_reconstruction": {
+    "status": "HISTORICAL_ONLY; DO_NOT_ATTRIBUTE_TO_CURRENT_SOURCE",
+    "preserved_original_file": "docs/physics/evidence/actors-evidence-index-reconstruction-historical.json",
+    "original_git_blob_sha": "686cab78517aad6da59688172185962b0fced228",
+    "preservation": "Entire original index retained verbatim, including157-check observation, historical source inventory, outage limitations and prior adverse cases."
+  },
+  "commands": [
+    "godot --headless --path STAGED_PROJECT --script tests/physical/actors_test.gd",
+    "godot --headless --path STAGED_PROJECT --script tests/physical/actors_lab_smoke.gd",
+    "godot --headless --fixed-fps 60 --path STAGED_PROJECT --script tests/physical/actors_soak.gd",
+    "godot --headless --fixed-fps 60 --path STAGED_PROJECT --script tests/physical/actors_support_momentum.gd",
+    "godot --headless --fixed-fps 60 --path STAGED_PROJECT --script tests/physical/actors_support_exchange_experiment.gd"
+  ],
+  "retained_process_failure": {
+    "source_commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+    "original_job_id": 149703179899,
+    "elapsed_s": 300.156,
+    "primary_result": null,
+    "timed_out": true,
+    "script_error_count": 0,
+    "original_artifact_id": 16481334207,
+    "original_artifact_sha256": "20de58dc1dfa7babac60a94fd22b8ad0cf4fc7f6b3fc95ad9b074360f1655f84",
+    "unchanged_retry_job_id": 149706271688,
+    "retry_elapsed_s": 18.594,
+    "retry_checks": 473,
+    "retry_failures": 0,
+    "retry_artifact_id": 16480414764,
+    "retry_artifact_sha256": "136f755e45eba9effb319cb09ae4d98e684a1e8e62d4a35ea13dea1dc2267419",
+    "cause": "undetermined; no phase or lifecycle evidence identified the stall location",
+    "exact_evidence": "docs/physics/evidence/actors-a93d8aa-process-stall.json"
+  },
+  "pending_diagnostic_qualification": {
+    "checkpoint": "50c959875a90019906a7d4f508718ced3dc84845",
+    "path": "tests/physical/actors_test.gd",
+    "phase_sites": 37,
+    "source_change_scope": "test-only logging; actor code, assertion code, deadlines and tolerances unchanged",
+    "status": "AWAITING_PARENT_COMBINED_CI",
+    "not_a_claimed_fix": true
+  }
+}

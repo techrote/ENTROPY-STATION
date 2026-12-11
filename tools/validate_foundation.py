@@ -96,7 +96,7 @@ def main():
     check(lock["production"]["godot"]["version"] == "4.7.2-stable", "foundation stable candidate")
     check(lock["experimental"]["godot"]["version"] == "4.8-rc3", "experimental isolation")
     project = (ROOT / "project.godot").read_text(encoding="utf-8")
-    check('run/main_scene="res://scenes/foundation/bootstrap.tscn"' in project, "bootstrap main scene")
+    check('run/main_scene="res://scenes/expedition/anchorage.tscn"' in project and (ROOT / 'scenes/expedition/anchorage.tscn').is_file(), "cumulative main scene; independent foundation bootstrap retained")
     design = (ROOT / "docs/design/ES-DESIGN-001.md").read_text(encoding="utf-8")
     check(all(f"|{i}|" in design for i in range(1, 31)), "all questionnaire answers")
     print("ES-FOUNDATION-000 static checks PASS (schema subset, fixtures, graph, provenance manifest, required paths). No runtime qualification.")

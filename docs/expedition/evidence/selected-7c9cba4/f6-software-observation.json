@@ -1,0 +1,286 @@
+{
+  "classification": "scripted keyboard observation on llvmpipe; functional measurements, no owner-hardware acceptance",
+  "hardware_owner_acceptance": false,
+  "source": {
+    "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+    "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+    "dirty": false,
+    "file_count": 1073.0,
+    "tree": "ee57da976a17dd4b66e971795af45589581bd3a7"
+  },
+  "production_combined_file": {
+    "name": "expedition-2026-12-11T17-21-49-24-32296588.json",
+    "sha256": "8fe5f98754b22df534757365c8b58c68ebc8633f3dbbb182580462b6e1512d73"
+  },
+  "production_native_file": {
+    "name": "ES-PHYSICAL-2026-12-11T17-21-49-32301314.json",
+    "sha256": "fb09583964f0edb49d15089d44fcdc9ef8673099dc67f8b772392bfdec2179b6"
+  },
+  "production_physical_payloads_identical": true,
+  "csv_derivation": "External CSV companions derived without dropping or resampling recorded arrays. F6 itself writes JSON. Raw production JSON files remain untouched.",
+  "csv_files": [
+    {
+      "file": "visual-raw-samples.csv",
+      "rows": 258,
+      "sha256": "2e04373c1811372bb9ff4646dfa8eb7775c847ac5d34d4c6e0dad6e863b65d51"
+    },
+    {
+      "file": "physical-frame-intervals.csv",
+      "rows": 257,
+      "sha256": "0f051707caf7e3583ec198742c64a0687799223f6c4a211c075d6c0d7dd954b3"
+    },
+    {
+      "file": "parent-control-callbacks.csv",
+      "rows": 1057,
+      "sha256": "9c6449ca0f435d95ca0fba5bfe83cb0ae4b389c361a536e9d4fd7a19d3031352"
+    },
+    {
+      "file": "synthetic-key-events.csv",
+      "rows": 10,
+      "sha256": "2bc93ed31ce72169df759943ad7ee725a50845d4d9bd80372c2f2286c5d3c962"
+    },
+    {
+      "file": "completed-flight-observations.csv",
+      "rows": 22,
+      "sha256": "3cefd857e76a9a4c615db3c4af6e2c8f246bd27620f92b85e14be1e41efa99c0"
+    }
+  ],
+  "renderer": {
+    "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "api_version": "1.4.305",
+    "classification": "software_rendered",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpu_threads": 9,
+    "device_type": 4,
+    "display_server": "X11",
+    "engine_version": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "hardware_acceptance_claimed": false,
+    "os": "Linux",
+    "rendering_method": "forward_plus",
+    "vendor": "Unknown"
+  },
+  "physical_elapsed_s": 26.401258,
+  "actual_physics_ticks": 1057,
+  "nominal_physics_ticks_per_second": 60,
+  "effective_physics_ticks_per_wall_second_derived": 40.03597101319945,
+  "simulated_seconds_derived_from_ticks": 17.616666666666667,
+  "physical_wall_frame_interval_ms": {
+    "count": 257,
+    "maximum": 4640.561,
+    "mean": 102.45659143968872,
+    "p50": 62.955,
+    "p95": 97.676,
+    "p99": 417.659,
+    "total": 26331.344
+  },
+  "average_sampled_fps": 9.760231000741928,
+  "parent_control_callback_us": {
+    "count": 1057,
+    "maximum": 4945.0,
+    "mean": 93.13528855250709,
+    "p50": 65.0,
+    "p95": 188.0,
+    "p99": 291.0,
+    "total": 98444.0
+  },
+  "visual_summary": {
+    "acceptance": "OBSERVATION_ONLY_OWNER_REVIEW_REQUIRED",
+    "captured_wall_duration_s": 26.345837000000003,
+    "context": {
+      "environment_id": "es:orbital_approach",
+      "hardware_acceptance": false,
+      "mission": "ES-EXPEDITION-004",
+      "motion_source": "completed_physical_snapshots",
+      "phase": "integrated_gameplay",
+      "projection": "perspective",
+      "quality": "balanced",
+      "sector_id": "physical:exterior",
+      "simulation_authority": false,
+      "surface_view": "lit",
+      "transition_load_ms": 978.653
+    },
+    "context_evicted_samples": 0,
+    "context_segments": [
+      {
+        "context": {
+          "environment_id": "es:orbital_approach",
+          "hardware_acceptance": false,
+          "mission": "ES-EXPEDITION-004",
+          "motion_source": "completed_physical_snapshots",
+          "phase": "integrated_gameplay",
+          "projection": "perspective",
+          "quality": "balanced",
+          "sector_id": "physical:exterior",
+          "simulation_authority": false,
+          "surface_view": "lit",
+          "transition_load_ms": 978.653
+        },
+        "id": 0,
+        "retained_frames": 258
+      }
+    ],
+    "cpu_timestamp_samples": 258,
+    "frames_over_16_667_ms": 257,
+    "frames_over_8_333_ms": 258,
+    "frames_seen": 258,
+    "gpu_timestamp_samples": 258,
+    "hitches_over_100_ms": 13,
+    "hitches_over_50_ms": 257,
+    "mean_fps_from_wall_intervals": 9.792818501078557,
+    "measurement_notes": [
+      "Wall frame intervals include pacing, scheduling and all work, and are not GPU time.",
+      "Viewport GPU timestamps cover this viewport only; 0/unsupported values are missing.",
+      "Render CPU adds shared frame-setup work once; script and simulation CPU are not included.",
+      "Particles and translucent overdraw need external GPU capture for causal attribution.",
+      "Warmup is excluded explicitly; scene-transition hitches after warmup remain in this capture.",
+      "Ring retains the newest samples when full; export before overwriting if every frame is needed.",
+      "Raw frame segment IDs preserve the scene/quality context at sample time; summary context is the current view.",
+      "GPU timestamps can lag wall intervals; use steady segments for causal comparisons, not one-frame alignment."
+    ],
+    "mission": "ES-LAYERED-VISUAL-RENAISSANCE-002",
+    "render_counters": {
+      "buffer_memory_bytes": 31080300,
+      "draw_calls": 98,
+      "note": "Engine estimates, not a full GPU residency or utilization measurement.",
+      "objects": 910,
+      "primitives": 11724,
+      "texture_memory_bytes": 283871744,
+      "video_memory_bytes": 368828672
+    },
+    "renderer": {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "api_version": "1.4.305",
+      "classification": "software_rendered",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cpu_threads": 9,
+      "device_type": 4,
+      "display_server": "X11",
+      "engine_version": {
+        "build": "official",
+        "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+        "hex": 263938,
+        "major": 4,
+        "minor": 7,
+        "patch": 2,
+        "status": "stable",
+        "string": "4.7.2-stable (official)",
+        "timestamp": 0
+      },
+      "hardware_acceptance_claimed": false,
+      "os": "Linux",
+      "rendering_method": "forward_plus",
+      "vendor": "Unknown"
+    },
+    "retained_frames": 258,
+    "ring_overwritten": 0,
+    "sample_capacity": 36000,
+    "samples_recorded": 258,
+    "schema_version": 1,
+    "started_at_utc": "2026-12-11 17:21:23",
+    "target_120_over_budget_fraction": 1.0,
+    "target_60_over_budget_fraction": 0.9961240310077519,
+    "viewport_gpu_ms": {
+      "available": true,
+      "count": 258,
+      "max": 4597.13818359375,
+      "p50": 44.97800064086914,
+      "p95": 57.858001708984375,
+      "p99": 632.2479858398438
+    },
+    "viewport_render_cpu_plus_setup_ms": {
+      "available": true,
+      "count": 258,
+      "max": 2.145000014305115,
+      "p50": 0.4940000050067902,
+      "p95": 0.8929999899864197,
+      "p99": 1.3939999780654908
+    },
+    "wall_frame_ms": {
+      "available": true,
+      "count": 258,
+      "max": 4640.577,
+      "p50": 62.968,
+      "p95": 108.609,
+      "p99": 1850.018
+    },
+    "warmup_frames_excluded": 0
+  },
+  "sample_count_notes": "Native parent-control callbacks and rendered-frame intervals have separate sampling cadences; their indices are not equated. Completed-flight observations are sparse observer samples, not every native step.",
+  "input_timing_limit": "Synthetic key timestamps and later completed body observations are retained. No hardware keyboard-to-photon latency or human control-feel acceptance is inferred.",
+  "native_worker_configuration": {
+    "declared_profile": {
+      "configuration_change": {
+        "configured_override_before_scene_sha256": "7e2ce213a6b74cbb99ceb9c0210fd5911c1729ab2f1e7fb5c63820fd3418924c",
+        "default_threads": 2.0,
+        "installed_override_sha256": "2207b0cca85df85b5c93978ab6557569edc114d02260c3a36eb712ed3a8bb38c",
+        "only_setting_changed": true,
+        "requested_threads": 1.0,
+        "setting_key": "physics/rapier/solver/num_threads"
+      },
+      "default_threads": 2.0,
+      "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+      "experimental": true,
+      "generated_override_sha256": "b070fe1d45a421ef801d05b2604a6add4cf37588b1db1a7f8ab869430ae9bb2d",
+      "hardware_acceptance": false,
+      "id": "rapier-workers-1",
+      "qualification_claim": "Not asserted by configuration; see exact-stage qualification results",
+      "rapier_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+      "rapier_tag": "v0.36.1",
+      "requested_threads": 1.0,
+      "schema_version": 1.0,
+      "setting_key": "physics/rapier/solver/num_threads",
+      "source": {
+        "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+        "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+        "dirty": false,
+        "file_count": 1073.0,
+        "tree": "ee57da976a17dd4b66e971795af45589581bd3a7"
+      }
+    },
+    "profile_file_sha256": "e1b943c1d56416f48388f0494bad7a922c7617685342bed68e9f6e3ec24b8fec",
+    "runtime_observed_threads": 1,
+    "scope": "Declared and runtime-observed configuration; no operating-system worker-count or corrected native algorithm claim",
+    "setting_key": "physics/rapier/solver/num_threads"
+  },
+  "declared_native_profile_in_production_build_identity": {
+    "configuration_change": {
+      "configured_override_before_scene_sha256": "7e2ce213a6b74cbb99ceb9c0210fd5911c1729ab2f1e7fb5c63820fd3418924c",
+      "default_threads": 2.0,
+      "installed_override_sha256": "2207b0cca85df85b5c93978ab6557569edc114d02260c3a36eb712ed3a8bb38c",
+      "only_setting_changed": true,
+      "requested_threads": 1.0,
+      "setting_key": "physics/rapier/solver/num_threads"
+    },
+    "default_threads": 2.0,
+    "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+    "experimental": true,
+    "generated_override_sha256": "b070fe1d45a421ef801d05b2604a6add4cf37588b1db1a7f8ab869430ae9bb2d",
+    "hardware_acceptance": false,
+    "id": "rapier-workers-1",
+    "qualification_claim": "Not asserted by configuration; see exact-stage qualification results",
+    "rapier_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "rapier_tag": "v0.36.1",
+    "requested_threads": 1.0,
+    "schema_version": 1.0,
+    "setting_key": "physics/rapier/solver/num_threads",
+    "source": {
+      "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+      "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+      "dirty": false,
+      "file_count": 1073.0,
+      "tree": "ee57da976a17dd4b66e971795af45589581bd3a7"
+    }
+  },
+  "observer_failures": [],
+  "helper_sha256": "d254885c01afc9dbc902074aedae8256f71ecc5aa505ff3aef403fc3002b399e"
+}

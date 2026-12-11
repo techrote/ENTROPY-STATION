@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "source_commit": "2ea00e9aabf449ffd52332fc0d288d903aa88d8e",
+  "scope": "Actual git archive bytes under distinct command-scoped autocrlf settings; engine import not involved",
+  "observations": [
+    {
+      "case": "host_default",
+      "git_configuration_arguments": [],
+      "files": [
+        {
+          "path": "content/architecture/catalogue.json",
+          "matches_git_blob": true,
+          "crlf": 0,
+          "sha256": "a69fe002cafeb15a42b1604cc0c86067cbf3f5fa963bd8a735e6acec53ce2d69",
+          "git_blob_bytes_sha256": "a69fe002cafeb15a42b1604cc0c86067cbf3f5fa963bd8a735e6acec53ce2d69"
+        },
+        {
+          "path": "tests/visual/compositor-alpha.svg",
+          "matches_git_blob": true,
+          "crlf": 0,
+          "sha256": "11950c7c578f65d3359f4cfe694cd7688e939f69b233dc25b3a73723b3baf57a",
+          "git_blob_bytes_sha256": "11950c7c578f65d3359f4cfe694cd7688e939f69b233dc25b3a73723b3baf57a"
+        },
+        {
+          "path": "content/architecture/biomechanical_vault/architecture.png.import",
+          "matches_git_blob": true,
+          "crlf": 0,
+          "sha256": "cf20645275680b50bc6bd327d0e8091da99877931ce3175d69dc98a7c3ce365d",
+          "git_blob_bytes_sha256": "cf20645275680b50bc6bd327d0e8091da99877931ce3175d69dc98a7c3ce365d"
+        }
+      ]
+    },
+    {
+      "case": "windows_autocrlf_control",
+      "git_configuration_arguments": [
+        "-c",
+        "core.autocrlf=true"
+      ],
+      "files": [
+        {
+          "path": "content/architecture/catalogue.json",
+          "matches_git_blob": true,
+          "crlf": 0,
+          "sha256": "a69fe002cafeb15a42b1604cc0c86067cbf3f5fa963bd8a735e6acec53ce2d69",
+          "git_blob_bytes_sha256": "a69fe002cafeb15a42b1604cc0c86067cbf3f5fa963bd8a735e6acec53ce2d69"
+        },
+        {
+          "path": "tests/visual/compositor-alpha.svg",
+          "matches_git_blob": false,
+          "crlf": 1,
+          "sha256": "3111559fee3fb0852fb3baa9dc913bfb05b009b7988cbcc0aba201676b3e1607",
+          "git_blob_bytes_sha256": "11950c7c578f65d3359f4cfe694cd7688e939f69b233dc25b3a73723b3baf57a"
+        },
+        {
+          "path": "content/architecture/biomechanical_vault/architecture.png.import",
+          "matches_git_blob": false,
+          "crlf": 40,
+          "sha256": "250738de02a9aeaaf1ccd006a3cffa49090ac5d734dec2db813cfce587bff0be",
+          "git_blob_bytes_sha256": "cf20645275680b50bc6bd327d0e8091da99877931ce3175d69dc98a7c3ce365d"
+        }
+      ]
+    },
+    {
+      "case": "canonical_export",
+      "git_configuration_arguments": [
+        "-c",
+        "core.autocrlf=true",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf"
+      ],
+      "files": [
+        {
+          "path": "content/architecture/catalogue.json",
+          "matches_git_blob": true,
+          "crlf": 0,
+          "sha256": "a69fe002cafeb15a42b1604cc0c86067cbf3f5fa963bd8a735e6acec53ce2d69",
+          "git_blob_bytes_sha256": "a69fe002cafeb15a42b1604cc0c86067cbf3f5fa963bd8a735e6acec53ce2d69"
+        },
+        {
+          "path": "tests/visual/compositor-alpha.svg",
+          "matches_git_blob": true,
+          "crlf": 0,
+          "sha256": "11950c7c578f65d3359f4cfe694cd7688e939f69b233dc25b3a73723b3baf57a",
+          "git_blob_bytes_sha256": "11950c7c578f65d3359f4cfe694cd7688e939f69b233dc25b3a73723b3baf57a"
+        },
+        {
+          "path": "content/architecture/biomechanical_vault/architecture.png.import",
+          "matches_git_blob": true,
+          "crlf": 0,
+          "sha256": "cf20645275680b50bc6bd327d0e8091da99877931ce3175d69dc98a7c3ce365d",
+          "git_blob_bytes_sha256": "cf20645275680b50bc6bd327d0e8091da99877931ce3175d69dc98a7c3ce365d"
+        }
+      ]
+    }
+  ],
+  "interpretation": "Windows autocrlf changes text=auto SVG/import archive members before engine execution. Explicit autocrlf=false/eol=lf produces selected Git-blob bytes on the same path set. New evaluator pins this source-export policy; no repository or user Git configuration is changed."
+}

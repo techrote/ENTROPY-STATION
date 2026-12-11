@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "mission": "ES-EXPEDITION-CONVERGENCE-004",
+  "classification": "rendered_functional_review_with_adverse_history",
+  "hardware_acceptance": false,
+  "owner_acceptance": false,
+  "archive": "expedition-004-rendered-scar-and-ui-review.zip",
+  "source_boundary": "The d37 folders contain immutable-stage captures. Remaining folders are explicitly working-tree reviews; loaded source hashes are inside each receipt. No review is a final package admission.",
+  "selected_results": [
+    {
+      "artifact": "rendered-final-d37b0f-campaign",
+      "source_commit": "d37b0f43633034fa72d22ac84f3c8a1e3ee63c9d",
+      "checks": 228,
+      "failures": 0,
+      "physics_ticks": 25439,
+      "captures": 9
+    },
+    {
+      "artifact": "rendered-d37-application-diagnostic",
+      "source_commit": "d37b0f43633034fa72d22ac84f3c8a1e3ee63c9d",
+      "captures": 11,
+      "failures": 0,
+      "all_loaded_hashes_match_immutable_stage": true,
+      "observer": "read_only_external_SceneTree_callback"
+    },
+    {
+      "artifact": "rendered-scar-supported-route",
+      "checks": 77,
+      "failures": 0,
+      "physics_ticks": 8066,
+      "captures": 5,
+      "actor_samples": 1182,
+      "outside_actor_samples": 0
+    },
+    {
+      "artifact": "rendered-current-application-ui",
+      "captures": 12,
+      "additional_occlusion_pair": 2,
+      "failures": 0,
+      "errors": 0,
+      "scope": "actual production application, flight, docking, EVA, authority transfer, chart, diagnostics, pause and recovery chooser"
+    }
+  ],
+  "adverse_results": [
+    "Original scar control refused because its authored anchor was10.479m away from the actual shaft frame; preserved30checks1failure.",
+    "First rendered scar return refused occupied_aperture after driver released a physical handhold during render-coupled waits; preserved72checks1failure.",
+    "Original immutable actual-app render stopped after departure and was interrupted; cause unresolved.",
+    "Ordinary wall-clock scar headless attempt had initialization-only output and was interrupted; unresolved and not counted as a pass."
+  ],
+  "files": [
+    {
+      "path": "presentation-cut-regression.log",
+      "bytes": 602,
+      "sha256": "95908f5b75e66101617149484f72f21626a938aad0466836ca45d3fdcc797a05"
+    },
+    {
+      "path": "rendered-current-application-ui/00-main-menu.png",
+      "bytes": 1321921,
+      "sha256": "fb62915c11aaff9362c38b10697edcbd625e5f3def9c67273cde76188068b26f"
+    },
+    {
+      "path": "rendered-current-application-ui/01-departure.png",
+      "bytes": 2536050,
+      "sha256": "00f72e3fdf40bfe4007ab034113f2eba4b178438db6f1acb70b1f3080677d4ea"
+    },
+    {
+      "path": "rendered-current-application-ui/02-powered-approach.png",
+      "bytes": 2513345,
+      "sha256": "3af3347520602582daf2ec688cd22836615f9544cbb871d256ce1817c73cef57"
+    },
+    {
+      "path": "rendered-current-application-ui/03-secured-berth.png",
+      "bytes": 2503865,
+      "sha256": "50c22be0f8f18d932dbd447c6c506e55d5adbe584bfed67b04b0cdce40cad66d"
+    },
+    {
+      "path": "rendered-current-application-ui/04-exterior-tether.png",
+      "bytes": 2517628,
+      "sha256": "7c2650842fa49aed7a9e1710db9006fd2babe092b6f80deb76e86612f5664f6f"
+    },
+    {
+      "path": "rendered-current-application-ui/05-airlock-exterior.png",
+      "bytes": 2508389,
+      "sha256": "6da2b637b95b6ac7fc7910f7ddf02dd63c46e0e3d685ddda5948b08954d97378"
+    },
+    {
+      "path": "rendered-current-application-ui/05a-occlusion-assist-off.png",
+      "bytes": 2504182,
+      "sha256": "203a091aaccb910fcd7f1fec64ca46bbd8a519182ca71282129304e9b4323841"
+    },
+    {
+      "path": "rendered-current-application-ui/05b-occlusion-assist-on.png",
+      "bytes": 2508389,
+      "sha256": "6da2b637b95b6ac7fc7910f7ddf02dd63c46e0e3d685ddda5948b08954d97378"
+    },
+    {
+      "path": "rendered-current-application-ui/06-maintenance-entry.png",
+      "bytes": 2265798,
+      "sha256": "2f85785e1ef30fffdc43fdeff4a71a32178d212fa73c7da4575c346c6d4e0a84"
+    },
+    {
+      "path": "rendered-current-application-ui/07-field-work.png",
+      "bytes": 1426002,
+      "sha256": "8249590ed4d94350dac71c6f420131067332f39c2a3a95c468f3c0deb626e3c9"
+    },
+    {
+      "path": "rendered-current-application-ui/07b-survey-chart.png",
+      "bytes": 1413798,
+      "sha256": "afb96184a2dd3a366c39edfadff15458e5c24ff0931d359a8a7ecc84f0c48d0d"
+    },
+    {
+      "path": "rendered-current-application-ui/08-diagnostics.png",
+      "bytes": 1669199,
+      "sha256": "818207ac43b9475cb30b753dc2c596e685c256aab2e35583bfa94acedf256dd0"
+    },
+    {
+      "path": "rendered-current-application-ui/09-paused-expedition.png",
+      "bytes": 2023265,
+      "sha256": "a9f5988cf37aa8f8b1f849ab354f4702aa0b4fb26826aece7d63d2467a553eae"
+    },
+    {
+      "path": "rendered-current-application-ui/10-checkpoint-selection.png",
+      "bytes": 1830058,
+      "sha256": "bd86ab929d35bb2a6e57f7b2cd587332bf884d0b85d2a0ed9bb5a1787089f595"
+    },
+    {
+      "path": "rendered-current-application-ui/display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "rendered-current-application-ui/render-receipt.json",
+      "bytes": 2679,
+      "sha256": "cc27e4bb83d8383251713343c94c9866fc14636b39612a7d54ffbd9bf68b4da5"
+    },
+    {
+      "path": "rendered-current-application-ui/render.log",
+      "bytes": 2030,
+      "sha256": "733651223e273f3de7eb41a0e9872e530bc183eeed8b3115a1f479f3a64af7cf"
+    },
+    {
+      "path": "rendered-current-application-ui/rendered-expedition.json",
+      "bytes": 396692,
+      "sha256": "114c9b042fefb91f9fb803babd17cd4186a5de5ee4125b16279eca37d1a368e0"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/00-main-menu.png",
+      "bytes": 1321921,
+      "sha256": "fb62915c11aaff9362c38b10697edcbd625e5f3def9c67273cde76188068b26f"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/01-departure.png",
+      "bytes": 2537010,
+      "sha256": "d252b78bd05cd81799aba5dc33b9bbc2a9e842961e77ea2137bc2178715b85f8"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/02-powered-approach.png",
+      "bytes": 2511356,
+      "sha256": "b8e1fe29bc37d7f5095888b470fc98971150925339817fbb5b7ada597525636e"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/03-secured-berth.png",
+      "bytes": 2491391,
+      "sha256": "3a31f44c89ae6ef558d763dbbc5c05764334f37286a4ad08d85d7b9da16b971f"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/04-exterior-tether.png",
+      "bytes": 2505266,
+      "sha256": "e1185d13618c4ccfd52f9e3a0183b75bb71cd134ea2a7842c638cca435463901"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/05-airlock-exterior.png",
+      "bytes": 2497240,
+      "sha256": "4db33cd8838e875361b9f95258312cac588598fb6c7b693b94d8a6c05a1b813f"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/05a-occlusion-assist-off.png",
+      "bytes": 2493084,
+      "sha256": "03de5ff7d4abfeb3bb41debaa6bd294742932c70da85528afd0f31e5c240a8a0"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/05b-occlusion-assist-on.png",
+      "bytes": 2497240,
+      "sha256": "4db33cd8838e875361b9f95258312cac588598fb6c7b693b94d8a6c05a1b813f"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/06-maintenance-entry.png",
+      "bytes": 2233787,
+      "sha256": "ed773113e4d39152201c8903b5129098921767d93ff504dac9debb9405b614e1"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/07-field-work.png",
+      "bytes": 1412502,
+      "sha256": "f5424d6353ef3637794e6a30f36c74a2185737086fe8d4939955daca017eca40"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/08-diagnostics.png",
+      "bytes": 1637156,
+      "sha256": "e4ab6d6f8a0032ac7c97388a2e8cb625b883d66c6d76bf85cf3f50d60b37b752"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/09-paused-expedition.png",
+      "bytes": 1994904,
+      "sha256": "fd42565730961b5ee87f872f54dc8671e3a1207a601182b189b6b724cd654cab"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/10-checkpoint-selection.png",
+      "bytes": 1803545,
+      "sha256": "e83f87ff4dee98dcaa7478da1362071cd745c8bc37cd94452c484a34f3c3f875"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/diagnose_actual_app_render.gd",
+      "bytes": 1870,
+      "sha256": "6f94672fb556fa8013d00f2aa0c694d3137cb8d9054886f6159247c8a62feff2"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/render-receipt.json",
+      "bytes": 3882,
+      "sha256": "906b2c2916c54f14befd660912eb029bdeb456a8e4849d6e9e935c298202393b"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/render.log",
+      "bytes": 194524,
+      "sha256": "f8245b8438f43158dbc03db5dff1b04d17fae6c10431be70277ba97b953bd5fb"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/render_diagnostic_91.py",
+      "bytes": 3051,
+      "sha256": "88081ce5c24480a65c491d5b0b158b93704e6cfaa8b6b67623f4594f87c99fd2"
+    },
+    {
+      "path": "rendered-d37-application-diagnostic/rendered-expedition.json",
+      "bytes": 359335,
+      "sha256": "8805831fd09f33539663b22a69daae14ae6a386fc721aa6a2ff3c5332acafcd8"
+    },
+    {
+      "path": "rendered-final-d37b0f-application/00-main-menu.png",
+      "bytes": 1321921,
+      "sha256": "fb62915c11aaff9362c38b10697edcbd625e5f3def9c67273cde76188068b26f"
+    },
+    {
+      "path": "rendered-final-d37b0f-application/01-departure.png",
+      "bytes": 2537526,
+      "sha256": "36bfb800225506ceb149e537feeff8517241688a2811416d17fee3b791ae21e5"
+    },
+    {
+      "path": "rendered-final-d37b0f-application/display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "rendered-final-d37b0f-application/interrupted-run-status.json",
+      "bytes": 1862,
+      "sha256": "f96b0c040297dec305f3c8561a99f411a73729e2a255eeda31887a6dd6ec191a"
+    },
+    {
+      "path": "rendered-final-d37b0f-application/render.log",
+      "bytes": 689,
+      "sha256": "8f4a0edd905d3d5a2e82e7ad46f346572f6e5ffb9a413567431ea6474b85cc2c"
+    },
+    {
+      "path": "rendered-final-d37b0f-application/rendered-expedition.json",
+      "bytes": 25478,
+      "sha256": "9281f771dff132640984082a883faf3b66d86809ef382a85fda77b51a9e920f3"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/01-docked-at-anchorage.png",
+      "bytes": 2446093,
+      "sha256": "543aaab24d2b478f11b31dfba2dba841c0547775179d9c1f4394b4a501044474"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/02-exterior-airlock.png",
+      "bytes": 2451587,
+      "sha256": "08dd1113d36e5e678a6a329ecea2a72e405554dab08c36a1b1ea17525d893d13"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/03-workshop-evidence.png",
+      "bytes": 2188275,
+      "sha256": "1db1a659b1fb960f28324eb834198030167e40676bf0765f39a9710926414f58"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/04-older-service-way.png",
+      "bytes": 3137734,
+      "sha256": "fbc0cdde41e8cc607e0140de8c50b2a7a24c1109cb2a79a6eb50ad1f382e5014"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/04b-restored-coolant-gallery.png",
+      "bytes": 2141886,
+      "sha256": "8a5a3205b151fbebb0d8e3525e1eba8a8950367feaf8d26bd7803929c0d889a3"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/04c-archive-palimpsest.png",
+      "bytes": 2429859,
+      "sha256": "72f71a0710f49fd5a296d571b5f6ccd054d338c38798cdf4eacd7167bd62eb10"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/05-ancient-installation.png",
+      "bytes": 2454194,
+      "sha256": "e05b129d08333b06623855025e4d058bf9cba32bdc327bdeafe84fdfc8f995f4"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/06-restored-foothold.png",
+      "bytes": 3184917,
+      "sha256": "3018ba75232121a535f73d32fa2f1529dc122b8cd42a9f3b692af1f0f9345787"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/07-returned-with-knowledge.png",
+      "bytes": 2446185,
+      "sha256": "0ed7a5f0a7d1bdd80eaf1ecd002c087bbc449e45d74d541c88ede9761def9984"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/actual-foothold-save.json",
+      "bytes": 186234,
+      "sha256": "967c2c0f1ac5d14349be9e614db6cc34899308d4a153ddc37cdc39ccd284c4db"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/campaign-captures.json",
+      "bytes": 153682,
+      "sha256": "0c2cca19885ab8b3df494d58833a1cfd4a1bfe0050bda7fae0763487b69efe14"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/render-receipt.json",
+      "bytes": 3689,
+      "sha256": "05ae3513c72811268e440b54b993b7edc4fe89a48ba2947a91709ac1e3deaad7"
+    },
+    {
+      "path": "rendered-final-d37b0f-campaign/render.log",
+      "bytes": 19941,
+      "sha256": "2bcab39fac2ad780a16ccaf1369ae114794947d778b832d4f800b6178f555d0a"
+    },
+    {
+      "path": "rendered-scar-corrected-route/00b-actual-workshop-labels.png",
+      "bytes": 2184487,
+      "sha256": "6d2cc57988a33009340f1c68a33bba6a8be4ba797a42d7617b0c3cd426423dab"
+    },
+    {
+      "path": "rendered-scar-corrected-route/01-coolant-before-lower-route.png",
+      "bytes": 2127662,
+      "sha256": "fb14da328d076728cdcf8c191af8ad5c4d23cd0d0b78d60aa95dfd29ace835bb"
+    },
+    {
+      "path": "rendered-scar-corrected-route/02-scar-entry.png",
+      "bytes": 2294174,
+      "sha256": "219fc31d29887b9ba3e971e5b0c1f738db7da7f7a302f0e8d679026001ee6540"
+    },
+    {
+      "path": "rendered-scar-corrected-route/03-registered-breach-and-salvage.png",
+      "bytes": 2270632,
+      "sha256": "085b2cf51fa374c2a634a88e303d1d8df79c740a01a7651a55071136eda64192"
+    },
+    {
+      "path": "rendered-scar-corrected-route/campaign-captures.json",
+      "bytes": 62320,
+      "sha256": "b04705f089b72d97af0593feb271484636274bb6cd632ced85b0bc619f5749bd"
+    },
+    {
+      "path": "rendered-scar-corrected-route/display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "rendered-scar-corrected-route/render-receipt.json",
+      "bytes": 3821,
+      "sha256": "2a72f6f3c1ed254a626d212d42a9503b90a1cef901606584d94d8f20f841b0e9"
+    },
+    {
+      "path": "rendered-scar-corrected-route/render.log",
+      "bytes": 56555,
+      "sha256": "8b4d3cee182e3567171677800eb6305429afdb84fa7efe0936d6c02d56df753e"
+    },
+    {
+      "path": "rendered-scar-corrected-route/scar-route.json",
+      "bytes": 73834,
+      "sha256": "fc9a0537f5a7e88ee79902c08ae744abf1161c549996f6149911c779e8cf3af0"
+    },
+    {
+      "path": "rendered-scar-supported-route/00b-actual-workshop-labels.png",
+      "bytes": 2228012,
+      "sha256": "b1c7d7ef0b9422eb86445a9fd154fa4d884e2d871c9bb1dfc5c904bc66be89eb"
+    },
+    {
+      "path": "rendered-scar-supported-route/01-coolant-before-lower-route.png",
+      "bytes": 2167943,
+      "sha256": "d70b70e71e876ab53122a565355d529eb11e7673262118dc07fc50ea8e224c04"
+    },
+    {
+      "path": "rendered-scar-supported-route/02-scar-entry.png",
+      "bytes": 2344511,
+      "sha256": "afe462b7f693df65273a9a8efdcca6899c56899d6325e6f63e03111cb28b6551"
+    },
+    {
+      "path": "rendered-scar-supported-route/03-registered-breach-and-salvage.png",
+      "bytes": 2322418,
+      "sha256": "1bc3b36cb64ea7032953671c697d4a2e2ff096732e6d814e8c48b1ab3d97f3fa"
+    },
+    {
+      "path": "rendered-scar-supported-route/04-recovered-on-main-deck.png",
+      "bytes": 2183041,
+      "sha256": "45b5eae565e5ba47cc218e41dcfae79ec34146387d32b6e595edcc9ca91b87c7"
+    },
+    {
+      "path": "rendered-scar-supported-route/campaign-captures.json",
+      "bytes": 79451,
+      "sha256": "4fd8869af0a5d6e1b1869ed4abbcdca924ed1f2392c2b3dc1b7ec880759d2d6b"
+    },
+    {
+      "path": "rendered-scar-supported-route/display.log",
+      "bytes": 104,
+      "sha256": "097ccb597eaf2ddecb1c88abec6348ff7c8fccc8c5e68514fa98783af97853bb"
+    },
+    {
+      "path": "rendered-scar-supported-route/render-receipt.json",
+      "bytes": 3803,
+      "sha256": "fafda13724c1b8bdc063bea203446c11dcafc995e027ff0cc70d9b299a8faeb7"
+    },
+    {
+      "path": "rendered-scar-supported-route/render.log",
+      "bytes": 72473,
+      "sha256": "4cd3a0c9d54967699c575310cc189b38348d6b998a46c8e575b7db35e997c3b6"
+    },
+    {
+      "path": "rendered-scar-supported-route/scar-route.json",
+      "bytes": 95448,
+      "sha256": "7087c3239846b5b2466cefe8b40bc2cd67cc9fc46f1ab3744ac5716ccb0cbd0e"
+    },
+    {
+      "path": "scar-corrected-route/scar-route.json",
+      "bytes": 13650,
+      "sha256": "c7880f1a58b24e0f25dea225297180f1388dc7290a98f93eb0a77a30f780f829"
+    },
+    {
+      "path": "scar-corrected-route.log",
+      "bytes": 11417,
+      "sha256": "f70ec8bce36ffa8f4d6346c1a0d21c43611c7ccc2cfc1f9e0397944a9ed01ab3"
+    },
+    {
+      "path": "scar-first-refusal/scar-route.json",
+      "bytes": 1231,
+      "sha256": "7aafc3b80f1777dc5c67f1119ccbb1dbd8e70d011b3c0b3fd5a98b2d9964e670"
+    },
+    {
+      "path": "scar-first-refusal.log",
+      "bytes": 1706,
+      "sha256": "d8d549c16a98789f1e028f9b99264ac0e12550abe2688b89d5cf096ac3bdeaf8"
+    },
+    {
+      "path": "scar-first-route/scar-route.json",
+      "bytes": 7554,
+      "sha256": "a07803577388bfdd5d123584f22c44ab0dab3cb944079c34b60f511b8a62e502"
+    },
+    {
+      "path": "scar-first-route.log",
+      "bytes": 6384,
+      "sha256": "2f164460cdb5902a5efdaefcea4d48941718dd0fd28266d2372b1bfdb543b580"
+    },
+    {
+      "path": "scar-self-contained-route/scar-route.json",
+      "bytes": 13445,
+      "sha256": "d96e850966f903c753b2a56a5471c5fbd47e5885d44222a3e87ab526e5260c3e"
+    },
+    {
+      "path": "scar-self-contained-route.log",
+      "bytes": 11307,
+      "sha256": "6f911fff15cbf4bead8713e594ca31f8fce57a5f90c909fc62a13b570cb11f4c"
+    },
+    {
+      "path": "scar-wall-clock-route.log",
+      "bytes": 377,
+      "sha256": "b3959e92f5b07bb5901e2f623c65ef85b95bef01ae9b58471e32cf07d3f96b93"
+    }
+  ]
+}

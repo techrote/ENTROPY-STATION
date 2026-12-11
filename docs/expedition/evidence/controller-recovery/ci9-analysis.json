@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "classification": "distinct unresolved physical construction refusal; not CI7 waypoint-recovery failure and not a native-process timeout",
+  "source": {
+    "commit": "97d8007f983a0494df808166bcdbbf4aff9e6a8e",
+    "tree": "cb70b5a13fb77dd0ca56901e0a44a1412f028d4a",
+    "dirty": false,
+    "content_sha256": "f16f06a09023dcd99014876ec314d8e8073feaa16f16abca6623fdf1582645f4",
+    "file_count": 1042
+  },
+  "ci": {
+    "run_id": 48823877136,
+    "job_id": 150119725624,
+    "artifact_id": 16544009809,
+    "outer_sha256": "4565977f667a382b1b7794259fd58fa0df1149feb60fb2bdb9cbc547e9852480",
+    "all_materialized_members_hash_verified": true
+  },
+  "failure": {
+    "checks": 156,
+    "failures": [
+      "confirmed operation establish_refuge: { \"ok\": false, \"reason\": \"Physical confirmation required before committing this operation\", &\"detail\": { \"ok\": false, \"transaction_id\": \"expedition:world:sepulchral:31003:2354\", \"receipts\": [], &\"reason\": \"construction_volume_occupied\" } }"
+    ],
+    "stage": "establishing refuge",
+    "returncode": 1,
+    "timed_out": false,
+    "wrapper_elapsed_s": 235.69385535299995,
+    "actual_physics_ticks": 14102,
+    "infrastructure_time_s": 234.699999999991,
+    "final_actor_position_m": [
+      112.441261291504,
+      0.899721562862396,
+      0.0
+    ],
+    "navigation_failure": null,
+    "completion": {
+      "ancient_knowledge": true,
+      "approach": true,
+      "boarded_station": true,
+      "coolant_knowledge": true,
+      "expedition_complete": false,
+      "persistent_foothold": false,
+      "physical_owner_acceptance": false,
+      "returned_to_ship": false,
+      "secured_ship": true,
+      "valuable_equipment_recovered": true
+    },
+    "last_event": {
+      "entity_id": "player:explorer",
+      "event_type": "rejected",
+      "generation": 2,
+      "message": "Physical action refused; inventory and infrastructure remain at their prior commit.",
+      "payload": {
+        "action_id": "establish_refuge",
+        "reason": "construction_volume_occupied"
+      },
+      "schema_version": 1,
+      "sequence": 112,
+      "tick": 14082,
+      "time_s": 234.699999999991
+    },
+    "loaded_source": {
+      "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+      "campaign": "f0a88b7b254c8817d6f90bd38950afcb298dce6423d07a6f888171b059888f1f",
+      "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370"
+    },
+    "log_sha256": "191ab65144c50199e84c38ed7260540e368ff9812cac3d9399f4d17d598df01e"
+  },
+  "physical_preflight": {
+    "source": "physics/expedition/expedition_physics.gd::_preflight_request -> _placement_overlaps",
+    "requested_mount_id": "anchorage:refuge_slot",
+    "derived_mount_world_m": [
+      114.0,
+      1.0,
+      0.0
+    ],
+    "query_size_m": [
+      0.55,
+      0.55
+    ],
+    "query_collision_mask": 7,
+    "max_results": 8,
+    "receipt_has_intersecting_body_id": false,
+    "actor_to_mount_distance_m": 1.5619609874508775,
+    "actor_horizontal_separation_m": 1.5587387084959943,
+    "max_default_capsule_horizontal_extent_plus_query_half_m": 1.175,
+    "scope": "Query parameters and mount are derived from authenticated unchanged source. Actor pose is recorded after refusal. No query was repeated at the historical CI failure state."
+  },
+  "causal_assessment": {
+    "observed": "The native physical owner refused construction after navigation and habitat prerequisites, and the bridge recorded rejection without adopting the staged paid action. No shelter or completed foothold was recorded.",
+    "supported_negative_findings": [
+      "This is not the CI7 failure to reach a hatch waypoint: navigation_failure is absent and the construction request was issued.",
+      "This is not a timeout: the process exited1 and physics/habitat continued.",
+      "The final actor centre is too far from the0.55m placement box to attribute the query hit to the default capsule from pose alone.",
+      "There is no authored resource cache in the refuge room."
+    ],
+    "unknown": "The query discarded intersecting collider identities and the raw log does not contain the final loose-body poses; the actual occupied body or query cause cannot be identified.",
+    "hypotheses_not_findings": [
+      "A real moved loose cargo/source body may occupy the mounting volume.",
+      "A native collision-query/state issue may contribute."
+    ],
+    "rollback_boundary": "Bridge source stages candidate gameplay/infrastructure and adopts only after completed matching physical receipts; the retained event explicitly reports unchanged prior commit. The failed run did not emit a final full inventory ledger, so no independent numeric before/after ledger comparison is available in this artifact.",
+    "effect_of_near_goal_change": "The unpublished test-driver recovery correction addresses CI7 controller activation only. No evidence shows it fixes this distinct construction refusal.",
+    "next_observation_if_authorized": "At a future refusal, test-only logging can preserve current actor and source-body records plus query tick and returned collider IDs, without changing the failure, retrying the operation or loosening admission."
+  },
+  "same_job_application_comparison": {
+    "checks": 215,
+    "failures": [],
+    "loaded_source": {
+      "application": "5b4575602a317d709e6f5612fd6c57c7377ea161ba9ae7b5c38726293330f4de",
+      "base_route": "f0a88b7b254c8817d6f90bd38950afcb298dce6423d07a6f888171b059888f1f",
+      "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+      "campaign": "bc24a12c6a6b06b43553b4e9b6d2f43b43b1afac2f9f36136b32c1d203fe149c",
+      "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+      "soundscape": "14151ccee12b7dfba092bbde52f96b77a80c5f15b922b822ee8213520f12417e"
+    },
+    "completion": {
+      "ancient_knowledge": true,
+      "approach": true,
+      "boarded_station": true,
+      "coolant_knowledge": true,
+      "expedition_complete": true,
+      "persistent_foothold": true,
+      "physical_owner_acceptance": false,
+      "returned_to_ship": true,
+      "secured_ship": true,
+      "valuable_equipment_recovered": true
+    },
+    "establish_receipt": [
+      {
+        "application_receipt": {
+          "generation": 25,
+          "message": "A persistent, breathable foothold has been established. Save the expedition.",
+          "ok": true,
+          "physical_receipt": {
+            "completed": true,
+            "ok": true,
+            "receipts": [
+              {
+                "accepted": true,
+                "completed": true,
+                "entity_id": "construction:anchorage:refuge_slot",
+                "event_type": "construction_attachment_request",
+                "generation": 0,
+                "mass_after_kg": 1.75,
+                "physical_entity_id": "construction:anchorage:refuge_slot",
+                "physics_domain": "2d",
+                "physics_generation": 2,
+                "reason": "physical_fixed_mount_created",
+                "sequence": 38,
+                "tick": 14090,
+                "transaction_id": "expedition:world:sepulchral:31003:2353"
+              },
+              {
+                "accepted": true,
+                "completed": true,
+                "entity_id": "player:explorer",
+                "event_type": "inventory_mass_update_request",
+                "generation": 25,
+                "incoming_momentum_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mass_after_kg": 127.55,
+                "mass_before_kg": 129.300003051758,
+                "mass_exchange_model": "coincident_carried_payload; source velocity retained, removed payload leaves at carrier velocity",
+                "physics_generation": 2,
+                "sequence": 39,
+                "tick": 14090,
+                "transaction_id": "expedition:world:sepulchral:31003:2353"
+              }
+            ],
+            "transaction_id": "expedition:world:sepulchral:31003:2353"
+          },
+          "reason": ""
+        },
+        "command": {
+          "action": "establish_refuge",
+          "params": {},
+          "target": "anchorage:refuge_slot"
+        },
+        "completed_tick": 14090,
+        "issued_tick": 14089,
+        "serial": 36
+      }
+    ],
+    "log_sha256": "a7b4d330906d8668ffbcdc74efb2cf733a4b1541b2a529fd8d3d692afd3a4668"
+  },
+  "no_new_test_or_rerun": true,
+  "no_runtime_or_native_edit": true,
+  "hardware_acceptance": false
+}
