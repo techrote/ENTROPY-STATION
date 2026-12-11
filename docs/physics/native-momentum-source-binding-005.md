@@ -52,3 +52,31 @@ state-joints-v1 has eight additional stock-CCD failures. These controls use the
 same original oracle and preserve their source identities; a successful prior
 CCD row cannot be attached to a stock-CCD evaluator. Final cumulative candidates
 must bind and run the actual native source before they are selected.
+
+## Auditing archived source on another machine
+
+The native source archive preserves the original wrapper manifest, including
+absolute native patch paths from its build runner. Those paths may not exist on
+a different machine. Do not edit the authenticated archive in place. Use the
+metadata-only relocation auditor with the original completed native package,
+the extracted source archive and the completed exact-source oracle receipt:
+
+```text
+python tools/physical/audit_native_wrapper_features_005.py --native-candidate <package>/native-candidate.json --native-source-work <extracted-native-source-work> --oracle-build <native-oracle>/momentum-build.json --work <empty-metadata-work> --output <metadata-audit-reports>
+```
+
+It first authenticates the four library bytes, the build-time inventory and all
+original sources. It copies the wrapper's inventoried files into separate work,
+translates only the generated path-only native patch declarations, and compares
+the parsed manifest to prove no other configuration changed. Locked, offline
+Cargo metadata then resolves the actual native feature union, which must equal
+the original source-bound oracle's union. The lock stays unchanged and all
+original inputs are reauthenticated afterward. The report retains each exact
+path translation, original and metadata-copy manifest hashes, full compressed
+metadata and the final match or failure. It never rebuilds a native library.
+
+Use the pinned compiler and an already populated authenticated Cargo cache.
+Successful path relocation alone is not a completed candidate audit. The helper
+rejects incomplete native builds and an oracle receipt bound to another native
+candidate. The initial mechanism review covers actual Linux path relocation and
+a synthetic Windows path-syntax control; it makes no Windows runtime claim.

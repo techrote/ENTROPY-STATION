@@ -1,0 +1,134 @@
+{
+  "scope": "Metadata-copy relocation mechanism only. Actual Linux paths and a synthetic Windows path-syntax control; local D021 build is incomplete and whole completed-candidate audit awaits CI artifacts. Windows runtime behavior is not qualified by this syntax control.",
+  "status": "RELOCATION_METADATA_UNION_MATCH",
+  "cases": [
+    {
+      "case": "actual-linux-paths",
+      "translations": [
+        {
+          "crate": "parry3d",
+          "original_path": "/workspace/scratch/63dbffe3448c/cumulative-native-001-work/sources/parry3d",
+          "metadata_path": "/workspace/scratch/63dbffe3448c/momentum-metadata-relocation-check/relocated-sources/parry3d"
+        },
+        {
+          "crate": "rapier2d",
+          "original_path": "/workspace/scratch/63dbffe3448c/cumulative-native-001-work/sources/rapier2d",
+          "metadata_path": "/workspace/scratch/63dbffe3448c/momentum-metadata-relocation-check/relocated-sources/rapier2d"
+        },
+        {
+          "crate": "rapier3d",
+          "original_path": "/workspace/scratch/63dbffe3448c/cumulative-native-001-work/sources/rapier3d",
+          "metadata_path": "/workspace/scratch/63dbffe3448c/momentum-metadata-relocation-check/relocated-sources/rapier3d"
+        }
+      ],
+      "metadata_lock_unchanged": true,
+      "resolved_union_matches_original": true,
+      "metadata_gzip_sha256": "9cbb0a3b1cc48a131950ce398a9c05039aaaa3bcd71b0bd2bab0b4ffd0f96361",
+      "original_wrapper_manifest_sha256": "a46129beda80c016868004fafe3ad3ce39f3466b8458ba514f5e7b7a8c7d6259",
+      "metadata_wrapper_manifest_sha256": "0d0720ba4535f76a1f58dbbc9bc7c63dda580abf7aff56f33a857504960ee7c7"
+    },
+    {
+      "case": "synthetic-windows-path-syntax",
+      "translations": [
+        {
+          "crate": "parry3d",
+          "original_path": "D:\\a\\_temp\\es-cumulative-build\\sources\\parry3d",
+          "metadata_path": "/workspace/scratch/63dbffe3448c/momentum-metadata-relocation-check/relocated-sources/parry3d"
+        },
+        {
+          "crate": "rapier2d",
+          "original_path": "D:\\a\\_temp\\es-cumulative-build\\sources\\rapier2d",
+          "metadata_path": "/workspace/scratch/63dbffe3448c/momentum-metadata-relocation-check/relocated-sources/rapier2d"
+        },
+        {
+          "crate": "rapier3d",
+          "original_path": "D:\\a\\_temp\\es-cumulative-build\\sources\\rapier3d",
+          "metadata_path": "/workspace/scratch/63dbffe3448c/momentum-metadata-relocation-check/relocated-sources/rapier3d"
+        }
+      ],
+      "metadata_lock_unchanged": true,
+      "resolved_union_matches_original": true,
+      "metadata_gzip_sha256": "07d2ec18aecd36e33769371d8df0f3e7bdff8fe97500b2d41fb0e17b76e2e265",
+      "original_wrapper_manifest_sha256": "05e61be3a519d9c66d4ff23d79747810d9853a598685c46143e69c31eb882732",
+      "metadata_wrapper_manifest_sha256": "0d0720ba4535f76a1f58dbbc9bc7c63dda580abf7aff56f33a857504960ee7c7"
+    }
+  ],
+  "original_manifests_unchanged": true,
+  "actual_resolved_feature_union": {
+    "rapier3d": {
+      "version": "0.36.1",
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "enhanced-determinism",
+        "f32",
+        "parallel",
+        "serde-serialize",
+        "std"
+      ]
+    },
+    "parry3d": {
+      "version": "0.31.1",
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "downcast-rs",
+        "ena",
+        "enhanced-determinism",
+        "f32",
+        "hashbrown",
+        "indexmap",
+        "parallel",
+        "rayon",
+        "required-features",
+        "rstar",
+        "serde",
+        "serde-serialize",
+        "serde_arrays",
+        "slab",
+        "smallvec",
+        "spade",
+        "std"
+      ]
+    },
+    "glamx": {
+      "version": "0.3.1",
+      "features": [
+        "all-types",
+        "approx",
+        "default",
+        "f64",
+        "float-types",
+        "glamx-serde",
+        "i16",
+        "i32",
+        "i64",
+        "i8",
+        "integer-types",
+        "isize",
+        "libm",
+        "nalgebra",
+        "nostd-libm",
+        "scalar-math",
+        "serde",
+        "size-types",
+        "std",
+        "u16",
+        "u32",
+        "u64",
+        "u8",
+        "usize"
+      ]
+    },
+    "serde_json": {
+      "version": "1.0.154",
+      "features": [
+        "default",
+        "std"
+      ]
+    }
+  },
+  "native_compilation": false
+}
