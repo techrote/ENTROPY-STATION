@@ -3,6 +3,8 @@ extends RigidBody2D
 ## ISOLATED EXPERIMENT: paired support forces in pre-solve Node callback.
 const Session = preload("res://gameplay/actors/actor_session.gd")
 var _pending_support_exchange: Dictionary = {}
+var support_exchange_sample_count: int = 0
+var support_exchange_max_delay_ticks: int = 0
 const PPM: float = 64.0
 var entity_id: String = "astronaut:unassigned"
 var sector_id: String = "physical:interior"
@@ -263,7 +265,7 @@ func apply_hazard_force(force_n: Vector3, damage_amount: float = 0.0) -> bool:
 
 func _queue_support_exchange(force: Vector3, torque: Vector3, impulse: Vector3) -> void:
 	var surface: Node2D = _support.collider
-	_pending_support_exchange = {"surface": weakref(surface), "generation": generation,
+	_pending_support_exchange = {"surface": weakref(surface), "generation": generation, "prepared_tick": Engine.get_physics_frames(),
 		"local_point_m": canonical(surface.to_local(canvas(Vector3(_support.position)))),
 		"force_n": force, "torque_nm": torque, "impulse_ns": impulse}
 
@@ -275,14 +277,16 @@ func _physics_process(_delta: float) -> void:
 	if not authority_active or not session.vehicle_id.is_empty() or int(pending.generation) != generation:
 		return
 	var surface: Object = pending.surface.get_ref()
-	if not is_instance_valid(surface) or surface.is_queued_for_deletion() or surface.collision_layer == 0:
+	if not surface is CollisionObject2D or surface.is_queued_for_deletion() or surface.collision_layer == 0:
 		return
 	var point: Vector3 = canonical(surface.to_global(canvas(pending.local_point_m)))
 	var p: Vector3 = canonical(global_position)
 	var force: Vector3 = pending.force_n
 	var torque: Vector3 = pending.torque_nm
 	var impulse: Vector3 = pending.impulse_ns
-	# Both bodies receive the same phase/API before their integration callbacks.
+	support_exchange_sample_count += 1
+	support_exchange_max_delay_ticks = maxi(support_exchange_max_delay_ticks, Engine.get_physics_frames() - int(pending.prepared_tick))
+	# Both bodies receive the same Node phase/API before the next physics solve.
 	apply_central_force(canvas(force))
 	apply_torque(-torque.z * PPM * PPM)
 	if impulse.length_squared() > 0.0:

@@ -430,7 +430,10 @@ func _case(actor_first: bool) -> void:
 	_check(flushed.linear_momentum_kg_m_s[0] < 0.05 and flushed.linear_momentum_kg_m_s[1] < 0.05, order + " no-force flush retains linear closure")
 	_check(flushed.angular_momentum_kg_m2_s[0] < 2.0 and flushed.angular_momentum_kg_m2_s[1] < 2.0, order + " no-force flush retains angular closure")
 	_check(not suit2.magnetic and not suit3.magnetic, order + " no-force control actually detached")
-	metrics[order] = {"initial": initial, "loaded": loaded, "flushed": flushed, "actual_ticks": Engine.get_physics_frames() - started}
+	_check(suit2.support_exchange_sample_count > 0 and suit3.support_exchange_sample_count > 0 and suit2.support_exchange_max_delay_ticks <= 1 and suit3.support_exchange_max_delay_ticks <= 1, order + " support publication delay at most one fixed tick")
+	metrics[order] = {"initial": initial, "loaded": loaded, "flushed": flushed, "actual_ticks": Engine.get_physics_frames() - started,
+		"support_exchange_samples": [suit2.support_exchange_sample_count, suit3.support_exchange_sample_count],
+		"max_publication_delay_ticks": [suit2.support_exchange_max_delay_ticks, suit3.support_exchange_max_delay_ticks]}
 	for body: Node in [suit2, suit3, pad2, pad3]:
 		body.queue_free()
 	await _step(3)

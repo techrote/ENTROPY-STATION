@@ -1,6 +1,6 @@
 # Isolated support exchange experiment
 
-Candidate only. Selected astronaut adapters remain unchanged. The experiment prepares the support command in the integration callback, then applies both participants through RigidBody APIs in one pre-solve Node physics callback on the next fixed tick. It includes the torque couple from centre-applied actuation and foot-point reaction, generation fencing and retired-support rejection. This adds one fixed-tick support control delay; full movement, grounding, jump and rotating-support regression remains necessary before selection.
+Candidate only. Selected astronaut adapters remain unchanged. The experiment prepares the support command in the integration callback, then applies both participants through RigidBody APIs in one pre-solve Node physics callback at the next Node physics callback. It includes the torque couple from centre-applied actuation and foot-point reaction, generation fencing and retired-support rejection. The cohort measures actual preparation-to-publication delay and bounds it to at most one fixed tick; full movement, grounding, jump and rotating-support regression remains necessary before selection.
 
 Run:
 
