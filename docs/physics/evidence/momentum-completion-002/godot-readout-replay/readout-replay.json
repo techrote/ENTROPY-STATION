@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "status": "EXACT_APPLICATION_READOUT_REPLAY",
+  "scope": "Readout diagnostic only. No physical implementation changed and no acceptance gate waived.",
+  "source_build_sha256": "93b8c925b7de3d899db81aef1bbd84c135dda95592399f8e6d394819487f3478",
+  "source_bound_candidate": "es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+  "native_original_raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+  "application_report_sha256": "3787e5e07a10b3b217a8e2419a8fa4f6bf30f3a8891b18560268a766228f2bfb",
+  "fixture_sha256": "4f98ac73281e87aeb2c2bf6f43972bd146d8507d4ca3c40e9d5bc6a0f8a483cd",
+  "wrapper_types_sha256": "48fd274832069325e3ea1e23eacb1d6c28e051cdcd239436118f97ae38d580af",
+  "python_tool_sha256": "cab3ddbef650a9d70d77f46c2321bf3100e7d0a8b5c72243f2fd3c23eb43de3a",
+  "godot_tool_sha256": "5e34f602bfc88978b716c9a0e16d359f3c4c3b6a4f8196a715624c5b75203220",
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "command": [
+    "/workspace/scratch/9e5d3d50aae9/collision-wrapper-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/es-momentum-probe-003/readout-reproduction",
+    "--script",
+    "res://probe_godot_momentum_readout_005.gd",
+    "--",
+    "/tmp/es-momentum-probe-003/readout-reproduction/input.json",
+    "/tmp/es-momentum-probe-003/readout-reproduction/result.json"
+  ],
+  "returncode": 0,
+  "comparisons": [
+    {
+      "case": "utility_60hz_head_on",
+      "profile": "utility-broadside-60",
+      "native_tick_offset": 4,
+      "selected_samples": 7,
+      "position_velocity_spin_all_f32_bits_equal": true,
+      "quaternion_components_compared": 56,
+      "all_quaternion_f32_bits_equal": true,
+      "final_original_H_vector_all_f32_bits_equal": true
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "profile": "utility-broadside-120",
+      "native_tick_offset": 4,
+      "selected_samples": 7,
+      "position_velocity_spin_all_f32_bits_equal": true,
+      "quaternion_components_compared": 56,
+      "all_quaternion_f32_bits_equal": true,
+      "final_original_H_vector_all_f32_bits_equal": true
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "profile": "cutter-broadside-60",
+      "native_tick_offset": 4,
+      "selected_samples": 7,
+      "position_velocity_spin_all_f32_bits_equal": true,
+      "quaternion_components_compared": 56,
+      "all_quaternion_f32_bits_equal": true,
+      "final_original_H_vector_all_f32_bits_equal": true
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "profile": "cutter-broadside-120",
+      "native_tick_offset": 4,
+      "selected_samples": 8,
+      "position_velocity_spin_all_f32_bits_equal": true,
+      "quaternion_components_compared": 64,
+      "all_quaternion_f32_bits_equal": true,
+      "final_original_H_vector_all_f32_bits_equal": true
+    }
+  ],
+  "counterfactual_final_readouts": [
+    {
+      "case": "utility_60hz_head_on",
+      "publication": "current-wrapper",
+      "final_H": [
+        0.0001220703125,
+        0.0,
+        0.0
+      ],
+      "final_H_norm": 0.0001220703125,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": false
+    },
+    {
+      "case": "utility_60hz_head_on",
+      "publication": "native-axes",
+      "final_H": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_H_norm": 0.0,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "utility_60hz_head_on",
+      "publication": "f64-unit-recomputed-scale",
+      "final_H": [
+        0.0001220703125,
+        0.0,
+        0.0
+      ],
+      "final_H_norm": 0.0001220703125,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "utility_60hz_head_on",
+      "publication": "f64-unit-authored-scale",
+      "final_H": [
+        0.0001220703125,
+        0.0,
+        0.0
+      ],
+      "final_H_norm": 0.0001220703125,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "publication": "current-wrapper",
+      "final_H": [
+        -0.000244140625,
+        0.0,
+        0.0
+      ],
+      "final_H_norm": 0.000244140625,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": false
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "publication": "native-axes",
+      "final_H": [
+        -6.103515625e-05,
+        0.0,
+        0.0
+      ],
+      "final_H_norm": 6.103515625e-05,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "publication": "f64-unit-recomputed-scale",
+      "final_H": [
+        -0.0001220703125,
+        0.0,
+        0.0
+      ],
+      "final_H_norm": 0.0001220703125,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "publication": "f64-unit-authored-scale",
+      "final_H": [
+        -0.000244140625,
+        0.0,
+        0.0
+      ],
+      "final_H_norm": 0.000244140625,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "publication": "current-wrapper",
+      "final_H": [
+        0.000244140625,
+        -0.001220703125,
+        -6.103515625e-05
+      ],
+      "final_H_norm": 0.00124637316912413,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": false
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "publication": "native-axes",
+      "final_H": [
+        -0.000579833984375,
+        -0.000732421875,
+        0.0
+      ],
+      "final_H_norm": 0.00093415699666366,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "publication": "f64-unit-recomputed-scale",
+      "final_H": [
+        -0.00048828125,
+        -0.000732421875,
+        0.0
+      ],
+      "final_H_norm": 0.000880261533893645,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "publication": "f64-unit-authored-scale",
+      "final_H": [
+        -0.000457763671875,
+        -0.0009765625,
+        0.0
+      ],
+      "final_H_norm": 0.00107852765358984,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "publication": "current-wrapper",
+      "final_H": [
+        6.103515625e-05,
+        0.00146484375,
+        -0.0001220703125
+      ],
+      "final_H_norm": 0.00147118780296296,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": false
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "publication": "native-axes",
+      "final_H": [
+        4.57763671875e-05,
+        0.000732421875,
+        0.0
+      ],
+      "final_H_norm": 0.000733850989490747,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "publication": "f64-unit-recomputed-scale",
+      "final_H": [
+        0.0001678466796875,
+        0.000732421875,
+        -0.00018310546875
+      ],
+      "final_H_norm": 0.000773396342992783,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "publication": "f64-unit-authored-scale",
+      "final_H": [
+        0.0001678466796875,
+        0.000732421875,
+        -0.0001220703125
+      ],
+      "final_H_norm": 0.00076125911436975,
+      "unchanged_original_limit": 0.001,
+      "counterfactual_readout_only": true
+    }
+  ],
+  "publication_geometry_diagnostics": [
+    {
+      "case": "utility_60hz_head_on",
+      "publication": "current-wrapper",
+      "max_unit_authored_column_scale_drift": 1.3709068298339844e-06,
+      "max_unscaled_rotation_orthogonality_error": 5.918544054850372e-08
+    },
+    {
+      "case": "utility_60hz_head_on",
+      "publication": "native-axes",
+      "max_unit_authored_column_scale_drift": 1.0132789611816406e-06,
+      "max_unscaled_rotation_orthogonality_error": 2.717775831051483e-07
+    },
+    {
+      "case": "utility_60hz_head_on",
+      "publication": "f64-unit-recomputed-scale",
+      "max_unit_authored_column_scale_drift": 1.3709068298339844e-06,
+      "max_unscaled_rotation_orthogonality_error": 5.87356410175488e-08
+    },
+    {
+      "case": "utility_60hz_head_on",
+      "publication": "f64-unit-authored-scale",
+      "max_unit_authored_column_scale_drift": 5.960464477539063e-08,
+      "max_unscaled_rotation_orthogonality_error": 5.87356410175488e-08
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "publication": "current-wrapper",
+      "max_unit_authored_column_scale_drift": 1.9669532775878906e-06,
+      "max_unscaled_rotation_orthogonality_error": 7.327383055866221e-08
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "publication": "native-axes",
+      "max_unit_authored_column_scale_drift": 2.384185791015625e-06,
+      "max_unscaled_rotation_orthogonality_error": 2.5056122920918966e-07
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "publication": "f64-unit-recomputed-scale",
+      "max_unit_authored_column_scale_drift": 1.9669532775878906e-06,
+      "max_unscaled_rotation_orthogonality_error": 6.068943969594898e-08
+    },
+    {
+      "case": "utility_120hz_head_on",
+      "publication": "f64-unit-authored-scale",
+      "max_unit_authored_column_scale_drift": 5.960464477539063e-08,
+      "max_unscaled_rotation_orthogonality_error": 6.068943969594898e-08
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "publication": "current-wrapper",
+      "max_unit_authored_column_scale_drift": 1.0728836059570312e-06,
+      "max_unscaled_rotation_orthogonality_error": 7.741684715512065e-08
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "publication": "native-axes",
+      "max_unit_authored_column_scale_drift": 1.1920928955078125e-06,
+      "max_unscaled_rotation_orthogonality_error": 2.3858713960045463e-07
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "publication": "f64-unit-recomputed-scale",
+      "max_unit_authored_column_scale_drift": 1.1920928955078125e-06,
+      "max_unscaled_rotation_orthogonality_error": 6.460601498226026e-08
+    },
+    {
+      "case": "cutter_60hz_head_on",
+      "publication": "f64-unit-authored-scale",
+      "max_unit_authored_column_scale_drift": 5.960464477539063e-08,
+      "max_unscaled_rotation_orthogonality_error": 6.460601498226026e-08
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "publication": "current-wrapper",
+      "max_unit_authored_column_scale_drift": 2.0265579223632812e-06,
+      "max_unscaled_rotation_orthogonality_error": 1.0250743986972566e-07
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "publication": "native-axes",
+      "max_unit_authored_column_scale_drift": 2.8014183044433594e-06,
+      "max_unscaled_rotation_orthogonality_error": 2.478769287606042e-07
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "publication": "f64-unit-recomputed-scale",
+      "max_unit_authored_column_scale_drift": 1.7881393432617188e-06,
+      "max_unscaled_rotation_orthogonality_error": 6.398464669210568e-08
+    },
+    {
+      "case": "cutter_120hz_head_on",
+      "publication": "f64-unit-authored-scale",
+      "max_unit_authored_column_scale_drift": 5.960464477539063e-08,
+      "max_unscaled_rotation_orthogonality_error": 6.398464669210568e-08
+    }
+  ],
+  "limitations": [
+    "Counterfactual basis variants reuse unchanged trajectories; they are not actual application qualification.",
+    "All fixtures here author unit scale. General nonuniform/mirrored scale and lifecycle are unqualified.",
+    "Different f32 representations can change the original score without fixing physics; no variant is selected on this evidence.",
+    "The authored-unit f64 reference still fails cutter60; normalization alone does not establish closure."
+  ],
+  "physical_correction_selected": false,
+  "original_application_failure_retained": true
+}
