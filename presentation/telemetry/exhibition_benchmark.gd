@@ -106,6 +106,10 @@ func _run() -> void:
 		_fail(plan_error)
 		await _finish(false)
 		return
+	if _scenarios.is_empty():
+		_fail("Benchmark plan is empty; refusing to start an observation.")
+		await _finish(false)
+		return
 	if not _prepare_output():
 		await _finish(false)
 		return
@@ -230,7 +234,11 @@ func _build_plan() -> String:
 		var selected: int = _environment_arg.to_int()
 		if selected < 0 or selected >= catalogue.size(): return "Requested environment index is outside the catalogue."
 		environments.append(selected)
-	var qualities: Array[String] = QUALITY_NAMES.duplicate() if _sweep_quality else [_quality]
+	var qualities: Array[String] = []
+	if _sweep_quality:
+		qualities.assign(QUALITY_NAMES)
+	else:
+		qualities.append(_quality)
 	var count: int = environments.size() * qualities.size()
 	if count == 0: return "No environments selected."
 	for quality_name: String in qualities:
@@ -354,7 +362,7 @@ func _finish(completed: bool) -> void:
 	if is_instance_valid(_stage) and bool(_stage.get("_transition_busy")):
 		_transition_drained = false
 		_errors.append("Pending transition did not drain before shutdown.")
-	if not _headless_smoke and DisplayServer.get_name() != "headless" and not _output.is_empty():
+	if not _headless_smoke and DisplayServer.get_name() != "headless" and _output_prepared:
 		await RenderingServer.frame_post_draw
 		_capture_image_size = await _save_view("final_view.png")
 	if _capture_started_us > 0:
