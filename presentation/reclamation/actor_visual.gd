@@ -18,6 +18,8 @@ var _last_observation: Dictionary = {}
 var _visual_time := 0.0
 var _material: ShaderMaterial
 var _wheel_visuals: Array[Node2D] = []
+var _selection_strength := 0.0
+var _contact_shadow: Node2D
 
 func configure(actor: Node2D) -> bool:
 	_actor = actor
@@ -56,6 +58,12 @@ func configure(actor: Node2D) -> bool:
 	z_index = 2
 	if _family == "buggy":
 		_dress_wheels()
+	_contact_shadow = Node2D.new()
+	_contact_shadow.name = "ObservedSupportContactAccent"
+	_contact_shadow.top_level = true
+	_contact_shadow.z_index = -2
+	add_child(_contact_shadow)
+	_contact_shadow.draw.connect(_draw_contact_shadow)
 	return true
 
 func _dress_wheels() -> void:
@@ -93,13 +101,34 @@ func _process(delta: float) -> void:
 	_visual_time += delta
 	if _actor.has_method("observation"):
 		_last_observation = _actor.call("observation")
+	_selection_strength = lerpf(_selection_strength,1.0 if bool(_last_observation.get("controlled",false)) else 0.0,1.0-exp(-7.0*delta))
 	if _material != null:
 		_material.set_shader_parameter("power_fraction",float(_last_observation.get("energy_fraction",1.0)))
+		_material.set_shader_parameter("selection_contrast",_selection_strength)
+	if is_instance_valid(_contact_shadow):
+		# Native support is already in world coordinates, including wheel contacts.
+		# Skip stale points when support disappears; this is a visual accent only.
+		_contact_shadow.visible = bool(_last_observation.get("grounded",false)) and is_instance_valid(_actor.get("_support_body"))
+		if _contact_shadow.visible:
+			_contact_shadow.global_position = _actor.get("_support_point")
+			var normal: Vector2 = _actor.get("support_normal")
+			_contact_shadow.global_rotation = normal.angle()+PI*0.5
+			_contact_shadow.queue_redraw()
 	queue_redraw()
+
+func _draw_contact_shadow() -> void:
+	var width := float({"spacecraft":50.0,"drone":12.0,"gyrocrate":28.0,"buggy":20.0}.get(_family,12.0))
+	for scale_value in [1.0,0.66]:
+		var points := PackedVector2Array()
+		for index in range(32):
+			var angle := TAU*float(index)/32.0
+			points.append(Vector2(cos(angle)*width*scale_value,sin(angle)*3.2*scale_value))
+		_contact_shadow.draw_colored_polygon(points,Color(0.015,0.02,0.023,0.13))
 
 func _draw() -> void:
 	if _last_observation.is_empty():
 		return
+	_draw_selection()
 	if _family == "gyrocrate":
 		var charge := clampf(float(_last_observation.get("actuator",{}).get("flywheel_j",0.0))/887.25,0.0,1.0)
 		draw_arc(Vector2.ZERO,9.0,-PI*0.5,-PI*0.5+TAU*charge,32,Color(0.4,0.95,0.9,0.85),1.5,true)
@@ -138,11 +167,15 @@ func _draw() -> void:
 			var width_px := (8.0+throttle*6.0)*scale_factor
 			draw_colored_polygon(PackedVector2Array([start+Vector2(-width_px,0),start+Vector2(width_px,0),start+Vector2(width_px*0.34,length_px*0.72),start+Vector2(0,length_px),start+Vector2(-width_px*0.34,length_px*0.72)]),Color(0.2,0.64,1.0,0.55))
 			draw_line(start,start+Vector2(0,length_px*0.74),Color(0.7,0.97,1.0,0.9),maxf(1.2,4.0*scale_factor),true)
-	if bool(_last_observation.get("controlled",false)):
-		var half: Vector2 = SKINS[_family].size*0.54
-		var length_px := 8.0 if scale_factor==1.0 else 4.0
-		for sx in [-1.0,1.0]:
-			for sy in [-1.0,1.0]:
-				var point := Vector2(half.x*sx,half.y*sy)
-				draw_line(point,point-Vector2(length_px*sx,0),Color(0.53,0.9,0.86,0.5),1.0,true)
-				draw_line(point,point-Vector2(0,length_px*sy),Color(0.53,0.9,0.86,0.5),1.0,true)
+
+func _draw_selection() -> void:
+	if _selection_strength < 0.01 or not SKINS.has(_family):return
+	var half: Vector2 = SKINS[_family].size*0.56
+	var offset: Vector2 = SKINS[_family].offset
+	var length_px := 8.0 if _family == "spacecraft" else 4.0
+	var tint := Color(0.64,0.96,0.9,0.68*_selection_strength)
+	for sx in [-1.0,1.0]:
+		for sy in [-1.0,1.0]:
+			var point := offset+Vector2(half.x*sx,half.y*sy)
+			draw_line(point,point-Vector2(length_px*sx,0),tint,1.0,true)
+			draw_line(point,point-Vector2(0,length_px*sy),tint,1.0,true)
