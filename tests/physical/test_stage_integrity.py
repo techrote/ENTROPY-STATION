@@ -197,9 +197,14 @@ class StageIntegrityFixtures(unittest.TestCase):
 
     def texture_import_regeneration(self, importer: str = "texture") -> dict:
         relative = "addons/godot-rapier3d/logo_square_3d.png.import"
-        upstream = b'[remap]\nimporter="texture"\npath="res://.godot/imported/upstream.ctex"\n'
-        generated = ('[remap]\nimporter="' + importer +
-                     '"\npath="res://.godot/imported/engine-regenerated.ctex"\n').encode()
+        # Exact upstream Godot metadata contains a multi-line Variant dictionary.
+        # Python ConfigParser rejects its closing brace; keep that real syntax.
+        fixture = ROOT / "tests/physical/fixtures/rapier_logo_square_3d_import.txt"
+        upstream = fixture.read_bytes()
+        generated = (upstream.decode("utf-8")
+                     .replace('importer="texture"', 'importer="' + importer + '"', 1)
+                     .replace("4953b16f2b4cfb8e3bfadc855312a3f9",
+                              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")).encode()
         self.write(relative, generated)
         self.receipt["dependencies"]["installed_files"].append(
             {"path": relative, "sha256": digest(upstream), "bytes": len(upstream)})
@@ -275,6 +280,40 @@ class StageIntegrityFixtures(unittest.TestCase):
         row["generated_sha256"] = digest(generated)
         self.write_json("import-metadata-layout.json", [row])
         with self.assertRaisesRegex(StageIntegrityError, "Only the texture importer"):
+            verify_stage(self.stage)
+
+    def test_real_godot_variant_dictionary_is_supported(self) -> None:
+        row = self.texture_import_regeneration()
+        generated = (self.stage / row["path"]).read_text()
+        self.assertIn('metadata={\n"vram_texture": false\n}', generated)
+        self.assertTrue(verify_stage(self.stage)["accepted"])
+
+    def test_duplicate_importer_scalar_is_rejected(self) -> None:
+        row = self.texture_import_regeneration()
+        generated = (self.stage / row["path"]).read_bytes().replace(
+            b'importer="texture"', b'importer="texture"\nimporter="texture"', 1)
+        self.write(row["path"], generated)
+        row["generated_sha256"] = digest(generated)
+        self.write_json("import-metadata-layout.json", [row])
+        with self.assertRaisesRegex(StageIntegrityError, "Duplicate texture importer"):
+            verify_stage(self.stage)
+
+    def test_duplicate_remap_section_is_rejected(self) -> None:
+        row = self.texture_import_regeneration()
+        generated = (self.stage / row["path"]).read_bytes() + b'\n[remap]\nimporter="texture"\n'
+        self.write(row["path"], generated)
+        row["generated_sha256"] = digest(generated)
+        self.write_json("import-metadata-layout.json", [row])
+        with self.assertRaisesRegex(StageIntegrityError, "Duplicate texture remap"):
+            verify_stage(self.stage)
+
+    def test_import_metadata_scan_has_line_bounds(self) -> None:
+        row = self.texture_import_regeneration()
+        generated = (self.stage / row["path"]).read_bytes() + b"\n;" + b"x" * 8192 + b"\n"
+        self.write(row["path"], generated)
+        row["generated_sha256"] = digest(generated)
+        self.write_json("import-metadata-layout.json", [row])
+        with self.assertRaisesRegex(StageIntegrityError, "line bound"):
             verify_stage(self.stage)
 
 if __name__ == "__main__":

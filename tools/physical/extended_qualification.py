@@ -47,6 +47,7 @@ def main():
         report["failures"].append(type(exc).__name__+": "+str(exc))
     report["status"]="FAIL" if report["failures"] else "REQUIRED_SOAK_PASS_ADVERSE_RETAINED"
     (args.output/"extended-qualification.json").write_text(json.dumps(report,indent=2,default=str)+"\n",encoding="utf-8")
+    print(json.dumps({"status":report["status"],"failures":report["failures"],"report":str(args.output/"extended-qualification.json")}),flush=True)
     return 1 if report["failures"] else 0
 
 if __name__=="__main__":

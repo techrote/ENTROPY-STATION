@@ -51,6 +51,7 @@ def main() -> int:
         report["import"]=imported
         if imported["returncode"] or imported["script_errors"]:
             report["failures"].append("import")
+            print("FAILED IMPORT LOG:\n"+(args.output/"import.log").read_text(encoding="utf-8",errors="replace"),flush=True)
         else:
             report["import_metadata"]=record_import_metadata(stage)
             report["stage_integrity"]=verify_stage(stage)
@@ -91,12 +92,12 @@ def main() -> int:
                 report["collision_probe"]={"error":"Expected adverse collision probe is missing","pass":False}
             for path in (stage/"artifacts/physical").glob("engine-collision-adverse-*.json"):
                 shutil.copy2(path,args.output/path.name)
-        for name in ["physical-stage.json","physical-source-files.json","import-metadata-layout.json"]:
-            if (stage/name).is_file(): shutil.copy2(stage/name,args.output/name)
-        dependency=stage/"artifacts/physical/dependency-install.json"
-        if dependency.is_file(): shutil.copy2(dependency,args.output/dependency.name)
     except Exception as exc:
         report["failures"].append(type(exc).__name__+": "+str(exc))
+    for name in ["physical-stage.json","physical-source-files.json","import-metadata-layout.json"]:
+        if (stage/name).is_file(): shutil.copy2(stage/name,args.output/name)
+    dependency=stage/"artifacts/physical/dependency-install.json"
+    if dependency.is_file(): shutil.copy2(dependency,args.output/dependency.name)
     report["status"]="CORE_FAIL" if report["failures"] else "CORE_PASS"
     report["artifact_hashes"]={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.output.glob("*")) if p.is_file() and p.name!="qualification.json"}
     (args.output/"qualification.json").write_text(json.dumps(report,indent=2,default=str)+"\n",encoding="utf-8")

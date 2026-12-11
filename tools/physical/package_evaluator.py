@@ -90,7 +90,8 @@ def main() -> int:
                             ("engine_notices",["--script","res://tools/physical/write_engine_notices.gd"])]:
             row=run_logged(command+flags,args.output/(label+".log"),timeout=300)
             report["checks"].append(row)
-            if row["returncode"] or row["script_errors"]: raise RuntimeError(label+" failed")
+            if row["returncode"] or row["script_errors"]:
+                raise RuntimeError(label+" failed: "+(args.output/(label+".log")).read_text(encoding="utf-8",errors="replace")[-12000:])
             if label=="import": report["import_metadata"]=record_import_metadata(stage)
             if label=="stage_settings":
                 manifest=json.loads((stage/"physical-source-files.json").read_text(encoding="utf-8"))
