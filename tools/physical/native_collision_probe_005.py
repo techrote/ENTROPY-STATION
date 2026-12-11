@@ -211,6 +211,8 @@ def build_run(args):
             derivations.extend([apply_capsule_speculative_support(sources["parry3d"], native_output),
                 apply_capsule_feature_refresh(sources["rapier3d"], native_output)])
         receipt["native_derivations"] = derivations
+        from native_collision_inventory_005 import begin_inventory, finish_inventory
+        source_inventory = begin_inventory(sources, output, receipt)
         project = work / "probe"; (project / "src").mkdir(parents=True)
         instruments = [("historical_momentum", "native_momentum_probe.rs", "momentum.rs"),
             ("collision_3d", "native_collision_005.rs", "collision.rs"),
@@ -258,6 +260,7 @@ def build_run(args):
         os.environ.update(CARGO_TARGET_DIR=str(target), CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_PROFILE_DEV_DEBUG="0", CARGO_INCREMENTAL="0")
         command(["cargo", "+" + RUST_TOOLCHAIN, "build", "--offline", "--locked", "-j", str(args.jobs)],
             project, output, "build", receipt)
+        finish_inventory(sources, source_inventory, receipt)
         binary_dir = output / "binaries"; binary_dir.mkdir()
         for kind, _, _ in instruments:
             filename = kind + (".exe" if os.name == "nt" else "")

@@ -99,6 +99,8 @@ def build_run(args):
             from native_capsule_support_005 import apply_capsule_speculative_support, apply_capsule_feature_refresh
             receipt["capsule_support_derivation"] = [apply_capsule_speculative_support(sources["parry3d"], native),
                 apply_capsule_feature_refresh(sources["rapier3d"], native)]
+        from native_collision_inventory_005 import begin_inventory, finish_inventory
+        source_inventory = begin_inventory(sources, output, receipt)
         project = work / "probe"; (project / "src").mkdir(parents=True)
         historical = ROOT / "tools/physical/native_momentum_probe.rs"
         fragment = ROOT / "tools/physical/native_collision_operational_005.rs"
@@ -142,6 +144,7 @@ def build_run(args):
         os.environ.update(CARGO_TARGET_DIR=str(target), CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_PROFILE_DEV_DEBUG="0")
         command(["cargo", "+" + RUST_TOOLCHAIN, "build", "--offline", "--locked", "-j", str(args.jobs)],
             project, output, "build", receipt)
+        finish_inventory(sources, source_inventory, receipt)
         if binding:
             for name, root in sources.items():
                 if source_rows(root) != binding["inventory"][name]:
