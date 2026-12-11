@@ -79,7 +79,7 @@ static func _tensor(value: Variant) -> Variant:
     var tensor := Basis(Vector3(value[0], value[1], value[2]), Vector3(value[3], value[4], value[5]), Vector3(value[6], value[7], value[8]))
     return tensor if MODEL.DEFINITIONS.valid_inertia_tensor(tensor) else null
 
-static func pack(model: RefCounted, occupant_id: String, crew_payload: Dictionary, transactions: Dictionary) -> Variant:
+static func pack(model, occupant_id: String, crew_payload: Dictionary, transactions: Dictionary) -> Variant:
     if model.definition.is_empty() or not MODEL.DEFINITIONS.validate(model.definition).is_empty():
         return null
     var disabled: Array[String] = []

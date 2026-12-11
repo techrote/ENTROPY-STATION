@@ -1,0 +1,210 @@
+extends SceneTree
+## Crew mass, native impulses, complete P/L balance, preview and rollback.
+## Reconstructed after executor loss; exact-tree runtime results are required.
+const SHIP3 = preload("res://gameplay/spacecraft/spacecraft_body_3d.gd")
+const SHIP2 = preload("res://gameplay/spacecraft/spacecraft_body_2d.gd")
+const MODEL = preload("res://gameplay/spacecraft/spacecraft_model.gd")
+const CREW = preload("res://gameplay/spacecraft/crew_payload.gd")
+const CODEC = preload("res://gameplay/spacecraft/spacecraft_state_codec.gd")
+const LINKS = preload("res://gameplay/spacecraft/mechanical_links.gd")
+var checks: int = 0
+var failures: int = 0
+var retained_failures: Array[String] = []
+var metrics: Dictionary = {}
+
+func _initialize() -> void:
+    call_deferred("_run")
+
+func check(condition: bool, label: String) -> void:
+    checks += 1
+    if not condition:
+        failures += 1
+        retained_failures.append(label)
+        push_error("SPACECRAFT_CREW: " + label)
+
+func ticks(count: int = 2) -> void:
+    for i in range(count):
+        await physics_frame
+        await process_frame
+
+func pose(body, dimensions: int) -> Dictionary:
+    return {"position_m": body.global_position if dimensions == 3 else SHIP2.to_si(body.global_position),
+        "orientation": body.hull_basis().get_rotation_quaternion(),
+        "velocity_m_s": body.linear_velocity if dimensions == 3 else SHIP2.to_si(body.linear_velocity),
+        "spin_rad_s": body.angular_velocity if dimensions == 3 else Vector3(0, 0, -body.angular_velocity)}
+
+func momentum(body, dimensions: int) -> Dictionary:
+    var values: Dictionary = pose(body, dimensions)
+    var frame: Basis = body.hull_basis()
+    var properties: Dictionary = body.model.mass_properties
+    var center: Vector3 = values.position_m + frame * (properties.center_of_mass_m as Vector3)
+    var p: Vector3 = (values.velocity_m_s as Vector3) * body.mass
+    return {"p": p, "h": CREW.world_tensor(properties, frame) * (values.spin_rad_s as Vector3) + center.cross(p)}
+
+func actor_record(actor_id: String, dimensions: int, position_m: Vector3, velocity_m_s: Vector3, spin: Vector3, q: Quaternion) -> Dictionary:
+    return {"entity_id": actor_id, "mass_kg": 100.0,
+        "pose_m": {"position_xyz": CODEC.array3(position_m), "quaternion_xyzw": CODEC.array4(q)},
+        "linear_velocity_m_s": CODEC.array3(velocity_m_s), "angular_velocity_rad_s": CODEC.array3(spin),
+        "state": {"physical_inertia_kg_m2": [29.56, 5.12, 29.56] if dimensions == 3 else [0, 0, 30.4133333333]}}
+
+func actor_momentum(actor: Dictionary) -> Dictionary:
+    var position_m: Vector3 = CREW.vector(actor.pose_m.position_xyz)
+    var v: Vector3 = CREW.vector(actor.linear_velocity_m_s)
+    var w: Vector3 = CREW.vector(actor.angular_velocity_rad_s)
+    var q: Quaternion = CREW.orientation(actor.pose_m.quaternion_xyzw)
+    var i: Vector3 = CREW.vector(actor.state.physical_inertia_kg_m2)
+    var p: Vector3 = v * float(actor.mass_kg)
+    var frame := Basis(q)
+    return {"p": p, "h": frame * Basis.from_scale(i) * frame.transposed() * w + position_m.cross(p)}
+
+func collider_count(body) -> int:
+    var count: int = 0
+    for child in body.get_children():
+        if child is CollisionShape3D or child is CollisionShape2D:
+            count += 1
+    return count
+
+func dimension_tests(dimensions: int) -> void:
+    var label: String = str(dimensions) + "d:"
+    var body = SHIP3.new() if dimensions == 3 else SHIP2.new()
+    check(body.configure("utility_shuttle", "crew:ship:" + str(dimensions)), label + "configured")
+    body.model.command.assist = false
+    body.collision_layer = 0
+    body.collision_mask = 0
+    root.add_child(body)
+    if dimensions == 3:
+        body.global_position = Vector3(8, 4, 0)
+        body.global_basis = Basis(Vector3.UP, 0.31)
+        body.linear_velocity = Vector3(1.2, -0.3, 0.4)
+        body.angular_velocity = Vector3(0.08, -0.03, 0.05)
+    else:
+        body.global_position = SHIP2.to_canvas(Vector3(8, 4, 0))
+        body.global_rotation = -0.31
+        body.linear_velocity = SHIP2.to_canvas(Vector3(1.2, -0.3, 0))
+        body.angular_velocity = -0.05
+    await ticks()
+    var initial: Dictionary = pose(body, dimensions)
+    var before: Dictionary = momentum(body, dimensions)
+    var original_state: Variant = body.export_physical_state()
+    var count_before: int = collider_count(body)
+    var actor_p: Vector3 = initial.position_m + Vector3(5, 1, 0 if dimensions == 2 else 2)
+    var actor_v := Vector3(0.4, 0.7, 0 if dimensions == 2 else -0.6)
+    var actor_w: Vector3 = Vector3(0, 0, 0.2) if dimensions == 2 else Vector3(-0.2, 0.4, 0.1)
+    var actor_q := Quaternion(Vector3(0, 0, 1), 0.4)
+    var actor: Dictionary = actor_record("crew:astronaut", dimensions, actor_p, actor_v, actor_w, actor_q)
+    var actor_h: Dictionary = actor_momentum(actor)
+    var boarded: Dictionary = body.board("crew:astronaut", 0, actor)
+    check(bool(boarded.accepted), label + "board_valid_snapshot")
+    check(absf(body.mass - 2500.0) < 0.001, label + "crew_adds_actual_mass")
+    check(collider_count(body) == count_before, label + "seated_actor_does_not_duplicate_hull_collider")
+    var combined: Dictionary = momentum(body, dimensions)
+    var p_error: float = (combined.p as Vector3).distance_to(before.p + actor_h.p)
+    var h_error: float = (combined.h as Vector3).distance_to(before.h + actor_h.h)
+    metrics[label + "capture_linear_momentum_error_kg_m_s"] = p_error
+    metrics[label + "capture_angular_momentum_error_kg_m2_s"] = h_error
+    check(p_error < 0.01, label + "capture_linear_momentum")
+    check(h_error < 0.1, label + "capture_full_angular_momentum_about_world_origin")
+    check(not bool(body.board("crew:intruder", 0).accepted), label + "single_authoritative_occupant")
+    check(not body.can_transfer_domain("2d" if dimensions == 3 else "3d"), label + "occupied_transfer_rejected")
+    var restored: Dictionary = body.cancel_boarding("crew:astronaut", 0)
+    check(bool(restored.accepted) and absf(body.mass - 2400.0) < 0.001, label + "boarding_rollback_restores_mass")
+    var restored_pose: Dictionary = pose(body, dimensions)
+    check((restored_pose.velocity_m_s as Vector3).distance_to(initial.velocity_m_s) < 0.00001 and (restored_pose.spin_rad_s as Vector3).distance_to(initial.spin_rad_s) < 0.00001, label + "boarding_rollback_restores_both_velocities")
+    check(JSON.stringify(body.export_physical_state()) == JSON.stringify(original_state), label + "boarding_rollback_restores_payload")
+
+    body.board("crew:astronaut", 0, actor)
+    var seated_state: Variant = body.export_physical_state()
+    var seated_pose: Dictionary = pose(body, dimensions)
+    var seated_momentum: Dictionary = momentum(body, dimensions)
+    var preview: Dictionary = body.preview_disembark("crew:astronaut", 0)
+    check(bool(preview.accepted) and body.occupant_id == "crew:astronaut" and absf(body.mass - 2500.0) < 0.001, label + "preview_is_read_only")
+    check(JSON.stringify(body.export_physical_state()) == JSON.stringify(seated_state), label + "preview_preserves_serialized_payload")
+    var exit_result: Dictionary = body.disembark("crew:astronaut", 0)
+    check(bool(exit_result.accepted) and absf(body.mass - 2400.0) < 0.001, label + "exit_removes_crew_mass")
+    check((exit_result.position_m as Vector3).distance_to(preview.position_m) < 0.000001 and (exit_result.linear_velocity_m_s as Vector3).distance_to(preview.linear_velocity_m_s) < 0.000001, label + "preview_matches_committed_position_and_velocity")
+    check((exit_result.angular_velocity_rad_s as Vector3).distance_to(seated_pose.spin_rad_s) < 0.000001 and absf((exit_result.orientation as Quaternion).dot(seated_pose.orientation)) > 0.999999, label + "exit_inherits_orientation_and_spin")
+    var outgoing: Dictionary = actor_record("crew:astronaut", dimensions, exit_result.position_m, exit_result.linear_velocity_m_s, exit_result.angular_velocity_rad_s, exit_result.orientation)
+    var outgoing_h: Dictionary = actor_momentum(outgoing)
+    var remaining_h: Dictionary = momentum(body, dimensions)
+    var separation_p_error: float = (seated_momentum.p as Vector3).distance_to(remaining_h.p + outgoing_h.p)
+    var separation_h_error: float = (seated_momentum.h as Vector3).distance_to(remaining_h.h + outgoing_h.h)
+    metrics[label + "separation_linear_momentum_error_kg_m_s"] = separation_p_error
+    metrics[label + "separation_angular_momentum_error_kg_m2_s"] = separation_h_error
+    check(separation_p_error < 0.01 and separation_h_error < 0.1, label + "departure_preserves_combined_linear_and_angular_momentum")
+    check(bool(body.cancel_disembark("crew:astronaut", 0).accepted) and absf(body.mass - 2500.0) < 0.001 and body.occupant_id == "crew:astronaut", label + "cancel_exit_restores_occupancy_and_mass")
+    var canceled_pose: Dictionary = pose(body, dimensions)
+    check((canceled_pose.velocity_m_s as Vector3).distance_to(seated_pose.velocity_m_s) < 0.00001 and (canceled_pose.spin_rad_s as Vector3).distance_to(seated_pose.spin_rad_s) < 0.00001, label + "cancel_exit_restores_both_velocities")
+    check(JSON.stringify(body.export_physical_state()) == JSON.stringify(seated_state), label + "cancel_exit_restores_full_payload")
+
+    if dimensions == 3:
+        body.linear_velocity = Vector3.ZERO
+        body.angular_velocity = Vector3.ZERO
+        body.apply_central_impulse(Vector3(2500, 0, 0))
+    else:
+        body.linear_velocity = Vector2.ZERO
+        body.angular_velocity = 0.0
+        body.apply_central_impulse(Vector2(2500 * SHIP2.PPM, 0))
+    await ticks(3)
+    var native_velocity: Vector3 = pose(body, dimensions).velocity_m_s
+    metrics[label + "native_crew_mass_impulse_velocity_m_s"] = native_velocity.x
+    check(native_velocity.distance_to(Vector3(1, 0, 0)) < 0.005, label + "native_solver_uses_crew_mass")
+    check(not bool(body.cancel_boarding("crew:astronaut", 0).accepted), label + "boarding_rollback_refuses_advanced_solver")
+    body.disembark("crew:astronaut", 0)
+    await ticks()
+    check(not bool(body.cancel_disembark("crew:astronaut", 0).accepted), label + "departure_rollback_refuses_advanced_solver")
+    var bad: Dictionary = actor.duplicate(true)
+    bad.mass_kg = -1.0
+    check(not bool(body.board("crew:astronaut", 0, bad).accepted), label + "negative_crew_mass_rejected")
+    bad = actor.duplicate(true)
+    bad.entity_id = "wrong:identity"
+    check(not bool(body.board("crew:astronaut", 0, bad).accepted), label + "crew_identity_mismatch_rejected")
+    if dimensions == 2:
+        bad = actor.duplicate(true)
+        bad.linear_velocity_m_s[2] = 2.0
+        check(not bool(body.board("crew:astronaut", 0, bad).accepted), label + "out_of_plane_momentum_rejected")
+    body.queue_free()
+    await process_frame
+
+func docked_frame_test() -> void:
+    var body = SHIP3.new()
+    body.configure("utility_shuttle", "crew:docked:offaxis")
+    body.model.definition.modules.append({"id": "cargo:offaxis", "kind": "cargo", "mass_kg": 600.0,
+        "position_m": Vector3(3, 2, 1), "size_m": Vector3.ONE})
+    body.model.mass_properties = MODEL.calculate_mass_properties(body.model.definition.modules)
+    body._apply_mass_properties()
+    body.model.command.assist = false
+    body.collision_layer = 0
+    body.collision_mask = 0
+    root.add_child(body)
+    body.global_position = Vector3(100, 0, 0)
+    var anchor := StaticBody3D.new()
+    root.add_child(anchor)
+    anchor.global_position = body.global_position
+    var links = LINKS.new()
+    root.add_child(links)
+    await ticks()
+    check(bool(links.request_dock(body, anchor).accepted), "offaxis_ship_docked")
+    var old_axes: Basis = body.principal_to_hull
+    check(bool(body.board("crew:passenger", 0).accepted), "docked_offaxis_boarding_accepted")
+    check(not old_axes.is_equal_approx(body.principal_to_hull), "crew_changes_offaxis_principal_frame")
+    var before: Vector3 = body.global_position
+    body.apply_central_impulse(Vector3(3100, 0, 0))
+    await ticks(30)
+    var drift: float = body.global_position.distance_to(before)
+    metrics["docked_mass_frame_change_drift_m"] = drift
+    check(drift < 0.1, "recreated_docking_joint_holds_after_principal_frame_change")
+    links.release_dock(body)
+    body.queue_free()
+    anchor.queue_free()
+    links.queue_free()
+    await process_frame
+
+func _run() -> void:
+    await dimension_tests(2)
+    await dimension_tests(3)
+    await docked_frame_test()
+    print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "spacecraft_crew", "checks": checks, "failures": failures,
+        "backend_2d": PhysicsServer2D.get_class(), "backend_3d": PhysicsServer3D.get_class(),
+        "metrics": metrics, "retained_failures": retained_failures,
+        "evidence_class": "reconstructed_source_runtime_qualification_required"}))
+    quit(0 if failures == 0 else 1)

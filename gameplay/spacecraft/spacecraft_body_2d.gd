@@ -281,6 +281,8 @@ func import_physical_state(state: Dictionary) -> bool:
     var decoded: Dictionary = STATE_CODEC.unpack(state)
     if not bool(decoded.valid):
         return false
+    if not decoded.crew_payload.is_empty() and int(decoded.crew_payload.dimensions) != 2:
+        return false
     model = decoded.model
     occupant_id = str(decoded.occupant_id)
     crew_payload = decoded.crew_payload.duplicate(true)
