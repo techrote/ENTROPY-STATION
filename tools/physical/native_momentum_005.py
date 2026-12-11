@@ -285,6 +285,15 @@ def build(args) -> int:
         features = resolved_features(original_metadata, names)
         receipt["wrapper_feature_request"] = wrapper_features
         receipt["wrapper_feature_union"] = json.loads(json.dumps(features))
+        if binding is not None:
+            actual_wrapper_metadata = historical.metadata(command([
+                "cargo", "+" + toolchain, "metadata", "--locked", "--offline", "--format-version=1",
+                "--features", wrapper_features], "actual-built-wrapper-feature-metadata", reports,
+                receipt, binding["roots"]["godot-rapier-wrapper"]))
+            actual_wrapper_features = resolved_features(actual_wrapper_metadata, names)
+            receipt["actual_built_wrapper_feature_union"] = actual_wrapper_features
+            if actual_wrapper_features != features:
+                raise RuntimeError("Actual built wrapper feature union differs from the original oracle")
         # The f64 package's default includes block-solver; selected f32 does not.
         # Explicitly align that mechanism for the precision control and retain
         # both actual unions. This build is not represented as a stock f64 wrapper.

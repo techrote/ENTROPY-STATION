@@ -1,0 +1,97 @@
+{
+  "scope": "Metadata-only guard qualification. Existing D021 local native build is incomplete; no new physics or complete candidate acceptance is implied.",
+  "command": [
+    "cargo",
+    "+1.94.0",
+    "metadata",
+    "--locked",
+    "--offline",
+    "--format-version=1",
+    "--features",
+    "serde-serialize,parallel,single-dim3,api-custom"
+  ],
+  "cwd": "/workspace/scratch/63dbffe3448c/cumulative-native-001-work/wrapper",
+  "returncode": 0,
+  "source_candidate_commit": "bf0f6e15d832aac19f76c39a9f5760a8ac40b807",
+  "wrapper_manifest_sha256": "a46129beda80c016868004fafe3ad3ce39f3466b8458ba514f5e7b7a8c7d6259",
+  "wrapper_lock_sha256": "cabd5eaaf24d74726231a3e9d4724538ddfbdd9457c7a79420ada413af3c88a5",
+  "lock_unchanged": true,
+  "matches_original_resolved_union": true,
+  "actual_resolved_feature_union": {
+    "rapier3d": {
+      "version": "0.36.1",
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "enhanced-determinism",
+        "f32",
+        "parallel",
+        "serde-serialize",
+        "std"
+      ]
+    },
+    "parry3d": {
+      "version": "0.31.1",
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "downcast-rs",
+        "ena",
+        "enhanced-determinism",
+        "f32",
+        "hashbrown",
+        "indexmap",
+        "parallel",
+        "rayon",
+        "required-features",
+        "rstar",
+        "serde",
+        "serde-serialize",
+        "serde_arrays",
+        "slab",
+        "smallvec",
+        "spade",
+        "std"
+      ]
+    },
+    "glamx": {
+      "version": "0.3.1",
+      "features": [
+        "all-types",
+        "approx",
+        "default",
+        "f64",
+        "float-types",
+        "glamx-serde",
+        "i16",
+        "i32",
+        "i64",
+        "i8",
+        "integer-types",
+        "isize",
+        "libm",
+        "nalgebra",
+        "nostd-libm",
+        "scalar-math",
+        "serde",
+        "size-types",
+        "std",
+        "u16",
+        "u32",
+        "u64",
+        "u8",
+        "usize"
+      ]
+    },
+    "serde_json": {
+      "version": "1.0.154",
+      "features": [
+        "default",
+        "std"
+      ]
+    }
+  },
+  "metadata_gzip_sha256": "d1e3f7b5a424d89d84fbc6b5007b16893520d38de2642aa99663ef317097bd27"
+}

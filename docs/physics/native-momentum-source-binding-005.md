@@ -22,7 +22,11 @@ The original pinned crate archives supply unchanged non-Rust inputs and
 licences. Every inventoried native source is overlaid byte-for-byte, including
 reviewed deletions; local Parry is patched into the entire dependency graph so
 the probe and Rapier cannot silently use different Parry packages. The actual
-resolved feature union must equal the original wrapper union. Native `Real`
+resolved feature union must equal the original wrapper union. The strengthened
+oracle driver also runs locked, offline Cargo metadata against the authenticated
+built wrapper itself and compares its resolved Rapier, Parry, glamx and serde_json
+features directly. It records that proof separately from the requested feature
+list and rejects any mismatch before compiling the oracle. Native `Real`
 remains f32. The original Rust probe hash, both angular oracles, 20 scenarios,
 120 checks, 0.001 kg·m²/s bound and intentional gyro-disabled control are
 unchanged.
