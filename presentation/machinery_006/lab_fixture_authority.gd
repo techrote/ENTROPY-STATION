@@ -302,10 +302,10 @@ func _derive(machine_id: String) -> void:
 					state.pressure_boundary = "unknown"
 			state.pose = "retracted" if float(state.position_fraction) >= 0.999 else "extended"
 			state.illumination_fraction = 1.0 if state.pressure_boundary == "sealed" else 0.0
-			# An open image is not traversal admission. Restored state can legitimately
-			# be open under unsafe pressure; retain that visible fault while refusing
-			# actor entry until the laboratory boundary is equalized.
-			state.passable = (not state.installed or state.pressure_boundary == "open") and float(state.pressure_delta_pa) <= 3000.0
+			# Physical clearance follows the actual completed opening. Pressure
+			# interlocks actuation, but cannot create collision in an empty aperture.
+			# The habitat producer owns consequences of an open unsafe boundary.
+			state.passable = not state.installed or float(state.position_fraction) >= 0.999
 		"crane": state.pose = "folded" if float(state.position_fraction) >= 0.999 else "deployed"
 		"insert", "glass": state.sensor_accessible = state.installed and state.insert_state == "clear"
 
