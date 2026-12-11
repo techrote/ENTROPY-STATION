@@ -20,14 +20,16 @@ resolution original colour assets.
 Every non-Lit map selection switches the preview to a neutral display: linear tone mapper,
 exposure one, no glow, fog or colour adjustment. Returning to Lit restores its prior Filmic
 presentation settings. These are composited map views with authored coverage and texture
-filtering, not raw texel readouts. Depth codes use each layer\'s declared range; a composite
+filtering, not raw texel readouts. Depth codes use each layer's declared range; a composite
 is not one shared metric depth scale. Emission shows the current multiplier and clips above
 display white. The dock labels these limits beside its map selector.
 
-Clear retires preview layer/texture references and retains the selected map choice for the
-next valid load. The addon owns its small inspection policy and has no unconditional
+The actual editor dock scrolls vertically so the final layer controls and complete validation
+report remain reachable in a short panel. Horizontal scrolling is disabled, and its minimum
+width includes the vertical scrollbar. Clear retires preview layer/texture references and
+retains the selected map choice for the next valid load. The addon owns its small inspection policy and has no unconditional
 presentation dependency. The optional layered renderer is tool-enabled for real EditorPlugin
-use; enabling the addon does not modify the project\'s presentation defaults.
+use; enabling the addon does not modify the project's presentation defaults.
 
 The addon may be enabled before the compositor is integrated. Validation remains usable;
 the dock reports the missing compositor rather than substituting a flattened preview.
@@ -164,3 +166,8 @@ xvfb-run -a -s "-screen 0 1920x1080x24" \
 The runner requires fresh `out/foundry-dock-projects` directories and actual Forward+
 rendering; dummy headless output is not accepted as pixel evidence. Software Vulkan proves
 the editor path and display correctness, not sustained owner-GPU performance.
+
+See [the exact component qualification](QUALIFICATION-002.md) for runtime map pixels,
+actual EditorPlugin execution, standalone validation, before/after scrolling screenshots,
+source identities and the preserved first editor scheduling failure. The focused scroll
+component can be run with `--modes editor-scroll`; it does not repeat the pixel suite.

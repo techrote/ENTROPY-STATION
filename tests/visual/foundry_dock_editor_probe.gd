@@ -68,7 +68,12 @@ func _run() -> void:
 		probe.check(dock.get_preview_state().view == "lit", "new plugin instance begins with ordinary Lit view")
 		probe.check(dock.get_parent() is ScrollContainer, "reenabled plugin restores its scroll wrapper")
 	var report: Dictionary = probe.report(mode)
-	report["plugin_lifecycle"] = "valid load, selected-map reload, invalid retention, Clear, disable, reenable"
+	if mode == "editor-scroll":
+		report["plugin_lifecycle"] = "valid load, neutral map selection, vertical reachability, last-layer toggle, Clear, disable, reenable"
+	elif mode == "standalone":
+		report["plugin_lifecycle"] = "validation without compositor, selected map retention, invalid rejection, Clear, disable, reenable"
+	else:
+		report["plugin_lifecycle"] = "valid load, selected-map reload, invalid retention, Clear, disable, reenable"
 	_finish(report,output)
 
 func _finish(report: Dictionary, output: String) -> void:
