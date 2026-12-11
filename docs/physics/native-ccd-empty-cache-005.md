@@ -68,8 +68,8 @@ predecessors. These are native results; no new Godot wrapper was built.
 | Rejected79 same case peak H error | 0 | 0.271137 | Restored contact is not conservation closure |
 | Rejected79 frame2 peak H error | 0 | 10.20173 | Material adverse evidence retained |
 
-H error units are kg m²/s. Both changed cases in each comparison finish the full
-one-second interval with strictly increasing elapsed samples and zero measured
+H error units are kg m²/s. Both changed cases in each comparison finish the reported
+one-second nominal schedule with strictly increasing elapsed samples and zero measured
 linear momentum error. Each comparison changes only two of 750 complete records;
 all 375 masked controls preserve entire records. Both natural D047
 inactive-but-populated controls (Wren parallel60 at tick16 and parallel120 at
@@ -93,3 +93,23 @@ Independent compact and detailed evidence is retained in
 including selected complete before/after records, actual source and executable
 receipts, strict original120 classification and exact source replay. Artifact
 IDs are `16567138716` (D047+A) and `16568186899` (rejected79+A).
+
+## Bounded contact-jump accounting
+
+The subsequent read-only review in `ccd-contact-jump-review/director-review.json`
+locates the first H exceedance at tick2 in both rejected79+A cases. Their largest
+completed-tick H jumps are0.272784 at tick64 and6.85659 at tick14, respectively,
+coincident with equal/opposite measured velocity impulses. Pair P remains exactly
+reciprocal. The retained last-substep contact caches contain zero impulse at
+those endpoints despite those large reactions, so they cannot reconstruct the
+applied common world point or torque ledger. The endpoint orbital/spin split is
+accounting of the existing H result, not a new independent angular oracle. Private
+retained-H/cache guards and actual clamp fractions are absent; no unique contact
+versus transport attribution or source correction is justified. Nominal elapsed
+time in these raw rows is computed from tick/hz; it is not an internal-substep
+time observer.
+
+The separately rejected A+B progress case has239 held ticks with a positive
+99.755856µm independent capsule gap, populated active contacts and unchanged
+common1m/s velocity. That is not an empty contact cache. Actual admission enums
+and internal clamp timing must come from the separately authorized D059 observer.

@@ -1,0 +1,84 @@
+{
+  "status": "BOUNDED_EXISTING_RECORD_DIAGNOSTIC_NO_NEW_QUALIFICATION",
+  "artifact_id": 16568186899,
+  "artifact_sha256": "611384cc8dbcdb5cb72183e2f5513f77ac3442f28787005a057ae6d61132c0a3",
+  "tool_sha256": "2700b8ab6fb3d9cf5ae86d4d2113e6e7740a35784dbe3f45cdfd28ca62260709",
+  "finding": "First adverse H appears at initial restored contact; largest H jumps coincide with later equal/opposite measured linear reactions. Endpoint orbital/spin cancellation is incomplete while pair P remains exactly reciprocal.",
+  "limitations": [
+    "Last cached impulses can be zero after a completed tick despite large measured velocity impulses: the source instrument explicitly retains only the last CCD substep cache.",
+    "Per-substep applied impulses/common world points, private retained H/cache guards and actual clamp fractions are absent from these records.",
+    "Endpoint spin is obtained by subtraction from reported H; it is not an independent private-state measurement.",
+    "Endpoint momentum/motion decomposition identifies a phase relationship, not the actual contact application phase or a causal correction.",
+    "These records cannot uniquely assign the residual to contact/lever-arm exchange, intervening state publication or retained-spin CCD transport. No source change is justified solely by this accounting."
+  ],
+  "original_gates_unchanged": true,
+  "A_and_rejected79_remain_rejected": true,
+  "cases": [
+    {
+      "case": "wren_yaw45_240hz",
+      "pair_P_reconstruction_residual": 0.0,
+      "first_exceeds_original0_001_scale_tick": 2,
+      "first_H_error": 0.0032453207719551785,
+      "largest_jump_tick": 64,
+      "largest_delta_H_norm": 0.2727838532989451,
+      "largest_jump_measured_body_impulses": [
+        [
+          -4180.29150390625,
+          152.76712036132812,
+          1197.490478515625
+        ],
+        [
+          4180.29150390625,
+          -152.76712036132812,
+          -1197.490478515625
+        ]
+      ],
+      "largest_jump_pair_impulse_sum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "largest_jump_cached_impulse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "largest_jump_orbital_motion_term_norm": 1.3790971591595127,
+      "peak_H_error": 0.2711368914116486,
+      "peak_H_tick": 76
+    },
+    {
+      "case": "frame2_wren_yaw15_240hz",
+      "pair_P_reconstruction_residual": 0.0,
+      "first_exceeds_original0_001_scale_tick": 2,
+      "first_H_error": 0.005453504548733171,
+      "largest_jump_tick": 14,
+      "largest_delta_H_norm": 6.8565902363457445,
+      "largest_jump_measured_body_impulses": [
+        [
+          470.8172302246094,
+          -3658.498291015625,
+          25.244688034057617
+        ],
+        [
+          -470.8172302246094,
+          3658.498291015625,
+          -25.244688034057617
+        ]
+      ],
+      "largest_jump_pair_impulse_sum": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "largest_jump_cached_impulse": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "largest_jump_orbital_motion_term_norm": 6.856542771836456,
+      "peak_H_error": 10.201730015445113,
+      "peak_H_tick": 32
+    }
+  ]
+}
