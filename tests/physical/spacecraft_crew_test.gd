@@ -43,6 +43,8 @@ func momentum(body, dimensions: int) -> Dictionary:
 
 func actor_record(actor_id: String, dimensions: int, position_m: Vector3, velocity_m_s: Vector3, spin: Vector3, q: Quaternion) -> Dictionary:
     return {"entity_id": actor_id, "mass_kg": 100.0,
+        "sector_id": "physical:exterior" if dimensions == 3 else "physical:planar",
+        "physics_domain": "3d" if dimensions == 3 else "2d",
         "pose_m": {"position_xyz": CODEC.array3(position_m), "quaternion_xyzw": CODEC.array4(q)},
         "linear_velocity_m_s": CODEC.array3(velocity_m_s), "angular_velocity_rad_s": CODEC.array3(spin),
         "state": {"physical_inertia_kg_m2": [29.56, 5.12, 29.56] if dimensions == 3 else [0, 0, 30.4133333333]}}
@@ -158,6 +160,15 @@ func dimension_tests(dimensions: int) -> void:
     bad = actor.duplicate(true)
     bad.entity_id = "wrong:identity"
     check(not bool(body.board("crew:astronaut", 0, bad).accepted), label + "crew_identity_mismatch_rejected")
+    bad = actor.duplicate(true)
+    bad.sector_id = "unsupported:other-sector"
+    check(not bool(body.board("crew:astronaut", 0, bad).accepted), label + "mismatched_sector_rejected")
+    bad = actor.duplicate(true)
+    bad.physics_domain = "2d" if dimensions == 3 else "3d"
+    check(not bool(body.board("crew:astronaut", 0, bad).accepted), label + "mismatched_domain_rejected")
+    bad = actor.duplicate(true)
+    bad.erase("sector_id")
+    check(not bool(body.board("crew:astronaut", 0, bad).accepted), label + "missing_coordinate_frame_rejected")
     if dimensions == 2:
         bad = actor.duplicate(true)
         bad.linear_velocity_m_s[2] = 2.0
@@ -199,10 +210,47 @@ func docked_frame_test() -> void:
     links.queue_free()
     await process_frame
 
+
+func unsupported_host_tests(dimensions: int) -> void:
+    for rotated in [false, true]:
+        var host = Node3D.new() if dimensions == 3 else Node2D.new()
+        root.add_child(host)
+        if dimensions == 3:
+            host.transform = Transform3D(Basis(Vector3.UP, 0.3), Vector3.ZERO) if rotated else Transform3D(Basis.IDENTITY, Vector3(10, 3, 5))
+        else:
+            host.rotation = 0.3 if rotated else 0.0
+            host.position = Vector2.ZERO if rotated else Vector2(640, 192)
+        var body = SHIP3.new() if dimensions == 3 else SHIP2.new()
+        body.configure("utility_shuttle", "crew:unsupported-host")
+        body.model.command.assist = false
+        body.collision_layer = 0
+        body.collision_mask = 0
+        host.add_child(body)
+        if dimensions == 3:
+            body.linear_velocity = Vector3(1, 0.5, -0.2)
+            body.angular_velocity = Vector3(0.1, 0.05, 0.03)
+        else:
+            body.linear_velocity = SHIP2.to_canvas(Vector3(1, 0.5, 0))
+            body.angular_velocity = -0.1
+        await ticks(2)
+        var before_momentum: Dictionary = momentum(body, dimensions)
+        var before_state: String = JSON.stringify(body.export_physical_state())
+        var values: Dictionary = pose(body, dimensions)
+        var actor: Dictionary = actor_record("crew:frame", dimensions, values.position_m, values.velocity_m_s, values.spin_rad_s, values.orientation)
+        var result: Dictionary = body.board("crew:frame", 0, actor)
+        var suffix: String = str(dimensions) + "d:" + ("rotated" if rotated else "translated")
+        check(not bool(result.accepted) and result.reason == "unsupported_boarding_host_transform", suffix + "_host_boarding_explicitly_rejected")
+        var after_momentum: Dictionary = momentum(body, dimensions)
+        check(absf(body.mass - 2400.0) < 0.001 and body.occupant_id.is_empty() and before_state == JSON.stringify(body.export_physical_state()) and (after_momentum.p as Vector3).distance_to(before_momentum.p) < 0.000001 and (after_momentum.h as Vector3).distance_to(before_momentum.h) < 0.000001, suffix + "_rejection_preserves_native_momentum_and_state")
+        host.queue_free()
+        await process_frame
+
 func _run() -> void:
     await dimension_tests(2)
     await dimension_tests(3)
     await docked_frame_test()
+    await unsupported_host_tests(2)
+    await unsupported_host_tests(3)
     print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "spacecraft_crew", "checks": checks, "failures": failures,
         "backend_2d": PhysicsServer2D.get_class(), "backend_3d": PhysicsServer3D.get_class(),
         "metrics": metrics, "retained_failures": retained_failures,
