@@ -49,8 +49,8 @@ visible support that numeric attachment checks alone could not establish.
 
 ## Qualification and provenance
 
-Fresh independent offline validation on this recovered asset checkpoint passed
-**161 / 161 checks**. The exact receipt is
+The early recovered asset checkpoint passed **161 / 161 checks**. This is the
+earlier checkpoint result, not the current strengthened gate. The exact receipt is
 `art_source/006_qa/delegated-recovery-assets.json`. The command was:
 
 ```sh

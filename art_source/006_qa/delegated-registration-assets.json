@@ -1,0 +1,1946 @@
+{
+  "schema_version": 1,
+  "mission": "ES-ENVIRONMENTAL-ART-AND-INTERACTION-RENAISSANCE-006",
+  "scope": "independent offline native asset byte/alpha/registration qualification",
+  "status": "PASS",
+  "checks_passed": 171,
+  "checks_total": 171,
+  "failures": [],
+  "checks": [
+    {
+      "id": "five_native_environment_packages",
+      "ok": true,
+      "count": 5
+    },
+    {
+      "id": "low_bell_bunks/authenticated_original",
+      "ok": true,
+      "blob": "fb77a361dc2f1bff569caa848b27f284df9863d4",
+      "expected_blob": "fb77a361dc2f1bff569caa848b27f284df9863d4"
+    },
+    {
+      "id": "low_bell_bunks/native_source_resolution",
+      "ok": true,
+      "dimensions_px": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "low_bell_bunks/shipped_asset_hashes",
+      "ok": true,
+      "asset_count": 9,
+      "mismatches": []
+    },
+    {
+      "id": "low_bell_bunks/protected_original_pixels",
+      "ok": true,
+      "changed_pixels": 160250,
+      "coverage_positive": 162629,
+      "changed_outside_coverage": 0,
+      "protected_pixels": 1410909
+    },
+    {
+      "id": "low_bell_bunks/full_frame_dimensions",
+      "ok": true,
+      "files_checked": 9,
+      "dimensions_px": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "low_bell_bunks/explicit_artistic_auxiliary_provenance",
+      "ok": true,
+      "classification": "artist_authored_planar_controls",
+      "method": "explicit broad-region unit vectors with softened boundaries; not extracted from source RGB"
+    },
+    {
+      "id": "low_bell_bunks/no_false_metric_depth",
+      "ok": true,
+      "placement": "authored art-plane staging; normal field is a deliberately authored response control"
+    },
+    {
+      "id": "low_bell_bunks/normal_control_finite_unit_vectors",
+      "ok": true,
+      "max_length_quantization_error": 0.005108061122221619,
+      "minimum_camera_facing_z": 0.7882352941176471
+    },
+    {
+      "id": "low_bell_bunks/roughness_control_scalar_range",
+      "ok": true,
+      "byte_min": 173,
+      "byte_max": 242,
+      "semantics": "artistic response, not measured roughness"
+    },
+    {
+      "id": "low_bell_bunks/material_control_exact_categories",
+      "ok": true,
+      "categories": [
+        [
+          74,
+          106,
+          139
+        ],
+        [
+          128,
+          118,
+          101
+        ],
+        [
+          137,
+          76,
+          57
+        ],
+        [
+          174,
+          169,
+          145
+        ]
+      ],
+      "semantics": "authoring classification only; does not assign physics materials"
+    },
+    {
+      "id": "low_bell_bunks/emission_is_local_source_colour",
+      "ok": true,
+      "emissive_pixels": 9985,
+      "frame_fraction": 0.006345572842854764,
+      "outside_declared_lamp_collars": 0
+    },
+    {
+      "id": "low_bell_bunks/bounded_neutral_preserving_response",
+      "ok": true,
+      "neutral": "Set runtime relight and emission multipliers to zero; original source beauty is retained",
+      "selected_gain": 0.2
+    },
+    {
+      "id": "low_bell_bunks/stationary_occlusion_contract",
+      "ok": true,
+      "layers": 2,
+      "constraint": "no independent offset or camera orbit"
+    },
+    {
+      "id": "low_bell_bunks/curtain.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "low_bell_bunks/curtain.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1430389,
+      "alpha_partial": 5722,
+      "alpha_opaque": 137427
+    },
+    {
+      "id": "low_bell_bunks/curtain.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "low_bell_bunks/near_occluder.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "low_bell_bunks/near_occluder.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1543337,
+      "alpha_partial": 15019,
+      "alpha_opaque": 15182
+    },
+    {
+      "id": "low_bell_bunks/near_occluder.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "low_bell_bunks/stationary_source_registration",
+      "ok": true,
+      "opaque_witnesses": 15182
+    },
+    {
+      "id": "low_bell_bunks/independent_texture_witnesses",
+      "ok": true,
+      "witnesses": [
+        {
+          "box_px": [
+            1480,
+            350,
+            1490,
+            360
+          ],
+          "opaque_samples": 100,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            1600,
+            600,
+            1610,
+            610
+          ],
+          "opaque_samples": 100,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            1750,
+            450,
+            1760,
+            460
+          ],
+          "opaque_samples": 100,
+          "max_rgb_delta": 0
+        }
+      ],
+      "note": "Re-measured from the shipped layer and original source; never trusted from producer metadata. Interior texture witnesses were not used to fit a transform. This verifies pixel registration, not recovered geometry or exact matting."
+    },
+    {
+      "id": "low_bell_bunks/curtain.png/all_opaque_source_pixels_registered",
+      "ok": true,
+      "opaque_samples": 137427,
+      "mismatched_source_pixels": 0,
+      "max_rgb_delta": 0,
+      "note": "Every opaque carrier pixel is compared at its native source coordinate; generated inserts and approximate Brine shapes are excluded explicitly."
+    },
+    {
+      "id": "inversion_clinic/authenticated_original",
+      "ok": true,
+      "blob": "1b77763c839a7edd6a709c40c604e9565d3abcde",
+      "expected_blob": "1b77763c839a7edd6a709c40c604e9565d3abcde"
+    },
+    {
+      "id": "inversion_clinic/native_source_resolution",
+      "ok": true,
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "inversion_clinic/shipped_asset_hashes",
+      "ok": true,
+      "asset_count": 12,
+      "mismatches": []
+    },
+    {
+      "id": "inversion_clinic/protected_original_pixels",
+      "ok": true,
+      "changed_pixels": 213988,
+      "coverage_positive": 223769,
+      "changed_outside_coverage": 0,
+      "protected_pixels": 1349095
+    },
+    {
+      "id": "inversion_clinic/full_frame_dimensions",
+      "ok": true,
+      "files_checked": 12,
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "inversion_clinic/explicit_artistic_auxiliary_provenance",
+      "ok": true,
+      "classification": "artist_authored_planar_controls",
+      "method": "explicit broad-region unit vectors with softened boundaries; not extracted from source RGB"
+    },
+    {
+      "id": "inversion_clinic/no_false_metric_depth",
+      "ok": true,
+      "placement": "authored art-plane staging; normal field is a deliberately authored response control"
+    },
+    {
+      "id": "inversion_clinic/normal_control_finite_unit_vectors",
+      "ok": true,
+      "max_length_quantization_error": 0.005108061122221619,
+      "minimum_camera_facing_z": 0.8274509803921568
+    },
+    {
+      "id": "inversion_clinic/roughness_control_scalar_range",
+      "ok": true,
+      "byte_min": 79,
+      "byte_max": 235,
+      "semantics": "artistic response, not measured roughness"
+    },
+    {
+      "id": "inversion_clinic/material_control_exact_categories",
+      "ok": true,
+      "categories": [
+        [
+          73,
+          151,
+          138
+        ],
+        [
+          128,
+          118,
+          101
+        ],
+        [
+          137,
+          76,
+          57
+        ],
+        [
+          174,
+          169,
+          145
+        ]
+      ],
+      "semantics": "authoring classification only; does not assign physics materials"
+    },
+    {
+      "id": "inversion_clinic/emission_is_local_source_colour",
+      "ok": true,
+      "emissive_pixels": 7834,
+      "frame_fraction": 0.004980723063151042,
+      "outside_declared_lamp_collars": 0
+    },
+    {
+      "id": "inversion_clinic/bounded_neutral_preserving_response",
+      "ok": true,
+      "neutral": "Set runtime relight and emission multipliers to zero; original source beauty is retained",
+      "selected_gain": 0.24
+    },
+    {
+      "id": "inversion_clinic/stationary_occlusion_contract",
+      "ok": true,
+      "layers": 2,
+      "constraint": "no independent offset or camera orbit"
+    },
+    {
+      "id": "inversion_clinic/divider_clear.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "inversion_clinic/divider_clear.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1564800,
+      "alpha_partial": 8064,
+      "alpha_opaque": 0
+    },
+    {
+      "id": "inversion_clinic/divider_clear.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "inversion_clinic/divider_contact_shadow.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "inversion_clinic/divider_contact_shadow.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1552596,
+      "alpha_partial": 20268,
+      "alpha_opaque": 0
+    },
+    {
+      "id": "inversion_clinic/divider_contact_shadow.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "inversion_clinic/divider_frame.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "inversion_clinic/divider_frame.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1486849,
+      "alpha_partial": 8804,
+      "alpha_opaque": 77211
+    },
+    {
+      "id": "inversion_clinic/divider_frame.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "inversion_clinic/divider_glass.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "inversion_clinic/divider_glass.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1510623,
+      "alpha_partial": 62241,
+      "alpha_opaque": 0
+    },
+    {
+      "id": "inversion_clinic/divider_glass.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "inversion_clinic/near_occluder.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "inversion_clinic/near_occluder.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1473081,
+      "alpha_partial": 4719,
+      "alpha_opaque": 95064
+    },
+    {
+      "id": "inversion_clinic/near_occluder.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "inversion_clinic/stationary_source_registration",
+      "ok": true,
+      "opaque_witnesses": 95064
+    },
+    {
+      "id": "inversion_clinic/independent_texture_witnesses",
+      "ok": true,
+      "witnesses": [
+        {
+          "box_px": [
+            1103,
+            600,
+            1110,
+            610
+          ],
+          "opaque_samples": 70,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            1150,
+            700,
+            1165,
+            715
+          ],
+          "opaque_samples": 225,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            1320,
+            730,
+            1335,
+            745
+          ],
+          "opaque_samples": 225,
+          "max_rgb_delta": 0
+        }
+      ],
+      "note": "Re-measured from the shipped layer and original source; never trusted from producer metadata. Interior texture witnesses were not used to fit a transform. This verifies pixel registration, not recovered geometry or exact matting."
+    },
+    {
+      "id": "inversion_clinic/divider_frame.png/all_opaque_source_pixels_registered",
+      "ok": true,
+      "opaque_samples": 77211,
+      "mismatched_source_pixels": 0,
+      "max_rgb_delta": 0,
+      "note": "Every opaque carrier pixel is compared at its native source coordinate; generated inserts and approximate Brine shapes are excluded explicitly."
+    },
+    {
+      "id": "white_keel_yard/authenticated_original",
+      "ok": true,
+      "blob": "4e15aa33b17e7414382ae316daa03446d3fdb475",
+      "expected_blob": "4e15aa33b17e7414382ae316daa03446d3fdb475"
+    },
+    {
+      "id": "white_keel_yard/native_source_resolution",
+      "ok": true,
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/shipped_asset_hashes",
+      "ok": true,
+      "asset_count": 15,
+      "mismatches": []
+    },
+    {
+      "id": "white_keel_yard/protected_original_pixels",
+      "ok": true,
+      "changed_pixels": 137902,
+      "coverage_positive": 137902,
+      "changed_outside_coverage": 0,
+      "protected_pixels": 1435450
+    },
+    {
+      "id": "white_keel_yard/full_frame_dimensions",
+      "ok": true,
+      "files_checked": 15,
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/explicit_artistic_auxiliary_provenance",
+      "ok": true,
+      "classification": "artist_authored_planar_controls",
+      "method": "explicit broad-region unit vectors with softened boundaries; not extracted from source RGB"
+    },
+    {
+      "id": "white_keel_yard/no_false_metric_depth",
+      "ok": true,
+      "placement": "authored art-plane staging; normal field is a deliberately authored response control"
+    },
+    {
+      "id": "white_keel_yard/normal_control_finite_unit_vectors",
+      "ok": true,
+      "max_length_quantization_error": 0.005536385100440411,
+      "minimum_camera_facing_z": 0.803921568627451
+    },
+    {
+      "id": "white_keel_yard/roughness_control_scalar_range",
+      "ok": true,
+      "byte_min": 163,
+      "byte_max": 222,
+      "semantics": "artistic response, not measured roughness"
+    },
+    {
+      "id": "white_keel_yard/material_control_exact_categories",
+      "ok": true,
+      "categories": [
+        [
+          74,
+          106,
+          139
+        ],
+        [
+          174,
+          169,
+          145
+        ]
+      ],
+      "semantics": "authoring classification only; does not assign physics materials"
+    },
+    {
+      "id": "white_keel_yard/emission_is_local_source_colour",
+      "ok": true,
+      "emissive_pixels": 1696,
+      "frame_fraction": 0.0010779533124183273,
+      "outside_declared_lamp_collars": 0
+    },
+    {
+      "id": "white_keel_yard/bounded_neutral_preserving_response",
+      "ok": true,
+      "neutral": "Set runtime relight and emission multipliers to zero; original source beauty is retained",
+      "selected_gain": 0.28
+    },
+    {
+      "id": "white_keel_yard/stationary_occlusion_contract",
+      "ok": true,
+      "layers": 2,
+      "constraint": "no independent offset or camera orbit"
+    },
+    {
+      "id": "white_keel_yard/crane_base.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/crane_base.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1552250,
+      "alpha_partial": 3202,
+      "alpha_opaque": 17900
+    },
+    {
+      "id": "white_keel_yard/crane_base.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "white_keel_yard/crane_contact_shadow.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/crane_contact_shadow.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1553799,
+      "alpha_partial": 19553,
+      "alpha_opaque": 0
+    },
+    {
+      "id": "white_keel_yard/crane_contact_shadow.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "white_keel_yard/crane_cylinder.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/crane_cylinder.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1570529,
+      "alpha_partial": 915,
+      "alpha_opaque": 1908
+    },
+    {
+      "id": "white_keel_yard/crane_cylinder.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "white_keel_yard/crane_deployed.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/crane_deployed.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1524420,
+      "alpha_partial": 7747,
+      "alpha_opaque": 41185
+    },
+    {
+      "id": "white_keel_yard/crane_deployed.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "white_keel_yard/crane_hook.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/crane_hook.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1571009,
+      "alpha_partial": 1209,
+      "alpha_opaque": 1134
+    },
+    {
+      "id": "white_keel_yard/crane_hook.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "white_keel_yard/crane_inner_boom.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/crane_inner_boom.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1560957,
+      "alpha_partial": 1826,
+      "alpha_opaque": 10569
+    },
+    {
+      "id": "white_keel_yard/crane_inner_boom.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "white_keel_yard/crane_outer_boom.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/crane_outer_boom.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1561566,
+      "alpha_partial": 1864,
+      "alpha_opaque": 9922
+    },
+    {
+      "id": "white_keel_yard/crane_outer_boom.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "white_keel_yard/near_occluder.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "white_keel_yard/near_occluder.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1568383,
+      "alpha_partial": 3756,
+      "alpha_opaque": 1213
+    },
+    {
+      "id": "white_keel_yard/near_occluder.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "white_keel_yard/stationary_source_registration",
+      "ok": true,
+      "opaque_witnesses": 1213
+    },
+    {
+      "id": "white_keel_yard/independent_texture_witnesses",
+      "ok": true,
+      "witnesses": [
+        {
+          "box_px": [
+            191,
+            766,
+            197,
+            778
+          ],
+          "opaque_samples": 72,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            243,
+            735,
+            250,
+            743
+          ],
+          "opaque_samples": 56,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            409,
+            661,
+            420,
+            672
+          ],
+          "opaque_samples": 121,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            557,
+            653,
+            565,
+            662
+          ],
+          "opaque_samples": 72,
+          "max_rgb_delta": 0
+        }
+      ],
+      "note": "Re-measured from the shipped layer and original source; never trusted from producer metadata. Interior texture witnesses were not used to fit a transform. This verifies pixel registration, not recovered geometry or exact matting."
+    },
+    {
+      "id": "white_keel_yard/crane_base.png/all_opaque_source_pixels_registered",
+      "ok": true,
+      "opaque_samples": 17900,
+      "mismatched_source_pixels": 0,
+      "max_rgb_delta": 0,
+      "note": "Every opaque carrier pixel is compared at its native source coordinate; generated inserts and approximate Brine shapes are excluded explicitly."
+    },
+    {
+      "id": "white_keel_yard/crane_inner_boom.png/all_opaque_source_pixels_registered",
+      "ok": true,
+      "opaque_samples": 10569,
+      "mismatched_source_pixels": 0,
+      "max_rgb_delta": 0,
+      "note": "Every opaque carrier pixel is compared at its native source coordinate; generated inserts and approximate Brine shapes are excluded explicitly."
+    },
+    {
+      "id": "white_keel_yard/crane_outer_boom.png/all_opaque_source_pixels_registered",
+      "ok": true,
+      "opaque_samples": 9922,
+      "mismatched_source_pixels": 0,
+      "max_rgb_delta": 0,
+      "note": "Every opaque carrier pixel is compared at its native source coordinate; generated inserts and approximate Brine shapes are excluded explicitly."
+    },
+    {
+      "id": "white_keel_yard/crane_cylinder.png/all_opaque_source_pixels_registered",
+      "ok": true,
+      "opaque_samples": 1908,
+      "mismatched_source_pixels": 0,
+      "max_rgb_delta": 0,
+      "note": "Every opaque carrier pixel is compared at its native source coordinate; generated inserts and approximate Brine shapes are excluded explicitly."
+    },
+    {
+      "id": "white_keel_yard/crane_hook.png/all_opaque_source_pixels_registered",
+      "ok": true,
+      "opaque_samples": 1134,
+      "mismatched_source_pixels": 0,
+      "max_rgb_delta": 0,
+      "note": "Every opaque carrier pixel is compared at its native source coordinate; generated inserts and approximate Brine shapes are excluded explicitly."
+    },
+    {
+      "id": "brine_conservatory/authenticated_original",
+      "ok": true,
+      "blob": "8a386f227353ff4cfb8044ccb775edaa4f2bc5f4",
+      "expected_blob": "8a386f227353ff4cfb8044ccb775edaa4f2bc5f4"
+    },
+    {
+      "id": "brine_conservatory/native_source_resolution",
+      "ok": true,
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "brine_conservatory/shipped_asset_hashes",
+      "ok": true,
+      "asset_count": 11,
+      "mismatches": []
+    },
+    {
+      "id": "brine_conservatory/protected_original_pixels",
+      "ok": true,
+      "changed_pixels": 198646,
+      "coverage_positive": 201482,
+      "changed_outside_coverage": 0,
+      "protected_pixels": 1371382
+    },
+    {
+      "id": "brine_conservatory/full_frame_dimensions",
+      "ok": true,
+      "files_checked": 11,
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "brine_conservatory/explicit_artistic_auxiliary_provenance",
+      "ok": true,
+      "classification": "artist_authored_planar_controls",
+      "method": "explicit broad-region unit vectors with softened boundaries; not extracted from source RGB"
+    },
+    {
+      "id": "brine_conservatory/no_false_metric_depth",
+      "ok": true,
+      "placement": "authored art-plane staging; normal field is a deliberately authored response control"
+    },
+    {
+      "id": "brine_conservatory/normal_control_finite_unit_vectors",
+      "ok": true,
+      "max_length_quantization_error": 0.0051692614365355105,
+      "minimum_camera_facing_z": 0.780392156862745
+    },
+    {
+      "id": "brine_conservatory/roughness_control_scalar_range",
+      "ok": true,
+      "byte_min": 97,
+      "byte_max": 242,
+      "semantics": "artistic response, not measured roughness"
+    },
+    {
+      "id": "brine_conservatory/material_control_exact_categories",
+      "ok": true,
+      "categories": [
+        [
+          73,
+          151,
+          138
+        ],
+        [
+          128,
+          118,
+          101
+        ],
+        [
+          133,
+          148,
+          67
+        ],
+        [
+          137,
+          76,
+          57
+        ],
+        [
+          174,
+          169,
+          145
+        ]
+      ],
+      "semantics": "authoring classification only; does not assign physics materials"
+    },
+    {
+      "id": "brine_conservatory/emission_is_local_source_colour",
+      "ok": true,
+      "emissive_pixels": 2989,
+      "frame_fraction": 0.0019003550211588542,
+      "outside_declared_lamp_collars": 0
+    },
+    {
+      "id": "brine_conservatory/bounded_neutral_preserving_response",
+      "ok": true,
+      "neutral": "Set runtime relight and emission multipliers to zero; original source beauty is retained",
+      "selected_gain": 0.22
+    },
+    {
+      "id": "brine_conservatory/stationary_occlusion_contract",
+      "ok": true,
+      "layers": 2,
+      "constraint": "no independent offset or camera orbit"
+    },
+    {
+      "id": "brine_conservatory/frond_contact_shadow.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "brine_conservatory/frond_contact_shadow.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1531499,
+      "alpha_partial": 41365,
+      "alpha_opaque": 0
+    },
+    {
+      "id": "brine_conservatory/frond_contact_shadow.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "brine_conservatory/frond_dry.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "brine_conservatory/frond_dry.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1511142,
+      "alpha_partial": 61722,
+      "alpha_opaque": 0
+    },
+    {
+      "id": "brine_conservatory/frond_dry.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "brine_conservatory/frond_frost.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "brine_conservatory/frond_frost.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1511142,
+      "alpha_partial": 61722,
+      "alpha_opaque": 0
+    },
+    {
+      "id": "brine_conservatory/frond_frost.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "brine_conservatory/near_occluder.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": "brine_conservatory/near_occluder.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1382703,
+      "alpha_partial": 2989,
+      "alpha_opaque": 187172
+    },
+    {
+      "id": "brine_conservatory/near_occluder.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "brine_conservatory/stationary_source_registration",
+      "ok": true,
+      "opaque_witnesses": 187172
+    },
+    {
+      "id": "brine_conservatory/approximate_registration_honesty",
+      "ok": true,
+      "registration": {
+        "method": "native-frame donor, manually authored placement",
+        "status": "approximate; original twig shape was redrawn",
+        "fit_rms_px": null,
+        "independent_alignment_qualification": "not claimed"
+      }
+    },
+    {
+      "id": "cartographers_wake/authenticated_original",
+      "ok": true,
+      "blob": "f6cf710983fbca4777ac88a328c0fc6f90511440",
+      "expected_blob": "f6cf710983fbca4777ac88a328c0fc6f90511440"
+    },
+    {
+      "id": "cartographers_wake/native_source_resolution",
+      "ok": true,
+      "dimensions_px": [
+        1752,
+        897
+      ]
+    },
+    {
+      "id": "cartographers_wake/shipped_asset_hashes",
+      "ok": true,
+      "asset_count": 12,
+      "mismatches": []
+    },
+    {
+      "id": "cartographers_wake/protected_original_pixels",
+      "ok": true,
+      "changed_pixels": 46917,
+      "coverage_positive": 51567,
+      "changed_outside_coverage": 0,
+      "protected_pixels": 1519977
+    },
+    {
+      "id": "cartographers_wake/full_frame_dimensions",
+      "ok": true,
+      "files_checked": 12,
+      "dimensions_px": [
+        1752,
+        897
+      ]
+    },
+    {
+      "id": "cartographers_wake/explicit_artistic_auxiliary_provenance",
+      "ok": true,
+      "classification": "artist_authored_planar_controls",
+      "method": "explicit broad-region unit vectors with softened boundaries; not extracted from source RGB"
+    },
+    {
+      "id": "cartographers_wake/no_false_metric_depth",
+      "ok": true,
+      "placement": "authored art-plane staging; normal field is a deliberately authored response control"
+    },
+    {
+      "id": "cartographers_wake/normal_control_finite_unit_vectors",
+      "ok": true,
+      "max_length_quantization_error": 0.0049178983213885585,
+      "minimum_camera_facing_z": 0.8274509803921568
+    },
+    {
+      "id": "cartographers_wake/roughness_control_scalar_range",
+      "ok": true,
+      "byte_min": 120,
+      "byte_max": 232,
+      "semantics": "artistic response, not measured roughness"
+    },
+    {
+      "id": "cartographers_wake/material_control_exact_categories",
+      "ok": true,
+      "categories": [
+        [
+          73,
+          151,
+          138
+        ],
+        [
+          74,
+          106,
+          139
+        ],
+        [
+          128,
+          118,
+          101
+        ],
+        [
+          137,
+          76,
+          57
+        ]
+      ],
+      "semantics": "authoring classification only; does not assign physics materials"
+    },
+    {
+      "id": "cartographers_wake/emission_is_local_source_colour",
+      "ok": true,
+      "emissive_pixels": 4959,
+      "frame_fraction": 0.0031554954872405738,
+      "outside_declared_lamp_collars": 0
+    },
+    {
+      "id": "cartographers_wake/bounded_neutral_preserving_response",
+      "ok": true,
+      "neutral": "Set runtime relight and emission multipliers to zero; original source beauty is retained",
+      "selected_gain": 0.22
+    },
+    {
+      "id": "cartographers_wake/stationary_occlusion_contract",
+      "ok": true,
+      "layers": 2,
+      "constraint": "no independent offset or camera orbit"
+    },
+    {
+      "id": "cartographers_wake/instrument_clear.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1752,
+        897
+      ]
+    },
+    {
+      "id": "cartographers_wake/instrument_clear.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1558771,
+      "alpha_partial": 4509,
+      "alpha_opaque": 8264
+    },
+    {
+      "id": "cartographers_wake/instrument_clear.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "cartographers_wake/instrument_closed.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1752,
+        897
+      ]
+    },
+    {
+      "id": "cartographers_wake/instrument_closed.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1557762,
+      "alpha_partial": 4725,
+      "alpha_opaque": 9057
+    },
+    {
+      "id": "cartographers_wake/instrument_closed.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "cartographers_wake/instrument_contact_shadow.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1752,
+        897
+      ]
+    },
+    {
+      "id": "cartographers_wake/instrument_contact_shadow.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1561570,
+      "alpha_partial": 9974,
+      "alpha_opaque": 0
+    },
+    {
+      "id": "cartographers_wake/instrument_contact_shadow.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "cartographers_wake/instrument_smoke.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1752,
+        897
+      ]
+    },
+    {
+      "id": "cartographers_wake/instrument_smoke.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1557762,
+      "alpha_partial": 5518,
+      "alpha_opaque": 8264
+    },
+    {
+      "id": "cartographers_wake/instrument_smoke.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "cartographers_wake/near_occluder.png/rgba_and_native_size",
+      "ok": true,
+      "mode": "RGBA",
+      "dimensions_px": [
+        1752,
+        897
+      ]
+    },
+    {
+      "id": "cartographers_wake/near_occluder.png/true_alpha",
+      "ok": true,
+      "alpha_zero": 1530410,
+      "alpha_partial": 4465,
+      "alpha_opaque": 36669
+    },
+    {
+      "id": "cartographers_wake/near_occluder.png/transparent_rgb_clean",
+      "ok": true,
+      "nonzero_rgb_under_zero_alpha": 0
+    },
+    {
+      "id": "cartographers_wake/stationary_source_registration",
+      "ok": true,
+      "opaque_witnesses": 36669
+    },
+    {
+      "id": "cartographers_wake/independent_texture_witnesses",
+      "ok": true,
+      "witnesses": [
+        {
+          "box_px": [
+            1450,
+            610,
+            1454,
+            620
+          ],
+          "opaque_samples": 30,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            1474,
+            650,
+            1482,
+            659
+          ],
+          "opaque_samples": 36,
+          "max_rgb_delta": 0
+        },
+        {
+          "box_px": [
+            1560,
+            599,
+            1575,
+            603
+          ],
+          "opaque_samples": 31,
+          "max_rgb_delta": 0
+        }
+      ],
+      "note": "Re-measured from the shipped layer and original source; never trusted from producer metadata. Interior texture witnesses were not used to fit a transform. This verifies pixel registration, not recovered geometry or exact matting."
+    },
+    {
+      "id": "cartographers_wake/instrument_clear.png/all_opaque_source_pixels_registered",
+      "ok": true,
+      "opaque_samples": 8264,
+      "mismatched_source_pixels": 0,
+      "max_rgb_delta": 0,
+      "note": "Every opaque carrier pixel is compared at its native source coordinate; generated inserts and approximate Brine shapes are excluded explicitly."
+    },
+    {
+      "id": "brine/fixed_coverage",
+      "ok": true,
+      "changed_alpha": 0
+    },
+    {
+      "id": "brine/protected_pot_and_stem",
+      "ok": true,
+      "changed_protected_pixels": 0
+    },
+    {
+      "id": "brine/no_faint_edge_colour_change",
+      "ok": true,
+      "changed_faint_pixels": 0
+    },
+    {
+      "id": "brine/double_draw_regression_control",
+      "ok": true,
+      "maximum_coverage_loss_two_half_draws": 0.24804306036139945,
+      "selected_midpoint_coverage_loss": 0.0,
+      "rule": "interpolate linear RGB once; composite once using the unchanged source alpha"
+    },
+    {
+      "id": "cartographer/unchanged_carrier",
+      "ok": true,
+      "outside_insert_changes": 0
+    },
+    {
+      "id": "cartographer/open_ring_response",
+      "ok": true,
+      "samples": {
+        "clear": {
+          "open_ring": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "pixels": 550
+          },
+          "insert": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "pixels": 459
+          },
+          "metal_hub": {
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.4796318527410965,
+            "pixels": 49
+          }
+        },
+        "smoke": {
+          "open_ring": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "pixels": 550
+          },
+          "insert": {
+            "min": 0.49803921568627446,
+            "max": 0.4980392156862746,
+            "mean": 0.49803921568627446,
+            "pixels": 459
+          },
+          "metal_hub": {
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.4796318527410965,
+            "pixels": 49
+          }
+        },
+        "closed": {
+          "open_ring": {
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "pixels": 550
+          },
+          "insert": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "pixels": 459
+          },
+          "metal_hub": {
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.4796318527410965,
+            "pixels": 49
+          }
+        }
+      }
+    },
+    {
+      "id": "cartographer/clear_insert_response",
+      "ok": true,
+      "linear_response": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "pixels": 459
+      }
+    },
+    {
+      "id": "cartographer/smoked_insert_response",
+      "ok": true,
+      "linear_response": {
+        "min": 0.49803921568627446,
+        "max": 0.4980392156862746,
+        "mean": 0.49803921568627446,
+        "pixels": 459
+      }
+    },
+    {
+      "id": "cartographer/closed_insert_response",
+      "ok": true,
+      "linear_response": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "pixels": 459
+      }
+    },
+    {
+      "id": "donor/low_bell_backing_crop.png/reproducible_intake",
+      "ok": true,
+      "input_dimensions_px": [
+        434,
+        647
+      ],
+      "output_dimensions_px": [
+        1026,
+        1532
+      ],
+      "input_sha256": "1ad5ee769b03f79a39d13a182e8771e10d83abcd9aba565247cd60f81d18ed53",
+      "output_sha256": "6690d12d74f8e8e0208c6cd01ef02edd43fb9c3fd32b3c6220656b8955957362",
+      "generation": "retained stochastic donor; deterministic bounded compositing"
+    },
+    {
+      "id": "donor/clinic_backing_crop.png/reproducible_intake",
+      "ok": true,
+      "input_dimensions_px": [
+        420,
+        650
+      ],
+      "output_dimensions_px": [
+        1008,
+        1561
+      ],
+      "input_sha256": "6f7fd0f97ca3cd7254b77dfc5ce590c40a7b3eef30053da06e1e47d8a7504726",
+      "output_sha256": "229267873c466a9e6dd9b8886a32354d11674a42ca4ae9f770c83e112f2db050",
+      "generation": "retained stochastic donor; deterministic bounded compositing"
+    },
+    {
+      "id": "donor/clinic_shadow_crop.png/reproducible_intake",
+      "ok": true,
+      "input_dimensions_px": [
+        400,
+        260
+      ],
+      "output_dimensions_px": [
+        1555,
+        1011
+      ],
+      "input_sha256": "f0f3432be8f3621814cc14e2daa9f3f5f04387eec217a3ab7e4156a2e89a6ba9",
+      "output_sha256": "1e14fd48de9166467592c3e56f9de7dcfc8cb91a86718f5cebcc25ecdc6c4712",
+      "generation": "retained stochastic donor; deterministic bounded compositing"
+    },
+    {
+      "id": "white_keel/fixed_cylinder_heel_support",
+      "ok": true,
+      "opaque_source_witnesses_px": [
+        [
+          280,
+          790
+        ],
+        [
+          276,
+          803
+        ],
+        [
+          277,
+          777
+        ]
+      ],
+      "note": "Fixed support overlaps the cylinder heel and remains connected to its pedestal; transform checks alone cannot establish this."
+    },
+    {
+      "id": "white_keel/fixed_stanchion_visible_face",
+      "ok": true,
+      "patches": [
+        {
+          "box_px": [
+            259,
+            785,
+            268,
+            806
+          ],
+          "pixels": 189,
+          "fixed_alpha_min": 255,
+          "moving_alpha_max": 0
+        },
+        {
+          "box_px": [
+            261,
+            773,
+            267,
+            785
+          ],
+          "pixels": 72,
+          "fixed_alpha_min": 255,
+          "moving_alpha_max": 0
+        },
+        {
+          "box_px": [
+            274,
+            760,
+            279,
+            775
+          ],
+          "pixels": 75,
+          "fixed_alpha_min": 255,
+          "moving_alpha_max": 0
+        }
+      ],
+      "note": "All 336 independently selected visible support pixels remain in the fixed base."
+    },
+    {
+      "id": "white_keel/stanchion_not_owned_by_moving_boom",
+      "ok": true,
+      "patches": [
+        {
+          "box_px": [
+            259,
+            785,
+            268,
+            806
+          ],
+          "pixels": 189,
+          "fixed_alpha_min": 255,
+          "moving_alpha_max": 0
+        },
+        {
+          "box_px": [
+            261,
+            773,
+            267,
+            785
+          ],
+          "pixels": 72,
+          "fixed_alpha_min": 255,
+          "moving_alpha_max": 0
+        },
+        {
+          "box_px": [
+            274,
+            760,
+            279,
+            775
+          ],
+          "pixels": 75,
+          "fixed_alpha_min": 255,
+          "moving_alpha_max": 0
+        }
+      ],
+      "note": "A raised boom cannot carry away a source-visible part of the fixed pedestal."
+    }
+  ],
+  "details": {
+    "low_bell_bunks": {
+      "layers": [
+        {
+          "file": "curtain.png",
+          "alpha_support_bbox_px": [
+            1439,
+            288,
+            1774,
+            781
+          ],
+          "edge_coverage_pixels": 475
+        },
+        {
+          "file": "near_occluder.png",
+          "alpha_support_bbox_px": [
+            444,
+            97,
+            1273,
+            703
+          ],
+          "edge_coverage_pixels": 0
+        }
+      ],
+      "runtime_memory_note": "native resolution retained; only runtime-selected layers are loaded",
+      "limitations": [
+        "Right-clipped textile is not overscan; keep the reference view inside the documented safe camera window.",
+        "Curtain displacement is a graphical fixture; its fixed tie is not a simulated textile constraint."
+      ]
+    },
+    "inversion_clinic": {
+      "layers": [
+        {
+          "file": "divider_clear.png",
+          "alpha_support_bbox_px": [
+            1120,
+            327,
+            1363,
+            616
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "divider_contact_shadow.png",
+          "alpha_support_bbox_px": [
+            1099,
+            758,
+            1419,
+            887
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "divider_frame.png",
+          "alpha_support_bbox_px": [
+            1094,
+            300,
+            1378,
+            869
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "divider_glass.png",
+          "alpha_support_bbox_px": [
+            1120,
+            327,
+            1363,
+            616
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "near_occluder.png",
+          "alpha_support_bbox_px": [
+            0,
+            582,
+            1536,
+            1024
+          ],
+          "edge_coverage_pixels": 1697
+        }
+      ],
+      "runtime_memory_note": "native resolution retained; only runtime-selected layers are loaded",
+      "limitations": [
+        "Wire glass has artist-authored digital coverage, not optical transmission, refraction or source-derived normals.",
+        "Contact shadow is a separate artistic approximation and should follow the accepted graphical position."
+      ]
+    },
+    "white_keel_yard": {
+      "layers": [
+        {
+          "file": "crane_base.png",
+          "alpha_support_bbox_px": [
+            119,
+            745,
+            401,
+            920
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "crane_contact_shadow.png",
+          "alpha_support_bbox_px": [
+            43,
+            808,
+            597,
+            882
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "crane_cylinder.png",
+          "alpha_support_bbox_px": [
+            269,
+            699,
+            381,
+            803
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "crane_deployed.png",
+          "alpha_support_bbox_px": [
+            119,
+            631,
+            608,
+            920
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "crane_hook.png",
+          "alpha_support_bbox_px": [
+            525,
+            694,
+            608,
+            794
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "crane_inner_boom.png",
+          "alpha_support_bbox_px": [
+            199,
+            649,
+            378,
+            822
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "crane_outer_boom.png",
+          "alpha_support_bbox_px": [
+            355,
+            631,
+            591,
+            708
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "near_occluder.png",
+          "alpha_support_bbox_px": [
+            1134,
+            441,
+            1456,
+            553
+          ],
+          "edge_coverage_pixels": 0
+        }
+      ],
+      "runtime_memory_note": "native resolution retained; only runtime-selected layers are loaded",
+      "limitations": [
+        "Selected mechanism uses exact-source component pixels, not the earlier 2.77px training-fit donor.",
+        "Planar rig is authored presentation kinematics; neither 3D reconstruction nor a physical crane solver.",
+        "Separate contact/cast shape is an artistic approximation; no measured sun geometry or physically qualified moving cast shadow.",
+        "The atlas folded endpoint remains a study and is not used as evidence of continuous motion."
+      ]
+    },
+    "brine_conservatory": {
+      "layers": [
+        {
+          "file": "frond_contact_shadow.png",
+          "alpha_support_bbox_px": [
+            0,
+            851,
+            435,
+            1024
+          ],
+          "edge_coverage_pixels": 129
+        },
+        {
+          "file": "frond_dry.png",
+          "alpha_support_bbox_px": [
+            0,
+            581,
+            336,
+            928
+          ],
+          "edge_coverage_pixels": 43
+        },
+        {
+          "file": "frond_frost.png",
+          "alpha_support_bbox_px": [
+            0,
+            581,
+            336,
+            928
+          ],
+          "edge_coverage_pixels": 43
+        },
+        {
+          "file": "near_occluder.png",
+          "alpha_support_bbox_px": [
+            931,
+            618,
+            1536,
+            1024
+          ],
+          "edge_coverage_pixels": 986
+        }
+      ],
+      "runtime_memory_note": "native resolution retained; only runtime-selected layers are loaded",
+      "limitations": [
+        "Native donor geometry differs from the concept's branches; the state pair is independently qualified for common coverage, not exact source silhouette.",
+        "Left-edge frond clipping remains; no off-frame overscan or physical frost growth is claimed.",
+        "Shadow is an explicitly artistic approximation."
+      ]
+    },
+    "cartographers_wake": {
+      "layers": [
+        {
+          "file": "instrument_clear.png",
+          "alpha_support_bbox_px": [
+            1400,
+            567,
+            1595,
+            851
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "instrument_closed.png",
+          "alpha_support_bbox_px": [
+            1400,
+            567,
+            1595,
+            851
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "instrument_contact_shadow.png",
+          "alpha_support_bbox_px": [
+            1395,
+            806,
+            1603,
+            871
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "instrument_smoke.png",
+          "alpha_support_bbox_px": [
+            1400,
+            567,
+            1595,
+            851
+          ],
+          "edge_coverage_pixels": 0
+        },
+        {
+          "file": "near_occluder.png",
+          "alpha_support_bbox_px": [
+            0,
+            0,
+            200,
+            772
+          ],
+          "edge_coverage_pixels": 816
+        }
+      ],
+      "runtime_memory_note": "native resolution retained; only runtime-selected layers are loaded",
+      "limitations": [
+        "Source-extracted hardware replaces the earlier enlarged/shifted atlas instrument, eliminating affine registration inference.",
+        "Smoke insert is a 50% digital coverage control, not measured glass transmission or refraction.",
+        "Contact shadow is an authored approximation."
+      ]
+    },
+    "brine_material": {
+      "rgb_changed_pixels": 26614,
+      "alpha_changed_pixels": 0,
+      "endpoint_policy": "t=0 and t=1 retain exact source endpoint textures"
+    },
+    "digital_backdrop_response": {
+      "clear": {
+        "open_ring": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "pixels": 550
+        },
+        "insert": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "pixels": 459
+        },
+        "metal_hub": {
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.4796318527410965,
+          "pixels": 49
+        }
+      },
+      "smoke": {
+        "open_ring": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "pixels": 550
+        },
+        "insert": {
+          "min": 0.49803921568627446,
+          "max": 0.4980392156862746,
+          "mean": 0.49803921568627446,
+          "pixels": 459
+        },
+        "metal_hub": {
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.4796318527410965,
+          "pixels": 49
+        }
+      },
+      "closed": {
+        "open_ring": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "pixels": 550
+        },
+        "insert": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "pixels": 459
+        },
+        "metal_hub": {
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.4796318527410965,
+          "pixels": 49
+        }
+      }
+    }
+  },
+  "toolchain": {
+    "python": "3.12.16",
+    "pillow": "13.0.0",
+    "numpy": "2.3.5"
+  },
+  "unclaimed": [
+    "hardware GPU performance",
+    "Rapier traversal",
+    "metric depth recovery",
+    "physical material optics",
+    "independent camera calibration of generated paintings",
+    "qualified 3D crane kinematics"
+  ],
+  "disposition": "Experimental / Draft / HOLD"
+}
