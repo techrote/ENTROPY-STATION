@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "disposition": "DRAFT_HOLD_NO_PHYSICAL_SELECTION",
+  "baseline_physical_source": "bf0f6e15d832aac19f76c39a9f5760a8ac40b807",
+  "derived_source": "b2e63be6c6fbb28fc6f61682cb35d57edd8758bb",
+  "original_population_preserved": {
+    "advanced": {
+      "scenarios": 198,
+      "checks": 990
+    },
+    "native_momentum": {
+      "scenarios": 20,
+      "checks": 120,
+      "negative_control_failures": 2
+    }
+  },
+  "cross_os_baseline_raw_identical": true,
+  "artifacts": [
+    {
+      "variant": "d021-linux",
+      "artifact_id": 16553156371,
+      "workflow_run_id": 48839673374,
+      "source_commit": "2b90ad164732059befac9da01fb35bc06ab33518",
+      "artifact_bytes": 9991543,
+      "artifact_sha256": "64b2ed271a7ae6ffcb0d5a3db8e092dec61b5134d88a2a1aea97d6b76f529167",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48839673374/artifacts/16553156371",
+      "original198_990": {
+        "status": "COMPLETE_ADVERSE",
+        "scenario_count": 198,
+        "checks": 990,
+        "failures": 54,
+        "incoming_control_failures": 0,
+        "raw_sha256": "33d471f7d50ec7d0913a234076482e9821ab9152745107d30bf8341509be0c55",
+        "build_receipt_sha256": "1ccaa86784f6de099d45230483b7d4d1cd83eb1e82a2bb3c59f110593015e93d",
+        "test_name": "original198-scenario advanced operational collision cohort"
+      },
+      "original20_120": null,
+      "normal_cache_observations": null,
+      "resolved_wrapper_features": {
+        "status": "RESOLVED_FEATURE_UNION_MATCH",
+        "receipt_sha256": "4923ce535888f0fff7b8c7025e57a605097ada9487df42e97aebc4335734a949"
+      },
+      "actual_source_archive": null,
+      "inventory_sha256": "923eec541a1f8c556f472561660812e6338e109725ad3fceca320a59b5ac026f",
+      "run_elapsed_s": 2.1386003009999968
+    },
+    {
+      "variant": "d021-windows",
+      "artifact_id": 16554576571,
+      "workflow_run_id": 48841381480,
+      "source_commit": "0c7aaa07bf55b698f6790ff4d6596a582b16f3c4",
+      "artifact_bytes": 9639165,
+      "artifact_sha256": "f7f14b32d96692acf3625dd8ba2a241c433458b601843b9b794d82052ac9da09",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48841381480/artifacts/16554576571",
+      "original198_990": {
+        "status": "COMPLETE_ADVERSE",
+        "scenario_count": 198,
+        "checks": 990,
+        "failures": 54,
+        "incoming_control_failures": 0,
+        "raw_sha256": "33d471f7d50ec7d0913a234076482e9821ab9152745107d30bf8341509be0c55",
+        "build_receipt_sha256": "331569952cb2ad16520ec04498f24e2610e403aaad8f039b34932c8edc8eec4c",
+        "test_name": "original198-scenario advanced operational collision cohort"
+      },
+      "original20_120": null,
+      "normal_cache_observations": null,
+      "resolved_wrapper_features": {
+        "status": "RESOLVED_FEATURE_UNION_MATCH",
+        "receipt_sha256": "eb06e41c445783b2e823c43983a61032d91f6211cf9ea5335f7f2cb210c9a5e0"
+      },
+      "actual_source_archive": null,
+      "inventory_sha256": "dd052bf42469d1899af34184f09725ca32fac7d7d328b04182901b8562a5c4b5",
+      "run_elapsed_s": 4.0470000000000255
+    },
+    {
+      "variant": "normal",
+      "artifact_id": 16554129893,
+      "workflow_run_id": 48844541929,
+      "source_commit": "b2e63be6c6fbb28fc6f61682cb35d57edd8758bb",
+      "artifact_bytes": 16999420,
+      "artifact_sha256": "46f23f96df4dd1173a5ed90a82d03dccc7da8906dfcd708eb5ee76d135705f06",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48844541929/artifacts/16554129893",
+      "original198_990": {
+        "status": "COMPLETE_ADVERSE",
+        "scenario_count": 198,
+        "checks": 990,
+        "failures": 51,
+        "incoming_control_failures": 0,
+        "raw_sha256": "d0ed14b3b9b2c50e3e24b8b6cedc847068fef48dc0bc06774208660c4a9ad4ee",
+        "build_receipt_sha256": "abfcf8e524ce0a04e9cf0a74b9e8eb7ed34d614474b972f772b0aff256ebbfbc",
+        "test_name": "original198-scenario advanced operational collision cohort"
+      },
+      "original20_120": {
+        "test_name": "original synchronized native momentum120",
+        "status": "COMPLETE_FOR_REVIEW",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "build_receipt_sha256": "7784d1bf2b64b496dc16deaa7c83c1a7bc79078075d3aeb900400e10635b7121",
+        "raw_sha256": "d6c58ccff8d46bae147f43198ac421cfc97f021535f6b81a224a5a73523044a8"
+      },
+      "normal_cache_observations": {
+        "additional_geometric_refreshes": 6399,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "original_cache_eligible_checks": 9645,
+        "scope": "One finite check per otherwise eligible native cache; refresh and discovery are separate mechanisms"
+      },
+      "resolved_wrapper_features": {
+        "status": "RESOLVED_FEATURE_UNION_MATCH",
+        "receipt_sha256": "a4b79c76d605dc7823f142d0a758ebc6f4db2b826b2b5a0fe1c12358850d1284"
+      },
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2966326,
+        "sha256": "474a96ad26e1dd8ffc952e98d09595abe2937645d4932b268704075a26e39afd"
+      },
+      "inventory_sha256": "f5bc9b1719651e38c3bc1505a31e4d077119fc44ae33299fae35deeaf737bd14",
+      "run_elapsed_s": 1.8476782609999987
+    },
+    {
+      "variant": "rotation",
+      "artifact_id": 16554988819,
+      "workflow_run_id": 48844541929,
+      "source_commit": "b2e63be6c6fbb28fc6f61682cb35d57edd8758bb",
+      "artifact_bytes": 15725434,
+      "artifact_sha256": "bc1832af2f0a053467f10ccdd3c051e69112abaac7fc48020afb65d6dc1769f7",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48844541929/artifacts/16554988819",
+      "original198_990": {
+        "status": "COMPLETE_ADVERSE",
+        "scenario_count": 198,
+        "checks": 990,
+        "failures": 41,
+        "incoming_control_failures": 0,
+        "raw_sha256": "794b2ed953fada443241735a6fca4410b07e4927d97d1509fe67ea45b127c201",
+        "build_receipt_sha256": "a085dbbcc00f4be25548fc6fa2d877cf0d9db117f536c10db032e2e2284b4489",
+        "test_name": "original198-scenario advanced operational collision cohort"
+      },
+      "original20_120": {
+        "test_name": "original synchronized native momentum120",
+        "status": "COMPLETE_FOR_REVIEW",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "build_receipt_sha256": "b1f0d0a21dfdc7f001e1dfcf1b4be5286ecd475eb5c31da3336617e3d2e5b1f8",
+        "raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa"
+      },
+      "normal_cache_observations": null,
+      "resolved_wrapper_features": {
+        "status": "RESOLVED_FEATURE_UNION_MATCH",
+        "receipt_sha256": "ebb8e885586aa5542e01cde3cfe91cdf2ad0f31a4ae723622270d2b39b10d1e7"
+      },
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2967011,
+        "sha256": "f86a91d65b16b02179134213bd6db8bf04c994ae5d5b559028cb78d58dbc74fb"
+      },
+      "inventory_sha256": "61ffb39eb1df65e954f507b6519b96c2dbeb37677838a171e3be5de37fc3fee9",
+      "run_elapsed_s": 3.214245528999996
+    },
+    {
+      "variant": "normal-rotation",
+      "artifact_id": 16554354406,
+      "workflow_run_id": 48844541929,
+      "source_commit": "b2e63be6c6fbb28fc6f61682cb35d57edd8758bb",
+      "artifact_bytes": 17056752,
+      "artifact_sha256": "8f28efaae0bd6395ae594d11fc4f303786f0bd08e2634e3742b23be5cd24834d",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48844541929/artifacts/16554354406",
+      "original198_990": {
+        "status": "COMPLETE_ADVERSE",
+        "scenario_count": 198,
+        "checks": 990,
+        "failures": 34,
+        "incoming_control_failures": 0,
+        "raw_sha256": "1f00374b3a932f6a3b37887293be7f92a76f34e1d40b9bb58b38e545687c5637",
+        "build_receipt_sha256": "3a59184441130019a7ecef3e9617b9ceaa35d26463fe7f1f00342dec30f12b84",
+        "test_name": "original198-scenario advanced operational collision cohort"
+      },
+      "original20_120": {
+        "test_name": "original synchronized native momentum120",
+        "status": "COMPLETE_FOR_REVIEW",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "build_receipt_sha256": "02f66a19af9c3a882785b8c3c994023fa275d6ea6fc9ec21e430d579e27a847c",
+        "raw_sha256": "d6c58ccff8d46bae147f43198ac421cfc97f021535f6b81a224a5a73523044a8"
+      },
+      "normal_cache_observations": {
+        "additional_geometric_refreshes": 6234,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "original_cache_eligible_checks": 9590,
+        "scope": "One finite check per otherwise eligible native cache; refresh and discovery are separate mechanisms"
+      },
+      "resolved_wrapper_features": {
+        "status": "RESOLVED_FEATURE_UNION_MATCH",
+        "receipt_sha256": "4b31b540a59e48731e229f3dc2e07532f5e78aca72f6d1b1f07e363b28a9ce1d"
+      },
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2967675,
+        "sha256": "79dec387e3b1f510d7c2698613d0da07dabd26a601ded92c46721be40558c24a"
+      },
+      "inventory_sha256": "507d9e01c03b855589bd602230f27e23ac9ded405bc972315431967374a5f69d",
+      "run_elapsed_s": 2.4672471109999776
+    },
+    {
+      "variant": "empty-capsule",
+      "artifact_id": 16554134995,
+      "workflow_run_id": 48844541929,
+      "source_commit": "b2e63be6c6fbb28fc6f61682cb35d57edd8758bb",
+      "artifact_bytes": 15716395,
+      "artifact_sha256": "4cd453ba98c035ad9752f55d477aea25fb5c86249c2ffd55fc86981323d9202c",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48844541929/artifacts/16554134995",
+      "original198_990": {
+        "status": "COMPLETE_ADVERSE",
+        "scenario_count": 198,
+        "checks": 990,
+        "failures": 43,
+        "incoming_control_failures": 0,
+        "raw_sha256": "c424b58c3116f6ed6e8cc85464c74f2d9bbcc0d79386b190bbf27166e9c188f0",
+        "build_receipt_sha256": "020d64671d4709973bf79f5290ff2123d9be5bb3f5ee59d1b14f9c3c1bb010ce",
+        "test_name": "original198-scenario advanced operational collision cohort"
+      },
+      "original20_120": {
+        "test_name": "original synchronized native momentum120",
+        "status": "COMPLETE_FOR_REVIEW",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "build_receipt_sha256": "7167952f9eb005e896d366ad30ec66764110abeb9fb13739805efb3c03af7070",
+        "raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa"
+      },
+      "normal_cache_observations": null,
+      "resolved_wrapper_features": {
+        "status": "RESOLVED_FEATURE_UNION_MATCH",
+        "receipt_sha256": "c18b83085f9c9dd2337501cdc52f3a8027f8b0b7372a5dc51b608d832cb1c6e5"
+      },
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2968741,
+        "sha256": "d6c4e839b51a155acf15dc075988d8c82ae07450a945fdaa83b7e8fe4f245745"
+      },
+      "inventory_sha256": "9e0ce8c4c66878bea450b1b4f83d627851b682a1e1ec45aeb7b9285eebb4b735",
+      "run_elapsed_s": 2.342841772999975
+    },
+    {
+      "variant": "empty-capsule-normal-rotation",
+      "artifact_id": 16556110328,
+      "workflow_run_id": 48844541929,
+      "source_commit": "b2e63be6c6fbb28fc6f61682cb35d57edd8758bb",
+      "artifact_bytes": 17048450,
+      "artifact_sha256": "c75746861c6c51d648214291f51e082a179bbdec07ed809d33b68924633ec26c",
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48844541929/artifacts/16556110328",
+      "original198_990": {
+        "status": "COMPLETE_ADVERSE",
+        "scenario_count": 198,
+        "checks": 990,
+        "failures": 27,
+        "incoming_control_failures": 0,
+        "raw_sha256": "3e307ec69f917b12338dd581aae047d68ebddebc5b7c837eba672f7038a5650f",
+        "build_receipt_sha256": "cb42a75f0b6db8bcc15a0b4317bb62534b12a552a7338b4494ed4e917fe58611",
+        "test_name": "original198-scenario advanced operational collision cohort"
+      },
+      "original20_120": {
+        "test_name": "original synchronized native momentum120",
+        "status": "COMPLETE_FOR_REVIEW",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "build_receipt_sha256": "6b9a3fd6181c6782dadb260adfd6398449cbeaecb94734aa661eff068c438d0b",
+        "raw_sha256": "59afa84965a65455736c5d56718ef3608707fa8d0ac8b7a5fec0d85168c3b35b"
+      },
+      "normal_cache_observations": {
+        "additional_geometric_refreshes": 5779,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "original_cache_eligible_checks": 9337,
+        "scope": "One finite check per otherwise eligible native cache; refresh and discovery are separate mechanisms"
+      },
+      "resolved_wrapper_features": {
+        "status": "RESOLVED_FEATURE_UNION_MATCH",
+        "receipt_sha256": "29b317b5a622999a7d7087af5b6e33e3c5a9a9f58ccaa0d1fb0a00a9b26db894"
+      },
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2970722,
+        "sha256": "7e40b541ec89eecca018dd760283d4fe409f684b7a1a162af3c455e02f3d2b77"
+      },
+      "inventory_sha256": "e990be93e38ca9dc508720ed5f5115d42e5928858a0171e9c789329ffa664da5",
+      "run_elapsed_s": 2.398147664999982
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "d021-linux",
+      "candidate": "d021-windows",
+      "closed_checks": 0,
+      "regressed_checks": 0,
+      "maximum_depth_increase": null
+    },
+    {
+      "reference": "d021-linux",
+      "candidate": "normal",
+      "closed_checks": 3,
+      "regressed_checks": 0,
+      "maximum_depth_increase": {
+        "case": "capsule_parallel_1mps_60hz",
+        "before_depth_m": 2.636909484876604e-06,
+        "after_depth_m": 0.0007844710349592665,
+        "increase_m": 0.0007818341254743899
+      }
+    },
+    {
+      "reference": "d021-linux",
+      "candidate": "rotation",
+      "closed_checks": 13,
+      "regressed_checks": 0,
+      "maximum_depth_increase": {
+        "case": "wren_yaw15_60hz",
+        "before_depth_m": 0.048838533433616105,
+        "after_depth_m": 0.13829666540039431,
+        "increase_m": 0.08945813196677821
+      }
+    },
+    {
+      "reference": "d021-linux",
+      "candidate": "normal-rotation",
+      "closed_checks": 20,
+      "regressed_checks": 0,
+      "maximum_depth_increase": {
+        "case": "wren_yaw15_60hz",
+        "before_depth_m": 0.048838533433616105,
+        "after_depth_m": 0.13832527413486462,
+        "increase_m": 0.08948674070124851
+      }
+    },
+    {
+      "reference": "d021-linux",
+      "candidate": "empty-capsule",
+      "closed_checks": 11,
+      "regressed_checks": 0,
+      "maximum_depth_increase": {
+        "case": "rotating_wren_stationary_astronaut_240hz",
+        "before_depth_m": 0.0012878131866455589,
+        "after_depth_m": 0.0014024925231934104,
+        "increase_m": 0.00011467933654785156
+      }
+    },
+    {
+      "reference": "d021-linux",
+      "candidate": "empty-capsule-normal-rotation",
+      "closed_checks": 27,
+      "regressed_checks": 0,
+      "maximum_depth_increase": {
+        "case": "wren_yaw15_60hz",
+        "before_depth_m": 0.048838533433616105,
+        "after_depth_m": 0.13832527413486462,
+        "increase_m": 0.08948674070124851
+      }
+    },
+    {
+      "reference": "empty-capsule",
+      "candidate": "empty-capsule-normal-rotation",
+      "closed_checks": 16,
+      "regressed_checks": 0,
+      "maximum_depth_increase": {
+        "case": "wren_yaw15_60hz",
+        "before_depth_m": 0.048838533433616105,
+        "after_depth_m": 0.13832527413486462,
+        "increase_m": 0.08948674070124851
+      }
+    },
+    {
+      "reference": "rotation",
+      "candidate": "normal-rotation",
+      "closed_checks": 7,
+      "regressed_checks": 0,
+      "maximum_depth_increase": {
+        "case": "capsule_parallel_4.5mps_240hz",
+        "before_depth_m": 7.390975953480705e-08,
+        "after_depth_m": 0.0006989681718955199,
+        "increase_m": 0.000698894262135985
+      }
+    }
+  ],
+  "decision": "All rotation-containing variants remain adverse: wren_yaw15_60hz depth increases from0.048838533m to0.138325274m, and existing tight miss worsens. Normal-only and narrowed capsule require additional phase/support/application gates. No aggregate-count selection."
+}

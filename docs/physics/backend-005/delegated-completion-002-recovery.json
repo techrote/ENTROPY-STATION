@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
+  "recorded_utc": "2026-12-11T18:30:03.744Z",
+  "repository": "techrote/ENTROPY-STATION",
+  "pr": {
+    "number": 4,
+    "branch": "renaissance/physical-backend-005",
+    "base": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+    "disposition": "DRAFT_HOLD",
+    "merge": false,
+    "owner_acceptance": "NOT_RUN"
+  },
+  "recovery": {
+    "published": "96976a5798c1ade2e59720a8780e61edd1bf3663",
+    "tree": "5f82b59d72c75c48962606d8d4bdc60314a8f576",
+    "exact_local_lead": "acf0c0c78b29c0aa3888760d9a7e2785fba16c7f"
+  },
+  "frozen_d021": {
+    "physical_source": "bf0f6e15d832aac19f76c39a9f5760a8ac40b807",
+    "workflow_source": "783194e1d51a4d90044822ea941452f90aaadaa8",
+    "run": 48835327565,
+    "linux_artifact": 16553185692,
+    "windows_artifact": 16552944136,
+    "actual_required_pass": 1910,
+    "native_momentum_positive_pass": 114,
+    "gyro_negative": {
+      "passing": 4,
+      "expected_failing": 2
+    },
+    "application_collision_failures": 2,
+    "advanced198_990_failures_per_os": 54,
+    "repeated_checks_per_os": 3618,
+    "timeouts": 0,
+    "global_selection": "REJECTED_D031"
+  },
+  "accepted_scopes": [
+    "D018 early cooperative/isolated4.8 evaluators",
+    "D020 actual support1910 only",
+    "D024 exact source/feature audits",
+    "D033 narrowed geometry/index/phase/body-order only",
+    "D034 mission004 preservation"
+  ],
+  "latest_evidence_sources": {
+    "momentum": "9241b916219e01e5bff47feefa80afbca15ec617",
+    "collision": "997ae691a459da0f9094530bc3bcf9fd7016afef",
+    "boundary_review": "8a9df8728481bd02d7fe26e853318931bce6dfc0"
+  },
+  "rejected": [
+    "first adaptive gap: tumble regression",
+    "C3: phase/oblique-depth regression",
+    "global stock-v2:471to473 of3737",
+    "global D021:1to2 of3737",
+    "rotation derivatives:Wren48.84to138.33mm",
+    "score-only native-axis boundary substitution:rigidity/scale worsens"
+  ],
+  "active_next": [
+    "Momentum general rigid-inertia precision probe remains unselected",
+    "Collision bounded continuation/unrotated normal+narrowed source experiments remain unselected",
+    "Freeze and qualify any causally warranted correction before product selection; no full wrapper build for metadata-only changes"
+  ],
+  "records": {
+    "ledger": "delegated-completion-002-decisions.md",
+    "donors": "delegated-completion-002-integration-index.json",
+    "guide": "delegated-completion-002-integration.md",
+    "d021": "delegated-completion-002-cumulative.md"
+  },
+  "specialists": 3
+}
