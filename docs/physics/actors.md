@@ -89,6 +89,15 @@ Publish an AnimatableBody's complete transform once per fixed tick when sync-to-
 
 ## Integration API
 
+### Live physical observations at the coordinator boundary
+
+Both adapters expose `export_physical_observations() -> Dictionary` with exactly `physical_geometry` and `physical_inertia_kg_m2`. These are computed from the live capsule geometry/COM and the explicit body inertia, using canonical SI units. The same helper supplies the ordinary actor snapshot. It does not recompute inertia from the profile: a 3D body may carry the source planar Izz after a transfer.
+
+The coordinator's optional observation hook refreshes only these two derived fields during capture. Persistent equipment, inventory, damage, identity and other outer state references remain separately preserved. The coordinator's canonical `physical_inertia` is authoritative; a planar alias reports zero X/Y while the canonical record can retain a prior volumetric X/Y mass model for a future transfer. Other actor mode/contact presentation fields should be read from the actor's current snapshot, rather than assumed to be refreshed in a generic coordinator record.
+
+The added real-body cohort in `actors_test.gd` registers a planar actor, commits a 2D-to-3D transfer, compares receipt/coordinator/actor inertia and geometry, physically crouches, verifies current COM and explicit transfer refusal, stands, returns to 2D, and retires the final owner. It also checks persistent references throughout. This addition depends on core observation checkpoint `aca348ed13805c37a65138e7aa523d0ebc8c8253` and awaits its combined hosted qualification; the 429-check evidence above applies to the preceding actor source. Support-control and force formulas are unchanged.
+
+
 Configure the adapter before adding it to an identity simulation host. Logical moving and rotating sector frames belong to the domain coordinator; physical platforms and ships move as bodies. Parent Node transforms cannot supply a second physics frame in this cohort. See `actors-coordinate-boundary.md`. The domain coordinator owns generation publication and exclusive authority.
 
 ```gdscript

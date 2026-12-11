@@ -6,6 +6,7 @@ const Profiles = preload("res://gameplay/actors/control_profile.gd")
 const Motor = preload("res://gameplay/actors/astronaut_motor.gd")
 const Tether = preload("res://gameplay/equipment/physical_tether.gd")
 const Session = preload("res://gameplay/actors/actor_session.gd")
+const DomainCoordinator = preload("res://core/physics_domains/domain_coordinator.gd")
 var checks: int = 0
 var failures: int = 0
 var sequence: int = 0
@@ -579,6 +580,7 @@ func _run() -> void:
 	await _coordinate_host_boundaries()
 	await _snapshot_pose_publication()
 	await _compact_admission_boundaries()
+	await _coordinator_physical_observations()
 	metrics.test_physics_ticks = Engine.get_physics_frames()
 	world.queue_free()
 	await process_frame
@@ -719,3 +721,147 @@ func _compact_admission_boundaries() -> void:
 		await _step(3)
 	metrics.compact_admission = observations
 
+
+func _observation_factory2(record: Dictionary) -> Node:
+	var body = Actor2.new()
+	body.configure(str(record.entity_id), Vector3(Session.read_vector(record.pose_m.position_xyz)), "inertial")
+	body.sector_id = str(record.sector_id)
+	body.set_gravity(Vector3.ZERO)
+	return body
+
+func _observation_factory3(record: Dictionary) -> Node:
+	var body = Actor3.new()
+	body.configure(str(record.entity_id), Vector3(Session.read_vector(record.pose_m.position_xyz)), "inertial")
+	body.sector_id = str(record.sector_id)
+	body.set_gravity(Vector3.ZERO)
+	return body
+
+func _coordinator_physical_observations() -> void:
+	var coordinator = DomainCoordinator.new()
+	var host2 := Node2D.new()
+	var host3 := Node3D.new()
+	world.add_child(coordinator)
+	world.add_child(host2)
+	world.add_child(host3)
+	var sector2: String = "sector:actor-observations-planar"
+	var sector3: String = "sector:actor-observations-volume"
+	_check(coordinator.register_frame(sector2, Transform3D.IDENTITY).accepted, "actor metadata planar frame registered")
+	_check(coordinator.register_frame(sector3, Transform3D.IDENTITY).accepted, "actor metadata volume frame registered")
+	_check(coordinator.register_domain("2d", host2, _observation_factory2).accepted, "actor metadata planar factory registered")
+	_check(coordinator.register_domain("3d", host3, _observation_factory3).accepted, "actor metadata volume factory registered")
+	var source = Actor2.new()
+	source.configure("actor:coordinator-observations", Vector3(430.0, 50.0, 0.0), "inertial")
+	source.sector_id = sector2
+	source.set_gravity(Vector3.ZERO)
+	source.session.equipment_ids = ["suit:observation-boots", "tether:observation"]
+	source.session.inventory_ids = ["salvage:observation-relay"]
+	source.session.damage = 0.25
+	host2.add_child(source)
+	await _step(3)
+	var initial: Dictionary = source.snapshot()
+	var reference_fields := {"inventory_ref": "inventory:observation", "equipment_ref": "equipment:observation", "damage_ref": "damage:observation"}
+	for key: String in reference_fields:
+		initial.state[key] = reference_fields[key]
+	var registration: Dictionary = coordinator.register_entity(initial, source)
+	_check(registration.get("accepted", false), "actor metadata actual body registered")
+	if not registration.get("accepted", false):
+		coordinator.queue_free()
+		host2.queue_free()
+		host3.queue_free()
+		await _step(2)
+		return
+	var id: String = source.entity_id
+	var registered: Dictionary = coordinator.snapshot(id)
+	var planar_before: Vector3 = Session.read_vector(registered.state.physical_inertia_kg_m2)
+	_check(planar_before.x == 0.0 and planar_before.y == 0.0 and planar_before.z > 0.0, "planar alias contains only simulated Izz")
+	_check(registered.state.physical_geometry == source.snapshot().state.physical_geometry, "registered actor geometry is a live observation")
+	var queued: Dictionary = coordinator.request_transfer({"request_id": "actor-observation-to-volume", "entity_id": id,
+		"expected_generation": source.generation, "source_domain": "2d", "destination_domain": "3d",
+		"target_sector_id": sector3, "requested_tick": Engine.get_physics_frames() + 1, "capture_policy": "reject"})
+	_check(queued.get("accepted", false), "actor metadata 2D to 3D request queued")
+	await _step(1)
+	var receipts: Array = coordinator.advance_fixed_tick(Engine.get_physics_frames())
+	_check(receipts.size() == 1 and receipts[0].get("status", "") == "committed", "actor metadata real ownership transfer commits")
+	if receipts.size() != 1 or receipts[0].get("status", "") != "committed":
+		coordinator.retire_entity(id, source.generation)
+		coordinator.queue_free()
+		host2.queue_free()
+		host3.queue_free()
+		await _step(2)
+		return
+	var receipt: Dictionary = receipts[0]
+	var destination: Variant = coordinator.current_body(id)
+	_check(destination is RigidBody3D and destination.generation == 1 and coordinator.active_authorities(id) == 1, "actor metadata destination has one volumetric owner")
+	var captured: Dictionary = coordinator.snapshot(id)
+	var actor_record: Dictionary = destination.snapshot()
+	var alias: Vector3 = Session.read_vector(captured.state.physical_inertia_kg_m2)
+	var canonical_inertia: Vector3 = Session.read_vector(captured.state.physical_inertia.diagonal_kg_m2)
+	var actual_inertia: Vector3 = destination.inertia
+	_check(alias.x > 0.0 and alias.y > 0.0, "3D capture replaces obsolete zero planar inertia axes")
+	_check(alias.distance_to(actual_inertia) < 0.00001 and alias.distance_to(canonical_inertia) < 0.00001, "3D alias agrees with actual and canonical inertia")
+	_near(alias.z, planar_before.z, 0.00001, "3D actor reports transferred Izz instead of recomputing its profile")
+	_check(receipt.destination_state.state.physical_inertia_kg_m2 == captured.state.physical_inertia_kg_m2 and actor_record.state.physical_inertia_kg_m2 == captured.state.physical_inertia_kg_m2, "receipt coordinator and actor agree on destination inertia")
+	_check(receipt.destination_state.state.physical_geometry == captured.state.physical_geometry and actor_record.state.physical_geometry == captured.state.physical_geometry, "receipt coordinator and actor agree on standing geometry")
+	_check(captured.state.physical_geometry.status == "standing_settled" and destination.vehicle_admission_status().accepted, "freshly transferred standing body is immediately admissible")
+	_check(captured.state.adapter.equipment_ids == initial.state.adapter.equipment_ids and captured.state.adapter.inventory_ids == initial.state.adapter.inventory_ids and captured.state.adapter.damage == initial.state.adapter.damage, "real domain transfer preserves actor equipment inventory and damage")
+	for key: String in reference_fields:
+		_check(captured.state[key] == reference_fields[key], "actor observation hook preserves outer " + key)
+	destination.session.inventory_ids.append("salvage:observation-recovered")
+	destination.session.damage = 0.4
+	await _step(8, [[destination, {"crouch": true}]])
+	var compact: Dictionary = coordinator.snapshot(id)
+	var live_compact: Dictionary = destination.snapshot()
+	_check(not compact.is_empty() and compact.state.physical_geometry.status == "compact_geometry_not_represented", "coordinator observes real compact geometry instead of prior standing metadata")
+	_check(compact.state.physical_geometry == live_compact.state.physical_geometry, "compact coordinator geometry matches the live adapter")
+	var compact_com: Vector3 = Session.read_vector(compact.state.physical_geometry.com_local_m)
+	_check(compact_com.distance_to(Vector3(0.0, -0.325, 0.0)) < 0.00001, "coordinator reports actual compact automatic COM")
+	_check(compact.state.adapter.inventory_ids == destination.session.inventory_ids and compact.state.adapter.damage == destination.session.damage, "live observations retain refreshed persistent adapter state")
+	_check(compact.state.physical_inertia_kg_m2 == live_compact.state.physical_inertia_kg_m2 and Session.read_vector(compact.state.physical_inertia_kg_m2).distance_to(canonical_inertia) < 0.00001, "compact observation retains actual explicit inertia without a synthetic mass model")
+	var compact_generation: int = destination.generation
+	var refused_request: Dictionary = coordinator.request_transfer({"request_id": "actor-observation-compact-refusal", "entity_id": id,
+		"expected_generation": compact_generation, "source_domain": "3d", "destination_domain": "2d",
+		"target_sector_id": sector2, "requested_tick": Engine.get_physics_frames() + 1, "capture_policy": "reject"})
+	_check(refused_request.get("accepted", false), "compact transfer enters the fixed-tick admission queue")
+	await _step(1, [[destination, {"crouch": true}]])
+	var refused: Array = coordinator.advance_fixed_tick(Engine.get_physics_frames())
+	_check(refused.size() == 1 and refused[0].get("status", "") == "rejected" and refused[0].get("reason", "") == "compact_geometry_not_represented", "coordinator propagates the actual compact admission reason")
+	_check(coordinator.current_body(id) == destination and destination.generation == compact_generation and coordinator.active_authorities(id) == 1, "compact refusal preserves body generation and singular ownership")
+	var after_refusal: Dictionary = coordinator.snapshot(id)
+	_check(after_refusal.state.adapter == compact.state.adapter and after_refusal.state.physical_geometry == compact.state.physical_geometry, "compact refusal leaves adapter state and shape unchanged")
+	await _step(6, [[destination, {"crouch": false}]])
+	var standing: Dictionary = coordinator.snapshot(id)
+	_check(standing.state.physical_geometry.status == "standing_settled" and Session.read_vector(standing.state.physical_geometry.com_local_m).length() < 0.00001, "coordinator standing observation refreshes after the actual shape settles")
+	_check(standing.state.physical_geometry == destination.snapshot().state.physical_geometry and destination.can_transfer_domain("2d"), "standing metadata and transfer re-admission agree")
+	_check(standing.state.adapter.inventory_ids == compact.state.adapter.inventory_ids and standing.state.adapter.damage == compact.state.adapter.damage, "shape recovery preserves the latest persistent references and damage")
+	var return_request: Dictionary = coordinator.request_transfer({"request_id": "actor-observation-planar-return", "entity_id": id,
+		"expected_generation": destination.generation, "source_domain": "3d", "destination_domain": "2d",
+		"target_sector_id": sector2, "requested_tick": Engine.get_physics_frames() + 1, "capture_policy": "reject"})
+	_check(return_request.get("accepted", false), "standing actor queues a physical planar return")
+	await _step(1, [[destination, {"crouch": false}]])
+	var returned: Array = coordinator.advance_fixed_tick(Engine.get_physics_frames())
+	_check(returned.size() == 1 and returned[0].get("status", "") == "committed", "standing actor returns to a real planar body")
+	if returned.size() == 1 and returned[0].get("status", "") == "committed":
+		var planar: Variant = coordinator.current_body(id)
+		var returned_record: Dictionary = coordinator.snapshot(id)
+		var planar_alias: Vector3 = Session.read_vector(returned_record.state.physical_inertia_kg_m2)
+		var carried: Vector3 = Session.read_vector(returned_record.state.physical_inertia.diagonal_kg_m2)
+		_check(planar is RigidBody2D and planar.generation == 2 and coordinator.active_authorities(id) == 1, "return transfer advances generation with exactly one planar body")
+		_check(planar_alias.x == 0.0 and planar_alias.y == 0.0 and absf(planar_alias.z - carried.z) < 0.00001, "returned planar alias excludes unrepresented rotation axes")
+		_check(carried.x > 0.0 and carried.y > 0.0 and carried.distance_to(canonical_inertia) < 0.00001, "canonical record independently preserves carried volumetric mass model")
+		_check(returned_record.state.physical_inertia_kg_m2 == planar.snapshot().state.physical_inertia_kg_m2 and returned[0].destination_state.state.physical_inertia_kg_m2 == returned_record.state.physical_inertia_kg_m2, "planar return receipt coordinator and actor metadata agree")
+		_check(returned_record.state.physical_geometry == planar.snapshot().state.physical_geometry and returned_record.state.adapter.inventory_ids == compact.state.adapter.inventory_ids and returned_record.state.adapter.damage == compact.state.adapter.damage, "planar return preserves live geometry and updated persistent payload")
+		for key: String in reference_fields:
+			_check(returned_record.state[key] == reference_fields[key], "round-trip observation preserves outer " + key)
+		metrics.coordinator_physical_observations = {"initial_planar": registered.state.physical_inertia_kg_m2,
+			"transferred_volume": captured.state.physical_inertia_kg_m2, "compact": compact.state.physical_geometry,
+			"standing": standing.state.physical_geometry, "returned_planar": returned_record.state.physical_inertia_kg_m2,
+			"carried_volume": returned_record.state.physical_inertia.diagonal_kg_m2,
+			"transfer_generations": [receipt.generation, returned[0].generation], "compact_reason": refused[0].get("reason", "")}
+	var current: Variant = coordinator.current_body(id)
+	if current != null:
+		_check(coordinator.retire_entity(id, current.generation).get("accepted", false), "observation cohort retires the last physical authority")
+	_check(coordinator.active_authorities(id) == 0 and coordinator.snapshot(id).is_empty(), "retired metadata owner has no live snapshot")
+	coordinator.queue_free()
+	host2.queue_free()
+	host3.queue_free()
+	await _step(3)
