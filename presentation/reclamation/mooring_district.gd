@@ -7,6 +7,8 @@ const CAMERA_SCRIPT := preload("res://presentation/reclamation/reclamation_camer
 const ATMOSPHERE_SHADER := preload("res://presentation/reclamation/shaders/atmosphere.gdshader")
 const RELIGHT_SHADER := preload("res://presentation/reclamation/shaders/layer_relight.gdshader")
 const SPINDLE_SCRIPT := preload("res://presentation/reclamation/gravity_spindle.gd")
+const CHANNELS := preload("res://presentation/reclamation/material_channels.gd")
+const FX_SCRIPT := preload("res://presentation/reclamation/spatial_fx.gd")
 const ART_ROOT := "res://art_source/reclamation/mooring_loom/"
 
 var _layout: Dictionary = {}
@@ -27,6 +29,9 @@ var _gallery_layer: Sprite2D
 var _far_layer: Sprite2D
 var _spindle: Node2D
 var _occluders: Array[Sprite2D] = []
+var _fx: Node2D
+var _fx_credit: Dictionary = {}
+var _last_restoration_serial := -1
 
 func _init() -> void:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
@@ -86,7 +91,11 @@ func apply_environment_state(state: Dictionary) -> void:
 	for item in _relight_materials:
 		item.set_shader_parameter("power_fraction",clampf(float(_environment.get("power_fraction",0.15)),0.0,1.0))
 	if is_instance_valid(_spindle):
-		_spindle.call("apply_observation",float(_environment.get("power_fraction",0.15)),float(_environment.get("gravity_mps2",0.0)))
+		_spindle.call("apply_observation",float(_environment.get("gravity_power_fraction",_environment.get("power_fraction",0.15))),float(_environment.get("gravity_mps2",0.0)))
+	var serial := int(_environment.get("restoration_serial",0))
+	if _last_restoration_serial>=0 and serial>_last_restoration_serial and is_instance_valid(_fx):
+		_fx.emit_particles("spark",Vector2(4352,1720),Vector2.UP,1.0,int(24.0*_fx.emission_scale()))
+	_last_restoration_serial=serial
 	queue_redraw()
 
 func set_camera(camera: Camera2D) -> void:
@@ -98,6 +107,7 @@ func set_quality(value: String) -> void:
 		effect.set_shader_parameter("relief_enabled",value != "low")
 	if is_instance_valid(_spindle):
 		_spindle.call("set_quality",value)
+	if is_instance_valid(_fx):_fx.set_quality(value)
 	queue_redraw()
 
 func _build_presentation() -> void:
@@ -160,6 +170,11 @@ func _build_presentation() -> void:
 	_spindle.position = Vector2(5664,1608)
 	_spindle.z_index = -3
 	add_child(_spindle)
+	_fx = FX_SCRIPT.new()
+	_fx.name = "AcceptedInfrastructureFX"
+	_fx.z_index = 24
+	add_child(_fx)
+	_fx.set_quality(_quality)
 
 func _picture(texture: Texture2D, rect: Rect2, parent: Node, depth: int, relight: bool) -> Sprite2D:
 	var sprite := Sprite2D.new()
@@ -171,6 +186,8 @@ func _picture(texture: Texture2D, rect: Rect2, parent: Node, depth: int, relight
 		var effect := ShaderMaterial.new()
 		effect.shader = RELIGHT_SHADER
 		effect.set_shader_parameter("power_fraction",float(_environment.power_fraction))
+		var source_path: String = (texture as AtlasTexture).atlas.resource_path if texture is AtlasTexture else texture.resource_path
+		CHANNELS.bind(effect,source_path)
 		sprite.material = effect
 		_relight_materials.append(effect)
 	parent.add_child(sprite)
@@ -178,6 +195,7 @@ func _picture(texture: Texture2D, rect: Rect2, parent: Node, depth: int, relight
 
 func _process(delta: float) -> void:
 	_visual_time += delta
+	_emit_environment_fx(delta)
 	for id in _machines:
 		var body: Node2D = _machines[id]
 		if is_instance_valid(body) and _machine_visuals.has(id):
@@ -195,6 +213,38 @@ func _process(delta: float) -> void:
 				var near_actor := occluder.get_rect().grow(180.0).has_point(local_focus)
 				occluder.modulate.a = lerpf(occluder.modulate.a,0.19 if near_actor else 0.9,1.0-exp(-5.0*delta))
 	queue_redraw()
+
+func fx_diagnostics() -> Dictionary:
+	return _fx.diagnostics() if is_instance_valid(_fx) else {}
+
+func _emit_environment_fx(delta: float) -> void:
+	if not is_instance_valid(_fx):return
+	var connections: Dictionary = _environment.get("connections",{})
+	for id in ["main_gate","service_shutter"]:
+		var link: Dictionary = connections.get(id,{})
+		var flow := float(link.get("signed_flow_mol_s",0.0))
+		var pressure := absf(float(link.get("pressure_delta_pa",0.0)))
+		var opening := float(link.get("open_fraction",0.0))
+		var strength := clampf(absf(flow)/75.0,0.0,1.0)
+		if opening<=0.001 or pressure<=30.0 or absf(flow)<=0.001:strength=0.0
+		var origin := Vector2(3712,1712) if id=="main_gate" else Vector2(3712,1184)
+		# Connection A is berth, B gallery. Negative flow is outward to the left.
+		var direction := Vector2.LEFT if flow<0.0 else Vector2.RIGHT
+		_emit_rate(id,"steam",strength*28.0,delta,origin,direction,strength,1.0)
+	var gravity_power := float(_environment.get("gravity_power_fraction",0.0))
+	var active := gravity_power if absf(float(_environment.get("gravity_mps2",0.0)))>0.001 else 0.0
+	var angle := _visual_time*2.5
+	var radial := Vector2(cos(angle)*41.0,sin(angle)*28.0)
+	_emit_rate("spindle","plasma",active*16.0,delta,Vector2(5664,1608)+radial,radial.orthogonal(),active,1.0)
+
+func _emit_rate(key: String, kind: String, rate: float, delta: float, at: Vector2, direction: Vector2, strength: float, spatial_scale: float) -> void:
+	if rate<=0.0:
+		_fx_credit[key]=0.0
+		return
+	var credit: float = float(_fx_credit.get(key,0.0))+rate*delta*float(_fx.emission_scale())
+	var count := mini(int(credit),8)
+	_fx_credit[key]=credit-float(count)
+	if count>0:_fx.emit_particles(kind,at,direction,strength,count,Vector2.ZERO,spatial_scale)
 
 func _draw() -> void:
 	if _layout.is_empty():
@@ -259,8 +309,11 @@ func _draw_surface(rect: Rect2, kind: String) -> void:
 		var y := rect.position.y
 		while y < rect.end.y:
 			var height := minf(128.0,rect.end.y-y)
-			var width := minf(rect.size.x,128.0)
-			draw_texture_rect_region(_textures.gallery_backing,Rect2(rect.position.x,y,width,height),Rect2(1120,256,width*2.0,height*2.0),Color(0.72,0.72,0.72,1.0))
+			var x := rect.position.x
+			while x < rect.end.x:
+				var width := minf(rect.end.x-x,128.0)
+				draw_texture_rect_region(_textures.gallery_backing,Rect2(x,y,width,height),Rect2(1120,256,width*2.0,height*2.0),Color(0.72,0.72,0.72,1.0))
+				x += width
 			y += height
 	elif _textures.has("platform_trim"):
 		draw_texture_rect_region(_textures.platform_trim,rect,Rect2(0,140,2172,72),Color(0.8,0.8,0.8,1.0))
