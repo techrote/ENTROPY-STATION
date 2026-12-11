@@ -211,6 +211,8 @@ def build_run(args):
             derivations.extend([apply_capsule_speculative_support(sources["parry3d"], native_output),
                 apply_capsule_feature_refresh(sources["rapier3d"], native_output)])
         receipt["native_derivations"] = derivations
+        from native_collision_inventory_005 import begin_inventory, finish_inventory
+        source_inventory = begin_inventory(sources, output, receipt)
         project = work / "probe"; (project / "src").mkdir(parents=True)
         instruments = [("historical_momentum", "native_momentum_probe.rs", "momentum.rs"),
             ("collision_3d", "native_collision_005.rs", "collision.rs"),
@@ -258,6 +260,7 @@ def build_run(args):
         os.environ.update(CARGO_TARGET_DIR=str(target), CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_PROFILE_DEV_DEBUG="0", CARGO_INCREMENTAL="0")
         command(["cargo", "+" + RUST_TOOLCHAIN, "build", "--offline", "--locked", "-j", str(args.jobs)],
             project, output, "build", receipt)
+        finish_inventory(sources, source_inventory, receipt)
         binary_dir = output / "binaries"; binary_dir.mkdir()
         for kind, _, _ in instruments:
             filename = kind + (".exe" if os.name == "nt" else "")
@@ -285,9 +288,13 @@ def compare(args):
     reference, candidate = args.reference.resolve(), args.candidate.resolve()
     builds = [json.loads((path / "native-collision-build.json").read_text()) for path in (reference, candidate)]
     results = [json.loads((path / "native-collision-observations.json").read_text()) for path in (reference, candidate)]
-    for field in ("wrapper_commit", "wrapper_3d_feature_union", "wrapper_parry2d_features", "instruments", "profile"):
+    for field in ("wrapper_commit", "wrapper_3d_feature_union", "wrapper_parry2d_features", "profile"):
         if builds[0][field] != builds[1][field]:
             raise RuntimeError("Native comparison setup differs: " + field)
+    original_kinds = {"historical_momentum", "collision_3d", "index_2d"}
+    original_instruments = [{r["instrument"]:r for r in b["instruments"] if r["instrument"] in original_kinds} for b in builds]
+    if any(set(rows) != original_kinds for rows in original_instruments) or original_instruments[0] != original_instruments[1]:
+        raise RuntimeError("Original native comparison instrument source identities differ")
     for path, result in zip((reference, candidate), results):
         if result["status"] not in ("COMPLETE_ADVERSE", "COMPLETE_BOUNDED_PASS"):
             raise RuntimeError("Cannot compare incomplete native instruments")
@@ -314,6 +321,7 @@ def compare(args):
         "capsules": [{"reference": capsule_summary(a[key]), "candidate": capsule_summary(b[key])} for key in selected],
         "historical_failures": [r["historical_momentum"]["failures"] for r in results],
         "discovery_equivalence_required": args.require_discovery_equivalence,
+        "additional_instruments": [[r for r in build["instruments"] if r["instrument"] not in original_kinds] for build in builds],
         "scope": "exact serialized native trajectory and contact-impulse comparisons; timing fields are excluded"}
     passed = all(report["unaffected_trajectories_equal"].values()) and report["nonparallel_geometry_128_equal"]
     passed &= all(row["candidate"]["passes_original_sampled_overlap_bound"] for row in report["capsules"])

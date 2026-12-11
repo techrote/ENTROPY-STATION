@@ -6,7 +6,7 @@ pub fn capsule_support_runtime_main() {
     for speed in [1.0,4.5] {for angle in [-0.001_f32,0.001] {for gap in [0.01999,0.02001,0.12] {for order in [0,1] {
         let rotations=if order==0 {[Rotation::IDENTITY,Rotation::from_rotation_z(angle)]}
             else {[Rotation::from_rotation_z(angle),Rotation::IDENTITY]};
-        let common=if order==0 {Rotation::IDENTITY}else{Rotation::from_rotation_z(std::f32::consts::PI)};
+        let common=if order==0 {Rotation::IDENTITY}else{Rotation::from_xyzw(0.0,0.0,1.0,0.0)};
         let c=OperationalCase {name:format!("support_s{speed}_a{angle}_g{gap}_order{order}"),profiles:[capsule;2],
             rotations,spins:[Vector::ZERO;2],speeds:[speed,-speed],initial_gap_m:gap,transverse_offset:0.0,
             global_rotation:common,noncontact:false,masked:false};
