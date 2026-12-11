@@ -112,14 +112,30 @@ two newly failed checks and no improved failure IDs in that population:
 | `utility-broadside-120`, `3d_head_on_12.0_angular_momentum` | Pass | 0.00170941010583 | 0.001 |
 | `utility-broadside-60`, `3d_head_on_12.0_angular_momentum` | Pass | 0.00183207169175 | 0.001 |
 
-The aggregate report supplies v2 failure values; no v1 numerical value is
-inferred from its pass status. The authenticated
+The retained v1 angular vectors have norms 0 at 120 Hz and approximately
+0.00038602022 at 60 Hz. These values are computed from the stored vectors,
+not inferred from pass status. Both Windows and Linux reproduce the same
+original failure vectors. The authenticated
 [matched CI comparison](https://github.com/techrote/ENTROPY-STATION/blob/6c0028cfa9ab5429f62d31e01f04720186ad68fa/docs/physics/backend-005/evidence/delegated-completion-002-ci/stock-collision-comparison.json)
 retains the exact population and case identities. The scoped 1,910-check support
 result remains valid, but **global stock-v2 selection is rejected**. The separate
 native 120/150 improvements do not erase these contact-conservation regressions.
 The combined capsule/BVH candidate requires independent qualification of the
 same unchanged collision and momentum populations.
+
+The focused [contact review](evidence/momentum-completion-002/stock-contact-review-director.json)
+binds all four original CI artifacts, native manifests/build receipts/library
+hashes and the unchanged fixture. Both bodies have matching selected sample
+ticks. Neither fixture records any CCD-active sample. The first observed v1/v2
+difference is translation before contact: approximately 1.19e-7 m at 120 Hz or
+2.38e-7 m at 60 Hz, with unchanged velocity and spin at that point. Contact
+responses later diverge. This does not establish a CCD-path cause.
+
+A higher-precision diagnostic applied to the same published states also shows
+increased angular error, but uses analytical requested box inertia. It cannot
+expose private native momentum state or replace the original acceptance oracle.
+The full selected observations and explicit limitations remain in the linked
+review; no tolerance or original result changes.
 
 The wider cohort retains off-centre impact, shifted-frame readout, high-spin,
 dock, tether and large-assembly adverse evidence. It remains visible in the

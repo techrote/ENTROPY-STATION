@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only D028 actual application contact-regression review; no new execution or modified acceptance oracle",
+  "complete_report": "stock-application-contact-review.json",
+  "complete_report_sha256": "88c1d7eefd21288dc81fe1eb20910c93222f6189b8f83a27bccb2c1f7d7e40fe",
+  "fixture_sha256": "4f98ac73281e87aeb2c2bf6f43972bd146d8507d4ca3c40e9d5bc6a0f8a483cd",
+  "comparisons": [
+    {
+      "platform": "linux",
+      "profile": "utility-broadside-120",
+      "original_H_v1": 0.0,
+      "original_H_v2": 0.0017094100694441277,
+      "analytic_f64_H_v1": 0.00012739534305189498,
+      "analytic_f64_H_v2": 0.001181620863926425,
+      "precontact_difference_tick": 5,
+      "precontact_translation_difference_m": 1.1920928999487046e-07,
+      "precontact_other_state_equal": true
+    },
+    {
+      "platform": "linux",
+      "profile": "utility-broadside-60",
+      "original_H_v1": 0.0003860202221885229,
+      "original_H_v2": 0.0018320716576908733,
+      "analytic_f64_H_v1": 0.0001871970424256502,
+      "analytic_f64_H_v2": 0.0017770722086549275,
+      "precontact_difference_tick": 5,
+      "precontact_translation_difference_m": 2.384185799897409e-07,
+      "precontact_other_state_equal": true
+    },
+    {
+      "platform": "windows",
+      "profile": "utility-broadside-120",
+      "original_H_v1": 0.0,
+      "original_H_v2": 0.0017094100694441277,
+      "analytic_f64_H_v1": 0.00012739534305189498,
+      "analytic_f64_H_v2": 0.001181620863926425,
+      "precontact_difference_tick": 5,
+      "precontact_translation_difference_m": 1.1920928999487046e-07,
+      "precontact_other_state_equal": true
+    },
+    {
+      "platform": "windows",
+      "profile": "utility-broadside-60",
+      "original_H_v1": 0.0003860202221885229,
+      "original_H_v2": 0.0018320716576908733,
+      "analytic_f64_H_v1": 0.00018719704196212838,
+      "analytic_f64_H_v2": 0.0017770722086549275,
+      "precontact_difference_tick": 5,
+      "precontact_translation_difference_m": 2.384185799897409e-07,
+      "precontact_other_state_equal": true
+    }
+  ],
+  "observations": [
+    "Within each OS the v1/v2 application source identity, original fixture, registry lock, requested native feature union and settings match; distinct native library hashes and both OS content-manifest identities are retained.",
+    "Both bodies share every selected sample tick. First contact is tick6 in both modes; the full observation reports zero CCD-active samples and identical contact sample counts in each compared case.",
+    "The first selected state difference is translation before first contact (tick5, about1.19e-7m at120Hz or2.38e-7m at60Hz); velocities, spin and orientation still match there. Later contact responses diverge.",
+    "The original fixture's actual final H failures remain authoritative. Higher-precision analytical-inertia readouts of the same published states also increase, but do not expose private native angular state or establish a complete internal mechanism."
+  ],
+  "decision": "Global stock-v2 selection remains rejected. Wait for independent D021 exact-source populations before choosing a causal source correction; no pair-wide residual repair or threshold change."
+}

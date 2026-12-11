@@ -1,0 +1,5143 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only D028 actual application contact-regression review; no new execution or modified acceptance oracle",
+  "controls": [
+    {
+      "control": "linux-v1",
+      "artifact_id": "16545949436",
+      "collision_report_gzip_sha256": "98751f935518a57a37f0a9a2070a2ef487165f1d30f0395cf1788a44f1414e47",
+      "collision_report_json_sha256": "10749b67dbc239d48b48166d4735e91f2f7f147342d71f5ab5750ac8202b2cfd",
+      "application_source": {
+        "commit": "88bfb7eac819643620a35d681a8d1d3a6651200e",
+        "tree": "e4f3cc093aa8487dded7c7a87f4cb2360ae6361a",
+        "dirty": false,
+        "content_sha256": "2d41ddb9c845fd61a98d9662c2cedb023f7cc791832b9ee7a398fd21b011250b",
+        "file_count": 641
+      },
+      "native_build_source": {
+        "commit": "88bfb7eac819643620a35d681a8d1d3a6651200e",
+        "tree": "e4f3cc093aa8487dded7c7a87f4cb2360ae6361a",
+        "dirty": false
+      },
+      "fixture": {
+        "path": "tests/physical/engine_collision_native_001.gd",
+        "original_path": "tests/physical/engine_collision_adverse.gd",
+        "source_commit": "117959308538c42655174e1b36933e6f851061e1",
+        "git_blob": "61ff072ddc0f829af0d01878f4f66178ca18bb8f",
+        "sha256": "4f98ac73281e87aeb2c2bf6f43972bd146d8507d4ca3c40e9d5bc6a0f8a483cd"
+      },
+      "native_manifest_sha256": "89d614e01022e2ee70f5832fd987c6058e8b70d9438eadb4a20ed7b609c0ae46",
+      "native_build_receipt_sha256": "e39599c270c5db75df9f20ca0e5d2dc62d292b142051ac8ae844d228e0d2b958",
+      "candidate_id": "es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v1-cooperative-join",
+      "native_libraries": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/libgodot_rapier.so",
+          "sha256": "ecca99bf2a75d832be033ed0b208dfce37601d5eb122b9ac5b63a050653e5dba",
+          "bytes": 11604120
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/libgodot_rapier.so",
+          "sha256": "9e4c25361f59aa195c159ccbad10bf04bf5e5da6695ce115e9b5cccd0d5f6df2",
+          "bytes": 11680952
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "path": "binaries/3d/runtime/libgodot_rapier.so",
+          "sha256": "0f883c085b2a02d14a8115760e8ee31cb7193abadc7df3dc84f9c270668efd15",
+          "bytes": 12905008
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "path": "binaries/3d/editor/libgodot_rapier.so",
+          "sha256": "cbf1654d52d43624dc70ebc8eb82f983737c272d7e0330ed6cb1ddb438c7f62c",
+          "bytes": 12982464
+        }
+      ],
+      "momentum_mode": "state-joints-v1",
+      "native_build_profile": "release",
+      "requested_feature_unions": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim2",
+            "api-custom"
+          ]
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim2",
+            "api-custom",
+            "register-docs"
+          ]
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim3",
+            "api-custom"
+          ]
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim3",
+            "api-custom",
+            "register-docs"
+          ]
+        }
+      ],
+      "build_time_source_inventory_present": false,
+      "original_registry_lock_sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+      "full_population_checks": 3737,
+      "full_population_failures": 471,
+      "cases": [
+        {
+          "profile": "utility-broadside-120",
+          "case": "3d_head_on_12.0",
+          "original_H_limit_kg_m2_s": 0.001,
+          "original_reported_H_vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "original_reported_H_norm_recomputed_f64": 0.0,
+          "original_reported_P": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine": {
+            "path": "/home/runner/work/_temp/es-completion-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+            "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+          },
+          "profile_override_sha256": "42dba343153622f035dc3711b0efe79f99c9a278908f4bfb8d846a9318599312",
+          "settings": {
+            "common/physics_ticks_per_second": 120,
+            "rapier/solver/contact_natural_frequency": 30.0,
+            "rapier/solver/contact_damping_ratio": 10.0
+          },
+          "first_contact_tick": 6,
+          "full_observation_contact_sample_count": 138,
+          "full_observation_ccd_active_sample_count": 0,
+          "fixed_steps_observed": 120,
+          "selected_samples_only": true,
+          "synchronized_selected_body_ticks": true,
+          "mass_kg": 2400.0,
+          "size_m": [
+            3.6,
+            2.0,
+            5.4
+          ],
+          "analytical_requested_inertia": [
+            6632.000000000001,
+            8424.0,
+            3392.0
+          ],
+          "selected_readouts": [
+            {
+              "tick": 4,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 5,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 6,
+              "analytic_requested_inertia_f64_H_norm": 1.1323296174703401e-05,
+              "raw_quaternion_requested_inertia_f64_H_norm": 1.1310704541855898e-05,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 7,
+              "analytic_requested_inertia_f64_H_norm": 2.699435317941185e-05,
+              "raw_quaternion_requested_inertia_f64_H_norm": 2.699097172509277e-05,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 121,
+              "analytic_requested_inertia_f64_H_norm": 0.0006183071646951464,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0006183230445570953,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 122,
+              "analytic_requested_inertia_f64_H_norm": 0.0007781353349510787,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.000778107081811401,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 123,
+              "analytic_requested_inertia_f64_H_norm": 0.00012739534305189498,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0001277227694380973,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            }
+          ],
+          "selected_native_observations": [
+            {
+              "tick": 4,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 5,
+              "overlap_m": 0.0999996662139893,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.75000011920929,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.75000011920929,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 6,
+              "overlap_m": 0.0992792251222059,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  31334.77734375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  1.65741107593931e-06,
+                  8.30399876576848e-05,
+                  -0.00361700309440494,
+                  0.999993443489075
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.75799429416656,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  -4.06525505241007e-05,
+                  -0.0208078920841217,
+                  -1.00246572494507
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  -31334.77734375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  1.65741107593931e-06,
+                  -8.30399876576848e-05,
+                  0.00361700309440494,
+                  0.999993443489075
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.75799429416656,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  -4.06525505241007e-05,
+                  0.0208078920841217,
+                  1.00246572494507
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  1.056156873703,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 7,
+              "overlap_m": 0.0930742350332965,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  2.52025893132668e-06,
+                  9.73066635197029e-05,
+                  -0.00725548155605793,
+                  0.999973654747009
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.76831758022308,
+                  1.10107657746994e-05,
+                  2.52805904210618e-07
+                ],
+                "spin_rad_s": [
+                  -1.34172441903502e-05,
+                  -0.0208100527524948,
+                  -1.00081431865692
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  5.82076609134674e-11,
+                  1.81898940354586e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.72063981962856e-07,
+                  -9.74265276454389e-05,
+                  0.00726917712017894,
+                  0.999973595142365
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.76831758022308,
+                  -1.10107657746994e-05,
+                  -2.52805904210618e-07
+                ],
+                "spin_rad_s": [
+                  -1.36310700327158e-05,
+                  0.0208125337958336,
+                  1.00079798698425
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  1.056156873703,
+                  -5.82076609134674e-11,
+                  -1.81898940354586e-12
+                ]
+              }
+            },
+            {
+              "tick": 121,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00352896074764431,
+                  -0.0087432349100709,
+                  -0.458966016769409,
+                  0.8884037733078
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.77823805809021,
+                  0.000240383044001646,
+                  4.47009682602584e-07
+                ],
+                "spin_rad_s": [
+                  0.0130236456170678,
+                  -0.0245139207690954,
+                  -0.993081212043762
+                ],
+                "tick": 121,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  -1.39698386192322e-09,
+                  8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00343411974608898,
+                  0.00875214952975512,
+                  0.459095805883408,
+                  0.888337016105652
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.77823805809021,
+                  -0.000240383044001646,
+                  -4.47009682602584e-07
+                ],
+                "spin_rad_s": [
+                  0.0129706067964435,
+                  0.0246130544692278,
+                  0.992728710174561
+                ],
+                "tick": 121,
+                "velocity_m_s": [
+                  1.056156873703,
+                  1.39698386192322e-09,
+                  -8.18545231595635e-12
+                ]
+              }
+            },
+            {
+              "tick": 122,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00358809484168887,
+                  -0.00882361549884081,
+                  -0.462638258934021,
+                  0.886496007442474
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.78703951835632,
+                  0.000240383044001646,
+                  4.47009796289422e-07
+                ],
+                "spin_rad_s": [
+                  0.0131277143955231,
+                  -0.0245768819004297,
+                  -0.993077993392944
+                ],
+                "tick": 122,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  -1.39698386192322e-09,
+                  8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00349323078989983,
+                  0.00883258413523436,
+                  0.462766468524933,
+                  0.886429309844971
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.78703951835632,
+                  -0.000240383044001646,
+                  -4.47009796289422e-07
+                ],
+                "spin_rad_s": [
+                  0.013074254617095,
+                  0.0246757511049509,
+                  0.992725551128387
+                ],
+                "tick": 122,
+                "velocity_m_s": [
+                  1.056156873703,
+                  1.39698386192322e-09,
+                  -8.18545231595635e-12
+                ]
+              }
+            },
+            {
+              "tick": 123,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00364767271094024,
+                  -0.0089038759469986,
+                  -0.466302573680878,
+                  0.884572923183441
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.79584097862244,
+                  0.000240383044001646,
+                  4.47009909976259e-07
+                ],
+                "spin_rad_s": [
+                  0.0132313733920455,
+                  -0.0246402472257614,
+                  -0.993074893951416
+                ],
+                "tick": 123,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  -1.39698386192322e-09,
+                  8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00355278700590134,
+                  0.00891290605068207,
+                  0.466429203748703,
+                  0.884506464004517
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.79584097862244,
+                  -0.000240383044001646,
+                  -4.47009909976259e-07
+                ],
+                "spin_rad_s": [
+                  0.0131774889305234,
+                  0.0247388407588005,
+                  0.992722272872925
+                ],
+                "tick": 123,
+                "velocity_m_s": [
+                  1.056156873703,
+                  1.39698386192322e-09,
+                  -8.18545231595635e-12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "profile": "utility-broadside-60",
+          "case": "3d_head_on_12.0",
+          "original_H_limit_kg_m2_s": 0.001,
+          "original_reported_H_vector": [
+            -0.0001220703125,
+            -0.0003662109375,
+            0.0
+          ],
+          "original_reported_H_norm_recomputed_f64": 0.0003860202221885229,
+          "original_reported_P": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine": {
+            "path": "/home/runner/work/_temp/es-completion-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+            "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+          },
+          "profile_override_sha256": "a2fb173732cd3710a351de6da86635759b10ae3df9a025febedab528e2844768",
+          "settings": {
+            "common/physics_ticks_per_second": 60,
+            "rapier/solver/contact_natural_frequency": 30.0,
+            "rapier/solver/contact_damping_ratio": 10.0
+          },
+          "first_contact_tick": 6,
+          "full_observation_contact_sample_count": 92,
+          "full_observation_ccd_active_sample_count": 0,
+          "fixed_steps_observed": 60,
+          "selected_samples_only": true,
+          "synchronized_selected_body_ticks": true,
+          "mass_kg": 2400.0,
+          "size_m": [
+            3.6,
+            2.0,
+            5.4
+          ],
+          "analytical_requested_inertia": [
+            6632.000000000001,
+            8424.0,
+            3392.0
+          ],
+          "selected_readouts": [
+            {
+              "tick": 4,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 5,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 6,
+              "analytic_requested_inertia_f64_H_norm": 1.4155358198486567e-05,
+              "raw_quaternion_requested_inertia_f64_H_norm": 1.426021610129169e-05,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 7,
+              "analytic_requested_inertia_f64_H_norm": 0.0003405584742175495,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0003405735391306755,
+              "a_contacts": 4,
+              "b_contacts": 4,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 61,
+              "analytic_requested_inertia_f64_H_norm": 0.0008854210812188069,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.000886935997075299,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 62,
+              "analytic_requested_inertia_f64_H_norm": 0.0009748731767144777,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0009699574900179171,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 63,
+              "analytic_requested_inertia_f64_H_norm": 0.0001871970424256502,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.00015666447600876964,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            }
+          ],
+          "selected_native_observations": [
+            {
+              "tick": 4,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 5,
+              "overlap_m": 0.299999475479126,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.65000021457672,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.65000021457672,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 6,
+              "overlap_m": 0.273497566195298,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  32194.84375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.87390741202398e-06,
+                  0.00048132796655409,
+                  -0.00627057161182165,
+                  0.999980211257935
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.67823779582977,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.00031228517764248,
+                  -0.210293352603912,
+                  -0.851180136203766
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  -32194.84375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.87390741202398e-06,
+                  -0.00048132796655409,
+                  0.00627057161182165,
+                  0.999980211257935
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.67823779582977,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.00031228517764248,
+                  0.210293352603912,
+                  0.851180136203766
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 7,
+              "overlap_m": 0.237618615783391,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 4,
+                "orientation": [
+                  3.47236600646283e-05,
+                  0.000468460813863203,
+                  -0.0116710085421801,
+                  0.999931752681732
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.7066091299057,
+                  6.01504361839034e-05,
+                  4.61749277747003e-06
+                ],
+                "spin_rad_s": [
+                  0.000940311467275023,
+                  -0.210280448198318,
+                  -0.847499072551727
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  -2.3283064365387e-10,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 4,
+                "orientation": [
+                  -2.23869228648255e-05,
+                  -0.000470343715278432,
+                  0.0117424707859755,
+                  0.999930918216705
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.7066091299057,
+                  -6.01504361839034e-05,
+                  -4.61749277747003e-06
+                ],
+                "spin_rad_s": [
+                  0.000942375045269728,
+                  0.210342288017273,
+                  0.847414195537567
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  2.3283064365387e-10,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 61,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0273065082728863,
+                  -0.0856531262397766,
+                  -0.369160085916519,
+                  0.925007402896881
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.99698615074158,
+                  0.00097469991305843,
+                  4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.10698588937521,
+                  -0.233898654580116,
+                  -0.816705584526062
+                ],
+                "tick": 61,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0263918656855822,
+                  0.0857290700078011,
+                  0.369846820831299,
+                  0.924752593040466
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.99698615074158,
+                  -0.00097469991305843,
+                  -4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.106436774134636,
+                  0.23487751185894,
+                  0.815380454063416
+                ],
+                "tick": 61,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 62,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0282756872475147,
+                  -0.087311178445816,
+                  -0.37546768784523,
+                  0.922280490398407
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -3.02056097984314,
+                  0.00097469991305843,
+                  4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.108802787959576,
+                  -0.234790593385696,
+                  -0.816147565841675
+                ],
+                "tick": 62,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0273613389581442,
+                  0.0873887240886688,
+                  0.376143723726273,
+                  0.922025203704834
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  3.02056097984314,
+                  -0.00097469991305843,
+                  -4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.108245566487312,
+                  0.235765814781189,
+                  0.814824104309082
+                ],
+                "tick": 62,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 63,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0292605552822351,
+                  -0.0889658853411674,
+                  -0.381752967834473,
+                  0.919507265090942
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -3.0441358089447,
+                  0.00097469991305843,
+                  4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.110606633126736,
+                  -0.235695615410805,
+                  -0.815581500530243
+                ],
+                "tick": 63,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0283465050160885,
+                  0.0890450552105904,
+                  0.382418274879456,
+                  0.91925173997879
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  3.0441358089447,
+                  -0.00097469991305843,
+                  -4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.110041402280331,
+                  0.23666712641716,
+                  0.814259946346283
+                ],
+                "tick": 63,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "control": "linux-v2",
+      "artifact_id": "16546289395",
+      "collision_report_gzip_sha256": "4e8941f2e9d583523864d2bfb5bc8c00b6311c24264fe402a20e85db04a9d290",
+      "collision_report_json_sha256": "9b5456ac92bce527af13a9de557eece9c6b7c3f92d9ce1230749bfede7a4ce25",
+      "application_source": {
+        "commit": "88bfb7eac819643620a35d681a8d1d3a6651200e",
+        "tree": "e4f3cc093aa8487dded7c7a87f4cb2360ae6361a",
+        "dirty": false,
+        "content_sha256": "2d41ddb9c845fd61a98d9662c2cedb023f7cc791832b9ee7a398fd21b011250b",
+        "file_count": 641
+      },
+      "native_build_source": {
+        "commit": "88bfb7eac819643620a35d681a8d1d3a6651200e",
+        "tree": "e4f3cc093aa8487dded7c7a87f4cb2360ae6361a",
+        "dirty": false
+      },
+      "fixture": {
+        "path": "tests/physical/engine_collision_native_001.gd",
+        "original_path": "tests/physical/engine_collision_adverse.gd",
+        "source_commit": "117959308538c42655174e1b36933e6f851061e1",
+        "git_blob": "61ff072ddc0f829af0d01878f4f66178ca18bb8f",
+        "sha256": "4f98ac73281e87aeb2c2bf6f43972bd146d8507d4ca3c40e9d5bc6a0f8a483cd"
+      },
+      "native_manifest_sha256": "c08812607aad3ba0d5d71b4b071ed1777cdf470d2cdb5dd152fc9903bfcaba17",
+      "native_build_receipt_sha256": "76459476661fa7684cb15fce06c94a53e2fe781c15288b6a2728dfe81fc2c90e",
+      "candidate_id": "es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+      "native_libraries": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/libgodot_rapier.so",
+          "sha256": "266880c78b9d4aac23f652a416d9b6ca39253bd0eabe833da3be925ae7422390",
+          "bytes": 11607984
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/libgodot_rapier.so",
+          "sha256": "4be00ba62cb9427d0a31134faa964c484a5f63b3dfdd775685d070003293f314",
+          "bytes": 11684816
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "path": "binaries/3d/runtime/libgodot_rapier.so",
+          "sha256": "d3bd9476f71972250a1d45884a517aa11d727bd6e2d2d383ba94e84291773e38",
+          "bytes": 12911104
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "path": "binaries/3d/editor/libgodot_rapier.so",
+          "sha256": "6a98feec6e4f4d644df909cc5646a464253d4942337058da1d0c372218d943db",
+          "bytes": 12988816
+        }
+      ],
+      "momentum_mode": "state-joints-v2",
+      "native_build_profile": "release",
+      "requested_feature_unions": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim2",
+            "api-custom"
+          ]
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim2",
+            "api-custom",
+            "register-docs"
+          ]
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim3",
+            "api-custom"
+          ]
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim3",
+            "api-custom",
+            "register-docs"
+          ]
+        }
+      ],
+      "build_time_source_inventory_present": false,
+      "original_registry_lock_sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+      "full_population_checks": 3737,
+      "full_population_failures": 473,
+      "cases": [
+        {
+          "profile": "utility-broadside-120",
+          "case": "3d_head_on_12.0",
+          "original_H_limit_kg_m2_s": 0.001,
+          "original_reported_H_vector": [
+            -2.288818359375e-05,
+            3.0517578125e-05,
+            -0.001708984375
+          ],
+          "original_reported_H_norm_recomputed_f64": 0.0017094100694441277,
+          "original_reported_P": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine": {
+            "path": "/home/runner/work/_temp/es-completion-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+            "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+          },
+          "profile_override_sha256": "42dba343153622f035dc3711b0efe79f99c9a278908f4bfb8d846a9318599312",
+          "settings": {
+            "common/physics_ticks_per_second": 120,
+            "rapier/solver/contact_natural_frequency": 30.0,
+            "rapier/solver/contact_damping_ratio": 10.0
+          },
+          "first_contact_tick": 6,
+          "full_observation_contact_sample_count": 138,
+          "full_observation_ccd_active_sample_count": 0,
+          "fixed_steps_observed": 120,
+          "selected_samples_only": true,
+          "synchronized_selected_body_ticks": true,
+          "mass_kg": 2400.0,
+          "size_m": [
+            3.6,
+            2.0,
+            5.4
+          ],
+          "analytical_requested_inertia": [
+            6632.000000000001,
+            8424.0,
+            3392.0
+          ],
+          "selected_readouts": [
+            {
+              "tick": 4,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 5,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 6,
+              "analytic_requested_inertia_f64_H_norm": 8.631614204723803e-06,
+              "raw_quaternion_requested_inertia_f64_H_norm": 8.619024678413467e-06,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 7,
+              "analytic_requested_inertia_f64_H_norm": 0.000415279799823847,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.00041527810326328,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 121,
+              "analytic_requested_inertia_f64_H_norm": 0.0006908414143660579,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0006908507616284609,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 122,
+              "analytic_requested_inertia_f64_H_norm": 0.0005359675953036444,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0005360627542648648,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 123,
+              "analytic_requested_inertia_f64_H_norm": 0.001181620863926425,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0011816418766969073,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            }
+          ],
+          "selected_native_observations": [
+            {
+              "tick": 4,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 5,
+              "overlap_m": 0.0999999046325684,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.75,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.75,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 6,
+              "overlap_m": 0.0992797003644754,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  31334.779296875,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  1.65741153068666e-06,
+                  8.30396675155498e-05,
+                  -0.00361700356006622,
+                  0.999993443489075
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.75799405574799,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  -4.06517210649326e-05,
+                  -0.020808257162571,
+                  -1.00246572494507
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  -31334.779296875,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  1.65741153068666e-06,
+                  -8.30396675155498e-05,
+                  0.00361700356006622,
+                  0.999993443489075
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.75799405574799,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  -4.06517210649326e-05,
+                  0.020808257162571,
+                  1.00246572494507
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 7,
+              "overlap_m": 0.0930744692871137,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  2.52027211899986e-06,
+                  9.73062560660765e-05,
+                  -0.00725548202171922,
+                  0.999973654747009
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.76831746101379,
+                  1.10107648652047e-05,
+                  2.52804937872497e-07
+                ],
+                "spin_rad_s": [
+                  -1.34155270643532e-05,
+                  -0.0208104066550732,
+                  -1.00081443786621
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  -1.16415321826935e-10,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.72051590097544e-07,
+                  -9.74261638475582e-05,
+                  0.00726917712017894,
+                  0.999973595142365
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.76831746101379,
+                  -1.10107648652047e-05,
+                  -2.52804937872497e-07
+                ],
+                "spin_rad_s": [
+                  -1.36293238028884e-05,
+                  0.0208128727972507,
+                  1.00079798698425
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  1.16415321826935e-10,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 121,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00352916098199785,
+                  -0.00874341372400522,
+                  -0.458966195583344,
+                  0.888403713703156
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.7782244682312,
+                  0.000240378503804095,
+                  8.07633227850602e-07
+                ],
+                "spin_rad_s": [
+                  0.0130241615697742,
+                  -0.0245141107589006,
+                  -0.993081629276276
+                ],
+                "tick": 121,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  1.16415321826935e-09,
+                  -8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00343404454179108,
+                  0.0087522966787219,
+                  0.459096550941467,
+                  0.888336658477783
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.7782244682312,
+                  -0.000240378503804095,
+                  -8.07633227850602e-07
+                ],
+                "spin_rad_s": [
+                  0.0129705658182502,
+                  0.0246137231588364,
+                  0.992728769779205
+                ],
+                "tick": 121,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  -1.16415321826935e-09,
+                  8.18545231595635e-12
+                ]
+              }
+            },
+            {
+              "tick": 122,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0035882955417037,
+                  -0.00882379431277514,
+                  -0.462638407945633,
+                  0.886495888233185
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.78702569007874,
+                  0.00024037851835601,
+                  8.07633171007183e-07
+                ],
+                "spin_rad_s": [
+                  0.0131282322108746,
+                  -0.0245770718902349,
+                  -0.993078410625458
+                ],
+                "tick": 122,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  1.16415321826935e-09,
+                  -8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0034931565169245,
+                  0.00883273407816887,
+                  0.46276718378067,
+                  0.886428952217102
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.78702569007874,
+                  -0.00024037851835601,
+                  -8.07633171007183e-07
+                ],
+                "spin_rad_s": [
+                  0.0130742145702243,
+                  0.0246764197945595,
+                  0.992725610733032
+                ],
+                "tick": 122,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  -1.16415321826935e-09,
+                  8.18545231595635e-12
+                ]
+              }
+            },
+            {
+              "tick": 123,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00364787364378572,
+                  -0.00890405662357807,
+                  -0.46630272269249,
+                  0.884572863578796
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.79582715034485,
+                  0.00024037851835601,
+                  8.07633114163764e-07
+                ],
+                "spin_rad_s": [
+                  0.0132318902760744,
+                  -0.0246404390782118,
+                  -0.99307519197464
+                ],
+                "tick": 123,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  1.16415321826935e-09,
+                  -8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0035527131985873,
+                  0.00891305692493916,
+                  0.46642991900444,
+                  0.884506106376648
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.79582715034485,
+                  -0.00024037851835601,
+                  -8.07633114163764e-07
+                ],
+                "spin_rad_s": [
+                  0.0131774507462978,
+                  0.0247395094484091,
+                  0.99272221326828
+                ],
+                "tick": 123,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  -1.16415321826935e-09,
+                  8.18545231595635e-12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "profile": "utility-broadside-60",
+          "case": "3d_head_on_12.0",
+          "original_H_limit_kg_m2_s": 0.001,
+          "original_reported_H_vector": [
+            6.103515625e-05,
+            -0.0010986328125,
+            0.00146484375
+          ],
+          "original_reported_H_norm_recomputed_f64": 0.0018320716576908733,
+          "original_reported_P": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine": {
+            "path": "/home/runner/work/_temp/es-completion-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+            "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+          },
+          "profile_override_sha256": "a2fb173732cd3710a351de6da86635759b10ae3df9a025febedab528e2844768",
+          "settings": {
+            "common/physics_ticks_per_second": 60,
+            "rapier/solver/contact_natural_frequency": 30.0,
+            "rapier/solver/contact_damping_ratio": 10.0
+          },
+          "first_contact_tick": 6,
+          "full_observation_contact_sample_count": 92,
+          "full_observation_ccd_active_sample_count": 0,
+          "fixed_steps_observed": 60,
+          "selected_samples_only": true,
+          "synchronized_selected_body_ticks": true,
+          "mass_kg": 2400.0,
+          "size_m": [
+            3.6,
+            2.0,
+            5.4
+          ],
+          "analytical_requested_inertia": [
+            6632.000000000001,
+            8424.0,
+            3392.0
+          ],
+          "selected_readouts": [
+            {
+              "tick": 4,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 5,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 6,
+              "analytic_requested_inertia_f64_H_norm": 6.907978601589093e-06,
+              "raw_quaternion_requested_inertia_f64_H_norm": 7.012903249226099e-06,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 7,
+              "analytic_requested_inertia_f64_H_norm": 0.0002419449816557273,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.00024196710094554223,
+              "a_contacts": 4,
+              "b_contacts": 4,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 61,
+              "analytic_requested_inertia_f64_H_norm": 0.0017552302245493851,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.001753008465052783,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 62,
+              "analytic_requested_inertia_f64_H_norm": 0.0019223471589630585,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.001920340606418467,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 63,
+              "analytic_requested_inertia_f64_H_norm": 0.0017770722086549275,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0017715051771075832,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            }
+          ],
+          "selected_native_observations": [
+            {
+              "tick": 4,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 5,
+              "overlap_m": 0.299999952316284,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.64999997615814,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.64999997615814,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 6,
+              "overlap_m": 0.273497814113387,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  32194.84375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.87389695283491e-06,
+                  0.000481329363537952,
+                  -0.00627057021483779,
+                  0.999980211257935
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.67823767662048,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.000312283809762448,
+                  -0.21029344201088,
+                  -0.851179718971252
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  -1.41451823711395,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  -32194.84375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.87389695283491e-06,
+                  -0.000481329363537952,
+                  0.00627057021483779,
+                  0.999980211257935
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.67823767662048,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.000312283809762448,
+                  0.21029344201088,
+                  0.851179718971252
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  1.41451823711395,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 7,
+              "overlap_m": 0.237618610077305,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 4,
+                "orientation": [
+                  3.30626644426957e-05,
+                  0.000470681145088747,
+                  -0.0116709871217608,
+                  0.999931752681732
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.70660901069641,
+                  6.01511383138131e-05,
+                  -4.61541776530794e-06
+                ],
+                "spin_rad_s": [
+                  0.000934806070290506,
+                  -0.210285902023315,
+                  -0.847499489784241
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  -1.41451823711395,
+                  -2.3283064365387e-10,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 4,
+                "orientation": [
+                  -2.07264347409364e-05,
+                  -0.000468170270323753,
+                  0.0117424456402659,
+                  0.999930918216705
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.70660901069641,
+                  -6.01511383138131e-05,
+                  4.61541776530794e-06
+                ],
+                "spin_rad_s": [
+                  0.000947835389524698,
+                  0.210337042808533,
+                  0.847412705421448
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  1.41451823711395,
+                  2.3283064365387e-10,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 61,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0273037571460009,
+                  -0.0856528580188751,
+                  -0.369160145521164,
+                  0.925007522106171
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.99700665473938,
+                  0.000974726222921163,
+                  4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.106981828808784,
+                  -0.233904868364334,
+                  -0.816705465316772
+                ],
+                "tick": 61,
+                "velocity_m_s": [
+                  -1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0263945199549198,
+                  0.0857290998101234,
+                  0.369846045970917,
+                  0.924752831459045
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.99700665473938,
+                  -0.000974726222921163,
+                  -4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.106440432369709,
+                  0.234871357679367,
+                  0.815378606319427
+                ],
+                "tick": 61,
+                "velocity_m_s": [
+                  1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 62,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0282729268074036,
+                  -0.0873109400272369,
+                  -0.375467658042908,
+                  0.922280609607697
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -3.0205819606781,
+                  0.000974726222921163,
+                  4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.108798809349537,
+                  -0.234796926379204,
+                  -0.816147744655609
+                ],
+                "tick": 62,
+                "velocity_m_s": [
+                  -1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0273640230298042,
+                  0.0873887166380882,
+                  0.376142919063568,
+                  0.922025442123413
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  3.0205819606781,
+                  -0.000974726222921163,
+                  -4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.108249217271805,
+                  0.235759705305099,
+                  0.814822614192963
+                ],
+                "tick": 62,
+                "velocity_m_s": [
+                  1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 63,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0292577818036079,
+                  -0.0889656990766525,
+                  -0.38175293803215,
+                  0.919507384300232
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -3.04415726661682,
+                  0.000974726222921163,
+                  4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.110602706670761,
+                  -0.235701948404312,
+                  -0.815581738948822
+                ],
+                "tick": 63,
+                "velocity_m_s": [
+                  -1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.028349194675684,
+                  0.0890450179576874,
+                  0.382417500019073,
+                  0.919251978397369
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  3.04415726661682,
+                  -0.000974726222921163,
+                  -4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.110044993460178,
+                  0.23666088283062,
+                  0.814258217811584
+                ],
+                "tick": 63,
+                "velocity_m_s": [
+                  1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "control": "windows-v1",
+      "artifact_id": "16549842864",
+      "collision_report_gzip_sha256": "e8de22813487556c1ecb7b2d4a8f408f0d184214e335d584bd278d881cc19917",
+      "collision_report_json_sha256": "a6f647223e2bbad9836515e55e3888e844f542a2b220c34c2993d2b5ba7e8976",
+      "application_source": {
+        "commit": "88bfb7eac819643620a35d681a8d1d3a6651200e",
+        "tree": "e4f3cc093aa8487dded7c7a87f4cb2360ae6361a",
+        "dirty": false,
+        "content_sha256": "f93c910115751f4e22b34330f55e097fb1f126ddb72a012abafcbd359bef070b",
+        "file_count": 641
+      },
+      "native_build_source": {
+        "commit": "88bfb7eac819643620a35d681a8d1d3a6651200e",
+        "tree": "e4f3cc093aa8487dded7c7a87f4cb2360ae6361a",
+        "dirty": false
+      },
+      "fixture": {
+        "path": "tests/physical/engine_collision_native_001.gd",
+        "original_path": "tests/physical/engine_collision_adverse.gd",
+        "source_commit": "117959308538c42655174e1b36933e6f851061e1",
+        "git_blob": "61ff072ddc0f829af0d01878f4f66178ca18bb8f",
+        "sha256": "4f98ac73281e87aeb2c2bf6f43972bd146d8507d4ca3c40e9d5bc6a0f8a483cd"
+      },
+      "native_manifest_sha256": "cd4ecadadb9210d06e61aff26191b576c2872e9a7ccf2eebd7695d69385ecbc8",
+      "native_build_receipt_sha256": "f24a768b0aa18cd06f109538c098c0145d9edf37b77063939d7331220a25e846",
+      "candidate_id": "es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v1-cooperative-join",
+      "native_libraries": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/godot_rapier.dll",
+          "sha256": "3107dd00eb32d42cdcd42956857e8280873715373d98052890458206e9d2ebb0",
+          "bytes": 11384832
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/godot_rapier.dll",
+          "sha256": "b739fdf912ffede6285198b08bba2ff322c47814465a5ffa9e9d18a377b620f8",
+          "bytes": 11460096
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "path": "binaries/3d/runtime/godot_rapier.dll",
+          "sha256": "9effd74d70113a0a5c992313d2fe2d66d76798c377de7191246dce97a1d43793",
+          "bytes": 12661760
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "path": "binaries/3d/editor/godot_rapier.dll",
+          "sha256": "07e5f9a5143cdddc261f5d49b349890467d05290e8134987172c34c8cf8a11d2",
+          "bytes": 12738048
+        }
+      ],
+      "momentum_mode": "state-joints-v1",
+      "native_build_profile": "release",
+      "requested_feature_unions": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim2",
+            "api-custom"
+          ]
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim2",
+            "api-custom",
+            "register-docs"
+          ]
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim3",
+            "api-custom"
+          ]
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim3",
+            "api-custom",
+            "register-docs"
+          ]
+        }
+      ],
+      "build_time_source_inventory_present": false,
+      "original_registry_lock_sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+      "full_population_checks": 3737,
+      "full_population_failures": 471,
+      "cases": [
+        {
+          "profile": "utility-broadside-120",
+          "case": "3d_head_on_12.0",
+          "original_H_limit_kg_m2_s": 0.001,
+          "original_reported_H_vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "original_reported_H_norm_recomputed_f64": 0.0,
+          "original_reported_P": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine": {
+            "path": "D:\\a\\_temp\\es-completion-cache\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+            "sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643"
+          },
+          "profile_override_sha256": "42dba343153622f035dc3711b0efe79f99c9a278908f4bfb8d846a9318599312",
+          "settings": {
+            "common/physics_ticks_per_second": 120,
+            "rapier/solver/contact_natural_frequency": 30.0,
+            "rapier/solver/contact_damping_ratio": 10.0
+          },
+          "first_contact_tick": 6,
+          "full_observation_contact_sample_count": 138,
+          "full_observation_ccd_active_sample_count": 0,
+          "fixed_steps_observed": 120,
+          "selected_samples_only": true,
+          "synchronized_selected_body_ticks": true,
+          "mass_kg": 2400.0,
+          "size_m": [
+            3.6,
+            2.0,
+            5.4
+          ],
+          "analytical_requested_inertia": [
+            6632.000000000001,
+            8424.0,
+            3392.0
+          ],
+          "selected_readouts": [
+            {
+              "tick": 4,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 5,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 6,
+              "analytic_requested_inertia_f64_H_norm": 1.1323296174703401e-05,
+              "raw_quaternion_requested_inertia_f64_H_norm": 1.1310704541855898e-05,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 7,
+              "analytic_requested_inertia_f64_H_norm": 2.699435317941185e-05,
+              "raw_quaternion_requested_inertia_f64_H_norm": 2.699097172509277e-05,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 121,
+              "analytic_requested_inertia_f64_H_norm": 0.0006183071646951464,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0006183230445570953,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 122,
+              "analytic_requested_inertia_f64_H_norm": 0.0007781353349510787,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.000778107081811401,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 123,
+              "analytic_requested_inertia_f64_H_norm": 0.00012739534305189498,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0001277227694380973,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            }
+          ],
+          "selected_native_observations": [
+            {
+              "tick": 4,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 5,
+              "overlap_m": 0.0999996662139893,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.75000011920929,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.75000011920929,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 6,
+              "overlap_m": 0.0992792251222059,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  31334.77734375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  1.65741107593931e-06,
+                  8.30399876576848e-05,
+                  -0.00361700309440494,
+                  0.999993443489075
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.75799429416656,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  -4.06525505241007e-05,
+                  -0.0208078920841217,
+                  -1.00246572494507
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  -31334.77734375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  1.65741107593931e-06,
+                  -8.30399876576848e-05,
+                  0.00361700309440494,
+                  0.999993443489075
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.75799429416656,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  -4.06525505241007e-05,
+                  0.0208078920841217,
+                  1.00246572494507
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  1.056156873703,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 7,
+              "overlap_m": 0.0930742350332965,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  2.52025893132668e-06,
+                  9.73066635197029e-05,
+                  -0.00725548155605793,
+                  0.999973654747009
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.76831758022308,
+                  1.10107657746994e-05,
+                  2.52805904210618e-07
+                ],
+                "spin_rad_s": [
+                  -1.34172441903502e-05,
+                  -0.0208100527524948,
+                  -1.00081431865692
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  5.82076609134674e-11,
+                  1.81898940354586e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.72063981962856e-07,
+                  -9.74265276454389e-05,
+                  0.00726917712017894,
+                  0.999973595142365
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.76831758022308,
+                  -1.10107657746994e-05,
+                  -2.52805904210618e-07
+                ],
+                "spin_rad_s": [
+                  -1.36310700327158e-05,
+                  0.0208125337958336,
+                  1.00079798698425
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  1.056156873703,
+                  -5.82076609134674e-11,
+                  -1.81898940354586e-12
+                ]
+              }
+            },
+            {
+              "tick": 121,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00352896074764431,
+                  -0.0087432349100709,
+                  -0.458966016769409,
+                  0.8884037733078
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.77823805809021,
+                  0.000240383044001646,
+                  4.47009682602584e-07
+                ],
+                "spin_rad_s": [
+                  0.0130236456170678,
+                  -0.0245139207690954,
+                  -0.993081212043762
+                ],
+                "tick": 121,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  -1.39698386192322e-09,
+                  8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00343411974608898,
+                  0.00875214952975512,
+                  0.459095805883408,
+                  0.888337016105652
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.77823805809021,
+                  -0.000240383044001646,
+                  -4.47009682602584e-07
+                ],
+                "spin_rad_s": [
+                  0.0129706067964435,
+                  0.0246130544692278,
+                  0.992728710174561
+                ],
+                "tick": 121,
+                "velocity_m_s": [
+                  1.056156873703,
+                  1.39698386192322e-09,
+                  -8.18545231595635e-12
+                ]
+              }
+            },
+            {
+              "tick": 122,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00358809484168887,
+                  -0.00882361549884081,
+                  -0.462638258934021,
+                  0.886496007442474
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.78703951835632,
+                  0.000240383044001646,
+                  4.47009796289422e-07
+                ],
+                "spin_rad_s": [
+                  0.0131277143955231,
+                  -0.0245768819004297,
+                  -0.993077993392944
+                ],
+                "tick": 122,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  -1.39698386192322e-09,
+                  8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00349323078989983,
+                  0.00883258413523436,
+                  0.462766468524933,
+                  0.886429309844971
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.78703951835632,
+                  -0.000240383044001646,
+                  -4.47009796289422e-07
+                ],
+                "spin_rad_s": [
+                  0.013074254617095,
+                  0.0246757511049509,
+                  0.992725551128387
+                ],
+                "tick": 122,
+                "velocity_m_s": [
+                  1.056156873703,
+                  1.39698386192322e-09,
+                  -8.18545231595635e-12
+                ]
+              }
+            },
+            {
+              "tick": 123,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00364767271094024,
+                  -0.0089038759469986,
+                  -0.466302573680878,
+                  0.884572923183441
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.79584097862244,
+                  0.000240383044001646,
+                  4.47009909976259e-07
+                ],
+                "spin_rad_s": [
+                  0.0132313733920455,
+                  -0.0246402472257614,
+                  -0.993074893951416
+                ],
+                "tick": 123,
+                "velocity_m_s": [
+                  -1.056156873703,
+                  -1.39698386192322e-09,
+                  8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00355278700590134,
+                  0.00891290605068207,
+                  0.466429203748703,
+                  0.884506464004517
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.79584097862244,
+                  -0.000240383044001646,
+                  -4.47009909976259e-07
+                ],
+                "spin_rad_s": [
+                  0.0131774889305234,
+                  0.0247388407588005,
+                  0.992722272872925
+                ],
+                "tick": 123,
+                "velocity_m_s": [
+                  1.056156873703,
+                  1.39698386192322e-09,
+                  -8.18545231595635e-12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "profile": "utility-broadside-60",
+          "case": "3d_head_on_12.0",
+          "original_H_limit_kg_m2_s": 0.001,
+          "original_reported_H_vector": [
+            -0.0001220703125,
+            -0.0003662109375,
+            0.0
+          ],
+          "original_reported_H_norm_recomputed_f64": 0.0003860202221885229,
+          "original_reported_P": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine": {
+            "path": "D:\\a\\_temp\\es-completion-cache\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+            "sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643"
+          },
+          "profile_override_sha256": "a2fb173732cd3710a351de6da86635759b10ae3df9a025febedab528e2844768",
+          "settings": {
+            "common/physics_ticks_per_second": 60,
+            "rapier/solver/contact_natural_frequency": 30.0,
+            "rapier/solver/contact_damping_ratio": 10.0
+          },
+          "first_contact_tick": 6,
+          "full_observation_contact_sample_count": 92,
+          "full_observation_ccd_active_sample_count": 0,
+          "fixed_steps_observed": 60,
+          "selected_samples_only": true,
+          "synchronized_selected_body_ticks": true,
+          "mass_kg": 2400.0,
+          "size_m": [
+            3.6,
+            2.0,
+            5.4
+          ],
+          "analytical_requested_inertia": [
+            6632.000000000001,
+            8424.0,
+            3392.0
+          ],
+          "selected_readouts": [
+            {
+              "tick": 4,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 5,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 6,
+              "analytic_requested_inertia_f64_H_norm": 1.4155358198486567e-05,
+              "raw_quaternion_requested_inertia_f64_H_norm": 1.426021610129169e-05,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 7,
+              "analytic_requested_inertia_f64_H_norm": 0.0003405584742175495,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0003405735391306755,
+              "a_contacts": 4,
+              "b_contacts": 4,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 61,
+              "analytic_requested_inertia_f64_H_norm": 0.0008854210812188069,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.000886935997075299,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 62,
+              "analytic_requested_inertia_f64_H_norm": 0.0009748731767144777,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0009699574900179171,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 63,
+              "analytic_requested_inertia_f64_H_norm": 0.00018719704196212838,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.00015666447606027772,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            }
+          ],
+          "selected_native_observations": [
+            {
+              "tick": 4,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 5,
+              "overlap_m": 0.299999475479126,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.65000021457672,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.65000021457672,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 6,
+              "overlap_m": 0.273497566195298,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  32194.84375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.87390741202398e-06,
+                  0.00048132796655409,
+                  -0.00627057161182165,
+                  0.999980211257935
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.67823779582977,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.00031228517764248,
+                  -0.210293352603912,
+                  -0.851180136203766
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  -32194.84375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.87390741202398e-06,
+                  -0.00048132796655409,
+                  0.00627057161182165,
+                  0.999980211257935
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.67823779582977,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.00031228517764248,
+                  0.210293352603912,
+                  0.851180136203766
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 7,
+              "overlap_m": 0.237618615783391,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 4,
+                "orientation": [
+                  3.47236600646283e-05,
+                  0.000468460813863203,
+                  -0.0116710085421801,
+                  0.999931752681732
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.7066091299057,
+                  6.01504361839034e-05,
+                  4.61749277747003e-06
+                ],
+                "spin_rad_s": [
+                  0.000940311467275023,
+                  -0.210280448198318,
+                  -0.847499072551727
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  -2.3283064365387e-10,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 4,
+                "orientation": [
+                  -2.23869228648255e-05,
+                  -0.000470343715278432,
+                  0.0117424707859755,
+                  0.999930918216705
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.7066091299057,
+                  -6.01504361839034e-05,
+                  -4.61749277747003e-06
+                ],
+                "spin_rad_s": [
+                  0.000942375045269728,
+                  0.210342288017273,
+                  0.847414195537567
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  2.3283064365387e-10,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 61,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0273065082728863,
+                  -0.0856531262397766,
+                  -0.369160085916519,
+                  0.925007402896881
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.99698615074158,
+                  0.00097469991305843,
+                  4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.10698588937521,
+                  -0.233898654580116,
+                  -0.816705584526062
+                ],
+                "tick": 61,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0263918656855822,
+                  0.0857290700078011,
+                  0.369846820831299,
+                  0.924752593040466
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.99698615074158,
+                  -0.00097469991305843,
+                  -4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.106436774134636,
+                  0.23487751185894,
+                  0.815380454063416
+                ],
+                "tick": 61,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 62,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0282756872475147,
+                  -0.087311178445816,
+                  -0.37546768784523,
+                  0.922280490398407
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -3.02056097984314,
+                  0.00097469991305843,
+                  4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.108802787959576,
+                  -0.234790593385696,
+                  -0.816147565841675
+                ],
+                "tick": 62,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0273613389581442,
+                  0.0873887240886688,
+                  0.376143723726273,
+                  0.922025203704834
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  3.02056097984314,
+                  -0.00097469991305843,
+                  -4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.108245566487312,
+                  0.235765814781189,
+                  0.814824104309082
+                ],
+                "tick": 62,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 63,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0292605552822351,
+                  -0.0889658853411675,
+                  -0.381752967834473,
+                  0.919507265090942
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -3.0441358089447,
+                  0.00097469991305843,
+                  4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.110606633126736,
+                  -0.235695615410805,
+                  -0.815581500530243
+                ],
+                "tick": 63,
+                "velocity_m_s": [
+                  -1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0283465050160885,
+                  0.0890450552105904,
+                  0.382418274879456,
+                  0.91925173997879
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  3.0441358089447,
+                  -0.00097469991305843,
+                  -4.94519772473723e-05
+                ],
+                "spin_rad_s": [
+                  0.110041402280331,
+                  0.23666712641716,
+                  0.814259946346283
+                ],
+                "tick": 63,
+                "velocity_m_s": [
+                  1.4145176410675,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "control": "windows-v2",
+      "artifact_id": "16549926743",
+      "collision_report_gzip_sha256": "31793625da783f0342fb3ac35c4f6bc511de1652e40bfde6c6c9ac64537402ba",
+      "collision_report_json_sha256": "c5ba13b16ecef346b8cc9edb243163defa532822f86ed16a1609aa0ff68c270c",
+      "application_source": {
+        "commit": "88bfb7eac819643620a35d681a8d1d3a6651200e",
+        "tree": "e4f3cc093aa8487dded7c7a87f4cb2360ae6361a",
+        "dirty": false,
+        "content_sha256": "f93c910115751f4e22b34330f55e097fb1f126ddb72a012abafcbd359bef070b",
+        "file_count": 641
+      },
+      "native_build_source": {
+        "commit": "88bfb7eac819643620a35d681a8d1d3a6651200e",
+        "tree": "e4f3cc093aa8487dded7c7a87f4cb2360ae6361a",
+        "dirty": false
+      },
+      "fixture": {
+        "path": "tests/physical/engine_collision_native_001.gd",
+        "original_path": "tests/physical/engine_collision_adverse.gd",
+        "source_commit": "117959308538c42655174e1b36933e6f851061e1",
+        "git_blob": "61ff072ddc0f829af0d01878f4f66178ca18bb8f",
+        "sha256": "4f98ac73281e87aeb2c2bf6f43972bd146d8507d4ca3c40e9d5bc6a0f8a483cd"
+      },
+      "native_manifest_sha256": "2c914e075d7d563c0f3a96e312614f2637ffe3db6372a26a15a0be4e989f5c56",
+      "native_build_receipt_sha256": "6d2db9644a21150b2796b4b1827670ff5fb8b99fe6b12ec114822db0b2dc5b19",
+      "candidate_id": "es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+      "native_libraries": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/godot_rapier.dll",
+          "sha256": "980c070743cb5f3bcfae4e255ebc91f2685e2c5c0b6d57964e84575a76dcaae0",
+          "bytes": 11388416
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/godot_rapier.dll",
+          "sha256": "c8d2409a7bb7b3ca1c419a60ca0c76375ab44cde20973dfe5537ccd6bed9814e",
+          "bytes": 11463680
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "path": "binaries/3d/runtime/godot_rapier.dll",
+          "sha256": "6b80702840aa9f12f081003f5852f1562dcd280bc022b5b0db1917e917ddbeeb",
+          "bytes": 12666880
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "path": "binaries/3d/editor/godot_rapier.dll",
+          "sha256": "ada95803bf2734194dfce9f1fb7be1ef480b45c8f1a9558b19fc94a94c240b71",
+          "bytes": 12742656
+        }
+      ],
+      "momentum_mode": "state-joints-v2",
+      "native_build_profile": "release",
+      "requested_feature_unions": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim2",
+            "api-custom"
+          ]
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim2",
+            "api-custom",
+            "register-docs"
+          ]
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim3",
+            "api-custom"
+          ]
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "single-dim3",
+            "api-custom",
+            "register-docs"
+          ]
+        }
+      ],
+      "build_time_source_inventory_present": false,
+      "original_registry_lock_sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+      "full_population_checks": 3737,
+      "full_population_failures": 473,
+      "cases": [
+        {
+          "profile": "utility-broadside-120",
+          "case": "3d_head_on_12.0",
+          "original_H_limit_kg_m2_s": 0.001,
+          "original_reported_H_vector": [
+            -2.288818359375e-05,
+            3.0517578125e-05,
+            -0.001708984375
+          ],
+          "original_reported_H_norm_recomputed_f64": 0.0017094100694441277,
+          "original_reported_P": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine": {
+            "path": "D:\\a\\_temp\\es-completion-cache\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+            "sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643"
+          },
+          "profile_override_sha256": "42dba343153622f035dc3711b0efe79f99c9a278908f4bfb8d846a9318599312",
+          "settings": {
+            "common/physics_ticks_per_second": 120,
+            "rapier/solver/contact_natural_frequency": 30.0,
+            "rapier/solver/contact_damping_ratio": 10.0
+          },
+          "first_contact_tick": 6,
+          "full_observation_contact_sample_count": 138,
+          "full_observation_ccd_active_sample_count": 0,
+          "fixed_steps_observed": 120,
+          "selected_samples_only": true,
+          "synchronized_selected_body_ticks": true,
+          "mass_kg": 2400.0,
+          "size_m": [
+            3.6,
+            2.0,
+            5.4
+          ],
+          "analytical_requested_inertia": [
+            6632.000000000001,
+            8424.0,
+            3392.0
+          ],
+          "selected_readouts": [
+            {
+              "tick": 4,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 5,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 6,
+              "analytic_requested_inertia_f64_H_norm": 8.631614204723803e-06,
+              "raw_quaternion_requested_inertia_f64_H_norm": 8.619024678413467e-06,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 7,
+              "analytic_requested_inertia_f64_H_norm": 0.000415279799823847,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.00041527810326328,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 121,
+              "analytic_requested_inertia_f64_H_norm": 0.0006908414143660579,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0006908507616284609,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 122,
+              "analytic_requested_inertia_f64_H_norm": 0.0005359675953036444,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0005360627542648648,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 123,
+              "analytic_requested_inertia_f64_H_norm": 0.001181620863926425,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0011816418766969073,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            }
+          ],
+          "selected_native_observations": [
+            {
+              "tick": 4,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 5,
+              "overlap_m": 0.0999999046325684,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.75,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.75,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 6,
+              "overlap_m": 0.0992797003644754,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  31334.779296875,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  1.65741153068666e-06,
+                  8.30396675155498e-05,
+                  -0.00361700356006622,
+                  0.999993443489075
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.75799405574799,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  -4.06517210649326e-05,
+                  -0.020808257162571,
+                  -1.00246572494507
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  -31334.779296875,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  1.65741153068666e-06,
+                  -8.30396675155498e-05,
+                  0.00361700356006622,
+                  0.999993443489075
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.75799405574799,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  -4.06517210649326e-05,
+                  0.020808257162571,
+                  1.00246572494507
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 7,
+              "overlap_m": 0.0930744692871137,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  2.52027211899986e-06,
+                  9.73062560660765e-05,
+                  -0.00725548202171922,
+                  0.999973654747009
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.76831746101379,
+                  1.10107648652047e-05,
+                  2.52804937872497e-07
+                ],
+                "spin_rad_s": [
+                  -1.34155270643532e-05,
+                  -0.0208104066550732,
+                  -1.00081443786621
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  -1.16415321826935e-10,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.72051590097544e-07,
+                  -9.74261638475582e-05,
+                  0.00726917712017894,
+                  0.999973595142365
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.76831746101379,
+                  -1.10107648652047e-05,
+                  -2.52804937872497e-07
+                ],
+                "spin_rad_s": [
+                  -1.36293238028884e-05,
+                  0.0208128727972507,
+                  1.00079798698425
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  1.16415321826935e-10,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 121,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00352916098199785,
+                  -0.00874341372400522,
+                  -0.458966195583344,
+                  0.888403713703156
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.7782244682312,
+                  0.000240378503804095,
+                  8.07633227850602e-07
+                ],
+                "spin_rad_s": [
+                  0.0130241615697742,
+                  -0.0245141107589006,
+                  -0.993081629276276
+                ],
+                "tick": 121,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  1.16415321826935e-09,
+                  -8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00343404454179108,
+                  0.0087522966787219,
+                  0.459096550941467,
+                  0.888336658477783
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.7782244682312,
+                  -0.000240378503804095,
+                  -8.07633227850602e-07
+                ],
+                "spin_rad_s": [
+                  0.0129705658182502,
+                  0.0246137231588364,
+                  0.992728769779205
+                ],
+                "tick": 121,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  -1.16415321826935e-09,
+                  8.18545231595635e-12
+                ]
+              }
+            },
+            {
+              "tick": 122,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0035882955417037,
+                  -0.00882379431277514,
+                  -0.462638407945633,
+                  0.886495888233185
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.78702569007874,
+                  0.00024037851835601,
+                  8.07633171007183e-07
+                ],
+                "spin_rad_s": [
+                  0.0131282322108746,
+                  -0.0245770718902349,
+                  -0.993078410625458
+                ],
+                "tick": 122,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  1.16415321826935e-09,
+                  -8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0034931565169245,
+                  0.00883273407816887,
+                  0.46276718378067,
+                  0.886428952217102
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.78702569007874,
+                  -0.00024037851835601,
+                  -8.07633171007183e-07
+                ],
+                "spin_rad_s": [
+                  0.0130742145702243,
+                  0.0246764197945595,
+                  0.992725610733032
+                ],
+                "tick": 122,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  -1.16415321826935e-09,
+                  8.18545231595635e-12
+                ]
+              }
+            },
+            {
+              "tick": 123,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.00364787364378572,
+                  -0.00890405662357807,
+                  -0.46630272269249,
+                  0.884572863578796
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.79582715034485,
+                  0.00024037851835601,
+                  8.07633114163764e-07
+                ],
+                "spin_rad_s": [
+                  0.0132318902760744,
+                  -0.0246404390782118,
+                  -0.99307519197464
+                ],
+                "tick": 123,
+                "velocity_m_s": [
+                  -1.05615878105164,
+                  1.16415321826935e-09,
+                  -8.18545231595635e-12
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0035527131985873,
+                  0.00891305692493916,
+                  0.46642991900444,
+                  0.884506106376648
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.79582715034485,
+                  -0.00024037851835601,
+                  -8.07633114163764e-07
+                ],
+                "spin_rad_s": [
+                  0.0131774507462978,
+                  0.0247395094484091,
+                  0.99272221326828
+                ],
+                "tick": 123,
+                "velocity_m_s": [
+                  1.05615878105164,
+                  -1.16415321826935e-09,
+                  8.18545231595635e-12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "profile": "utility-broadside-60",
+          "case": "3d_head_on_12.0",
+          "original_H_limit_kg_m2_s": 0.001,
+          "original_reported_H_vector": [
+            6.103515625e-05,
+            -0.0010986328125,
+            0.00146484375
+          ],
+          "original_reported_H_norm_recomputed_f64": 0.0018320716576908733,
+          "original_reported_P": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "engine": {
+            "path": "D:\\a\\_temp\\es-completion-cache\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+            "sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643"
+          },
+          "profile_override_sha256": "a2fb173732cd3710a351de6da86635759b10ae3df9a025febedab528e2844768",
+          "settings": {
+            "common/physics_ticks_per_second": 60,
+            "rapier/solver/contact_natural_frequency": 30.0,
+            "rapier/solver/contact_damping_ratio": 10.0
+          },
+          "first_contact_tick": 6,
+          "full_observation_contact_sample_count": 92,
+          "full_observation_ccd_active_sample_count": 0,
+          "fixed_steps_observed": 60,
+          "selected_samples_only": true,
+          "synchronized_selected_body_ticks": true,
+          "mass_kg": 2400.0,
+          "size_m": [
+            3.6,
+            2.0,
+            5.4
+          ],
+          "analytical_requested_inertia": [
+            6632.000000000001,
+            8424.0,
+            3392.0
+          ],
+          "selected_readouts": [
+            {
+              "tick": 4,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 5,
+              "analytic_requested_inertia_f64_H_norm": 0.0,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 6,
+              "analytic_requested_inertia_f64_H_norm": 6.907978601589093e-06,
+              "raw_quaternion_requested_inertia_f64_H_norm": 7.012903249226099e-06,
+              "a_contacts": 8,
+              "b_contacts": 8,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 7,
+              "analytic_requested_inertia_f64_H_norm": 0.0002419449816557273,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.00024196710094554223,
+              "a_contacts": 4,
+              "b_contacts": 4,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 61,
+              "analytic_requested_inertia_f64_H_norm": 0.0017552302245493851,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.001753008465052783,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 62,
+              "analytic_requested_inertia_f64_H_norm": 0.0019223471589630585,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.001920340606418467,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            },
+            {
+              "tick": 63,
+              "analytic_requested_inertia_f64_H_norm": 0.0017770722086549275,
+              "raw_quaternion_requested_inertia_f64_H_norm": 0.0017715051771075832,
+              "a_contacts": 0,
+              "b_contacts": 0,
+              "a_ccd_active": false,
+              "b_ccd_active": false
+            }
+          ],
+          "selected_native_observations": [
+            {
+              "tick": 4,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.85000002384186,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 4,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 5,
+              "overlap_m": 0.299999952316284,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.64999997615814,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  12.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.64999997615814,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tick": 5,
+                "velocity_m_s": [
+                  -12.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 6,
+              "overlap_m": 0.273497814113387,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  32194.84375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.87389695283491e-06,
+                  0.000481329363537952,
+                  -0.00627057021483779,
+                  0.999980211257935
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.67823767662048,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.000312283809762448,
+                  -0.21029344201088,
+                  -0.851179718971252
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  -1.41451823711395,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  -32194.84375,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 8,
+                "orientation": [
+                  5.87389695283491e-06,
+                  -0.000481329363537952,
+                  0.00627057021483779,
+                  0.999980211257935
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.67823767662048,
+                  0.0,
+                  0.0
+                ],
+                "spin_rad_s": [
+                  0.000312283809762448,
+                  0.21029344201088,
+                  0.851179718971252
+                ],
+                "tick": 6,
+                "velocity_m_s": [
+                  1.41451823711395,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 7,
+              "overlap_m": 0.237618610077305,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 4,
+                "orientation": [
+                  3.30626644426957e-05,
+                  0.000470681145088747,
+                  -0.0116709871217608,
+                  0.999931752681732
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -1.70660901069641,
+                  6.01511383138131e-05,
+                  -4.61541776530794e-06
+                ],
+                "spin_rad_s": [
+                  0.000934806070290506,
+                  -0.210285902023315,
+                  -0.847499489784241
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  -1.41451823711395,
+                  -2.3283064365387e-10,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 4,
+                "orientation": [
+                  -2.07264347409364e-05,
+                  -0.000468170270323753,
+                  0.0117424456402659,
+                  0.999930918216705
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  1.70660901069641,
+                  -6.01511383138131e-05,
+                  4.61541776530794e-06
+                ],
+                "spin_rad_s": [
+                  0.000947835389524698,
+                  0.210337042808533,
+                  0.847412705421448
+                ],
+                "tick": 7,
+                "velocity_m_s": [
+                  1.41451823711395,
+                  2.3283064365387e-10,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 61,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0273037571460009,
+                  -0.0856528580188751,
+                  -0.369160145521164,
+                  0.925007522106171
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -2.99700665473938,
+                  0.000974726222921163,
+                  4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.106981828808784,
+                  -0.233904868364334,
+                  -0.816705465316772
+                ],
+                "tick": 61,
+                "velocity_m_s": [
+                  -1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0263945199549198,
+                  0.0857290998101234,
+                  0.369846045970917,
+                  0.924752831459045
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  2.99700665473938,
+                  -0.000974726222921163,
+                  -4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.106440432369709,
+                  0.234871357679367,
+                  0.815378606319427
+                ],
+                "tick": 61,
+                "velocity_m_s": [
+                  1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 62,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0282729268074036,
+                  -0.0873109400272369,
+                  -0.375467658042908,
+                  0.922280609607697
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -3.0205819606781,
+                  0.000974726222921163,
+                  4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.108798809349537,
+                  -0.234796926379204,
+                  -0.816147744655609
+                ],
+                "tick": 62,
+                "velocity_m_s": [
+                  -1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0273640230298042,
+                  0.0873887166380882,
+                  0.376142919063568,
+                  0.922025442123413
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  3.0205819606781,
+                  -0.000974726222921163,
+                  -4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.108249217271805,
+                  0.235759705305099,
+                  0.814822614192963
+                ],
+                "tick": 62,
+                "velocity_m_s": [
+                  1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tick": 63,
+              "overlap_m": 0.0,
+              "a": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.0292577818036079,
+                  -0.0889656990766525,
+                  -0.38175293803215,
+                  0.919507384300232
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  -3.04415726661682,
+                  0.000974726222921163,
+                  4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.110602706670761,
+                  -0.235701948404312,
+                  -0.815581738948822
+                ],
+                "tick": 63,
+                "velocity_m_s": [
+                  -1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              },
+              "b": {
+                "ccd_active": false,
+                "contact_impulse_ns": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "contacts": 0,
+                "orientation": [
+                  0.028349194675684,
+                  0.0890450179576874,
+                  0.382417500019073,
+                  0.919251978397369
+                ],
+                "physics_process_ms": 0.0,
+                "position_m": [
+                  3.04415726661682,
+                  -0.000974726222921163,
+                  -4.02963014494162e-05
+                ],
+                "spin_rad_s": [
+                  0.110044993460178,
+                  0.23666088283062,
+                  0.814258217811584
+                ],
+                "tick": 63,
+                "velocity_m_s": [
+                  1.41451811790466,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "phase_contract": "The unchanged fixture records each body's PhysicsDirectBodyState in _integrate_forces, checks equal physics tick IDs, and evaluates both final bodies from the same final index and common world origin.",
+  "original_gate_remains_authoritative": true,
+  "diagnostic_limitations": [
+    "f64 diagnostics use the unchanged published native state with analytical requested box inertia. They do not expose actual private momentum state, unreported native mass/inertia rounding, or per-substep constraint impulses.",
+    "Both normalized and raw published quaternion variants are recorded. This is a readout diagnostic only and cannot replace the original f32 Vector3 expression or its unchanged0.001 limit.",
+    "Only the seven selected samples already retained by the qualification report are analyzed; intermediate peaks are not reconstructed.",
+    "Legacy matched stock builds have source/patch/library provenance but predate the new before/after compiled-source inventory; the final D021 candidate requires that stronger independent binding."
+  ],
+  "decision": "Global stock-v2 selection remains rejected. Wait for independent D021 exact-source populations before choosing a causal source correction; no pair-wide residual repair or threshold change."
+}
