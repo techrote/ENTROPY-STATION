@@ -7,6 +7,7 @@ const MAX_JSON_BYTES := 2 * 1024 * 1024
 const MAX_ASSET_BYTES := 128 * 1024 * 1024
 const MAX_LAYERS := 96
 const MAP_NAMES := ["normal", "depth", "emissive", "roughness", "material", "ao"]
+const FX_KINDS := ["sparks", "arc", "steam", "smoke", "thruster", "plasma", "debris", "hologram", "distortion", "dust", "light_pulse"]
 const ROOT_FIELDS := ["schema_version","environment_id","projection","extent_m","layers","colliders","anchors","title","description","camera","lights","fx_regions","connections","traversal","provenance"]
 const LAYER_FIELDS := ["id","depth_m","order","albedo","alpha_mode","parallax","maps","dimensions_px","color_space","surface_kind","normal_space","alpha_cutoff","offset_m","extent_m","normal_strength","emission_strength","roughness","lit","depth_encoding","depth_subdivisions","map_color_spaces"]
 
@@ -47,6 +48,9 @@ static func inspect_dictionary(manifest: Dictionary, verify_assets := true) -> D
 		errors.append("schema_version: supported versions are 1 and 2")
 	if not _id(manifest.get("environment_id")):
 		errors.append("environment_id: nonempty stable string required")
+	for key in ["title", "description"]:
+		if manifest.has(key) and (not manifest[key] is String or manifest[key].length() > 8192):
+			errors.append(key + ": text up to 8192 characters required")
 	if manifest.get("projection") not in ["side", "oblique", "perspective"]:
 		errors.append("projection: use side, oblique or perspective")
 	if not _vector(manifest.get("extent_m"), 2, true):
@@ -114,6 +118,8 @@ static func inspect_dictionary(manifest: Dictionary, verify_assets := true) -> D
 		if colour.has("dimensions_px") and _vector(declared, 2, true):
 			if float(declared[0]) != colour["dimensions_px"][0] or float(declared[1]) != colour["dimensions_px"][1]:
 				errors.append(at + ".dimensions_px: declared dimensions differ from decoded image")
+		if layer.get("alpha_mode") in ["cutout", "blend"] and colour.has("has_alpha") and not colour["has_alpha"]:
+			errors.append(at + ".albedo: transparent modes require a source alpha channel")
 		var maps = layer.get("maps", {})
 		if not maps is Dictionary:
 			errors.append(at + ".maps: expected object")
@@ -188,6 +194,7 @@ static func inspect_dictionary(manifest: Dictionary, verify_assets := true) -> D
 				errors.append("camera: clip range must be positive and increasing")
 	else:
 		errors.append("camera: expected object")
+	_check_presentation_metadata(manifest, errors)
 	return _result(manifest, errors, warnings, assets)
 
 static func safe_path(value: Variant) -> bool:
@@ -240,6 +247,14 @@ static func _asset(value: Variant, label: String, errors: Array[String], assets:
 			var header_height := file.get_32()
 			if header_width < 1 or header_height < 1 or header_width > 8192 or header_height > 8192:
 				errors.append(label + ": PNG dimensions exceed bounds before decode")
+				return {}
+			file.seek(25)
+			info["has_alpha"] = file.get_8() in [4, 6]
+		elif image_asset and path.get_extension().to_lower() == "exr":
+			file.seek(0)
+			var exr_error := _exr_header_error(file.get_buffer(mini(file.get_length(), 65536)))
+			if not exr_error.is_empty():
+				errors.append(label + ": " + exr_error)
 				return {}
 	if image_asset:
 		var image: Image
@@ -301,3 +316,97 @@ static func _result(manifest: Dictionary, errors: Array, warnings: Array, assets
 	return {"ok":errors.is_empty(),"manifest":manifest,"errors":errors,"warnings":warnings,"assets":assets,
 		"texture_stats":{"unique_assets":assets.size(),"source_bytes":bytes,"estimated_rgba_mip_bytes":residency}}
 
+
+static func _check_presentation_metadata(manifest: Dictionary, errors: Array[String]) -> void:
+	for group in ["lights", "fx_regions"]:
+		var entries = manifest.get(group, [])
+		if not entries is Array or entries.size() > 32:
+			errors.append(group + ": array of at most 32 descriptors required")
+			continue
+		var ids: Dictionary = {}
+		for index in range(entries.size()):
+			var item = entries[index]
+			var label := "%s[%d]" % [group, index]
+			if not item is Dictionary:
+				errors.append(label + ": expected object")
+				continue
+			if not _id(item.get("id")) or ids.has(item.get("id", "")):
+				errors.append(label + ".id: unique nonempty ID required")
+			else:
+				ids[item["id"]] = true
+			if not _vector(item.get("position_m"), 3):
+				errors.append(label + ".position_m: three finite coordinates required")
+			if group == "lights":
+				if not _vector(item.get("color"), 3):
+					errors.append(label + ".color: three finite RGB values required")
+				else:
+					for value in item["color"]:
+						_range(value, 0.0, 16.0, label + ".color", errors)
+				_range(item.get("energy", 1.0), 0.0, 128.0, label + ".energy", errors)
+				_range(item.get("range_m", 10.0), 0.01, 10000.0, label + ".range_m", errors)
+			else:
+				if item.get("kind") not in FX_KINDS:
+					errors.append(label + ".kind: unsupported effect family")
+				_range(item.get("intensity", 1.0), 0.0, 1.0, label + ".intensity", errors)
+				for key in ["direction_xyz", "extent_m", "colour"]:
+					if not item.has(key):
+						continue
+					if not _vector(item[key], 3, key == "extent_m"):
+						errors.append(label + "." + key + ": three finite values required")
+					elif key in ["extent_m", "colour"]:
+						for value in item[key]:
+							_range(value, 0.0, 128.0 if key == "extent_m" else 16.0, label + "." + key, errors)
+				if item.has("enabled") and not item["enabled"] is bool:
+					errors.append(label + ".enabled: boolean required")
+	var traversal = manifest.get("traversal", {})
+	if not traversal is Dictionary:
+		errors.append("traversal: expected object")
+	else:
+		if traversal.has("floor_y_m"):
+			_range(traversal["floor_y_m"], -100000.0, 100000.0, "traversal.floor_y_m", errors)
+		if traversal.has("bounds_m"):
+			var bounds = traversal["bounds_m"]
+			if not _vector(bounds, 4):
+				errors.append("traversal.bounds_m: four finite coordinates required")
+			elif bounds[0] >= bounds[1] or bounds[2] >= bounds[3]:
+				errors.append("traversal.bounds_m: increasing X/Y intervals required")
+		for key in ["spawn_m", "bounds_min_m", "bounds_max_m"]:
+			if traversal.has(key) and not _vector(traversal[key], 3):
+				errors.append("traversal." + key + ": three finite coordinates required")
+
+static func _exr_header_error(data: PackedByteArray) -> String:
+	if data.size() < 8 or data.decode_u32(0) != 20000630:
+		return "invalid OpenEXR signature"
+	if (data.decode_u32(4) & ~0x400) != 2:
+		return "ordinary single-part scanline EXR required"
+	var offset := 8
+	var found_window := false
+	while offset < data.size():
+		var name_end := data.find(0, offset)
+		if name_end < 0 or name_end - offset > 255:
+			return "EXR header name exceeds bounds"
+		if name_end == offset:
+			return "" if found_window else "EXR dataWindow missing"
+		var name := data.slice(offset, name_end).get_string_from_ascii()
+		offset = name_end + 1
+		var type_end := data.find(0, offset)
+		if type_end < 0 or type_end - offset > 255:
+			return "EXR header type exceeds bounds"
+		var kind := data.slice(offset, type_end).get_string_from_ascii()
+		offset = type_end + 1
+		if offset + 4 > data.size():
+			return "truncated EXR attribute length"
+		var length := data.decode_u32(offset)
+		offset += 4
+		if length > 65536 or offset + length > data.size():
+			return "EXR header exceeds 64 KiB inspection limit"
+		if name == "dataWindow":
+			if kind != "box2i" or length != 16 or found_window:
+				return "invalid or repeated EXR dataWindow"
+			var width := data.decode_s32(offset + 8) - data.decode_s32(offset) + 1
+			var height := data.decode_s32(offset + 12) - data.decode_s32(offset + 4) + 1
+			if width < 1 or height < 1 or width > 8192 or height > 8192:
+				return "EXR dimensions outside bounds before decode"
+			found_window = true
+		offset += length
+	return "unterminated EXR header"

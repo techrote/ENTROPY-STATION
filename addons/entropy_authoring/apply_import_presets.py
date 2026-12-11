@@ -113,6 +113,9 @@ def apply(project, manifests, check=False):
         image = safe_asset(project, resource_path)
         # .import must be just as contained as its source. A symlink beside an
         # otherwise safe image must not redirect the metadata write.
+        lexical_metadata = project / (resource_path[6:] + ".import")
+        if lexical_metadata.is_symlink():
+            raise ValueError("refusing symlink texture metadata")
         metadata = safe_asset(project, resource_path + ".import")
         source = metadata.read_text() if metadata.is_file() else ""
         options = options_for(roles, image.suffix)
@@ -120,7 +123,7 @@ def apply(project, manifests, check=False):
         changed = updated != source
         if changed and not check:
             pending = metadata.with_suffix(metadata.suffix + ".pending")
-            if pending.exists() and pending.is_symlink():
+            if pending.is_symlink():
                 raise ValueError("refusing symlink metadata staging path")
             pending.write_text(updated)
             pending.replace(metadata)

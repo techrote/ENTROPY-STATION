@@ -35,7 +35,16 @@ def main():
     receipt["source_dirty"]=bool(subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],cwd=ROOT,text=True).strip())
     receipt["godot_version"]=subprocess.check_output([args.godot,"--version"],text=True).strip()
     headless=[args.godot,"--headless","--audio-driver","Dummy","--path",str(ROOT)]
+    manifests=sorted(ROOT.glob("content/architecture/*/environment.json"))
+    donor_root=ROOT/"content"/"architecture"/"donor_fossil_exchange"
+    donor_manifests=[donor_root/"intact.json",donor_root/"breached.json"] if donor_root.is_dir() else []
+    preset=[sys.executable,"addons/entropy_authoring/apply_import_presets.py","--project",str(ROOT)]
+    preset_paths=[str(p) for p in manifests+donor_manifests]
+    receipt["tests"].append(run(preset+["--output",str(out/"import-presets-before.json")]+preset_paths,
+                               "import-presets-apply",out))
     receipt["tests"].append(run(headless+["--editor","--import"],"import",out,360))
+    receipt["tests"].append(run(preset+["--check","--output",str(out/"import-presets-after.json")]+preset_paths,
+                               "import-presets-check",out))
     scripts=["tests/foundation/smoke.gd","tests/visual/compositor-smoke.gd",
              "tests/visual/compositor-streaming.gd","tests/visual/compositor-snapshots.gd",
              "tests/visual/foundry_import_smoke.gd",
@@ -43,11 +52,16 @@ def main():
     for script in scripts:
         receipt["tests"].append(run(headless+["--script",script],Path(script).stem,out,240))
     receipt["tests"].append(run([sys.executable,"tests/visual/foundry_validation_test.py"],"python-importer",out))
-    receipt["tests"].append(run([sys.executable,"tests/visual/foundry_data_pipeline_test.py"],"data-pipeline",out))
+    receipt["tests"].append(run([sys.executable,"tests/visual/foundry_data_pipeline_test.py","--godot",args.godot,
+        "--receipt",str(out/"native-texture-precision.json")],"data-pipeline",out))
     receipt["tests"].append(run([sys.executable,"tests/visual/fx_benchmark_check.py","--godot",args.godot,
         "--output",str(out/"benchmark-orchestration")],"benchmark-orchestration",out))
     receipt["tests"].append(run([sys.executable,"addons/entropy_authoring/validate_environment.py",
         "--project",str(ROOT),"--verify-index","--output",str(out/"asset-validation.json")],"actual-assets",out))
+    if donor_manifests:
+        receipt["tests"].append(run([sys.executable,"addons/entropy_authoring/validate_environment.py",
+            "--project",str(ROOT),"--verify-index","--output",str(out/"donor-validation.json")]+
+            [str(p) for p in donor_manifests],"donor-assets",out))
     if args.render:
         render_env=os.environ.copy()
         render_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"compositor")
@@ -62,6 +76,19 @@ def main():
                    "--","--seconds=30","--warmup=3","--quality=balanced","--output="+str(out/"benchmark")])]
         for name,command in rendered:
             receipt["tests"].append(run(command,name,out,600,render_env))
+        if donor_manifests:
+            donor_env=render_env.copy()
+            donor_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"donor")
+            receipt["tests"].append(run(base+["--script","tests/visual/compositor-donor-render.gd"],
+                                       "compositor-donor-render",out,240,donor_env))
+    receipt["source_commit_end"]=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+    receipt["source_tree_end"]=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],cwd=ROOT,text=True).strip()
+    receipt["source_status_end"]=subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],cwd=ROOT,text=True).strip()
+    receipt["source_unchanged"]=(not receipt["source_dirty"] and not receipt["source_status_end"]
+        and receipt["source_commit_end"]==receipt["source_commit"]
+        and receipt["source_tree_end"]==receipt["source_tree"])
+    receipt["tests"].append({"name":"source-identity","passed":receipt["source_unchanged"],
+        "scope":"Committed source remains clean and identical through native import and qualification."})
     receipt["status"]="PASS" if all(t["passed"] for t in receipt["tests"]) else "FAIL"
     (out/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print(json.dumps({"status":receipt["status"],"tests":len(receipt["tests"]),"receipt":str(out/"qualification.json")}))

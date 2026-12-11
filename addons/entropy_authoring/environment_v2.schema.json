@@ -10,10 +10,12 @@
       "maxLength": 256
     },
     "title": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 8192
     },
     "description": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 8192
     },
     "projection": {
       "enum": [
@@ -358,7 +360,9 @@
             "minItems": 3,
             "maxItems": 3,
             "items": {
-              "type": "number"
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16
             }
           },
           "energy": {
@@ -368,7 +372,8 @@
           },
           "range_m": {
             "type": "number",
-            "exclusiveMinimum": 0
+            "minimum": 0.01,
+            "maximum": 10000
           }
         },
         "required": [
@@ -379,7 +384,8 @@
           "range_m"
         ],
         "additionalProperties": false
-      }
+      },
+      "maxItems": 32
     },
     "fx_regions": {
       "type": "array",
@@ -428,7 +434,8 @@
             "maxItems": 3,
             "items": {
               "type": "number",
-              "exclusiveMinimum": 0
+              "exclusiveMinimum": 0,
+              "maximum": 128
             }
           },
           "intensity": {
@@ -441,7 +448,9 @@
             "minItems": 3,
             "maxItems": 3,
             "items": {
-              "type": "number"
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16
             }
           },
           "enabled": {
@@ -459,7 +468,8 @@
           "position_m"
         ],
         "additionalProperties": false
-      }
+      },
+      "maxItems": 32
     },
     "connections": {
       "type": "array",
@@ -549,4 +559,3 @@
   "title": "Entropy layered environment v2 (additive visual mission contract)",
   "description": "Separate versioned schema; the shared ES-FOUNDATION v1 schema is unchanged. Semantic and path checks are enforced by validate_environment.py and manifest_importer.gd."
 }
-

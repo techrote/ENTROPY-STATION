@@ -115,6 +115,29 @@ class ImportTests(unittest.TestCase):
     def test_fx_intensity_bounds(self):
         self.m["fx_regions"]=[{"id":"vent","kind":"steam","position_m":[0,0,0],"intensity":100}]
         self.reject(self.m)
+    def test_fx_descriptor_types_and_bounds(self):
+        region={"id":"vent","kind":"steam","position_m":[0,0,0],"extent_m":[1,2,1],"intensity":.5,"colour":[1,1,1],"enabled":True}
+        for key,value in [("id",[]),("position_m",[0,0]),("extent_m",[1,1000,1]),("colour",[-1,1,1]),("enabled","true")]:
+            with self.subTest(key=key):
+                m=copy.deepcopy(self.m);m["fx_regions"]=[dict(region,**{key:value})];self.reject(m)
+    def test_fx_duplicate_ids_and_count_are_rejected(self):
+        region={"id":"dust","kind":"dust","position_m":[0,0,0]}
+        self.m["fx_regions"]=[region,region.copy()];self.reject(self.m)
+        self.m["fx_regions"]=[dict(region,id=str(i)) for i in range(33)];self.reject(self.m)
+    def test_light_data_is_validated_before_instantiation(self):
+        light={"id":"lamp","position_m":[0,1,2],"color":[1,.5,.3],"energy":1,"range_m":10}
+        for key,value in [("color","orange"),("color",[-1,0,0]),("energy",{}),("range_m",0),("id",[])]:
+            with self.subTest(key=key,value=value):
+                m=copy.deepcopy(self.m);m["lights"]=[dict(light,**{key:value})];self.reject(m)
+    def test_traversal_and_display_text_types(self):
+        for key,value in [("title",{}),("description",[]),("traversal",[]),("traversal",{"bounds_m":[4,-4,0,10]}),("traversal",{"floor_y_m":"floor"})]:
+            with self.subTest(key=key,value=value):
+                m=copy.deepcopy(self.m);m[key]=value;self.reject(m)
+    def test_malformed_provenance_does_not_crash_inventory(self):
+        self.m["provenance"]=[]
+        path=self.root/"environment.json";path.write_text(json.dumps(self.m))
+        (self.root/"asset_index.json").write_text(json.dumps({"files":[]}))
+        self.assertFalse(validator.validate_file(path,self.root,verify_index=True)["ok"])
     def test_unknown_field_catches_typo(self):
         self.m["layers"][0]["norml_space"]="camera_opengl";self.reject(self.m)
     def test_malformed_enumerations_do_not_crash(self):

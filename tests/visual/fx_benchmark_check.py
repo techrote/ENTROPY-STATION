@@ -46,7 +46,7 @@ def source_identity(project: pathlib.Path) -> dict:
     return result
 
 
-def validate_report(case: dict, expect_cancelled: bool) -> dict:
+def validate_report(case: dict, expect_cancelled: bool, expect_sweep: bool = True) -> dict:
     directory = pathlib.Path(case["result"]["output_directory"])
     report = json.loads((directory / "observations.json").read_text())
     index = json.loads((directory / "benchmark_index.json").read_text())
@@ -99,7 +99,8 @@ def validate_report(case: dict, expect_cancelled: bool) -> dict:
     check(any(context.get("benchmark_phase") == "capture_export" for context in archive_contexts), "checkpoint cost is retained and identified")
     qualities = {context.get("quality") for context in archive_contexts}
     if not expect_cancelled:
-        check(qualities == {"full", "balanced", "performance"}, "quality sweep records all profiles")
+        expected_qualities = {"full", "balanced", "performance"} if expect_sweep else {"balanced"}
+        check(qualities == expected_qualities, "requested quality plan is recorded accurately")
         check(len(index["scenario_receipts"]) == len(index["scenarios"]), "all planned scenarios complete")
         check(all(scene["actual_dwell_s"] >= scene["scenario"]["dwell_s"] for scene in index["scenario_receipts"]),
               "checkpoint work does not shorten requested sustained dwell")
@@ -131,7 +132,8 @@ def main() -> int:
                "hardware_performance_acceptance": "NOT_CLAIMED", "source": source_identity(project),
                "runner_sha256": sha256(runner), "cases": [], "checks": CHECKS}
     try:
-        for name, cancelled in (("complete", False), ("cancel_during_handoff", True)):
+        for name, cancelled, sweep in (("complete", False, True), ("single_quality", False, False),
+                                       ("cancel_during_handoff", True, True)):
             fixture = output / (name + "_fixture.gd")
             script = "extends " + json.dumps(str(runner)) + "\n\n"
             script += '''func _build_plan() -> String:
@@ -159,7 +161,9 @@ def main() -> int:
             sentinel.write_text('{"preserve_prior_observation":true}\n')
             command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", str(project),
                        "--script", str(fixture), "--", "--headless-smoke", "--seconds=0.6", "--warmup=0.02",
-                       "--sweep-quality", "--output=" + str(case_output)]
+                       "--output=" + str(case_output)]
+            if sweep:
+                command.append("--sweep-quality")
             started = time.monotonic()
             proc = subprocess.run(command, capture_output=True, text=True, timeout=90)
             log = proc.stdout + proc.stderr
@@ -172,11 +176,24 @@ def main() -> int:
             marker = next(line.split("=", 1)[1] for line in log.splitlines() if line.startswith("ES_VISUAL_BENCHMARK="))
             case["result"] = json.loads(marker)
             check(json.loads(sentinel.read_text()).get("preserve_prior_observation") is True, "prior evidence is preserved")
-            case["validated"] = validate_report(case, cancelled)
+            case["validated"] = validate_report(case, cancelled, sweep)
         command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", str(project), "--script", str(runner)]
         proc = subprocess.run(command, capture_output=True, text=True, timeout=20)
         check(proc.returncode == 2 and "requires --headless-smoke" in proc.stdout + proc.stderr,
               "unlabelled headless benchmark is refused")
+        empty_fixture = output / "empty_plan_fixture.gd"
+        empty_fixture.write_text("extends " + json.dumps(str(runner)) +
+                                 "\nfunc _build_plan() -> String:\n\treturn \"\"\n")
+        command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", str(project),
+                   "--script", str(empty_fixture), "--", "--headless-smoke",
+                   "--output=" + str(output / "empty_plan")]
+        proc = subprocess.run(command, capture_output=True, text=True, timeout=20)
+        empty_log = proc.stdout + proc.stderr
+        (output / "empty_plan.log").write_text(empty_log)
+        check(proc.returncode == 1 and "Benchmark plan is empty" in empty_log and "Out of bounds" not in empty_log,
+              "empty benchmark plan exits clearly before any scenario indexing")
+        check("ES_VISUAL_BENCHMARK=" in empty_log and '"status":"FAILED"' in empty_log,
+              "empty plan writes an explicit failed receipt without hanging")
         receipt["status"] = "PASSED_HEADLESS_ORCHESTRATION_ONLY"
     except (AssertionError, StopIteration, OSError, ValueError, subprocess.SubprocessError) as exc:
         receipt["status"] = "FAILED"

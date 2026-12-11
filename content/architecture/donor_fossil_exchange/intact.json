@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "environment_id": "es:donor_fossil_intact",
+  "title": "The Fossil Exchange - intact transit tube (donor concept)",
+  "description": "Optional external art laboratory. Two unchanged source plates from entsta-maps; artistic scale only, retained ramp and terminal discrepancies, no physical traversal authority.",
+  "projection": "side",
+  "extent_m": [
+    30,
+    20
+  ],
+  "camera": {
+    "position_m": [
+      0,
+      0,
+      32
+    ],
+    "target_m": [
+      0,
+      0,
+      0
+    ],
+    "up_xyz": [
+      0,
+      1,
+      0
+    ],
+    "vertical_size_m": 20,
+    "near_m": 0.1,
+    "far_m": 100
+  },
+  "layers": [
+    {
+      "id": "backing",
+      "depth_m": 12,
+      "order": 0,
+      "albedo": "res://content/architecture/donor_fossil_exchange/clean_backing.png",
+      "alpha_mode": "opaque",
+      "parallax": 0.35,
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "lit": false,
+      "maps": {}
+    },
+    {
+      "id": "bridge",
+      "depth_m": -1.2,
+      "order": 0,
+      "albedo": "res://content/architecture/donor_fossil_exchange/bridge_intact.png",
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "parallax": 1.12,
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "lit": false,
+      "maps": {}
+    }
+  ],
+  "colliders": [],
+  "anchors": [],
+  "lights": [],
+  "fx_regions": [],
+  "connections": [],
+  "provenance": {
+    "type": "owner_donated_imagegen_concept_study",
+    "rights": "Owner-supplied original ImageGen artwork from techrote/entsta-maps, authorized for this ENTROPY STATION donor intake. The pinned donor revision has no general public license file; this package does not assert an additional redistribution license.",
+    "alpha": "straight",
+    "source_repository": "https://github.com/techrote/entsta-maps",
+    "source_commit": "f282718d1e9c7c8b7d2036788542c5c8253f7fd7",
+    "record": "res://content/architecture/donor_fossil_exchange/provenance.json",
+    "placement_status": "Unmeasured artistic coordinates. Runtime metres and parallax are not recovered physical architecture.",
+    "auxiliary_truth": "No normal, depth, emissive, roughness, material-mask or ambient-occlusion map is supplied or estimated.",
+    "beauty_semantics": "Baked sRGB concept artwork displayed unlit; no calibrated dynamic relighting is claimed.",
+    "source_assets": [
+      {
+        "path": "res://content/architecture/donor_fossil_exchange/clean_backing.png",
+        "git_blob": "7a40857a35f618e15418d4742dcf81dd5c4bce5b",
+        "bytes": 2543834,
+        "sha256": "9917fbf2319f756d7b21b243db09eb8a2834ab6f80dbb3775f85eb70fa29fb8f",
+        "width": 1536,
+        "height": 1024,
+        "png_bit_depth": 8,
+        "png_colour_type": 2,
+        "source_path": "experiments/layer-separation/2026-12-11T0020Z-fossil-exchange/clean-backing.png",
+        "source_url": "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/experiments/layer-separation/2026-12-11T0020Z-fossil-exchange/clean-backing.png"
+      },
+      {
+        "path": "res://content/architecture/donor_fossil_exchange/bridge_intact.png",
+        "git_blob": "f969c223931dfb18c39828a5f037e88322b484f0",
+        "bytes": 947765,
+        "sha256": "809e6f7e00690e4f4df651dcdbba84f63c4614387b53add57a885e2d892ea0a8",
+        "width": 1536,
+        "height": 1024,
+        "png_bit_depth": 8,
+        "png_colour_type": 6,
+        "source_path": "experiments/layer-separation/2026-12-11T0020Z-fossil-exchange/lower-bridge.rgba.png",
+        "source_url": "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/experiments/layer-separation/2026-12-11T0020Z-fossil-exchange/lower-bridge.rgba.png"
+      },
+      {
+        "path": "res://content/architecture/donor_fossil_exchange/bridge_breached.png",
+        "git_blob": "a6df858a4ae26adbd8e40587a83631c72bbbe37d",
+        "bytes": 987015,
+        "sha256": "504e320942eb277bea687c573cee98b387ab658e676835b06a7bcc4323d9492e",
+        "width": 1536,
+        "height": 1024,
+        "png_bit_depth": 8,
+        "png_colour_type": 6,
+        "source_path": "experiments/layer-variations/2026-12-11T0040Z-fossil-exchange-bridge-breach/bridge-breached.rgba.png",
+        "source_url": "https://github.com/techrote/entsta-maps/blob/f282718d1e9c7c8b7d2036788542c5c8253f7fd7/experiments/layer-variations/2026-12-11T0040Z-fossil-exchange-bridge-breach/bridge-breached.rgba.png"
+      }
+    ],
+    "known_adverse_results": [
+      "The extracted intact bridge adds a left ramp relative to the original flattened concept.",
+      "The backing reconstructs concealed architecture by inference.",
+      "The breached bridge redraws terminal details and is not a seamless damage-state replacement.",
+      "Separate artistic parallax can expose the retained connection and registration seams."
+    ],
+    "variant": "intact",
+    "source_alpha_measurements": "Exact upstream alpha counts and opening bounds are retained in provenance.json; compositor-donor-render.gd independently recounts the source PNG alpha and samples actual rendered occlusion."
+  }
+}

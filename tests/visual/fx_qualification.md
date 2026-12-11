@@ -110,3 +110,20 @@ orchestration results. No rendered or hardware throughput claim follows from the
 
 No software timing has selected feature removals or been described as hardware
 performance acceptance. Initial compilation duration is not a performance goal.
+
+## Ordinary benchmark startup defect and correction
+
+[Actions run 48685014825](https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014825)
+at exact source `6d9340c8f93c60e07857b0e63bd4e10a71578b00` passed all fifteen
+preceding functional and rendered gates. The ordinary non-sweep benchmark then
+failed during plan construction: a conditional expression returned an untyped
+Array to an Array[String] variable. The empty plan subsequently reached index 0,
+and the error-aware harness stopped the process at its 600-second timeout.
+No sustained timing observations were obtained. That elapsed timeout is a startup
+implementation defect, not a software-rendering performance measurement.
+
+The fix constructs the typed quality array explicitly and refuses an empty plan
+before any indexing. The headless gate now exercises the ordinary default-quality
+path as well as the quality sweep, plus a deliberately empty planner that must
+exit with a failed receipt instead of hanging. The corrected source requires a
+fresh runtime/CI run; its successful execution is not inferred from inspection.

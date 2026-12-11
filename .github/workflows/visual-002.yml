@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: es-visual-002-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   render-probes:
     runs-on: ubuntu-24.04
