@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "source": "d0421a51afb7d7bedddfdbc183b3591332073d36",
+  "run": 48871406396,
+  "A_donor": "5486680c22e7d97ffacbd3134e0476aa23f8a691",
+  "disposition": "D057_REJECT_A_SELECTION_NO_WRAPPER",
+  "artifacts": [
+    {
+      "label": "A-only-D047",
+      "artifact_id": 16567138716,
+      "artifact_bytes": 28510372,
+      "artifact_sha256": "41c9221b7256271970b1f7b98c5126bfbdb8c0bc1277c8c3aba9228d10b86a81",
+      "source": {
+        "commit": "d0421a51afb7d7bedddfdbc183b3591332073d36",
+        "tree": "6e1c286506d5dd76ba53b71bca01ed36b318a587",
+        "dirty": false
+      },
+      "native_files_authenticated": 1039,
+      "native_inventory_sha256": "6c31eb2e13e840a0d10e82364b53690c7fa33ceb3f8e82a12dd8ce0c9569fbeb",
+      "native_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2970146,
+        "sha256": "fef584d8503e648a846b2c040318d404132d4b013cdbbcda0b58c76b96aa3e0a"
+      },
+      "original990_binary": {
+        "path": "entropy-operational005-native",
+        "sha256": "03d336f32ce85066b09a95eb79c052ee2f8dcfdc6981958f36d25e0818f0aa58",
+        "bytes": 6187520
+      },
+      "original_collision_program": {
+        "historical_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+        "additional_sha256": "a1396935a733c0acf9af47bb3508af7e5ed1e8e78358d949e73eb2208d11f29d",
+        "combined_sha256": "b9e7b1036df92401e950a06154f6cf0722a2bbff72d64cf72aa420a3b09d7c10",
+        "historical_prefix_unmodified": true,
+        "additional_progress_probe_sha256": "0fad0c8663e473a5f00bfcc49892d70e33721f36118735567cfdb2b2aaf6402f",
+        "support_runtime_sha256": "3b0467e50c17eaa98e993c4dda5a2e274c7eaa71b138c4f7c2ee485732749945",
+        "additional_frame_probe_sha256": "6b17567d4f31a69a1a1e271d20ff03518ab3cf354ae4552c1327d210b2dfbec5"
+      },
+      "cohorts": [
+        {
+          "name": "original198 advanced collision / 990",
+          "cases": 198,
+          "checks": 990,
+          "failures": 43,
+          "raw_sha256": "39f4f4cf29e5bb8652aa002dd09797001ab997b1b5600f529271d542c1e75749",
+          "new_failed_checks": 0,
+          "closed_checks": 1,
+          "depth_increases": [],
+          "comparison": "A-only-D047-operational.json"
+        },
+        {
+          "name": "original216 prediction-boundary / 1080",
+          "cases": 216,
+          "checks": 1080,
+          "failures": 0,
+          "raw_sha256": "bb86b476183ca03076ae22c836607e9df185f02fb240986ed65320ec9216fb69",
+          "new_failed_checks": 0,
+          "closed_checks": 0,
+          "depth_increases": [],
+          "comparison": "A-only-D047-phase.json"
+        },
+        {
+          "name": "additional144 reciprocal capsule support / 720",
+          "cases": 144,
+          "checks": 720,
+          "failures": 0,
+          "raw_sha256": "f1a9f281f53c1c0ea193cbe99dfc2d9ed7602522f8872b55a1803069706f9975",
+          "new_failed_checks": 0,
+          "closed_checks": 0,
+          "depth_increases": [],
+          "comparison": "A-only-D047-support.json"
+        },
+        {
+          "name": "additional192 common rigid-frame / 960",
+          "cases": 192,
+          "checks": 960,
+          "failures": 57,
+          "raw_sha256": "746281b7de36c8dbf685c6a4bff1044e790acc649539b768cda1d0fdf3114934",
+          "new_failed_checks": 0,
+          "closed_checks": 0,
+          "depth_increases": [
+            {
+              "case": "frame2_wren_yaw15_240hz",
+              "before_depth_m": 0.07028676229860098,
+              "after_depth_m": 0.0828372625354743,
+              "increase_m": 0.012550500236873319,
+              "before_peak_H": 0.008277119662458435,
+              "after_peak_H": 0.01317424764961378
+            }
+          ],
+          "comparison": "A-only-D047-frame.json"
+        }
+      ],
+      "source_and_raw_location": "named GitHub Actions artifact, unchanged complete records and compiled executables retained",
+      "original120": {
+        "test_name": "original synchronized native momentum120",
+        "status": "COMPLETE_FOR_REVIEW",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "build_receipt_sha256": "d21c363007cb85847b088df69f8a75f3407c325d47f407b30007f114e1d34085",
+        "raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa"
+      },
+      "geometry": [
+        {
+          "test_name": "original191 native geometry/index/scope",
+          "checks": 191,
+          "failures": 0,
+          "raw_sha256": "1c69defe25d684e4a3e18287fd9e31ea106566d494f5bfecef8f9f33f62e0c6a",
+          "build_receipt_sha256": "b4980d382cafde2209c2ab3a7904555fea2a3bbd39f9c4f65a08471999b4af66",
+          "actual_native_source_inventory_sha256": "6c31eb2e13e840a0d10e82364b53690c7fa33ceb3f8e82a12dd8ce0c9569fbeb"
+        },
+        {
+          "test_name": "original42 2D indexed candidate discovery",
+          "checks": 42,
+          "failures": 0,
+          "raw_sha256": "bc90f915696aba6aa6374f89f8954e1130c5bc710d68128875a77c12fa3de6a5",
+          "build_receipt_sha256": "b4980d382cafde2209c2ab3a7904555fea2a3bbd39f9c4f65a08471999b4af66",
+          "actual_native_source_inventory_sha256": "6c31eb2e13e840a0d10e82364b53690c7fa33ceb3f8e82a12dd8ce0c9569fbeb"
+        },
+        {
+          "test_name": "additional298 reciprocal capsule geometry",
+          "checks": 298,
+          "failures": 0,
+          "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+          "build_receipt_sha256": "b4980d382cafde2209c2ab3a7904555fea2a3bbd39f9c4f65a08471999b4af66",
+          "actual_native_source_inventory_sha256": "6c31eb2e13e840a0d10e82364b53690c7fa33ceb3f8e82a12dd8ce0c9569fbeb"
+        }
+      ],
+      "progress504": {
+        "test_name": "additional72 common-velocity contact progress / 504",
+        "checks": 504,
+        "scenario_count": 72,
+        "failures": 18,
+        "status": "COMPLETE_ADVERSE",
+        "raw_sha256": "051399478633a7dbcb74072865366aa3604f122628b826c364722081f5eed6dc",
+        "native_inventory_sha256": "6c31eb2e13e840a0d10e82364b53690c7fa33ceb3f8e82a12dd8ce0c9569fbeb",
+        "binary_sha256": "03d336f32ce85066b09a95eb79c052ee2f8dcfdc6981958f36d25e0818f0aa58",
+        "incoming_control_failures": 0
+      },
+      "query_contracts216": null,
+      "matched_cost": {
+        "schema_version": 1,
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "baseline_binary_sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+        "candidate_binary_sha256": "03d336f32ce85066b09a95eb79c052ee2f8dcfdc6981958f36d25e0818f0aa58",
+        "baseline_source": {
+          "commit": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+          "tree": "a13b5691bd651193708d8efc2cc0e7ead7a316f3",
+          "dirty": false
+        },
+        "candidate_source": {
+          "commit": "d0421a51afb7d7bedddfdbc183b3591332073d36",
+          "tree": "6e1c286506d5dd76ba53b71bca01ed36b318a587",
+          "dirty": false
+        },
+        "candidate_derivation": "d047-cache",
+        "measurements": [
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "baseline",
+            "elapsed_s": 2.8239098920000174,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "candidate",
+            "elapsed_s": 2.789741401999976,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.756736559000018,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.7466843429999983,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.7833365000000185,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.79189841500002,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.7561150629999815,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.799835045000009,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.8032707410000057,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.805974765000002,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          }
+        ],
+        "medians_s": {
+          "baseline": 2.7915857725000137,
+          "candidate": 2.774317487000019
+        },
+        "candidate_to_baseline_median_ratio": 0.9938141662455422
+      },
+      "selected_restored_contact_cases": {
+        "wren_yaw45_240hz": {
+          "physics_hz": 240,
+          "peak_depth_m": 0.0023827986312769944,
+          "peak_angular_momentum_error": 0.007527450257428565,
+          "reaction_steps": 69,
+          "first_reaction_tick": 2,
+          "max_linear_velocity_change_m_s": 13.71964168548584,
+          "trajectory_samples": 241,
+          "held_substep_time": "Not measured in uninstrumented campaign; do not infer from nominal1s scenario"
+        },
+        "frame2_wren_yaw15_240hz": {
+          "physics_hz": 240,
+          "peak_depth_m": 0.0828372625354743,
+          "peak_angular_momentum_error": 0.01317424764961378,
+          "reaction_steps": 227,
+          "first_reaction_tick": 2,
+          "max_linear_velocity_change_m_s": 12.660001754760742,
+          "trajectory_samples": 241,
+          "held_substep_time": "Not measured in uninstrumented campaign; do not infer from nominal1s scenario"
+        }
+      }
+    },
+    {
+      "label": "A-on-rejected79",
+      "artifact_id": 16568186899,
+      "artifact_bytes": 29843042,
+      "artifact_sha256": "611384cc8dbcdb5cb72183e2f5513f77ac3442f28787005a057ae6d61132c0a3",
+      "source": {
+        "commit": "d0421a51afb7d7bedddfdbc183b3591332073d36",
+        "tree": "6e1c286506d5dd76ba53b71bca01ed36b318a587",
+        "dirty": false
+      },
+      "native_files_authenticated": 1039,
+      "native_inventory_sha256": "fefee6e1834105d2975552a793031086a0048706b68e1446b1d0fc6360564153",
+      "native_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2974186,
+        "sha256": "4cf0a8584b0301efbaed03a1da6dab809ea78faf8e7e4dcd180edbdbfb077d36"
+      },
+      "original990_binary": {
+        "path": "entropy-operational005-native",
+        "sha256": "ae4d77b5a185a86ff12b98787b7e4a503e45700dfec50e05a8907a2f6f6ed3cb",
+        "bytes": 6204440
+      },
+      "original_collision_program": {
+        "historical_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+        "additional_sha256": "a1396935a733c0acf9af47bb3508af7e5ed1e8e78358d949e73eb2208d11f29d",
+        "combined_sha256": "00e66a4216d33ae064fb06ff60e1e2cc4a124691d3be2fa161ca7ef1ef619368",
+        "historical_prefix_unmodified": true,
+        "additional_progress_probe_sha256": "0fad0c8663e473a5f00bfcc49892d70e33721f36118735567cfdb2b2aaf6402f",
+        "support_runtime_sha256": "3b0467e50c17eaa98e993c4dda5a2e274c7eaa71b138c4f7c2ee485732749945",
+        "normal_refresh_observer_sha256": "73364d148d12464a1e30354c6e543a5bd6afcc5d50d73f22b269fb226e6d09e6",
+        "safe_continuation_observer_sha256": "1b91974f412a736670e4ba2636ba07e55aa76b36fa1eb501c8c23d09fea6c3ce",
+        "additional_frame_probe_sha256": "6b17567d4f31a69a1a1e271d20ff03518ab3cf354ae4552c1327d210b2dfbec5"
+      },
+      "cohorts": [
+        {
+          "name": "original198 advanced collision / 990",
+          "cases": 198,
+          "checks": 990,
+          "failures": 18,
+          "raw_sha256": "8f57c2deecc1514d6c009e8ac67009d66e33e4eb70ecc077060ca26f49098a08",
+          "new_failed_checks": 0,
+          "closed_checks": 1,
+          "depth_increases": [
+            {
+              "case": "wren_yaw45_240hz",
+              "before_depth_m": 0.0,
+              "after_depth_m": 2.516848270239791e-06,
+              "increase_m": 2.516848270239791e-06,
+              "before_peak_H": 0.0,
+              "after_peak_H": 0.2711368914116486
+            }
+          ],
+          "comparison": "A-on-rejected79-operational.json"
+        },
+        {
+          "name": "original216 prediction-boundary / 1080",
+          "cases": 216,
+          "checks": 1080,
+          "failures": 0,
+          "raw_sha256": "1c784380b05992c4bf15386fd0516e758011fdd1241fbeafb5673891a4d645ad",
+          "new_failed_checks": 0,
+          "closed_checks": 0,
+          "depth_increases": [],
+          "comparison": "A-on-rejected79-phase.json"
+        },
+        {
+          "name": "additional144 reciprocal capsule support / 720",
+          "cases": 144,
+          "checks": 720,
+          "failures": 0,
+          "raw_sha256": "f6641e80f11bfd30375f55e776704d22141fddb557f2fe483668e470dac7319c",
+          "new_failed_checks": 0,
+          "closed_checks": 0,
+          "depth_increases": [],
+          "comparison": "A-on-rejected79-support.json"
+        },
+        {
+          "name": "additional192 common rigid-frame / 960",
+          "cases": 192,
+          "checks": 960,
+          "failures": 34,
+          "raw_sha256": "281382e03e6ba3aadefc75f89e2653ef3bb53125057f9a4256ffe21a01da71e6",
+          "new_failed_checks": 0,
+          "closed_checks": 1,
+          "depth_increases": [
+            {
+              "case": "frame2_wren_yaw15_240hz",
+              "before_depth_m": 0.0,
+              "after_depth_m": 0.0001847427397421164,
+              "increase_m": 0.0001847427397421164,
+              "before_peak_H": 0.0,
+              "after_peak_H": 10.201730015445113
+            }
+          ],
+          "comparison": "A-on-rejected79-frame.json"
+        }
+      ],
+      "source_and_raw_location": "named GitHub Actions artifact, unchanged complete records and compiled executables retained",
+      "original120": {
+        "test_name": "original synchronized native momentum120",
+        "status": "COMPLETE_FOR_REVIEW",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "build_receipt_sha256": "41253350e4a9309b1228da6a2518751d1774ab7013316abe87518affd10670c6",
+        "raw_sha256": "a21e7744d9e8f249884c6b3af225615f5c2a98a021674ff5aee63f31936ebd74"
+      },
+      "geometry": [
+        {
+          "test_name": "original191 native geometry/index/scope",
+          "checks": 191,
+          "failures": 0,
+          "raw_sha256": "c53d4d5eb79c8ef048f9a1ec55caa0fca390d3f5c5ba3fe685098025b40175da",
+          "build_receipt_sha256": "d1d0a86dd5b5cd5247eebe881ed030040cf1682b1fd8667377bad9abf55bdd74",
+          "actual_native_source_inventory_sha256": "fefee6e1834105d2975552a793031086a0048706b68e1446b1d0fc6360564153"
+        },
+        {
+          "test_name": "original42 2D indexed candidate discovery",
+          "checks": 42,
+          "failures": 0,
+          "raw_sha256": "35b28dc06feeb126ca069d57dca47e40da7dce92f07b92bedeb065bf1fc6ab34",
+          "build_receipt_sha256": "d1d0a86dd5b5cd5247eebe881ed030040cf1682b1fd8667377bad9abf55bdd74",
+          "actual_native_source_inventory_sha256": "fefee6e1834105d2975552a793031086a0048706b68e1446b1d0fc6360564153"
+        },
+        {
+          "test_name": "additional298 reciprocal capsule geometry",
+          "checks": 298,
+          "failures": 0,
+          "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+          "build_receipt_sha256": "d1d0a86dd5b5cd5247eebe881ed030040cf1682b1fd8667377bad9abf55bdd74",
+          "actual_native_source_inventory_sha256": "fefee6e1834105d2975552a793031086a0048706b68e1446b1d0fc6360564153"
+        }
+      ],
+      "progress504": {
+        "test_name": "additional72 common-velocity contact progress / 504",
+        "checks": 504,
+        "scenario_count": 72,
+        "failures": 27,
+        "status": "COMPLETE_ADVERSE",
+        "raw_sha256": "9370d1a0109a10d415f48d5fe4dddbc6a2680587b08e94998b0ee21ebac102af",
+        "native_inventory_sha256": "fefee6e1834105d2975552a793031086a0048706b68e1446b1d0fc6360564153",
+        "binary_sha256": "ae4d77b5a185a86ff12b98787b7e4a503e45700dfec50e05a8907a2f6f6ed3cb",
+        "incoming_control_failures": 0
+      },
+      "query_contracts216": {
+        "test_name": "additional54 actual-native prefix query contracts / 216",
+        "scenarios": 54,
+        "checks": 216,
+        "failures": 12,
+        "raw_sha256": "2950080ef564cdb180c197358689b5903a240e9b454e269a002eae53f5b0f910",
+        "build_receipt_sha256": "9505973edc400d834fdb0095173e16271d1d8809e05dd6274e740dcbbc9e57bc"
+      },
+      "matched_cost": {
+        "schema_version": 1,
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "baseline_binary_sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+        "candidate_binary_sha256": "ae4d77b5a185a86ff12b98787b7e4a503e45700dfec50e05a8907a2f6f6ed3cb",
+        "baseline_source": {
+          "commit": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+          "tree": "a13b5691bd651193708d8efc2cc0e7ead7a316f3",
+          "dirty": false
+        },
+        "candidate_source": {
+          "commit": "d0421a51afb7d7bedddfdbc183b3591332073d36",
+          "tree": "6e1c286506d5dd76ba53b71bca01ed36b318a587",
+          "dirty": false
+        },
+        "candidate_derivation": "d047-normal-rotation-continuation-v3-cache",
+        "measurements": [
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "baseline",
+            "elapsed_s": 1.491938506000011,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "candidate",
+            "elapsed_s": 2.1221479459999983,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 18 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.112449337000001,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 18 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.7245522630000067,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.472498984000012,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.111576530000008,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 18 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.154368691000002,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 18 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.5700220169999852,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.5835056029999919,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.278470120999998,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 18 adverse checks\n"
+          }
+        ],
+        "medians_s": {
+          "baseline": 1.5767638099999886,
+          "candidate": 2.1334090140000015
+        },
+        "candidate_to_baseline_median_ratio": 1.3530301751408265
+      },
+      "selected_restored_contact_cases": {
+        "wren_yaw45_240hz": {
+          "physics_hz": 240,
+          "peak_depth_m": 2.516848270239791e-06,
+          "peak_angular_momentum_error": 0.2711368914116486,
+          "reaction_steps": 3,
+          "first_reaction_tick": 2,
+          "max_linear_velocity_change_m_s": 13.409708976745605,
+          "trajectory_samples": 241,
+          "held_substep_time": "Not measured in uninstrumented campaign; do not infer from nominal1s scenario"
+        },
+        "frame2_wren_yaw15_240hz": {
+          "physics_hz": 240,
+          "peak_depth_m": 0.0001847427397421164,
+          "peak_angular_momentum_error": 10.201730015445113,
+          "reaction_steps": 107,
+          "first_reaction_tick": 2,
+          "max_linear_velocity_change_m_s": 12.795104026794434,
+          "trajectory_samples": 241,
+          "held_substep_time": "Not measured in uninstrumented campaign; do not infer from nominal1s scenario"
+        }
+      }
+    }
+  ],
+  "causal_result": "Actual-clamp empty cache invalidation restores contact, but causes a retained D047 adverse frame-depth regression; causal correctness does not establish physical preservation",
+  "original_controls": "All original programs/populations/tolerances retained; empty-cache donorA changes no queries/fractions/body state",
+  "limits": [
+    "All750 original/additional scenario records retained; original120 is independent",
+    "The D047 package predates progress504; its progress baseline has not been executed. Do not compare A progress18/504 directly against unrelated D02127/504 as a D047 improvement claim",
+    "Restored-contact peakH0.2711368914 and10.2017300154 in rejected79+A are adverse diagnostics, not momentum closure",
+    "No A or B wrapper selection; B retry is separate source9ece5bffa933b27673b71e36f056230c7ea3df0e/run48872064148"
+  ]
+}
