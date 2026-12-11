@@ -188,9 +188,24 @@ func _load(path: String) -> bool:
 	_check(manifest.extent_m[0] == 30.0 and manifest.extent_m[1] == 20.0, "native 3:2 image aspect is preserved")
 	_check(manifest.layers.size() == 2, "donor fixture has exactly two authored image planes")
 	_check(manifest.get("colliders", []).is_empty(), "concept study introduces no collision authority")
+	var expected_bridge: String = FIXTURE + "bridge_intact.png"
+	if path.ends_with("breached.json"):
+		expected_bridge = FIXTURE + "bridge_breached.png"
+	var backing_found: bool = false
+	var bridge_found: bool = false
 	for layer: Dictionary in manifest.layers:
 		_check(layer.get("maps", {}).is_empty(), "no synthetic auxiliary maps: " + str(layer.id))
 		_check(not layer.get("lit", true), "baked donor artwork stays unlit: " + str(layer.id))
+		if layer.albedo == FIXTURE + "clean_backing.png":
+			backing_found = true
+			_check(layer.alpha_mode == "opaque" and is_equal_approx(float(layer.depth_m), 12.0), "authenticated backing uses its declared opaque artistic depth")
+		elif layer.albedo == expected_bridge:
+			bridge_found = true
+			_check(layer.alpha_mode == "cutout" and is_equal_approx(float(layer.get("alpha_cutoff", 0.42)), 0.42), "authenticated bridge uses explicit cutout coverage")
+			_check(is_equal_approx(float(layer.depth_m), -1.2), "authenticated bridge uses its declared near artistic depth")
+		else:
+			_check(false, "manifest texture points to an authenticated donor source", layer.albedo)
+	_check(backing_found and bridge_found, "actual compositor input uses both authenticated source plates")
 	_check(compositor.configure_camera(camera, 1.5), "donor camera configures at native aspect")
 	compositor.set_camera_pan(Vector2.ZERO)
 	return true
@@ -356,7 +371,7 @@ func _run() -> void:
 	var blended: Image = await _capture("06-breached-blend-comparison")
 	_pair(breached_empty, blended, "comparison-cutout-blend")
 	observations["cutout_vs_blend_mean_rgb"] = _region_difference(breached_empty, blended, Rect2i(180, 740, 1356, 250))
-	compositor.set_layer_visible(backing_id, false)
+	_check(compositor.set_layer_visible(backing_id, false), "backing can be isolated from the source alpha plane")
 	atmosphere.background_color = Color.BLACK
 	var black_matte: Image = await _capture("07-bridge-blend-black-matte")
 	atmosphere.background_color = Color.WHITE
