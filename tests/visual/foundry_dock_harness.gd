@@ -216,6 +216,59 @@ func run_standalone(target: Control, output_path: String) -> Dictionary:
 	await capture("standalone-actual-editor-dock",dock.get_viewport())
 	return report("standalone")
 
+
+func run_scroll(target: Control, output_path: String) -> Dictionary:
+	prepare(target,output_path)
+	check(Engine.is_editor_hint(), "scroll accessibility runs in actual editor")
+	var wrapper := dock.get_parent() as ScrollContainer
+	check(wrapper != null, "actual plugin wraps real Dock child in ScrollContainer")
+	if wrapper == null:
+		return report("editor-scroll")
+	check(wrapper.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "horizontal scrolling is disabled")
+	check(wrapper.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_AUTO, "vertical scrolling is available on overflow")
+	press("ValidatePreview")
+	await settle()
+	check(bool(dock._current_report.get("ok",false)) and is_instance_valid(dock._renderer), "wrapped actual valid-load control creates preview")
+	if not is_instance_valid(dock._renderer):
+		return report("editor-scroll")
+	check(int(dock._renderer.call("get_statistics").layer_count) == 5, "wrapped dock loads all authored layers")
+	select("depth")
+	check(dock.get_preview_state().active and dock._preview_environment.tonemap_mode == Environment.TONE_MAPPER_LINEAR, "wrapped map selector retains qualified neutral policy")
+	check("declared range" in dock._inspection_note.text, "wrapped depth limitations remain visible")
+	wrapper.scroll_vertical = 0
+	await capture("scroll-01-map-controls",dock.get_viewport())
+	await capture("scroll-02-depth-preview")
+	var scrollbar: VScrollBar = wrapper.get_v_scroll_bar()
+	check(scrollbar.max_value > scrollbar.page, "actual content exceeds available dock height")
+	scrollbar.value = scrollbar.max_value
+	await settle()
+	check(wrapper.scroll_vertical > 0, "actual vertical scrollbar reaches lower controls")
+	var visible_rect: Rect2 = wrapper.get_global_rect()
+	var report_rect: Rect2 = dock._report.get_global_rect()
+	var layer_rows: Array[Node] = dock._layer_box.get_children()
+	check(layer_rows.size() >= 6, "all layer rows and show-all control exist")
+	var last_layer: Control = layer_rows[layer_rows.size()-2] as Control
+	var layer_rect: Rect2 = last_layer.get_global_rect()
+	check(visible_rect.encloses(report_rect), "complete validation report is reachable in visible dock")
+	check(visible_rect.encloses(layer_rect), "last layer control is reachable in visible dock")
+	var content_right: float = scrollbar.get_global_rect().position.x
+	check(report_rect.position.x >= visible_rect.position.x and report_rect.end.x <= content_right + 1.0, "report has no horizontal clipping or scrollbar overlap")
+	check(layer_rect.position.x >= visible_rect.position.x and layer_rect.end.x <= content_right + 1.0, "last layer has no horizontal clipping or scrollbar overlap")
+	var checkbox := last_layer.get_child(0) as CheckBox
+	check(checkbox != null and "foreground" in checkbox.text, "reachable last row is the authored foreground control")
+	if checkbox != null:
+		checkbox.button_pressed = false
+		check(int(dock._renderer.call("get_statistics").visible_layers) == 4, "reachable actual last-layer toggle hides foreground")
+		checkbox.button_pressed = true
+		check(int(dock._renderer.call("get_statistics").visible_layers) == 5, "reachable actual last-layer toggle restores foreground")
+	observations["scroll_layout"] = {"wrapper":str(visible_rect), "report":str(report_rect),
+		"last_layer":str(layer_rect), "scroll_vertical":wrapper.scroll_vertical,
+		"scroll_max":scrollbar.max_value, "scroll_page":scrollbar.page}
+	await capture("scroll-03-last-layer-and-report",dock.get_viewport())
+	select("lit")
+	check(dock._preview_environment.tonemap_mode == Environment.TONE_MAPPER_FILMIC, "wrapped return to Lit retains qualified presentation restore")
+	return report("editor-scroll")
+
 func report(mode: String) -> Dictionary:
 	return {"suite":"foundry-authoring-dock", "mode":mode, "checks":checks, "failures":failures,
 		"captures":captures, "observations":observations, "engine":Engine.get_version_info(),

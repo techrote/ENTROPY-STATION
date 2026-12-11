@@ -32,8 +32,8 @@ jobs:
               out.write("LIBGL_ALWAYS_SOFTWARE=1\n")
               out.write("LP_NUM_THREADS=4\n")
           PY
-      - name: Recover only actual full-editor component after idle-draw scheduling correction
-        run: xvfb-run -a -s "-screen 0 1920x1080x24" python tests/visual/foundry_dock_run.py --godot "$ES_GODOT" --output out/foundry-dock-evidence --modes editor
+      - name: Qualify actual editor scroll reachability and wrapper retirement
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" python tests/visual/foundry_dock_run.py --godot "$ES_GODOT" --output out/foundry-dock-evidence --modes editor-scroll
       - name: Preserve exact actual evidence including former Filmic results
         if: always()
         run: |

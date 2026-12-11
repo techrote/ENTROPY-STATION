@@ -79,7 +79,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--godot", required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--modes", nargs="+", choices=["runtime","editor","standalone"],
+    parser.add_argument("--modes", nargs="+", choices=["runtime","editor","standalone","editor-scroll"],
                         default=["runtime","editor","standalone"])
     args = parser.parse_args()
     output = args.output.resolve()
@@ -131,7 +131,7 @@ def main() -> int:
         report_path = result_dir / "dock-result.json"
         if report_path.exists():
             data = json.loads(report_path.read_text(encoding="utf-8"))
-            valid_report = not data["failures"] and data["checks"] >= (15 if mode=="standalone" else 50)
+            valid_report = not data["failures"] and data["checks"] >= ({"standalone":15,"editor-scroll":25}.get(mode,50))
             if mode != "runtime":
                 valid_report = valid_report and data["editor_hint"] is True
             receipt["tests"].append({"name":mode+"-receipt","passed":valid_report,
