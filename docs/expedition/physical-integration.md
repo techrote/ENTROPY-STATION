@@ -81,6 +81,10 @@ Location snapshots separate `sector_id` (habitat compartment membership),
 compartment coordinate) and `world_position_m` (physical-domain coordinate).
 An exterior astronaut retains the last compartment only as membership history;
 `is_interior=false`, occupancy and actual domain distinguish vacuum from cockpit.
+Secured-vessel telemetry reports the actual zero-force guard rather than the
+donor allocator's previous braking command. The previous allocation remains
+explicit diagnostic history. Placed equipment is likewise rendered from its
+completed coordinator pose rather than its initial construction authorization.
 
 ## Confirmed material transactions
 
@@ -98,6 +102,14 @@ momentum; removal carries away its share of the original velocity. The actor's
 inertia is scaled consistently, including the coordinator's carried volumetric
 axes while the actor is planar. These explicit paid mass exchanges are separate
 from locomotion; they do not conceal collision or contact errors.
+
+The ordinary G command selects the nearest physical cache or workshop crate
+and invokes the donor's unchanged grip admission. Its finite contents may be
+recovered while the empty container remains held. That exact container, claim
+and grip survive save/load without returning its contents. Loose gripped cargo
+does not cross the dimensional airlock: the selected donor correctly refuses
+constrained actor transfers. Recover contents through the accepted inventory
+transaction and release the grip before changing physical domains.
 
 Construction consumes the approved inventory outcome and creates a real planar
 rigid body attached to a fixed station mount by an actual angular-limited
@@ -118,6 +130,9 @@ the lesser of the supplied pressure-force bound and mass flow times 40 m/s,
 weighted by distance within 2.5 m of the actual open aperture, for up to 0.1 s.
 The opposite impulse is recorded against the fixed station reservoir. This
 does not pretend to be a resolved continuum fluid interaction.
+The scar breach has an explicit registered wall aperture in `layout.apertures`;
+its pose, direction and authored area drive both pressure receipts and visible
+venting. This 0.002 m² gas hole retains its surrounding character wall collider.
 
 The obsolete access sentinel has a physical fixed mount. A defence pulse must
 pass a real collision-space ray test to the current astronaut before emitting
@@ -156,9 +171,54 @@ After the authenticated Godot 4.7.2 and both Rapier 0.36.1 packages are installe
 godot --headless --path . --script tests/expedition/physical_route_test.gd
 godot --headless --path . --script tests/expedition/physical_state_test.gd
 godot --headless --path . --script tests/expedition/physical_transaction_test.gd
+godot --headless --path . --script tests/expedition/physical_constraints_test.gd
+godot --headless --path . --script tests/expedition/physical_vessels_test.gd
 ```
 
 The route test uses actual flight, EVA and transfer commands. The transaction
 test explicitly declares a workshop initial-state fixture; it does not label
 that fixture an end-to-end traversal. The separate habitat campaign tests the
 actual complete expedition and cumulative save/load behavior.
+
+## Native evidence and adverse history
+
+`physical-evidence/selected-native-runs.json` records commands, wall-clock
+durations, result payloads, component and native-library SHA-256 identities,
+and unchanged-component checks for a four-test native cohort. Its component
+identity predates the final nearest-cache grip addition; the separate final
+cache-grip receipt records that addition and its 24-check regression. These
+are component development receipts, not a substitute for the parent's exact
+candidate CI and extracted-package qualification.
+
+| Native suite | Observed result | Evidence scope |
+| --- | --- | --- |
+| Physical route | 18/18 | Actual thrust, docking, EVA, tether, registered airlock and one-owner transfer |
+| Physical state | 18/18 | Seated save/load, generation fences, post-load thrust, braking and disembarking |
+| Material and construction | 24/24 | Declared workshop fixture, native mass impulse response, finite source claim, actual fixed mount, gripped cache recovery and persistence |
+| Active constraints | 21/21 | Declared EVA fixture, tether/grip restoration, invalid restore preserving live constraints, refused interrupted transfer |
+| Five sequential vessel profiles | 50/50 | Actual launch, approach, docking and EVA for all definitions in one process, with occupied-transfer refusal |
+
+All recorded runs identify actual Rapier 2D and 3D servers. The five-profile
+test prints initialization, settled departure, transfer and flight phases so
+an external timeout can distinguish a stalled phase from a failed admission.
+Its optional trailing vessel IDs select a smaller cohort for diagnosis, without
+changing a vessel's physical parameters or any admission tolerance.
+
+The first aggregate profile run stopped producing progress at the cargo-platform
+entry and was interrupted after more than ten minutes (exit 130). That run is
+preserved as unresolved adverse evidence. A subsequent externally bounded,
+phase-instrumented run completed all five profiles with 50 passing checks;
+separate cargo-platform and EVA-rig runs each passed 10 checks. Scene retirement
+failure was not reproduced, and no speculative lifecycle or native correction
+was applied. This evidence demonstrates bounded feasibility, not reliability
+qualification of the stock backend's ordinary-speed contacts or CCD.
+
+Earlier failed state and transaction logs are also retained. They exposed a
+noncanonical saved berth identifier, strict StringName/JSON boundary mismatch,
+construction request metadata leaking into a canonical body record, and a
+test attempting disembark before actual braking reached admission speed. The
+code now maps real berth identity, normalizes only JSON key types, projects
+canonical construction fields and waits for measured speed. The separate
+full-route campaign exposed the disabled post-load ship processing defect;
+its expanded regression proves real subsequent thrust. No failed cohort was
+relabelled as successful and no physical tolerance was widened.

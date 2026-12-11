@@ -23,10 +23,14 @@ The application samples controls once per 60 Hz physical tick. The camera does n
 | F1 | Field manual |
 | F3 | Ordinary graphics settings and diagnostics |
 | F6 | Toggle a bounded frame-time capture |
-| F9 / F10 | Save / load committed cumulative expedition |
+| F9 / F10 | Manual save / load the newest committed manual or automatic checkpoint |
 | Escape | Close the current panel, then pause/resume |
 
 Choose Relaxed, Standard or Demanding survival at the title. Graphics settings include Economy (the donor `performance` profile), Balanced and Cinematic (the donor `full` profile), exposure, survey lamp, spatial effects and registered-geometry diagnostics. All five original layered environments are retained at their source resolution in every profile. Quality changes adjust live rendering work; they do not replace physical authority or grant repair resources.
+
+The title's **Checkpoints** button and pause menu expose the manual save, automatic checkpoint and each slot's previous committed state. Automatic saves occur at safe completed simulation boundaries after a phase change or ninety seconds. They use a separate slot and cannot replace the manual save. Loading discards queued field intentions from the previous live state. Timestamps in the checkpoint chooser are UTC.
+
+The occluded explorer assist adds a restrained sensor silhouette only where foreground depth hides the actual actor. It does not remove structures or move the body, and can be disabled in ordinary graphics settings. The sound slider controls original procedural machinery, suit and warning sounds. Machinery follows local power and atmospheric pressure; hull vibration follows actual occupied-vessel thruster allocation. Set the slider to zero to mute.
 
 The original labs retain their own control mappings and authoring controls. Their F5 reset and visual-fixture hotkeys are confined to those labs. Returning from a lab currently requires restarting `000PLAY`.
 

@@ -547,8 +547,12 @@ func apply_confirmed_impact(event: Dictionary) -> Dictionary:
 	if physical_age < 0 or physical_age > 120:
 		return _fail("Confirmed impact is outside its physical tick lifetime")
 	var normalized: Dictionary = event.duplicate(true)
-	normalized.tick = maxi(0, int(round(elapsed_s * 60.0)) - physical_age)
-	var result: Dictionary = gameplay.damage_adapter.apply_impact(normalized, gameplay.survival, int(round(elapsed_s * 60.0)), int(_location.generation))
+	# The selected gameplay journal and persistence contract use completed
+	# floor(time_s * 60) ticks. Rounding can create a future injury at a binary
+	# floating-point boundary and invalidate an otherwise coherent immediate save.
+	var gameplay_tick: int = int(floor(gameplay.time_s * 60.0))
+	normalized.tick = maxi(0, gameplay_tick - physical_age)
+	var result: Dictionary = gameplay.damage_adapter.apply_impact(normalized, gameplay.survival, gameplay_tick, int(_location.generation))
 	if result.get("ok", false):
 		_log("physical_impact", "Suit injury follows a confirmed physical impact.", {"physical_tick": event.tick, "impact": normalized, "receipt": result})
 	return result
@@ -574,7 +578,7 @@ func _physical_batch(requests: Array, action_id: String, target_id: String, plan
 				if str(source.id) == target_id:
 					request.payload["source_items"] = source.items.duplicate(true)
 		if request.event_type == "physical_attack_request":
-			var remaining_ticks: int = int(request.payload.get("expires_tick", -1)) - int(round(elapsed_s * 60.0))
+			var remaining_ticks: int = int(request.payload.get("expires_tick", -1)) - int(floor(planned_game.time_s * 60.0))
 			if remaining_ticks < 0:
 				continue
 			request.payload.expires_tick = current_tick + remaining_ticks

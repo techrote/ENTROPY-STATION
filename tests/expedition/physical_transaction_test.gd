@@ -43,6 +43,8 @@ func run() -> void:
 	if not check(bool(fixture.ok),"declared workshop initial fixture installs: "+str(fixture)):
 		finish(); return
 	await ticks(6)
+	check(bool(game.toggle_grab().get("accepted",false)),"ordinary grip command reaches live resource container")
+	check(game.actor.grip_state().get("entity_id")=="anchorage:workshop_salvage","nearest physical cache selected instead of remote lab crate")
 	var before_source: float=game.source_bodies["anchorage:workshop_salvage"].mass
 	var mass: Dictionary=envelope("inventory_mass_update_request",game.PLAYER,1,{"previous_inventory_mass_kg":3.3,"inventory_mass_kg":7.1,"action_id":"salvage","source_entity_id":"anchorage:workshop_salvage"})
 	var got: Dictionary=game.apply_habitat_transaction([mass],context("transaction:pickup"))
@@ -50,6 +52,7 @@ func run() -> void:
 	check(absf(game.actor.mass-107.1)<0.00001,"inventory mass installed on actual suit")
 	check(absf(game.source_bodies["anchorage:workshop_salvage"].mass-1.0)<0.00001,"source contents mass removed from real container")
 	check(absf(before_source+103.3-game.actor.mass-game.source_bodies["anchorage:workshop_salvage"].mass)<0.00001,"pickup total mass conserved")
+	check(game.actor.grip_state().get("active",false),"contents recovery retains physical grip on emptied container")
 	var native_before: PhysicsDirectBodyState2D=PhysicsServer2D.body_get_direct_state(game.actor.get_rid())
 	var velocity_before: Vector2=native_before.linear_velocity
 	var impulse:=Vector2(game.actor.mass*0.25*64.0,0)
@@ -58,6 +61,10 @@ func run() -> void:
 	var measured: float=(native_after.linear_velocity.x-velocity_before.x)/64.0
 	check(absf(measured-0.25)<0.00001,"same-tick native inventory mass impulse response: "+str(measured))
 	PhysicsServer2D.body_apply_central_impulse(game.actor.get_rid(),-impulse)
+	var held_save: Dictionary=game.capture_state()
+	check(bool(game.restore_state(held_save,game.world).ok),"gripped finite-resource container survives physical save replacement")
+	check(game.actor.grip_state().get("entity_id")=="anchorage:workshop_salvage" and game.source_contents["anchorage:workshop_salvage"].is_empty(),"restored source retains one grip and empty contents")
+	check(bool(game.toggle_grab().get("accepted",false)) and not game.actor.grip_state().get("active",false),"ordinary grip command releases restored physical cache")
 	var builder=CONSTRUCTION.new()
 	builder.setup(game.world)
 	var placement: Dictionary=builder.commit_placement("storage","anchorage:workshop_slot","authorized:store")
@@ -75,6 +82,12 @@ func run() -> void:
 	check(bool(got.ok),"constructed physical save restores: "+str(got))
 	check(game.coordinator.active_authorities(placement.entity.entity_id)==1,"one constructed identity after restore")
 	check(game.source_claims.has("anchorage:workshop_salvage") and game.source_contents["anchorage:workshop_salvage"].is_empty(),"claimed sources stay empty after load")
+	var placed_body: Node=game.placed_bodies[placement.entity.entity_id]
+	var placed_joint: Node=game.placement_joints[placement.entity.entity_id].joint
+	var invalid: Dictionary=game.capture_state()
+	invalid.source_contents["anchorage:workshop_salvage"]={"fuse":1}
+	check(not game.restore_state(invalid,game.world).ok,"restored claim cannot recreate source contents")
+	check(game.placed_bodies[placement.entity.entity_id]==placed_body and game.placement_joints[placement.entity.entity_id].joint==placed_joint,"failed source restore preserves existing construction constraint")
 	mass=envelope("inventory_mass_update_request",game.PLAYER,4,{"previous_inventory_mass_kg":5.5,"inventory_mass_kg":9.3,"action_id":"salvage","source_entity_id":"anchorage:workshop_salvage"})
 	check(not game.apply_habitat_transaction([mass],context("transaction:duplicate-source")).ok,"source cannot be harvested twice after restore")
 	finish()

@@ -12,12 +12,14 @@ This cumulative application composes the selected physical, visual and habitat i
 - [Expedition walkthrough](walkthrough.md)
 - [Architecture and exact-source intake](integration.md)
 - [Authenticated donor identities](intake.json)
+- [Physical, habitat and transaction integration](habitat-integration.md)
+- [Habitat route qualification and retained adverse results](habitat-qualification.md)
 
 Begin beside the departure platform aboard a small salvage spacecraft. Release its clamp, approach the station, secure the berth and enter the maintenance complex through EVA and an airlock. The district has an eight-compartment main route and two service branches. Recover finite repair parts, understand the surviving service diagrams, restore coolant and power, make the refuge habitable and recover ancient equipment.
 
 The physical coordinator alone authorizes motion, contacts, constraints and dimensional transfers. An unavailable interaction shows its refusal; no menu moves the explorer through the map. Habitat actions require the physical explorer to reach an authored service point. A resource transaction is adopted only after the physical owner returns a matching receipt.
 
-Save with F9 and resume with F10 or Continue. Save publication preserves a previous committed copy and rejects inconsistent state. Stand upright and finish any pending domain transfer before saving. The evaluation uses `user://expedition-004/anchorage.json`, separate from the donor laboratory saves.
+Save with F9 and resume with F10 or Continue. **Checkpoints** lets you choose the manual, automatic or previous committed state after a bad decision. Save publication rejects inconsistent state. Stand upright and finish any pending domain transfer before saving. Manual and automatic evaluation saves live under `user://expedition-004/`, separate from the donor laboratory saves.
 
 ## Qualification boundary
 

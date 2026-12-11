@@ -53,9 +53,10 @@ func run() -> void:
 	check(result.get("ok", false), "Real boarded physical+habitat state saves to disk: " + str(result))
 	if result.get("ok", false):
 		await frames(18)
-		result = app.habitat.load_from(save_path)
+		app.pending_actions.append({"action": "inspect", "target": ""})
+		result = app.load_checkpoint(save_path)
 		check(result.get("ok", false), "Boarded save restores actual bodies: " + str(result))
-		app.presentation.reset_session()
+		check(app.pending_actions.is_empty(), "Loading a checkpoint discards intentions queued in the previous live state")
 		await frames(12)
 		check(app.physical.snapshot_state().active_actor_authorities == 1, "Load retains exactly one astronaut authority")
 		check(app.physical.ship.occupant_id == "player:explorer", "Load restores crew occupancy")
@@ -67,6 +68,12 @@ func run() -> void:
 	await frames(12)
 	check(app.physical.snapshot_state().active_actor_authorities == 1, "New expedition retires old authorities")
 	check(app.habitat.gameplay.knowledge.is_empty(), "New game starts its own finite progression")
+	check(float(app.soundscape.snapshot().targets.thrust) == 0.0, "A secured physical vessel produces no phantom thrust sound")
+	app.physical.toggle_dock()
+	app.physical.inject_input({"translation": Vector3(0.0, 0.0, -0.4), "rotation": Vector3.ZERO})
+	await frames(18)
+	check(app.physical.ship.linear_velocity.length() > 0.01, "Audio comparison exercises actual native thrust")
+	check(float(app.soundscape.snapshot().targets.thrust) > 0.0, "Occupied hull sound observes actual force allocations")
 	finish()
 
 func finish() -> void:

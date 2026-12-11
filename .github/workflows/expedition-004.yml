@@ -57,8 +57,18 @@ jobs:
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify retained foundation and process/provenance helpers
+        run: |
+          python tools/validate_foundation.py
+          python -m unittest discover -s tests/physical -p "test_*.py" -v
+          python tests/visual/source_identity_test.py
+          python tests/visual/fx_trace_analysis_test.py
+          python tests/visual/foundry_validation_test.py
       - name: Run independent original populations on cumulative source
         run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 donors" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/donors --donors
+      - name: Retain original long-duration support and adverse experiments
+        if: ${{ always() && !cancelled() }}
+        run: python tools/physical/extended_qualification.py --stage "${{ runner.temp }}/ES 004 donors" --output artifacts/donors/extended
       - name: Retain all donor evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

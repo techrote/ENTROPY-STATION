@@ -197,7 +197,7 @@ func layout_snapshot() -> Dictionary:
 		"colliders":interior_layout.get("colliders",[]).duplicate(true),"hatches":hatches,
 		"interior_frame_origin_m":[ENTRY_ORIGIN.x,ENTRY_ORIGIN.y,ENTRY_ORIGIN.z],"airlock_interior_m":[2,1.1,0],
 		"airlock_exterior_m":[6,0,-30],"departure_berth_m":[0,0,0],"station_berth_m":[0,0,-27],
-		"art_floor_y_m":-5.5,"physical_floor_y_m":0.0,"art_horizontal_mapping":"sector-centred; continuous metres; camera follows long sectors",
+		"apertures":[_breach_aperture()],"art_floor_y_m":-5.5,"physical_floor_y_m":0.0,"art_horizontal_mapping":"sector-centred; continuous metres; camera follows long sectors",
 		"handhold_rails":"physical ray supports with actor collision exception; not solid cross-corridor walls"}
 
 func sync_hatches(environment: Dictionary) -> Dictionary:
@@ -285,6 +285,25 @@ func toggle_tether() -> Dictionary:
 func message() -> String:
 	return _message
 
+func toggle_grab() -> Dictionary:
+	if not actor is RigidBody2D or bool(actor.grip_state().get("active",false)):
+		return super.toggle_grab()
+	# The laboratory has one demonstration crate. The expedition also has real
+	# finite-content caches; ordinary equipment input must reach their bodies.
+	var nearest: RigidBody2D=interior_layout.cargo
+	var distance: float=actor_position_m().distance_to(Vector3(nearest.position.x/64.0,-nearest.position.y/64.0,0))
+	for candidate: RigidBody2D in source_bodies.values():
+		if candidate.freeze: continue
+		var measured: float=actor_position_m().distance_to(Vector3(candidate.position.x/64.0,-candidate.position.y/64.0,0))
+		if measured<distance: distance=measured; nearest=candidate
+	var accepted: bool=actor.grab_body(nearest)
+	_has_grab=accepted
+	var result: Dictionary={"accepted":accepted,"reason":"object_grabbed" if accepted else "object_out_of_reach",
+		"entity_id":str(nearest.get_meta("entity_id",nearest.name))}
+	_event("grab",result)
+	_message="Physical cargo gripped. G releases it; recover its supplies through field work." if accepted else "Move within arm's reach of a loose container."
+	return result
+
 func presentation_state(fraction: float) -> Dictionary:
 	var state: Dictionary=super.presentation_state(fraction)
 	state["location"]=location_snapshot()
@@ -306,7 +325,9 @@ func presentation_state(fraction: float) -> Dictionary:
 	state["sector_id"]=state.location.sector_id
 	state["sector_origin_m"]=state.location.sector_origin_m
 	state["hatches"]=layout_snapshot().hatches
-	state["placements"]=placed_records.duplicate(true)
+	var completed_placements: Dictionary={}
+	for id: String in placed_bodies: completed_placements[id]=coordinator.snapshot(id)
+	state["placements"]=completed_placements
 	state["layout"]=registered_world
 	return state
 
@@ -656,9 +677,8 @@ func apply_environment_request(request: Dictionary, context: Dictionary = {}) ->
 			var connection: String=str(payload.get("connection_id",""))
 			var door: Dictionary=_doors.get(connection,{})
 			if connection=="anchorage:scar_breach":
-				var room: Dictionary=interior_layout.rooms_by_id[world.roles.scar]
-				var p: Vector3=ANCHORAGE.vec(room.origin_m)+Vector3(float(room.extent_m[0])-0.6,1.4,0)
-				door={"centre_m":_arr(p),"size_m":[0.2,2.8],"a":world.roles.scar,"open":true}
+				var aperture: Dictionary=_breach_aperture()
+				door={"centre_m":aperture.centre_m,"size_m":[0.2,2.8],"a":world.roles.scar,"open":true}
 			if door.is_empty():
 				receipt.reason="no_registered_pressure_aperture"; return receipt
 			for field in ["duration_s","mass_flow_kg_s","pressure_force_bound_n"]:
@@ -763,7 +783,8 @@ func capture_state() -> Dictionary:
 	var tow: Dictionary={}
 	if not _tow_id.is_empty() and mechanics.tows.has(_tow_id):
 		var held: Dictionary=mechanics.tows[_tow_id]
-		tow={"active":true,"ship_anchor_m":_arr(held.ship_anchor),"cargo_anchor_m":_arr(held.cargo_anchor),"length_m":held.length_m}
+		tow={"active":true,"ship_anchor_m":_arr(held.ship_anchor),"cargo_anchor_m":_arr(held.cargo_anchor),"length_m":held.length_m,
+			"work_j":held.work_j,"stiffness_n_m":held.stiffness_n_m,"damping_n_s_m":held.damping_n_s_m,"break_force_n":held.break_force_n}
 	var data: Dictionary={"schema_version":1,"world_id":world.world_id,"tick":Engine.get_physics_frames(),
 		"actor":coordinator.snapshot(PLAYER),"ship":coordinator.snapshot(SHIP_ID),"dock_anchor_id":dock_id,
 		"ledger":ledger.duplicate(true),"inventory_mass_kg":inventory_mass_kg,"base_mass_kg":base_mass_kg,
@@ -777,13 +798,15 @@ func capture_state() -> Dictionary:
 		"physical_sequence":_physics_sequence,"pilot_assist":pilot_assist,"navigation_assist":navigation_assist,"return_guidance":_return_guidance,
 		"save_ready":coordinator._queue.is_empty() and actor.physical_geometry_state().status=="standing_settled",
 		"hardware_acceptance":false}
+	data.tether["local_point_m"]=_arr(actor._tether_local_m)
+	data.grip["local_point_m"]=_arr(actor._grab_local_m)
 	return data if UNITS.json_safe(data) else {}
 
 func validate_state(data: Dictionary, source_world: Dictionary) -> Dictionary:
 	if not UNITS.json_safe(data) or data.get("schema_version")!=1 or data.get("world_id")!=source_world.get("world_id"):
 		return {"ok":false,"reason":"invalid_physical_save_world"}
 	if not bool(data.get("save_ready",false)): return {"ok":false,"reason":"finish_transfer_and_stand_before_save"}
-	for key in ["actor","ship","ledger","physical_transactions","physical_sources","source_bodies","source_contents","source_claims","placed_records","doors","tether","grip","tow","cargo_2d","cargo_3d","capture_ledger"]:
+	for key in ["actor","ship","ledger","location","physical_transactions","physical_sources","source_bodies","source_contents","source_claims","placed_records","doors","tether","grip","tow","cargo_2d","cargo_3d","capture_ledger"]:
 		if not data.get(key) is Dictionary: return {"ok":false,"reason":"missing_physical_save_"+key}
 	for key in ["inventory_mass_kg","base_mass_kg","station_material_kg"]:
 		if not _number(data.get(key)) or float(data[key])<0: return {"ok":false,"reason":"invalid_saved_"+key}
@@ -807,13 +830,26 @@ func validate_state(data: Dictionary, source_world: Dictionary) -> Dictionary:
 	var candidate_ship=SHIP.new()
 	candidate_ship.configure(str(data.ship.state.adapter.get("vessel_id","")),SHIP_ID,int(data.ship.generation))
 	var ship_ok: bool=candidate_ship.validate_physical_record(data.ship) and candidate_ship.import_physical_state(data.ship.state.adapter)
+	var principal_to_hull: Basis=candidate_ship.principal_to_hull
+	var port: Vector3=candidate_ship.model.definition.docking_port_m
+	var saved_crew_mass: float=float(candidate_ship.crew_payload.get("mass_kg",0.0))
 	candidate_ship.free()
 	if not ship_ok: return {"ok":false,"reason":"ship_snapshot_not_representable"}
 	var seated: String=str(data.actor.state.adapter.get("vehicle_id",""))
 	var occupant: String=str(data.ship.state.adapter.get("occupant_id",""))
 	if (not seated.is_empty() and (seated!=SHIP_ID or occupant!=PLAYER or data.actor.physics_domain!="3d")) or (seated.is_empty() and not occupant.is_empty()):
 		return {"ok":false,"reason":"physical_saved_occupancy_mismatch"}
+	if not seated.is_empty() and absf(saved_crew_mass-float(data.actor.mass_kg))>0.00001:
+		return {"ok":false,"reason":"saved_crew_mass_disagrees_with_actor"}
 	if data.dock_anchor_id not in ["","dock:departure","dock:anchorage"]: return {"ok":false,"reason":"unknown_saved_berth"}
+	if not str(data.dock_anchor_id).is_empty():
+		var hull_basis: Basis=Basis(UNITS.quaternion(data.ship.pose_m.quaternion_xyzw))*principal_to_hull.transposed()
+		var anchor: Node=exterior_layout.home_anchor if data.dock_anchor_id=="dock:departure" else exterior_layout.target_anchor
+		var point: Vector3=ANCHORAGE.vec(data.ship.pose_m.position_xyz)+hull_basis*port
+		var target: Vector3=anchor.position+port
+		var point_velocity: Vector3=ANCHORAGE.vec(data.ship.linear_velocity_m_s)+ANCHORAGE.vec(data.ship.angular_velocity_rad_s).cross(hull_basis*port)
+		if point.distance_to(target)>1.25 or point_velocity.length()>1.2 or hull_basis.get_rotation_quaternion().angle_to(Quaternion.IDENTITY)>0.4:
+			return {"ok":false,"reason":"saved_berth_outside_physical_admission"}
 	for id: String in _doors:
 		if not data.doors.get(id) is bool: return {"ok":false,"reason":"missing_saved_hatch"}
 	if data.source_bodies.size()!=source_bodies.size() or data.source_contents.size()!=source_bodies.size(): return {"ok":false,"reason":"saved_source_set_changed"}
@@ -835,11 +871,32 @@ func validate_state(data: Dictionary, source_world: Dictionary) -> Dictionary:
 			return {"ok":false,"reason":"invalid_saved_physical_placement"}
 		if not id.begins_with("construction:") or not interior_layout.rooms_by_id.has(record.state.get("habitat_sector_id","")):
 			return {"ok":false,"reason":"unknown_saved_construction_identity"}
+		var known_slot: bool=false
+		for slot: Dictionary in source_world.construction_slots:
+			if slot.id==record.state.slot_id:
+				known_slot=id=="construction:"+str(slot.id) and slot.sector_id==record.state.habitat_sector_id and record.kind in slot.allowed
+		if not known_slot: return {"ok":false,"reason":"saved_construction_slot_mismatch"}
 	if bool(data.tether.get("active",false)):
-		if _anchor_by_id(str(data.tether.get("anchor_id","")))==null or not _number(data.tether.get("rest_length_m")) or float(data.tether.rest_length_m)<0.8 or float(data.tether.rest_length_m)>30:
+		var anchor: Node=_anchor_by_id(str(data.tether.get("anchor_id","")))
+		if anchor==null or not _number(data.tether.get("rest_length_m")) or float(data.tether.rest_length_m)<0.8 or float(data.tether.rest_length_m)>30:
 			return {"ok":false,"reason":"saved_tether_anchor_invalid"}
+		if (data.actor.physics_domain=="2d" and not anchor is Node2D) or (data.actor.physics_domain=="3d" and not anchor is Node3D) or not seated.is_empty():
+			return {"ok":false,"reason":"saved_tether_owner_domain_mismatch"}
+		if not UNITS.numeric_array(data.tether.get("local_point_m",[0,0,0]),3): return {"ok":false,"reason":"invalid_tether_local_point"}
 	if bool(data.grip.get("active",false)):
-		if _cargo_by_id(str(data.grip.get("entity_id","")))==null: return {"ok":false,"reason":"saved_grip_target_missing"}
+		var id: String=str(data.grip.get("entity_id",""))
+		var held: Dictionary=data.cargo_3d if id=="cargo:survey_core" else (data.cargo_2d if id=="cargo:workshop_crate" else data.source_bodies.get(id,{}))
+		if held.is_empty() or _cargo_by_id(id)==null: return {"ok":false,"reason":"saved_grip_target_missing"}
+		if held.physics_domain!=data.actor.physics_domain or not seated.is_empty(): return {"ok":false,"reason":"saved_grip_owner_domain_mismatch"}
+		if not UNITS.numeric_array(data.grip.get("local_point_m",[0,0,0]),3): return {"ok":false,"reason":"invalid_grip_local_point"}
+		var point: Vector3=ANCHORAGE.vec(held.pose_m.position_xyz)+Basis(UNITS.quaternion(held.pose_m.quaternion_xyzw))*ANCHORAGE.vec(data.grip.get("local_point_m",[0,0,0]))
+		if point.distance_to(ANCHORAGE.vec(data.actor.pose_m.position_xyz))>float(actor.session.profile.grab_reach_m)*2.0 or float(held.mass_kg)>float(actor.session.profile.grab_max_mass_kg):
+			return {"ok":false,"reason":"saved_grip_beyond_active_constraint_bound"}
+	if bool(data.tow.get("active",false)):
+		for key: String in ["length_m","work_j","stiffness_n_m","damping_n_s_m","break_force_n"]:
+			if not _number(data.tow.get(key)) or float(data.tow[key])<0: return {"ok":false,"reason":"invalid_saved_tow_parameter"}
+		if float(data.tow.length_m)<0.5 or not UNITS.numeric_array(data.tow.get("ship_anchor_m"),3) or not UNITS.numeric_array(data.tow.get("cargo_anchor_m"),3):
+			return {"ok":false,"reason":"invalid_saved_tow_geometry"}
 	return {"ok":true,"reason":"physical_save_preflight_passed"}
 
 func restore_state(data: Dictionary, source_world: Dictionary) -> Dictionary:
@@ -867,8 +924,12 @@ func restore_state(data: Dictionary, source_world: Dictionary) -> Dictionary:
 	next_coordinator.register_domain("3d",exterior,Callable(self,"_actor_factory_3d"))
 	var old_actor: Node=actor
 	var old_ship: Node=ship
-	old_actor.set_physics_authority(false)
-	old_ship.set_physics_authority(false)
+	var previous_actor_adapter=coordinator._entities[PLAYER].adapter
+	var previous_ship_adapter=coordinator._entities[SHIP_ID].adapter
+	var previous_command: Dictionary=old_ship.model.command.duplicate(true)
+	var previous_throttles: PackedFloat64Array=old_ship.model.throttles.duplicate()
+	previous_actor_adapter.set_authority(false)
+	previous_ship_adapter.set_authority(false)
 	# Restore staged collision channels before constructing the coordinator adapter.
 	next_actor.collision_layer=2
 	next_actor.collision_mask=13
@@ -880,7 +941,8 @@ func restore_state(data: Dictionary, source_world: Dictionary) -> Dictionary:
 	var accepted_ship: Dictionary=next_coordinator.register_entity(ship_record,next_ship)
 	if not bool(accepted_actor.get("accepted",false)) or not bool(accepted_ship.get("accepted",false)):
 		next_actor.free(); next_ship.free(); next_coordinator.free()
-		old_actor.set_physics_authority(true); old_ship.set_physics_authority(true)
+		previous_actor_adapter.set_authority(true); previous_ship_adapter.set_authority(true)
+		old_ship.model.command=previous_command; old_ship.model.throttles=previous_throttles
 		return {"ok":false,"reason":"saved_owner_admission_failed","actor":accepted_actor,"ship":accepted_ship}
 	var next_mechanics=LINKS.new()
 	add_child(next_mechanics)
@@ -890,7 +952,8 @@ func restore_state(data: Dictionary, source_world: Dictionary) -> Dictionary:
 		var docked: Dictionary=next_mechanics.request_dock(next_ship,anchor,{"ship_port_m":port,"anchor_port_m":port})
 		if not bool(docked.get("accepted",false)):
 			next_actor.free(); next_ship.free(); next_coordinator.free(); next_mechanics.free()
-			old_actor.set_physics_authority(true); old_ship.set_physics_authority(true)
+			previous_actor_adapter.set_authority(true); previous_ship_adapter.set_authority(true)
+			old_ship.model.command=previous_command; old_ship.model.throttles=previous_throttles
 			return {"ok":false,"reason":"saved_dock_rejected","detail":docked}
 	# All replacements admitted; retire old authority and publish one complete set.
 	old_actor.release_tether()
@@ -943,12 +1006,22 @@ func restore_state(data: Dictionary, source_world: Dictionary) -> Dictionary:
 	_habitat_impacts.clear()
 	_tow_id=""
 	if bool(data.tether.get("active",false)):
-		actor.attach_tether(_anchor_by_id(str(data.tether.anchor_id)),Vector3.ZERO,float(data.tether.rest_length_m))
-		actor.session.tether.spool_work_j=float(data.tether.get("spool_work_j",0))
-	if bool(data.grip.get("active",false)): actor.grab_body(_cargo_by_id(str(data.grip.entity_id)))
+		actor.attach_tether(_anchor_by_id(str(data.tether.anchor_id)),ANCHORAGE.vec(data.tether.get("local_point_m",[0,0,0])),float(data.tether.rest_length_m))
+	actor.session.tether.spool_work_j=float(data.tether.get("spool_work_j",0))
+	actor.session.tether.broken=bool(data.tether.get("broken",false))
+	if bool(data.grip.get("active",false)):
+		# Reconstruct an already admitted compliant grip within its active release
+		# bound. New grabs still use the donor's shorter acquisition reach.
+		var held: Node=_cargo_by_id(str(data.grip.entity_id))
+		actor._grabbed=weakref(held)
+		actor._grab_local_m=ANCHORAGE.vec(data.grip.get("local_point_m",[0,0,0]))
+		actor.add_collision_exception_with(held)
 	if bool(data.tow.get("active",false)):
-		var towing: Dictionary=mechanics.attach_tow(ship,exterior_layout.cargo,ANCHORAGE.vec(data.tow.ship_anchor_m),ANCHORAGE.vec(data.tow.cargo_anchor_m),float(data.tow.length_m))
-		if bool(towing.get("accepted",false)): _tow_id=str(towing.tow_id)
+		var towing: Dictionary=mechanics.attach_tow(ship,exterior_layout.cargo,ANCHORAGE.vec(data.tow.ship_anchor_m),ANCHORAGE.vec(data.tow.cargo_anchor_m),float(data.tow.length_m),{
+			"stiffness_n_m":data.tow.stiffness_n_m,"damping_n_s_m":data.tow.damping_n_s_m,"break_force_n":data.tow.break_force_n})
+		if bool(towing.get("accepted",false)):
+			_tow_id=str(towing.tow_id)
+			mechanics.tows[_tow_id].work_j=float(data.tow.work_j)
 	var saved_ledger: Dictionary=data.capture_ledger
 	var anchor_ledger: Dictionary=coordinator._anchors[CAPTURE]
 	anchor_ledger.impulse_received_ns=ANCHORAGE.vec(saved_ledger.get("impulse_received_ns",[0,0,0]))
@@ -986,6 +1059,16 @@ func resource_location(id: String) -> Dictionary:
 	var origin: Vector3=ANCHORAGE.vec(interior_layout.rooms_by_id[room_id].origin_m)
 	return {"entity_id":id,"sector_id":room_id,"position_m":_arr(p-origin),"world_position_m":_arr(p),
 		"claimed":source_claims.has(id),"mass_kg":body.mass,"contents":source_contents.get(id,{}).duplicate(true),"authoritative":true}
+
+func _breach_aperture() -> Dictionary:
+	if not interior_layout.get("rooms_by_id",{}).has(world.get("roles",{}).get("scar","")): return {}
+	var room: Dictionary=interior_layout.rooms_by_id[world.roles.scar]
+	var p: Vector3=ANCHORAGE.vec(room.origin_m)+Vector3(float(room.extent_m[0]),1.4,0)
+	var area: float=0.0
+	for connection: Dictionary in world.graph.connections:
+		if connection.id=="anchorage:scar_breach": area=float(connection.area_m2)
+	return {"id":"anchorage:scar_breach","sector_id":world.roles.scar,"centre_m":_arr(p),"direction_xyz":[1,0,0],
+		"area_m2":area,"gas_only":true,"collision_policy":"sub-capsule hole; character wall collider retained"}
 
 static func _json_keys(value: Variant) -> Variant:
 	# Habitat permits Godot StringName dictionary keys; the shared physical

@@ -216,6 +216,7 @@ func _run() -> void:
 	_test_save_recovery(expedition, owner)
 	_test_pressure_refusal(expedition, owner)
 	_test_confirmed_impacts(expedition, owner)
+	_test_fractional_impact_save()
 	_test_slot_revisions(expedition)
 	var report: Dictionary = {"mission": "ES-EXPEDITION-CONVERGENCE-004", "suite": "habitat_bridge_contract",
 		"checks": checks, "failures": failures, "ok": failures.is_empty(), "evidence_scope": "Headless isolated cross-authority adapter with explicitly supplied owner snapshots/receipts; not a native physical campaign", "godot": Engine.get_version_info().string}
@@ -348,6 +349,21 @@ func _test_slot_revisions(expedition: RefCounted) -> void:
 	_check(expedition.load_from(manual).ok, "explicit load adopts newer compatible slot and refreshes only its lease")
 	var after_load: Dictionary = expedition.save_to(manual)
 	_check(after_load.ok and int(after_load.get("revision", 0)) == 4, "save after explicit load uses adopted slot revision")
+
+func _test_fractional_impact_save() -> void:
+	var expedition = Bridge.new()
+	expedition.start()
+	var owner = OwnerProbe.new()
+	owner.configure(expedition.world)
+	expedition.bind_physical(owner)
+	_ticks(expedition, owner, 60)
+	var event: Dictionary = {"schema_version": 1, "event_type": "physical_impact", "entity_id": "player:explorer",
+		"generation": int(owner.location.generation), "tick": int(owner.location.tick), "sequence": 1,
+		"payload": {"impact_id": "contract:fractional-clock-impact", "source_entity_id": "contract:source", "authority": "3d", "energy_j": 20.0, "expected_damage_generation": 0}}
+	_check(expedition.apply_confirmed_impact(event).ok, "confirmed impact accepted after ten real infrastructure intervals")
+	_check(expedition.gameplay.damage_adapter.last_tick <= int(floor(expedition.gameplay.time_s * 60.0)), "impact timestamp remains within completed donor gameplay clock")
+	var staged: Dictionary = expedition._stage_save(expedition.snapshot())
+	_check(staged.ok, "immediate save after physical injury remains valid across fractional clock rounding: " + str(staged.get("reason", "")))
 
 func _check(condition: bool, label: String) -> void:
 	checks += 1

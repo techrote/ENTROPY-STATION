@@ -17,6 +17,10 @@ var captures: String = ""
 var view: Node = null
 var frame_intervals: Array = []
 var previous_frame_us: int = 0
+var view_rejections: Array = []
+var capture_index: Array = []
+var loaded_view_sha256: String = ""
+var screen_observations: Dictionary = {"sampled_frames": 0, "outside_frames": 0, "consecutive_outside": 0, "max_consecutive_outside": 0, "prolonged_samples": []}
 
 class HabitatDriver extends Node:
 	var bridge: RefCounted
@@ -33,11 +37,26 @@ func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--capture-directory="):
 			captures = arg.trim_prefix("--capture-directory=")
+		elif arg.begins_with("--output="):
+			captures = arg.trim_prefix("--output=")
 	call_deferred("_run")
 
 func _process(_delta: float) -> bool:
 	if view != null and bridge != null and bridge.ready and is_instance_valid(physical):
-		view.submit_state(physical.presentation_state(Engine.get_physics_interpolation_fraction()), bridge.presentation_state())
+		var submitted: Dictionary = view.submit_state(physical.presentation_state(Engine.get_physics_interpolation_fraction()), bridge.presentation_state())
+		if not submitted.get("ok", false) and view_rejections.size() < 32:
+			view_rejections.append({"tick": Engine.get_physics_frames(), "stage": stage, "receipt": submitted.duplicate(true)})
+		elif submitted.get("ok", false) and view.actor.is_visible_in_tree():
+			var projected: Vector2 = view.camera.unproject_position(view.actor.global_position)
+			var inside: bool = root.get_visible_rect().has_point(projected) and not view.camera.is_position_behind(view.actor.global_position)
+			screen_observations.sampled_frames += 1
+			screen_observations.consecutive_outside = 0 if inside else int(screen_observations.consecutive_outside) + 1
+			if not inside:
+				screen_observations.outside_frames += 1
+				screen_observations.max_consecutive_outside = maxi(int(screen_observations.max_consecutive_outside), int(screen_observations.consecutive_outside))
+				if int(screen_observations.consecutive_outside) in [30, 120, 300] and screen_observations.prolonged_samples.size() < 32:
+					screen_observations.prolonged_samples.append({"stage": stage, "tick": Engine.get_physics_frames(),
+						"projected_px": [projected.x, projected.y], "physical_location": physical.location_snapshot(), "view": view.snapshot()})
 		var now: int = Time.get_ticks_usec()
 		if previous_frame_us > 0:
 			frame_intervals.append(float(now - previous_frame_us) / 1000.0)
@@ -50,6 +69,8 @@ func _run() -> void:
 	if not check(bridge.start().ok, "production habitat composes from exact selected donor"):
 		finish(); return
 	physical = Physical.new()
+	findings.loaded_script_sha256 = {"campaign": str(get_script().source_code).sha256_text(),
+		"bridge": str(bridge.get_script().source_code).sha256_text(), "physical": str(physical.get_script().source_code).sha256_text()}
 	if not check(physical.configure(bridge.world, {"inventory_mass_kg": bridge.gameplay.inventory.mass_kg()}).ok, "geometry uses actual generated habitat world"):
 		finish(); return
 	root.add_child(physical)
@@ -65,6 +86,7 @@ func _run() -> void:
 	root.add_child(driver)
 	if not captures.is_empty():
 		view = preload("res://presentation/expedition/expedition_view.gd").new()
+		loaded_view_sha256 = str(view.get_script().source_code).sha256_text()
 		root.add_child(view)
 	await ticks(4)
 	check(physical.ship.occupant_id == "player:explorer", "starts aboard through actual crew payload")
@@ -132,6 +154,7 @@ func _run() -> void:
 		if not await act("refill_coolant", "anchorage:coolant_reservoir"):
 			finish(); return
 	check(not bridge.simulation.snapshot().pipes["anchorage:coolant_return"].damaged, "physical coolant leak sealed with paid sleeve")
+	await capture("04b-restored-coolant-gallery")
 	if not await go("switchroom"):
 		finish(); return
 	progress("restoring service power")
@@ -148,6 +171,7 @@ func _run() -> void:
 	if not await act("observe", "anchorage:service_record") or not await act("decipher", "anchorage:service_record"):
 		finish(); return
 	check(bridge.gameplay.knowledge.has("vault_protocol"), "ancient operating sequence unlocks real vault admission")
+	await capture("04c-archive-palimpsest")
 	if not await go("machine_vault") or not await act("authenticate_security", "") or not await act("salvage", "anchorage:vault_salvage"):
 		finish(); return
 	check(bridge.gameplay.inventory.count("ancient_coupler") == 1, "ancient coupler recovered through single physical mass ledger")
@@ -215,15 +239,29 @@ func fly_3d(target: Vector3, limit: int = 2100) -> bool:
 		await ticks(1)
 	return false
 
-func move_2d(target: Vector3, limit: int = 1800, climb: bool = false) -> bool:
+func move_2d(target: Vector3, limit: int = 1800, climb: bool = false, interaction_id: String = "") -> bool:
 	var stalled_ticks: int = 0
 	for i in range(limit):
 		if driver != null and not driver.failure.is_empty():
 			return false
+		if not interaction_id.is_empty():
+			var source: Dictionary = physical.resource_location(interaction_id)
+			if not source.is_empty():
+				target = vec(source.world_position_m)
 		var p: Vector3 = physical.actor_position_m()
 		var error: Vector3 = target - p
 		var velocity: Vector3 = Vector3(physical.actor.linear_velocity.x / 64.0, -physical.actor.linear_velocity.y / 64.0, 0.0)
 		var floating: bool = physical.actor.gravity_m_s2.length_squared() < 0.01
+		# Interaction goals use actual declared reach, not a fixed side of a
+		# movable cache. A fixed standoff can lie behind a body or closed hatch.
+		# Stop through ordinary input at 75% of gameplay reach; the action itself
+		# independently validates current room, live source pose and full reach.
+		if not interaction_id.is_empty() and error.length() <= Bridge.REACH_M * 0.75:
+			physical.inject_input({"move": Vector3.ZERO, "brake": true})
+			if velocity.length() < 0.55:
+				return true
+			await ticks(1)
+			continue
 		if absf(error.x) < 0.22 and (absf(error.y) < 0.32 or not floating and not climb and target.y < p.y + 0.4) and velocity.length() < 0.55:
 			physical.inject_input({"move": Vector3.ZERO, "brake": true})
 			return true
@@ -329,8 +367,8 @@ func act(action: String, target: String, params: Dictionary = {}) -> bool:
 				point = row
 	if not check(not point.is_empty(), "interaction anchor exists for " + action):
 		return false
-	var target_position: Vector3 = vec(point.world_position_m) - Vector3(1.3, 0.0, 0.0)
-	if not check(await move_2d(target_position), "physical approach to " + action):
+	var target_position: Vector3 = vec(point.world_position_m)
+	if not check(await move_2d(target_position, 1800, false, str(point.id)), "physical approach within declared reach to " + action):
 		return false
 	var receipt: Dictionary = bridge.perform(action, target, params)
 	if not check(receipt.ok, "confirmed operation " + action + ": " + str(receipt)):
@@ -353,6 +391,8 @@ func checkpoint(label: String, reload: bool) -> bool:
 		var restored: Dictionary = bridge.load_from(path)
 		if not check(restored.ok, "actual physical reload " + label + ": " + str(restored)):
 			return false
+		if view != null:
+			view.reset_session()
 		check(physical.actor.entity_id == identity and physical.actor.generation > generation, "reload preserves identity and fences retired generation " + label)
 	return true
 
@@ -363,6 +403,13 @@ func capture(label: String) -> void:
 	await process_frame
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().save_png(captures.path_join(label + ".png")) == OK, "actual rendered capture " + label)
+	capture_index.append({"label": label, "file": label + ".png", "tick": Engine.get_physics_frames(), "stage": stage,
+		"physical_location": physical.location_snapshot(), "canonical_actor": physical.coordinator.snapshot(physical.PLAYER),
+		"view": view.snapshot(), "loaded_view_sha256": loaded_view_sha256, "screen_observations": screen_observations.duplicate(true)})
+	var index_file = FileAccess.open(captures.path_join("campaign-captures.json"), FileAccess.WRITE)
+	if index_file != null:
+		index_file.store_string(JSON.stringify({"schema_version": 1, "scope": "Actual production native route and submitted presentation snapshots", "captures": capture_index, "view_rejections": view_rejections, "hardware_acceptance": false}, "\t"))
+		index_file.close()
 
 func progress(label: String) -> void:
 	stage = label
@@ -376,6 +423,11 @@ func check(value: bool, label: String) -> bool:
 	return value
 
 func finish() -> void:
+	if view != null:
+		check(view_rejections.is_empty(), "every rendered campaign snapshot accepted by production view: " + str(view_rejections))
+		findings.view_rejections = view_rejections.duplicate(true)
+		findings.loaded_view_sha256 = loaded_view_sha256
+		findings.screen_observations = screen_observations.duplicate(true)
 	if driver != null:
 		check(driver.failure.is_empty(), "coupled driver has no rejected crossing or interval: " + str(driver.failure))
 	if physical != null:

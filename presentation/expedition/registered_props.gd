@@ -82,6 +82,43 @@ static func cargo(parent: Node3D, claimed: bool = false) -> void:
 	for side: float in [-1.0, 1.0]:
 		box(parent, Vector3(side * 0.285, 0.07, 0.0), Vector3(0.035, 0.13, 0.17), dark)
 
+static func empty_mount(parent: Node3D, floor_offset_m: float) -> void:
+	var metal := material(Color("#6f7972"), 0.35)
+	var paint := material(Color("#a4966e"), 0.24)
+	for side: float in [-1.0, 1.0]:
+		box(parent, Vector3(side * 0.32, floor_offset_m + 0.045, -0.25), Vector3(0.08, 0.09, 0.66), metal)
+		box(parent, Vector3(side * 0.32, floor_offset_m + 0.10, 0.03), Vector3(0.10, 0.025, 0.10), paint)
+	box(parent, Vector3(0.0, floor_offset_m + 0.04, -0.55), Vector3(0.64, 0.08, 0.08), metal)
+
+static func equipment(parent: Node3D, kind: String) -> void:
+	if kind == "storage":
+		cargo(parent)
+		return
+	var case := material(Color("#68857a"), 0.30)
+	var rim := material(Color("#c1b284"), 0.40)
+	var dark := material(Color("#1c2b2e"), 0.20)
+	box(parent, Vector3.ZERO, Vector3(0.52, 0.52, 0.36), case)
+	for x: float in [-0.23, 0.23]:
+		box(parent, Vector3(x, 0.0, 0.19), Vector3(0.055, 0.54, 0.04), rim)
+	box(parent, Vector3(0.0, 0.06, 0.19), Vector3(0.32, 0.22, 0.03), dark)
+	if kind == "beacon":
+		cylinder(parent, Vector3(0.0, 0.49, -0.08), 0.018, 0.48, rim)
+		box(parent, Vector3(0.0, 0.70, -0.08), Vector3(0.24, 0.035, 0.035), rim)
+	else:
+		# Compact shelter controller/packed enclosure at the accepted 0.55 m
+		# mount. It does not invent a walk-in tent outside its physical footprint.
+		for y: float in [-0.16, -0.08, 0.0]:
+			box(parent, Vector3(0.0, y, 0.215), Vector3(0.29, 0.025, 0.025), rim)
+	var title := Label3D.new()
+	title.text = "SURVEY FOOTHOLD" if kind == "shelter" else "SERVICE RELAY"
+	title.font_size = 22
+	title.pixel_size = 0.005
+	title.position = Vector3(0.0, 0.43 if kind == "shelter" else 0.85, 0.05)
+	title.modulate = Color("#c1d2b9")
+	title.outline_modulate = Color("#081516")
+	title.outline_size = 4
+	parent.add_child(title)
+
 static func deck_trim(parent: Node3D, left: float, right: float, centre_y: float, height: float) -> void:
 	var edge := material(Color("#6f7870"), 0.34)
 	var dark := material(Color("#1e2d30"), 0.18)

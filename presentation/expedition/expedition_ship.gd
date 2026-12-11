@@ -16,6 +16,7 @@ var _throttles: Dictionary = {}
 var _quality: String = "balanced"
 var _effects_enabled: bool = true
 var _accepted_poses: int = 0
+var _energy_available: bool = true
 
 func configure_vessel(id: String) -> Dictionary:
 	var definition: Dictionary = VesselDefinitions.make(id)
@@ -84,6 +85,8 @@ func submit_physical_snapshot(record: Dictionary, tick: int, sequence: int, cut:
 	if not result.ok:
 		return result
 	_accepted_poses += 1
+	_energy_available = float(record.get("energy_j", 0.0)) > 0.0
+	_hull.set_lamp_enabled(_effects_enabled and _energy_available)
 	var current: Dictionary = {}
 	for actuation: Dictionary in record.get("thrusters", {}).get("actuations", []):
 		var actuator: String = str(actuation.get("id", ""))
@@ -110,7 +113,7 @@ func set_effects_enabled(value: bool) -> void:
 	if is_instance_valid(_fx):
 		_fx.set_enabled(value)
 	if is_instance_valid(_hull):
-		_hull.set_lamp_enabled(value)
+		_hull.set_lamp_enabled(value and _energy_available)
 
 func presentation_statistics() -> Dictionary:
 	return {"vessel_id": vessel_id, "pose": get_statistics(), "accepted_poses": _accepted_poses,

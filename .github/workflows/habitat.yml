@@ -77,9 +77,9 @@ jobs:
         with:
           name: ES-Habitat-003-Portable-${{ matrix.target }}-${{ env.HABITAT_SOURCE_SHA }}
           path: habitat-output/artifact-download
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ github.run_id }}
+          # This artifact belongs to this run. Use its scoped artifact service;
+          # the optional cross-run REST path returned 404 immediately after
+          # successful upload on both operating systems in run 48804074283.
       - name: Verify uploaded file digests and the shipped launcher
         run: python tools/habitat/verify_downloaded_evaluator.py --download-dir habitat-output/artifact-download
       - name: Preserve downloaded evaluator verification

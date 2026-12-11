@@ -7,9 +7,11 @@ const PHYSICS_PATH: String = "res://physics/expedition/expedition_physics.gd"
 const HABITAT_PATH: String = "res://gameplay/expedition/expedition_bridge.gd"
 const VIEW_PATH: String = "res://presentation/expedition/expedition_view.gd"
 const CHART = preload("res://scenes/expedition/chart.gd")
+const SOUNDSCAPE = preload("res://scenes/expedition/soundscape.gd")
 var physical = null
 var habitat = null
 var presentation = null
+var soundscape = null
 var session: Node
 var running: bool = false
 var menu: Control
@@ -19,6 +21,7 @@ var help_panel: Control
 var field_panel: Control
 var diagnostics: Control
 var chart_panel: Control
+var checkpoint_panel: Control
 var chart: Control
 var hud: Control
 var title_label: Label
@@ -39,6 +42,8 @@ var quality: String = "balanced"
 var exposure: float = 1.0
 var effects_enabled: bool = true
 var light_enabled: bool = true
+var occlusion_assist: bool = true
+var sound_volume: float = 0.35
 var accessible_assist: bool = true
 var pending_actions: Array[Dictionary] = []
 var last_receipt: Dictionary = {}
@@ -96,6 +101,9 @@ func start_new() -> Dictionary:
 	physical.pilot_assist = accessible_assist
 	presentation = View.new()
 	session.add_child(presentation)
+	soundscape = SOUNDSCAPE.new()
+	session.add_child(soundscape)
+	soundscape.set_volume(sound_volume)
 	if presentation.has_method("configure"):
 		presentation.configure(habitat.world)
 	_apply_quality()
@@ -144,6 +152,7 @@ func _stop_session() -> void:
 	physical = null
 	habitat = null
 	presentation = null
+	soundscape = null
 	pending_actions.clear()
 	_journal_lines.clear()
 	_last_sector = ""
@@ -183,9 +192,13 @@ func _physics_process(delta: float) -> void:
 			if habitat.gameplay.player.entity_id != "player:explorer": failures.append("player_identity")
 			if float(habitat.gameplay.time_s) < 1.5: failures.append("coupled_clock")
 			if presentation == null: failures.append("layered_view_missing")
-			print("ES_EXPEDITION_SMOKE=", JSON.stringify({"checks": 6, "failures": failures,
+			var visual: Dictionary = presentation.snapshot() if presentation != null else {}
+			if not visual.get("ready", false): failures.append("layered_view_not_ready")
+			if int(visual.get("accepted_snapshots", 0)) < 3: failures.append("no_completed_visual_state")
+			if visual.get("environment_id", "") != "es:orbital_approach": failures.append("source_art_not_presented")
+			print("ES_EXPEDITION_SMOKE=", JSON.stringify({"checks": 9, "failures": failures,
 				"source_scene": scene_file_path, "backend_2d": PhysicsServer2D.get_class(), "backend_3d": PhysicsServer3D.get_class(),
-				"physical": identity, "habitat_time_s": habitat.gameplay.time_s,
+				"physical": identity, "presentation": visual, "habitat_time_s": habitat.gameplay.time_s,
 				"user_arguments": Array(OS.get_cmdline_user_args()), "project_root": ProjectSettings.globalize_path("res://"),
 				"headless": DisplayServer.get_name() == "headless", "hardware_acceptance": false}))
 			get_tree().quit(0 if failures.is_empty() else 1)
@@ -194,7 +207,16 @@ func _process(delta: float) -> void:
 	if not running:
 		return
 	if not get_tree().paused:
-		presentation.submit_state(physical.presentation_state(Engine.get_physics_interpolation_fraction()), habitat.presentation_state())
+		var physical_frame: Dictionary = physical.presentation_state(Engine.get_physics_interpolation_fraction())
+		var habitat_frame: Dictionary = habitat.presentation_state()
+		var visual_receipt: Dictionary = presentation.submit_state(physical_frame, habitat_frame)
+		if not bool(visual_receipt.get("ok", false)):
+			_report({"ok": false, "reason": "Presentation paused: " + str(visual_receipt.get("reason", "completed state rejected"))})
+			set_paused(true)
+			if _smoke:
+				print("ES_EXPEDITION_SMOKE=", JSON.stringify({"checks": 9, "failures": [visual_receipt], "source_scene": scene_file_path}))
+				get_tree().quit(1)
+		soundscape.submit_state(physical_frame, habitat_frame)
 	_ui_time += delta
 	if _ui_time >= 0.2:
 		_ui_time = 0.0
@@ -205,7 +227,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	match event.physical_keycode:
 		KEY_ESCAPE:
-			if help_panel.visible: help_panel.hide()
+			if is_instance_valid(checkpoint_panel) and checkpoint_panel.visible: checkpoint_panel.hide()
+			elif help_panel.visible: help_panel.hide()
 			elif field_panel.visible: field_panel.hide()
 			elif diagnostics.visible: diagnostics.hide()
 			elif chart_panel.visible: chart_panel.hide()
@@ -249,6 +272,9 @@ func continue_game() -> Dictionary:
 	var selected: String = SAVE_PATH
 	if FileAccess.file_exists(AUTO_PATH) and (not FileAccess.file_exists(SAVE_PATH) or FileAccess.get_modified_time(AUTO_PATH) > FileAccess.get_modified_time(SAVE_PATH)):
 		selected = AUTO_PATH
+	return load_checkpoint(selected)
+
+func load_checkpoint(selected: String) -> Dictionary:
 	if not FileAccess.file_exists(selected):
 		return _report({"ok": false, "reason": "There is no saved expedition yet."})
 	if not running:
@@ -258,10 +284,34 @@ func continue_game() -> Dictionary:
 	if result.get("ok", false):
 		get_tree().paused = false
 		pause_panel.hide()
+		field_panel.hide()
+		chart_panel.hide()
+		help_panel.hide()
+		diagnostics.hide()
+		if is_instance_valid(checkpoint_panel): checkpoint_panel.hide()
+		pending_actions.clear()
+		_autosave_clock = 0.0
 		presentation.reset_session()
 		result["message"] = "Expedition resumed from its committed physical and habitat state."
 		_action_signature = ""
 	return _report(result)
+
+func _open_checkpoints() -> void:
+	if is_instance_valid(checkpoint_panel):
+		checkpoint_panel.get_parent().remove_child(checkpoint_panel)
+		checkpoint_panel.queue_free()
+	checkpoint_panel = _panel(menu.get_parent(), Vector2(780, 580), "EXPEDITION CHECKPOINTS", "Choose the state you want to resume.")
+	var box: VBoxContainer = checkpoint_panel.get_meta("body")
+	_label(box, "Automatic checkpoints and manual saves are separate. Earlier committed states remain available if a later decision leaves you in danger.", 20)
+	for row in [["Manual save", SAVE_PATH], ["Automatic checkpoint", AUTO_PATH], ["Earlier manual save", SAVE_PATH + ".previous"], ["Earlier automatic checkpoint", AUTO_PATH + ".previous"]]:
+		var path: String = row[1]
+		var exists: bool = FileAccess.file_exists(path)
+		var label: String = row[0]
+		if exists: label += "  ·  " + Time.get_datetime_string_from_unix_time(FileAccess.get_modified_time(path)).replace("T", " ") + " UTC"
+		else: label += "  ·  no committed state"
+		var button: Button = _button(box, label, func(): load_checkpoint(path))
+		button.disabled = not exists
+	_button(box, "Close checkpoint selection", func(): checkpoint_panel.hide())
 
 func _report(result: Dictionary) -> Dictionary:
 	last_receipt = result.duplicate(true)
@@ -292,7 +342,8 @@ func _refresh_hud() -> void:
 	title_label.text = str(status.get("sector_label", "THE SEPULCHRAL ANCHORAGE")).to_upper() if str(location.get("physics_domain", "")) == "2d" else "THE BROKEN MERIDIAN  /  EXTERIOR"
 	objective_label.text = str(status.get("objective", "Approach the maintenance berth."))
 	if not physical.ledger.get("dock", false): objective_label.text = "Approach the berth • slow below capture speed • C to secure the docking clamps"
-	elif str(location.get("physics_domain", "")) == "3d": objective_label.text = "E to disembark • traverse to the marked maintenance airlock • release tether before entry"
+	elif str(location.get("physics_domain", "")) == "3d":
+		objective_label.text = "E to disembark • traverse to the maintenance airlock" if bool(location.get("aboard", false)) else "Enter the maintenance airlock with E when in reach • release tether before entry"
 	vitals_label.text = "O₂  %3.0f%%      ENERGY  %3.0f%%      SUIT  %3.0f%%\nHEALTH  %3.0f      CARRIED  %.1f kg" % [float(suit.get("oxygen_mol", 0)) / 8.0 * 100, float(suit.get("battery_j", 0)) / 1800000.0 * 100, float(suit.get("suit_integrity", 0)) * 100, float(suit.get("health", 0)), float(status.get("inventory_mass_kg", 0))]
 	prompt_label.text = "E  physical interaction     TAB  field equipment     M  chart     F1  controls     ESC  pause"
 	var inventory: Dictionary = status.get("inventory", {})
@@ -378,7 +429,11 @@ func _build_ui() -> void:
 	for label in ["Utility shuttle · forgiving all-round transport", "Salvage tug · heavy work and towing", "Survey cutter · responsive exploration craft", "Cargo platform · substantial carrying mass", "EVA rig · personal propulsion frame"]: ship_selector.add_item(label)
 	box.add_child(ship_selector)
 	_button(box, "Begin expedition", start_new)
-	continue_button = _button(box, "Continue expedition", continue_game)
+	var continue_row := HBoxContainer.new()
+	box.add_child(continue_row)
+	continue_button = _button(continue_row, "Continue expedition", continue_game)
+	continue_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_button(continue_row, "Checkpoints", _open_checkpoints)
 	continue_button.disabled = not FileAccess.file_exists(SAVE_PATH) and not FileAccess.file_exists(AUTO_PATH)
 	_button(box, "Controls and expedition guide", func(): help_panel.show())
 	_button(box, "Graphics and diagnostics", func(): diagnostics.show())
@@ -389,7 +444,7 @@ func _build_ui() -> void:
 	box = pause_panel.get_meta("body")
 	_button(box, "Resume", func(): set_paused(false))
 	_button(box, "Save expedition  ·  F9", save_game)
-	_button(box, "Load committed save  ·  F10", continue_game)
+	_button(box, "Choose a committed checkpoint", _open_checkpoints)
 	_button(box, "Controls", func(): help_panel.show())
 	_button(box, "Graphics and diagnostics", func(): diagnostics.show())
 	_button(box, "Return to title", func(): _stop_session(); pause_panel.hide(); hud.hide(); menu.show(); menu_backdrop.show())
@@ -442,6 +497,7 @@ func _build_ui() -> void:
 	_label(box, "Exposure", 17); box.add_child(slider)
 	_check(box, "Spatial effects", effects_enabled, func(value): effects_enabled = value; _apply_quality())
 	_check(box, "Survey light", light_enabled, func(value): light_enabled = value; _apply_quality())
+	_check(box, "Occluded explorer silhouette", occlusion_assist, func(value): occlusion_assist = value; _apply_quality())
 	_check(box, "Flight stability assistance", accessible_assist, func(value): accessible_assist = value; if physical != null: physical.pilot_assist = value)
 	_check(box, "Show registered physical geometry", false, func(value): if presentation != null: presentation.set_geometry_debug(value))
 	var map_selector := OptionButton.new()
@@ -454,8 +510,13 @@ func _build_ui() -> void:
 		difficulty_selector.select(index)
 		if running: _report(habitat.set_difficulty(["relaxed", "standard", "demanding"][index])))
 	box.add_child(survival_selector)
+	var audio_slider := HSlider.new()
+	audio_slider.min_value = 0.0; audio_slider.max_value = 1.0; audio_slider.step = 0.05; audio_slider.value = sound_volume
+	audio_slider.value_changed.connect(func(value): sound_volume = value; if soundscape != null: soundscape.set_volume(value))
+	_label(box, "Machinery and suit sound  ·  0 mutes", 17)
+	box.add_child(audio_slider)
 	telemetry_label = _label(box, "Start an expedition to view live telemetry.", 15)
-	telemetry_label.custom_minimum_size.y = 300
+	telemetry_label.custom_minimum_size.y = 210
 	_button(box, "Close diagnostics", func(): diagnostics.hide(); _save_preferences())
 	diagnostics.hide()
 	# Ensure the message surface is available before any operation reports.
@@ -474,6 +535,7 @@ func _apply_quality() -> void:
 		presentation.set_exposure(exposure)
 		presentation.set_effects_enabled(effects_enabled)
 		presentation.set_survey_enabled(light_enabled)
+		presentation.set_occlusion_assist(occlusion_assist)
 
 func _load_preferences() -> void:
 	var config := ConfigFile.new()
@@ -483,6 +545,8 @@ func _load_preferences() -> void:
 		exposure = clampf(float(config.get_value("graphics", "exposure", 1.0)), 0.4, 2.0)
 		effects_enabled = bool(config.get_value("graphics", "effects", true))
 		light_enabled = bool(config.get_value("graphics", "survey_light", true))
+		occlusion_assist = bool(config.get_value("graphics", "occlusion_assist", true))
+		sound_volume = clampf(float(config.get_value("audio", "volume", 0.35)), 0.0, 1.0)
 
 func _save_preferences() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://expedition-004"))
@@ -491,6 +555,8 @@ func _save_preferences() -> void:
 	config.set_value("graphics", "exposure", exposure)
 	config.set_value("graphics", "effects", effects_enabled)
 	config.set_value("graphics", "survey_light", light_enabled)
+	config.set_value("graphics", "occlusion_assist", occlusion_assist)
+	config.set_value("audio", "volume", sound_volume)
 	config.save(SETTINGS_PATH)
 
 func _panel(parent: Node, dimensions: Vector2, heading: String, subtitle: String) -> Control:

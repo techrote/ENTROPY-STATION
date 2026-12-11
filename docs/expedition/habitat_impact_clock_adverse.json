@@ -1,0 +1,19 @@
+{
+  "checks": 99,
+  "evidence_scope": "Headless isolated cross-authority adapter with explicitly supplied owner snapshots/receipts; not a native physical campaign",
+  "failures": [
+    "impact timestamp remains within completed donor gameplay clock",
+    "immediate save after physical injury remains valid across fractional clock rounding: Physical impact history extends beyond the saved gameplay clock"
+  ],
+  "godot": "4.7.2-stable (official)",
+  "mission": "ES-EXPEDITION-CONVERGENCE-004",
+  "ok": false,
+  "suite": "habitat_bridge_contract",
+  "command": "godot --headless --path . --script tests/expedition/habitat_bridge_test.gd",
+  "repository_checkpoint": "f04627b5d5d9eeb24a9ae714fee7a3cb64c296a4",
+  "source_sha256": {
+    "gameplay/expedition/expedition_bridge.gd": "f4add6bf7d2e2f65f87afcc9dc7f589ee20ec653782dca00e1b8330628020ca4",
+    "tests/expedition/habitat_bridge_test.gd": "abb7c6c056f7a1dfb193e22c7fad5020563dcac9376dd1745405e65f96c24c11"
+  },
+  "diagnosis": "Bridge rounded the 60 Hz gameplay timestamp while the selected donor persistence contract floors it. Ten 0.1-second intervals can be represented just below one second, making a just-confirmed injury appear future-dated by one tick during immediate save staging."
+}

@@ -8,6 +8,7 @@ var failures: Array = []
 var output: String = "user://expedition_render"
 var start_us: int = 0
 var short_run: bool = false
+var causal_checks: Array = []
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
@@ -77,6 +78,7 @@ func _run() -> void:
 		return
 	await _ticks(30)
 	await _capture("05-airlock-exterior", "Physical EVA reached the registered entrance without scripted position changes")
+	await _check_occluded_silhouette()
 	var transfer: Dictionary = physical.interact()
 	if not transfer.get("accepted", false):
 		failures.append({"stage": "airlock_request", "receipt": transfer})
@@ -92,6 +94,16 @@ func _run() -> void:
 		app.field_panel.hide()
 		app.diagnostics.show()
 		await _capture("08-diagnostics", "Ordinary gameplay quality, physics and frame diagnostics remain accessible")
+		app.diagnostics.hide()
+		var saved: Dictionary = app.save_game()
+		if not saved.get("ok", false):
+			failures.append({"stage": "manual_checkpoint", "receipt": saved})
+		app.set_paused(true)
+		await _capture("09-paused-expedition", "Ordinary pause freezes physical and habitat authorities")
+		app._open_checkpoints()
+		await _capture("10-checkpoint-selection", "Ordinary committed checkpoint chooser and recovery entries")
+		app.checkpoint_panel.hide()
+		app.set_paused(false)
 	_finish()
 
 func _ticks(count: int) -> void:
@@ -144,10 +156,73 @@ func _capture(name_value: String, purpose: String) -> void:
 	print("ES_EXPEDITION_RENDER_CAPTURE ", path)
 	_write_index()
 
+func _check_occluded_silhouette() -> void:
+	# Freeze the actual authority at the physically reached entrance. Only the
+	# optional presentation overlay changes between these rendered controls.
+	app.set_paused(true)
+	app.pause_panel.hide()
+	var before_pose: Vector3 = app.physical.actor_position_m()
+	var before_generation: int = app.physical.actor.generation
+	var before_habitat_time: float = app.habitat.elapsed_s
+	app.presentation.set_occlusion_assist(false)
+	await _settle(2)
+	var disabled: Image = root.get_texture().get_image()
+	disabled.save_png(output.path_join("05a-occlusion-assist-off.png"))
+	app.presentation.set_occlusion_assist(true)
+	await _settle(2)
+	var enabled: Image = root.get_texture().get_image()
+	enabled.save_png(output.path_join("05b-occlusion-assist-on.png"))
+	var view: Node = app.presentation
+	var bounds := Rect2()
+	var first: bool = true
+	for x: float in [-0.65, 0.65]:
+		for y: float in [-1.15, 1.15]:
+			for z: float in [-0.55, 0.55]:
+				var pixel: Vector2 = view.camera.unproject_position(view.actor.global_transform * Vector3(x, y, z))
+				if first:
+					bounds = Rect2(pixel, Vector2.ZERO)
+					first = false
+				else:
+					bounds = bounds.expand(pixel)
+	var changed: int = 0
+	var sampled: int = 0
+	for y in range(maxi(0, int(floor(bounds.position.y))), mini(enabled.get_height(), int(ceil(bounds.end.y)))):
+		for x in range(maxi(0, int(floor(bounds.position.x))), mini(enabled.get_width(), int(ceil(bounds.end.x)))):
+			var a: Color = disabled.get_pixel(x, y)
+			var b: Color = enabled.get_pixel(x, y)
+			if absf(a.r - b.r) + absf(a.g - b.g) + absf(a.b - b.b) > 0.025:
+				changed += 1
+			sampled += 1
+	var unchanged: bool = app.physical.actor_position_m().is_equal_approx(before_pose) and app.physical.actor.generation == before_generation and is_equal_approx(app.habitat.elapsed_s, before_habitat_time)
+	var result: Dictionary = {"kind": "actual_airlock_occlusion_assist", "pixels_changed_in_actor_bounds": changed, "pixels_sampled": sampled,
+		"authority_unchanged": unchanged, "bounds_px": [bounds.position.x, bounds.position.y, bounds.size.x, bounds.size.y],
+		"off": "05a-occlusion-assist-off.png", "on": "05b-occlusion-assist-on.png",
+		"physical_actor": app.physical.coordinator.snapshot(app.physical.PLAYER), "interpretation": "Optional sensor silhouette; original foreground depth remains intact"}
+	causal_checks.append(result)
+	if not unchanged:
+		failures.append({"stage": "occlusion_control", "reason": "physical or habitat state changed during paused presentation comparison"})
+	if changed < 20:
+		failures.append({"stage": "occlusion_control", "reason": "No useful visible silhouette contribution at the actual occluded airlock", "result": result})
+	app.set_paused(false)
+	_write_index()
+
+func _source_hashes() -> Dictionary:
+	var paths: Array[String] = ["res://scenes/expedition/anchorage.gd", "res://physics/expedition/expedition_physics.gd", "res://gameplay/expedition/expedition_bridge.gd",
+		"res://presentation/expedition/expedition_view.gd", "res://presentation/expedition/registration.gd", "res://presentation/expedition/expedition_ship.gd",
+		"res://presentation/expedition/registered_props.gd", "res://tests/expedition/presentation_render.gd"]
+	var result: Dictionary = {}
+	for path: String in paths:
+		var script: Script = load(path)
+		result[path] = script.source_code.sha256_text() if script != null else "unavailable"
+	var shader: Shader = load("res://presentation/expedition/occluded_silhouette.gdshader")
+	result["res://presentation/expedition/occluded_silhouette.gdshader"] = shader.code.sha256_text()
+	return result
+
 func _write_index() -> void:
 	var file := FileAccess.open(output.path_join("rendered-expedition.json"), FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify({"suite": "ES-004-cumulative-rendered-route", "captures": images, "failures": failures,
+			"causal_checks": causal_checks, "loaded_source_sha256": _source_hashes(), "engine_version": Engine.get_version_info(),
 			"renderer": RenderingServer.get_current_rendering_method(), "adapter": RenderingServer.get_video_adapter_name(),
 			"display_server": DisplayServer.get_name(), "elapsed_s": float(Time.get_ticks_usec() - start_us) / 1000000.0,
 			"software_renderer": true, "hardware_performance_accepted": false, "owner_acceptance": false}, "\t"))

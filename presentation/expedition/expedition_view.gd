@@ -17,6 +17,7 @@ const InspectionEnvironment = preload("res://presentation/layered/inspection_env
 const Telemetry = preload("res://presentation/telemetry/frame_telemetry.gd")
 const PoseValidator = preload("res://presentation/layered/snapshot_interpolator.gd")
 const RegisteredProps = preload("res://presentation/expedition/registered_props.gd")
+const OccludedSilhouette = preload("res://presentation/expedition/occluded_silhouette.gdshader")
 const DEBUG_VIEWS := ["lit", "albedo", "normal", "emissive", "depth", "alpha", "roughness", "ao", "material"]
 
 var compositor: Node3D
@@ -75,6 +76,11 @@ var _current_manifest_path: String = ""
 var _pressure_fences: Dictionary = {}
 var _pose_validator = PoseValidator.new()
 var _cargo_claimed: Dictionary = {}
+var _equipment_nodes: Dictionary = {}
+var _suit_lamp_fraction: float = 1.0
+var _registered_breach: String = ""
+var _occlusion_assist: bool = true
+var _occlusion_material: ShaderMaterial
 
 func _ready() -> void:
 	name = "CompletedExpeditionPresentation"
@@ -106,6 +112,10 @@ func _ready() -> void:
 	add_child(actor)
 	_actor_model = ActorModel.new()
 	actor.adopt_live_model(_actor_model)
+	_occlusion_material = ShaderMaterial.new()
+	_occlusion_material.shader = OccludedSilhouette
+	_occlusion_material.set_shader_parameter("assistance_enabled", _occlusion_assist)
+	_attach_occlusion_material(_actor_model)
 	actor.visible = false
 	ship = ShipView.new()
 	ship.name = "CompletedPhysicalVessel"
@@ -157,10 +167,12 @@ func submit_state(physical: Dictionary, habitat: Dictionary) -> Dictionary:
 	if not actor_checked.ok or actor_record.get("physics_domain", "none") == "none":
 		return _reject("Physical explorer record rejected: " + str(actor_checked.get("reason", "An active physical domain is required")))
 	var exterior: bool = actor_record.get("physics_domain", "") == "3d"
+	var canonical_ship: Dictionary = {}
 	if exterior:
-		var ship_checked: Dictionary = _validate_pose(physical.get("ship", {}), tick, sequence)
+		var ship_checked: Dictionary = _canonical_ship(physical.get("ship", {}), tick, sequence)
 		if not ship_checked.ok:
 			return _reject("Physical vessel record rejected: " + str(ship_checked.reason))
+		canonical_ship = ship_checked.record
 	var registration: Dictionary = Registration.resolve(physical, habitat)
 	if not registration.get("ok", false):
 		return _reject(str(registration.get("reason", "Registration rejected")))
@@ -180,13 +192,14 @@ func submit_state(physical: Dictionary, habitat: Dictionary) -> Dictionary:
 				accepted_pose = true
 			else:
 				return _reject("Physical explorer pose rejected: " + str(receipt.get("reason", "Actor pose rejected")))
-		var ship_record: Dictionary = physical.get("ship", {})
+		var ship_record: Dictionary = canonical_ship
 		if bool(_registration.exterior) and not ship_record.is_empty():
 			var mapped_ship: Dictionary = Registration.map_record(ship_record, _physical_frame)
 			var ship_receipt: Dictionary = ship.submit_physical_snapshot(mapped_ship, tick, sequence, changed)
 			if not ship_receipt.get("ok", false):
 				return _reject("Physical vessel pose rejected: " + str(ship_receipt.get("reason", "Ship pose rejected")))
 		_sync_cargo(physical.get("cargo", []), tick, sequence, changed)
+		_sync_equipment(physical.get("placements", {}), tick, sequence, changed)
 		_tether_state = physical.get("tether", {})
 		_last_tick = tick
 		_last_sequence = sequence
@@ -207,6 +220,26 @@ func _validate_pose(record: Dictionary, tick: int, sequence: int) -> Dictionary:
 	_pose_validator.reset()
 	return _pose_validator.submit_snapshot(record, tick, sequence, true)
 
+func _canonical_ship(runtime: Dictionary, tick: int, sequence: int) -> Dictionary:
+	# Selected ship.snapshot() deliberately exposes Vector3/Quaternion runtime
+	# values and a hull-frame orientation, while actor records are JSON-safe.
+	# Adapt these explicit types without changing their values or supplying poses.
+	var record: Dictionary = runtime.duplicate(true)
+	if not record.has("pose_m"):
+		if not runtime.get("position_m") is Vector3 or not runtime.get("orientation") is Quaternion:
+			return {"ok": false, "reason": "Vessel snapshot requires an actual hull position and orientation"}
+		var q: Quaternion = runtime.orientation
+		record["schema_version"] = 1
+		record["pose_m"] = {"position_xyz": Registration.array3(runtime.position_m), "quaternion_xyzw": [q.x, q.y, q.z, q.w]}
+		for key in ["linear_velocity_m_s", "angular_velocity_rad_s"]:
+			if not runtime.get(key) is Vector3:
+				return {"ok": false, "reason": "Vessel snapshot requires SI motion vectors"}
+			record[key] = Registration.array3(runtime[key])
+	var checked: Dictionary = _validate_pose(record, tick, sequence)
+	if not checked.ok:
+		return checked
+	return {"ok": true, "record": record}
+
 func _bind_environment(registration: Dictionary, physical: Dictionary, habitat: Dictionary) -> bool:
 	var started: int = Time.get_ticks_usec()
 	var path: String = str(registration.manifest)
@@ -220,7 +253,7 @@ func _bind_environment(registration: Dictionary, physical: Dictionary, habitat: 
 	var manifest: Dictionary = parsed.duplicate(true)
 	# Preserve source artwork byte-for-byte. Replace ONLY exhibition cue metadata
 	# in this runtime copy, so every active effect has a real integrated producer.
-	manifest["fx_regions"] = _integrated_regions(str(registration.sector_id), registration.frame, habitat)
+	manifest["fx_regions"] = _integrated_regions(str(registration.sector_id), registration.frame, habitat, physical)
 	# Adjacent compartments can share a selected architecture pack. Keep its
 	# textures/materials resident across that physical boundary; only registration
 	# and completed infrastructure bindings change.
@@ -245,6 +278,8 @@ func _bind_environment(registration: Dictionary, physical: Dictionary, habitat: 
 	ship.reset_entity(str(physical.get("ship", {}).get("entity_id", "spacecraft:player")))
 	for presenter: Node3D in _cargo_nodes.values():
 		presenter.reset_entity()
+	for presenter: Node3D in _equipment_nodes.values():
+		presenter.reset_entity()
 	_camera_pan = Vector2.ZERO if bool(registration.exterior) else Vector2(0.0, -0.8)
 	_camera_target = _camera_pan
 	_resize()
@@ -266,8 +301,17 @@ func _bind_environment(registration: Dictionary, physical: Dictionary, habitat: 
 	environment_changed.emit(id)
 	return true
 
-func _integrated_regions(sector_id: String, frame: Transform3D, habitat: Dictionary) -> Array:
+func _integrated_regions(sector_id: String, frame: Transform3D, habitat: Dictionary, physical: Dictionary) -> Array:
 	var machine_position: Vector3 = Vector3(0.0, -4.35, -0.25)
+	var breach_position: Vector3 = Vector3.ZERO
+	var breach_direction: Vector3 = Vector3.RIGHT
+	_registered_breach = ""
+	for aperture: Dictionary in physical.get("layout", {}).get("apertures", []):
+		if str(aperture.get("a", aperture.get("sector_id", ""))) == sector_id and str(aperture.get("b", "vacuum")) == "vacuum":
+			breach_position = frame * Registration.vector3(aperture.get("centre_m", []))
+			breach_direction = frame.basis * Registration.vector3(aperture.get("direction_xyz", [1.0, 0.0, 0.0]))
+			_registered_breach = str(aperture.get("id", ""))
+			break
 	for point: Dictionary in habitat.get("interaction_points", []):
 		if point.get("kind", "") == "service" and str(point.get("sector_id", "")) == sector_id:
 			machine_position = frame * Registration.vector3(point.get("world_position_m", []))
@@ -276,12 +320,15 @@ func _integrated_regions(sector_id: String, frame: Transform3D, habitat: Diction
 		{"id": "habitat_smoke", "kind": "smoke", "position_m": [0.0, -1.5, -1.0], "extent_m": [22.0, 9.0, 2.0], "intensity": 0.0, "colour": [0.42, 0.47, 0.46], "enabled": true, "source_entity_id": sector_id},
 		{"id": "habitat_dust", "kind": "dust", "position_m": [0.0, 0.0, -2.0], "extent_m": [26.0, 12.0, 3.0], "intensity": 0.0, "colour": [0.58, 0.68, 0.70], "enabled": true, "source_entity_id": sector_id},
 		{"id": "machine_live", "kind": "light_pulse", "position_m": Registration.array3(machine_position), "extent_m": [1.0, 1.0, 1.0], "intensity": 0.0, "colour": [0.28, 0.60, 0.59], "enabled": true, "source_entity_id": sector_id},
-		{"id": "breach_flow", "kind": "steam", "position_m": [11.5, -3.0, 0.0], "direction_xyz": [0.8, 0.2, 0.0], "extent_m": [1.0, 1.5, 1.0], "intensity": 0.0, "colour": [0.62, 0.73, 0.78], "enabled": true, "source_entity_id": sector_id},
+		{"id": "breach_flow", "kind": "steam", "position_m": Registration.array3(breach_position), "direction_xyz": Registration.array3(breach_direction), "extent_m": [0.3, 0.3, 0.3], "intensity": 0.0, "colour": [0.62, 0.73, 0.78], "enabled": not _registered_breach.is_empty(), "source_entity_id": _registered_breach if not _registered_breach.is_empty() else sector_id},
 		{"id": "electrical_fault", "kind": "arc", "position_m": Registration.array3(machine_position + Vector3(0.0, 0.5, 0.0)), "extent_m": [1.0, 0.7, 0.5], "intensity": 0.0, "colour": [0.3, 0.72, 1.0], "enabled": true, "source_entity_id": sector_id}
 	]
 
 func _refresh_habitat(habitat: Dictionary, force: bool) -> void:
 	var simulation: Dictionary = habitat.get("simulation", {})
+	var survival: Dictionary = habitat.get("status", habitat.get("gameplay", {})).get("survival", {})
+	_suit_lamp_fraction = clampf(float(survival.get("battery_j", 0.0)) / 90000.0, 0.0, 1.0)
+	_survey_light.light_energy = 3.4 * _suit_lamp_fraction
 	var tick: int = int(simulation.get("tick", habitat.get("tick", -1)))
 	if not force and tick == _last_habitat_tick:
 		return
@@ -299,8 +346,10 @@ func _refresh_habitat(habitat: Dictionary, force: bool) -> void:
 	_smoke_fraction = clampf(float(gas.get("smoke", gas.get("Smoke", 0.0))) / maxf(1.0, total_mol) * 12.0, 0.0, 1.0)
 	var fire_intensity: float = 0.0
 	for fire: Dictionary in simulation.get("fires", {}).values():
-		if str(fire.get("compartment_id", "")) == sector_id and bool(fire.get("enabled", true)):
-			fire_intensity = maxf(fire_intensity, clampf(float(fire.get("fuel_kg", 0.0)) * 0.2, 0.0, 1.0))
+		if str(fire.get("compartment_id", "")) == sector_id and bool(fire.get("ignited", false)):
+			# Stored fuel is not combustion. Only the solver's completed heat
+			# output contributes the stylised thermal/combustion haze display.
+			fire_intensity = maxf(fire_intensity, clampf(float(fire.get("last_heat_w", 0.0)) / 6000.0, 0.0, 1.0))
 	_smoke_fraction = maxf(_smoke_fraction, fire_intensity * 0.45)
 	_habitat_power = 0.0
 	var faults: float = 0.0
@@ -309,11 +358,13 @@ func _refresh_habitat(habitat: Dictionary, force: bool) -> void:
 		if str(machine.get("compartment_id", "")) != sector_id:
 			continue
 		_habitat_power = maxf(_habitat_power, clampf(float(machine.get("power_fraction", 0.0)), 0.0, 1.0))
+		if float(machine.get("generation_w", 0.0)) > 0.0:
+			_habitat_power = maxf(_habitat_power, clampf(float(machine.get("output_w", 0.0)) / float(machine.generation_w), 0.0, 1.0))
 		if str(machine.get("operating_state", "")) in ["tripped", "thermal_trip"]:
 			faults = maxf(faults, 0.5)
 	var flow: float = 0.0
 	for connection: Dictionary in simulation.get("connections", {}).values():
-		if str(connection.get("a", "")) != sector_id or str(connection.get("b", "")) != "vacuum":
+		if str(connection.get("id", "")) != _registered_breach or _registered_breach.is_empty():
 			continue
 		flow = maxf(flow, sqrt(clampf(_pressure_pa / 101325.0, 0.0, 1.0)) * clampf(float(connection.get("open_fraction", 0.0)), 0.0, 1.0))
 	spatial_fx.set_region_intensity("habitat_smoke", _smoke_fraction)
@@ -321,6 +372,7 @@ func _refresh_habitat(habitat: Dictionary, force: bool) -> void:
 	spatial_fx.set_region_intensity("machine_live", _habitat_power * 0.8)
 	spatial_fx.set_region_intensity("breach_flow", flow)
 	spatial_fx.set_region_intensity("electrical_fault", faults)
+	_inspection.set_requested("volumetric_fog_density", minf(0.025, _smoke_fraction * 0.035) * clampf(_pressure_pa / 101325.0, 0.0, 1.0))
 	for index in range(_lights.size()):
 		# A faint inherited baked image remains visible; realtime service lamps
 		# brighten only when this room's actual machinery receives power.
@@ -336,15 +388,30 @@ func _refresh_habitat(habitat: Dictionary, force: bool) -> void:
 		if sector_id not in [str(connection.get("a", "")), str(connection.get("b", ""))]:
 			continue
 		var aperture: Vector3 = Vector3.INF
+		var direction: Vector3 = Vector3.RIGHT
 		for hatch: Dictionary in _last_physical.get("hatches", []):
 			if str(hatch.get("id", "")) == connection_id:
 				aperture = _physical_frame * Registration.vector3(hatch.get("centre_m", []))
+				var sizes: Array = hatch.get("size_m", [0.2, 2.8])
+				direction = Vector3.RIGHT if float(sizes[1]) > float(sizes[0]) else Vector3.UP
+				if direction == Vector3.UP:
+					var y_a: float = 0.0
+					var y_b: float = 0.0
+					for sector: Dictionary in habitat.get("world", {}).get("sectors", []):
+						if sector.id == hatch.get("a", ""):
+							y_a = float(sector.origin_m[1])
+						if sector.id == hatch.get("b", ""):
+							y_b = float(sector.origin_m[1])
+					if y_b < y_a:
+						direction = Vector3.DOWN
+				if str(payload.get("from_compartment_id", "")) != str(hatch.get("a", "")):
+					direction = -direction
 				break
 		# Unregistered aperture locations are never invented for an event.
 		# The scar's separately authored persistent breach indication remains.
 		if not aperture.is_finite():
 			continue
-		var binding: Dictionary = {"position_m": Registration.array3(aperture), "direction_xyz": [1.0, 0.0, 0.0],
+		var binding: Dictionary = {"position_m": Registration.array3(aperture), "direction_xyz": Registration.array3(_physical_frame.basis * direction),
 			"duration_s": 0.25, "environment_id": current_manifest.get("environment_id", "")}
 		var adapted: Dictionary = SiblingAdapter.pressure_flow(envelope, binding)
 		if adapted.get("accepted", false):
@@ -466,6 +533,8 @@ func _sync_interactions(entries: Array) -> void:
 			# Its interaction anchor contributes only a reachable label.
 			if not physical_ids.has(id):
 				RegisteredProps.cargo(root)
+		elif kind == "construction":
+			RegisteredProps.empty_mount(root, Registration.FLOOR_Y - p.y)
 		else:
 			RegisteredProps.terminal(root, Registration.FLOOR_Y - p.y, kind in ["discovery", "knowledge", "inspect"], colour)
 		var marker := Label3D.new()
@@ -545,6 +614,30 @@ func _sync_cargo(records: Variant, tick: int, sequence: int, cut: bool) -> void:
 			_cargo_nodes.erase(id)
 			_cargo_claimed.erase(id)
 
+func _sync_equipment(records: Dictionary, tick: int, sequence: int, cut: bool) -> void:
+	var visible_ids: Dictionary = {}
+	for record: Dictionary in records.values():
+		if bool(_registration.exterior) or str(record.get("physics_domain", "")) != "2d":
+			continue
+		var mapped: Dictionary = Registration.map_record(record, _physical_frame)
+		var p: Vector3 = Registration.position_of(mapped)
+		if absf(p.x) > 20.0 or p.y < -12.0 or p.y > 16.0:
+			continue
+		var id: String = str(record.get("entity_id", ""))
+		visible_ids[id] = true
+		if not _equipment_nodes.has(id):
+			var presenter := HybridActor.new()
+			_cargo_root.add_child(presenter)
+			var model := Node3D.new()
+			RegisteredProps.equipment(model, str(record.get("kind", "equipment")))
+			presenter.adopt_live_model(model)
+			_equipment_nodes[id] = presenter
+		_equipment_nodes[id].submit_snapshot(mapped, tick, sequence, cut)
+	for id: String in _equipment_nodes.keys():
+		if not visible_ids.has(id):
+			_equipment_nodes[id].queue_free()
+			_equipment_nodes.erase(id)
+
 func _process(delta: float) -> void:
 	if not ready_ok:
 		return
@@ -553,7 +646,12 @@ func _process(delta: float) -> void:
 	if bool(_registration.exterior):
 		_camera_target = Vector2(clampf(focus.x * 0.62, -8.5, 10.0), clampf(focus.y * 0.12, -1.0, 1.0))
 	else:
-		_camera_target = Vector2(clampf(focus.x * 0.22, -2.4, 2.4), -0.8 + clampf((focus.y + 4.0) * 0.22, 0.0, 2.5))
+		# Keep the ordinary deck framing quiet, then follow actual ascent AND
+		# descent through the 16 m / 14 m service shafts. A small positive-only
+		# pan cap would lose the physical explorer before a compartment crossing.
+		var vertical_travel: float = focus.y + 4.0
+		var shaft_pan: float = 0.0 if absf(vertical_travel) <= 0.8 else (vertical_travel - signf(vertical_travel) * 0.8) * 0.85
+		_camera_target = Vector2(clampf(focus.x * 0.22, -2.4, 2.4), -0.8 + clampf(shaft_pan, -13.0, 13.0))
 	_camera_pan = _camera_pan.lerp(_camera_target, 1.0 - exp(-4.0 * delta))
 	compositor.set_camera_pan(_camera_pan)
 	_survey_light.position = actor.position + Vector3(0.15, 0.65, 0.65)
@@ -624,6 +722,17 @@ func set_survey_enabled(value: bool) -> void:
 	_survey_enabled = value
 	_refresh_visibility()
 
+func set_occlusion_assist(value: bool) -> void:
+	_occlusion_assist = value
+	if is_instance_valid(_occlusion_material):
+		_occlusion_material.set_shader_parameter("assistance_enabled", value)
+
+func _attach_occlusion_material(node: Node) -> void:
+	if node is MeshInstance3D:
+		node.material_overlay = _occlusion_material
+	for child in node.get_children():
+		_attach_occlusion_material(child)
+
 func set_geometry_debug(value: bool) -> void:
 	_geometry_debug = value
 	if is_instance_valid(_debug_root):
@@ -642,7 +751,7 @@ func _refresh_visibility() -> void:
 	var actor_record: Dictionary = _last_physical.get("actor_record", _last_physical.get("actor", {}))
 	actor.visible = lit and actor_record.get("physics_domain", "none") != "none" and not _completed_actor.is_empty() and str(_last_physical.get("control_mode", "")) != "ship"
 	ship.visible = lit and bool(_registration.get("exterior", false)) and not _last_physical.get("ship", {}).is_empty()
-	_survey_light.visible = actor.visible and _survey_enabled
+	_survey_light.visible = actor.visible and _survey_enabled and _suit_lamp_fraction > 0.0
 	_light_root.visible = lit
 	_geometry_root.visible = lit
 	_interaction_root.visible = lit
@@ -692,6 +801,8 @@ func snapshot() -> Dictionary:
 		"effects": spatial_fx.get_statistics() if is_instance_valid(spatial_fx) else {},
 		"habitat": {"pressure_pa": _pressure_pa, "power_fraction": _habitat_power, "smoke_display_fraction": _smoke_fraction},
 		"registered_colliders": _geometry_records.size(), "physical_cargo": _cargo_nodes.size(),
+		"physical_equipment": _equipment_nodes.size(), "suit_lamp_fraction": _suit_lamp_fraction,
+		"occlusion_assist": _occlusion_assist,
 		"interaction_anchors": _interaction_nodes.size(), "frame_pacing": telemetry.get_summary() if is_instance_valid(telemetry) else {}}
 
 func export_capture(directory: String) -> Dictionary:

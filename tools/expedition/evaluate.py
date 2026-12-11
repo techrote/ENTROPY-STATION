@@ -24,7 +24,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools' / 'physical'))
 from install_dependencies import install, sha256, extract_archive
-from run_lab import run_logged
+from run_lab import run_logged, record_import_metadata
+from stage_integrity import verify_stage
 import audit_licenses
 
 SCENE = 'res://scenes/expedition/anchorage.tscn'
@@ -64,15 +65,24 @@ def stage_project(stage, cache):
     with tarfile.open(fileobj=io.BytesIO(archive)) as stream:
         stream.extractall(stage, filter='data')
     source_files = {p.relative_to(stage).as_posix():sha256(p) for p in stage.rglob('*') if p.is_file()}
+    source_manifest=(json.dumps(source_files,sort_keys=True,separators=(',',':'))+'\n').encode('utf-8')
+    (stage/'physical-source-files.json').write_bytes(source_manifest)
+    source.update(content_sha256=hashlib.sha256(source_manifest).hexdigest(),file_count=len(source_files))
     installed = install(stage, cache_dir=cache)
     dependency = json.loads(Path(installed['receipt']).read_text(encoding='utf-8'))
+    dependency['engine_binary_sha256']=sha256(Path(installed['engine']))
     # Explicit main scene selection; original laboratory launchers select theirs.
     with (stage / 'override.cfg').open('a', encoding='utf-8') as out:
         out.write('\n[application]\nrun/main_scene="' + SCENE + '"\n')
-    receipt = {'source':source, 'source_files':source_files, 'dependencies':dependency,
+    receipt = {'schema_version':2,'source':source, 'source_files':source_files, 'dependencies':dependency,
+        'engine_version':'4.7.2-stable','scene':SCENE,
+        'generated_configuration':{path:sha256(stage/path) for path in ('override.cfg','.godot/extension_list.cfg')},
         'application':SCENE, 'disposition':DISPOSITION,
         'hardware_acceptance':False, 'created_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
     write_json(stage / 'expedition-source.json', receipt)
+    # Existing donor laboratories and F6 captures use this stable provenance
+    # interface. Its source/dependencies describe this cumulative stage exactly.
+    write_json(stage / 'physical-stage.json', receipt)
     return installed['engine'], receipt
 
 def checked(command, log, timeout=300, cwd=None):
@@ -87,7 +97,7 @@ def inspect_smoke(log):
     if len(rows)!=1:
         raise RuntimeError('Expected one cumulative application smoke receipt')
     receipt = rows[0]
-    if receipt.get('failures') or receipt.get('checks',0)<6 or receipt.get('source_scene')!=SCENE:
+    if receipt.get('failures') or receipt.get('checks',0)<9 or receipt.get('source_scene')!=SCENE:
         raise RuntimeError('Actual cumulative application failed: '+str(receipt.get('failures')))
     return receipt
 
@@ -204,6 +214,8 @@ def main():
         imported=checked(base+['--editor','--import'],args.output/'import.log',600)
         report['results'].append(imported)
         if not imported['pass']: raise RuntimeError('Cumulative native import failed')
+        record_import_metadata(args.stage)
+        report['stage_integrity']=verify_stage(args.stage)
         suites=args.suite or [p.relative_to(args.stage).as_posix() for p in sorted((args.stage/'tests/expedition').glob('*.gd')) if 'render' not in p.name]
         if args.donors: suites+=DONOR_SUITES
         for suite in suites:
