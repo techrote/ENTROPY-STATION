@@ -66,3 +66,11 @@ run the shared198/990 collision population, original120 momentum population,
 actual148/1910 support application checks and full3737 collision checks, with
 Windows/Linux builds and portable extraction. Existing failed gates remain
 authoritative until those runs complete.
+
+The [D047 Linux scientific audit](scoped-linux-qualification-005.md) now binds
+this exact donor to a completed four-role wrapper, actual1910 support checks,
+the original native120 positive/negative populations and full3737. Actual1910
+and the strict original120 classification pass; full3737 retains its two D021 cutter failures, with all stored
+physical scenario records unchanged. The separately rejected conservative
+zero-clamp caller is absent from that frozen wrapper. No global acceptance or
+closure of those cutter failures is claimed.

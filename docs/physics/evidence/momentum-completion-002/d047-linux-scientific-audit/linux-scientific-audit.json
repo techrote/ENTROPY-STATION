@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_INDEPENDENT_LINUX_AUDIT_WITH_RETAINED_ADVERSITY",
+  "tool_sha256": "1def395a0b27f408c12d9cfa5ce39862329782eac184e57bc81b2ac639d9a794",
+  "artifact": {
+    "id": 16563596592,
+    "name": "scoped003-state-joints-v2-ubuntu-24.04",
+    "size_in_bytes": 121440925,
+    "url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16563596592",
+    "archive_download_url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16563596592/zip",
+    "expired": false,
+    "created_at": "2026-12-11T19:52:05Z",
+    "expires_at": "2027-01-10T19:51:59Z",
+    "updated_at": "2026-12-11T19:52:05Z",
+    "digest": "sha256:8c6340be127502c8bae883518b70fe3f06966c04cdeec1ce51c95b32e87b2bf2",
+    "workflow_run": {
+      "id": 48858806038,
+      "repository_id": 1491955485,
+      "head_repository_id": 1491955485,
+      "head_branch": "experimental/physical-backend-005-scoped-wrapper-003",
+      "head_sha": "66acdfbf22240e1f3ab88556cea5fd73db5d6397"
+    }
+  },
+  "baseline_artifact": {
+    "id": 16553185692,
+    "name": "cumulative002-state-joints-v2-ubuntu-24.04",
+    "size_in_bytes": 100084512,
+    "url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16553185692",
+    "archive_download_url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16553185692/zip",
+    "expired": false,
+    "created_at": "2026-12-11T17:41:43Z",
+    "expires_at": "2027-01-10T17:41:39Z",
+    "updated_at": "2026-12-11T17:41:43Z",
+    "digest": "sha256:6baff83478065321c43ec1cdc9b7bafe59eded9410fb453a87ecbd371a5db92c",
+    "workflow_run": {
+      "id": 48835327565,
+      "repository_id": 1491955485,
+      "head_repository_id": 1491955485,
+      "head_branch": "experimental/physical-backend-005-cumulative-002",
+      "head_sha": "783194e1d51a4d90044822ea941452f90aaadaa8"
+    }
+  },
+  "physical_source": "acad51dde37f5440f823df06dad2811389b353e2",
+  "actual_checkout": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+  "native_source_files_matched": 1039,
+  "source_archive_sha256": "f2ff4926a3912a974c70dfef5a614800c2ab6f2fe8cc62358f04a04de5101d2b",
+  "four_wrapper_libraries_independently_byte_verified": [
+    {
+      "dimension": "2d",
+      "role": "runtime",
+      "path": "binaries/2d/runtime/libgodot_rapier.so",
+      "sha256": "8cd091b66dedbdfa77137fbe48425d0d9f1476fa9bad6d9109f90b663d3728c8",
+      "bytes": 11618592
+    },
+    {
+      "dimension": "2d",
+      "role": "editor",
+      "path": "binaries/2d/editor/libgodot_rapier.so",
+      "sha256": "3be5e65a57ac8380f29a7ca732c1406788695a8c82b3b2608bbd209f865827b3",
+      "bytes": 11695424
+    },
+    {
+      "dimension": "3d",
+      "role": "runtime",
+      "path": "binaries/3d/runtime/libgodot_rapier.so",
+      "sha256": "051c12c90705d7b2346a32c4576830b9f88266a44d464087aee817ed441c88bd",
+      "bytes": 12955320
+    },
+    {
+      "dimension": "3d",
+      "role": "editor",
+      "path": "binaries/3d/editor/libgodot_rapier.so",
+      "sha256": "bed68b27ba92c14d98964af7f807b397f1298201d56692547f030baecd2d87c1",
+      "bytes": 13032720
+    }
+  ],
+  "native_manifest_sha256": "ac8c2c8ae20fd0c0ccb027ee3c23159ed9134565ea0291821fdc7ffb3990738d",
+  "source_inventory_sha256": "4bf0077a2fbcd52053840adbc84ce3f2626b07f79a402678498d18dab3b81d33",
+  "independent_feature_audit_sha256": "0231ff815bd643ee6d26681cec4842c9fe3768307f0f53188dab947ea51e4060",
+  "resolved_wrapper_and_original_oracle_features_match": true,
+  "application": {
+    "required_checks": 1910,
+    "required_pass": true,
+    "core_checks": 1633,
+    "core_pass": true,
+    "support_populations": [
+      {
+        "suite": "actors_support_momentum",
+        "reciprocal": false,
+        "checks": 6,
+        "failures": 3,
+        "negative_control": true
+      },
+      {
+        "suite": "actors_support_momentum",
+        "reciprocal": true,
+        "checks": 6,
+        "failures": 0,
+        "negative_control": false
+      },
+      {
+        "suite": "actors_support_exchange_experiment",
+        "reciprocal": false,
+        "checks": 148,
+        "failures": 0,
+        "negative_control": false
+      },
+      {
+        "suite": "support_exchange_005",
+        "reciprocal": true,
+        "checks": 102,
+        "failures": 0,
+        "negative_control": false
+      },
+      {
+        "suite": "actors_soak",
+        "reciprocal": true,
+        "checks": 21,
+        "failures": 0,
+        "negative_control": false
+      }
+    ],
+    "original_fixture_hashes": {
+      "tests/physical/actors_support_momentum.gd": "b6c51cbb4c01592967848bcb5557296a3f4a77b272fbe6ae10e69548dc2ed43f",
+      "tests/physical/actors_support_exchange_experiment.gd": "de79aac2358c408e167d7ffc03987e218dbde724cabef2aafc7b1abbd2e7f817",
+      "tests/physical/support_exchange_005.gd": "cb5ba89ba864764ed41be2a07cc211c1fd4fe8ecd073cf69074af41b0985fa8b",
+      "tests/physical/actors_soak.gd": "bba16a13632f7a20f3663090e99c884068e4839013842114563b44b43b831f3f"
+    },
+    "original148_bound": 0.05,
+    "runtime_identity": [
+      {
+        "backend_2d": "PhysicsServer2D",
+        "backend_3d": "PhysicsServer3D",
+        "checks": 5,
+        "configured_2d": "DEFAULT",
+        "configured_3d": "DEFAULT",
+        "editor_hint": true,
+        "engine": {
+          "build": "official",
+          "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+          "hex": 263938,
+          "major": 4,
+          "minor": 7,
+          "patch": 2,
+          "status": "stable",
+          "string": "4.7.2-stable (official)",
+          "timestamp": 0
+        },
+        "expected": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d",
+        "extensions": [
+          "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+        ],
+        "failures": 0,
+        "identity_scope": "editor_registered_extension_classes",
+        "registered_2d": true,
+        "registered_3d": true,
+        "version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d",
+        "version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d"
+      },
+      {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 5,
+        "editor_hint": false,
+        "engine": {
+          "build": "official",
+          "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+          "hex": 263938,
+          "major": 4,
+          "minor": 7,
+          "patch": 2,
+          "status": "stable",
+          "string": "4.7.2-stable (official)",
+          "timestamp": 0
+        },
+        "expected": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d",
+        "extensions": [
+          "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+        ],
+        "failures": 0,
+        "identity_scope": "active_runtime_physics_servers",
+        "registered_2d": true,
+        "registered_3d": true,
+        "version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d",
+        "version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d"
+      }
+    ]
+  },
+  "historical207": {
+    "actual_separate_execution": true,
+    "checks": 207,
+    "failures": 0,
+    "returncode": 0,
+    "raw_log": "application/core/collision-adverse.log",
+    "raw_sha256": "d045b13f255adf42616c249decb3dd40393aa66af6ae7728c30cbbb2f6ca3aaa",
+    "fixture": "tests/physical/engine_collision_adverse.gd",
+    "fixture_sha256": "2f288823a41f5f28fef7ed9f433c05058b269d6973db42ab1a26d86722a340d1",
+    "not_in_core1633_or_required1910_total": true,
+    "full3737_baseline_checks": 223,
+    "historical_case_name_occurrences_in_baseline": 207,
+    "additional_baseline_check_names": [
+      "positive_finite_near_miss_clearance",
+      "known_approach_geometry",
+      "2d_overlap_metric_separated_control",
+      "2d_overlap_metric_coincident_control",
+      "3d_overlap_metric_separated_control",
+      "3d_overlap_metric_coincident_control",
+      "2d_near_miss_3.0_near_miss_no_motion_clamp",
+      "3d_near_miss_3.0_near_miss_no_motion_clamp",
+      "2d_near_miss_30.0_near_miss_no_motion_clamp",
+      "3d_near_miss_30.0_near_miss_no_motion_clamp",
+      "2d_near_miss_60.0_near_miss_no_motion_clamp",
+      "3d_near_miss_60.0_near_miss_no_motion_clamp",
+      "2d_near_miss_180.0_near_miss_no_motion_clamp",
+      "3d_near_miss_180.0_near_miss_no_motion_clamp",
+      "2d_near_miss_300.0_near_miss_no_motion_clamp",
+      "3d_near_miss_300.0_near_miss_no_motion_clamp"
+    ],
+    "common_measured_records_all_equal": false,
+    "counting_scope": "Separately executed historical207; overlaps the223-check baseline profile within3737. Do not add it again to3737 or substitute native191."
+  },
+  "native120": {
+    "checks": 120,
+    "positive_checks": 114,
+    "positive_passed": 114,
+    "unexpected_failures": [],
+    "gyro_negative_passed": 4,
+    "gyro_expected_failed": 2,
+    "strict_gate_pass": true,
+    "probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+    "probe_tag": "ES_NATIVE_MOMENTUM",
+    "case_count": 20,
+    "sample_count": 2640,
+    "raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+    "reviewed_build_probe_driver_sha256": "f99cc10593466325e75979903549398b1373baf3d367324ab7515bd538ef433e",
+    "driver_checks_executable_hash_before_execution": true,
+    "raw_byte_identical_to_D021": true,
+    "executable_attested_sha256": "3fe5f171ee9e7bc06addfd9ac75bd63108b30f22622c92ea373cfaf0fc20c2b1",
+    "executable_bytes_retained_in_artifact": false,
+    "binary_scope": "Original source/build/pre-execution hash and complete raw output attest execution; standalone executable bytes are not archived and were not independently rehashed. Four wrapper libraries are independently byte-verified."
+  },
+  "full3737": {
+    "checks": 3737,
+    "failures": 2,
+    "failed_checks": [
+      {
+        "profile": "cutter-broadside-60",
+        "case": "3d_head_on_28.0_angular_momentum",
+        "expected": null,
+        "measured": 0.00124637316912413,
+        "pass": false
+      },
+      {
+        "profile": "cutter-broadside-120",
+        "case": "3d_head_on_28.0_angular_momentum",
+        "expected": null,
+        "measured": 0.00147118780296296,
+        "pass": false
+      }
+    ],
+    "baseline_failed_checks": [
+      {
+        "profile": "cutter-broadside-60",
+        "case": "3d_head_on_28.0_angular_momentum",
+        "expected": null,
+        "measured": 0.00124637316912413,
+        "pass": false
+      },
+      {
+        "profile": "cutter-broadside-120",
+        "case": "3d_head_on_28.0_angular_momentum",
+        "expected": null,
+        "measured": 0.00147118780296296,
+        "pass": false
+      }
+    ],
+    "incoming_failures": 0,
+    "new_failed_checks": [],
+    "closed_checks": [],
+    "all_failed_check_records_exactly_equal_D021": true,
+    "physical_scenarios": 362,
+    "physical_records_exactly_equal_D021": 362,
+    "changed_physical_records": [],
+    "scope": "Original failures and their measured values remain adverse; no threshold or oracle substitution"
+  },
+  "additional_native_cohorts": "Separate collision-specialist identity/population audit; not claimed here",
+  "native_rebuilt": false,
+  "additional_executable_bytes_independently_matched_to_peer_review": [
+    {
+      "artifact_path": "advanced/operational/entropy-operational005-native",
+      "sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+      "bytes": 6092304
+    },
+    {
+      "artifact_path": "advanced/geometry/collision191",
+      "sha256": "cdad81877c120f85e10e99a414ab8313fd8acd8ef0ffd50bcada32efd96f4f1c",
+      "bytes": 6025136
+    },
+    {
+      "artifact_path": "advanced/geometry/index42",
+      "sha256": "8f21771b76ddf0a27d48e497286906bbfb0fd1d4d5bc827198e602350b1684d8",
+      "bytes": 701216
+    },
+    {
+      "artifact_path": "advanced/geometry/capsule298",
+      "sha256": "8266307ba1ea6c84f80ee603eb80fa84fffe9036ef2699ed68e24f5689c8c3dc",
+      "bytes": 771192
+    }
+  ],
+  "collision_peer_review_commit": "d198cfc6c6f5b913d0349b71e1bf303005cd1e26",
+  "global_physical_acceptance": false,
+  "owner_acceptance": false,
+  "merge_authorized": false
+}

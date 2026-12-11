@@ -15,6 +15,12 @@ adverse boundaries. Its underlying application evidence is published at
 `cb11ad3d857514d65e66015d503f0b9483b49ea1`. These are the scoped stock-CCD controls,
 not the later cumulative candidate.
 
+The later [D047 Linux audit](scoped-linux-qualification-005.md) authenticates
+the frozen capsule-scoped composition and actual1910 application result. Its
+original120 positives and controls are preserved, while full3737 retains the
+two D021 cutter failures. That later evidence does not turn the scoped support
+correction into global physical acceptance.
+
 ## Correction
 
 The recovered support fixture applies equal and opposite support exchanges at

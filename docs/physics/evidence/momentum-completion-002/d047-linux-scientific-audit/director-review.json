@@ -1,0 +1,133 @@
+{
+  "status": "COMPLETE_INDEPENDENT_LINUX_AUDIT_WITH_RETAINED_ADVERSITY",
+  "physical_source": "acad51dde37f5440f823df06dad2811389b353e2",
+  "actual_checkout": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+  "native_source_files_matched": 1039,
+  "source_archive_sha256": "f2ff4926a3912a974c70dfef5a614800c2ab6f2fe8cc62358f04a04de5101d2b",
+  "native_manifest_sha256": "ac8c2c8ae20fd0c0ccb027ee3c23159ed9134565ea0291821fdc7ffb3990738d",
+  "source_inventory_sha256": "4bf0077a2fbcd52053840adbc84ce3f2626b07f79a402678498d18dab3b81d33",
+  "resolved_wrapper_and_original_oracle_features_match": true,
+  "global_physical_acceptance": false,
+  "artifact_id": 16563596592,
+  "artifact_sha256": "sha256:8c6340be127502c8bae883518b70fe3f06966c04cdeec1ce51c95b32e87b2bf2",
+  "application_required_checks": 1910,
+  "application_required_pass": true,
+  "support_populations": [
+    {
+      "suite": "actors_support_momentum",
+      "reciprocal": false,
+      "checks": 6,
+      "failures": 3,
+      "negative_control": true
+    },
+    {
+      "suite": "actors_support_momentum",
+      "reciprocal": true,
+      "checks": 6,
+      "failures": 0,
+      "negative_control": false
+    },
+    {
+      "suite": "actors_support_exchange_experiment",
+      "reciprocal": false,
+      "checks": 148,
+      "failures": 0,
+      "negative_control": false
+    },
+    {
+      "suite": "support_exchange_005",
+      "reciprocal": true,
+      "checks": 102,
+      "failures": 0,
+      "negative_control": false
+    },
+    {
+      "suite": "actors_soak",
+      "reciprocal": true,
+      "checks": 21,
+      "failures": 0,
+      "negative_control": false
+    }
+  ],
+  "native120": {
+    "positive_checks": 114,
+    "positive_passed": 114,
+    "gyro_negative_passed": 4,
+    "gyro_expected_failed": 2,
+    "strict_gate_pass": true,
+    "probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+    "case_count": 20,
+    "sample_count": 2640,
+    "raw_byte_identical_to_D021": true,
+    "executable_attested_sha256": "3fe5f171ee9e7bc06addfd9ac75bd63108b30f22622c92ea373cfaf0fc20c2b1",
+    "executable_bytes_retained_in_artifact": false,
+    "binary_scope": "Original source/build/pre-execution hash and complete raw output attest execution; standalone executable bytes are not archived and were not independently rehashed. Four wrapper libraries are independently byte-verified."
+  },
+  "full3737": {
+    "checks": 3737,
+    "failures": 2,
+    "failed_checks": [
+      {
+        "profile": "cutter-broadside-60",
+        "case": "3d_head_on_28.0_angular_momentum",
+        "expected": null,
+        "measured": 0.00124637316912413,
+        "pass": false
+      },
+      {
+        "profile": "cutter-broadside-120",
+        "case": "3d_head_on_28.0_angular_momentum",
+        "expected": null,
+        "measured": 0.00147118780296296,
+        "pass": false
+      }
+    ],
+    "incoming_failures": 0,
+    "new_failed_checks": [],
+    "closed_checks": [],
+    "all_failed_check_records_exactly_equal_D021": true,
+    "physical_scenarios": 362,
+    "physical_records_exactly_equal_D021": 362
+  },
+  "historical207": {
+    "actual_separate_execution": true,
+    "checks": 207,
+    "failures": 0,
+    "returncode": 0,
+    "raw_log": "application/core/collision-adverse.log",
+    "fixture_sha256": "2f288823a41f5f28fef7ed9f433c05058b269d6973db42ab1a26d86722a340d1",
+    "not_in_core1633_or_required1910_total": true,
+    "full3737_baseline_checks": 223,
+    "historical_case_name_occurrences_in_baseline": 207,
+    "common_measured_records_all_equal": false,
+    "counting_scope": "Separately executed historical207; overlaps the223-check baseline profile within3737. Do not add it again to3737 or substitute native191."
+  },
+  "additional_distinct_executable_bytes_verified": 4,
+  "collision_peer_review_commit": "d198cfc6c6f5b913d0349b71e1bf303005cd1e26",
+  "library_hashes": [
+    {
+      "dimension": "2d",
+      "role": "runtime",
+      "sha256": "8cd091b66dedbdfa77137fbe48425d0d9f1476fa9bad6d9109f90b663d3728c8",
+      "bytes": 11618592
+    },
+    {
+      "dimension": "2d",
+      "role": "editor",
+      "sha256": "3be5e65a57ac8380f29a7ca732c1406788695a8c82b3b2608bbd209f865827b3",
+      "bytes": 11695424
+    },
+    {
+      "dimension": "3d",
+      "role": "runtime",
+      "sha256": "051c12c90705d7b2346a32c4576830b9f88266a44d464087aee817ed441c88bd",
+      "bytes": 12955320
+    },
+    {
+      "dimension": "3d",
+      "role": "editor",
+      "sha256": "bed68b27ba92c14d98964af7f807b397f1298201d56692547f030baecd2d87c1",
+      "bytes": 13032720
+    }
+  ]
+}
