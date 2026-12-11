@@ -257,8 +257,52 @@ func runtime_tests() -> void:
     links.queue_free()
     await process_frame
 
+func port_velocity_tests() -> void:
+    var links = LINKS.new()
+    root.add_child(links)
+    var ship3: RigidBody3D = make_test_body(Vector3(0, 0, 200))
+    var anchor3: RigidBody3D = make_test_body(Vector3(4, 0, 200))
+    ship3.linear_velocity = Vector3.ZERO
+    anchor3.linear_velocity = Vector3.ZERO
+    ship3.angular_velocity = Vector3(0, 1, 0)
+    anchor3.angular_velocity = Vector3(0, 0.5, 0)
+    var options3: Dictionary = {"ship_port_m": Vector3(0, 0, 2), "anchor_port_m": Vector3(0, 0, -1)}
+    var guide3: Dictionary = links.guidance(ship3, anchor3, options3)
+    # Port speeds are +2X and -0.5X; delta is (4,0,-3), giving closing speed2.
+    check(close(float(guide3.relative_speed_m_s), 2.5, 0.00001), "guidance_uses_rotating_3d_port_speeds")
+    check(close(float(guide3.closing_speed_m_s), 2.0, 0.00001), "guidance_closing_speed_uses_port_geometry")
+    check(close(float(guide3.distance_m), 5.0, 0.00001), "guidance_distance_uses_authored_ports")
+    metrics["rotating_3d_port_relative_speed_m_s"] = guide3.relative_speed_m_s
+    ship3.queue_free()
+    anchor3.queue_free()
+    var ship2 := RigidBody2D.new()
+    var anchor2 := RigidBody2D.new()
+    for body in [ship2, anchor2]:
+        body.gravity_scale = 0.0
+        body.collision_layer = 0
+        body.collision_mask = 0
+        body.center_of_mass_mode = RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM
+        root.add_child(body)
+    ship2.global_position = Vector2(0, -12800)
+    anchor2.global_position = Vector2(256, -12800)
+    ship2.center_of_mass = Vector2(64, 0)
+    anchor2.center_of_mass = Vector2(0, 64)
+    ship2.angular_velocity = -1.0
+    anchor2.angular_velocity = -0.5
+    var options2: Dictionary = {"ship_port_m": Vector3(2, 0, 0), "anchor_port_m": Vector3.ZERO}
+    var guide2: Dictionary = links.guidance(ship2, anchor2, options2)
+    # Canonical port speeds (0,1) and(-.5,0), measured from custom COMs.
+    check(close(float(guide2.relative_speed_m_s), sqrt(1.25), 0.00001), "guidance_2d_port_velocity_uses_custom_com")
+    check(close(float(guide2.closing_speed_m_s), 0.5, 0.00001), "guidance_2d_canvas_angular_sign_and_units")
+    metrics["rotating_2d_port_relative_speed_m_s"] = guide2.relative_speed_m_s
+    ship2.queue_free()
+    anchor2.queue_free()
+    links.queue_free()
+    await process_frame
+
 func _run() -> void:
     pure_tests()
+    await port_velocity_tests()
     await runtime_tests()
     var result: Dictionary = {"suite": "spacecraft", "checks": checks, "failures": failures,
         "backend_2d": PhysicsServer2D.get_class(), "backend_3d": PhysicsServer3D.get_class(),

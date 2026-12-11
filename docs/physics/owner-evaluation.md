@@ -71,6 +71,33 @@ Controller input includes left-stick translation, right-stick pitch/yaw,
 LT/RT roll, A/LB vertical movement, X interaction, B docking, Y boots, RB braking,
 and D-pad equipment/assistance. Physical controller ergonomics remain unverified.
 
+
+## Capture sustained gameplay on the owner machine
+
+Press F6 or **Capture 60 s** while playing. Continue the manoeuvre normally for
+one minute; press F6 again to save earlier. **Open captures** opens the report
+folder. The HUD also displays live FPS. This is an explicit gameplay recording;
+it does not automatically time cold startup.
+
+The JSON records the exact product source, renderer and adapter, viewport size,
+vessel and assistance state, start/end route context, actual fixed ticks,
+wall-clock frame intervals, p50/p95/p99/maximum frame times, average sampled FPS,
+engine timing monitors and peak active-body/contact counts. Raw frame intervals
+and parent control callback costs are included for later analysis.
+
+Engine monitors are sampled once per presentation callback. The separate parent
+control cost covers the laboratory's command/coordinator callback; it excludes
+the actor, vessel and native solver callbacks. Frame intervals are wall-clock
+measurements, not GPU timer-query timings. Every report keeps
+`owner_hardware_acceptance=false` for an explicit owner decision and distinguishes
+scripted, headless and normal interactive captures. Saving the file happens after
+the capture window.
+
+For comparable runs, keep the same vessel, assistance, renderer, resolution and
+route segment. The profile records its actual context; a vessel switch or domain
+transition remains visible in the start/end state instead of being silently
+treated as a matched benchmark.
+
 ## Evidence and remaining boundaries
 
 The cumulative headless test moves the player and vessel using real controls and

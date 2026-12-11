@@ -10,6 +10,7 @@ const LINKS = preload("res://gameplay/spacecraft/mechanical_links.gd")
 const GEOMETRY = preload("res://scenes/laboratories/physical/lab_geometry.gd")
 const INPUT = preload("res://scenes/laboratories/physical/input_bridge.gd")
 const POSE_HISTORY = preload("res://core/physics_domains/pose_history.gd")
+const PERFORMANCE_CAPTURE = preload("res://scenes/laboratories/physical/performance_capture.gd")
 const PLAYER: String = "astronaut:salvager"
 const SHIP_ID: String = "spacecraft:player"
 const INTERIOR: String = "physical:interior"
@@ -21,6 +22,10 @@ var coordinator = COORDINATOR.new()
 var mechanics = LINKS.new()
 var input_bridge = INPUT.new()
 var pose_history = POSE_HISTORY.new()
+var performance_capture = PERFORMANCE_CAPTURE.new()
+var last_performance_capture: Dictionary = {}
+var last_performance_file: Dictionary = {}
+var _capture_button: Button
 var actor: Node
 var ship: RigidBody3D
 var interior: Node2D
@@ -183,9 +188,15 @@ func _spawn_vessel(vessel_id: String) -> void:
     pilot_assist = bool(ship.model.definition.default_assist)
     _camera_reset = true
 
+func docking_options() -> Dictionary:
+    # Service fixtures keep a shared hull-origin berth; the real constraint
+    # joins the vessel-specific bow point to the corresponding berth socket.
+    var port: Vector3 = ship.model.definition.docking_port_m
+    return {"ship_port_m": port, "anchor_port_m": port}
+
 func _secure_home_berth() -> void:
     if is_instance_valid(ship) and not ship.docked:
-        _event("home_berth",mechanics.request_dock(ship,exterior_layout.home_anchor))
+        _event("home_berth",mechanics.request_dock(ship,exterior_layout.home_anchor,docking_options()))
 
 func select_vessel(index: int) -> bool:
     if _pending_board:
@@ -237,6 +248,7 @@ func _physics_process(delta: float) -> void:
             _message = "Approach guidance " + ("engaged; pilot inputs override." if navigation_assist else "off.")
         if Input.is_action_just_pressed("es_gravity"): cycle_gravity()
         if Input.is_action_just_pressed("es_help"): _help.visible = not _help.visible
+        if Input.is_action_just_pressed("es_capture"): toggle_performance_capture()
         if Input.is_action_just_pressed("es_reset"):
             get_tree().reload_current_scene()
             return
@@ -267,7 +279,10 @@ func _physics_process(delta: float) -> void:
         if navigation_assist and Vector3(command.get("translation",Vector3.ZERO)).length() < 0.1 and Vector3(command.get("rotation",Vector3.ZERO)).length() < 0.1:
             _approach_command(command)
         var admitted: Dictionary = coordinator.accept_command(command)
-        if bool(admitted.get("accepted",false)): ship.submit_command(command)
+        if bool(admitted.get("accepted",false)):
+            ship.submit_command(command)
+            if not _tow_id.is_empty() and float(command.get("reel",0.0)) > 0.0:
+                mechanics.reel_tow(_tow_id,-minf(1.0,float(command.reel))*0.8*delta)
         if actor is Node3D:
             actor.global_transform = ship.hull_transform()
             actor.linear_velocity = ship.velocity_at_hull_point(Vector3.ZERO)
@@ -279,7 +294,9 @@ func _physics_process(delta: float) -> void:
         if actor is RigidBody3D and navigation_assist: navigation_assist = false
     _witness_progress()
     _publish_presentation(tick)
-    control_samples_us.append(float(Time.get_ticks_usec() - began))
+    var callback_us: float = float(Time.get_ticks_usec() - began)
+    control_samples_us.append(callback_us)
+    performance_capture.observe_control_callback(callback_us)
     if control_samples_us.size() > 3600: control_samples_us.pop_front()
 
 func inject_input(command: Dictionary) -> void:
@@ -288,7 +305,7 @@ func inject_input(command: Dictionary) -> void:
 
 func _approach_command(command: Dictionary) -> void:
     var anchor: StaticBody3D = exterior_layout.home_anchor if bool(ledger.recover) else exterior_layout.target_anchor
-    var guide: Dictionary = mechanics.guidance(ship,anchor)
+    var guide: Dictionary = mechanics.guidance(ship,anchor,docking_options())
     var local: Vector3 = ship.hull_basis().transposed() * Vector3(guide.suggested_velocity_m_s)
     command["translation"] = (local / maxf(float(ship.model.definition.speed_m_s),0.1)).limit_length(1.0)
     command["assist"] = true
@@ -296,7 +313,7 @@ func _approach_command(command: Dictionary) -> void:
         command["translation"] = Vector3.ZERO
         command["brake"] = true
         if float(guide.alignment_rad) < 0.35 and not ship.docked:
-            var result: Dictionary = mechanics.request_dock(ship,anchor)
+            var result: Dictionary = mechanics.request_dock(ship,anchor,docking_options())
             if bool(result.get("accepted",false)):
                 if anchor == exterior_layout.target_anchor: ledger["dock"] = true
                 _event("guided_dock",result)
@@ -390,7 +407,7 @@ func toggle_dock() -> Dictionary:
         _message = "Dock released. Flight authority active."
     else:
         var near_home: bool = ship.global_position.distance_to(exterior_layout.home_anchor.global_position) < ship.global_position.distance_to(exterior_layout.target_anchor.global_position)
-        result = mechanics.request_dock(ship,exterior_layout.home_anchor if near_home else exterior_layout.target_anchor)
+        result = mechanics.request_dock(ship,exterior_layout.home_anchor if near_home else exterior_layout.target_anchor,docking_options())
         if bool(result.get("accepted",false)) and not near_home: ledger["dock"] = true
         _message = "Dock captured." if bool(result.get("accepted",false)) else "Approach slowly and align with the berth."
     _event("dock",result)
@@ -403,8 +420,9 @@ func toggle_tether() -> Dictionary:
             _tow_id = ""
             return released
         var cargo: RigidBody3D = exterior_layout.cargo
-        if cargo.global_position.distance_to(ship.global_position) > 10.0: return {"accepted":false,"reason":"cargo_out_of_tow_reach"}
-        var result: Dictionary = mechanics.attach_tow(ship,cargo,Vector3(0,0,1.6),Vector3.ZERO,6.0)
+        var tow_point: Vector3 = ship.model.definition.tow_point_m
+        if cargo.global_position.distance_to(ship.hull_point_to_world(tow_point)) > 10.0: return {"accepted":false,"reason":"cargo_out_of_tow_reach"}
+        var result: Dictionary = mechanics.attach_tow(ship,cargo,tow_point,Vector3.ZERO,6.0)
         if bool(result.get("accepted",false)): _tow_id = str(result.tow_id)
         _event("tow",result)
         return result
@@ -460,6 +478,8 @@ func _witness_progress() -> void:
         ledger["recover"] = true
 
 func _process(delta: float) -> void:
+    if performance_capture.observe_frame():
+        _finish_performance_capture("duration_or_capacity")
     frame_samples_ms.append(delta*1000.0)
     if frame_samples_ms.size() > 3600: frame_samples_ms.pop_front()
     if not is_instance_valid(actor): return
@@ -505,9 +525,12 @@ func _draw_cable() -> void:
         b = rope.anchor_m
         length_m = float(rope.rest_length_m)
     elif not _tow_id.is_empty() and mechanics.tows.has(_tow_id):
-        a = ship.hull_point_to_world(Vector3(0,0,1.6))
-        b = exterior_layout.cargo.global_position
-        length_m = float(mechanics.tows[_tow_id].length_m)
+        var tow: Dictionary = mechanics.tows[_tow_id]
+        var cargo: Node3D = tow.cargo.get_ref()
+        if not is_instance_valid(cargo): return
+        a = ship.hull_point_to_world(tow.ship_anchor)
+        b = cargo.to_global(tow.cargo_anchor)
+        length_m = float(tow.length_m)
     else: return
     var slack: float = maxf(0,length_m-a.distance_to(b))
     mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP,_rope_material)
@@ -600,6 +623,16 @@ func _build_hud() -> void:
     help_button.text="Controls [F1]"
     help_button.pressed.connect(func(): _help.visible=not _help.visible)
     column.add_child(help_button)
+    _capture_button=Button.new()
+    _capture_button.text="Capture 60 s [F6]"
+    _capture_button.pressed.connect(toggle_performance_capture)
+    column.add_child(_capture_button)
+    var captures_button:=Button.new()
+    captures_button.text="Open captures"
+    captures_button.pressed.connect(func():
+        DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://physical-captures"))
+        OS.shell_open(ProjectSettings.globalize_path("user://physical-captures")))
+    column.add_child(captures_button)
     var right := _panel()
     right.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
     right.position=Vector2(-300,20)
@@ -621,7 +654,7 @@ func _build_hud() -> void:
     _help.position=Vector2(320,20)
     _help.visible=false
     control.add_child(_help)
-    _help.add_child(_label("CONTROLS\n\nWASD / movement and translation\nSpace / Ctrl / jump, up and down\nArrows / hold RMB / look\nQ / Z / roll     Shift / brake\nF / assistance     E / interact\nC / dock or release     N / approach\nB / boots     T / tether or tow\nR / retract     G / grip cargo\nV / gravity     F5 / restart\n\nCONTROLLER\nLeft/right sticks / move and look\nA / LB / vertical     X / interact\nB / dock     Y / boots     RB / brake\nLT / RT / roll     D-pad / equipment\n\nRelease equipment before boarding.\nAirlock return requires plane alignment.\nHigh-speed CCD remains unqualified.",15))
+    _help.add_child(_label("CONTROLS\n\nWASD / movement and translation\nSpace / Ctrl / jump, up and down\nArrows / hold RMB / look\nQ / Z / roll     Shift / brake\nF / assistance     E / interact\nC / dock or release     N / approach\nB / boots     T / tether or tow\nR / retract     G / grip cargo\nV / gravity     F5 / restart\nF6 / capture 60 seconds of play\n\nCONTROLLER\nLeft/right sticks / move and look\nA / LB / vertical     X / interact\nB / dock     Y / boots     RB / brake\nLT / RT / roll     D-pad / equipment\n\nRelease equipment before boarding.\nAirlock return requires plane alignment.\nHigh-speed CCD remains unqualified.",15))
 
 func _refresh_hud() -> void:
     if not is_instance_valid(actor) or not is_instance_valid(ship): return
@@ -632,9 +665,48 @@ func _refresh_hud() -> void:
     var seated: bool=not str(actor.session.vehicle_id).is_empty()
     var speed: float=ship.linear_velocity.length() if seated else Vector3(actor.snapshot().linear_velocity_m_s[0],actor.snapshot().linear_velocity_m_s[1],actor.snapshot().linear_velocity_m_s[2]).length()
     var domain: String="PLANAR" if actor is RigidBody2D else "VOLUMETRIC"
-    _status.text="PHYSICAL STATE\n\n%s / generation %d\nSpeed %.2f m/s\nSuit %s\nShip %.0f kg\nEnergy %.1f MJ\nDock %s\nGuidance %s\nTether %s\n\nF1 controls / F5 reset" % [domain,actor.generation,speed,str(actor.session.mode),ship.mass,ship.model.energy_j/1000000.0,"secured" if ship.docked else "free","on" if navigation_assist else "off","attached" if actor.session.tether.active else "free"]
+    _status.text="PHYSICAL STATE\n\n%s / generation %d\nSpeed %.2f m/s\nSuit %s\nShip %.0f kg\nEnergy %.1f MJ\nDock %s\nGuidance %s\nTether %s\n\nFPS %.0f\nF1 controls / F5 reset" % [domain,actor.generation,speed,str(actor.session.mode),ship.mass,ship.model.energy_j/1000000.0,"secured" if ship.docked else "free","on" if navigation_assist else "off","attached" if actor.session.tether.active else "free",Engine.get_frames_per_second()]
     _prompt.text=_message
     _assist_check.set_pressed_no_signal(pilot_assist if seated else actor.session.translation_assist)
+
+
+func _performance_context() -> Dictionary:
+    var source: Dictionary = {}
+    var provenance_path: String = OS.get_executable_path().get_base_dir().path_join("PROVENANCE.json")
+    if OS.has_feature("editor"):
+        provenance_path = "res://physical-stage.json"
+    if FileAccess.file_exists(provenance_path):
+        var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(provenance_path))
+        if parsed is Dictionary and parsed.get("source") is Dictionary:
+            source = parsed.source.duplicate(true)
+    var viewport_size: Vector2i = Vector2i(get_viewport().get_visible_rect().size)
+    return {"source": source, "vessel_id": str(ship.model.definition.vessel_id) if is_instance_valid(ship) else "",
+        "assistance": pilot_assist, "domain": _display_domain, "control_source": "scripted" if external_control else "human_input",
+        "actor_mode": str(actor.session.mode) if is_instance_valid(actor) else "",
+        "gravity_m_s2": [interior_gravity_m_s2().x, interior_gravity_m_s2().y, interior_gravity_m_s2().z],
+        "viewport_pixels": [viewport_size.x, viewport_size.y], "route_ledger": ledger.duplicate(true)}
+
+func begin_performance_capture(duration_s: float = 60.0) -> Dictionary:
+    var result: Dictionary = performance_capture.begin(_performance_context(), duration_s)
+    if bool(result.get("accepted", false)):
+        _capture_button.text = "Save capture [F6]"
+        _message = "Recording normal play for %.0f seconds. F6 saves early." % duration_s
+    return result
+
+func toggle_performance_capture() -> void:
+    if performance_capture.active:
+        _finish_performance_capture("manual")
+    else:
+        begin_performance_capture()
+
+func _finish_performance_capture(reason: String) -> void:
+    last_performance_capture = performance_capture.finish(_performance_context(), reason)
+    _capture_button.text = "Capture 60 s [F6]"
+    call_deferred("_save_performance_capture")
+
+func _save_performance_capture() -> void:
+    last_performance_file = PERFORMANCE_CAPTURE.write_report(last_performance_capture)
+    _message = "Capture saved. Use Open captures for the report." if bool(last_performance_file.get("accepted", false)) else "Capture could not be saved: " + str(last_performance_file.get("reason", "unknown"))
 
 func _publish_presentation(tick: int) -> void:
     var position_m: Vector3=actor_position_m()

@@ -50,11 +50,15 @@ core toward the vessel, release equipment, and return to its hatch.
 | G | Grip/release physical cargo |
 | V | Interior gravity, including zero and sideways |
 | F1 / F5 | Help / restart |
+| F6 | Start a 60-second gameplay capture; press again to save early |
 
 The left panel retains vessel selection, assistance, gravity, pitch inversion
 and sensitivity. Controller bindings use left/right sticks, A/LB for vertical
 motion, X to interact, B to dock, Y for boots, RB to brake and D-pad equipment.
 Physical controller ergonomics and human control feel still require owner tests.
+The capture control records wall-clock frame intervals, source identity, renderer,
+vessel context, engine monitors and active-body counts. Open captures reveals the
+JSON report; capture results never automatically declare owner acceptance.
 
 ## Actors, vessels and supplementary laboratories
 
@@ -67,7 +71,8 @@ is the physical authority; it is not a completed articulated ragdoll.
 Five original vessel profiles provide different mass, inertia, geometry, thrust
 response, energy, speed and rotational authority: personal EVA rig, utility
 shuttle, salvage tug, survey cutter and freight platform. Positioned nozzles
-produce forces and torques. Cargo and crew alter mass properties; disabled
+produce forces and torques. The cumulative berth constraints and tow lines use
+the authored attachment points; R operates the seated pilot winch. Cargo and crew alter mass properties; disabled
 components affect allocation. The physical layer accepts authorized assembly
 receipts; it does not own inventory spending or progression.
 

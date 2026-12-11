@@ -121,7 +121,7 @@ func guidance(ship: Node, anchor: Node, options: Dictionary = {}) -> Dictionary:
     var source: Vector3 = _point(ship, options.get("ship_port_m", Vector3.ZERO))
     var target: Vector3 = _point(anchor, options.get("anchor_port_m", Vector3.ZERO))
     var delta: Vector3 = target - source
-    var relative_velocity: Vector3 = _velocity(ship, Vector3.ZERO) - _velocity(anchor, Vector3.ZERO)
+    var relative_velocity: Vector3 = _velocity(ship, options.get("ship_port_m", Vector3.ZERO)) - _velocity(anchor, options.get("anchor_port_m", Vector3.ZERO))
     return {"offset_m": delta, "distance_m": delta.length(), "closing_speed_m_s": relative_velocity.dot(delta.normalized()),
         "relative_speed_m_s": relative_velocity.length(), "alignment_rad": _basis(ship).get_rotation_quaternion().angle_to(_basis(anchor).get_rotation_quaternion()),
         "suggested_velocity_m_s": delta.limit_length(3.0)}
@@ -233,7 +233,8 @@ static func _velocity(body: Node, local_point: Vector3) -> Vector3:
         return body.linear_velocity + body.angular_velocity.cross(offset)
     if body is RigidBody2D:
         var velocity := Vector3(body.linear_velocity.x / 64.0, -body.linear_velocity.y / 64.0, 0)
-        var offset: Vector3 = _point(body, local_point) - _point(body, Vector3.ZERO)
+        var com_m := Vector3(body.center_of_mass.x / 64.0, -body.center_of_mass.y / 64.0, 0.0)
+        var offset: Vector3 = _point(body, local_point) - _point(body, com_m)
         return velocity + Vector3(0, 0, -body.angular_velocity).cross(offset)
     return Vector3.ZERO
 

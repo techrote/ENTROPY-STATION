@@ -14,7 +14,7 @@ const KEYS: Dictionary = {
     "es_brake": KEY_SHIFT, "es_assist": KEY_F, "es_boots": KEY_B,
     "es_tether": KEY_T, "es_reel": KEY_R, "es_grab": KEY_G,
     "es_help": KEY_F1, "es_reset": KEY_F5, "es_profile": KEY_F2,
-    "es_gravity": KEY_V, "es_dock": KEY_C
+    "es_gravity": KEY_V, "es_dock": KEY_C, "es_capture": KEY_F6
 }
 const BUTTONS: Dictionary = {
     "es_use": JOY_BUTTON_X, "es_up": JOY_BUTTON_A, "es_down": JOY_BUTTON_LEFT_SHOULDER,

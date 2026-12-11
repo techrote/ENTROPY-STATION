@@ -142,6 +142,8 @@ func _draw() -> void:
             draw_line(point, point - Vector2(force.x, -force.y).normalized() * (8.0 + 34.0 * float(actuation.fraction)), Color(0.55, 0.86, 1.0), 4.0)
 
 func submit_command(input: Dictionary) -> Dictionary:
+    if input.has("entity_id") and (not input.entity_id is String or input.entity_id != entity_id):
+        return {"accepted": false, "reason": "entity_mismatch"}
     if not authoritative:
         return {"accepted": false, "reason": "not_authoritative"}
     if docked:

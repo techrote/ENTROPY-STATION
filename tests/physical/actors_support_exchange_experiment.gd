@@ -454,6 +454,8 @@ func _run() -> void:
 	await _contact_free_exchange(false)
 	await _contact_free_exchange(true)
 	await _free_rotation_controls()
+	await _fixed_duration_sweep()
+	await _mass_publication_controls()
 	_check(get_node_count() == before, "both creation orders retire all bodies")
 	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors_support_exchange_experiment",
 		"checks": checks, "failures": failures, "retained_failures": retained_failures,
@@ -568,3 +570,181 @@ func _case(actor_first: bool) -> void:
 	for body: Node in [suit2, suit3, pad2, pad3]:
 		body.queue_free()
 	await _step(3)
+
+func _sweep_case(tick_rate: int, contact_enabled: bool, impulses: bool) -> Dictionary:
+	var origin := Vector3.ZERO
+	var a2: RigidBody2D = _cargo2(origin + Vector3(0.0, 1.405, 0.0))
+	var a3: RigidBody3D = _cargo3(origin + Vector3(0.0, 1.405, 0.0))
+	var b2: RigidBody2D = _cargo2(origin)
+	var b3: RigidBody3D = _cargo3(origin)
+	var capsule2 := CapsuleShape2D.new()
+	capsule2.radius = 0.32 * 64.0
+	capsule2.height = 1.8 * 64.0
+	a2.get_child(0).shape = capsule2
+	var capsule3 := CapsuleShape3D.new()
+	capsule3.radius = 0.32
+	capsule3.height = 1.8
+	a3.get_child(0).shape = capsule3
+	var pad2 := RectangleShape2D.new()
+	pad2.size = Vector2(20.0, 1.0) * 64.0
+	b2.get_child(0).shape = pad2
+	var pad3 := BoxShape3D.new()
+	pad3.size = Vector3(20.0, 1.0, 4.0)
+	b3.get_child(0).shape = pad3
+	a2.inertia = 30.4133333333333 * 64.0 * 64.0
+	a3.inertia = Vector3(29.56, 5.12, 29.56)
+	b2.mass = 1000.0
+	b3.mass = 1000.0
+	b2.inertia = b2.mass * 401.0 / 12.0 * 64.0 * 64.0
+	b3.inertia = Vector3(17.0, 416.0, 401.0) * b3.mass / 12.0
+	for body: Node in [a2, a3, b2, b3]:
+		body.set("collision_layer", 1 if contact_enabled else 0)
+		body.set("collision_mask", 1 if contact_enabled else 0)
+		body.set("can_sleep", false)
+		body.set("contact_monitor", true)
+		body.set("max_contacts_reported", 8)
+		var material := PhysicsMaterial.new()
+		material.friction = 0.0
+		material.bounce = 0.0
+		body.set("physics_material_override", material)
+	var drive = preload("res://tests/physical/actors_exchange_sweep_driver.gd").new()
+	drive.actor_2d = a2
+	drive.actor_3d = a3
+	drive.support_2d = b2
+	drive.support_3d = b3
+	drive.origin_m = origin
+	drive.target_ticks = 2 * tick_rate
+	drive.warmup_ticks = int(tick_rate / 5.0)
+	drive.flush_ticks = int(tick_rate / 10.0)
+	drive.impulse_mode = impulses
+	drive.force_n = Vector3(400.0, -1400.0, 0.0)
+	drive.torque_nm = Vector3.ZERO
+	drive.sampler = Callable(self, "_measure_pair").bind(a2, b2, a3, b3, origin)
+	world.add_child(drive)
+	var deadline: int = Engine.get_physics_frames() + 10 * tick_rate
+	while not drive.done and Engine.get_physics_frames() < deadline:
+		await process_frame
+	var label: String = ("impulse_" if impulses else "force_") + str(tick_rate) + "hz_contact_" + ("on" if contact_enabled else "off")
+	_check(drive.done and drive.applied_ticks == 2 * tick_rate and absf(drive.applied_seconds - 2.0) < 0.000001 and drive.loaded_tick - drive.force_started_tick == 2 * tick_rate, label + " equal two-second physical force window")
+	_check(drive.done and drive.flushed_tick - drive.loaded_tick == int(tick_rate / 10.0), label + " equal 0.1-second no-force flush")
+	_check(drive.native_state_failures == 0, label + " native states available throughout")
+	if contact_enabled:
+		_check(drive.maximum_contacts[0] > 0 and drive.maximum_contacts[1] > 0, label + " both backends actually solve contacts")
+	else:
+		_check(drive.maximum_contacts == [0, 0], label + " contact-disabled control has no reported contacts")
+	var loaded: Dictionary = drive.loaded.duplicate(true)
+	var flushed: Dictionary = drive.flushed.duplicate(true)
+	if drive.done:
+		var angular_limit: float = 2.0 if contact_enabled else 0.05
+		_check(loaded.linear_momentum_kg_m_s[0] < 0.05 and loaded.linear_momentum_kg_m_s[1] < 0.05, label + " loaded linear closure within unchanged 0.05 Ns")
+		_check(loaded.angular_momentum_kg_m2_s[0] < angular_limit and loaded.angular_momentum_kg_m2_s[1] < angular_limit, label + " loaded angular closure within unchanged limit")
+		_check(flushed.linear_momentum_kg_m_s[0] < 0.05 and flushed.linear_momentum_kg_m_s[1] < 0.05, label + " flushed linear closure within unchanged 0.05 Ns")
+		_check(flushed.angular_momentum_kg_m2_s[0] < angular_limit and flushed.angular_momentum_kg_m2_s[1] < angular_limit, label + " flushed angular closure within unchanged limit")
+	if impulses:
+		_check(drive.maximum_immediate_pair_error[0] < 0.05 and drive.maximum_immediate_pair_error[1] < 0.05, label + " native immediate impulse-pair linear closure within 0.05 Ns")
+		_check(drive.maximum_immediate_pair_error[2] < 0.05 and drive.maximum_immediate_pair_error[3] < 0.05, label + " native immediate impulse-pair angular closure within 0.05 kg m2/s")
+	var result: Dictionary = {"label": label, "tick_rate_hz": tick_rate, "contacts_enabled": contact_enabled, "publication": "impulse" if impulses else "force",
+		"actor_callbacks_present": false, "origin_m": Actor3._array(origin), "force_n": Actor3._array(drive.force_n), "own_torque_nm": Actor3._array(drive.torque_nm),
+		"applied_ticks": drive.applied_ticks, "applied_seconds": drive.applied_seconds,
+		"flush_ticks": drive.flushed_tick - drive.loaded_tick, "initial": drive.initial.duplicate(true), "loaded": loaded, "flushed": flushed,
+		"maximum_reported_contacts": drive.maximum_contacts.duplicate(), "native_state_failures": drive.native_state_failures,
+		"maximum_immediate_pair_error_p2_p3_h2_h3": drive.maximum_immediate_pair_error.duplicate()}
+	for body: Node in [drive, a2, a3, b2, b3]:
+		body.queue_free()
+	await _step(3)
+	return result
+
+func _fixed_duration_sweep() -> void:
+	var saved_rate: int = Engine.physics_ticks_per_second
+	var observations: Array[Dictionary] = []
+	for tick_rate: int in [30, 60, 120]:
+		Engine.physics_ticks_per_second = tick_rate
+		await _step(2)
+		for contact_enabled: bool in [false, true]:
+			observations.append(await _sweep_case(tick_rate, contact_enabled, false))
+	Engine.physics_ticks_per_second = 60
+	await _step(2)
+	for contact_enabled: bool in [false, true]:
+		observations.append(await _sweep_case(60, contact_enabled, true))
+	Engine.physics_ticks_per_second = saved_rate
+	await _step(2)
+	metrics.equal_duration_contact_sweep = observations
+
+
+func _mass_publication_controls() -> void:
+	var observations: Array[Dictionary] = []
+	var candidates: Array = [
+		{"domain": "2d", "candidate": false, "script": preload("res://gameplay/actors/astronaut_2d.gd")},
+		{"domain": "3d", "candidate": false, "script": preload("res://gameplay/actors/astronaut_3d.gd")},
+		{"domain": "2d", "candidate": true, "script": preload("res://gameplay/actors/experimental/mass_publication_2d.gd")},
+		{"domain": "3d", "candidate": true, "script": preload("res://gameplay/actors/experimental/mass_publication_3d.gd")}]
+	for entry: Dictionary in candidates:
+		var body: Variant = entry.script.new()
+		body.configure("probe:mass-publication:" + entry.domain, Vector3(300.0, 10.0, 0.0), "inertial")
+		body.set_gravity(Vector3.ZERO)
+		world.add_child(body)
+		await _step(3)
+		for changed_mass: float in [200.0, 60.0]:
+			var record: Dictionary = body.snapshot()
+			var planar: bool = entry.domain == "2d"
+			var point := Vector3(305.0, 12.0, 0.0 if planar else -4.0)
+			var q: Quaternion = Quaternion(Vector3.BACK if planar else Vector3(1.0, 2.0, 3.0).normalized(), 0.65)
+			record.mass_kg = changed_mass
+			record.pose_m.position_xyz = Actor3._array(point)
+			record.pose_m.quaternion_xyzw = [q.x, q.y, q.z, q.w]
+			record.linear_velocity_m_s = [2.0, -1.0, 0.0 if planar else 0.5]
+			record.angular_velocity_rad_s = [0.0, 0.0, 0.3] if planar else [0.4, -0.2, 0.3]
+			var label: String = ("candidate" if entry.candidate else "selected_baseline") + "_snapshot_mass_" + entry.domain + "_" + str(changed_mass)
+			var admitted: bool = body.import_snapshot(record)
+			_check(admitted, label + " changed-mass snapshot admitted")
+			var velocity_error: float = INF
+			var angular_error: float = INF
+			var pose_error: float = INF
+			var axes_error: float = INF
+			var native_available: bool = false
+			if planar:
+				var before: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+				if before != null:
+					native_available = true
+					pose_error = Actor2.canonical(before.transform.origin).distance_to(point)
+					axes_error = absf(wrapf(before.transform.get_rotation() + 0.65, -PI, PI))
+					var initial_velocity: Vector3 = Actor2.canonical(before.linear_velocity)
+					var initial_spin: float = -before.angular_velocity
+					body.apply_central_impulse(Actor2.canvas(Vector3(changed_mass, 0.0, 0.0)))
+					body.apply_torque_impulse(-3.0 * 64.0 * 64.0)
+					var after: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+					if after != null:
+						velocity_error = (Actor2.canonical(after.linear_velocity) - initial_velocity).distance_to(Vector3.RIGHT)
+						angular_error = absf((-after.angular_velocity - initial_spin) * body.inertia / (64.0 * 64.0) - 3.0)
+			else:
+				var before: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(body.get_rid())
+				if before != null:
+					native_available = true
+					pose_error = before.transform.origin.distance_to(point)
+					var expected_basis := Basis(q)
+					axes_error = maxf(before.transform.basis.x.distance_to(expected_basis.x), maxf(before.transform.basis.y.distance_to(expected_basis.y), before.transform.basis.z.distance_to(expected_basis.z)))
+					var initial_velocity: Vector3 = before.linear_velocity
+					var initial_spin: Vector3 = before.angular_velocity
+					body.apply_central_impulse(Vector3(changed_mass, 0.0, 0.0))
+					var impulse := Vector3(1.0, 2.0, 3.0)
+					body.apply_torque_impulse(impulse)
+					var after: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(body.get_rid())
+					if after != null:
+						velocity_error = (after.linear_velocity - initial_velocity).distance_to(Vector3.RIGHT)
+						var expected_world_delta: Vector3 = expected_basis * (body.inertia * (expected_basis.transposed() * (after.angular_velocity - initial_spin)))
+						angular_error = expected_world_delta.distance_to(impulse)
+			_check(native_available, label + " native state available without elapsed solve")
+			_check(pose_error < 0.00001 and axes_error < 0.00001, label + " native imported pose published in the same tick")
+			_check(velocity_error < 0.00001, label + " native impulse uses the newly imported mass")
+			_check(angular_error < 0.0002, label + " native angular impulse uses imported inertia and axes")
+			var publication: Dictionary = {}
+			if entry.candidate:
+				publication = body.publication_probe.duplicate(true)
+				_check(bool(publication.get("native_available", false)) and float(publication.get("zero_impulse_velocity_delta", INF)) < 0.000001 and float(publication.get("zero_impulse_spin_delta", INF)) < 0.000001, label + " zero-impulse publication adds no velocity or spin")
+			observations.append({"label": label, "candidate": entry.candidate, "domain": entry.domain, "mass_kg": changed_mass,
+				"native_available": native_available, "pose_error_m": pose_error, "axes_error": axes_error,
+				"unit_velocity_increment_error_m_s": velocity_error, "angular_impulse_error_nms": angular_error, "publication": publication})
+		body.queue_free()
+		await _step(3)
+	metrics.snapshot_mass_publication = observations
+
