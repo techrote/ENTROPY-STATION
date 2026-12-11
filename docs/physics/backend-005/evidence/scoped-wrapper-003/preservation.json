@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "selected_predecessor": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+  "reviewed_pr_head": "bd4bf49b33c7f04b13cbdd7ba9c8c5fe23dc31c0",
+  "physical_source": "acad51dde37f5440f823df06dad2811389b353e2",
+  "actual_build_checkout": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+  "method": "Read-only current/base Git blob comparison, unchanged guard/default source identities, authenticated exported runtime and actual reciprocal-launcher evidence. No new physics test campaign.",
+  "protected_files": [
+    {
+      "path": "dependencies.lock.json",
+      "git_blob": "519d699a9b15d06c25e7b2ae372a4fe215cc950b",
+      "baseline_git_blob": "519d699a9b15d06c25e7b2ae372a4fe215cc950b",
+      "equal": true
+    },
+    {
+      "path": "addons/rapier/dependencies.physical.lock.json",
+      "git_blob": "bcd2976afd090e08c3b172c871de49c94b00c056",
+      "baseline_git_blob": "bcd2976afd090e08c3b172c871de49c94b00c056",
+      "equal": true
+    },
+    {
+      "path": "addons/rapier/license-sources.lock.json",
+      "git_blob": "b43cb7e644baea8070bd99b21ab9dfb52ab523a8",
+      "baseline_git_blob": "b43cb7e644baea8070bd99b21ab9dfb52ab523a8",
+      "equal": true
+    },
+    {
+      "path": "project.godot",
+      "git_blob": "657355743b3595423f3617b088098be855e80d4d",
+      "baseline_git_blob": "657355743b3595423f3617b088098be855e80d4d",
+      "equal": true
+    },
+    {
+      "path": ".github/workflows/foundation.yml",
+      "git_blob": "aa4105563819844efed7d72ff7ea147925e5574b",
+      "baseline_git_blob": "aa4105563819844efed7d72ff7ea147925e5574b",
+      "equal": true
+    },
+    {
+      "path": ".github/workflows/physical-foundation.yml",
+      "git_blob": "f8ae05a68cb0318d47c315371cce3de423e28caf",
+      "baseline_git_blob": "f8ae05a68cb0318d47c315371cce3de423e28caf",
+      "equal": true
+    }
+  ],
+  "default_engine": "4.7.2-stable",
+  "default_engine_references": [
+    {
+      "path": "tools/physical/install_dependencies.py",
+      "sha": "0d9cafa2bcd2f5c992402b472931da45627f9e4f",
+      "defaults": [
+        "    parser.add_argument(\"--engine\", default=DEFAULT_ENGINE)"
+      ]
+    },
+    {
+      "path": "tools/physical/run_lab.py",
+      "sha": "328d3b5fd378451a39b56c875b7ef7c44b893fb1",
+      "defaults": [
+        "    parser.add_argument(\"--engine\",default=\"4.7.2-stable\",choices=[\"4.7.2-stable\",\"4.8-stable\"])"
+      ]
+    },
+    {
+      "path": "tools/physical/qualify.py",
+      "sha": "12b5fe2d5d553da2eb2cb79e0c61686c105dbcaa",
+      "defaults": [
+        "    parser.add_argument(\"--engine\",default=\"4.7.2-stable\",choices=[\"4.7.2-stable\",\"4.8-stable\"])",
+        "                support_args=[\"--\",\"--es-reciprocal-support\"] if args.reciprocal_support and suite not in compatibility_suites else []",
+        "                support_args=[\"--\",\"--es-reciprocal-support\"] if args.reciprocal_support else []"
+      ]
+    },
+    {
+      "path": "tools/physical/package_evaluator.py",
+      "sha": "af87e3e55fac7ff88d3815c3c0daec32cc7fd60e",
+      "defaults": [
+        "    parser.add_argument(\"--engine\",default=\"4.7.2-stable\",choices=[\"4.7.2-stable\",\"4.8-stable\"])",
+        "                (product/\"PLAY-RECIPROCAL-SUPPORT.bat\").write_bytes(b'@echo off\\r\\ncd /d \"%~dp0\"\\r\\nstart \"\" /wait \"%~dp0EntropyStation.exe\" %* -- --es-reciprocal-support\\r\\n')",
+        "                optional.write_text('#!/bin/sh\\ncd -- \"$(dirname -- \"$0\")\" || exit 1\\nexec ./EntropyStation.x86_64 \"$@\" -- --es-reciprocal-support\\n',encoding=\"utf-8\")",
+        "                \"--physical-export-smoke\",\"--es-reciprocal-support\"],args.output/\"extracted-reciprocal-export.log\","
+      ]
+    },
+    {
+      "path": "tools/physical/native_collision_build_005.py",
+      "sha": "73ee7ca090f7c726a542349475ed3c1602b6d021",
+      "defaults": [
+        "    parser.add_argument(\"--engine\",choices=[\"4.7.2-stable\",\"4.8-stable\"],default=\"4.7.2-stable\")"
+      ]
+    },
+    {
+      "path": "tools/physical/native_compatibility_005.py",
+      "sha": "0ecf7b048fefe658936d8a0dced2b8f5876a7654",
+      "defaults": [
+        "    parser.add_argument(\"--engine\", choices=[\"4.7.2-stable\", \"4.8-stable\"], default=\"4.8-stable\")"
+      ]
+    }
+  ],
+  "ordinary_application_controls": [
+    {
+      "path": "gameplay/actors/astronaut_2d.gd",
+      "sha": "d20443b9c0d661a467e5e87e16bde3098164753e",
+      "defaults": [
+        "@export var reciprocal_dynamic_support: bool = OS.get_cmdline_user_args().has(\"--es-reciprocal-support\")"
+      ],
+      "unchanged_from_prior_guard_review": true,
+      "ordinary_opt_in": false,
+      "reciprocal_argument": "--es-reciprocal-support"
+    },
+    {
+      "path": "gameplay/actors/astronaut_3d.gd",
+      "sha": "c466cb7ff4cca93b29d27ab5513faf6b38604bcf",
+      "defaults": [
+        "@export var reciprocal_dynamic_support: bool = OS.get_cmdline_user_args().has(\"--es-reciprocal-support\")"
+      ],
+      "unchanged_from_prior_guard_review": true,
+      "ordinary_opt_in": false,
+      "reciprocal_argument": "--es-reciprocal-support"
+    }
+  ],
+  "scene_overrides_enabling_reciprocal": [],
+  "default_main_scene": "res://scenes/foundation/bootstrap.tscn",
+  "ordinary_qualification": {
+    "source_run": 48858806038,
+    "windows_artifact": 16562913011,
+    "linux_artifact": 16563596592,
+    "command_scope": "Direct exported executable with --headless --fixed-fps60 --physical-export-smoke; ordinary reciprocal flag false",
+    "checks_per_os": 7,
+    "failures_per_os": 0,
+    "reciprocal_support_active": false
+  },
+  "reciprocal_launcher_qualification": {
+    "packaging_source": "afeb3bf614a47ba572b374756bf3ef78eb1f9960",
+    "run": 48866232841,
+    "windows": "PLAY-RECIPROCAL-SUPPORT.bat",
+    "linux": "play-reciprocal-support.sh",
+    "argument": "--es-reciprocal-support",
+    "checks_per_os": 7,
+    "failures_per_os": 0,
+    "actual_launcher_executed": true,
+    "headless": true,
+    "ordinary_launcher_freshly_executed": false,
+    "gui_rendering_observation": "NOT_RUN",
+    "owner_hardware_acceptance": "NOT_RUN"
+  },
+  "isolated48_boundary": {
+    "source": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+    "explicit_selector": "native_compatibility_005.py --engine 4.8-stable",
+    "default_engine_changes": false,
+    "D047_48_composition_qualified": false
+  },
+  "pull_request": {
+    "number": 4,
+    "head_sha": "bd4bf49b33c7f04b13cbdd7ba9c8c5fe23dc31c0",
+    "base": "renaissance/physical-foundation-001",
+    "base_sha": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+    "draft": true,
+    "state": "open",
+    "merged": false
+  },
+  "ref_publication_policy": "Assigned PR and explicit experimental/workstream branches only; expected-head fast-forward leases; no retarget, merge, or force overwrite"
+}
+
