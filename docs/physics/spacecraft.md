@@ -307,8 +307,13 @@ They measure actual force integrals, native mass response, full momentum,
 constraints, persisted-state rejection and live ownership transactions.
 
 An executor outage interrupted unpublished local checkpoints. Recovered source
-has new Git identities and must earn fresh Windows/Linux reports. Historical
-passing counts are retained as historical observations only. The recorded
+has new Git identities. Combined source `518fdd23f47491b00ef84a9880378b100000aaaf`
+now has fresh Windows/Linux reports: all six spacecraft suites pass 582 checks
+per OS, including the exact allocation oracle, native same-tick mass/inertia
+probes and lifecycle guards. The result is retained in
+`evidence/spacecraft/518fdd-functional-scaling.json` with the exact tested tree,
+workflow, job IDs and retrieved-log hashes. Earlier passing counts remain
+observations of their own source identities. The recorded
 float32 tensor-oracle correction, render-await force undercount, custom-inertia
 momentum discrepancy and failed joint-refresh approach remain in the recovery
 documentation.
@@ -322,7 +327,7 @@ acceptance remain explicit HOLD gates.
 
 Pinned Godot Rapier v0.36.1 has an observed custom-property publication defect: assigning mass, explicit COM and inertia updates its public cache but leaves native Rapier mass stale until a later recomputation. Both Windows and Linux crew tests observed 2500 N·s producing 1.041666746 m/s after boarding, exactly the previous 2400 kg response rather than the occupied 2500 kg response. The retained receipt is `docs/physics/recovery/native-mass-publication-failure.json`.
 
-The vessel adapters publish through one synchronous PhysicsServer transaction after final shape construction: reset mass properties to mark the pending update, immediately restore the authoritative explicit mass/COM/inertia via server setters, then submit a zero central impulse to run the backend's existing forced recomputation. No simulation step occurs between these operations and the zero impulse supplies no momentum. Initial tree entry also executes this transaction. Direct-state inverse-mass getters are insufficient as a verification oracle because this backend reads an already-updated wrapper cache. The crew suite instead reads the native linear and angular velocity response to immediate same-tick impulses after boarding/rollback and departure. This correction requires fresh hosted qualification; it does not claim the stock backend is generally repaired.
+The vessel adapters publish through one synchronous PhysicsServer transaction after final shape construction: reset mass properties to mark the pending update, immediately restore the authoritative explicit mass/COM/inertia via server setters, then submit a zero central impulse to run the backend's existing forced recomputation. No simulation step occurs between these operations and the zero impulse supplies no momentum. Initial tree entry also executes this transaction. Direct-state inverse-mass getters are insufficient as a verification oracle because this backend reads an already-updated wrapper cache. The crew suite instead reads the native linear and angular velocity response to immediate same-tick impulses after boarding/rollback and departure. The fresh Windows/Linux native impulse and publication-invariance probes now pass at the exact source recorded in `evidence/spacecraft/518fdd-functional-scaling.json`; this does not claim the stock backend is generally repaired.
 
 The first fresh publication run corrected native linear mass response in both dimensions, then exposed queued 3D principal-frame notification: the same-tick construction angular probe measured 0.00260219 rad/s error. The 3D transaction now calls `force_update_transform()` before publishing inertia. Godot's implementation flushes only a pending transform notification, aligning native world inertia with the newly selected principal axes. The independent probe checks the native server basis before its angular impulse. Zero-publication invariance compares native server readings immediately before and after the transaction; scene-node velocity caches are recorded separately because they can describe a different solver callback phase.
 
@@ -409,5 +414,36 @@ accumulator, term order, twenty sweeps, division, clamp and solution update
 exactly. Columns and norms retain the existing cache and invalidation checks.
 No float32 vector dot product, approximate convergence exit or alternative
 control allocation is introduced. The same frozen pre-cache oracle and the
-same active-body cohorts remain the gates; this follow-up requires its own
-source-bound results before a performance claim.
+same active-body cohorts remain the gates. The follow-up passed those gates on
+both Linux and Windows in combined source
+`518fdd23f47491b00ef84a9880378b100000aaaf`, tree
+`234ed0b0a15be9ddced333b7a536573684848a44`, workflow `48700523348`.
+Each OS completed 552 exact allocation comparisons, 414 exact full-step
+comparisons and all twelve scaling cohorts with zero callback discontinuities.
+The complete suite results are retained in
+`evidence/spacecraft/518fdd-functional-scaling.json`.
+
+Paired aggregate control-callback p50 values in that run:
+
+| Hosted OS | Domain | Active vessels | Scalar cache (ms) | Frozen uncached (ms) |
+| --- | --- | ---: | ---: | ---: |
+| Linux | 2D | 1 | 0.719 | 1.675 |
+| Linux | 2D | 8 | 3.484 | 7.245 |
+| Linux | 2D | 32 | 11.853 | 26.815 |
+| Linux | 3D | 1 | 0.809 | 1.817 |
+| Linux | 3D | 8 | 3.832 | 8.186 |
+| Linux | 3D | 32 | 13.108 | 30.755 |
+| Windows | 2D | 1 | 0.291 | 0.703 |
+| Windows | 2D | 8 | 2.091 | 5.226 |
+| Windows | 2D | 32 | 8.260 | 20.993 |
+| Windows | 3D | 1 | 0.330 | 0.782 |
+| Windows | 3D | 8 | 2.408 | 6.039 |
+| Windows | 3D | 32 | 9.768 | 25.183 |
+
+The 32-vessel 3D p99 callback sums were 14.490 versus 31.385 ms on Linux,
+and 10.997 versus 30.547 ms on Windows. Host load differs across runs;
+these paired observations do not isolate a cross-run speedup against the
+first cached version. They establish lower callback cost than the unchanged
+frozen allocator while retaining exact outputs. Even the improved 32-vessel
+callback workload consumes a substantial fixed-step budget before collision
+solving or rendering. No owner-hardware throughput acceptance is inferred.
