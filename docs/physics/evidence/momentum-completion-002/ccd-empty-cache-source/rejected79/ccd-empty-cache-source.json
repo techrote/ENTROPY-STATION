@@ -1,0 +1,44 @@
+{
+  "correction": "internal-ccd-empty-cache-v1",
+  "applied": true,
+  "status": "SOURCE_NOT_SELECTED_REQUIRES_NATIVE_AND_APPLICATION_QUALIFICATION",
+  "tool_sha256": "c3c2d24245400f4f152345683c2f905b79cb2e1c14283bef2b65b7bf7c905577",
+  "files": [
+    {
+      "path": "src/dynamics/ccd/ccd_solver.rs",
+      "input": "Rejected79 diagnostic input with the identical d52 spin transport",
+      "original_sha256": "a350842c39aedc75513616b6ae329ea7b21cd91d1f2e97bdfdfa9cb14ed7e4c1",
+      "modified_sha256": "8be26ea9787a3029a6e68f3efbbea8530f4855cea345a955e10ea8c7c49108de",
+      "patch_sha256": "6881dfd3350f32a00fb2e18281938fec1c28259a8f994b7a246f6ac470d8b414"
+    },
+    {
+      "path": "src/pipeline/physics_pipeline/substep.rs",
+      "input": "Common authenticated D047/rejected79 pipeline",
+      "original_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0",
+      "modified_sha256": "b93f4293149dc241d7f0c2106fbb7709d9df2be331590002a6d68d9c47edd101",
+      "patch_sha256": "c3f76d2b73e2dd832c26f1adae9686efea40679379e5388756d64053478dbbfa"
+    },
+    {
+      "path": "src/geometry/narrow_phase/queries.rs",
+      "input": "Common authenticated D047/rejected79 narrow-phase accessors",
+      "original_sha256": "a7ced84103efd197d6b7c97f849afd6d4de521e265e1c9dcd2992b37130e2b50",
+      "modified_sha256": "855e1910a167b20788d18f7ed5b3ff4560a46daed3fb0c16d0db4bb76f0c3aaf",
+      "patch_sha256": "a773e97413855fc81f806d3457eb598725afc8c6c8bd26394451ab930498b4df"
+    }
+  ],
+  "trigger": "Dynamic body's actual internal CCD truncation relative to predicted next pose; includes a zero-fraction hold",
+  "eligibility": "Incident rigid pair with no active solver contacts and zero geometric points in current raw and solver manifolds",
+  "lifecycle": "Transient generation-bearing handles, cleared each solve, consumed before advancement, never serialized",
+  "preserved": [
+    "d52 retained-spin transport",
+    "public solve_continuous API",
+    "CCD queries/fractions/budget",
+    "body state and authored transforms",
+    "all 2D sources",
+    "active contacts",
+    "inactive populated contacts",
+    "contact points, workspaces, anchors, colors and impulses",
+    "ordinary non-clamped paths",
+    "all thresholds and fixtures"
+  ]
+}

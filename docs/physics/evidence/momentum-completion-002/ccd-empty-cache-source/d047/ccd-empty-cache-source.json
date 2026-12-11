@@ -1,0 +1,44 @@
+{
+  "correction": "internal-ccd-empty-cache-v1",
+  "applied": true,
+  "status": "SOURCE_NOT_SELECTED_REQUIRES_NATIVE_AND_APPLICATION_QUALIFICATION",
+  "tool_sha256": "c3c2d24245400f4f152345683c2f905b79cb2e1c14283bef2b65b7bf7c905577",
+  "files": [
+    {
+      "path": "src/dynamics/ccd/ccd_solver.rs",
+      "input": "D047 with authenticated d52 spin transport",
+      "original_sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171",
+      "modified_sha256": "f93ce8f847c714e6e789fa72c53ab9fc40704d6894e83577162de90b1b3008f8",
+      "patch_sha256": "56cdf43e32484679e988f9e31d95232dd71af2fcb9ee0fccda8a0a9efc4e200c"
+    },
+    {
+      "path": "src/pipeline/physics_pipeline/substep.rs",
+      "input": "Common authenticated D047/rejected79 pipeline",
+      "original_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0",
+      "modified_sha256": "b93f4293149dc241d7f0c2106fbb7709d9df2be331590002a6d68d9c47edd101",
+      "patch_sha256": "c3f76d2b73e2dd832c26f1adae9686efea40679379e5388756d64053478dbbfa"
+    },
+    {
+      "path": "src/geometry/narrow_phase/queries.rs",
+      "input": "Common authenticated D047/rejected79 narrow-phase accessors",
+      "original_sha256": "a7ced84103efd197d6b7c97f849afd6d4de521e265e1c9dcd2992b37130e2b50",
+      "modified_sha256": "855e1910a167b20788d18f7ed5b3ff4560a46daed3fb0c16d0db4bb76f0c3aaf",
+      "patch_sha256": "a773e97413855fc81f806d3457eb598725afc8c6c8bd26394451ab930498b4df"
+    }
+  ],
+  "trigger": "Dynamic body's actual internal CCD truncation relative to predicted next pose; includes a zero-fraction hold",
+  "eligibility": "Incident rigid pair with no active solver contacts and zero geometric points in current raw and solver manifolds",
+  "lifecycle": "Transient generation-bearing handles, cleared each solve, consumed before advancement, never serialized",
+  "preserved": [
+    "d52 retained-spin transport",
+    "public solve_continuous API",
+    "CCD queries/fractions/budget",
+    "body state and authored transforms",
+    "all 2D sources",
+    "active contacts",
+    "inactive populated contacts",
+    "contact points, workspaces, anchors, colors and impulses",
+    "ordinary non-clamped paths",
+    "all thresholds and fixtures"
+  ]
+}

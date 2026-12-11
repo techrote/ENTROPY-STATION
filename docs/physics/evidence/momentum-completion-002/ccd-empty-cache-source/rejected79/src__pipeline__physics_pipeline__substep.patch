@@ -1,0 +1,23 @@
+--- a/src/pipeline/physics_pipeline/substep.rs
++++ b/src/pipeline/physics_pipeline/substep.rs
+@@ -59,7 +59,7 @@
+         colliders: &mut ColliderSet,
+         soft_bodies: &SoftBodySet,
+         broad_phase: &mut BroadPhaseBvh,
+-        narrow_phase: &NarrowPhase,
++        narrow_phase: &mut NarrowPhase,
+         ccd_solver: &mut CCDSolver,
+         hooks: &dyn PhysicsHooks,
+         events: &dyn EventHandler,
+@@ -78,6 +78,11 @@
+             hooks,
+             events,
+         );
++        // The sweep's immutable query borrows are finished. Invalidate only
++        // genuinely empty caches incident to this solve's actual pose clamps;
++        // ordinary narrow-phase detection then regenerates contact geometry.
++        let clamped_bodies = ccd_solver.take_motion_clamped_bodies();
++        narrow_phase.invalidate_empty_caches_after_ccd(bodies, &clamped_bodies);
+         self.counters.ccd.toi_computation_time.pause();
+     }
+ 

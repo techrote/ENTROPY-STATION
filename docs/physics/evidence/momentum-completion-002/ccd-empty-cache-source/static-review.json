@@ -1,0 +1,28 @@
+{
+  "status": "SOURCE_PREPARATION_ONLY_NOT_NATIVE_COMPILED",
+  "real_2d_no_op": {
+    "result": {
+      "correction": "internal-ccd-empty-cache-v1",
+      "applied": false,
+      "reason": "This independently scoped donor leaves all 2D source unchanged"
+    },
+    "source_files_before_after_equal": true,
+    "source_file_count": 285
+  },
+  "python_helper_syntax": "PASS",
+  "rust_syntax_attempt": {
+    "exit_code": 1,
+    "stderr": "error: 'rustfmt' is not installed for the toolchain '1.94.0-x86_64-unknown-linux-gnu'.\nhelp: run `rustup component add rustfmt` to install it\n",
+    "qualification": "NOT_PERFORMED_TOOL_UNAVAILABLE"
+  },
+  "public_solve_continuous_signature_changed": false,
+  "body_state_or_momentum_source_changed": false,
+  "native_targets_changed": [
+    "src/dynamics/ccd/ccd_solver.rs",
+    "src/pipeline/physics_pipeline/substep.rs",
+    "src/geometry/narrow_phase/queries.rs"
+  ],
+  "joined_pipeline_ownership": "Existing join_deferred_bvh_optimize immediately precedes run_ccd_motion_clamping; CCD solve/map operations return before cache mutation; mutation before advance_to_final_positions and next detect_collisions",
+  "zero_clamp_trigger": "Compares clamp against predicted next pose, not current pose",
+  "negative_scope": "Active or inactive-populated raw/solver manifolds untouched; generation-aware event list cleared at each solve and consumed immediately"
+}

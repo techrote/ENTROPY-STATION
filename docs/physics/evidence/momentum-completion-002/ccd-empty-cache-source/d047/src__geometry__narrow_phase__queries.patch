@@ -1,0 +1,55 @@
+--- a/src/geometry/narrow_phase/queries.rs
++++ b/src/geometry/narrow_phase/queries.rs
+@@ -1,7 +1,9 @@
+-//! Read-only accessors and iterators over the narrow-phase's contact and
+-//! intersection pairs and their interaction graphs.
++//! Accessors, iterators and internal cache invalidation for the narrow-phase's
++//! contact and intersection pairs and their interaction graphs.
+ 
+ use super::NarrowPhase;
++use crate::alloc_prelude::*;
++use crate::dynamics::{RigidBodyHandle, RigidBodySet};
+ use crate::geometry::{
+     ColliderHandle, ColliderSet, ContactData, ContactManifoldData, ContactPair, InteractionGraph,
+     IntersectionPair, TemporaryInteractionIndex,
+@@ -9,6 +11,40 @@
+ use parry::query::PersistentQueryDispatcher;
+ 
+ impl NarrowPhase {
++    /// An internal CCD pose truncation can end inside the prediction shell of
++    /// an earlier empty query. Reusing that empty query can prevent the normal
++    /// narrow phase from admitting a contact while CCD repeatedly holds motion.
++    /// This event invalidates only truly empty caches, never populated contacts.
++    pub(crate) fn invalidate_empty_caches_after_ccd(
++        &mut self,
++        bodies: &RigidBodySet,
++        clamped_bodies: &[RigidBodyHandle],
++    ) {
++        let mut pairs = Vec::new();
++        for &handle in clamped_bodies {
++            // Generation-aware lookup also fences retired/recycled body handles.
++            let Some(body) = bodies.get(handle) else { continue };
++            for &collider in body.colliders() {
++                pairs.extend(self.contact_pairs_with(collider)
++                    .map(|pair| (pair.collider1, pair.collider2)));
++            }
++        }
++        pairs.sort_unstable_by_key(|(a, b)| (a.into_raw_parts(), b.into_raw_parts()));
++        pairs.dedup();
++        for (collider1, collider2) in pairs {
++            let Some(pair) = self.contact_pair_mut(collider1, collider2) else { continue };
++            let Some(rigid) = pair.rigid_mut() else { continue };
++            if !rigid.has_any_active_contact()
++                && rigid.manifolds.iter().all(|manifold| manifold.points.is_empty())
++                && rigid.solver_manifolds().iter().all(|manifold| manifold.points.is_empty())
++            {
++                // Preserve manifolds/workspaces/anchors/colors and all impulses.
++                // None requests a full ordinary pair update at the next detection.
++                rigid.recycle_state = None;
++            }
++        }
++    }
++
+     /// Per-body masks (indexed by rigid-body arena index) of the solver colors used
+     /// by each body's active contact pairs. Read by the staged island solver to
+     /// color joints in the same color space as the contacts.
