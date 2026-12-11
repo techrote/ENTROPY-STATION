@@ -3,8 +3,8 @@ extends RefCounted
 ## No sibling source import, solver calls, Node references or unit guessing.
 
 const FX = preload("res://presentation/fx/spatial_fx.gd")
-const OBSERVED_PHYSICAL_COMMIT: String = "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1"
-const OBSERVED_HABITAT_COMMIT: String = "31360c36b4ec26457dde48f972b82f4c4121316d"
+const OBSERVED_PHYSICAL_COMMIT: String = "beb3691f7379983e181f2507b9ba377179baeffd"
+const OBSERVED_HABITAT_COMMIT: String = "12ad0396b05654d37366b87aebfe781201632dbc"
 
 static func physical_snapshot(record: Dictionary, completed_tick: int, sequence: int) -> Dictionary:
 	if completed_tick < 0 or sequence < 0:
@@ -12,6 +12,11 @@ static func physical_snapshot(record: Dictionary, completed_tick: int, sequence:
 	var id: Variant = record.get("entity_id", "")
 	if not id is String or str(id).is_empty():
 		return _reject("physical record requires stable entity_id")
+	var state: Variant = record.get("state", {})
+	if not state is Dictionary:
+		return _reject("physical record state must be an object")
+	if state.get("pose_frame", "") == "physical_principal_axes":
+		return _reject("persistent principal-axis pose requires an explicit hull transform; use spacecraft.snapshot() for presentation")
 	var pose: Dictionary = {}
 	if record.has("pose_m"):
 		if not record["pose_m"] is Dictionary:
@@ -144,6 +149,10 @@ static func habitat_event(event: Dictionary, binding: Dictionary) -> Dictionary:
 	var mapped: Array = mapping[kind]
 	var payload: Dictionary = binding.duplicate(true)
 	payload["intensity"] = mapped[2]
+	if kind == "thermal_trip":
+		payload["power_fraction"] = 0.0
+	elif kind == "fire_extinguished":
+		payload["smoke_density"] = 0.0
 	var adapted: Dictionary = {
 		"schema_version": event.get("schema_version", -1), "entity_id": source,
 		"generation": event.get("generation", -1), "tick": event.get("tick", -1),
@@ -151,23 +160,44 @@ static func habitat_event(event: Dictionary, binding: Dictionary) -> Dictionary:
 	}
 	return _event_result(adapted)
 
-static func pressure_flow(request: Dictionary, binding: Dictionary, sequence: int) -> Dictionary:
+static func pressure_flow(request: Dictionary, binding: Dictionary, sequence: int = -1) -> Dictionary:
 	if request.get("event_type", "") != "pressure_flow_request":
 		return _reject("requires a pressure_flow_request")
-	var source: String = habitat_source_id(str(request.get("graph_id", "")), "flow:" + str(request.get("connection_id", "")))
-	if source.is_empty() or str(request.get("connection_id", "")).is_empty():
+	# Mission 003's current immutable envelope stores physical flow fields in payload.
+	# The earlier flat adapter shape remains explicit legacy input, never mixed with payload.
+	var flow: Dictionary = request
+	var shape: String = "legacy_flat"
+	if request.has("payload"):
+		if not request["payload"] is Dictionary:
+			return _reject("pressure-flow payload must be an object")
+		flow = request["payload"]
+		shape = "payload"
+		for key in ["connection_id", "pressure_delta_pa"]:
+			if request.has(key):
+				return _reject("ambiguous mixed flat/payload flow fields")
+	var graph_id: Variant = request.get("graph_id", "")
+	var connection_id: Variant = flow.get("connection_id", "")
+	if not graph_id is String or str(graph_id).is_empty() or not connection_id is String or str(connection_id).is_empty():
 		return _reject("flow request requires graph and connection identity")
-	var pressure: Variant = request.get("pressure_delta_pa", null)
-	if not FX._is_number(pressure) or not is_finite(float(pressure)):
-		return _reject("pressure_delta_pa must be finite")
+	var source: String = habitat_source_id(graph_id, "flow:" + connection_id)
+	var pressure: Variant = flow.get("pressure_delta_pa", null)
+	if not FX._is_number(pressure) or not is_finite(float(pressure)) or float(pressure) < 0.0:
+		return _reject("pressure_delta_pa must be a nonnegative finite upstream pressure difference")
+	var ordering: Variant = request.get("sequence", sequence)
+	if request.has("sequence") and sequence >= 0 and ordering != sequence:
+		return _reject("explicit sequence disagrees with the authoritative envelope")
 	var payload: Dictionary = binding.duplicate(true)
 	payload["pressure_delta_pa"] = pressure
 	var adapted: Dictionary = {
 		"schema_version": request.get("schema_version", -1), "entity_id": source,
 		"generation": request.get("generation", -1), "tick": request.get("tick", -1),
-		"sequence": sequence, "event_type": "hull.breach", "payload": payload
+		"sequence": ordering, "event_type": "hull.breach", "payload": payload
 	}
-	return _event_result(adapted)
+	var result: Dictionary = _event_result(adapted)
+	if result["accepted"]:
+		result["source_envelope_shape"] = shape
+		result["physical_force_applied"] = false
+	return result
 
 static func machine_state(machine: Dictionary, binding: Dictionary, completed_tick: int, sequence: int) -> Dictionary:
 	var id: String = str(machine.get("id", ""))

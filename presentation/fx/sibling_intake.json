@@ -1,8 +1,72 @@
 {
   "schema_version": 1,
-  "purpose": "Read-only sibling interface authentication; no donor implementation copied",
+  "purpose": "Read-only pinned sibling interface authentication; no donor implementation copied",
   "observed_at_utc": "2026-12-11",
-  "sections": [
+  "source_imported": false,
+  "sibling_runtime_integration_qualified": false,
+  "notes": [
+    "Historical function-section witnesses remain below with their original source identities and limitations.",
+    "Current review used exact Git blobs at the two recorded revisions. Synthetic reconstructed envelope values are boundary tests, not runtime outputs from either sibling.",
+    "No source was imported, no sibling branch was changed, and no live cumulative simulation qualification is claimed."
+  ],
+  "current_review": {
+    "physical_commit": "beb3691f7379983e181f2507b9ba377179baeffd",
+    "habitat_commit": "12ad0396b05654d37366b87aebfe781201632dbc",
+    "evidence_class": "source_interface_inspection_and_synthetic_boundary_fixtures",
+    "sibling_runtime_integration_qualified": false,
+    "files": [
+      {
+        "path": "docs/physics/integration.md",
+        "blob": "8f5b33f27e6c21298c406807ef2157c29c951aa3"
+      },
+      {
+        "path": "gameplay/actors/astronaut_3d.gd",
+        "blob": "f8ae953de55db55776415ce4b03f749ca57bd9b4",
+        "functions": [
+          "snapshot"
+        ]
+      },
+      {
+        "path": "gameplay/spacecraft/spacecraft_body_3d.gd",
+        "blob": "910a482de90e38a039515d86d64584828cfef3d9",
+        "functions": [
+          "snapshot",
+          "hull_transform",
+          "entity_record"
+        ]
+      },
+      {
+        "path": "docs/habitat/integration.md",
+        "blob": "64034c4ae8477d6c383310ae993d6864793e0922"
+      },
+      {
+        "path": "simulation/habitat/habitat_simulation.gd",
+        "blob": "a955a1bf49b18ba9a210a849320cd08f4b3f7edc",
+        "functions": [
+          "_emit",
+          "machine",
+          "_gas_step"
+        ]
+      },
+      {
+        "path": "simulation/habitat/gas_physics.gd",
+        "blob": "6a08e7eae4d115eaa44368b7913a085ffac52469",
+        "functions": [
+          "initialise",
+          "flow_mol_s",
+          "transfer"
+        ]
+      }
+    ],
+    "findings": [
+      "Current habitat pressure-flow requests contain connection_id and pressure_delta_pa inside payload and carry their own canonical tick/sequence/generation.",
+      "The flat legacy input remains accepted only as an explicit separate shape; mixed flat/payload flow fields are rejected.",
+      "The current spacecraft live snapshot orientation is the hull frame. Its persistent entity_record pose is explicitly physical_principal_axes and cannot be silently consumed as a hull transform.",
+      "The physical engine reference remains Godot 4.7.2; no shared pin or sibling source was imported.",
+      "Habitat sector geometry/pressure topology remains authoritative to its owner. Art packs are not drop-in geometry conversions for arbitrary existing room extents."
+    ]
+  },
+  "historical_sections": [
     {
       "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
       "path": "gameplay/actors/astronaut_2d.gd",
@@ -57,11 +121,5 @@
       "observed_section_matches_commit": true,
       "consumed_identity_pose_fields_match": true
     }
-  ],
-  "source_imported": false,
-  "sibling_runtime_integration_qualified": false,
-  "notes": [
-    "Concurrent astronaut work added inertia inside the ignored state object after initial intake; identity/pose fields consumed here still match the pinned commit.",
-    "Interface observation is not runtime qualification, code extraction, or admission of either sibling."
   ]
 }
