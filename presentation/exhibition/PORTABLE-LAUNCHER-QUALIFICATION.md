@@ -59,3 +59,41 @@ The dedicated owned workflow `visual-launchers-002.yml` performs this sequence o
 Ubuntu 24.04 and Windows Server 2022. It performs native headless qualification;
 it does not rerun artistic rendering or substitute software timings for the
 reference TITAN RTX performance target.
+
+
+## Measured native results
+
+[Workflow 48696471172](https://github.com/techrote/ENTROPY-STATION/actions/runs/48696471172)
+passed both native jobs on exact source
+`3f0d850cb0cb5c2599ec74ae7f373da36eebc90b`, tree
+`8a7ee4b31c064df7688a713531e4f5ea1e34f768`. Each job passed all 17 native source,
+import and functional gates, then exercised the actual shipped launcher both in
+the staged package and after fresh archive extraction. Each launcher execution
+passed six scene/streaming assertions with zero engine errors, no timeout, exact
+argument preservation and the correct packaged project root.
+
+| Native platform | Fresh verified files | Fresh verified bytes | Immutable evidence commit |
+| --- | ---: | ---: | --- |
+| Linux x64 | 826 | 527,958,440 | [1e7ca8c](https://github.com/techrote/ENTROPY-STATION/tree/1e7ca8c2915c6f974945b2ea359432b85ce97b6e/presentation/exhibition/evidence/launcher-delivery-48696471172-Linux-x64) |
+| Windows x64 | 827 | 562,623,317 | [6335c75](https://github.com/techrote/ENTROPY-STATION/tree/6335c75c867ba75fea1a3efaec381602199eed2d/presentation/exhibition/evidence/launcher-delivery-48696471172-Windows-x64) |
+
+The Windows witness started in an unrelated C: temporary directory and loaded
+the D: package through `000PLAY.bat`. Linux executed `000PLAY.sh` from an unrelated
+`/tmp` directory. Both fresh package paths contained spaces. The
+[machine-readable results](portable-launcher-qualification.json) retain exact
+launcher paths/hashes, commands, argument arrays, archive hashes and receipt
+blob identities.
+
+Initial [run 48696147293](https://github.com/techrote/ENTROPY-STATION/actions/runs/48696147293)
+is preserved as an adverse observer result. Both launchers actually passed the
+scene and argument checks, but the initial verifier wrongly required the already
+consumed `--headless` flag to remain visible. Its failed Linux and Windows
+receipts remain at `ea2b40a565353a5424fcdc2a91b2e4c5e652b6d2` and
+`fb1dedb7d33df470a4d159777e26c9b2f0644e1e`. The corrected check uses actual
+DisplayServer identity, exact script selection and the resolved project root.
+
+These archives validate the launcher source on the earlier art collection
+inherited from parent checkpoint `6ec2fd6`. The parent's final combined source
+must receive its own rebuilt evaluator and source-bound receipts. Neither this
+headless result nor a successful launcher handoff establishes ordinary graphical
+startup, hardware rendering or the 60/120 FPS target.
