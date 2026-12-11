@@ -22,12 +22,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - variant: control
-            source_ref: workflow
-          - variant: empty
-            source_ref: workflow
-          - variant: c3-recovered
-            source_ref: 532957e3c7b3c23cd655f1732e113b491d109ebc
           - variant: narrowed
             source_ref: workflow
     runs-on: ubuntu-24.04

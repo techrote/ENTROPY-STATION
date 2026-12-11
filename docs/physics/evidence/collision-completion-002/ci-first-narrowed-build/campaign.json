@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "INCOMPLETE",
+  "variant": "narrowed",
+  "source": {
+    "commit": "af84b4c1ca060082642d767c7b632ebad33e8202",
+    "tree": "4c2dfe17002492f9b24e46b10d2f93296133f15e",
+    "dirty": false
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD_UNSELECTED",
+  "original_instruments": {
+    "native_momentum_probe.rs": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+    "native_collision_005.rs": "7c04b91587e810b4218369753e218207fa306b5a6b5a0f3ab602fe799b42465c",
+    "native_collision_index_005_2d.rs": "25b4ba6dacf069b7ea23ca1b4593b7ac8d48fca1dd7d14ed399560363dd1b78e",
+    "native_collision_operational_005.rs": "a1396935a733c0acf9af47bb3508af7e5ed1e8e78358d949e73eb2208d11f29d"
+  },
+  "populations": [
+    {
+      "label": "native-original",
+      "command": [
+        "/usr/bin/python",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/tools/physical/native_collision_probe_005.py",
+        "build-run",
+        "--cooperative-bvh-join",
+        "--empty-contact-recycle",
+        "--mode",
+        "capsule-bvh",
+        "--work",
+        "/home/runner/work/_temp/collision-completion-narrowed/work/native-original",
+        "--output",
+        "/home/runner/work/_temp/collision-completion-narrowed/evidence/native-original",
+        "--target",
+        "/home/runner/work/_temp/collision-completion-narrowed/target",
+        "--cache",
+        "/home/runner/work/_temp/collision-completion-narrowed/cache",
+        "--jobs",
+        "2",
+        "--capsule-support"
+      ],
+      "actual_exit": 2,
+      "elapsed_s": 54.738788092,
+      "status": "MISSING",
+      "report": "native-original/native-collision-observations.json",
+      "report_sha256": null,
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2956051,
+        "sha256": "8a7e191d13ff86efd18633efa995cc4cc67db60374fe95ac11586b5dfa96c4b6"
+      }
+    }
+  ],
+  "workflow_run_id": "48835806087",
+  "workflow_run_attempt": "1",
+  "error": "RuntimeError: Incomplete qualification: native-original"
+}

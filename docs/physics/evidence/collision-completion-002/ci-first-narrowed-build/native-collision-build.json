@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+  "source": {
+    "commit": "af84b4c1ca060082642d767c7b632ebad33e8202",
+    "tree": "4c2dfe17002492f9b24e46b10d2f93296133f15e",
+    "dirty": false
+  },
+  "mode": "capsule-bvh",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "wrapper_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+  "status": "INCOMPLETE",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "profile": "dev opt-level=1 debug=0",
+  "selected_backend_changed": false,
+  "executables": [],
+  "cooperative_bvh_join": true,
+  "empty_contact_recycle": true,
+  "relative_rotation": false,
+  "gap_continuation": false,
+  "capsule_support": true,
+  "incremental_compilation": false,
+  "commands": [
+    {
+      "command": [
+        "rustc",
+        "+1.94.0",
+        "-vV"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.01583651800000041,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "rustc.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "-vV"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.032003326999998194,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "cargo.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "fetch",
+        "--locked"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/seed",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 1.317988532000001,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "seed-fetch.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--features",
+        "serde-serialize,parallel,single-dim3,api-custom"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/seed",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.1037114619999997,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "seed-3d-features.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--features",
+        "serde-serialize,parallel,single-dim2,api-custom"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/seed",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.10399167500000317,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "seed-2d-features.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "metadata",
+        "--offline",
+        "--format-version=1"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/probe",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.10193619100000006,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "resolved-features.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--offline",
+        "--locked",
+        "-j",
+        "2"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/probe",
+      "returncode": 101,
+      "process_returncode": 101,
+      "elapsed_s": 52.239783147000004,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "build.log"
+    }
+  ],
+  "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)\nbinary: rustc\ncommit-hash: 4a4ef493e3a1488c6e321570238084b38948f6db\ncommit-date: 2026-03-02\nhost: x86_64-unknown-linux-gnu\nrelease: 1.94.0\nLLVM version: 21.1.8",
+  "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)\nrelease: 1.94.0\ncommit-hash: 85eff7c80277b57f78b11e28d14154ab12fcf643\ncommit-date: 2026-01-15\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.2 (sys:0.20.3 vendored)\nlibcurl: 8.17.0-DEV (sys:0.4.84+curl-8.17.0 vendored ssl:OpenSSL/3.5.4)\nssl: OpenSSL 3.5.4 30 Sep 2025\nos: Ubuntu 24.4.0 (noble) [64-bit]",
+  "seed": [
+    {
+      "path": "Cargo.toml",
+      "url": "https://raw.githubusercontent.com/appsinacup/godot-rapier-physics/7bd25b62de20078419f059e6a157df5ded350902/Cargo.toml",
+      "git_blob": "3c4c89b856d29434874eb2932306fd0e06335df3",
+      "sha256": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb",
+      "bytes": 3344
+    },
+    {
+      "path": "Cargo.lock",
+      "url": "https://raw.githubusercontent.com/appsinacup/godot-rapier-physics/7bd25b62de20078419f059e6a157df5ded350902/Cargo.lock",
+      "git_blob": "e8b6784a45aa6e2de36613532f8801b5c2340bc3",
+      "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+      "bytes": 30467
+    }
+  ],
+  "wrapper_3d_feature_union": {
+    "rapier3d": {
+      "version": "0.36.1",
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "enhanced-determinism",
+        "f32",
+        "parallel",
+        "serde-serialize",
+        "std"
+      ]
+    },
+    "parry3d": {
+      "version": "0.31.1",
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "downcast-rs",
+        "ena",
+        "enhanced-determinism",
+        "f32",
+        "hashbrown",
+        "indexmap",
+        "parallel",
+        "rayon",
+        "required-features",
+        "rstar",
+        "serde",
+        "serde-serialize",
+        "serde_arrays",
+        "slab",
+        "smallvec",
+        "spade",
+        "std"
+      ]
+    },
+    "glamx": {
+      "version": "0.3.1",
+      "features": [
+        "all-types",
+        "approx",
+        "default",
+        "f64",
+        "float-types",
+        "glamx-serde",
+        "i16",
+        "i32",
+        "i64",
+        "i8",
+        "integer-types",
+        "isize",
+        "libm",
+        "nalgebra",
+        "nostd-libm",
+        "scalar-math",
+        "serde",
+        "size-types",
+        "std",
+        "u16",
+        "u32",
+        "u64",
+        "u8",
+        "usize"
+      ]
+    },
+    "serde_json": {
+      "version": "1.0.154",
+      "features": [
+        "default",
+        "std"
+      ]
+    }
+  },
+  "wrapper_parry2d_features": {
+    "version": "0.31.1",
+    "features": [
+      "alloc",
+      "default",
+      "dim2",
+      "downcast-rs",
+      "ena",
+      "enhanced-determinism",
+      "f32",
+      "hashbrown",
+      "indexmap",
+      "parallel",
+      "rayon",
+      "required-features",
+      "serde",
+      "serde-serialize",
+      "serde_arrays",
+      "slab",
+      "smallvec",
+      "spade",
+      "std"
+    ]
+  },
+  "native_derivations": [
+    {
+      "crate": "rapier2d",
+      "archive": {
+        "name": "rapier2d-0.36.1.crate",
+        "url": "https://static.crates.io/crates/rapier2d/rapier2d-0.36.1.crate",
+        "expected_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+        "actual_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+        "bytes": 796697,
+        "reused_verified_cache": false
+      },
+      "patches": [
+        {
+          "predecessor_fragment_sha256": "c917f4e254728659cd0a5765670a9c0136a177d863cf0d4938fccfe354e0cce2",
+          "activation": [
+            {
+              "source": "src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",
+              "original_git_blob": "68e496f85be8db7770d5bbabad332609e4de2328",
+              "modified_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a"
+            },
+            {
+              "source": "src/pipeline/physics_pipeline/substep.rs",
+              "original_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+              "original_git_blob": "913cc7ac7458fb6091d8f3396143ad0746758369",
+              "modified_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0"
+            }
+          ]
+        },
+        {
+          "mode": "relative-swept-bvh-005",
+          "source_files": [
+            {
+              "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/rapier2d/src/dynamics/ccd/sweeps.rs",
+              "original_sha256": "1be25a13398bd432608b5eb4be3e775266c786a4d4165983dd93ef4ff27f3cae",
+              "modified_sha256": "2d12706d01ad63921c2823c640e01eb99f218f05b1fa4768655f2208ae34d480",
+              "patch_sha256": "ce0789514292cd5d7977b8a3d7892a75cd80d24e900daa7847ab7af8627f9fa5"
+            },
+            {
+              "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/rapier2d/src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+              "modified_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+              "patch_sha256": "c73a6f0d0f78702855d4ba1e8dc492cd5e438ad16e36a544ac476cadcba59d37"
+            }
+          ],
+          "query_order": "original enabled-collider iteration order",
+          "persistent_broadphase_mutation": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/rapier2d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "ebf88ea45269d79a82f164df94840395cafe64e89acd8850188280fbd69e3469",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        }
+      ],
+      "vcs": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier2d"
+      }
+    },
+    {
+      "crate": "rapier3d",
+      "archive": {
+        "name": "rapier3d-0.36.1.crate",
+        "url": "https://static.crates.io/crates/rapier3d/rapier3d-0.36.1.crate",
+        "expected_sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+        "actual_sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+        "bytes": 872641,
+        "reused_verified_cache": false
+      },
+      "patches": [
+        {
+          "predecessor_fragment_sha256": "c917f4e254728659cd0a5765670a9c0136a177d863cf0d4938fccfe354e0cce2",
+          "activation": [
+            {
+              "source": "src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",
+              "original_git_blob": "68e496f85be8db7770d5bbabad332609e4de2328",
+              "modified_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a"
+            },
+            {
+              "source": "src/pipeline/physics_pipeline/substep.rs",
+              "original_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+              "original_git_blob": "913cc7ac7458fb6091d8f3396143ad0746758369",
+              "modified_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0"
+            }
+          ]
+        },
+        {
+          "mode": "relative-swept-bvh-005",
+          "source_files": [
+            {
+              "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/rapier3d/src/dynamics/ccd/sweeps.rs",
+              "original_sha256": "1be25a13398bd432608b5eb4be3e775266c786a4d4165983dd93ef4ff27f3cae",
+              "modified_sha256": "2d12706d01ad63921c2823c640e01eb99f218f05b1fa4768655f2208ae34d480",
+              "patch_sha256": "3abd2fa4c8f7a609932865581386a7076f7ac1d29aca215e412f079b35d558e6"
+            },
+            {
+              "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/rapier3d/src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+              "modified_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+              "patch_sha256": "1c36c2163940dc49ac98761b63dababa998e2638f9568ba5b9d962a477f66f91"
+            }
+          ],
+          "query_order": "original enabled-collider iteration order",
+          "persistent_broadphase_mutation": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/rapier3d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "82f5f87812cd73fb3ece81f06a4992caf767300f6d3217f09ff6c2ebaafde595",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        }
+      ],
+      "vcs": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier3d"
+      }
+    },
+    {
+      "crate": "parry3d",
+      "archive": {
+        "name": "parry3d-0.31.1.crate",
+        "url": "https://static.crates.io/crates/parry3d/parry3d-0.31.1.crate",
+        "expected_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+        "actual_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+        "bytes": 681886,
+        "reused_verified_cache": false
+      },
+      "vcs": {
+        "git": {
+          "sha1": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/parry3d"
+      },
+      "patches": [
+        {
+          "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/parry3d/src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+          "original_sha256": "0b04715a1315ec2b0aeedde5e0a5d5c6447d13f68ad5c50d9dbcf0e837a56915",
+          "modified_sha256": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c",
+          "patch_sha256": "496049b7268d2faf07442f4bea760ae2e560f23b4b446985d0bb9ac2b1735de6",
+          "policy": "two endpoint contacts only for parallel lateral capsule axes",
+          "fragment_sha256": "4c04ba3475fde2ae08183b9fd1dfaffa335869c9526dc38412e69e1aca1c00eb",
+          "upstream_archive_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+          "upstream_commit": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "disposition": "EXPERIMENTAL_HOLD"
+        }
+      ]
+    },
+    {
+      "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/rapier2d/src/geometry/narrow_phase/pair_update.rs",
+      "original_sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016",
+      "modified_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+      "patch_sha256": "f5d02be28904f34e070426006e2d2be6b692423c367e07177fceed8353dd29d8",
+      "disposition": "EXPERIMENTAL_HOLD",
+      "policy": "no uncertified relative drift for empty contact manifolds",
+      "active_contact_recycling_changed": false,
+      "prediction_distance_changed": false,
+      "solver_settings_changed": false
+    },
+    {
+      "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/rapier3d/src/geometry/narrow_phase/pair_update.rs",
+      "original_sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016",
+      "modified_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+      "patch_sha256": "07930395a6d4224732b52f78ab26fedd26ba5212dcc36de4770afac2f11e8fb2",
+      "disposition": "EXPERIMENTAL_HOLD",
+      "policy": "no uncertified relative drift for empty contact manifolds",
+      "active_contact_recycling_changed": false,
+      "prediction_distance_changed": false,
+      "solver_settings_changed": false
+    },
+    {
+      "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/parry3d/src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+      "original_sha256": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c",
+      "modified_sha256": "7d6c7960ea668794c89ac561110b52a120a86436d62b5828ad4a08d2f6de87a2",
+      "patch_sha256": "bb97c19c57d956626875c0576ebeac49afdde7e54d6c92125109850e5590d198",
+      "fragment_sha256": "bff3afaa498d5c41aa9dc35b1cd11d92b6435fd704ec8b4dccdecaa08fecf30b",
+      "physical_geometry_changed": false,
+      "prediction_distance_changed": false,
+      "policy": "two actual capsule-surface witnesses sharing the contact normal within local floating-point roundoff",
+      "disposition": "EXPERIMENTAL_HOLD_UNSELECTED"
+    },
+    {
+      "source": "/home/runner/work/_temp/collision-completion-narrowed/work/native-original/sources/rapier3d/src/geometry/narrow_phase/pair_update.rs",
+      "original_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+      "modified_sha256": "a27ea3d046510ca23c5596ab7311f521b9eea5a064f57b5f511e5030a5f7bd20",
+      "patch_sha256": "3a3e1865120296e3d6bd443cd9fc95e362d28db4108036ccac3ff26a386b9433",
+      "disposition": "EXPERIMENTAL_HOLD_UNSELECTED",
+      "non_capsule_recycling_changed": false,
+      "solver_settings_changed": false,
+      "fragment_sha256": "9305f5bda07f12ed73efc16c4b70f66802d2af05b1403fe22a1ca73146c9f4cd",
+      "policy": "refresh a one-to-two physical capsule feature transition; extra candidate reach requires a true physical cast"
+    }
+  ],
+  "native_source_inventory": {
+    "path": "native-source-inventory.json",
+    "sha256": "bc15da3ed85d11d9f96ed441e2120744df87ddf5af65233cae32637f82dacffe",
+    "file_count": 1039,
+    "verified_before_and_after_build": false,
+    "scope": "Actual post-patch native Rust sources and Cargo manifests; wrapper feature seed is separately authenticated"
+  },
+  "instruments": [
+    {
+      "instrument": "historical_momentum",
+      "source": "native_momentum_probe.rs",
+      "sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8"
+    },
+    {
+      "instrument": "collision_3d",
+      "source": "native_collision_005.rs",
+      "sha256": "7c04b91587e810b4218369753e218207fa306b5a6b5a0f3ab602fe799b42465c"
+    },
+    {
+      "instrument": "index_2d",
+      "source": "native_collision_index_005_2d.rs",
+      "sha256": "25b4ba6dacf069b7ea23ca1b4593b7ac8d48fca1dd7d14ed399560363dd1b78e"
+    },
+    {
+      "instrument": "capsule_support_3d",
+      "source": "native_capsule_support_oracle_005.rs",
+      "sha256": "cc8a645c90ac843e577ac5bcddea8bf416e688f1ee1baa4320ce4c108f2a0da3"
+    }
+  ],
+  "registry_archives": [
+    {
+      "name": "allocator-api2",
+      "version": "0.2.21",
+      "sha256": "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923",
+      "bytes": 63622
+    },
+    {
+      "name": "approx",
+      "version": "0.5.1",
+      "sha256": "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6",
+      "bytes": 15100
+    },
+    {
+      "name": "arrayvec",
+      "version": "0.7.8",
+      "sha256": "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56",
+      "bytes": 33260
+    },
+    {
+      "name": "autocfg",
+      "version": "1.5.1",
+      "sha256": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+      "bytes": 18911
+    },
+    {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+      "bytes": 51678
+    },
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "sha256": "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797",
+      "bytes": 54075
+    },
+    {
+      "name": "byteorder",
+      "version": "1.5.0",
+      "sha256": "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b",
+      "bytes": 23288
+    },
+    {
+      "name": "crossbeam-deque",
+      "version": "0.8.8",
+      "sha256": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+      "bytes": 24634
+    },
+    {
+      "name": "crossbeam-epoch",
+      "version": "0.9.21",
+      "sha256": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+      "bytes": 47936
+    },
+    {
+      "name": "crossbeam-utils",
+      "version": "0.8.23",
+      "sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+      "bytes": 47174
+    },
+    {
+      "name": "downcast-rs",
+      "version": "2.0.2",
+      "sha256": "117240f60069e65410b3ae1bb213295bd828f707b5bec6596a1afc8793ce0cbc",
+      "bytes": 12730
+    },
+    {
+      "name": "either",
+      "version": "1.19.0",
+      "sha256": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be",
+      "bytes": 22501
+    },
+    {
+      "name": "ena",
+      "version": "0.14.4",
+      "sha256": "eabffdaee24bd1bf95c5ef7cec31260444317e72ea56c4c91750e8b7ee58d5f1",
+      "bytes": 23421
+    },
+    {
+      "name": "equivalent",
+      "version": "1.0.3",
+      "sha256": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826",
+      "bytes": 7495
+    },
+    {
+      "name": "foldhash",
+      "version": "0.2.0",
+      "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb",
+      "bytes": 23329
+    },
+    {
+      "name": "glam",
+      "version": "0.30.10",
+      "sha256": "19fc433e8437a212d1b6f1e68c7824af3aed907da60afa994e7f542d18d12aa9",
+      "bytes": 773605
+    },
+    {
+      "name": "glam",
+      "version": "0.31.1",
+      "sha256": "556f6b2ea90b8d15a74e0e7bb41671c9bdf38cd9f78c284d750b9ce58a2b5be7",
+      "bytes": 829131
+    },
+    {
+      "name": "glam",
+      "version": "0.32.1",
+      "sha256": "f70749695b063ecbf6b62949ccccde2e733ec3ecbbd71d467dca4e5c6c97cca0",
+      "bytes": 830817
+    },
+    {
+      "name": "glam",
+      "version": "0.33.12",
+      "sha256": "37bfe73dc8ec21f54d181e5a60554327ec3f1c600c455a75ccbfc65d2106a6c4",
+      "bytes": 833998
+    },
+    {
+      "name": "glamx",
+      "version": "0.3.1",
+      "sha256": "28d74079318e3a077bd3d15faa90fde24fa37bb9f157f92f853e6019a15fd413",
+      "bytes": 28827
+    },
+    {
+      "name": "hash32",
+      "version": "0.3.1",
+      "sha256": "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606",
+      "bytes": 10273
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.16.1",
+      "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100",
+      "bytes": 147785
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.17.1",
+      "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a",
+      "bytes": 155512
+    },
+    {
+      "name": "heapless",
+      "version": "0.8.0",
+      "sha256": "0bfb9eb618601c89945a70e254898da93b13be0388091d42117462b265bb3fad",
+      "bytes": 77802
+    },
+    {
+      "name": "indexmap",
+      "version": "2.14.2",
+      "sha256": "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855",
+      "bytes": 103014
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.18",
+      "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+      "bytes": 15935
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "sha256": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981",
+      "bytes": 164243
+    },
+    {
+      "name": "log",
+      "version": "0.4.35",
+      "sha256": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c",
+      "bytes": 54093
+    },
+    {
+      "name": "matrixmultiply",
+      "version": "0.3.11",
+      "sha256": "3f607c237553f086e7043417a51df26b2eb899d3caff94e6a67592ff992fedc7",
+      "bytes": 51167
+    },
+    {
+      "name": "memchr",
+      "version": "2.8.3",
+      "sha256": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+      "bytes": 99165
+    },
+    {
+      "name": "nalgebra",
+      "version": "0.35.0",
+      "sha256": "adc43a60c217b0c6ff46e47f26911015ad8d2e5a8be1af668c67e370d99a4346",
+      "bytes": 396463
+    },
+    {
+      "name": "nalgebra-macros",
+      "version": "0.3.0",
+      "sha256": "973e7178a678cfd059ccec50887658d482ce16b0aa9da3888ddeab5cd5eb4889",
+      "bytes": 13091
+    },
+    {
+      "name": "num-bigint",
+      "version": "0.4.8",
+      "sha256": "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367",
+      "bytes": 109961
+    },
+    {
+      "name": "num-complex",
+      "version": "0.4.6",
+      "sha256": "73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495",
+      "bytes": 30352
+    },
+    {
+      "name": "num-derive",
+      "version": "0.5.1",
+      "sha256": "e4e98dc3b890f6c23a0f9d3d491a2823d0dea0fa656302a13dd225fa924112a8",
+      "bytes": 15779
+    },
+    {
+      "name": "num-integer",
+      "version": "0.1.47",
+      "sha256": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+      "bytes": 23502
+    },
+    {
+      "name": "num-rational",
+      "version": "0.4.2",
+      "sha256": "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824",
+      "bytes": 28159
+    },
+    {
+      "name": "num-traits",
+      "version": "0.2.19",
+      "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+      "bytes": 51631
+    },
+    {
+      "name": "ordered-float",
+      "version": "5.5.1",
+      "sha256": "7f59006ce1e204c30956638535b74d317bca99477b9356dfaec54c37f6f600ab",
+      "bytes": 34709
+    },
+    {
+      "name": "parry2d",
+      "version": "0.31.1",
+      "sha256": "fe1ba500175e957aaa27ddc92290ec8ff503d73331365443660816d6302e2a31",
+      "bytes": 635094
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "bytes": 59588
+    },
+    {
+      "name": "profiling",
+      "version": "1.0.18",
+      "sha256": "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5",
+      "bytes": 11931
+    },
+    {
+      "name": "profiling-procmacros",
+      "version": "1.0.18",
+      "sha256": "4488a4a36b9a4ba6b9334a32a39971f77c1436ec82c38707bce707699cc3bbcb",
+      "bytes": 6333
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "bytes": 31622
+    },
+    {
+      "name": "rawpointer",
+      "version": "0.2.1",
+      "sha256": "60a357793950651c4ed0f3f52338f53b2f809f32d83a07f72909fa13e4c6c1e3",
+      "bytes": 7490
+    },
+    {
+      "name": "rayon",
+      "version": "1.12.0",
+      "sha256": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+      "bytes": 183391
+    },
+    {
+      "name": "rayon-core",
+      "version": "1.13.0",
+      "sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+      "bytes": 73151
+    },
+    {
+      "name": "robust",
+      "version": "1.2.0",
+      "sha256": "4e27ee8bb91ca0adcf0ecb116293afa12d393f9c2b9b9cd54d33e8078fe19839",
+      "bytes": 476487
+    },
+    {
+      "name": "rstar",
+      "version": "0.13.1",
+      "sha256": "90e7279515baf3838062fa9c495a408bc2f3abbf9cd2ac8c2d4108b90fa29b89",
+      "bytes": 56398
+    },
+    {
+      "name": "safe_arch",
+      "version": "1.2.0",
+      "sha256": "42c6efa15875e6ecb39ca61fb0b0c1a40b84fac5a5ffe71eef7d1000c8eb3f5f",
+      "bytes": 92112
+    },
+    {
+      "name": "serde",
+      "version": "1.0.229",
+      "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+      "bytes": 83669
+    },
+    {
+      "name": "serde_arrays",
+      "version": "0.2.0",
+      "sha256": "94a16b99c5ea4fe3daccd14853ad260ec00ea043b2708d1fd1da3106dcd8d9df",
+      "bytes": 11341
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.229",
+      "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+      "bytes": 63100
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.229",
+      "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+      "bytes": 59864
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.154",
+      "sha256": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+      "bytes": 158079
+    },
+    {
+      "name": "simba",
+      "version": "0.10.2",
+      "sha256": "f1a7200d82ff1c7b4235efd12f11e2537a402c91cf83a5cb97ce80eef787fde7",
+      "bytes": 59795
+    },
+    {
+      "name": "slab",
+      "version": "0.4.12",
+      "sha256": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
+      "bytes": 19080
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.5",
+      "sha256": "149309498a5f7334b12ddae0cad8aba81ce785fe91755068867e017cf98fee46",
+      "bytes": 34819
+    },
+    {
+      "name": "spade",
+      "version": "2.15.1",
+      "sha256": "9699399fd9349b00b184f5635b074f9ec93afffef30c853f8c875b32c0f8c7fa",
+      "bytes": 499736
+    },
+    {
+      "name": "stable_deref_trait",
+      "version": "1.2.1",
+      "sha256": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
+      "bytes": 8186
+    },
+    {
+      "name": "static_assertions",
+      "version": "1.1.0",
+      "sha256": "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f",
+      "bytes": 18480
+    },
+    {
+      "name": "syn",
+      "version": "2.0.119",
+      "sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "bytes": 307407
+    },
+    {
+      "name": "syn",
+      "version": "3.0.9",
+      "sha256": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b",
+      "bytes": 313970
+    },
+    {
+      "name": "thiserror",
+      "version": "2.0.21",
+      "sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+      "bytes": 29021
+    },
+    {
+      "name": "thiserror-impl",
+      "version": "2.0.21",
+      "sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+      "bytes": 21637
+    },
+    {
+      "name": "typenum",
+      "version": "1.20.1",
+      "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+      "bytes": 105479
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "bytes": 48807
+    },
+    {
+      "name": "wide",
+      "version": "1.7.1",
+      "sha256": "d920ac99c3c8edce110cb8d07dbb324d6d026011dce85b1e9355b70f0adacc4f",
+      "bytes": 209737
+    },
+    {
+      "name": "zmij",
+      "version": "1.0.23",
+      "sha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+      "bytes": 28612
+    }
+  ],
+  "failure": "RuntimeError: build failed; inspect /home/runner/work/_temp/collision-completion-narrowed/evidence/native-original/build.log",
+  "elapsed_s": 54.576135443000005
+}

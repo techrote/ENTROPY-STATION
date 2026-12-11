@@ -43,7 +43,7 @@
         }
         // This scratch query cannot alter the persistent manifold or its
         // warm-start impulses. The real update below still matches contacts.
-        let mut candidate_manifolds = Vec::new();
+        let mut candidate_manifolds = crate::alloc::vec::Vec::new();
         let mut candidate_workspace = None;
         let result = query_dispatcher.contact_manifolds(&pos12, co1.shape.as_ref(), co2.shape.as_ref(),
             reach, &mut candidate_manifolds, &mut candidate_workspace);
