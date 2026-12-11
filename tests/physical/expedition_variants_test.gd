@@ -26,6 +26,7 @@ func _run() -> void:
         await ticks(4)
         var vessel_id: String=lab.VESSELS[index]
         var prefix: String=vessel_id+":"
+        var capture_readback: Dictionary = {}
         check(lab.initialized,prefix+"initialized")
         var retired: Node=lab.ship
         check(lab.select_vessel(index),prefix+"selection_admitted")
@@ -63,13 +64,16 @@ func _run() -> void:
         var obstacle:=StaticBody3D.new()
         var shape:=CollisionShape3D.new()
         var box:=BoxShape3D.new()
-        box.size=Vector3(1.3,2.5,1.3)
+        box.size=Vector3(0.4,2.0,0.4)
+        var hull_clearance: float = float(lab.ship.model.definition.boarding_point_m.x) - box.size.x*0.5 - float(lab.ship.model.definition.size_m.x)*0.5
+        check(hull_clearance>0.1,prefix+"hatch_blocker_clears_vessel_hull")
         shape.shape=box
         obstacle.add_child(shape)
         lab.exterior.add_child(obstacle)
         obstacle.global_position=preview.position_m
         await ticks(3)
-        check(not bool(lab.exit_ship().get("accepted",false)),prefix+"blocked_hatch_refused")
+        var blocked_departure: Dictionary = lab.exit_ship()
+        check(not bool(blocked_departure.get("accepted",false)) and str(blocked_departure.get("reason",""))=="departure_volume_blocked",prefix+"blocked_hatch_refused")
         check(lab.ship.occupant_id==lab.PLAYER and lab.actor.session.vehicle_id==lab.SHIP_ID,prefix+"blocked_exit_preserves_both_occupancy_records")
         check(absf(lab.ship.mass-empty_mass-100)<0.01 and lab.actor.freeze,prefix+"blocked_exit_preserves_crew_mass_and_exclusion")
         obstacle.queue_free()
@@ -79,6 +83,15 @@ func _run() -> void:
             check(absf(lab.ship.mass-empty_mass)<0.01,prefix+"crew_mass_removed_once")
             check(not lab.actor.freeze and lab.actor.visible and lab.actor.collision_layer!=0,prefix+"departed_actor_reactivated")
             check(not bool(lab.board_ship(true).get("accepted",false)),prefix+"secured_airlock_access_cannot_be_reused")
+            if index == 0:
+                lab.inject_input({"translation":Vector3.ZERO,"rotation":Vector3.ZERO,"crouch":true})
+                await ticks(5)
+                var compact_board: Dictionary = lab.board_ship()
+                check(not bool(compact_board.get("accepted",false)) and str(compact_board.get("reason",""))=="compact_geometry_not_represented",prefix+"compact_actor_boarding_refused_before_capture")
+                check(lab.ship.occupant_id.is_empty() and lab.actor.session.vehicle_id.is_empty() and absf(lab.ship.mass-empty_mass)<0.01 and not lab.actor.freeze,prefix+"compact_board_refusal_preserves_mass_and_both_authorities")
+                lab.inject_input({"translation":Vector3.ZERO,"rotation":Vector3.ZERO,"crouch":false})
+                await ticks(8)
+                check(lab.actor.physical_geometry_state().status=="standing_settled",prefix+"actor_stands_and_native_geometry_settles")
             check(bool(lab.board_ship().get("accepted",false)),prefix+"ordinary_exterior_hatch_reboards")
             lab.actor.global_position=Vector3(100,100,100)
             lab.actor.linear_velocity=Vector3(7,8,9)
@@ -107,6 +120,26 @@ func _run() -> void:
                 check(float(tow.length_m) < initial_length and float(tow.work_j) > 0.0,prefix+"pilot_reel_moves_real_winch_and_records_work")
                 check(bool(lab.toggle_tether().get("accepted",false)) and not lab.mechanics.tows.has(tow_id),prefix+"tow_release_removes_physical_link")
         if index == 0:
+            # Exercise actual focused-widget ownership against the polled input path.
+            lab.external_control = false
+            lab._capture_button.grab_focus()
+            lab._mouse_delta = Vector2(120.0,80.0)
+            var before_ui_sequence: int = lab.ship.model.last_sequence
+            Input.action_press("es_up")
+            Input.action_press("es_yaw_left")
+            await ticks(4)
+            check(lab.get_viewport().gui_get_focus_owner()==lab._capture_button and lab.ship.model.command.translation==Vector3.ZERO and lab.ship.model.command.rotation==Vector3.ZERO,prefix+"focused_widget_blocks_global_thrust_and_look")
+            check(lab.ship.model.last_sequence>before_ui_sequence and lab._mouse_delta==Vector2.ZERO,prefix+"focused_widget_publishes_fresh_neutral_and_discards_mouse")
+            Input.action_release("es_up")
+            Input.action_release("es_yaw_left")
+            Input.action_press("ui_cancel")
+            await ticks(1)
+            Input.action_release("ui_cancel")
+            check(lab.get_viewport().gui_get_focus_owner()==null and lab.ship.model.command.translation==Vector3.ZERO,prefix+"cancel_returns_focus_without_latched_thrust")
+            lab.external_control = true
+            var export_identity: Dictionary = lab.PERFORMANCE_CAPTURE.declared_build_identity({"source":{"commit":"fixture"},"dependency_receipt":{"native":"fixture-native"},"experimental_native_override":{"algorithm":"fixture"},"native_library_layout":[{"sha256":"fixture-sha"}]},"PROVENANCE.json")
+            check(export_identity.declared_dependencies.native=="fixture-native" and export_identity.experimental_native_override.algorithm=="fixture" and export_identity.native_library_layout[0].sha256=="fixture-sha",prefix+"capture_retains_export_dependencies_and_native_override")
+            check(export_identity.runtime_binary_hashes_verified==false and lab.PERFORMANCE_CAPTURE.declared_build_identity(null,"missing").status=="missing_or_invalid_provenance",prefix+"capture_does_not_claim_runtime_rehash")
             check(bool(lab.begin_performance_capture(0.25).accepted),prefix+"explicit_wall_clock_capture_begins")
             check(not bool(lab.begin_performance_capture(0.25).accepted),prefix+"duplicate_capture_start_preserves_recording")
             var deadline: int = Time.get_ticks_msec() + 3000
@@ -122,14 +155,28 @@ func _run() -> void:
             check(capture.get("owner_hardware_acceptance",true) == false and capture.get("headless",false) == (DisplayServer.get_name()=="headless"),
                 prefix+"capture_does_not_promote_host_to_owner_acceptance")
             check(str(capture.get("source",{}).get("commit","")).length() == 40,prefix+"capture_records_exact_staged_source")
+            var build_identity: Dictionary = capture.get("build_identity",{})
+            check(build_identity.get("status","")=="declared_receipt_not_rehashed" and not build_identity.get("declared_dependencies",{}).is_empty() and build_identity.get("runtime_binary_hashes_verified",true)==false,prefix+"capture_records_declared_native_identity_with_explicit_scope")
             check(bool(lab.last_performance_file.get("accepted",false)) and FileAccess.file_exists(str(lab.last_performance_file.get("path",""))),
                 prefix+"capture_saved_as_readable_json")
             if bool(lab.last_performance_file.get("accepted",false)):
                 var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(lab.last_performance_file.path))
-                check(saved is Dictionary and saved.frame_interval_ms == capture.frame_interval_ms,prefix+"saved_capture_matches_recorded_samples")
+                # JSON numbers are decoded as floats, including an integral count.
+                # Compare the actual numeric values, preserving exact float roundtrip.
+                var numeric_match: bool = saved is Dictionary and saved.get("frame_interval_ms") is Dictionary
+                if numeric_match:
+                    var expected: Dictionary = capture.frame_interval_ms
+                    var observed: Dictionary = saved.frame_interval_ms
+                    numeric_match = observed.size()==expected.size()
+                    for key: String in expected:
+                        numeric_match = numeric_match and observed.has(key) and float(observed.get(key,NAN))==float(expected[key])
+                    capture_readback={"count_type_before":typeof(expected.count),"count_type_after":typeof(observed.count),
+                        "expected":expected,"observed":observed,"exact_numeric_values":numeric_match}
+                check(numeric_match,prefix+"saved_capture_matches_recorded_samples")
                 DirAccess.remove_absolute(lab.last_performance_file.absolute_path)
         cases.append({"vessel_id":vessel_id,"empty_mass_kg":empty_mass,"generation":lab.ship.generation,
-            "departure":departure,"vehicle_authorities":lab.coordinator.active_authorities(lab.SHIP_ID)})
+            "departure":departure,"vehicle_authorities":lab.coordinator.active_authorities(lab.SHIP_ID),
+            "hatch_blocker_hull_clearance_m":hull_clearance,"capture_readback":capture_readback})
         lab.queue_free()
         await ticks(3)
     print("ES_PHYSICAL_RESULT ",JSON.stringify({"suite":"expedition_variants","checks":checks,"failures":failures,

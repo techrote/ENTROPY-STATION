@@ -16,6 +16,18 @@ var peak_active_3d: int = 0
 var peak_pairs_2d: int = 0
 var peak_pairs_3d: int = 0
 
+static func declared_build_identity(receipt: Variant, receipt_name: String) -> Dictionary:
+    if not receipt is Dictionary or not receipt.get("source") is Dictionary:
+        return {"status":"missing_or_invalid_provenance","receipt":receipt_name,"source":{},
+            "runtime_binary_hashes_verified":false}
+    var dependencies: Variant = receipt.get("dependencies",receipt.get("dependency_receipt",{}))
+    return {"status":"declared_receipt_not_rehashed","receipt":receipt_name,"source":receipt.source.duplicate(true),
+        "declared_dependencies":dependencies.duplicate(true) if dependencies is Dictionary else {},
+        "experimental_native_override":receipt.get("experimental_native_override",null),
+        "native_library_layout":receipt.get("native_library_layout",[]),
+        "declared_engine":receipt.get("engine_version",receipt.get("engine","")),
+        "runtime_binary_hashes_verified":false}
+
 func begin(context: Dictionary, duration_s: float = 60.0) -> Dictionary:
     if active:
         return {"accepted": false, "reason": "capture_already_active"}
@@ -85,6 +97,7 @@ func finish(context: Dictionary, reason: String = "manual") -> Dictionary:
         "requested_duration_completed": elapsed_s >= requested_s,
         "sample_capacity_reached": frame_intervals_ms.size() >= MAX_SAMPLES,
         "source": initial_context.get("source", {}).duplicate(true),
+        "build_identity":initial_context.get("build_identity",{}).duplicate(true),
         "initial_context": initial_context.duplicate(true), "final_context": context.duplicate(true),
         "engine": Engine.get_version_info(), "physics_ticks_per_second": Engine.physics_ticks_per_second,
         "actual_physics_ticks": Engine.get_physics_frames() - start_tick,

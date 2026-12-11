@@ -32,7 +32,7 @@ jobs:
           - lane: actors
             arguments: --suite actors --suite actors_lab
           - lane: spacecraft
-            arguments: --suite spacecraft --suite spacecraft_crew --suite spacecraft_state --suite spacecraft_assembly --suite spacecraft_hatch
+            arguments: --suite spacecraft --suite spacecraft_crew --suite spacecraft_state --suite spacecraft_assembly --suite spacecraft_hatch --suite spacecraft_scaling
           - lane: expedition
             arguments: --suite expedition --suite expedition_variants
     runs-on: ${{ matrix.os }}

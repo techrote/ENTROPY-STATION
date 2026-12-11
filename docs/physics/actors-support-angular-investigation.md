@@ -74,3 +74,29 @@ These eight import observations add 44 checks, bringing the expanded experiment 
 The actual release source was inspected at [`v0.36.1/src/bodies/rapier_body.rs`](https://github.com/appsinacup/godot-rapier-physics/blob/v0.36.1/src/bodies/rapier_body.rs), Git blob `dac06f70b8165952e2b62cd79abb3d7f299a22de`. Its `apply_central_force`, `apply_force` and `apply_torque` convert the supplied quantity using the most recent space timestep and call the native impulse API immediately. The separate constant-force API is not used by these experiments. Thus a held-force-versus-impulse distinction cannot explain this particular Node-phase path. The explicit impulse control instead checks timestep conversion, application-point moments and immediate exchange closure.
 
 The same source shows that the public direct-state transform and inverse mass/inertia are wrapper-maintained values. Linear and angular velocity getters read through the native engine. The telemetry's zero Node/direct-state pose difference and matching declared inertia do not, by themselves, prove synchronization of the deepest Rapier state. The report now limits that conclusion to the exposed PhysicsServer boundary. The changed-mass impulse response and immediate paired momentum measurements are deliberately stronger observations than reading cached property values. No dependency source was changed or copied into the product.
+
+## Executed timestep and import results: source 0be4f57
+
+Source `0be4f57f198fb4ca3096c14a8dbb78498221207f`, tree `f9d7d27af9052ebb346cb1de6c1e67cfd2517e67`, ran all 148 checks on both operating systems in [run 48697151372](https://github.com/techrote/ENTROPY-STATION/actions/runs/48697151372), actor jobs [149687185313 (Linux)](https://github.com/techrote/ENTROPY-STATION/actions/runs/48697151372/job/149687185313) and [149687185397 (Windows)](https://github.com/techrote/ENTROPY-STATION/actions/runs/48697151372/job/149687185397). The experiment retained 26 failures with zero script errors. Primary actors remained 297/297, laboratory 15/15, and sustained checks 21/21. Exact rows are retained in `docs/physics/evidence/actors-0be4f57-both-platforms.json`.
+
+### Equal-duration contact sweep
+
+Each force case applied exactly 2.0 seconds of force, then observed 0.1 seconds without force. Contact-enabled cases reported real contacts in both backends; contact-disabled cases reported none.
+
+| Rate | Contact-free loaded angular residual, 2D / 3D (kg·m²/s) | Contact-enabled loaded angular residual, 2D / 3D (kg·m²/s) |
+|---|---:|---:|
+| 30 Hz | 0.003929 / 0.005981 | 7.40005 / 7.45819 |
+| 60 Hz | 0.014138 / 0.024902 | 29.27378 / 29.92664 |
+| 120 Hz | 0.091479 / 0.064209 | 50.01807 / 40.42969 |
+
+The contact case does not converge toward the unchanged 2 kg·m²/s limit at smaller fixed steps. The 120 Hz no-contact case also fails its unchanged 0.05 kg·m²/s limit. Raising the tick rate therefore cannot be presented as a qualified fix.
+
+At 60 Hz, the explicit impulse contact probe measured a maximum immediate angular exchange error of only 0.000187 / 0.000366 kg·m²/s, but loaded angular residuals grew to 29.27325 / 29.92664 after simulation. The force and impulse paths give essentially the same later result. This supports a narrower inference: the large observed growth occurs during subsequent simulation/contact progression rather than from an algebraically omitted publication couple. It does not establish the internal native solver cause. All linear limits remained satisfied. The selected support controller and original failures remain unchanged.
+
+### Snapshot import result and minimal correction
+
+Both selected adapters already produce the correct 1 m/s increment for the 200 kg and 60 kg imports. The automatic-COM path therefore does not exhibit the spacecraft's stale-mass failure in these active standing fixtures.
+
+Both selected adapters do expose a stale pose immediately after import. The planar pose discrepancy is 5.38516 m with 0.65 rad rotation discrepancy. The volumetric discrepancy is 6.70820 m, with a 0.615387 maximum basis-axis discrepancy. The 3D angular impulse consequently differs from the imported rotated-inertia expectation by approximately 4.9674 N·m·s. The full-publication candidate flushes 3D transforms and reduces that error below 6.34e-7 N·m·s, with zero publication-only velocity/spin change; it does not flush the 2D pose, which remains stale.
+
+The justified correction is explicit transform publication after accepted imports in both dimensions, with corresponding activation/departure coverage. An unconditional spacecraft-style COM setter is inappropriate for selected astronauts: compact traversal offsets the collision capsule and relies on automatic shape-derived COM. No mass-reset or fixed-COM helper is selected. The next primary test revision must cover same-tick standing/compact imports and frozen/seat reactivation while preserving every former test.

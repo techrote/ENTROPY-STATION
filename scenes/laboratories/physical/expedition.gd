@@ -25,6 +25,7 @@ var pose_history = POSE_HISTORY.new()
 var performance_capture = PERFORMANCE_CAPTURE.new()
 var last_performance_capture: Dictionary = {}
 var last_performance_file: Dictionary = {}
+var _capture_build_identity: Dictionary = {}
 var _capture_button: Button
 var actor: Node
 var ship: RigidBody3D
@@ -130,6 +131,10 @@ func _export_smoke() -> void:
     await preload("res://tests/physical/export_smoke.gd").run(self)
 
 func _unhandled_input(event: InputEvent) -> void:
+    if get_viewport().gui_get_focus_owner() != null and not external_control:
+        _mouse_delta = Vector2.ZERO
+        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+        return
     if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if event.pressed else Input.MOUSE_MODE_VISIBLE
     elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -237,7 +242,15 @@ func _physics_process(delta: float) -> void:
             _message = "Airlock: " + str(receipt.get("reason","rejected"))
     if not is_instance_valid(actor):
         return
-    if not external_control:
+    var ui_owns_input: bool = not external_control and get_viewport().gui_get_focus_owner() != null
+    if ui_owns_input:
+        _mouse_delta = Vector2.ZERO
+        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+        if Input.is_action_just_pressed("ui_cancel"):
+            get_viewport().gui_get_focus_owner().release_focus()
+            _message = "Movement controls active. Tab selects the controls panel."
+        # Keep this complete tick neutral even when cancel releases widget focus.
+    if not external_control and not ui_owns_input:
         if Input.is_action_just_pressed("es_use"): interact()
         if Input.is_action_just_pressed("es_dock"): toggle_dock()
         if Input.is_action_just_pressed("es_tether"): toggle_tether()
@@ -261,6 +274,8 @@ func _physics_process(delta: float) -> void:
         command["tick"] = tick
         command["sequence"] = input_bridge.sequence
         command["generation"] = actor.generation
+    elif ui_owns_input:
+        command = input_bridge.neutral_command(tick,actor.generation)
     else:
         var flying: bool = seated or (actor.gravity_m_s2.length_squared() < 0.01 and not actor.grounded and not actor.magnetic and not actor.climbing)
         command = input_bridge.command(tick,actor.generation,planar,flying)
@@ -363,6 +378,12 @@ func board_ship(from_secured_airlock: bool = false) -> Dictionary:
     if actor.has_active_constraints():
         _message = "Release your tether, object and magnetic boots before boarding."
         return {"accepted":false,"reason":"active_equipment_constraint"}
+    if actor.has_method("vehicle_admission_status"):
+        var geometry_admission: Dictionary = actor.vehicle_admission_status()
+        if not bool(geometry_admission.get("accepted",false)):
+            _message = "Stand upright and let your suit settle before boarding."
+            _event("board",geometry_admission)
+            return geometry_admission
     var result: Dictionary = ship.board(PLAYER,ship.generation,actor.snapshot())
     if bool(result.get("accepted",false)):
         if not actor.enter_vehicle(ship.entity_id):
@@ -654,7 +675,7 @@ func _build_hud() -> void:
     _help.position=Vector2(320,20)
     _help.visible=false
     control.add_child(_help)
-    _help.add_child(_label("CONTROLS\n\nWASD / movement and translation\nSpace / Ctrl / jump, up and down\nArrows / hold RMB / look\nQ / Z / roll     Shift / brake\nF / assistance     E / interact\nC / dock or release     N / approach\nB / boots     T / tether or tow\nR / retract     G / grip cargo\nV / gravity     F5 / restart\nF6 / capture 60 seconds of play\n\nCONTROLLER\nLeft/right sticks / move and look\nA / LB / vertical     X / interact\nB / dock     Y / boots     RB / brake\nLT / RT / roll     D-pad / equipment\n\nRelease equipment before boarding.\nAirlock return requires plane alignment.\nHigh-speed CCD remains unqualified.",15))
+    _help.add_child(_label("CONTROLS\n\nWASD / movement and translation\nSpace / Ctrl / jump, up and down\nArrows / hold RMB / look\nQ / Z / roll     Shift / brake\nF / assistance     E / interact\nC / dock or release     N / approach\nB / boots     T / tether or tow\nR / retract     G / grip cargo\nV / gravity     F5 / restart\nF6 / capture 60 seconds of play\nTab / select controls     Esc / return\n\nCONTROLLER\nLeft/right sticks / move and look\nA / LB / vertical     X / interact\nB / dock     Y / boots     RB / brake\nLT / RT / roll     D-pad / equipment\nB / leave focused controls\n\nRelease equipment before boarding.\nAirlock return requires plane alignment.\nHigh-speed CCD remains unqualified.",15))
 
 func _refresh_hud() -> void:
     if not is_instance_valid(actor) or not is_instance_valid(ship): return
@@ -666,25 +687,25 @@ func _refresh_hud() -> void:
     var speed: float=ship.linear_velocity.length() if seated else Vector3(actor.snapshot().linear_velocity_m_s[0],actor.snapshot().linear_velocity_m_s[1],actor.snapshot().linear_velocity_m_s[2]).length()
     var domain: String="PLANAR" if actor is RigidBody2D else "VOLUMETRIC"
     _status.text="PHYSICAL STATE\n\n%s / generation %d\nSpeed %.2f m/s\nSuit %s\nShip %.0f kg\nEnergy %.1f MJ\nDock %s\nGuidance %s\nTether %s\n\nFPS %.0f\nF1 controls / F5 reset" % [domain,actor.generation,speed,str(actor.session.mode),ship.mass,ship.model.energy_j/1000000.0,"secured" if ship.docked else "free","on" if navigation_assist else "off","attached" if actor.session.tether.active else "free",Engine.get_frames_per_second()]
-    _prompt.text=_message
+    _prompt.text="Controls focused: Esc / controller B returns to movement. Physics and guidance continue." if get_viewport().gui_get_focus_owner()!=null and not external_control else _message
     _assist_check.set_pressed_no_signal(pilot_assist if seated else actor.session.translation_assist)
 
 
 func _performance_context() -> Dictionary:
-    var source: Dictionary = {}
-    var provenance_path: String = OS.get_executable_path().get_base_dir().path_join("PROVENANCE.json")
-    if OS.has_feature("editor"):
-        provenance_path = "res://physical-stage.json"
-    if FileAccess.file_exists(provenance_path):
-        var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(provenance_path))
-        if parsed is Dictionary and parsed.get("source") is Dictionary:
-            source = parsed.source.duplicate(true)
+    if _capture_build_identity.is_empty():
+        var receipt_name: String = "physical-stage.json" if OS.has_feature("editor") else "PROVENANCE.json"
+        var provenance_path: String = "res://physical-stage.json" if OS.has_feature("editor") else OS.get_executable_path().get_base_dir().path_join("PROVENANCE.json")
+        var parsed: Variant = null
+        if FileAccess.file_exists(provenance_path):
+            parsed = JSON.parse_string(FileAccess.get_file_as_string(provenance_path))
+        _capture_build_identity = PERFORMANCE_CAPTURE.declared_build_identity(parsed,receipt_name)
     var viewport_size: Vector2i = Vector2i(get_viewport().get_visible_rect().size)
-    return {"source": source, "vessel_id": str(ship.model.definition.vessel_id) if is_instance_valid(ship) else "",
-        "assistance": pilot_assist, "domain": _display_domain, "control_source": "scripted" if external_control else "human_input",
-        "actor_mode": str(actor.session.mode) if is_instance_valid(actor) else "",
-        "gravity_m_s2": [interior_gravity_m_s2().x, interior_gravity_m_s2().y, interior_gravity_m_s2().z],
-        "viewport_pixels": [viewport_size.x, viewport_size.y], "route_ledger": ledger.duplicate(true)}
+    return {"source":_capture_build_identity.get("source",{}).duplicate(true),"build_identity":_capture_build_identity.duplicate(true),
+        "vessel_id":str(ship.model.definition.vessel_id) if is_instance_valid(ship) else "",
+        "assistance":pilot_assist,"domain":_display_domain,"control_source":"scripted" if external_control else "human_input",
+        "actor_mode":str(actor.session.mode) if is_instance_valid(actor) else "",
+        "gravity_m_s2":[interior_gravity_m_s2().x,interior_gravity_m_s2().y,interior_gravity_m_s2().z],
+        "viewport_pixels":[viewport_size.x,viewport_size.y],"route_ledger":ledger.duplicate(true)}
 
 func begin_performance_capture(duration_s: float = 60.0) -> Dictionary:
     var result: Dictionary = performance_capture.begin(_performance_context(), duration_s)

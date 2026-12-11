@@ -55,6 +55,13 @@ static func _axis(action: String, axis: int, value: float) -> void:
     if not InputMap.action_has_event(action, event):
         InputMap.action_add_event(action, event)
 
+func neutral_command(tick: int, generation: int) -> Dictionary:
+    sequence += 1
+    return {"tick":tick,"sequence":sequence,"generation":generation,
+        "move":Vector3.ZERO,"translation":Vector3.ZERO,"rotate":Vector3.ZERO,"rotation":Vector3.ZERO,
+        "jump":false,"crouch":false,"boots_toggle":false,"assist_toggle":false,
+        "brake":false,"climb":false,"reel":0.0}
+
 func command(tick: int, generation: int, planar: bool, flying: bool) -> Dictionary:
     sequence += 1
     var translation := Vector3(Input.get_axis("es_left", "es_right"),

@@ -412,8 +412,9 @@ func _execute(request: Dictionary) -> Dictionary:
 	var id: String = request["entity_id"]
 	var entry: Dictionary = _entities[id]
 	var source_adapter = entry["adapter"]
-	if not source_adapter.can_transfer(request["destination_domain"]):
-		return _record_receipt(request, "rejected", "source_adapter_refused_transfer")
+	var admission: Dictionary = source_adapter.transfer_admission(request["destination_domain"])
+	if not admission["accepted"]:
+		return _record_receipt(request, "rejected", admission["reason"])
 	var source: Dictionary = source_adapter.capture(entry["record"])
 	if source.is_empty() or not U.record_error(source).is_empty():
 		return _record_receipt(request, "rejected", "source_snapshot_invalid")

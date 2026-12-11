@@ -71,6 +71,18 @@ fails, a same-fixed-tick rollback restores the vessel's original crew and dynami
 A secured station airlock has its own bounded access transaction; ordinary EVA
 boarding reach stays bounded. Vessel replacement is refused during that handoff.
 
+Actors expose `domain_transfer_admission(destination)` and
+`vehicle_admission_status()` with an `accepted` boolean and bounded reason.
+The coordinator evaluates transfer admission before capture, destination creation
+or source mutation. The expedition checks vehicle admission before crew capture;
+the shared crew decoder also checks explicit geometry metadata. Presentation
+snapshots remain available while crouched, but the current transfer and crew
+payloads cannot represent the shifted compact capsule. Such operations return
+`compact_geometry_not_represented` or `physical_shape_not_settled` until the suit
+is standing and its collision geometry and centre of mass have settled. Rejection
+preserves identity, participation, vessel mass and occupancy. A new, correctly
+centred standing actor has no arbitrary first-tick delay.
+
 Eligible colliders use es_magnetic and es_climb metadata. Moving fixtures may
 provide es_linear_velocity_m_s and es_angular_velocity_rad_s; dynamic supports use
 their actual rigid-frame motion. Grips and tethers retain anchor references and
@@ -99,3 +111,16 @@ Occupied, docked, towed, pending-assembly and unsupported off-centre/principal-f
 vessels cannot transfer dimensions. High-speed opposing-body CCD retains failures.
 These constraints, the newer engine candidate and production admission remain
 Draft/HOLD pending integrated and physical owner qualification.
+
+## Physical measurements
+
+`expedition.begin_performance_capture(seconds)` and `finish_performance_capture()`
+provide explicit bounded captures, also available through F6 and the laboratory
+controls. The recorder measures actual monotonic wall-clock presentation intervals,
+fixed-tick activity, parent control callback cost, active-body peaks and renderer
+identity. Engine process/physics monitors are observations sampled at presentation
+callbacks; they are not a GPU timer or the cost of every native physics callback.
+Source commit and tree accompany the JSON, with owner hardware acceptance false.
+Use the portable evaluator on the target hardware for sustained rendered throughput.
+The separate spacecraft scaling suite compares cached and frozen-reference
+allocator outputs exactly and records actual callbacks with 1, 8 and 32 bodies.

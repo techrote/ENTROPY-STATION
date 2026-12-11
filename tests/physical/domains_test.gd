@@ -29,6 +29,16 @@ class FreezeRefusing2D:
 	func set_physics_authority(enabled: bool) -> bool:
 		return enabled or not refuse_freeze
 
+class Admission2D:
+	extends RigidBody2D
+	var admission: Variant = {"accepted": true}
+	var requested_domain: String = ""
+	func domain_transfer_admission(destination: String) -> Variant:
+		requested_domain = destination
+		return admission
+	func can_transfer_domain(_destination: String) -> bool:
+		return true # Structured refusal must take precedence over the legacy hook.
+
 var checks: int = 0
 var failures: int = 0
 var rows: Array[Dictionary] = []
@@ -37,6 +47,7 @@ var coordinator: Node
 var host2: Node2D
 var host3: Node3D
 var factory_mode: String = "normal"
+var factory_calls_3d: int = 0
 var serial: int = 0
 
 func _initialize() -> void:
@@ -63,7 +74,7 @@ func make2(value: Dictionary) -> Node:
 		return null
 	if factory_mode == "wrong_type":
 		return Node2D.new()
-	var body: RigidBody2D = FreezeRefusing2D.new() if factory_mode == "refuse_freeze" else RigidBody2D.new()
+	var body: RigidBody2D = FreezeRefusing2D.new() if factory_mode == "refuse_freeze" else (Admission2D.new() if factory_mode == "admission" else RigidBody2D.new())
 	body.mass = value["mass_kg"]
 	body.inertia = 2.0 * 64.0 * 64.0
 	body.gravity_scale = 0.0
@@ -82,6 +93,7 @@ func make2(value: Dictionary) -> Node:
 	return body
 
 func make3(value: Dictionary) -> Node:
+	factory_calls_3d += 1
 	if factory_mode == "null":
 		return null
 	if factory_mode == "wrong_type":
@@ -356,6 +368,8 @@ func _run() -> void:
 	finish(identity)
 
 func adversarial(generation: int) -> int:
+	await pose_publication_checks()
+	await transfer_admission_checks()
 	# Recovered hardening checks need a fresh run; they do not inherit the lost
 	# checkpoint's 181-check observation.
 	var guarded_record: Dictionary = record("3d")
@@ -490,6 +504,114 @@ func adversarial(generation: int) -> int:
 	refusing.refuse_freeze = false
 	coordinator.retire_entity("test:freeze", 0)
 	return generation
+
+func pose_publication_checks() -> void:
+	var quarter_turn: float = PI * 0.5
+	check(coordinator.register_frame("test:turned3d",
+		Transform3D(Basis(Vector3.RIGHT, -quarter_turn), Vector3(20, 0, 0)))["accepted"]
+		and coordinator.register_frame("test:turned2d",
+		Transform3D(Basis(Vector3(0, 0, 1), -quarter_turn), Vector3(20, 0, 0)))["accepted"],
+		"pose_publication_frames_registered")
+	for destination in ["3d", "2d"]:
+		var source_domain: String = "2d" if destination == "3d" else "3d"
+		var value: Dictionary = record(source_domain)
+		value["entity_id"] = "test:pose_publish_" + destination
+		value["pose_m"]["quaternion_xyzw"] = [0.0, 0.0, 0.0, 1.0]
+		value["linear_velocity_m_s"] = [0.0, 0.0, 0.0]
+		value["angular_velocity_rad_s"] = [0.0, 0.0, 0.0]
+		factory_mode = "normal"
+		var source: Node = make2(value) if source_domain == "2d" else make3(value)
+		(host2 if source_domain == "2d" else host3).add_child(source)
+		check(coordinator.register_entity(value, source)["accepted"], destination + "_pose_fixture_registered")
+		var command: Dictionary = request(destination, 0)
+		command["entity_id"] = value["entity_id"]
+		command["target_sector_id"] = "test:turned" + destination
+		coordinator.request_transfer(command)
+		var completed: Array = await advance()
+		var committed: bool = completed.size() == 1 and completed[0]["status"] == "committed"
+		check(committed, destination + "_rotated_frame_real_transfer_before_impulse", completed)
+		if not committed:
+			coordinator.retire_entity(value["entity_id"], 0)
+			continue
+		var target: Node = coordinator.current_body(value["entity_id"])
+		var rid: RID = target.call("get_rid")
+		var impulse: Vector3 = Vector3(0, 4, 0)
+		var offset: Vector3 = Vector3(1, 0, 0)
+		if destination == "3d":
+			var native_pose: Transform3D = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_TRANSFORM)
+			var target_pose: Transform3D = target.get("transform")
+			check(native_pose.is_equal_approx(target_pose), "3d_final_pose_published_at_public_server_boundary")
+			var before_v: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
+			var before_w: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+			PhysicsServer3D.body_apply_impulse(rid, impulse, offset)
+			var after_v: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
+			var after_w: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+			var basis: Basis = target_pose.basis
+			var diagonal: Vector3 = target.get("inertia")
+			var local_impulse: Vector3 = basis.inverse() * offset.cross(impulse)
+			var expected_w: Vector3 = basis * Vector3(local_impulse.x / diagonal.x,
+				local_impulse.y / diagonal.y, local_impulse.z / diagonal.z)
+			check((after_v - before_v).distance_to(impulse / 4.0) < 0.0001,
+				"3d_same_tick_handoff_linear_impulse_response", U.array3(after_v - before_v), U.array3(impulse / 4.0))
+			check((after_w - before_w).distance_to(expected_w) < 0.0001,
+				"3d_same_tick_handoff_rotated_anisotropic_inertia_response",
+				U.array3(after_w - before_w), U.array3(expected_w))
+		else:
+			var native_pose: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+			var target_pose: Transform2D = target.get("transform")
+			check(native_pose.is_equal_approx(target_pose), "2d_final_pose_published_at_public_server_boundary")
+			var before_v: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			var before_w: float = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+			PhysicsServer2D.body_apply_impulse(rid, U.to_canvas(impulse), U.to_canvas(offset))
+			var after_v: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			var after_w: float = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+			check(U.from_canvas(after_v - before_v).distance_to(impulse / 4.0) < 0.0001,
+				"2d_same_tick_handoff_linear_impulse_response", U.array3(U.from_canvas(after_v - before_v)), U.array3(impulse / 4.0))
+			check(absf(-(after_w - before_w) - 2.0) < 0.0001,
+				"2d_same_tick_handoff_offset_impulse_response", -(after_w - before_w), 2.0)
+		check(coordinator.retire_entity(value["entity_id"], 1)["accepted"], destination + "_pose_fixture_retired")
+
+func transfer_admission_checks() -> void:
+	var value: Dictionary = record()
+	value["entity_id"] = "test:shape_admission"
+	factory_mode = "admission"
+	var body := make2(value) as Admission2D
+	host2.add_child(body)
+	check(coordinator.register_entity(value, body)["accepted"], "structured_admission_fixture_registered")
+	factory_mode = "normal"
+	var candidates: Array = [
+		{"accepted": false, "reason": "compact_geometry_not_represented"},
+		{"accepted": false, "reason": "physical_shape_not_settled"},
+		null,
+		{"accepted": 1, "reason": "truthy_is_not_authority"},
+		{"accepted": false, "reason": 17},
+		{"accepted": false, "reason": "x".repeat(129)},
+	]
+	for index in range(candidates.size()):
+		body.admission = candidates[index]
+		var command: Dictionary = request("3d", 0)
+		command["entity_id"] = value["entity_id"]
+		coordinator.request_transfer(command)
+		var before_calls: int = factory_calls_3d
+		var result: Array = await advance()
+		var expected: String = candidates[index]["reason"] if index < 2 else "invalid_source_transfer_admission"
+		check(result.size() == 1 and result[0]["status"] == "rejected" and result[0]["reason"] == expected,
+			"structured_admission_reason_" + str(index), result, expected)
+		check(factory_calls_3d == before_calls and body.requested_domain == "3d",
+			"structured_admission_precedes_destination_factory_" + str(index))
+		check(coordinator.current_body(value["entity_id"]) == body and not body.freeze
+			and coordinator.active_authorities(value["entity_id"]) == 1
+			and coordinator.snapshot(value["entity_id"])["generation"] == 0,
+			"structured_admission_refusal_preserves_source_" + str(index))
+	body.admission = {"accepted": true, "reason": ""}
+	var allowed: Dictionary = request("3d", 0)
+	allowed["entity_id"] = value["entity_id"]
+	coordinator.request_transfer(allowed)
+	var transferred: Array = await advance()
+	check(transferred.size() == 1 and transferred[0]["status"] == "committed"
+		and coordinator.current_body(value["entity_id"]) is RigidBody3D,
+		"settled_standing_admission_allows_real_transfer", transferred)
+	check(coordinator.retire_entity(value["entity_id"], 1)["accepted"], "admission_fixture_retires_without_extra_owner")
 
 func finish(identity: Dictionary) -> void:
 	var result: Dictionary = {"suite": "domains", "checks": checks, "failures": failures,

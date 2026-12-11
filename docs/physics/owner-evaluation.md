@@ -46,6 +46,11 @@ assistance, gravity, sensitivity and pitch inversion accessible. V changes the
 interior gravity. Resetting or selecting a vessel begins a new laboratory fixture;
 it does not count as completing the recovery route.
 
+Tab and the controller can navigate the controls panel. While a widget has focus,
+gameplay keys and sticks send a fresh neutral command. Press Escape or controller
+B to return to movement. Physics and any enabled approach guidance continue;
+changing a setting does not pause the world.
+
 ## Compare vessel handling
 
 These are definition values for the unoccupied, undamaged hull. Actual acceleration
@@ -79,7 +84,12 @@ one minute; press F6 again to save earlier. **Open captures** opens the report
 folder. The HUD also displays live FPS. This is an explicit gameplay recording;
 it does not automatically time cold startup.
 
-The JSON records the exact product source, renderer and adapter, viewport size,
+The JSON records the declared product source and dependency receipt, including
+native-library hashes and an experimental-native override when one is declared.
+It labels that metadata `declared_receipt_not_rehashed`; the live capture does not
+rehash executable or library files or claim to authenticate them at runtime.
+The portable build qualification performs its separate payload verification.
+The report also records renderer and adapter, viewport size,
 vessel and assistance state, start/end route context, actual fixed ticks,
 wall-clock frame intervals, p50/p95/p99/maximum frame times, average sampled FPS,
 engine timing monitors and peak active-body/contact counts. Raw frame intervals

@@ -10,7 +10,7 @@ import tempfile
 from run_lab import stage_project,run_logged,record_import_metadata,ROOT
 from stage_integrity import verify_stage
 
-REQUIRED = {"engine","domains","actors","actors_lab","spacecraft","spacecraft_crew","spacecraft_state","spacecraft_assembly","spacecraft_hatch","expedition","expedition_variants","interpolation"}
+REQUIRED = {"engine","domains","actors","actors_lab","spacecraft","spacecraft_crew","spacecraft_state","spacecraft_assembly","spacecraft_hatch","spacecraft_scaling","expedition","expedition_variants","interpolation"}
 SUITE_FILES = {name:name+"_test.gd" for name in REQUIRED}
 SUITE_FILES["actors_lab"]="actors_lab_smoke.gd"
 

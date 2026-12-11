@@ -47,6 +47,21 @@ static func read(actor_id: String, actor_state: Dictionary, default_position: Ve
         var state: Variant = actor_state.get("state", {})
         if not pose is Dictionary or not state is Dictionary:
             return {"valid": false, "reason": "invalid_crew_pose"}
+        # Current crew capture treats pose origin as the actor COM and does not
+        # carry compact collision geometry. Refuse explicit unsupported geometry
+        # before either vessel adapter stages occupancy or recomputes its mass.
+        if state.has("physical_geometry"):
+            var geometry: Variant = state.physical_geometry
+            if not geometry is Dictionary:
+                return {"valid": false, "reason": "invalid_crew_geometry"}
+            if not geometry.get("status") is String or geometry.status != "standing_settled":
+                return {"valid": false, "reason": "crew_geometry_not_represented"}
+            var height: Variant = geometry.get("height_m")
+            var com: Variant = vector(geometry.get("com_local_m"))
+            if not (height is int or height is float) or not is_finite(float(height)) or float(height) <= 0.0 or com == null:
+                return {"valid": false, "reason": "invalid_crew_geometry"}
+            if (com as Vector3).length() > EPS:
+                return {"valid": false, "reason": "crew_geometry_not_represented"}
         position_value = vector(pose.get("position_xyz"))
         orientation_value = orientation(pose.get("quaternion_xyzw"))
         velocity_value = vector(actor_state.get("linear_velocity_m_s"))
