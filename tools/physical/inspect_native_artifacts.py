@@ -4,6 +4,7 @@ import hashlib, io, json, os, urllib.error, urllib.parse, urllib.request, zipfil
 from pathlib import Path
 REPOSITORY = "techrote/ENTROPY-STATION"
 ARTIFACTS = {
+    "failed-matrix-source-audit": (16478464494, "6b15f824e4c3f7318c6c66696c04f35567f8be457396a014c6cc7651d6db36fa"),
     "linux-relative-convex": (16477256839, "99c7ca0f56b826ca99a04650d4f2ece528605a574ec6bf8630695518fa94bc5c"),
     "linux-stock-rebuild": (16476774727, "4549d645444c21057dedf864fd0a4fff6d50757b7a376d83397589385d6cae4d"),
     "windows-relative-convex": (16477158187, "7cc1b817aaed757866c3b0a038f60511c53fdfad85517a70d4abbfab3a44d6c1"),
@@ -50,6 +51,11 @@ def inspect(label, raw, artifact, digest):
                 raise RuntimeError("Oversized evidence")
             return json.loads(archive.read(info))
         build = read("native-build.json")
+        if build["status"] != "BUILT_AND_IMPORTED_NOT_PHYSICS_QUALIFIED":
+            errors = [p for p in archive.namelist() if p.endswith("build-exception.txt")]
+            return {"label": label, "artifact_id": artifact, "artifact_sha256": digest,
+                    "failed_native_build": build,
+                    "exception": archive.read(errors[0]).decode("utf-8") if errors else "MISSING"}
         qualification = read("native-qualification.json")
         trajectories = read("engine-collision-adverse-trajectories.json")
     summary = {
