@@ -11,7 +11,8 @@ DERIVATIONS = ("none", "normal", "rotation", "normal-rotation", "empty-capsule",
                "empty-capsule-normal-rotation-continuation-v2", "normal-rotation-continuation-v3",
                "empty-capsule-scoped-normal-rotation-continuation-v3", "d047-cache",
                "d047-normal-rotation-continuation-v3-cache", "d047-normal-rotation-continuation-v4",
-               "d047-normal-rotation-continuation-v4-cache")
+               "d047-normal-rotation-continuation-v4-cache", "d047-normal-rotation-continuation-v5",
+               "d047-normal-rotation-continuation-v5-cache")
 
 
 def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict:
@@ -41,15 +42,18 @@ def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict
         from native_safe_continuation_005 import apply_safe_continuation, expose_safe_continuation_counts
         rows += [apply_safe_continuation(sources["rapier3d"], reports),
                  expose_safe_continuation_counts(sources["rapier3d"], reports)]
-    if base_name.endswith(("continuation-v2", "continuation-v3", "continuation-v4")):
+    if base_name.endswith(("continuation-v2", "continuation-v3", "continuation-v4", "continuation-v5")):
         from native_plane_continuation_005 import apply_plane_continuation
         rows.append(apply_plane_continuation(sources["rapier3d"],reports))
-    if base_name.endswith(("continuation-v3", "continuation-v4")):
+    if base_name.endswith(("continuation-v3", "continuation-v4", "continuation-v5")):
         from native_conservative_continuation_005 import apply_conservative_continuation
         rows.append(apply_conservative_continuation(sources["rapier3d"],reports))
-    if base_name.endswith("continuation-v4"):
+    if base_name.endswith(("continuation-v4", "continuation-v5")):
         from native_interval_admission_005 import apply_interval_admission
         rows.append(apply_interval_admission(sources["rapier3d"],reports))
+    if base_name.endswith("continuation-v5"):
+        from native_geometry_axes_005 import apply_geometry_axes
+        rows.append(apply_geometry_axes(sources["rapier3d"],reports))
     if name.endswith("-cache"):
         from native_ccd_empty_cache_005 import apply_ccd_empty_cache_invalidation
         rows.append(apply_ccd_empty_cache_invalidation(sources["rapier3d"],reports))

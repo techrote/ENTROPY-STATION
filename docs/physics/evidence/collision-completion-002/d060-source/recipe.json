@@ -1,0 +1,39 @@
+{
+  "donor": "geometry axes under unchanged certificates",
+  "baseline": "9ece5bffa933b27673b71e36f056230c7ea3df0e",
+  "native_change": {
+    "source": "src/dynamics/ccd/sweeps.rs",
+    "original_sha256": "8420fb525bac7460d8aec6b02bb861a2c2632b6abf226a33980c5fdd453afe3e",
+    "modified_sha256": "92eaa8a8a38b09ae7c5e193d6258250a2920a31b264229a2d1d56433eaaa021b",
+    "patch_sha256": "94e43d996b06e9ea0500547dd0e33d6e281415d713da508537de279372d18310",
+    "disposition": "D060_NATIVE_QUALIFICATION_ONLY",
+    "fragment_sha256": "4ba5ca141b4b36647f51b7f92a3f60291ad14d1e85f7bba95209fcc705bc823b",
+    "maximum_generated_axes_per_call": 16,
+    "existing_GJK_axis_first": true,
+    "geometry_axes_require_unchanged_point_or_interval_support_proof": true,
+    "roundoff_and_speed_bounds_changed": false,
+    "physical_shapes_tolerances_native8substeps_changed": false,
+    "uncertainty_no_hit_conversion": false,
+    "maximum_admission_and_prefix_queries_each": 96,
+    "additional_work_counters": [
+      "generation_calls",
+      "axes_generated",
+      "prefix_axis_tests",
+      "prefix_support_calls",
+      "interval_axis_tests",
+      "rational_projection_bounds"
+    ]
+  },
+  "status": "SOURCE_ONLY_UNQUALIFIED",
+  "D059_evidence": "fddc90c5ba2db0c19b813b43df52124bb88ac695",
+  "variant_scopes": [
+    "B+C",
+    "A+B+C"
+  ],
+  "axis_bound": {
+    "bothboxes": 16,
+    "bothcapsules": 8,
+    "mixedboxcapsule": 5
+  },
+  "proof": "Each direction fixed over entire certified interval; max of complete point-plane bounds uses unchanged global speed bound. No mixed endpoint normals."
+}

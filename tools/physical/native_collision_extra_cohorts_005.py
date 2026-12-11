@@ -56,7 +56,9 @@ def run_additional_cohorts(work: Path, original_output: Path, output: Path) -> l
                 "original990_build_receipt_sha256":sha256(build_path),"raw_sha256":sha256(directory / "raw.log"),
                 "scenarios":[{k:v for k,v in s.items() if k not in ("trajectory","first_contact_incoming_witness")} for s in scenarios]}
             for tag,key in [("ES_NATIVE_NORMAL_REFRESH005 ","normal_cache_observations"),
-                            ("ES_NATIVE_SAFE_CONTINUATION005 ","safe_continuation_observations")]:
+                            ("ES_NATIVE_SAFE_CONTINUATION005 ","safe_continuation_observations"),
+                            ("ES_NATIVE_INTERVAL_ADMISSION005 ","interval_admission_observations"),
+                            ("ES_NATIVE_GEOMETRY_AXES005 ","geometry_axis_observations")]:
                 counts=[json.loads(line[len(tag):]) for line in lines if line.startswith(tag)]
                 if len(counts)>1:raise RuntimeError("Duplicate native query observations")
                 if counts:report[key]=counts[0]

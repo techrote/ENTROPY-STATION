@@ -102,6 +102,8 @@ def main():
             report["safe_continuation_observations"] = result["safe_continuation_observations"]
         if "interval_admission_observations" in result:
             report["interval_admission_observations"] = result["interval_admission_observations"]
+        if "geometry_axis_observations" in result:
+            report["geometry_axis_observations"]=result["geometry_axis_observations"]
         if args.extra_cohorts:
             from native_collision_extra_cohorts_005 import run_additional_cohorts
             report["additional_cohorts"] = run_additional_cohorts(root / "operational-work", evidence / "operational", evidence / "additional")
@@ -115,7 +117,7 @@ def main():
             from native_collision_derived_momentum_005 import run_original_momentum
             report["original_synchronized_momentum120"] = run_original_momentum(root / "operational-work",
                 evidence / "operational", evidence / "original120", root / "target", args.jobs)
-        if "continuation-v3" in args.experimental_derivation or "continuation-v4" in args.experimental_derivation:
+        if "continuation-v3" in args.experimental_derivation or "continuation-v4" in args.experimental_derivation or "continuation-v5" in args.experimental_derivation:
             from native_continuation_contract_005 import run_contracts
             report["additional_prefix_query_contracts"] = run_contracts(root / "operational-work",evidence / "operational",evidence / "query-contract",root / "target",args.jobs)
         command = [sys.executable, str(ROOT / "tools/physical/audit_native_wrapper_features_005.py"),
