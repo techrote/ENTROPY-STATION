@@ -11,11 +11,16 @@ var command: Dictionary = {"translation": Vector3.ZERO, "rotation": Vector3.ZERO
 var last_result: Dictionary = {}
 var last_sequence: int = -1
 var last_tick: int = -1
+# Geometry/norms only: force targets, spool response and energy remain live.
+var _allocation_cache: Dictionary = {}
+var allocation_cache_rebuild_count: int = 0
 
 func configure(vessel_id: String) -> bool:
     definition = DEFINITIONS.make(vessel_id)
     if not DEFINITIONS.validate(definition).is_empty():
         return false
+    _allocation_cache.clear()
+    allocation_cache_rebuild_count = 0
     energy_j = definition.energy_capacity_j
     mass_properties = calculate_mass_properties(definition.modules)
     throttles.resize(definition.thrusters.size())
@@ -129,15 +134,33 @@ func step(delta: float, hull_velocity_m_s: Vector3, hull_angular_velocity_rad_s:
         "residual_force_n": force - actual_force, "residual_torque_nm": torque - actual_torque}
     return last_result
 
-func allocate(target_force: Vector3, target_torque: Vector3, dimensions: int = 3) -> PackedFloat64Array:
-    var arm: float = maxf(0.25, (definition.size_m as Vector3).length() * 0.3)
+func _allocation_layout(dimensions: int) -> Dictionary:
+    var size: Vector3 = definition.size_m
     var com: Vector3 = mass_properties.center_of_mass_m
+    var nozzles: Array = definition.thrusters
+    if _allocation_cache.has(dimensions):
+        var cached: Dictionary = _allocation_cache[dimensions]
+        var previous: Array = cached.nozzles
+        var matches: bool = cached["size"] == size and cached.com == com and previous.size() == nozzles.size()
+        if matches:
+            for i in range(nozzles.size()):
+                var nozzle: Dictionary = nozzles[i]
+                var row: Array = previous[i]
+                if row[0] != nozzle.position_m or row[1] != nozzle.direction or row[2] != float(nozzle.max_force_n) or row[3] != bool(nozzle.enabled):
+                    matches = false
+                    break
+        if matches:
+            return cached
+    # Public definitions can be changed by approved assembly/state restore and
+    # component damage. Compare exact geometric dependencies rather than relying
+    # on callers to remember an invalidation flag or on a hash with collisions.
+    var arm: float = maxf(0.25, size.length() * 0.3)
     var columns: Array = []
-    var solution := PackedFloat64Array()
-    solution.resize(definition.thrusters.size())
-    solution.fill(0.0)
-    var residual: Array[float] = [target_force.x, target_force.y, target_force.z, target_torque.x / arm, target_torque.y / arm, target_torque.z / arm]
-    for nozzle in definition.thrusters:
+    var snapshots: Array = []
+    var norms := PackedFloat64Array()
+    norms.resize(nozzles.size())
+    for i in range(nozzles.size()):
+        var nozzle: Dictionary = nozzles[i]
         var force: Vector3 = nozzle.direction * float(nozzle.max_force_n)
         var torque: Vector3 = (nozzle.position_m - com).cross(force) / arm
         if not bool(nozzle.enabled) or (dimensions == 2 and absf(force.z) > 0.1):
@@ -147,16 +170,36 @@ func allocate(target_force: Vector3, target_torque: Vector3, dimensions: int = 3
             force.z = 0.0
             torque.x = 0.0
             torque.y = 0.0
-        columns.append([force.x, force.y, force.z, torque.x, torque.y, torque.z])
-    # Bounded coordinate descent solves a nonnegative six-axis allocation.
-    # It retains physical lever arms and saturates rather than inventing torque.
+        var column: Array = [force.x, force.y, force.z, torque.x, torque.y, torque.z]
+        columns.append(column)
+        snapshots.append([nozzle.position_m, nozzle.direction, float(nozzle.max_force_n), bool(nozzle.enabled)])
+        var norm_squared: float = 0.0
+        for k in range(6):
+            norm_squared += float(column[k]) * float(column[k])
+        norms[i] = norm_squared
+    var rebuilt: Dictionary = {"size": size, "com": com, "arm": arm,
+        "columns": columns, "norm_squared": norms, "nozzles": snapshots}
+    _allocation_cache[dimensions] = rebuilt
+    allocation_cache_rebuild_count += 1
+    return rebuilt
+
+func allocate(target_force: Vector3, target_torque: Vector3, dimensions: int = 3) -> PackedFloat64Array:
+    var layout: Dictionary = _allocation_layout(dimensions)
+    var arm: float = layout.arm
+    var columns: Array = layout.columns
+    var norms: PackedFloat64Array = layout.norm_squared
+    var solution := PackedFloat64Array()
+    solution.resize(columns.size())
+    solution.fill(0.0)
+    var residual: Array[float] = [target_force.x, target_force.y, target_force.z, target_torque.x / arm, target_torque.y / arm, target_torque.z / arm]
+    # Keep the original 20 sweeps, arithmetic order and saturation. Only static
+    # column geometry and each column's squared norm are reused.
     for sweep in range(20):
         for i in range(columns.size()):
             var column: Array = columns[i]
-            var norm_squared: float = 0.0
+            var norm_squared: float = norms[i]
             var projection: float = 0.0
             for k in range(6):
-                norm_squared += float(column[k]) * float(column[k])
                 projection += float(column[k]) * residual[k]
             if norm_squared < 0.000001:
                 continue

@@ -317,22 +317,31 @@ func cancel_disembark(actor_id: String, expected_generation: int) -> Dictionary:
     return receipt
 
 func queue_construction(receipt: Dictionary) -> Dictionary:
+    # A mission003 approval is a strict runtime receipt, not truthy text or a
+    # truncated generation. Reject malformed fences before staging any work.
+    for field in ["transaction_id", "entity_id", "operation"]:
+        if not receipt.get(field) is String:
+            return {"accepted": false, "reason": "invalid_transaction_field", "field": field}
+    if not receipt.get("approved") is bool or not receipt.get("expected_generation") is int:
+        return {"accepted": false, "reason": "invalid_transaction_fence"}
     if not authoritative:
         return {"accepted": false, "reason": "not_authoritative"}
     if docked or int(get_meta("es_mechanical_links", 0)) > 0:
         return {"accepted": false, "reason": "constraint_active"}
-    var transaction_id: String = str(receipt.get("transaction_id", ""))
-    if not bool(receipt.get("approved", false)) or str(receipt.get("entity_id", "")) != entity_id:
+    var transaction_id: String = receipt.transaction_id
+    if not receipt.approved or receipt.entity_id != entity_id:
         return {"accepted": false, "reason": "unapproved_or_wrong_entity"}
-    if int(receipt.get("expected_generation", -1)) != generation:
+    if receipt.expected_generation != generation:
         return {"accepted": false, "reason": "stale_generation"}
     if transaction_id.is_empty() or _applied_transactions.has(transaction_id):
         return {"accepted": false, "reason": "duplicate_or_empty_transaction"}
-    if str(receipt.get("operation", "")) != "attach_module":
+    if receipt.operation != "attach_module":
         return {"accepted": false, "reason": "unsupported_operation"}
     if not receipt.get("module") is Dictionary:
         return {"accepted": false, "reason": "invalid_module"}
     var module: Dictionary = receipt.module.duplicate(true)
+    if not module.get("id") is String or (module.has("kind") and not module.kind is String):
+        return {"accepted": false, "reason": "invalid_module_identity"}
     if str(module.get("kind", "")) == "crew" or str(module.get("id", "")).begins_with("crew:"):
         return {"accepted": false, "reason": "crew_is_occupancy_owned"}
     for pending in _pending_construction:

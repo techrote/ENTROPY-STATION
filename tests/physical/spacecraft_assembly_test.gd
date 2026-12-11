@@ -73,7 +73,55 @@ func transaction(ship: Node, id: String, module_id: String = "cargo") -> Diction
         "incoming_linear_velocity_m_s": Vector3.ZERO,
         "incoming_angular_velocity_rad_s": Vector3(0.4, 0.2, -0.3)}
 
+func receipt_boundary_tests() -> void:
+    var ship = ship_at("assembly:boundary", Vector3(80, 0, 100))
+    ship.generation = 3
+    var valid: Dictionary = transaction(ship, "assembly:boundary:valid")
+    var before_payload: String = JSON.stringify(ship.export_physical_state())
+    var before_mass: float = ship.mass
+    var cases: Array[Dictionary] = [
+        {"field": "approved", "value": "true", "label": "text_approval"},
+        {"field": "approved", "value": 1, "label": "integer_approval"},
+        {"field": "approved", "value": null, "label": "null_approval"},
+        {"field": "expected_generation", "value": 3.9, "label": "fractional_generation"},
+        {"field": "expected_generation", "value": 3.0, "label": "decoder_float_runtime_generation"},
+        {"field": "expected_generation", "value": "3", "label": "text_generation"},
+        {"field": "expected_generation", "value": true, "label": "bool_generation"},
+        {"field": "expected_generation", "value": -1, "label": "stale_generation"},
+        {"field": "transaction_id", "value": 4, "label": "integer_transaction_id"},
+        {"field": "transaction_id", "value": [], "label": "array_transaction_id"},
+        {"field": "entity_id", "value": 4, "label": "integer_entity_id"},
+        {"field": "operation", "value": true, "label": "bool_operation"},
+        {"field": "module.id", "value": 7, "label": "integer_module_id"},
+        {"field": "module.kind", "value": true, "label": "bool_module_kind"},
+        {"field": "module.mass_kg", "value": true, "label": "bool_mass"},
+        {"field": "module.mass_kg", "value": NAN, "label": "nonfinite_mass"},
+        {"field": "module.position_m", "value": [3.0, 2.0, 1.0], "label": "undecoded_module_position"},
+        {"field": "incoming_linear_velocity_m_s", "value": [0.0, 0.0, 0.0], "label": "undecoded_velocity"},
+        {"field": "incoming_angular_velocity_rad_s", "value": Vector3(INF, 0, 0), "label": "nonfinite_spin"}]
+    for adverse in cases:
+        var request: Dictionary = valid.duplicate(true)
+        var field: String = adverse.field
+        if field.begins_with("module."):
+            request.module[field.trim_prefix("module.")] = adverse.value
+        else:
+            request[field] = adverse.value
+        check(not bool(ship.queue_construction(request).accepted), "receipt_rejected:" + str(adverse.label))
+        check(ship._pending_construction.is_empty() and ship.mass == before_mass and JSON.stringify(ship.export_physical_state()) == before_payload,
+            "receipt_rejection_is_atomic:" + str(adverse.label))
+    for field in ["approved", "transaction_id", "entity_id", "expected_generation", "operation", "module"]:
+        var request: Dictionary = valid.duplicate(true)
+        request.erase(field)
+        check(not bool(ship.queue_construction(request).accepted) and ship._pending_construction.is_empty(), "missing_receipt_field:" + field)
+    check(bool(ship.queue_construction(valid).accepted), "valid_receipt_after_rejected_claims")
+    await ticks(3)
+    check(absf(ship.mass - before_mass - 600.0) < 0.001 and ship.construction_receipts.size() == 1 and bool(ship.construction_receipts[0].accepted),
+        "rejected_claims_do_not_consume_transaction")
+    ship.queue_free()
+    await process_frame
+
 func _run() -> void:
+    await receipt_boundary_tests()
     var ship = ship_at("assembly:custom", Vector3(0, 0, 100))
     await ticks()
     var native_probe := NativePublicationProbe.new()

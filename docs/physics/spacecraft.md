@@ -333,3 +333,46 @@ Vessel `submit_command` validates the public boundary even when called directly 
 Rejection leaves the preceding command, throttle response, energy, equipment state and sequence/tick cursors unchanged. The state suite now exercises both adapters with malformed motion, modes, IDs and fence tokens, including a malformed future sequence followed by a legitimate next command. This prevents the malformed packet from poisoning admission or raising a typed-assignment script error.
 
 Docking guidance computes both relative and closing speed at the supplied `ship_port_m` and `anchor_port_m`, including each body's angular velocity. Generic planar bodies use their configured COM with the same 64 px/m and Y-axis conversion as the actor/vessel adapters. Rotating-port fixtures distinguish this from a center-velocity shortcut. `suggested_velocity_m_s` remains a position-seeking approach target for the laboratory's stationary service berths; a general moving-anchor autopilot is not qualified by those fixtures.
+
+## Allocation geometry cache and hosted scaling
+
+The allocator retains its original twenty coordinate-descent sweeps, clamp order,
+force application, thruster response and energy accounting. It now caches only
+the six-axis nozzle columns and their squared norms. Each allocation checks the
+exact COM, hull size, ordered nozzle position, direction, capacity and enabled
+state; a change rebuilds that dimensional layout. The two-dimensional and
+three-dimensional layouts are separate. New command targets, current inertia,
+velocity, nozzle response and energy demand remain live values. Reconfiguration
+clears all layouts. No tolerance, hashed geometry identity or warm-start solution
+changes control behavior.
+
+`tests/physical/fixtures/spacecraft_uncached_model.gd` preserves the exact
+pre-cache allocator from `37cc5d7a4052ea79604e514092accedadc145bd1`.
+`spacecraft_scaling_test.gd` compares exact output dictionaries, throttle arrays
+and energy values for all five vessels in both dimensions, then tests damage,
+cargo/crew COM changes, removal, nozzle geometry/capacity/order and reconfiguration.
+This comparison is a behavior regression oracle, not a new physical qualification
+of the optimizer's original control choices.
+
+The same suite samples 1, 8 and 32 live bodies with cached and uncached allocation.
+A sampler runs after the vessel callbacks on every fixed tick and checks each
+body's callback counter advanced exactly once. It discards sixteen warmup ticks,
+then records 120 aggregate callback costs, every individual callback cost and wall
+tick intervals. Both 2D and 3D are exercised; collision layers are disabled to
+isolate active-control scaling. Rows identify ordering, engine tick rate and body
+mix. These are shared hosted CPU measurements, not renderer throughput, collision
+scaling or acceptance on the owner's Ryzen/TITAN system. No timing threshold
+changes the force model or determines a physics pass.
+
+## Strict construction receipt admission
+
+`queue_construction` accepts a real boolean `approved`, integer
+`expected_generation`, and string `transaction_id`, `entity_id` and
+`operation`. JSON transport must explicitly decode and validate the receipt
+before calling this runtime API; floating generations and text such as
+`"approved": "true"` are rejected. The module ID is a string, with an optional
+string kind. Vectors remain typed canonical SI values. Malformed receipts do not
+reserve a transaction ID, stage a module, alter mass or publish native properties.
+The assembly suite retains adverse coercion cases and then commits the same
+legitimate transaction successfully. Mission003 continues to own approval,
+inventory and resource transactions.
