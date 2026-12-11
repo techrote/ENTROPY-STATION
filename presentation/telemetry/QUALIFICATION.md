@@ -12,6 +12,7 @@ visual correctness observations. The Windows 11 / Ryzen 5 5600X / TITAN RTX
 | Five-environment, ordinary balanced 30s benchmark | Same `6b306695` source | [Run 48691930742](https://github.com/techrote/ENTROPY-STATION/actions/runs/48691930742); rendered/functional gate passed, later gallery Python syntax failed |
 | Whole-campaign analyzer, 31 synthetic integrity tests and actual `6b` archive | `2c087298e909baf4342de5d4d5eb32564df965ba`, production analyzer unchanged from `aa56e645` | [Successful run 48693633672](https://github.com/techrote/ENTROPY-STATION/actions/runs/48693633672) |
 | Three-profile, 60s Ossuary sweep and matched images | `aa56e6450e2a9b214f7ed24c513d8cd09b61259d`, tree `fd1408dc46d90fb3a2c3feee8f168905b384c583`; artwork from `6b306695` | [Quality job 149674417711](https://github.com/techrote/ENTROPY-STATION/actions/runs/48693435727/job/149674417711) |
+| Retained warmup/boundary correction: 32 analyzer tests and 563 headless orchestration checks | `90f3161d2a2f0bdce37e4ffafca4eb4601365ae7`, tree `31fd212bcc2f6bbcdf65c05630c1491302aaae6c` | [Successful run 48694503067](https://github.com/techrote/ENTROPY-STATION/actions/runs/48694503067) |
 
 The independent quality job succeeded. Its containing run remains failed because
 the first analyzer unit-test job contained a fixture construction defect. That
@@ -83,6 +84,14 @@ Eight actually drawn initial warmup frames, four capture-boundary frames and thr
 transition-boundary frames are conservative drainage policy. Headless tests record
 zero rendered frames. No initial value is silently dropped, and exact wall/GPU
 frame alignment is still not claimed.
+
+The correction passed 563 actual headless orchestration checks, including default
+and sweep paths, archive overwrite, cancellation and empty-plan rejection, with
+zero engine errors. The analyzer passed 32 synthetic integrity cases and the
+unchanged actual five-environment archive. These checks establish orchestration
+and data interpretation. The corrected *rendered* boundary policy remains to be
+observed in the parent's final-source 300s campaign; this report does not claim
+that prospective run has occurred.
 
 ## Ordinary full-collection capture
 
