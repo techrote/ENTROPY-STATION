@@ -63,7 +63,12 @@ inventories, traversal bounds, anchors, FX regions and connection records. The c
 is introduced by [catalogue.json](../../content/architecture/catalogue.json), not
 renderer source edits. Read the [art collection notes](../../content/architecture/README.md)
 and [Blender foundry description](../../art_source/FOUNDRY-002.md) for its histories,
-visual grammar and reproduction details.
+visual grammar and reproduction details. The [Habitat/Vault refinement record](../../art_source/HABITAT-VAULT-REFINEMENT.md)
+preserves the selected broken pressure structure and asymmetric machinery cradle, their
+frozen base recipe, additive recipe and unchanged before/after Godot captures. The five
+selected packs and shared paintings occupy 82,092,990 source bytes, excluding import
+metadata and review evidence. Review captures are retained but excluded from native
+resource import; they are not runtime texture dependencies.
 
 ## What the compositor does
 
@@ -99,7 +104,13 @@ and hybrid live-model/sprite presentation.
 The panel exposes individual layer visibility and soloing; lit, albedo, normal,
 emissive, depth, alpha, roughness, AO and material views; normal and emission strength;
 exposure; ambient fill; camera zoom; the optional depth reconstruction; survey light;
-effect-family switches; fixture machinery events; and capture export.
+effect-family switches; fixture machinery events; and capture export. Non-Lit map views
+use a neutral display: unit exposure, linear tone mapping, no glow/fog/colour adjustment,
+and temporarily hidden live actors and FX. The lab labels this scope. Exposure, quality
+and effect preferences remain editable and are restored when Lit returns. Telemetry tags
+the surface view so the lighter diagnostic workload cannot be mistaken for Lit gameplay.
+Albedo shows source colour; Emissive shows the current scaled response and can clip above
+display white. These are composited, filtered maps, not a raw texel inspector.
 
 An environment manifest can be opened from the project without changing renderer code.
 Invalid metadata or resources retain the current valid scene and produce an error
@@ -152,6 +163,12 @@ timestamps remain unavailable rather than becoming invented zero-cost samples.
 Compare sustained motion and transition pacing separately. Retain adverse observations.
 Do not average per-chunk quantiles into a whole-view p99; use the raw chronological rows.
 The [telemetry guide](../telemetry/README.md) explains these limits and the exact CLI.
+The optional Python analyzer verifies every indexed JSON/CSV chunk and recomputes
+whole-campaign and per-environment distributions directly from raw frames. It writes
+an integrity report, readable summary and metrics CSV; it never marks a hardware target
+as accepted. Warmup, capture boundaries, transitions and sustained motion remain separate
+phases, with all adverse observations retained. The initial warmup waits for actual
+rendered frames; GPU timestamps are not claimed to align exactly with each wall interval.
 
 ## Add an environment
 
@@ -198,7 +215,12 @@ until an integration owner binds the next sector.
 The [spatial FX interface](../fx/README.md) accepts thruster, breach, electrical, machinery,
 atmosphere and structural events. Source IDs and finite bounded parameters are validated.
 The adapter reads observed sibling contracts at pinned revisions without importing or
-changing their solvers. Decorative debris is labelled; snapshot-bound debris follows a
+changing their solvers. The [actual sibling runtime qualification](../fx/SIBLING_RUNTIME_QUALIFICATION.md)
+executes two pinned habitat dependencies in an isolated temporary project and routes real
+pressure requests and machine power state through this adapter. It qualifies that data
+boundary only. Nested flow payloads preserve the producer\'s tick, sequence and generation;
+principal-axis spacecraft save records require an explicit hull-pose conversion.
+Decorative debris is labelled; snapshot-bound debris follows a
 completed physical pose. Pressure-to-plume intensity is a display mapping, not a force.
 
 This branch does not merge mission 001 or 003, replace their physics backend, or make
@@ -222,7 +244,12 @@ The package builder requires a clean matching source commit/tree and passing nat
 qualification. It copies canonical Git object bytes, includes native imported resources,
 refreshes the executable from the SHA-256-verified official archive, verifies the copied
 source after launch, and records every packaged file. Fresh extraction independently
-checks that inventory and launches the bundled executable without an editor import step.
+checks that inventory and invokes the shipped 000PLAY launcher from an unrelated working
+directory with a fresh extraction path containing spaces. Its explicit first argument
+`--portable-smoke` selects a fixed headless scene and streaming diagnostic and exits;
+ordinary startup keeps the Forward+ / Vulkan exhibition. Quoted user-argument witnesses,
+loaded project path, launcher bytes and scene assertions are recorded independently.
+This launch diagnostic does not measure ordinary graphical startup or owner hardware.
 
 **BUILD_IDENTITY.json**, **QUALIFICATION.json**, **PORTABLE_SMOKE.json**, the complete
 **MANIFEST.json**, archive SHA-256 and fresh-extraction receipt define each delivery.

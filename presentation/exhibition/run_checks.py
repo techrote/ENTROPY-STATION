@@ -49,6 +49,7 @@ def main():
                                "import-presets-check",out))
     scripts=["tests/foundation/smoke.gd","tests/visual/compositor-smoke.gd",
              "tests/visual/compositor-streaming.gd","tests/visual/compositor-snapshots.gd",
+             "tests/visual/compositor-inspection-smoke.gd",
              "tests/visual/foundry_import_smoke.gd",
              "tests/visual/fx_smoke.gd","tests/visual/exhibition_smoke.gd"]
     for script in scripts:
@@ -89,6 +90,10 @@ def main():
         motion_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"motion")
         receipt["tests"].append(run(base+["--script","tests/visual/compositor-motion-render.gd"],
                                    "compositor-motion-render",out,240,motion_env))
+        inspection_env=render_env.copy()
+        inspection_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"inspection")
+        receipt["tests"].append(run(base+["--script","tests/visual/compositor-inspection-render.gd"],
+                                   "compositor-inspection-render",out,240,inspection_env))
     receipt["source_verification_end"]=snapshot_source(ROOT)
     verified=receipt["source_verification_end"]
     receipt["source_commit_end"]=verified["source_commit"]

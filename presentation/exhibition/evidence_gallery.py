@@ -85,7 +85,7 @@ def main():
     analysis = read_json(root / "analysis/analysis.json")
     exhibition = read_json(root / "exhibition/exhibition-render.json")
     captions = {item["file"]: item for item in exhibition.get("images", [])}
-    paths = sorted(path for group in ("exhibition", "compositor", "fx", "donor", "motion", "benchmark", "art-comparison")
+    paths = sorted(path for group in ("exhibition", "compositor", "fx", "donor", "motion", "inspection", "benchmark", "art-comparison")
                    for path in (root / group).glob("*.png"))
     if not paths:
         raise RuntimeError("No actual rendered PNGs exist; refusing an empty evidence gallery")
@@ -117,6 +117,9 @@ def main():
         ("art-comparison/vault-before.png", "art-comparison/vault-selected.png",
          "Vault art refinement", "Prior full-HD art", "Selected refinement",
          "The bright radial wheel and repeated lamps give way to asymmetric framing. Actual source revisions remain in the image inventory."),
+        ("inspection/03-normal-presentation-contaminated.png", "inspection/04-normal-neutral-inspection.png",
+         "Corrected map inspection", "Adverse presentation control", "Neutral data view",
+         "The control deliberately enables cinematic tone mapping, fog and colour adjustment. The corrected image is byte-identical to an independent neutral reference."),
         ("exhibition/relight-left.png", "exhibition/relight-right.png",
          "Moving local illumination", "Survey light at left", "Survey light at right",
          "The source artwork and geometry are identical. Effects are disabled for the lighting comparison."),
@@ -155,6 +158,7 @@ def main():
                          ("fx", "Spatial effects at actual depth"),
                          ("donor", "Independent donor and preserved adverse results"),
                          ("motion", "Fractional camera motion and actor coverage"),
+                         ("inspection", "Neutral data inspection and preserved adverse control"),
                          ("art-comparison", "Preserved art alternatives"),
                          ("benchmark", "Sustained benchmark captures")):
         subset = [item for item in images if item["file"].startswith(group + "/") and item not in selected]

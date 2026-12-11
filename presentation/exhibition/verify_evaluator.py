@@ -1,14 +1,14 @@
-"""Verify all archived evaluator bytes, extract afresh, and exercise its bundled engine."""
+"""Verify archived bytes and exercise the shipped launcher after fresh spaced-path extraction."""
 from __future__ import annotations
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import platform
-import re
 import stat
-import subprocess
 import zipfile
+
+from portable_launcher_probe import probe_launcher
 
 def digest(path):
     result = hashlib.sha256()
@@ -20,13 +20,15 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
-    parser.add_argument("--extract-to", type=Path, required=True)
+    parser.add_argument("--extract-to", type=Path, required=True,
+                        help="Fresh parent folder; extraction uses a child directory containing spaces.")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     if args.extract_to.exists():
         raise RuntimeError("Fresh extraction directory must not already exist")
     args.extract_to.mkdir(parents=True)
-    root = args.extract_to.resolve()
+    root = args.extract_to.resolve() / "extracted evaluator with spaces"
+    root.mkdir()
     with zipfile.ZipFile(args.archive) as archive:
         entries = archive.infolist()
         if len(entries) > 10000 or sum(item.file_size for item in entries) > 8 * 1024**3:
@@ -66,31 +68,30 @@ def main():
     expected_platform = "Windows-x64" if platform.system() == "Windows" else "Linux-x64"
     if identity["platform"] != expected_platform:
         raise RuntimeError("Run fresh native layout validation on the package's operating system")
-    executable = package / "engine" / Path(identity["engine"]["executable"]).name
-    command = [str(executable), "--headless", "--audio-driver", "Dummy",
-               "--path", str(package / "project"), "--script", "res://tests/visual/portable_smoke.gd"]
-    process = subprocess.run(command, cwd=package, stdout=subprocess.PIPE,
-                             stderr=subprocess.STDOUT, text=True, timeout=180)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     logfile = args.report.with_suffix(".log")
-    logfile.write_text(process.stdout, encoding="utf-8")
-    engine_errors = re.findall(r"^(?:SCRIPT ERROR:|SHADER ERROR:|ERROR:)", process.stdout, re.MULTILINE)
+    launcher = probe_launcher(package, logfile, require_spaced_path=True)
     evidence = {
         "schema_version": 1,
-        "classification": "fresh_extracted_native_os_headless_layout",
+        "classification": "fresh_extracted_native_os_shipped_launcher_headless",
         "archive": args.archive.name, "archive_sha256": digest(args.archive),
         "source_commit": identity["source_commit"], "source_tree": identity["source_tree"],
         "verified_files": len(recorded), "verified_bytes": sum(x["bytes"] for x in manifest["files"]),
-        "platform": expected_platform, "exit_code": process.returncode,
-        "engine_error_count": len(engine_errors),
-        "scene_probe_ran": "ES_PORTABLE_SMOKE=" in process.stdout,
-        "hardware_rendered_acceptance": False, "log": logfile.name,
+        "platform": expected_platform,
+        "extraction_root": str(root), "package_root": str(package),
+        "exit_code": launcher["exit_code"],
+        "engine_error_count": launcher["engine_error_count"],
+        "scene_probe_ran": launcher["scene_probe_ran"],
+        "hardware_rendered_acceptance": False,
+        "ordinary_graphical_startup_measured": False,
+        "launcher": launcher,
+        "log": logfile.name,
+        "status": launcher["status"],
     }
-    evidence["status"] = "PASS" if process.returncode == 0 and not engine_errors and evidence["scene_probe_ran"] else "FAIL"
     args.report.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(evidence, indent=2))
     if evidence["status"] != "PASS":
-        print(process.stdout[-10000:])
+        print(logfile.read_text(encoding="utf-8")[-10000:])
         raise SystemExit(1)
 
 if __name__ == "__main__":

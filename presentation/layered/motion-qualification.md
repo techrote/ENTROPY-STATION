@@ -58,4 +58,8 @@ An independent PNG alpha decode of the unchanged foreground (Git blob `a5a32b1aa
 | Opaque framing structure | (24, 492) | 255 to 255 |
 | Adjacent clear opening | (88, 492) | 0 to 0 |
 
-This independent source-mask result demonstrates a qualifying route without altering the artwork or weakening clearance. The revised Godot actor readbacks remain a separate rendered gate until their own actual CI receipt is published. The earlier successful camera images and failed route receipt remain adverse-test history; they are not overwritten.
+This independent source-mask result demonstrates a qualifying route without altering the artwork or weakening clearance. The revised Godot actor readbacks subsequently passed in actual software Vulkan run `48697584737`, exact runtime source `ae94490ae80d67ff04e3099b3864268f68ce5dba`. Its [immutable motion receipt](https://github.com/techrote/ENTROPY-STATION/blob/8cb77a3c3bc85e59798228a1a86d51811e2fd1e2/presentation/layered/evidence/inspection-run-48697584737/motion/compositor-motion-render.json) records 201 checks with no failures. The live marker is fully hidden at the opaque endpoint, visible through the opening, and visible again when moved in front of the same opaque structure. The decoded opaque-endpoint frame is identical to the actor-free reference.
+
+The final run also retains all 16 distinct fractional camera images and the rounded comparison's 13 held intervals. [The paused-by-default replay](https://github.com/techrote/ENTROPY-STATION/blob/8cb77a3c3bc85e59798228a1a86d51811e2fd1e2/presentation/layered/evidence/inspection-run-48697584737/motion/motion-viewer.html) references the adjacent original PNGs; download that evidence directory to use it locally. Replay timing remains illustrative.
+
+The earlier successful camera images and failed route receipt remain adverse-test history; they are not overwritten.
