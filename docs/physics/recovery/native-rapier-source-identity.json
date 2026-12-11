@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "evidence_class": "independent_source_byte_identity",
+  "repository": "https://github.com/dimforge/rapier",
+  "tag": "v0.36.1",
+  "tag_commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+  "previously_authenticated_archives": {
+    "rapier2d_0_36_1": {
+      "url": "https://static.crates.io/crates/rapier2d/rapier2d-0.36.1.crate",
+      "sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d"
+    },
+    "rapier3d_0_36_1": {
+      "url": "https://static.crates.io/crates/rapier3d/rapier3d-0.36.1.crate",
+      "sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317"
+    }
+  },
+  "source_files": [
+    {
+      "path": "src/dynamics/ccd/sweeps.rs",
+      "sha256": "c0b9d1b1defea1a0aa1ef839421f4d5de9932c8e849bc56e247115fe8e84d4f9",
+      "bytes": 26386,
+      "matches_both_pre_outage_crate_extracts": true,
+      "url": "https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/ccd/sweeps.rs"
+    },
+    {
+      "path": "src/dynamics/ccd/ccd_solver.rs",
+      "sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",
+      "bytes": 15429,
+      "matches_both_pre_outage_crate_extracts": true,
+      "url": "https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/ccd/ccd_solver.rs"
+    },
+    {
+      "path": "src/dynamics/rigid_body_components.rs",
+      "sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+      "bytes": 62420,
+      "matches_both_pre_outage_crate_extracts": true,
+      "url": "https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/rigid_body_components.rs"
+    }
+  ],
+  "method": "Fetched exact GitHub file content, computed SHA256 of UTF-8 bytes in independent tool-side JavaScript with known empty and abc test vectors. All three digests match the previously independently authenticated 2D and 3D crate extracts.",
+  "limits": "This receipt authenticates the three listed source files. It does not assert complete Git-tree equality to the published crates, recover .cargo_vcs_info.json, or qualify any patched binary.",
+  "findings": [
+    "Both native presplit and postsolve use tier_allows, which excludes bullet-bullet pairs.",
+    "Current candidate broadphase retains unswept target boxes; only the querying body's endpoint-union AABB is swept.",
+    "Proxy target Sweep is constant at target next_position. Presplit predicts the origin with forces but does not predict target motion in the target helper.",
+    "Nonlinear fallback uses origin ccd_vels even during presplit and a constant target motion.",
+    "Endpoint-union AABBs are not conservative for arbitrary rotations.",
+    "Independent position clamps retain velocities and require next-step contact resolution; multi-body earliest-hit ordering needs qualification."
+  ],
+  "disposition": "STOCK COLLISION HOLD; any native experiment must use a distinct source/build identity and fresh numerical evidence."
+}
