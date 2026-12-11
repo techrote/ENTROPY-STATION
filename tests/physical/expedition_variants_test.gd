@@ -13,6 +13,16 @@ func check(value: bool,label: String) -> bool:
         retained_failures.append(label)
         push_error("EXPEDITION_VARIANT: "+label)
     return value
+func exact_integer_sequence(expected: Array, observed: Variant) -> bool:
+    if not observed is Array or expected.size()!=observed.size(): return false
+    for index in range(expected.size()):
+        var value: Variant = observed[index]
+        if not (value is int or value is float): return false
+        var number: float = float(value)
+        if not is_finite(number) or number!=floor(number) or number<0.0 or number>9007199254740991.0: return false
+        if number!=float(expected[index]): return false
+    return true
+
 func ticks(count: int) -> void:
     var begin: int=Engine.get_physics_frames()
     while Engine.get_physics_frames()-begin<count:
@@ -120,6 +130,11 @@ func _run() -> void:
                 check(float(tow.length_m) < initial_length and float(tow.work_j) > 0.0,prefix+"pilot_reel_moves_real_winch_and_records_work")
                 check(bool(lab.toggle_tether().get("accepted",false)) and not lab.mechanics.tows.has(tow_id),prefix+"tow_release_removes_physical_link")
         if index == 0:
+            # Exercise a flying vessel; docked vessels correctly reject pilot commands.
+            check(bool(lab.toggle_dock().get("accepted",false)) and not lab.ship.docked,prefix+"ui_fixture_releases_physical_dock")
+            lab.inject_input({"translation":Vector3(0.1,0.0,-0.2),"rotation":Vector3(0.1,0.0,0.0)})
+            await ticks(3)
+            check(lab.ship.model.command.translation.length()>0.05 and lab.ship.model.command.rotation.length()>0.05,prefix+"ui_fixture_establishes_nonzero_pilot_command")
             # Exercise actual focused-widget ownership against the polled input path.
             lab.external_control = false
             lab._capture_button.grab_focus()
@@ -133,10 +148,12 @@ func _run() -> void:
             Input.action_release("es_up")
             Input.action_release("es_yaw_left")
             Input.action_press("ui_cancel")
+            Input.action_press("es_dock") # Controller B is also a gameplay docking action.
             await ticks(1)
             Input.action_release("ui_cancel")
-            check(lab.get_viewport().gui_get_focus_owner()==null and lab.ship.model.command.translation==Vector3.ZERO,prefix+"cancel_returns_focus_without_latched_thrust")
-            lab.external_control = true
+            Input.action_release("es_dock")
+            check(lab.get_viewport().gui_get_focus_owner()==null and lab.ship.model.command.translation==Vector3.ZERO and not lab.ship.docked,prefix+"cancel_returns_focus_without_latched_thrust_or_docking")
+            lab.inject_input({"translation":Vector3.ZERO,"rotation":Vector3.ZERO})
             var export_identity: Dictionary = lab.PERFORMANCE_CAPTURE.declared_build_identity({"source":{"commit":"fixture"},"dependency_receipt":{"native":"fixture-native"},"experimental_native_override":{"algorithm":"fixture"},"native_library_layout":[{"sha256":"fixture-sha"}]},"PROVENANCE.json")
             check(export_identity.declared_dependencies.native=="fixture-native" and export_identity.experimental_native_override.algorithm=="fixture" and export_identity.native_library_layout[0].sha256=="fixture-sha",prefix+"capture_retains_export_dependencies_and_native_override")
             check(export_identity.runtime_binary_hashes_verified==false and lab.PERFORMANCE_CAPTURE.declared_build_identity(null,"missing").status=="missing_or_invalid_provenance",prefix+"capture_does_not_claim_runtime_rehash")
@@ -155,24 +172,43 @@ func _run() -> void:
             check(capture.get("owner_hardware_acceptance",true) == false and capture.get("headless",false) == (DisplayServer.get_name()=="headless"),
                 prefix+"capture_does_not_promote_host_to_owner_acceptance")
             check(str(capture.get("source",{}).get("commit","")).length() == 40,prefix+"capture_records_exact_staged_source")
+            check(capture.get("logical_viewport_size",[]).size()==2 and capture.get("window_pixels",[]).size()==2 and not capture.has("viewport_pixels"),prefix+"capture_distinguishes_canvas_and_window_dimensions")
             var build_identity: Dictionary = capture.get("build_identity",{})
             check(build_identity.get("status","")=="declared_receipt_not_rehashed" and not build_identity.get("declared_dependencies",{}).is_empty() and build_identity.get("runtime_binary_hashes_verified",true)==false,prefix+"capture_records_declared_native_identity_with_explicit_scope")
             check(bool(lab.last_performance_file.get("accepted",false)) and FileAccess.file_exists(str(lab.last_performance_file.get("path",""))),
                 prefix+"capture_saved_as_readable_json")
             if bool(lab.last_performance_file.get("accepted",false)):
                 var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(lab.last_performance_file.path))
-                # JSON numbers are decoded as floats, including an integral count.
-                # Compare the actual numeric values, preserving exact float roundtrip.
+                # The timer produces integer microseconds. Preserve those exactly.
+                # Godot decimal-to-double parsing can round a derived millisecond
+                # summary by a few ULPs even with full-precision JSON output.
+                var exact_samples: bool = saved is Dictionary and exact_integer_sequence(capture.raw_frame_intervals_us,saved.get("raw_frame_intervals_us"))
+                check(exact_samples,prefix+"saved_capture_preserves_every_integer_microsecond")
+                if exact_samples and not saved.raw_frame_intervals_us.is_empty():
+                    var changed_sample: Array = saved.raw_frame_intervals_us.duplicate()
+                    changed_sample[0] = float(changed_sample[0])+1.0
+                    check(not exact_integer_sequence(capture.raw_frame_intervals_us,changed_sample) and not exact_integer_sequence([capture.frame_interval_ms.count],[float(saved.frame_interval_ms.count)+1.0]),prefix+"one_microsecond_or_count_corruption_is_rejected")
                 var numeric_match: bool = saved is Dictionary and saved.get("frame_interval_ms") is Dictionary
+                var maximum_error_ms: float = 0.0
+                var roundoff: Dictionary = {}
                 if numeric_match:
                     var expected: Dictionary = capture.frame_interval_ms
                     var observed: Dictionary = saved.frame_interval_ms
                     numeric_match = observed.size()==expected.size()
                     for key: String in expected:
-                        numeric_match = numeric_match and observed.has(key) and float(observed.get(key,NAN))==float(expected[key])
+                        var wanted: float = float(expected[key])
+                        var actual: float = float(observed.get(key,NAN))
+                        var difference: float = absf(actual-wanted)
+                        var allowed: float = 0.0 if key=="count" else 0.000000001
+                        numeric_match = numeric_match and observed.has(key) and is_finite(actual) and difference<=allowed
+                        maximum_error_ms = maxf(maximum_error_ms,difference)
+                        if actual!=wanted:
+                            roundoff[key]={"error_ms":difference,"before_bytes":var_to_bytes(wanted).hex_encode(),"after_bytes":var_to_bytes(actual).hex_encode()}
                     capture_readback={"count_type_before":typeof(expected.count),"count_type_after":typeof(observed.count),
-                        "expected":expected,"observed":observed,"exact_numeric_values":numeric_match}
-                check(numeric_match,prefix+"saved_capture_matches_recorded_samples")
+                        "expected":expected,"observed":observed,"exact_integer_microseconds":exact_samples,
+                        "summary_maximum_error_ms":maximum_error_ms,"summary_error_limit_ms":0.000000001,"roundoff":roundoff,
+                        "scope":"one-picosecond JSON summary readback bound; physical gates unchanged"}
+                check(numeric_match,prefix+"saved_capture_summaries_preserve_sub_timer_precision")
                 DirAccess.remove_absolute(lab.last_performance_file.absolute_path)
         cases.append({"vessel_id":vessel_id,"empty_mass_kg":empty_mass,"generation":lab.ship.generation,
             "departure":departure,"vehicle_authorities":lab.coordinator.active_authorities(lab.SHIP_ID),

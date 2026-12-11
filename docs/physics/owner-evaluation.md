@@ -89,11 +89,17 @@ native-library hashes and an experimental-native override when one is declared.
 It labels that metadata `declared_receipt_not_rehashed`; the live capture does not
 rehash executable or library files or claim to authenticate them at runtime.
 The portable build qualification performs its separate payload verification.
-The report also records renderer and adapter, viewport size,
+The report also records renderer and adapter, logical canvas size, actual window
+size, content scaling and3D resolution scale. Logical1920×1080 canvas coordinates
+do not imply a1920×1080 window or framebuffer. Match the actual window size and
+scaling for hardware comparisons. It additionally records
 vessel and assistance state, start/end route context, actual fixed ticks,
 wall-clock frame intervals, p50/p95/p99/maximum frame times, average sampled FPS,
-engine timing monitors and peak active-body/contact counts. Raw frame intervals
-and parent control callback costs are included for later analysis.
+engine timing monitors and peak active-body/contact counts. Original integer
+microsecond frame intervals are the authoritative samples; derived millisecond
+intervals and parent control callback costs are included for later analysis.
+JSON decimal conversion can slightly round derived floating summaries; exact
+integer samples permit independent recomputation.
 
 Engine monitors are sampled once per presentation callback. The separate parent
 control cost covers the laboratory's command/coordinator callback; it excludes

@@ -4,20 +4,23 @@ Experimental / Draft / HOLD. The reconstructed actor and canonical-host boundary
 
 ## Current hosted actor evidence
 
-[Combined source 612490a](https://github.com/techrote/ENTROPY-STATION/commit/612490a44bd05217086a94426b03cc1ba303e6da), tree `9618d74575685378bce7b0704a812072497b303a`, ran in [qualification run 48692694600](https://github.com/techrote/ENTROPY-STATION/actions/runs/48692694600). Actor adapter and primary-test Git blobs exactly match specialist source `647f1640b6d7688bfe2addc10a7e4ff2213c6a1f`.
+[Combined source 57654da](https://github.com/techrote/ENTROPY-STATION/commit/57654da5ec22f471542ab620c50d2aa23326df8b), tree `cb9726d0143f535e06e8aa59b0fd4cb55ec756ec`, ran in [qualification run 48699476343](https://github.com/techrote/ENTROPY-STATION/actions/runs/48699476343). Actor adapters and the primary test have identical Git blobs to specialist checkpoint `4950532daa13aaa83903edabc5b6e31027e0b423`. The exact rows and matching blob identities are retained in `docs/physics/evidence/actors-57654da-both-platforms.json`.
 
 | Cohort | Ubuntu 24.04 / Godot 4.7.2 | Windows 2025 / Godot 4.7.2 |
 |---|---:|---:|
-| Actor forces, controls, equipment, occupancy and host boundaries | 297 / 297 pass | 297 / 297 pass |
+| Actor forces, controls, equipment, occupancy, frame/geometry admission and native pose publication | 429 / 429 pass | 429 / 429 pass |
 | Focused laboratory, gravity and controller roll | 15 / 15 pass | 15 / 15 pass |
 | Moving support, repeated rope and active-body soak | 21 / 21 pass | 21 / 21 pass |
 | Selected free-support conservation adverse case | 3 / 6 pass; failure retained | 3 / 6 pass; failure retained |
-| Isolated shared-phase support exchange | 14 / 18 pass; failure retained | 14 / 18 pass; failure retained |
+| Isolated support exchange, step/contact controls and import probes | 130 / 148 pass; failure retained | 130 / 148 pass; failure retained |
 
-Both jobs identified `RapierPhysicsServer2D` and `RapierPhysicsServer3D` and reported no script errors in the actor lane. The main cohort measured approximately 2.799998 m/s² suit acceleration in both domains, using 121 actual force ticks on Linux and 125 on Windows. The host-boundary cases cover translation, rotation, scale and a 1 cm host offset with the actor at a 10 km local coordinate, followed by explicit participation and seat recovery.
+Both actor jobs identified `RapierPhysicsServer2D` and `RapierPhysicsServer3D` and reported no script errors. Every previous 297-check case remains. The additional 132 checks cover same-tick import/reactivation/disembarkation and actual compact/deferred/standing geometry admission.
 
-The sustained cohort advanced 43,430 actual fixed ticks, or 723.833 simulated seconds, including 600 seconds on a translating and rotating support and 120 tether cycles per domain. Complete source-bound result rows are in `docs/physics/evidence/actors-612490-both-platforms.json`. This establishes headless functional behavior for these bounded cases; it does not establish rendered throughput, physical controller ergonomics or owner acceptance.
+Across 12 changed-mass/native-response observations per operating system, maximum position error was zero, maximum basis-axis error was `2.981e-8`, the 1 m/s impulse increment had zero measured error, and maximum angular-impulse error was `7.563e-7` N·m·s. Masses of 200 kg and 60 kg were exercised in active, inactive/reactivated and seated/disembarked states. Automatic COM remained enabled. Real crouching produced a local COM offset of approximately (0, -0.325, 0) m in both domains; the pending-shape interval was refused and standing re-admission occurred only after COM returned to zero.
 
+The sustained cohort includes 600 simulated seconds on a translating/rotating support and 120 tether cycles per domain, measured with actual fixed ticks. It establishes bounded headless functional behavior, not rendered throughput, physical controller ergonomics or owner acceptance. Freely moving support momentum remains an adverse result despite the stable traversal observation.
+
+Earlier recovered-source results remain in `actors-612490-both-platforms.json`, `actors-beb369-both-platforms.json` and `actors-0be4f57-both-platforms.json`. They apply only to their recorded source. The final actor correction fixed the measured snapshot pose lag without changing support force formulas or selecting the experimental support controller.
 
 ## Running the laboratories and tests
 
@@ -162,6 +165,6 @@ A standing astronaut's body origin is the supported mass-reference point for dom
 
 Full-snapshot import also refuses an explicitly unsupported geometry record, or a currently compact/pending target, before mutating identity, equipment or physical state. It does not silently recreate a compact presentation record as a standing body. Resource/equipment-only adapter payloads retain their existing interface. A future compact-domain handoff must explicitly carry shape and COM semantics before widening this bound.
 
-The new primary cohort adds actual same-tick native-response observations for standing, inactive/reactivated and seated/disembarked actors at 200 kg and 60 kg in both dimensions. It checks pose, rotated inertia response, preserved velocity/spin, automatic COM and physical exclusion while inactive. Additional real crouch/stand cases check presentation snapshots, explicit refusal, rejection atomicity, the deferred-shape interval and safe re-admission. All former 297 checks remain. This source revision requires fresh qualification; prior passing counts are not a result for it.
+The new primary cohort adds actual same-tick native-response observations for standing, inactive/reactivated and seated/disembarked actors at 200 kg and 60 kg in both dimensions. It checks pose, rotated inertia response, preserved velocity/spin, automatic COM and physical exclusion while inactive. Additional real crouch/stand cases check presentation snapshots, explicit refusal, rejection atomicity, the deferred-shape interval and safe re-admission. All former 297 checks remain. This revision passed all 429 primary checks on both operating systems in the source-bound run documented above.
 
 The underlying adverse support experiment remains unselected. Source `0be4f57f198fb4ca3096c14a8dbb78498221207f` executed 148 experimental checks with 26 retained failures on both operating systems, while its then-selected actors passed 297/297, laboratory 15/15 and sustained checks 21/21. Exact rows and the contact/timestep analysis are retained in the evidence index and `actors-support-angular-investigation.md`.

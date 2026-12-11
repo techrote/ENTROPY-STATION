@@ -700,12 +700,19 @@ func _performance_context() -> Dictionary:
             parsed = JSON.parse_string(FileAccess.get_file_as_string(provenance_path))
         _capture_build_identity = PERFORMANCE_CAPTURE.declared_build_identity(parsed,receipt_name)
     var viewport_size: Vector2i = Vector2i(get_viewport().get_visible_rect().size)
+    var window: Window = get_window()
+    var display_size: Array = []
+    if DisplayServer.get_name() != "headless":
+        var pixels: Vector2i = DisplayServer.window_get_size(window.get_window_id())
+        display_size = [pixels.x,pixels.y]
     return {"source":_capture_build_identity.get("source",{}).duplicate(true),"build_identity":_capture_build_identity.duplicate(true),
         "vessel_id":str(ship.model.definition.vessel_id) if is_instance_valid(ship) else "",
         "assistance":pilot_assist,"domain":_display_domain,"control_source":"scripted" if external_control else "human_input",
         "actor_mode":str(actor.session.mode) if is_instance_valid(actor) else "",
         "gravity_m_s2":[interior_gravity_m_s2().x,interior_gravity_m_s2().y,interior_gravity_m_s2().z],
-        "viewport_pixels":[viewport_size.x,viewport_size.y],"route_ledger":ledger.duplicate(true)}
+        "logical_viewport_size":[viewport_size.x,viewport_size.y],"window_pixels":[window.size.x,window.size.y],
+        "display_window_pixels":display_size,"content_scale_mode":window.content_scale_mode,"content_scale_factor":window.content_scale_factor,
+        "scaling_3d_scale":get_viewport().scaling_3d_scale,"route_ledger":ledger.duplicate(true)}
 
 func begin_performance_capture(duration_s: float = 60.0) -> Dictionary:
     var result: Dictionary = performance_capture.begin(_performance_context(), duration_s)

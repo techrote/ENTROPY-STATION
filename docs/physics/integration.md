@@ -124,3 +124,9 @@ Source commit and tree accompany the JSON, with owner hardware acceptance false.
 Use the portable evaluator on the target hardware for sustained rendered throughput.
 The separate spacecraft scaling suite compares cached and frozen-reference
 allocator outputs exactly and records actual callbacks with 1, 8 and 32 bodies.
+
+Capture schema2 retains original integer microsecond frame intervals as timing
+authority. It separates logical canvas size from actual window size and records
+content and3D scaling. Declared source/dependency/native receipts are carried
+with an explicit `declared_receipt_not_rehashed` status; sampling does not claim
+to authenticate running binaries or measure GPU execution time.
