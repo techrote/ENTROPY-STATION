@@ -121,6 +121,7 @@ def main():
     engine_log = (args.reports / 'product-engine.log').resolve()
     smoke_args = ['--headless', '--fixed-fps', '60', '--log-file', str(engine_log), '--', '--physical-export-smoke']
     guide = '# ENTROPY STATION — scoped physical evaluator\n\nExperimental / Draft / HOLD. Owner hardware acceptance has not been run.\n\n'
+    guide += 'Qualification smoke runs use headless mode. Visual/rendering observation and owner hardware acceptance have not been run.\n\n'
     guide += '## Run reciprocal support\n\n'
     if args.platform == 'windows':
         guide += 'Double-click **PLAY-RECIPROCAL-SUPPORT.bat** in this folder. Keep all files and folders together.\n\n'
@@ -148,7 +149,9 @@ def main():
         'qualification_scope': config['qualification_scope'],
         'campaign': config['campaign'], 'global_physics_qualified': False,
         'supplementary_scientific_evidence': config.get('supplementary_scientific_evidence', []),
-        'owner_hardware_acceptance': config['owner_hardware_acceptance']}
+        'owner_hardware_acceptance': config['owner_hardware_acceptance'],
+        'launch_qualification_mode': 'HEADLESS_EXPORTED_ACTUAL_RECIPROCAL_LAUNCHER',
+        'gui_rendering_observation': 'NOT_RUN'}
     (args.product / 'EVALUATOR-PROVENANCE.json').write_text(json.dumps(provenance, indent=2) + '\n')
     completed = subprocess.run(command, cwd=args.product.resolve(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
     (args.reports / 'product-reciprocal-launch.log').write_bytes(completed.stdout)
@@ -177,6 +180,8 @@ def main():
         'payload_files': len(files), 'source_payload_files': len(manifest['files']),
         'source_payload_bytes_changed': False, 'reciprocal_launcher': launcher,
         'launch_command': command, 'launch_result': result, 'returncode': completed.returncode,
+        'headless': True, 'actual_reciprocal_launcher_used': True, 'ordinary_launcher_freshly_executed': False,
+        'gui_rendering_observation': 'NOT_RUN', 'owner_hardware_acceptance': 'NOT_RUN',
         'launch_log_sha256': sha(args.reports / 'product-reciprocal-launch.log'),
         'engine_log_sha256': sha(engine_log),
         'qualification_scope': 'Packaging layout and unchanged launcher only; no new physics qualification'}
