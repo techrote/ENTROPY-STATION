@@ -3,6 +3,7 @@ extends RefCounted
 
 const PIXELS_PER_METRE: float = 64.0
 const PLANAR_EPSILON: float = 0.000001
+const MAX_PERSISTED_INTEGER: int = 9007199254740991
 
 static func to_canvas(v: Vector3) -> Vector2:
 	return Vector2(v.x, -v.y) * PIXELS_PER_METRE
@@ -24,6 +25,14 @@ static func quaternion(value: Variant) -> Quaternion:
 
 static func finite_vector(v: Vector3) -> bool:
 	return is_finite(v.x) and is_finite(v.y) and is_finite(v.z)
+
+static func native_positive_scalar(value: float) -> bool:
+	# JSON numbers are double precision; qualify narrowing before native writes.
+	if not is_finite(value) or value <= 0.0:
+		return false
+	var narrowed := Vector3(value, 0.0, 0.0)
+	var inverse := Vector3(1.0 / value, 0.0, 0.0)
+	return narrowed.is_finite() and inverse.is_finite() and narrowed.x > 0.0 and inverse.x > 0.0
 
 static func numeric_array(value: Variant, size: int) -> bool:
 	if not value is Array or value.size() != size:
@@ -58,8 +67,8 @@ static func persisted_integer(value: Variant) -> bool:
 	# Godot's JSON decoder represents numeric literals as floating-point values.
 	# A finite, exactly integral decoder value is a schema integer semantically.
 	if value is int:
-		return int(value) >= 0
-	return value is float and is_finite(value) and value >= 0.0 and value <= 9007199254740991.0 and floor(value) == value
+		return int(value) >= 0 and int(value) <= MAX_PERSISTED_INTEGER
+	return value is float and is_finite(value) and value >= 0.0 and value <= float(MAX_PERSISTED_INTEGER) and floor(value) == value
 
 static func normalized_record(record: Dictionary) -> Dictionary:
 	if not record_error(record).is_empty():
@@ -90,7 +99,7 @@ static func record_error(record: Dictionary) -> String:
 		return "invalid_generation"
 	if not (record["mass_kg"] is int or record["mass_kg"] is float):
 		return "invalid_mass"
-	if not is_finite(float(record["mass_kg"])) or float(record["mass_kg"]) <= 0.0:
+	if not native_positive_scalar(float(record["mass_kg"])):
 		return "invalid_mass"
 	if not record["pose_m"] is Dictionary:
 		return "invalid_pose"
@@ -100,10 +109,14 @@ static func record_error(record: Dictionary) -> String:
 			return "unknown_pose_field"
 	if not numeric_array(pose.get("position_xyz"), 3) or not numeric_array(pose.get("quaternion_xyzw"), 4):
 		return "invalid_pose"
+	if not vector3(pose["position_xyz"]).is_finite():
+		return "native_position_overflow"
 	if absf(quaternion(pose["quaternion_xyzw"]).length_squared() - 1.0) > 0.00001:
 		return "unnormalized_quaternion"
 	if not numeric_array(record["linear_velocity_m_s"], 3) or not numeric_array(record["angular_velocity_rad_s"], 3):
 		return "invalid_velocity"
+	if not vector3(record["linear_velocity_m_s"]).is_finite() or not vector3(record["angular_velocity_rad_s"]).is_finite():
+		return "native_velocity_overflow"
 	if not record["state"] is Dictionary or not json_safe(record["state"]):
 		return "state_contains_nonfinite_or_runtime_handle"
 	var persistent: Dictionary = record["state"]
@@ -122,13 +135,20 @@ static func record_error(record: Dictionary) -> String:
 		if not numeric_array(physical.get("diagonal_kg_m2"), 3):
 			return "invalid_physical_inertia"
 		var diagonal: Vector3 = vector3(physical["diagonal_kg_m2"])
-		if diagonal.x < 0.0 or diagonal.y < 0.0 or diagonal.z <= 0.0:
+		if not diagonal.is_finite() or diagonal.x < 0.0 or diagonal.y < 0.0 or not native_positive_scalar(diagonal.z):
 			return "invalid_physical_inertia"
+		for component in [diagonal.x, diagonal.y]:
+			if component > 0.0 and not native_positive_scalar(component):
+				return "invalid_physical_inertia"
+		if record["physics_domain"] == "2d" and not native_positive_scalar(diagonal.z * PIXELS_PER_METRE * PIXELS_PER_METRE):
+			return "canvas_inertia_overflow"
 	if record["physics_domain"] == "2d":
 		var p: Vector3 = vector3(pose["position_xyz"])
 		var q: Quaternion = quaternion(pose["quaternion_xyzw"])
 		var v: Vector3 = vector3(record["linear_velocity_m_s"])
 		var w: Vector3 = vector3(record["angular_velocity_rad_s"])
+		if not to_canvas(p).is_finite() or not to_canvas(v).is_finite():
+			return "canvas_vector_overflow"
 		if absf(p.z) > PLANAR_EPSILON or absf(v.z) > PLANAR_EPSILON:
 			return "nonplanar_position_or_velocity"
 		if absf(q.x) + absf(q.y) > PLANAR_EPSILON or Vector2(w.x, w.y).length() > PLANAR_EPSILON:

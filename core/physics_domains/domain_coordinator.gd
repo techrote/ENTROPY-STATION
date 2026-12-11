@@ -127,7 +127,9 @@ func register_entity(record: Dictionary, body: Node) -> Dictionary:
 	_entities[id] = {"record": captured, "adapter": adapter, "last_sequence": -1, "transferring": false}
 	return {"accepted": true, "entity_id": id, "generation": record["generation"]}
 
-func retire_entity(entity_id: String, expected_generation: int) -> Dictionary:
+func retire_entity(entity_id: String, expected_generation: Variant) -> Dictionary:
+	if not expected_generation is int or expected_generation < 0:
+		return {"accepted": false, "reason": "invalid_generation_token"}
 	if _advancing:
 		return {"accepted": false, "reason": "coordinator_in_transaction"}
 	if not _entities.has(entity_id):
@@ -135,6 +137,8 @@ func retire_entity(entity_id: String, expected_generation: int) -> Dictionary:
 	var entry: Dictionary = _entities[entity_id]
 	if expected_generation != entry["record"]["generation"]:
 		return {"accepted": false, "reason": "stale_generation"}
+	if expected_generation >= U.MAX_PERSISTED_INTEGER:
+		return {"accepted": false, "reason": "generation_exhausted"}
 	var retired: Dictionary = entry["adapter"].capture(entry["record"])
 	if retired.is_empty() or not U.record_error(retired).is_empty():
 		return {"accepted": false, "reason": "source_snapshot_invalid"}
@@ -214,6 +218,8 @@ func _validate_request(request: Dictionary, queuing: bool) -> String:
 		return "ownership_in_transaction"
 	if request["expected_generation"] != record["generation"]:
 		return "stale_generation"
+	if int(record["generation"]) >= U.MAX_PERSISTED_INTEGER:
+		return "generation_exhausted"
 	if request["source_domain"] != record["physics_domain"]:
 		return "source_owner_mismatch"
 	if request["destination_domain"] not in ["2d", "3d"]:
@@ -266,7 +272,9 @@ func cancel_transfer(request_id: String) -> Dictionary:
 func receipts() -> Array[Dictionary]:
 	return _receipts.duplicate(true)
 
-func advance_fixed_tick(tick: int) -> Array[Dictionary]:
+func advance_fixed_tick(tick: Variant) -> Array[Dictionary]:
+	if not tick is int or tick < 0:
+		return []
 	if _advancing or tick <= _tick:
 		return []
 	_advancing = true

@@ -125,6 +125,47 @@ func active_nodes() -> int:
 				count += 1
 	return count
 
+
+func numeric_admission_boundaries() -> void:
+	for dimension in ["2d", "3d"]:
+		var invalid: Dictionary = record(dimension)
+		invalid["pose_m"]["position_xyz"][0] = 1e100
+		check(U.record_error(invalid) == "native_position_overflow", dimension + "_finite_json_position_overflow_rejected")
+		for key in ["linear_velocity_m_s", "angular_velocity_rad_s"]:
+			invalid = record(dimension)
+			invalid[key][0] = 1e100
+			check(U.record_error(invalid) == "native_velocity_overflow", dimension + "_" + key + "_narrowing_overflow_rejected")
+		for mass in [1e100, 1e-100]:
+			invalid = record(dimension)
+			invalid["mass_kg"] = mass
+			check(U.record_error(invalid) == "invalid_mass", dimension + "_native_mass_or_inverse_range_rejected_" + str(mass))
+		invalid = record(dimension)
+		invalid["state"]["physical_inertia"] = {"diagonal_kg_m2": [1.0, 1.0, 1e100]}
+		check(U.record_error(invalid) == "invalid_physical_inertia", dimension + "_native_inertia_overflow_rejected")
+	var planar: Dictionary = record()
+	planar["pose_m"]["position_xyz"][0] = 1e37
+	check(U.record_error(planar) == "canvas_vector_overflow", "canonical_position_must_remain_finite_after_canvas_scale")
+	planar = record()
+	planar["linear_velocity_m_s"][0] = 1e37
+	check(U.record_error(planar) == "canvas_vector_overflow", "canonical_velocity_must_remain_finite_after_canvas_scale")
+	planar = record()
+	planar["state"]["physical_inertia"] = {"diagonal_kg_m2": [0.0, 0.0, 1e36]}
+	check(U.record_error(planar) == "canvas_inertia_overflow", "canonical_inertia_must_remain_finite_after_squared_scale")
+	var generation_record: Dictionary = record()
+	generation_record["generation"] = U.MAX_PERSISTED_INTEGER
+	var decoded: Dictionary = JSON.parse_string(JSON.stringify(generation_record))
+	check(U.normalized_record(decoded).get("generation") == U.MAX_PERSISTED_INTEGER, "maximum_safe_generation_json_roundtrip")
+	generation_record["generation"] = U.MAX_PERSISTED_INTEGER + 1
+	check(U.record_error(generation_record) == "invalid_generation", "unsafe_json_generation_integer_rejected")
+	var token_probe = COORDINATOR.new()
+	token_probe.advance_fixed_tick(6.0)
+	check(token_probe.request_transfer({})["tick"] == -1, "whole_float_tick_does_not_advance_authority_clock")
+	token_probe.advance_fixed_tick(6.5)
+	check(token_probe.request_transfer({})["tick"] == -1, "fractional_tick_does_not_advance_authority_clock")
+	token_probe.advance_fixed_tick(6)
+	check(token_probe.request_transfer({})["tick"] == 6, "integer_tick_advances_authority_clock")
+	token_probe.free()
+
 func _run() -> void:
 	var identity: Dictionary = BACKEND.inspect()
 	check(identity["rapier_pair_active"], "actual_both_rapier_backends")
@@ -161,6 +202,7 @@ func _run() -> void:
 	invalid = record()
 	invalid["state"]["handle"] = root
 	check(U.record_error(invalid) == "state_contains_nonfinite_or_runtime_handle", "engine_handles_not_persisted")
+	numeric_admission_boundaries()
 	if not identity["rapier_pair_active"]:
 		finish(identity)
 		return
@@ -410,6 +452,9 @@ func adversarial(generation: int) -> int:
 	var body: Node = make2(extra_record)
 	host2.add_child(body)
 	check(coordinator.register_entity(extra_record, body)["accepted"], "retirement_fixture_registered")
+	check(coordinator.retire_entity("test:retire", 7.0).get("reason") == "invalid_generation_token", "whole_float_retirement_token_rejected")
+	check(coordinator.retire_entity("test:retire", 7.9).get("reason") == "invalid_generation_token", "fractional_retirement_token_rejected")
+	check(coordinator.current_body("test:retire") == body and coordinator.active_authorities("test:retire") == 1, "invalid_retirement_tokens_preserve_live_owner")
 	var pending: Dictionary = request("3d", 7)
 	pending["entity_id"] = "test:retire"
 	pending["requested_tick"] += 10
