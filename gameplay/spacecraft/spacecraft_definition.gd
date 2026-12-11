@@ -47,7 +47,7 @@ static func make(vessel_id: String) -> Dictionary:
         "thrusters": thrusters, "acceleration_m_s2": spec.accel, "speed_m_s": spec.speed,
         "angular_speed_rad_s": spec.rate, "velocity_gain_s": 1.6, "angular_gain_s": 2.8,
         "energy_capacity_j": spec.energy, "default_assist": spec.assist, "color": spec.color,
-        "docking_port_m": Vector3(0, 0, -size.z * 0.5), "boarding_point_m": Vector3(size.x * 0.7, 0, 0),
+        "docking_port_m": Vector3(0, 0, -size.z * 0.5), "boarding_point_m": Vector3(maxf(size.x * 0.7, size.x * 0.5 + 0.5), 0, 0),
         "tow_point_m": Vector3(0, 0, size.z * 0.5), "collision_layer": 4, "collision_mask": 15
     }
 
@@ -60,6 +60,11 @@ static func validate(definition: Dictionary) -> Array[String]:
         errors.append("missing_modules")
     var module_ids: Dictionary = {}
     for module in definition.get("modules", []):
+        if not module is Dictionary or not module.get("position_m") is Vector3 or not module.get("size_m") is Vector3 or not (module.get("mass_kg") is float or module.get("mass_kg") is int):
+            errors.append("invalid_module_types")
+            continue
+        if module.has("inertia_tensor_kg_m2") and not valid_inertia_tensor(module.inertia_tensor_kg_m2):
+            errors.append("invalid_module_tensor")
         var mass_value: float = float(module.get("mass_kg", 0.0))
         var position: Vector3 = module.get("position_m", Vector3.ZERO)
         var size: Vector3 = module.get("size_m", Vector3.ZERO)
@@ -71,6 +76,9 @@ static func validate(definition: Dictionary) -> Array[String]:
         module_ids[module_id] = true
     var nozzle_ids: Dictionary = {}
     for nozzle in definition.get("thrusters", []):
+        if not nozzle is Dictionary or not nozzle.get("direction") is Vector3 or not nozzle.get("position_m") is Vector3:
+            errors.append("invalid_thruster_types")
+            continue
         var force: float = float(nozzle.get("max_force_n", 0.0))
         var direction: Vector3 = nozzle.get("direction", Vector3.ZERO)
         var position: Vector3 = nozzle.get("position_m", Vector3.ZERO)
@@ -81,3 +89,20 @@ static func validate(definition: Dictionary) -> Array[String]:
             errors.append("duplicate_or_empty_thruster")
         nozzle_ids[nozzle_id] = true
     return errors
+
+static func valid_inertia_tensor(value: Variant) -> bool:
+    if not value is Basis:
+        return false
+    var tensor: Basis = value
+    if not tensor.x.is_finite() or not tensor.y.is_finite() or not tensor.z.is_finite():
+        return false
+    var scale_value: float = maxf(1.0, maxf(tensor.x.length(), maxf(tensor.y.length(), tensor.z.length())))
+    var tolerance: float = scale_value * 0.000001
+    if absf(tensor.x.y - tensor.y.x) > tolerance or absf(tensor.x.z - tensor.z.x) > tolerance or absf(tensor.y.z - tensor.z.y) > tolerance:
+        return false
+    if minf(tensor.x.x, minf(tensor.y.y, tensor.z.z)) < 0.0:
+        return false
+    var minor_tolerance: float = tolerance * scale_value
+    if tensor.x.x * tensor.y.y - tensor.x.y * tensor.y.x < -minor_tolerance or tensor.x.x * tensor.z.z - tensor.x.z * tensor.z.x < -minor_tolerance or tensor.y.y * tensor.z.z - tensor.y.z * tensor.z.y < -minor_tolerance:
+        return false
+    return is_finite(tensor.determinant()) and tensor.determinant() >= -minor_tolerance * scale_value
