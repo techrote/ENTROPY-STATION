@@ -131,6 +131,17 @@ func _run() -> void:
 	bad_snapshot["sequence"] = 3
 	bad_snapshot["pose_m"]["quaternion_xyzw"] = [0, 0, 0, 2]
 	_check(not fx.update_snapshot(bad_snapshot)["accepted"], "non-normalized snapshot rotation rejected")
+	var next_generation: Dictionary = snapshot.duplicate(true)
+	next_generation["generation"] = 2
+	next_generation["sequence"] = 0
+	next_generation["tick"] = 3
+	next_generation["pose_m"]["position_xyz"] = [9, 2, -1]
+	_check(fx.update_snapshot(next_generation)["accepted"], "new ownership generation snapshot accepted")
+	_check(bound_region.position == Vector3(9, 2, -1), "new generation never interpolates across an ownership discontinuity")
+	var other_environment: Dictionary = next_generation.duplicate(true)
+	other_environment["sequence"] = 1
+	other_environment["environment_id"] = "unloaded:sector"
+	_check(not fx.update_snapshot(other_environment)["accepted"], "explicit wrong-environment snapshot rejected")
 
 	for profile: String in ["low", "balanced", "high"]:
 		_check(fx.set_quality(profile)["accepted"], "quality switch " + profile)

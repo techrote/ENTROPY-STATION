@@ -47,6 +47,36 @@ will retain its screenshots, renderer identity and JSON receipt separately.
 
 ## Remaining gates
 
+## First actual rendered run and probe-coordinate correction
+
+GitHub Actions run 48680805107, exact integrated source
+b50e72b25c00bc7e537cdc9ba51d6df18a006a08, executed Forward+ with
+llvmpipe (LLVM 20.1.2, 256 bits), Vulkan API 1.4.318. This is software-rendered
+evidence. PNGs show the rear hologram correctly hidden by the opaque half of a
+cutout bulkhead, visible through its aperture, and visible ahead of the bulkhead
+after moving it forward. All eleven effect types were also rendered.
+
+The first numerical image probe failed because camera.unproject_position gave
+logical 1920x1080 coordinates while screenshot readback was 960x540. The sampled
+regions missed the visible objects, producing three zero differences. The probe
+now maps logical camera coordinates to actual image pixels and records both
+sizes and sample rectangles. It must be rerun; the original failed result is
+retained. Offline analysis of those preserved images using corrected rectangles
+gave mean RGB differences 0.0 behind the opaque half, 0.0889532 through the
+aperture, and 0.0718409 in front of the opaque half. That analysis corroborates
+the images but is not represented as a rerun of the corrected probe.
+
+The run also reported unavailable audio hardware before falling back to dummy
+audio. The dedicated FX runner now explicitly selects --audio-driver Dummy for
+render qualification, keeping genuine engine errors gated.
+
+Three further functional checks (415 total) cover ownership generation changes:
+presentation snaps to a newly owned completed state instead of interpolating
+across an unknown ownership/sector discontinuity, and explicit wrong-environment
+snapshots are rejected. Sibling normalization now retains sector_id for routing.
+
+## Remaining gates
+
 - Execute fx_render_probe.gd under Forward+; inspect effects, halos and alpha.
 - Compare matched quality states with complete environment artwork.
 - Run sustained 1080p Windows hardware captures, including transitions.

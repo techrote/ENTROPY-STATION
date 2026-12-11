@@ -51,7 +51,13 @@ func _capture(name: String) -> Image:
 
 func _pixel(image: Image, point: Vector3) -> Color:
 	var screen: Vector2 = camera.unproject_position(point)
-	return image.get_pixel(clampi(int(screen.x), 0, image.get_width() - 1), clampi(int(screen.y), 0, image.get_height() - 1))
+	# Camera coordinates are in the logical viewport. Project canvas stretching may
+	# keep that viewport at 1920x1080 while the captured window is 640x360. Sampling
+	# screen directly would silently clamp unrelated pixels at the image edges.
+	var viewport_rect: Rect2 = camera.get_viewport().get_visible_rect()
+	var normalized: Vector2 = (screen - viewport_rect.position) / viewport_rect.size
+	var pixel: Vector2 = normalized * Vector2(image.get_size())
+	return image.get_pixel(clampi(int(pixel.x), 0, image.get_width() - 1), clampi(int(pixel.y), 0, image.get_height() - 1))
 
 func _rgb(colour: Color) -> Array:
 	return [colour.r, colour.g, colour.b, colour.a]
@@ -134,6 +140,11 @@ func _run() -> void:
 	_soft_effect(Vector3(-2, -1, 0))
 	_soft_effect(Vector3(2, -1, 0))
 	var occluded := await _capture("01-cutout-actor-effects")
+	samples["pixel_sampling"] = {
+		"logical_viewport_px": [camera.get_viewport().get_visible_rect().size.x, camera.get_viewport().get_visible_rect().size.y],
+		"capture_px": [occluded.get_width(), occluded.get_height()],
+		"policy": "Camera logical coordinates normalized into actual captured image dimensions."
+	}
 	var behind: Color = _pixel(occluded, Vector3(-2, 0, 0))
 	var open_actor: Color = _pixel(occluded, Vector3(2, 0, 0))
 	var front_actor: Color = _pixel(occluded, Vector3(-2, 1, 2))

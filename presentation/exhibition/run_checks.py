@@ -34,7 +34,7 @@ def main():
     receipt["source_tree"]=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],cwd=ROOT,text=True).strip()
     receipt["source_dirty"]=bool(subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],cwd=ROOT,text=True).strip())
     receipt["godot_version"]=subprocess.check_output([args.godot,"--version"],text=True).strip()
-    headless=[args.godot,"--headless","--path",str(ROOT)]
+    headless=[args.godot,"--headless","--audio-driver","Dummy","--path",str(ROOT)]
     receipt["tests"].append(run(headless+["--editor","--import"],"import",out,360))
     scripts=["tests/foundation/smoke.gd","tests/visual/compositor-smoke.gd",
              "tests/visual/compositor-streaming.gd","tests/visual/foundry_import_smoke.gd",
@@ -50,7 +50,7 @@ def main():
         (out/"compositor").mkdir(exist_ok=True)
         (out/"fx").mkdir(exist_ok=True)
         (out/"exhibition").mkdir(exist_ok=True)
-        base=[args.godot,"--path",str(ROOT),"--rendering-method","forward_plus","--rendering-driver","vulkan","--resolution","1920x1080"]
+        base=[args.godot,"--audio-driver","Dummy","--path",str(ROOT),"--rendering-method","forward_plus","--rendering-driver","vulkan","--resolution","1920x1080"]
         rendered=[("compositor-render",base+["--script","tests/visual/compositor-render.gd"]),
                   ("fx-render",base+["--script","tests/visual/fx_render_probe.gd","--","--output="+str(out/"fx")]),
                   ("exhibition-render",base+["--script","tests/visual/exhibition_render_suite.gd","--","--output="+str(out/"exhibition")])]

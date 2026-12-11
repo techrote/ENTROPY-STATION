@@ -1,0 +1,214 @@
+"""Build a self-contained visual evaluator from an authenticated, qualified checkout.
+
+Uses the official Godot executable and project resources; no export-template
+download is required. The copied layout is exercised with that executable.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import zipfile
+
+from bootstrap_tools import ROOT, install_godot, sha256
+
+ERROR = re.compile(r"^(?:SCRIPT ERROR:|SHADER ERROR:|ERROR:)", re.MULTILINE)
+INCLUDE = {"addons", "art_source", "content", "core", "docs", "gameplay",
+           "presentation", "scenes", "schemas", "simulation", "tests", "tools"}
+ROOT_FILES = {"project.godot", "README.md", "AGENTS.md", "LICENSE_STATUS.md",
+              "dependencies.lock.json", "LICENSE", "LICENSE.md"}
+SKIP_PARTS = {".git", ".github", ".godot", "__pycache__", ".pytest_cache",
+              "out", "build", "node_modules"}
+SCENE = "res://scenes/laboratories/visual/exhibition.tscn"
+BENCHMARK = "res://presentation/telemetry/exhibition_benchmark.gd"
+
+def command_output(command, cwd=ROOT, timeout=120):
+    return subprocess.check_output(command, cwd=cwd, text=True, timeout=timeout).strip()
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+def copy_project(project):
+    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+    copied = []
+    for name in names:
+        if not name:
+            continue
+        path = Path(name)
+        if any(part in SKIP_PARTS for part in path.parts):
+            continue
+        if path.parts[0] not in INCLUDE and name not in ROOT_FILES:
+            continue
+        if path.parts[:3] == ("presentation", "exhibition", "evidence"):
+            continue
+        source = ROOT / path
+        if source.is_symlink():
+            raise RuntimeError("Project symlinks must be reviewed before distribution: " + name)
+        target = project / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        copied.append(name)
+    # Import resources on the package's native OS. Do not redistribute shader caches.
+    imported = ROOT / ".godot" / "imported"
+    if not imported.is_dir():
+        raise RuntimeError("Native project import has not run")
+    shutil.copytree(imported, project / ".godot" / "imported")
+    for name in ("global_script_class_cache.cfg", "uid_cache.bin", "extension_list.cfg"):
+        source = ROOT / ".godot" / name
+        if source.exists():
+            shutil.copy2(source, project / ".godot" / name)
+    return copied
+
+def write_launchers(package, receipt):
+    windows = platform.system() == "Windows"
+    engine_path = Path(receipt["executable"])
+    engine = engine_path.name
+    launcher_engine = engine.replace("_console.exe", ".exe") if windows else engine
+    scene_args = '--path "project" --rendering-method forward_plus --rendering-driver vulkan --resolution 1920x1080'
+    benchmark_args = '--audio-driver Dummy --disable-vsync --script ' + BENCHMARK + ' -- --seconds=60 --quality=balanced --output=captures'
+    if windows:
+        normal = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + launcher_engine + '" ' + scene_args + ' ' + SCENE + ' -- %*\r\n'
+        lab = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + launcher_engine + '" ' + scene_args + ' ' + SCENE + ' -- --lab %*\r\n'
+        benchmark = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + engine + '" ' + scene_args + ' ' + benchmark_args + ' %*\r\npause\r\n'
+        for name, text in (("000PLAY.bat", normal), ("VISUAL_LAB.bat", lab), ("RUN_BENCHMARK.bat", benchmark)):
+            (package / name).write_bytes(text.encode("utf-8"))
+    else:
+        for name, suffix in (("000PLAY.sh", SCENE + ' -- "$@"'),
+                             ("VISUAL_LAB.sh", SCENE + ' -- --lab "$@"'),
+                             ("RUN_BENCHMARK.sh", benchmark_args + ' "$@"')):
+            text = '#!/usr/bin/env sh\nset -eu\ncd -- "$(dirname -- "$0")"\nexec "./engine/' + engine + '" ' + scene_args + ' ' + suffix + '\n'
+            target = package / name
+            target.write_text(text, encoding="utf-8")
+            target.chmod(0o755)
+
+def smoke_layout(package, executable):
+    logpath = package / "PORTABLE_SMOKE.log"
+    command = [str(executable), "--headless", "--audio-driver", "Dummy",
+               "--path", str(package / "project"), SCENE, "--quit-after", "30"]
+    proc = subprocess.run(command, cwd=package, text=True, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, timeout=120)
+    logpath.write_text(proc.stdout, encoding="utf-8")
+    errors = ERROR.findall(proc.stdout)
+    if proc.returncode != 0 or errors:
+        raise RuntimeError("Portable layout failed: exit=%s errors=%s; %s" %
+                           (proc.returncode, len(errors), logpath))
+    return {"command": command, "exit_code": proc.returncode,
+            "engine_error_count": len(errors),
+            "scope": "Native OS executable loads copied assets and scene; headless functional only."}
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT / "out" / "delivery")
+    parser.add_argument("--tool-cache", type=Path, default=ROOT / "out" / "visual-toolchain")
+    parser.add_argument("--qualification", type=Path, required=True)
+    parser.add_argument("--allow-failed-evidence", action="store_true",
+                        help="Explicit experimental comparison package; retains failed qualification.")
+    args = parser.parse_args()
+    commit = command_output(["git", "rev-parse", "HEAD"])
+    tree = command_output(["git", "rev-parse", "HEAD^{tree}"])
+    qualification = json.loads(args.qualification.read_text(encoding="utf-8"))
+    if qualification.get("source_commit") != commit or qualification.get("source_tree") != tree:
+        raise RuntimeError("Qualification belongs to a different source identity")
+    if qualification.get("source_dirty") or command_output(["git", "status", "--porcelain", "--untracked-files=no"]):
+        raise RuntimeError("Tracked source is dirty; commit and requalify first")
+    if qualification.get("status") != "PASS" and not args.allow_failed_evidence:
+        raise RuntimeError("Qualification failed; a selected evaluator cannot silently waive it")
+    catalogue = json.loads((ROOT / "content/architecture/catalogue.json").read_text())
+    count = len(catalogue["environments"])
+    if count < 5:
+        raise RuntimeError("Selected exhibition requires the five reviewed environments")
+    if not (ROOT / BENCHMARK.removeprefix("res://")).is_file():
+        raise RuntimeError("Owner benchmark runner is missing")
+    args.output.mkdir(parents=True, exist_ok=True)
+    args.tool_cache.mkdir(parents=True, exist_ok=True)
+    engine = install_godot(args.tool_cache)
+    suffix = "Windows-x64" if platform.system() == "Windows" else "Linux-x64"
+    package = args.output.resolve() / ("ENTROPY-STATION-Visual002-" + suffix + "-" + commit[:12])
+    if package.exists():
+        raise RuntimeError("Refusing to overwrite an existing evaluator: " + str(package))
+    project = package / "project"
+    project.mkdir(parents=True)
+    tracked = copy_project(project)
+    bindir = package / "engine"
+    bindir.mkdir()
+    engine_source = Path(engine["executable"])
+    for source in engine_source.parent.iterdir():
+        if source.is_file():
+            shutil.copy2(source, bindir / source.name)
+    for name in ("GODOT_LICENSE.txt", "GODOT_COPYRIGHT.txt"):
+        shutil.copy2(ROOT / "presentation/exhibition" / name, bindir / name)
+    (package / "captures").mkdir()
+    identity = {"schema_version": 1, "mission": "ES-LAYERED-VISUAL-RENAISSANCE-002",
+                "source_commit": commit, "source_tree": tree, "disposition": "Draft/HOLD",
+                "platform": suffix, "engine": engine, "environment_count": count,
+                "qualification_status": qualification["status"],
+                "hardware_acceptance": "PENDING_OWNER_HARDWARE",
+                "format": "Official standard Godot runtime plus native imported source project",
+                "tracked_project_files": len(tracked)}
+    write_json(package / "BUILD_IDENTITY.json", identity)
+    write_json(project / "presentation/exhibition/BUILD_IDENTITY.json", identity)
+    shutil.copy2(args.qualification, package / "QUALIFICATION.json")
+    write_launchers(package, engine)
+    start = """ENTROPY STATION — VISUAL EXHIBITION 002
+Experimental / Draft / HOLD. Do not treat this evaluator as a merged release.
+
+Extract the whole folder, then run 000PLAY.bat on Windows or 000PLAY.sh on Linux.
+No Godot installation, export templates, Blender or source checkout is needed.
+Windows requires a Vulkan-capable hardware driver. The target is 1920x1080 Forward+.
+The packaged official engine is pinned to the shared Godot 4.7.2 baseline.
+This package includes the source project and native imported resources.
+
+Controls
+A / D: move. W / S: float. Z / X: move through the authored depth interval.
+Mouse: aim the survey light. Q / E: previous / next location.
+F1 or Tab: visual laboratory. Space: pause visual motion. L: survey light.
+C: hide or show the presentation. Escape: close the lab.
+The quality selector and laboratory remain available during ordinary exploration.
+
+VISUAL_LAB starts with the diagnostic panel. It exposes layers, light response,
+normal/emissive/depth maps, effects, camera, manifest preview and capture controls.
+
+RUN_BENCHMARK runs a repeatable sweep of the five environments for 60 seconds per
+environment at Balanced quality, retaining transition hitches in its JSON/CSV.
+Examples: RUN_BENCHMARK.bat --seconds=120 --sweep-quality
+           RUN_BENCHMARK.bat --environment=0 --seconds=180
+Captures are written in the captures folder beside the launcher. Escape cancels.
+Actual hardware identity and rendering mode are recorded. Software rendering and
+headless checks never qualify the TITAN RTX target. Hardware acceptance remains open.
+
+The moving astronaut and machinery cues are explicitly visual fixtures. Read-only
+adapters for sibling missions are present; this mission owns no physics or habitat
+simulation. Source geometry is original Blender work; distant paintings are
+original AI-generated radiance with no invented metric normals or depth.
+
+See project/presentation/exhibition/README.md, BUILD_IDENTITY.json and
+QUALIFICATION.json for provenance, limitations and validation scope.
+"""
+    (package / "START_HERE.txt").write_text(start, encoding="utf-8")
+    smoke = smoke_layout(package, bindir / engine_source.name)
+    write_json(package / "PORTABLE_SMOKE.json", smoke)
+    files = [{"path": path.relative_to(package).as_posix(), "bytes": path.stat().st_size,
+              "sha256": sha256(path)}
+             for path in sorted(package.rglob("*")) if path.is_file()]
+    write_json(package / "MANIFEST.json", {"schema_version": 1, "files": files,
+                                         "total_bytes": sum(item["bytes"] for item in files)})
+    archive = package.with_suffix(".zip")
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as out:
+        for path in sorted(package.rglob("*")):
+            if path.is_file():
+                out.write(path, package.name + "/" + path.relative_to(package).as_posix())
+    digest = sha256(archive)
+    archive.with_suffix(".zip.sha256").write_text(digest + "  " + archive.name + "\n")
+    print(json.dumps({"archive": str(archive), "sha256": digest,
+                      "bytes": archive.stat().st_size, "identity": identity, "smoke": smoke}, indent=2))
+
+if __name__ == "__main__":
+    main()
+

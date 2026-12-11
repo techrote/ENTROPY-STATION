@@ -37,6 +37,7 @@ var _allow_fog: bool = false
 var _particle_limit: int = 0
 var _geometry_recipe: Dictionary = {}
 var _pose_tick: int = -1
+var _pose_generation: int = -1
 var _pose_elapsed: float = 0.0
 var _pose_interval: float = 1.0 / 60.0
 var _pose_from: Transform3D = Transform3D.IDENTITY
@@ -65,6 +66,7 @@ func configure(data: Dictionary, profile: Dictionary, particle_limit: int,
 	intensity = clampf(float(data.get("intensity", 1.0)), 0.0, 1.0)
 	transform = Transform3D(Basis.IDENTITY, _vector(data.get("position_m", [0, 0, 0])))
 	_pose_tick = -1
+	_pose_generation = -1
 	_seed = absi(effect_id.hash()) % 2147483000 + 1
 	_allow_light = allow_light
 	_allow_fog = allow_fog
@@ -175,7 +177,8 @@ func update_pose(snapshot: Dictionary) -> void:
 		if rotation_q.length_squared() > 0.000001:
 			target.basis = Basis(rotation_q.normalized())
 	var tick: int = int(snapshot.get("tick", 0))
-	if _pose_tick < 0:
+	var generation: int = int(snapshot.get("generation", 0))
+	if _pose_tick < 0 or generation != _pose_generation:
 		transform = target
 		_pose_from = target
 	else:
@@ -183,6 +186,7 @@ func update_pose(snapshot: Dictionary) -> void:
 		_pose_interval = clampf(float(tick - _pose_tick) / 60.0, 1.0 / 240.0, 0.25)
 	_pose_target = target
 	_pose_tick = tick
+	_pose_generation = generation
 	_pose_elapsed = 0.0
 
 func _destroy_children() -> void:

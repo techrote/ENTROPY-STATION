@@ -31,7 +31,7 @@ static func physical_snapshot(record: Dictionary, completed_tick: int, sequence:
 	var snapshot: Dictionary = {
 		"schema_version": 1, "entity_id": id, "generation": record.get("generation", -1),
 		"tick": completed_tick, "sequence": sequence, "pose_m": pose,
-		"physics_domain": record.get("physics_domain", "none")
+		"physics_domain": record.get("physics_domain", "none"), "sector_id": record.get("sector_id", "")
 	}
 	var envelope_check: Dictionary = FX._validate_envelope(snapshot, {}, false)
 	if not envelope_check["accepted"]:
@@ -106,6 +106,7 @@ static func spacecraft_exhaust(record: Dictionary, bindings: Array, completed_ti
 		var visual_pose: Dictionary = {
 			"schema_version": 1, "entity_id": source, "generation": snapshot["generation"],
 			"tick": completed_tick, "sequence": sequence,
+			"sector_id": snapshot.get("sector_id", ""),
 			"pose_m": {"position_xyz": _array3(world_position), "quaternion_xyzw": _array4(nozzle_rotation)}
 		}
 		var event: Dictionary = {
@@ -113,6 +114,9 @@ static func spacecraft_exhaust(record: Dictionary, bindings: Array, completed_ti
 			"tick": completed_tick, "sequence": sequence, "event_type": "thruster.command",
 			"payload": {"region_id": region_id, "throttle": fraction}
 		}
+		if binding.has("environment_id"):
+			event["payload"]["environment_id"] = binding["environment_id"]
+			visual_pose["environment_id"] = binding["environment_id"]
 		var event_check: Dictionary = _event_result(event)
 		if not event_check["accepted"]:
 			return event_check

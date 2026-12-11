@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only sibling interface authentication; no donor implementation copied",
+  "observed_at_utc": "2026-12-11",
+  "sections": [
+    {
+      "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
+      "path": "gameplay/actors/astronaut_2d.gd",
+      "function": "snapshot",
+      "blob": "a0d09e5b381eeadf3568f97590a6b6f485627d75",
+      "section_sha256": "c41e7c50c34fb29c99f288c8224601a17c8aebff52acdc47f7dcf8f0cd7c404f",
+      "observed_section_matches_commit": false,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
+      "path": "gameplay/actors/astronaut_3d.gd",
+      "function": "snapshot",
+      "blob": "7a0bda39de435a38bb6c646c9cc9db8b9781f3a8",
+      "section_sha256": "45ce5e08b2b312b734b16cf20a47703ff8e0a7387071ca6a58fe656d20b6fd1e",
+      "observed_section_matches_commit": false,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
+      "path": "gameplay/spacecraft/spacecraft_body_2d.gd",
+      "function": "snapshot",
+      "blob": "19bb7e2b858f2b7fef237822241233b74954b8b9",
+      "section_sha256": "bb7df774ecad10f3216fbf0aa47883be0d60d9f130f044ba6335e22d85bed47c",
+      "observed_section_matches_commit": true,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
+      "path": "gameplay/spacecraft/spacecraft_body_3d.gd",
+      "function": "snapshot",
+      "blob": "237d2db816701b6a1e423e89cf1b6f242f29c170",
+      "section_sha256": "fc9b2f6528b49c3b0ba9324a0279a4c7a7ada85479b91b685c9a0ce18e9ada25",
+      "observed_section_matches_commit": true,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "31360c36b4ec26457dde48f972b82f4c4121316d",
+      "path": "simulation/habitat/habitat_simulation.gd",
+      "function": "_emit",
+      "blob": "e8b554c6fdde598bfc432d148d81173f5f4c374c",
+      "section_sha256": "1b83dc225e60b8dfa1a320c56431e34a27d90ba69db44c1495e2e67dc2833cb6",
+      "observed_section_matches_commit": true,
+      "consumed_identity_pose_fields_match": true
+    },
+    {
+      "commit": "31360c36b4ec26457dde48f972b82f4c4121316d",
+      "path": "simulation/habitat/habitat_simulation.gd",
+      "function": "machine",
+      "blob": "e8b554c6fdde598bfc432d148d81173f5f4c374c",
+      "section_sha256": "7691c925f2739e87f33d480d8c67bce5b97b98dbf7e9db9a05b2bfc6402a4df3",
+      "observed_section_matches_commit": true,
+      "consumed_identity_pose_fields_match": true
+    }
+  ],
+  "source_imported": false,
+  "sibling_runtime_integration_qualified": false,
+  "notes": [
+    "Concurrent astronaut work added inertia inside the ignored state object after initial intake; identity/pose fields consumed here still match the pinned commit.",
+    "Interface observation is not runtime qualification, code extraction, or admission of either sibling."
+  ]
+}
