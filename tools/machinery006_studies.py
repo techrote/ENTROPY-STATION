@@ -12,6 +12,7 @@ from pathlib import Path
 import shutil
 import subprocess
 from PIL import Image
+from passage006_authoring import clearance_for
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "content/environments_006/studies"
@@ -41,7 +42,9 @@ def main() -> None:
         extent = [width / 100, height / 100]
         env_id = f"es:{slug}_study"
         prefix = f"res://content/environments_006/studies/{slug}/"
-        floor = height - 160
+        # Match the authored laboratory surface line in the spatial sidecars.
+        # The former -160 artwork line sat 15px below the actual actor lane.
+        floor = height - 175
         stand = f'<path d="M 866 408 L 866 {floor} M 800 {floor} L 932 {floor}" fill="none" stroke="#77828c" stroke-width="8"/><circle cx="866" cy="408" r="12" fill="#d9c5a2"/>' if kind == "mirror" else '<path d="M 618 606 L 948 628" fill="none" stroke="#b9a58a" stroke-width="7"/>'
         grid = "".join(f'<path d="M{x} 0V{height}" stroke="#293841" stroke-width="1"/>' for x in range(0, width, 80))
         grid += "".join(f'<path d="M0 {y}H{width}" stroke="#293841" stroke-width="1"/>' for y in range(0, height, 80))
@@ -94,6 +97,7 @@ def main() -> None:
         else:
             mechanism["commands"].insert(1, "equalize")
             mechanism["fixture"]["initial_state"] = {"pressure_delta_pa": 20000.0, "pressure_boundary": "sealed"}
+            mechanism["fixture"]["passage_clearance"] = clearance_for(machine_id)
             mechanism["lights"] = [{"position_m": [3.0, 0.1, 0.3], "color_rgb": [0.45, 0.9, 0.55],
                                     "energy": 1.0, "range_m": 2.0, "field": "illumination_fraction", "show_marker": True}]
         write(folder / "machinery.json", {"schema_version": 1, "environment_id": env_id,

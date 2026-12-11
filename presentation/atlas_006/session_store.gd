@@ -49,7 +49,9 @@ static func write_session(path: String, catalogue_sha256: String, selected_id: S
 	var checked := validate(value, catalogue_sha256)
 	if not checked.ok:
 		return checked
-	var serialized: String = JSON.stringify(value, "\t") + "\n"
+	# Preserve accepted completed actuator fractions and capsule coordinates bit
+	# for bit; decimal rounding must not move a saved pose across its clearance.
+	var serialized: String = JSON.stringify(value, "\t", true, true) + "\n"
 	if serialized.to_utf8_buffer().size() > MAX_BYTES:
 		return _reject("Encoded session exceeds 4 MiB")
 	var absolute: String = ProjectSettings.globalize_path(path)

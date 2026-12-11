@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import sys
 
@@ -48,6 +49,7 @@ def main() -> int:
     for script, name in [
         ("tests/machinery006_contracts.gd", "machinery-contracts"),
         ("tests/machinery006_persistence.gd", "machinery-persistence"),
+        ("tests/machinery006_clearance_contract.gd", "machinery-clearance-bindings"),
         ("tests/machinery006_passage_restore.gd", "restored-passage-traversal"),
         ("tests/spatial006/runtime.gd", "spatial-collision"),
         ("tests/spatial006/locations.gd", "authored-traversal"),
@@ -62,9 +64,16 @@ def main() -> int:
             tests.append({"name": name, "passed": False, "reason": "Required gate is missing: " + script})
             continue
         tests.append(run(headless + ["--script", script, "--", "--output=" + str(out / (name + ".json"))], name, out, 240))
+    # Writer and reader must be independent native processes. The matrix covers
+    # measured horizontal/overhead crossovers and a crouched partial opening.
+    matrix = out / "three-gate-matrix"
+    for phase, name in (("write", "three-gate-save-writer"), ("read", "three-gate-fresh-process-reader")):
+        tests.append(run(headless + ["--script", "tests/machinery006_gate_matrix.gd", "--",
+                                    "--phase=" + phase, "--output=" + str(matrix)], name, out, 300))
     tests.append(run(headless + ["--script", "tests/machinery006_assets.gd", "--", "--studies",
                                 "--output=" + str(out / "all-machinery-packages.json")], "all-machinery-packages", out, 240))
     tests.append(run([sys.executable, "tests/environmental006_assets.py", "--output", str(out / "asset-preservation.json")], "source-assets-and-preservation", out, 180))
+    tests.append(run([sys.executable, "tools/art006_clearance_validate.py", "--output", str(out / "registered-passage-source-geometry.json")], "registered-passage-source-geometry", out, 180))
     # Pixel-level pipeline validation remains independent of renderer acceptance.
     validator = ROOT / "tools/art006_validate.py"
     if validator.is_file():
@@ -85,6 +94,14 @@ def main() -> int:
                 "--rendering-driver", "vulkan", "--resolution", "1920x1080"]
         tests.append(run(base + ["--script", "tests/environmental006_render.gd", "--", "--output=" + str(out / "rendered")],
                          "actual-atlas-render", out, 600))
+        rendered_matrix = out / "rendered-three-gate-matrix"
+        if matrix.is_dir() and not rendered_matrix.exists():
+            shutil.copytree(matrix, rendered_matrix)
+            tests.append(run(base + ["--script", "tests/machinery006_gate_matrix.gd", "--", "--phase=read",
+                                     "--capture", "--output=" + str(rendered_matrix)], "rendered-three-gate-restoration", out, 600))
+        else:
+            tests.append({"name": "rendered-three-gate-restoration", "passed": False,
+                          "reason": "Fresh writer evidence is missing or rendered destination already exists"})
         for script, name in [
             ("tests/machinery006_render.gd", "rendered-machinery-pixels"),
             ("tests/machinery006_pose_render.gd", "articulated-crane-and-shadows"),

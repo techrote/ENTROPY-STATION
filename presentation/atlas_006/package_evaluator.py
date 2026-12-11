@@ -92,7 +92,9 @@ def main() -> int:
     if qualification.get("status") != "PASS":
         raise RuntimeError("All native qualification groups must pass before packaging")
     names = {item["name"] for item in qualification.get("tests", []) if item.get("passed")}
-    required = {"retained-es002-suite", "source-assets-and-preservation", "production-asset-pipeline", "atlas-integration", "portable-scene", "machinery-contracts", "authored-traversal"}
+    required = {"retained-es002-suite", "source-assets-and-preservation", "production-asset-pipeline", "atlas-integration", "portable-scene", "machinery-contracts", "authored-traversal",
+                "machinery-clearance-bindings", "registered-passage-source-geometry", "restored-passage-traversal",
+                "three-gate-save-writer", "three-gate-fresh-process-reader", "authoring-workbench", "package-authoring-roundtrip", "strict-production-import"}
     if not required.issubset(names):
         raise RuntimeError("Required native evidence is missing: " + ", ".join(sorted(required - names)))
     main_catalogue = json.loads((ROOT / "content/environments_006/catalogue.json").read_text(encoding="utf-8"))

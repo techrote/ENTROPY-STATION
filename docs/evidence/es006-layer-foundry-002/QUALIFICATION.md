@@ -131,3 +131,90 @@ source PNG alpha to select independent witnesses and is explicitly a source-tree
 gate; exported-package acceptance is a separate integration responsibility.
 Audio fell back to the dummy driver in this software-rendering environment.
 Neither this gate nor its frame dimensions establish owner-GPU performance.
+
+## Rejected near-open admission and pending geometric correction
+
+Peer review of the actual restored passage captures rejected the former fixed
+0.85 curtain/divider and 0.999 membrane admission rules. The full-open endpoints
+were visually clear, but an interrupted near-open mechanism could leave ample
+visible clearance while its fixed gate still blocked the actor. Logical tests
+passing those thresholds did not establish graphical/physical agreement.
+The original divider and membrane blocked captures and exact read receipt are
+retained under `rejected-partial-clearance/`, explicitly as adverse evidence.
+
+The parent selected pose-derived geometric passage clearance. Pressure continues
+to interlock membrane actuation; it cannot create an invisible wall inside an
+already open aperture. The earlier pressure-dependent admission sentence above
+and its 0.999 numeric clearance example describe the superseded checkpoint.
+
+Offline native source witnesses, checked against the actual settled standing
+capsule from the machinery probe, produce the following proposed crossovers with
+one source pixel of margin:
+
+| Mechanism | Moving bound at rest → full travel | Standing capsule limit | Proposed fraction |
+|---|---:|---:|---:|
+| Curtain | left x 1441.5 → 1771.5 | right x 1549.0 | 0.325757576 |
+| Clinic divider | right x 1373.5 → 1205.5 | left x 1276.2 | 0.579166667 |
+| Membrane | bottom y 857.5 → 637.5 | top y 682.5856 | 0.795065455 |
+
+These are standing-capsule authoring measurements, not a runtime pixel collision
+engine. The membrane's actual settled foot is y=848.5856, so its standing head
+is y=683.5856; the earlier y=844 assumption was corrected before admission.
+Transform, native texture identity, actor dimensions and gate/floor geometry must
+be bound to the authored clearance so later edits cannot silently keep stale
+fractions. The full numeric proposal is
+`art_source/006_qa/proposed-geometric-clearance.json`. Runtime application,
+fresh-process restoration and visual crossover tests remain pending on the
+machinery/integration workstreams at this checkpoint.
+
+The diagnostic study SVG floor strokes also sat 15 native pixels below their
+actual spatial floor lines. The authored SVG and generator now use height−175,
+aligning the membrane floor at y=849 and mirror floor at y=766. Their asset
+inventories carry the corrected SVG hashes. Raw donor PNGs and actor routes were
+not changed.
+
+## Retained passage authoring and stale-source rejection
+
+`art_source/006_passage_clearance.json` retains the complete three-machine records
+published by the machinery specialist at
+`b1b2508e3ea8d4609a09b4847b00ed4f3f5ff5c2`. The production and study metadata
+generators both read this file through `tools/passage006_authoring.py`; rebuilding
+a package therefore preserves its authored clearance instead of silently
+discarding it. This is authoring input, not a runtime image-processing system.
+The original PNG bytes and native frame registration remain unchanged.
+
+The exact native membrane standing capsule limit is **682.585640907288 px** and
+its resulting standing fraction is **0.7950652686032361**. The corresponding
+crouched fraction is **0.49961072314869065**. These exact retained values supersede
+the rounded proposal table; native movement and the capsule's safety margin still
+require the machinery/integration crossover qualification.
+
+The independent offline validator passed **71 / 71** checks against the actual
+three bound descriptors, spatial inputs and PNGs. It checks the native image
+SHA-256, independent alpha-support witness, registered rest/open boundary,
+component transform, source frame, actor dimensions, gate and support surface.
+The native runtime contract separately validates descriptor consistency; it does
+not need access to original PNG bytes inside an exported package.
+
+A disposable copied-source adverse control altered the membrane PNG bytes while
+keeping its decoded image and metadata unchanged. The validator rejected exactly
+the stale source hash. The shipped source file was untouched. Rebuilding all
+seven metadata packages in a temporary output tree passed **7 / 7** focused
+checks: all three retained passage records reproduced exactly, both original
+study donor PNGs remained byte-identical, and both lab floor lines retained their
+corrected registration. The receipts are
+`art_source/006_qa/passage-clearance-{source,negative-control,regeneration}.json`.
+
+Reproduce after integrating the machinery definitions:
+
+```sh
+python tools/art006_clearance_validate.py
+python tools/machinery006_packages.py
+python tools/machinery006_studies.py --atlas /path/to/pinned/entsta-maps
+```
+
+The atlas checkout must remain at the pinned original revision documented in
+`RECOVERY.md`. Do not update retained hashes or geometry merely to make a check
+pass: changed art, transforms, capsule dimensions or route inputs require fresh
+source inspection and native passage qualification. Final rendered crossover
+acceptance is recorded separately when those native probes complete.

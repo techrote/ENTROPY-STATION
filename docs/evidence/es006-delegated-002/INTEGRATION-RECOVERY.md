@@ -69,3 +69,30 @@ that failure. Corrected package round-trip is24/24 and explicitly rejects stale
 motion/clearance metadata; restored open-passage regression remains29/29. These
 focused receipts are development evidence, pending cumulative exact-source and
 cross-process crossover/stance qualification. No final acceptance is claimed here.
+
+
+## Final candidate qualification and delivery contract
+
+The measured four-case gate matrix includes curtain, divider, standing membrane
+and crouched membrane, using separate writer/reader processes and actual native
+collision. It binds reader evidence to the writer's tested source bytes. Session
+JSON retains complete floating-point precision so a saved accepted pose cannot
+shift across a geometric cutoff through serialization rounding. The source-side
+clearance validator checks actual PNG hashes/witnesses and retained authoring
+recipes. Both authoring round-trips remain mandatory after geometry integration.
+
+Cumulative native qualification and native package/fresh-extraction verification
+run independently on Windows and Linux. The final prerelease job additionally
+requires the complete rendered software suite, including the captured geometric
+reader. It re-verifies package checksums, immutable source identities and retained
+metadata, prepares a new draft release, verifies uploaded asset identities, then
+publishes that exact-SHA tag as an Experimental / Draft / HOLD prerelease. Existing
+tags or release assets are never replaced. Product identity and final qualification
+results are generated in ES006_DELIVERY.json; historical checkpoint receipts above
+do not substitute for those gates.
+
+The first independently qualified early Windows/Linux evaluator was source
+`5f75459d8f92166f06e1dcf87016b0151f12dff3`, tree
+`a60501154e21d0a2aad34803732d348ebe485e84`, run48835707073. Both native jobs
+passed20groups and fresh extraction. Those early assets are explicitly partial-
+clearance HOLD and are superseded by the final measured-geometry product.
