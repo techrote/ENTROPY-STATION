@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
+  "status": "SOURCE_EXACT_OBSERVATIONS_ONLY_RAW_EVIDENCE_LOST_ON_HOST_RESET",
+  "disposition": "DRAFT_HOLD_UNSELECTED",
+  "recorded_utc": "2026-12-11T17:18:01.691533+00:00",
+  "exact_source_local_commit": "c3c6c713bb2b5eb7ad774afe76b97ed7798c748e",
+  "exact_source_file_sha256": "2e60b39460af573e9058ff3439fe560a6ded2714bcea467957d2b78810d0362f",
+  "published_predecessor": "8fa020ca557656f48a32b329ae7ddfc8a0e41c15",
+  "source_recovery": "Exact Git blob recovered from surviving repository; no transcript reconstruction used.",
+  "observations_scope": "Completed local process summaries and targeted excerpts survived in tool transcript. Full build receipts, raw trajectories and binary files were under /tmp and disappeared during host restart. Values below are not substitutes for authenticated raw evidence; rerun required.",
+  "observed_runs": [
+    {
+      "cohort": "support",
+      "scenarios": 144,
+      "checks": 720,
+      "failures": 0,
+      "incoming_control_failures": 0,
+      "process_returncode": 0,
+      "build_receipt_sha256_observed": "69cf3b507a17e5b9d4a0bd73cc3a6c011d0d91061e047928cfffb9c745fda2b7",
+      "raw_sha256_observed": "1e0c13cd1ac369276295b4349c449e4d0d430fad76d5fe26d9a9eed2e19e9ad0"
+    },
+    {
+      "cohort": "operational",
+      "scenarios": 198,
+      "checks": 990,
+      "failures": 44,
+      "incoming_control_failures": 0,
+      "process_returncode": 1,
+      "build_receipt_sha256_observed": "d424870de35d73bcd8e15dc085c0713db2917b26abf60e4a811b1db0a9a75a69",
+      "raw_sha256_observed": "085f030ea9a139a14c1d702a236d20715bea0ffe564bf0245cdf20dcbbb064b0",
+      "versus_empty_only_observed": {
+        "reference_failures": 51,
+        "closed_checks": 7,
+        "new_failed_checks": 0,
+        "already_failed_depth_regressions_m": [
+          {
+            "case": "capsule_z15_1mps_60hz",
+            "before": 0.0290793260861395,
+            "after": 0.030827471830263575
+          },
+          {
+            "case": "capsule_z15_4.5mps_120hz",
+            "before": 0.04382521978384979,
+            "after": 0.0476918136568143
+          }
+        ]
+      }
+    }
+  ],
+  "unqualified_successor": {
+    "local_commit": "792b21b2b574e1e6abb72d3e19fcb05ab91443cd",
+    "purpose": "Narrow cache invalidation to certified one-to-two real capsule support transition. Added runtime uses exact half-turn quaternion for body-order equivalence.",
+    "last_attempt": "Compilation returned101; detailed log lost before inspection. No qualification claim."
+  },
+  "requalification_required": [
+    "Original120/191/42 plus additional298 on exact candidate",
+    "Original198/990 per-case no-regression comparison",
+    "Additional144/720 and physically equivalent body-order trajectory comparison",
+    "Original216/1080 phase population",
+    "Actual Godot3737 population and cumulative momentum composition"
+  ],
+  "preserved_remote_evidence": [
+    "8c70eb8d3c9b3d7b9660c35102828b8326065b33",
+    "8fa020ca557656f48a32b329ae7ddfc8a0e41c15"
+  ],
+  "constraints": {
+    "historical_populations_changed": false,
+    "historical_tolerances_changed": false,
+    "mission004_dependencies_changed": false,
+    "mainline_merge": false
+  }
+}

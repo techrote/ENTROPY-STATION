@@ -29,20 +29,21 @@ def apply_capsule_feature_refresh(source: Path, reports: Path):
     original = path.read_bytes()
     if hashlib.sha256(original).hexdigest() != EMPTY_RECYCLE_SHA256:
         raise RuntimeError("Capsule feature refresh requires exact empty-manifold predecessor")
-    before = """            let max_drift = if rigid.has_any_active_contact() {
-                contact_recycle_distance"""
-    after = """            // A one-point capsule pair does not certify that the opposite
-            // endpoint remains outside prediction. In particular, first entry
-            // can admit one endpoint just before the second becomes eligible.
-            // Refresh this incomplete geometry after relative movement; keep
-            // fully represented two-point support and all other shape caches.
-            let unresolved_capsule_feature = co1.shape.as_capsule().is_some()
-                && co2.shape.as_capsule().is_some()
-                && rigid.manifolds.iter().any(|manifold| manifold.points.len() < 2);
-            let max_drift = if rigid.has_any_active_contact() && !unresolved_capsule_feature {
-                contact_recycle_distance"""
-    modified = _replace_once(original.decode(), before, after).encode()
+    fragment = FRAGMENTS / "capsule_feature_reach.rs.inc"
+    marker = "    // `has_any_active_contact` walk below (whose result recycling cannot change).\n"
+    text = _replace_once(original.decode(),
+        marker + "    if contact_recycle_distance > 0.0 {",
+        marker + fragment.read_text() + "    if contact_recycle_distance > 0.0 && !incomplete_capsule_support {")
+    text = _replace_once(text, "        outcome = OUTCOME_FULL;\n        let friction", """        // The geometry certificate above changes candidate collection only.
+        // Existing per-point solver reach/admission remains unchanged below.
+        let effective_prediction_distance = capsule_feature_reach
+            .map_or(effective_prediction_distance, |reach| reach.max(effective_prediction_distance));
+
+        outcome = OUTCOME_FULL;
+        let friction""")
+    modified = text.encode()
     row = _record_patch(path, original, modified, reports, "rapier3d-capsule-feature-refresh")
     row.update(disposition="EXPERIMENTAL_HOLD_UNSELECTED", non_capsule_recycling_changed=False,
-               solver_settings_changed=False, policy="no uncertified drift for incomplete capsule support features")
+               solver_settings_changed=False, fragment_sha256=hashlib.sha256(fragment.read_bytes()).hexdigest(),
+               policy="refresh a one-to-two physical capsule feature transition; extra candidate reach requires a true physical cast")
     return row

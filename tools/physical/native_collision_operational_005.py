@@ -17,9 +17,9 @@ import time
 import tomllib
 import traceback
 
-from install_dependencies import sha256
-from native_ccd_experiment import RUST_TOOLCHAIN, WRAPPER_COMMIT
-from native_collision_build_005 import MODES, prepare_sources
+from install_dependencies import acquire, sha256
+from native_ccd_experiment import RUST_TOOLCHAIN, WRAPPER_COMMIT, extract_crate
+from native_collision_build_005 import MODES, PARRY3D, prepare_sources
 from native_collision_probe_005 import acquire_seed, command, outside_source, write_json
 from native_momentum_probe import (PROBE_SOURCE_SHA256, SEED_BLOBS, fetch_seed,
                                    metadata, registry_rows, resolved_features)
@@ -46,6 +46,20 @@ def build_run(args):
     build = output / "operational-build.json"
     started = time.monotonic()
     try:
+        binding = None
+        if args.native_candidate or args.native_source_work:
+            if not args.native_candidate or not args.native_source_work:
+                raise ValueError("Exact-source qualification requires both native candidate and source work")
+            if args.relative_rotation or args.gap_continuation or args.capsule_support or args.contact_mechanism != "control":
+                raise ValueError("Exact-source qualification cannot reapply selector patches")
+            from native_momentum_binding_005 import authenticate_binding, overlay_bound_crate, source_rows
+            binding = authenticate_binding(args.native_candidate, args.native_source_work)
+            if args.mode != binding["build"]["mode"]:
+                raise ValueError("Declared mode differs from the bound native candidate")
+            receipt["native_source_binding"] = binding["receipt"]
+            receipt["cooperative_bvh_join"] = binding["build"]["native_scheduling_changed"]
+            receipt["momentum_mode"] = binding["build"]["momentum_mode"]
+            receipt["selector_scope"] = "All native behavior comes from the authenticated four-library source inventory"
         receipt["rustc"] = command(["rustc", "+" + RUST_TOOLCHAIN, "-vV"], work, output, "rustc", receipt)
         receipt["cargo"] = command(["cargo", "+" + RUST_TOOLCHAIN, "-vV"], work, output, "cargo", receipt)
         seed = work / "seed"; (seed / "src").mkdir(parents=True)
@@ -58,7 +72,19 @@ def build_run(args):
         features = resolved_features(data); receipt["wrapper_3d_feature_union"] = features
         if (seed / "Cargo.lock").read_bytes() != original_lock: raise RuntimeError("Original wrapper lock changed")
         native = output / "native-source"; native.mkdir()
-        sources, receipt["native_derivations"] = prepare_sources(work, native, cache, args.mode, cooperative_bvh_join=True)
+        sources, receipt["native_derivations"] = prepare_sources(work, native, cache,
+            "stock-rebuild" if binding else args.mode, cooperative_bvh_join=binding is None)
+        if binding:
+            if "parry3d" in binding["roots"]:
+                archive, acquired = acquire({"name":"parry3d-0.31.1.crate", "sha256":PARRY3D,
+                    "url":"https://static.crates.io/crates/parry3d/parry3d-0.31.1.crate"},cache/"native-crates")
+                sources["parry3d"] = work / "sources/parry3d"
+                extract_crate(archive, sources["parry3d"], "parry3d-0.31.1")
+                shutil.copy2(archive,native/archive.name)
+                receipt["native_derivations"].append({"crate":"parry3d", "archive":acquired, "patches":[]})
+            for name, root in sources.items():
+                overlay_bound_crate(binding, name, root)
+                shutil.copy2(root / "Cargo.toml", native / (name + "-source-Cargo.toml"))
         if args.relative_rotation:
             if args.mode != "capsule-bvh": raise ValueError("Rotational experiment requires exact capsule-BVH predecessor")
             from native_rotation_005 import apply_rotating_relative_sweep
@@ -116,6 +142,11 @@ def build_run(args):
         os.environ.update(CARGO_TARGET_DIR=str(target), CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_PROFILE_DEV_DEBUG="0")
         command(["cargo", "+" + RUST_TOOLCHAIN, "build", "--offline", "--locked", "-j", str(args.jobs)],
             project, output, "build", receipt)
+        if binding:
+            for name, root in sources.items():
+                if source_rows(root) != binding["inventory"][name]:
+                    raise RuntimeError("Native source changed during exact-source operational build: " + name)
+            receipt["native_source_binding"]["verified_after_operational_build"] = True
         name = "entropy-operational005-native" + (".exe" if os.name == "nt" else "")
         binary = output / name; shutil.copy2(target / "debug" / name, binary)
         receipt["binary"] = {"path": binary.name, "sha256": sha256(binary), "bytes": binary.stat().st_size}
@@ -176,6 +207,8 @@ def main():
     parser.add_argument("--disable-contact-recycling", action="store_true", help="Separate diagnostic parameter control; never selected implicitly")
     for name in ("work", "output", "target", "cache"): parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--seed-root", type=Path, help="Recovered exact wrapper Cargo.toml/Cargo.lock directory")
+    parser.add_argument("--native-candidate", type=Path, help="Authenticate and replay the actual completed four-library candidate source")
+    parser.add_argument("--native-source-work", type=Path, help="Actual source work root named by the candidate's before/after inventory")
     parser.add_argument("--jobs", type=int, default=2)
     return build_run(parser.parse_args())
 
