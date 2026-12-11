@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "experiment": "native-momentum-005-extended",
+  "status": "BUILT_NOT_PHYSICS_QUALIFIED",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "mode": "state-joints-v1",
+  "precision": "f32",
+  "base_receipt_sha256": "8756b6f0b0784cc2bda68d67e24099af8b13894df3ce19392421e3a67d065d54",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "metadata",
+        "--offline",
+        "--format-version=1"
+      ],
+      "working_directory": "/tmp/es-momentum-002/v1-prior-control/extended-probe-843c48dcc840",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.11764861700066831,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "extended-metadata.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--locked",
+        "--offline"
+      ],
+      "working_directory": "/tmp/es-momentum-002/v1-prior-control/extended-probe-843c48dcc840",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 1.183196007999868,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "compile-extended.log"
+    }
+  ],
+  "original_probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+  "extension_sha256": "843c48dcc8406bd128a255c654002c609354320f29722f26c5da9661a5029b0b",
+  "generated_source_sha256": "602b8236e5464132ba499b8d987dab05dfd935479aeeff3f58b1b8c571e11270",
+  "source_generation": "rename historical fn main to historical_main; append exact extension",
+  "selected_backend_changed": false,
+  "historical_executable_preserved": true,
+  "tool_sha256": "f702908494ee97610cd8f8d6f8a0d6cb050e0dde571a376a89b6ca4d6fcbb52b",
+  "expected_cases": [
+    "angular_damping",
+    "fixed_dock_nonprincipal",
+    "fixed_dock_rotating",
+    "fixed_dock_rotating_long",
+    "free_120",
+    "free_240",
+    "free_60",
+    "free_intermediate_axis",
+    "free_intermediate_axis_fast",
+    "free_shifted_frame",
+    "free_shifted_frame_long",
+    "free_spin10",
+    "free_spin100",
+    "free_spin1000",
+    "free_spin100_capped",
+    "free_spin30",
+    "joint_chain_256",
+    "offcentre_tether",
+    "offset_contact_coulomb",
+    "offset_contact_frictionless",
+    "offset_contact_restitution",
+    "offset_contact_twist",
+    "rotation_lock_contact_external",
+    "rotation_lock_external",
+    "world_torque",
+    "world_torque_and_damping"
+  ],
+  "executable": "/tmp/es-momentum-002/v1-prior-control/843c48dcc840-entropy-native-momentum-causal",
+  "executable_sha256": "2cc40a96253d90d9d3146d35f85b5172f15a2c2f8b312df589620d260c2a0df9"
+}
