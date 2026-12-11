@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-005-DEFINITIVE-COMPLETION-001",
+  "status": "RECOVERED_EXPERIMENTAL_HOLD",
+  "source_checkpoint": {
+    "commit": "3b80b7c8e17e04c6245595dfeafd269eddb59c5a",
+    "tree": "549d11e2d24d16017ef1d4b7685675216cfcbc17",
+    "branch": "work/physical-collision-005"
+  },
+  "integrated_base": "236395bebdaf298241f6c8b82da4f4b736962415",
+  "files": [
+    {
+      "path": "tools/physical/native_collision_operational_005.py",
+      "sha256": "a79007c3a32ce96dc77d70ee02aed631b318394bd9f7d0c9a42e845e82bb7936",
+      "git_blob": "589f7e60416a7d2850b6b4bac73207668263c8d3"
+    },
+    {
+      "path": "tools/physical/native_collision_operational_005.rs",
+      "sha256": "a1396935a733c0acf9af47bb3508af7e5ed1e8e78358d949e73eb2208d11f29d",
+      "git_blob": "3e37c9d92dbf9c7d92ebea077bcf635a751b735a"
+    },
+    {
+      "path": "tools/physical/native_contact_recycle_005.py",
+      "sha256": "fd45e0fe754acd4a77f61eab85466ec0bb139063360277311bf4fb419463a185",
+      "git_blob": "3c66433baf5c3c6c491e501a7bc9a87c23ddae9f"
+    },
+    {
+      "path": "tools/physical/native_rotation_005.py",
+      "sha256": "b36fe1543962d3aa95ce02642d61330e9726d0bc0602bf1a23cabe647629dc10",
+      "git_blob": "6dd3f675255c25d012584a85836e00191ac30136"
+    },
+    {
+      "path": "tools/physical/native_collision_probe_005.py",
+      "sha256": "26196db592bb11bad77865d95cb786490cdcd662455345aca435ba5da1fc264f",
+      "git_blob": "c3d524fd35d0c0ac70706ca1e41db5ad1db5dd89"
+    },
+    {
+      "path": "addons/rapier/experiments/collision-005/rotating_sweep_certificate.rs.inc",
+      "sha256": "c3802ceb8a0a573c77bc0c8c4b5b315a0e2884a001ea1b4e5597bcab5379d780",
+      "git_blob": "27f534315a4a1edb6142a9ae31aec0867b1fb053"
+    }
+  ],
+  "runs": [
+    {
+      "name": "control-final",
+      "build_sha256": "32538632de15a9e9b11c1768348606154feb945e9815a785e353cdf4f7fe2620",
+      "raw_sha256": "c3c31ee4ce842be0196015cf81acbf2b8c2f295392c038cc0a61008ada27aadf",
+      "binary_sha256": "e26eebc9741016ba9ffa2763008121085537f3112df1f54197e3250fd8b7d4cf",
+      "source": {
+        "commit": "7c96bb7505682ea266c62898a044699cf6c4d938",
+        "tree": "9af22212cb914978da3fd3f2732efb0b7031f1d1",
+        "dirty": false
+      },
+      "status": "COMPLETE_ADVERSE",
+      "scenarios": 198,
+      "checks": 990,
+      "failures": 56,
+      "incoming_control_failures": 0
+    },
+    {
+      "name": "rotation-empty",
+      "build_sha256": "9a258ff048ae214fa83198bcd9131b973b1b5ecc83b0a71ccb6a96dbf8be658f",
+      "raw_sha256": "561a7d100f1d87b746917d94ef6debbe904cfb658fac24102f08d3bf7e329d45",
+      "binary_sha256": "c1aad33faf795d7a475203e3462fb94d9d9dad29efa688b1681003556c936bd1",
+      "source": {
+        "commit": "0cd4d7a027c77b298f2f7ca9d672d864b4f95154",
+        "tree": "702b8fc9c7a6e39b309c8be123f90fc863f68c4f",
+        "dirty": false
+      },
+      "status": "COMPLETE_ADVERSE",
+      "scenarios": 198,
+      "checks": 990,
+      "failures": 37,
+      "incoming_control_failures": 0
+    },
+    {
+      "name": "phase-control",
+      "build_sha256": "925f0453e92e85e25c91a9c573089170c413867c8dbb7f8942776be3bea5a14e",
+      "raw_sha256": "962352f5f781ba07a035bd623329cd905849527bbfe612cf40638b329d22a708",
+      "binary_sha256": "0828fcde3abf1a2a8e8120d3a9c7347a47edd15c5ea72781ba12d0791ea61355",
+      "source": {
+        "commit": "0cd4d7a027c77b298f2f7ca9d672d864b4f95154",
+        "tree": "702b8fc9c7a6e39b309c8be123f90fc863f68c4f",
+        "dirty": false
+      },
+      "status": "COMPLETE_ADVERSE",
+      "scenarios": 216,
+      "checks": 1080,
+      "failures": 2,
+      "incoming_control_failures": 0
+    },
+    {
+      "name": "phase-empty",
+      "build_sha256": "71ebf70f2b457779a7de3752757fd930c24d34cd723a8d709773dc4f5de12b95",
+      "raw_sha256": "db0049740da614d65117af277a5deec31b9e40d562d60e30e4a980d55f078da1",
+      "binary_sha256": "3fe0f9d2e193eabbb27e062dcfde22270e89ee3d3eb740dea48f6268049a9a61",
+      "source": {
+        "commit": "0cd4d7a027c77b298f2f7ca9d672d864b4f95154",
+        "tree": "702b8fc9c7a6e39b309c8be123f90fc863f68c4f",
+        "dirty": false
+      },
+      "status": "COMPLETE_BOUNDED_PASS",
+      "scenarios": 216,
+      "checks": 1080,
+      "failures": 0,
+      "incoming_control_failures": 0
+    }
+  ],
+  "limits": [
+    "Recovered rotational experiment improves selected Wren fixture but retains adverse cases.",
+    "Near-parallel capsule, some tight-clearance contacts and operational hull cases remain unqualified.",
+    "No hardware performance or human control acceptance."
+  ],
+  "archive": {
+    "path": null,
+    "sha256": "af0baf4d4080ce51f555df5a34498f5066cbf7edff341040f9094cd888c78c30",
+    "bytes": 24887035,
+    "native_binaries_included": false,
+    "transport_manifest": "docs/physics/evidence/collision-005-recovered-operational.zip.parts.json"
+  }
+}

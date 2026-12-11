@@ -48,9 +48,13 @@ def verify_local_lock(original: bytes, resolved: bytes, local_names: set[str]):
 
 
 def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
-                    momentum_mode: str = "stock", cooperative_bvh_join: bool = False):
+                    momentum_mode: str = "stock", cooperative_bvh_join: bool = False,
+                    empty_contact_recycle: bool = False, relative_rotation: bool = False,
+                    gap_continuation: bool = False):
     """Authenticate original archives, extract disposable sources and patch independently."""
     sources, derivations = {}, []
+    if (relative_rotation or gap_continuation) and mode != "capsule-bvh":
+        raise ValueError("Rotational/gap candidates require the exact eager capsule-BVH predecessor")
     for dimension, checksum in CRATES.items():
         name = "rapier" + dimension
         archive, acquired = acquire({"name":name+"-0.36.1.crate", "sha256":checksum,
@@ -80,6 +84,15 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
         if cooperative_bvh_join:
             from native_bvh_join_005 import apply_cooperative_bvh_join
             derivation["patches"].append(apply_cooperative_bvh_join(source, output, dimension))
+        if empty_contact_recycle:
+            from native_contact_recycle_005 import apply_empty_contact_recycle
+            derivation["patches"].append(apply_empty_contact_recycle(source, output, dimension))
+        if dimension == "3d" and relative_rotation:
+            from native_rotation_005 import apply_rotating_relative_sweep
+            derivation["patches"].append(apply_rotating_relative_sweep(source, output))
+        if dimension == "3d" and gap_continuation:
+            from native_gap_continuation_005 import apply_gap_continuation
+            derivation["patches"].append(apply_gap_continuation(source, output, dimension))
         sources[name] = source
         derivations.append(derivation)
     if mode in ("capsule", "capsule-bvh", "capsule-bvh-lazy"):
@@ -121,14 +134,22 @@ def build(args):
         identifier += "-symbols"
     if args.cooperative_bvh_join:
         identifier += "-cooperative-join"
+    if args.empty_contact_recycle:
+        identifier += "-empty-recycle"
+    if args.relative_rotation:
+        identifier += "-rotation3d"
+    if args.gap_continuation:
+        identifier += "-gap-continuation3d"
     version = "0.36.1-"+identifier
     receipt = {"schema_version":1,"mission":"ES-PHYSICAL-BACKEND-RENAISSANCE-005",
         "candidate_id":identifier,"status":"BUILDING","disposition":"EXPERIMENTAL_DRAFT_HOLD",
         "source":source_identity(ROOT),"host":platform.platform(),"target":target,"profile":args.profile,
         "mode":args.mode,"momentum_mode":args.momentum_mode,"wrapper_commit":WRAPPER_COMMIT,"engine_version":args.engine,
         "builder_source_sha256":sha256(Path(__file__)),"debug_symbols_requested":args.symbols,
-        "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild" or args.momentum_mode!="stock",
+        "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild" or args.momentum_mode!="stock" or args.empty_contact_recycle or args.relative_rotation or args.gap_continuation,
         "native_scheduling_changed":args.cooperative_bvh_join,
+        "empty_contact_recycle":args.empty_contact_recycle,"relative_rotation_3d":args.relative_rotation,
+        "gap_continuation_3d":args.gap_continuation,
         "editor_documentation_enabled":True,"selected_backend_changed":False,"owner_hardware_qualified":False}
     started=time.monotonic()
     try:
@@ -159,7 +180,9 @@ def build(args):
         receipt["original_cargo_lock_sha256"]=sha256(output/"Cargo.original.lock")
         command(["cargo","+"+RUST_TOOLCHAIN,"fetch","--locked"],"fetch-original-locked",output,receipt,wrapper)
         sources, receipt["native_source_derivation"]=prepare_sources(work,output,cache,args.mode,
-            momentum_mode=args.momentum_mode,cooperative_bvh_join=args.cooperative_bvh_join)
+            momentum_mode=args.momentum_mode,cooperative_bvh_join=args.cooperative_bvh_join,
+            empty_contact_recycle=args.empty_contact_recycle,relative_rotation=args.relative_rotation,
+            gap_continuation=args.gap_continuation)
         manifest=original_manifest.decode().replace('version = "0.36.1"','version = "'+version+'"',1)
         manifest+='\n[patch.crates-io]\n'+''.join(name+' = { path = '+json.dumps(str(path))+' }\n' for name,path in sources.items())
         (wrapper/"Cargo.toml").write_text(manifest,encoding="utf-8",newline="\n")
@@ -225,6 +248,8 @@ def build(args):
             "runtime_version":version,"disposition":"EXPERIMENTAL_DRAFT_HOLD","status":"BUILT_NOT_QUALIFIED",
             "native_physics_source_changed":receipt["native_physics_source_changed"],"wrapper_commit":WRAPPER_COMMIT,
             "native_scheduling_changed":args.cooperative_bvh_join,
+            "empty_contact_recycle":args.empty_contact_recycle,"relative_rotation_3d":args.relative_rotation,
+            "gap_continuation_3d":args.gap_continuation,
             "build_receipt":{"path":"native-build.json","sha256":sha256(output/"native-build.json")},
             "files":files,"source_files":source_files}
         write_json(output/"native-candidate.json",candidate)
@@ -250,6 +275,12 @@ def main():
     parser.add_argument("--symbols",action="store_true",help="Separate native diagnostic build with matching PDB/DWARF; never symbolize a different DLL")
     parser.add_argument("--cooperative-bvh-join",action="store_true",
                         help="Opt in to the independent native deferred-optimizer scheduling correction")
+    parser.add_argument("--empty-contact-recycle",action="store_true",
+                        help="Independently recheck uncertified empty contact manifolds after relative movement")
+    parser.add_argument("--relative-rotation",action="store_true",
+                        help="Opt-in 3D actual-Sweep rotational admission; eager capsule-BVH only")
+    parser.add_argument("--gap-continuation",action="store_true",
+                        help="Experimental 3D query-shell continuation; separate numerical qualification required")
     parser.add_argument("--target-cache",type=Path,
                         help="Reuse a compiler target directory outside the checkout; builds must be sequential")
     return build(parser.parse_args())

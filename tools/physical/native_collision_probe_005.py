@@ -44,6 +44,21 @@ def command(argv, cwd, output, label, receipt, timeout=1200):
     return (output / row["log"]).read_text(encoding="utf-8", errors="strict").strip()
 
 
+def acquire_seed(name, destination, seed_root=None):
+    """Reuse an explicitly supplied, exact-Git-blob seed; otherwise acquire upstream."""
+    if seed_root is None:
+        return fetch_seed(name, destination)
+    source = seed_root.resolve() / name
+    content = source.read_bytes()
+    blob = hashlib.sha1(b"blob " + str(len(content)).encode("ascii") + b"\0" + content).hexdigest()
+    if blob != SEED_BLOBS[name]:
+        raise RuntimeError("Recovered wrapper seed Git blob mismatch: " + name)
+    destination.write_bytes(content)
+    return {"path": name, "source": str(source), "git_blob": blob,
+            "sha256": sha256(destination), "bytes": len(content),
+            "acquisition": "explicit authenticated recovered source", "wrapper_commit": WRAPPER_COMMIT}
+
+
 def feature_package(data, name, version):
     packages = [p for p in data["packages"] if p["name"] == name and p["version"] == version]
     if len(packages) != 1:
@@ -139,18 +154,21 @@ def build_run(args):
         "source": source_identity(ROOT), "mode": args.mode, "host": platform.platform(),
         "wrapper_commit": WRAPPER_COMMIT, "status": "BUILDING", "disposition": "EXPERIMENTAL_DRAFT_HOLD",
         "profile": "dev opt-level=1 debug=0", "selected_backend_changed": False, "executables": [],
-        "cooperative_bvh_join": args.cooperative_bvh_join, "incremental_compilation": False}
+        "cooperative_bvh_join": args.cooperative_bvh_join, "empty_contact_recycle": args.empty_contact_recycle,
+        "relative_rotation": args.relative_rotation,
+        "gap_continuation": args.gap_continuation,
+        "incremental_compilation": False}
     build_receipt = output / "native-collision-build.json"
     started = time.monotonic()
     try:
         receipt["rustc"] = command(["rustc", "+" + RUST_TOOLCHAIN, "-vV"], work, output, "rustc", receipt)
         receipt["cargo"] = command(["cargo", "+" + RUST_TOOLCHAIN, "-vV"], work, output, "cargo", receipt)
         seed = work / "seed"; (seed / "src").mkdir(parents=True)
-        receipt["seed"] = [fetch_seed(name, seed / name) for name in SEED_BLOBS]
+        receipt["seed"] = [acquire_seed(name, seed / name, args.seed_root) for name in SEED_BLOBS]
         (seed / "src/lib.rs").write_text("// Exact lock metadata only, never compiled.\n")
         for name in SEED_BLOBS: shutil.copy2(seed / name, output / ("wrapper-original-" + name))
         original_lock = (seed / "Cargo.lock").read_bytes()
-        command(["cargo", "+" + RUST_TOOLCHAIN, "fetch", "--locked"], seed, output, "seed-fetch", receipt)
+        command(["cargo", "+" + RUST_TOOLCHAIN, "fetch", "--locked", *(["--offline"] if args.seed_root else [])], seed, output, "seed-fetch", receipt)
         data = metadata(command(["cargo", "+" + RUST_TOOLCHAIN, "metadata", "--locked", "--offline",
             "--format-version=1", "--features", "serde-serialize,parallel,single-dim3,api-custom"],
             seed, output, "seed-3d-features", receipt))
@@ -164,8 +182,18 @@ def build_run(args):
         receipt["wrapper_3d_feature_union"] = features
         receipt["wrapper_parry2d_features"] = parry2d
         native_output = output / "native-source"; native_output.mkdir()
-        sources, derivations = prepare_sources(work, native_output, cache, args.mode,
-            cooperative_bvh_join=args.cooperative_bvh_join)
+        sources, derivations = prepare_sources(work, native_output, cache, args.mode, cooperative_bvh_join=args.cooperative_bvh_join)
+        if args.empty_contact_recycle:
+            from native_contact_recycle_005 import apply_empty_contact_recycle
+            for dimension in ("2d", "3d"):
+                derivations.append(apply_empty_contact_recycle(sources["rapier" + dimension], native_output, dimension))
+        if args.relative_rotation:
+            if args.mode != "capsule-bvh": raise ValueError("Rotational experiment requires exact capsule-BVH predecessor")
+            from native_rotation_005 import apply_rotating_relative_sweep
+            derivations.append(apply_rotating_relative_sweep(sources["rapier3d"], native_output))
+        if args.gap_continuation:
+            from native_gap_continuation_005 import apply_gap_continuation
+            derivations.append(apply_gap_continuation(sources["rapier3d"], native_output, "3d"))
         receipt["native_derivations"] = derivations
         project = work / "probe"; (project / "src").mkdir(parents=True)
         instruments = [("historical_momentum", "native_momentum_probe.rs", "momentum.rs"),
@@ -286,8 +314,12 @@ def main():
     build = sub.add_parser("build-run")
     build.add_argument("--mode", choices=MODES, required=True)
     for name in ("work", "output", "cache", "target"): build.add_argument("--" + name, type=Path, required=True)
+    build.add_argument("--seed-root", type=Path, help="Recovered exact wrapper Cargo.toml/Cargo.lock directory")
     build.add_argument("--jobs", type=int, default=2)
     build.add_argument("--cooperative-bvh-join", action="store_true")
+    build.add_argument("--empty-contact-recycle", action="store_true")
+    build.add_argument("--relative-rotation", action="store_true")
+    build.add_argument("--gap-continuation", action="store_true")
     comparison = sub.add_parser("compare")
     for name in ("reference", "candidate", "output"): comparison.add_argument("--" + name, type=Path, required=True)
     comparison.add_argument("--require-discovery-equivalence", action="store_true")
