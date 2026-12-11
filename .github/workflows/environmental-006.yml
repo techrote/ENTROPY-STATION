@@ -7,7 +7,8 @@ permissions:
   contents: read
 concurrency:
   group: es006-${{ github.ref }}
-  cancel-in-progress: false
+  # Only this ES006 branch group: supersede obsolete recovery candidates.
+  cancel-in-progress: true
 jobs:
   native-evaluator:
     name: Native ${{ matrix.target }} evaluator
