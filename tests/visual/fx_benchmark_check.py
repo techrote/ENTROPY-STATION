@@ -34,6 +34,17 @@ def sha256(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def godot_path(path: pathlib.Path, project: pathlib.Path | None = None) -> str:
+    """Use Godot resource paths in-project and portable forward slashes elsewhere."""
+    resolved = path.resolve()
+    if project is not None:
+        try:
+            return "res://" + resolved.relative_to(project.resolve()).as_posix()
+        except ValueError:
+            pass
+    return resolved.as_posix()
+
+
 def source_identity(project: pathlib.Path) -> dict:
     result = {"project": str(project)}
     for name, command in (
@@ -135,7 +146,7 @@ def main() -> int:
         for name, cancelled, sweep in (("complete", False, True), ("single_quality", False, False),
                                        ("cancel_during_handoff", True, True)):
             fixture = output / (name + "_fixture.gd")
-            script = "extends " + json.dumps(str(runner)) + "\n\n"
+            script = "extends " + json.dumps(godot_path(runner, project)) + "\n\n"
             script += '''func _build_plan() -> String:
 \t_source_identity["evidence_kind"] = "headless_orchestration_fixture"
 \t_archive_sample_target = 16
@@ -159,34 +170,46 @@ def main() -> int:
             # A rerun must preserve existing evidence rather than replacing it.
             sentinel = case_output / "observations.json"
             sentinel.write_text('{"preserve_prior_observation":true}\n')
-            command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", str(project),
-                       "--script", str(fixture), "--", "--headless-smoke", "--seconds=0.6", "--warmup=0.02",
-                       "--output=" + str(case_output)]
+            command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", godot_path(project),
+                       "--script", godot_path(fixture, project), "--", "--headless-smoke", "--seconds=0.6", "--warmup=0.02",
+                       "--output=" + godot_path(case_output)]
             if sweep:
                 command.append("--sweep-quality")
             started = time.monotonic()
-            proc = subprocess.run(command, capture_output=True, text=True, timeout=90)
-            log = proc.stdout + proc.stderr
-            (output / (name + ".log")).write_text(log)
-            case = {"name": name, "command": command, "exit_code": proc.returncode,
-                    "elapsed_wall_s": time.monotonic() - started, "fixture_sha256": sha256(fixture)}
+            timed_out = False
+            try:
+                proc = subprocess.run(command, capture_output=True, text=True, timeout=90)
+                code, log = proc.returncode, proc.stdout + proc.stderr
+            except subprocess.TimeoutExpired as exc:
+                timed_out = True
+                stdout, stderr = exc.stdout or "", exc.stderr or ""
+                if isinstance(stdout, bytes):
+                    stdout = stdout.decode("utf-8", errors="replace")
+                if isinstance(stderr, bytes):
+                    stderr = stderr.decode("utf-8", errors="replace")
+                code, log = -1, stdout + stderr
+            (output / (name + ".log")).write_text(log, encoding="utf-8")
+            case = {"name": name, "command": command, "exit_code": code, "timed_out": timed_out,
+                    "elapsed_wall_s": time.monotonic() - started, "fixture_sha256": sha256(fixture),
+                    "child_log_excerpt": log[-16000:], "child_log": name + ".log",
+                    "engine_error_count": len(ERROR.findall(log))}
             receipt["cases"].append(case)
-            check(proc.returncode == 0, name + " exits cleanly")
+            check(code == 0, name + " exits cleanly")
             check(ERROR.search(log) is None, name + " has no runtime/shader/resource errors")
             marker = next(line.split("=", 1)[1] for line in log.splitlines() if line.startswith("ES_VISUAL_BENCHMARK="))
             case["result"] = json.loads(marker)
             check(json.loads(sentinel.read_text()).get("preserve_prior_observation") is True, "prior evidence is preserved")
             case["validated"] = validate_report(case, cancelled, sweep)
-        command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", str(project), "--script", str(runner)]
+        command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", godot_path(project), "--script", godot_path(runner, project)]
         proc = subprocess.run(command, capture_output=True, text=True, timeout=20)
         check(proc.returncode == 2 and "requires --headless-smoke" in proc.stdout + proc.stderr,
               "unlabelled headless benchmark is refused")
         empty_fixture = output / "empty_plan_fixture.gd"
-        empty_fixture.write_text("extends " + json.dumps(str(runner)) +
+        empty_fixture.write_text("extends " + json.dumps(godot_path(runner, project)) +
                                  "\nfunc _build_plan() -> String:\n\treturn \"\"\n")
-        command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", str(project),
-                   "--script", str(empty_fixture), "--", "--headless-smoke",
-                   "--output=" + str(output / "empty_plan")]
+        command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", godot_path(project),
+                   "--script", godot_path(empty_fixture, project), "--", "--headless-smoke",
+                   "--output=" + godot_path(output / "empty_plan")]
         proc = subprocess.run(command, capture_output=True, text=True, timeout=20)
         empty_log = proc.stdout + proc.stderr
         (output / "empty_plan.log").write_text(empty_log)
@@ -198,6 +221,10 @@ def main() -> int:
     except (AssertionError, StopIteration, OSError, ValueError, subprocess.SubprocessError) as exc:
         receipt["status"] = "FAILED"
         receipt["failure"] = str(exc)
+        if receipt["cases"]:
+            child_output = receipt["cases"][-1].get("child_log_excerpt", "")
+            if child_output:
+                print("Child process output (tail):\n" + child_output, file=sys.stderr)
     receipt["check_count"] = len(CHECKS)
     (output / "fx_benchmark_check.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps({key: receipt[key] for key in ("status", "check_count", "evidence_kind")}, indent=2))
