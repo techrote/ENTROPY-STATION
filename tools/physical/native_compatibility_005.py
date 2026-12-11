@@ -23,6 +23,7 @@ import traceback
 from install_dependencies import acquire, extract_archive, load_lock, sha256
 from run_lab import ROOT, run_logged, source_identity
 from native_candidate import collect_rust_runtime_notices
+from native_api_provenance import capture_api_inputs
 
 WRAPPER_COMMIT = "7bd25b62de20078419f059e6a157df5ded350902"
 RUST_TOOLCHAIN = "1.94.0"
@@ -230,6 +231,9 @@ def build(args) -> int:
                 write_json(output / "native-build-progress.json", receipt)
         if (wrapper / "Cargo.lock").read_bytes() != resolved_lock:
             raise RuntimeError("Native build modified the resolved lock")
+        receipt["actual_generated_api_inputs"] = capture_api_inputs(
+            engine, wrapper / "target", output / "Cargo.original.lock", output / "generated-api-inputs",
+            target, args.profile, receipt["engine_binary_sha256"])
         receipt["status"] = "BUILT_NOT_QUALIFIED"
         receipt["elapsed_s"] = time.monotonic() - begin
         write_json(output / "native-build.json", receipt)
@@ -240,7 +244,7 @@ def build(args) -> int:
                     "files": files,
                     "source_files": [{"path": p.relative_to(output).as_posix(), "sha256": sha256(p), "bytes": p.stat().st_size}
                                      for p in sorted(output.rglob("*")) if p.is_file() and
-                                     (p.name.startswith("Cargo.") or "toolchain-notices" in p.parts or
+                                     (p.name.startswith("Cargo.") or "toolchain-notices" in p.parts or "generated-api-inputs" in p.parts or
                                       "wrapper-original" in p.parts or "wrapper-candidate" in p.parts or
                                       p.name in ("wrapper.patch", "wrapper-compatibility.patch", "wrapper-LICENSE", "extension_api.json", "gdextension_interface.h", "godot-48-required-6dof-contract.json"))]}
         write_json(output / "native-candidate.json", manifest)

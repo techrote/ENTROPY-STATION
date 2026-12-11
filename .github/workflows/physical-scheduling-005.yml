@@ -1,0 +1,110 @@
+name: ES-PHYSICAL-005 cooperative native scheduling
+on:
+  push:
+    branches: [renaissance/physical-backend-005]
+    paths:
+      - .github/workflows/physical-scheduling-005.yml
+      - tools/physical/scheduling_005_ci.json
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  CARGO_INCREMENTAL: "0"
+concurrency:
+  group: es-scheduling-005-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    name: Cooperative join ${{ matrix.mode }} / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        mode: [stock-rebuild, capsule-bvh]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify original helper requirements
+        run: python -m unittest discover -s tests/physical -p "test_*.py" -q
+      - name: Install exact native compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Reproduce actual native join with exact wrapper threading dependencies
+        if: matrix.mode == 'stock-rebuild'
+        shell: python
+        env:
+          ES_JOIN_TEMP: ${{ runner.temp }}/es-join-regression
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          root=Path(os.environ['ES_JOIN_TEMP'])
+          target=root/'target'
+          for dimension in ('2d','3d'):
+              for mode in ('control','cooperative'):
+                  label=dimension+'-'+mode
+                  output=root/'evidence'/label
+                  code=subprocess.call([sys.executable,'tools/physical/native_bvh_join_regression_005.py','--dimension',dimension,'--mode',mode,'--work',str(root/'work'/label),'--output',str(output),'--target',str(target),'--cache',str(root/'cache'),'--jobs','2'])
+                  p=output/'join-regression.json'
+                  r=json.loads(p.read_text()) if p.is_file() else {}
+                  if r.get('checks')!=4 or not r.get('threading_dependencies_equal_wrapper'):
+                      raise RuntimeError('Incomplete native join regression: '+label)
+                  if mode=='control':
+                      if code!=1 or not r.get('expected_control_failure'):
+                          raise RuntimeError('Original scheduling defect was not reproduced: '+label)
+                  elif code!=0 or r.get('failed')!=0:
+                      raise RuntimeError('Cooperative native join regression failed: '+label)
+      - name: Build independently identified scheduling correction
+        run: python tools/physical/native_collision_build_005.py --mode ${{ matrix.mode }} --cooperative-bvh-join --engine 4.7.2-stable --work "${{ runner.temp }}/es-cooperative-build" --cache "${{ runner.temp }}/es-cooperative-cache" --output artifacts/cooperative/native --jobs 2 --profile release
+      - name: Repeat original scaling and actor workloads at two and one native workers
+        shell: python
+        env:
+          ES_REPEAT_STAGE: ${{ runner.temp }}/es-cooperative-repeat
+          ES_REPEAT_CACHE: ${{ runner.temp }}/es-cooperative-cache
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          output=Path('artifacts/cooperative/repeated-launches')
+          subprocess.run([sys.executable,'tools/physical/native_startup_diagnostic_005.py','--native-candidate','artifacts/cooperative/native/native-candidate.json','--stage',os.environ['ES_REPEAT_STAGE'],'--cache',os.environ['ES_REPEAT_CACHE'],'--output',str(output),'--attempts','3','--diagnostic-deadline','90'],check=True)
+          r=json.loads((output/'startup-diagnostic.json').read_text())
+          rows=r.get('launches',[])
+          if len(rows)!=12:raise RuntimeError('Incomplete repeated-launch ledger')
+          for row in rows:
+              result=row.get('result') or {}
+              expected={'spacecraft_scaling':130,'actors':473}[row['suite']]
+              if row.get('timed_out') or row.get('returncode')!=0 or not row.get('stage_restored') or result.get('checks')!=expected or result.get('failures')!=0:
+                  raise RuntimeError('Original repeated workload failed: '+row['label'])
+      - name: Re-execute complete original application gates
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/cooperative/native/native-candidate.json') != '' }}
+        run: python tools/physical/qualify.py --engine 4.7.2-stable --native-candidate artifacts/cooperative/native/native-candidate.json --stage "${{ runner.temp }}/es-cooperative-application" --cache "${{ runner.temp }}/es-cooperative-cache" --output artifacts/cooperative/application
+      - name: Preserve complete original collision outcomes
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/cooperative/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          ES_MATRIX_STAGE: ${{ runner.temp }}/es-cooperative-matrix
+          ES_MATRIX_CACHE: ${{ runner.temp }}/es-cooperative-cache
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          code=subprocess.call([sys.executable,'tools/physical/native_collision_qualify_005.py','--engine','4.7.2-stable','--native-candidate','artifacts/cooperative/native/native-candidate.json','--stage',os.environ['ES_MATRIX_STAGE'],'--cache',os.environ['ES_MATRIX_CACHE'],'--output','artifacts/cooperative/matrix'])
+          p=Path('artifacts/cooperative/matrix/collision005-qualification.json')
+          r=json.loads(p.read_text()) if p.is_file() else {}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out:
+              out.write('## Cooperative scheduling — Draft/HOLD\n\n')
+              out.write('Original collision checks: '+str(r.get('checks'))+'; failed assertions: '+str(r.get('failures'))+'; actual numerical exit: '+str(code)+'.\n\n')
+              out.write('Scheduling progress and numerical physics acceptance are separate. Original bounds remain unchanged.\n')
+          if code not in (0,1) or r.get('checks')!=3737 or r.get('status') not in ('COMPLETE_BOUNDED_PASS','COMPLETE_ADVERSE'):raise SystemExit(2)
+      - name: Export and execute from fresh extraction
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/cooperative/native/native-candidate.json') != '' }}
+        run: python tools/physical/package_evaluator.py --engine 4.7.2-stable --native-candidate artifacts/cooperative/native/native-candidate.json --stage "${{ runner.temp }}/es-cooperative-export" --cache "${{ runner.temp }}/es-cooperative-cache" --output artifacts/cooperative/portable
+      - name: Preserve matched controls and actual native packages
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cooperative005-${{ matrix.mode }}-${{ matrix.os }}
+          path: |
+            artifacts/cooperative
+            ${{ runner.temp }}/es-join-regression/evidence
+          if-no-files-found: error
+          retention-days: 30

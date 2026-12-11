@@ -58,6 +58,17 @@ and persistent two-point → one-point → absent contact. A separate comparison
 finds all 128 fresh nonparallel manifold geometries exactly equal to unmodified
 Parry3D.
 
+The actual four-library Godot 4.7.2 Linux candidate subsequently completed the
+original 23-profile, 3,737-check matrix with six failures, all six being the
+retained vessel angular-momentum failures. All 14 round profiles and all three
+astronaut capsule profiles pass. Requested and measured incoming velocities
+match in every retained scenario; the capsule profiles use 4.5 m/s per body.
+The Godot-observed capsule peaks are 0.094070, 0.094070, and 0.069871 mm at
+60/120/240 Hz. Editor import and both actual Rapier identities are verified.
+This package predates the later no-origin index fastpath and cooperative join;
+its native source identity is recorded separately from the clean application
+stage identity. The six hull failures and owner-hardware limits remain explicit.
+
 ## Relative swept candidate index
 
 The predecessor scans every enabled collider for each bullet. The correction
@@ -96,6 +107,37 @@ patches independently. `native_collision_build_005.py` builds `stock-rebuild`,
 dimension/role libraries, full generated APIs, original/resolved locks,
 authenticated crate archives and source/binary provenance.
 
+The standalone instruments can be rebuilt and executed with one command per
+alternative, using Rust 1.94.0 and disposable paths outside the checkout:
+
+```sh
+python tools/physical/native_collision_probe_005.py build-run \
+  --mode hit-gap-all --work ../native-prior-work --output ../native-prior-results \
+  --cache ../native-cache --target ../native-target
+python tools/physical/native_collision_probe_005.py build-run \
+  --mode capsule --work ../native-capsule-work --output ../native-capsule-results \
+  --cache ../native-cache --target ../native-target
+python tools/physical/native_collision_probe_005.py build-run \
+  --mode capsule-bvh --work ../native-index-work --output ../native-index-results \
+  --cache ../native-cache --target ../native-target
+python tools/physical/native_collision_probe_005.py compare \
+  --reference ../native-prior-results --candidate ../native-capsule-results \
+  --output ../native-capsule-comparison.json
+python tools/physical/native_collision_probe_005.py compare \
+  --reference ../native-capsule-results --candidate ../native-index-results \
+  --require-discovery-equivalence --output ../native-index-comparison.json
+```
+
+Run builds sequentially when sharing a target directory. These commands preserve
+the original 120-check momentum instrument and independently report the new
+191-check 3D and 42-check 2D instruments. A complete run still returns 1 while
+historical hull/free-rotation failures remain. Original Parry also fails the
+new two-contact manifold expectations, explicitly identified as new diagnostic
+expectations rather than historical assertions. Exit 2 denotes incomplete or
+unauthenticated evidence. The comparison command checks raw-log/build hashes,
+the unchanged 5 mm capsule bound, all 17 unaffected trajectories, the 128
+nonparallel controls, and optional exact discovery equivalence.
+
 `native_collision_qualify_005.py --native-candidate <manifest> --stage <fresh>
 --output <reports> --cache <isolated-cache>` runs the recovered historical matrix.
 Default scope requires exactly 23 profiles and 3,737 historical assertions.
@@ -113,3 +155,10 @@ full native before/after trajectories, manifold and candidate observations,
 source patches, original source/locks and build logs. Exact hashes appear in
 the index. `analyze_collision_005.py` independently regenerates the capsule
 comparison from the two native logs without altering any original bound.
+
+The completed Godot matrix is indexed separately in
+[collision-005-linux-godot.json](evidence/collision-005-linux-godot.json), with
+[full raw trajectories, native source, build logs and stage ledgers](evidence/collision-005-linux-godot-raw.zip).
+Its clean-source repetition also retains the preceding interrupted ENOSPC
+attempt as incomplete infrastructure evidence. The result index never treats
+that interrupted attempt as a completed physical qualification.

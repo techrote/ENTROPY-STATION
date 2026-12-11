@@ -24,6 +24,7 @@ from native_ccd_experiment import (
 from native_collision_005 import apply_capsule_parallel_patch, apply_swept_index_patch
 from native_compatibility_005 import command, acquire_engine, write_json, apply_godot48_contract
 from native_candidate import collect_rust_runtime_notices
+from native_api_provenance import capture_api_inputs
 from native_momentum_005 import apply_momentum_patch, MODES as MOMENTUM_MODES
 from run_lab import ROOT, source_identity
 
@@ -45,7 +46,8 @@ def verify_local_lock(original: bytes, resolved: bytes, local_names: set[str]):
             raise RuntimeError("Expected one authenticated local native source: " + name)
 
 
-def prepare_sources(work: Path, output: Path, cache: Path, mode: str, momentum_mode: str = "stock"):
+def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
+                    momentum_mode: str = "stock", cooperative_bvh_join: bool = False):
     """Authenticate original archives, extract disposable sources and patch independently."""
     sources, derivations = {}, []
     for dimension, checksum in CRATES.items():
@@ -72,6 +74,9 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str, momentum_m
                 derivation["patches"].append(apply_swept_index_patch(source,output,dimension))
         if momentum_mode != "stock":
             derivation["patches"].append(apply_momentum_patch(source, momentum_mode, output / (name+"-momentum")))
+        if cooperative_bvh_join:
+            from native_bvh_join_005 import apply_cooperative_bvh_join
+            derivation["patches"].append(apply_cooperative_bvh_join(source, output, dimension))
         sources[name] = source
         derivations.append(derivation)
     if mode in ("capsule", "capsule-bvh"):
@@ -93,6 +98,8 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str, momentum_m
 
 
 def build(args):
+    if args.symbols and args.profile != "release":
+        raise ValueError("Symbol diagnostics require the explicit release profile")
     work, output, cache = args.work.resolve(), args.output.resolve(), args.cache.resolve()
     if work == ROOT or ROOT.is_relative_to(work) or work.is_relative_to(ROOT):
         raise ValueError("Disposable native work must be outside checkout")
@@ -109,6 +116,8 @@ def build(args):
         identifier += "-momentum-" + args.momentum_mode
     if args.symbols:
         identifier += "-symbols"
+    if args.cooperative_bvh_join:
+        identifier += "-cooperative-join"
     version = "0.36.1-"+identifier
     receipt = {"schema_version":1,"mission":"ES-PHYSICAL-BACKEND-RENAISSANCE-005",
         "candidate_id":identifier,"status":"BUILDING","disposition":"EXPERIMENTAL_DRAFT_HOLD",
@@ -116,6 +125,7 @@ def build(args):
         "mode":args.mode,"momentum_mode":args.momentum_mode,"wrapper_commit":WRAPPER_COMMIT,"engine_version":args.engine,
         "builder_source_sha256":sha256(Path(__file__)),"debug_symbols_requested":args.symbols,
         "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild" or args.momentum_mode!="stock",
+        "native_scheduling_changed":args.cooperative_bvh_join,
         "editor_documentation_enabled":True,"selected_backend_changed":False,"owner_hardware_qualified":False}
     started=time.monotonic()
     try:
@@ -145,7 +155,8 @@ def build(args):
         (output/"Cargo.original.toml").write_bytes(original_manifest)
         receipt["original_cargo_lock_sha256"]=sha256(output/"Cargo.original.lock")
         command(["cargo","+"+RUST_TOOLCHAIN,"fetch","--locked"],"fetch-original-locked",output,receipt,wrapper)
-        sources, receipt["native_source_derivation"]=prepare_sources(work,output,cache,args.mode,args.momentum_mode)
+        sources, receipt["native_source_derivation"]=prepare_sources(work,output,cache,args.mode,
+            momentum_mode=args.momentum_mode,cooperative_bvh_join=args.cooperative_bvh_join)
         manifest=original_manifest.decode().replace('version = "0.36.1"','version = "'+version+'"',1)
         manifest+='\n[patch.crates-io]\n'+''.join(name+' = { path = '+json.dumps(str(path))+' }\n' for name,path in sources.items())
         (wrapper/"Cargo.toml").write_text(manifest,encoding="utf-8",newline="\n")
@@ -166,11 +177,15 @@ def build(args):
             receipt["crate_archives"].append({"name":package["name"],"version":package["version"],"sha256":package["checksum"],"bytes":matching[0].stat().st_size})
         shutil.copy2(wrapper/"LICENSE",output/"wrapper-LICENSE")
         (output/"wrapper.patch").write_text(command(["git","diff","HEAD","--","Cargo.toml","Cargo.lock"],"wrapper-delta",output,receipt,wrapper))
-        os.environ.update(GDRUST_GODOT_BIN=str(engine),CARGO_BUILD_JOBS=str(args.jobs))
+        target_cache = args.target_cache.resolve() if args.target_cache else wrapper / "target"
+        if target_cache == ROOT or target_cache.is_relative_to(ROOT):
+            raise ValueError("Native target cache must be outside the checkout")
+        os.environ.update(GDRUST_GODOT_BIN=str(engine),CARGO_BUILD_JOBS=str(args.jobs),
+                          CARGO_TARGET_DIR=str(target_cache),CARGO_INCREMENTAL="0")
         if args.symbols:
             os.environ.update(CARGO_PROFILE_RELEASE_DEBUG="1",CARGO_PROFILE_RELEASE_STRIP="none")
         if args.profile=="dev":os.environ.update(CARGO_PROFILE_DEV_DEBUG="0",CARGO_PROFILE_DEV_OPT_LEVEL="1")
-        receipt["environment"]={key:os.environ.get(key) for key in ("GDRUST_GODOT_BIN","LIBCLANG_PATH","CARGO_BUILD_JOBS","CARGO_PROFILE_DEV_DEBUG","CARGO_PROFILE_DEV_OPT_LEVEL","CARGO_PROFILE_RELEASE_DEBUG","CARGO_PROFILE_RELEASE_STRIP","RUSTFLAGS")}
+        receipt["environment"]={key:os.environ.get(key) for key in ("GDRUST_GODOT_BIN","LIBCLANG_PATH","CARGO_BUILD_JOBS","CARGO_TARGET_DIR","CARGO_INCREMENTAL","CARGO_PROFILE_DEV_DEBUG","CARGO_PROFILE_DEV_OPT_LEVEL","CARGO_PROFILE_RELEASE_DEBUG","CARGO_PROFILE_RELEASE_STRIP","RUSTFLAGS")}
         files=[];receipt["feature_unions"]=[]
         for dimension in ("2d","3d"):
             for role in ("runtime","editor"):
@@ -182,7 +197,7 @@ def build(args):
                 receipt["feature_unions"].append({"dimension":dimension,"role":role,"features":features})
                 command(["cargo","+"+RUST_TOOLCHAIN,"build","--locked","--offline","--target",target,"--features",feature]+flags,"build-"+label,output,receipt,wrapper,timeout=5400)
                 filename="libgodot_rapier.so" if host=="linux" else "godot_rapier.dll"
-                binary=wrapper/"target"/target/("release" if args.profile=="release" else "debug")/filename
+                binary=target_cache/target/("release" if args.profile=="release" else "debug")/filename
                 destination=output/"binaries"/dimension/role/filename;destination.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(binary,destination)
                 files.append({"dimension":dimension,"role":role,"path":destination.relative_to(output).as_posix(),"sha256":sha256(destination),"bytes":destination.stat().st_size})
@@ -196,6 +211,9 @@ def build(args):
                         "binary_sha256":sha256(destination),"scope":"Only the accompanying rebuilt DLL; not symbols for upstream stock DLL"})
                 receipt["native_files"]=files.copy();write_json(output/"native-build-progress.json",receipt)
         if (wrapper/"Cargo.lock").read_bytes()!=resolved:raise RuntimeError("Build changed resolved lock")
+        receipt["actual_generated_api_inputs"]=capture_api_inputs(engine,target_cache,
+            output/"Cargo.original.lock",output/"generated-api-inputs",target,args.profile,
+            receipt["engine_binary_sha256"])
         receipt.update(status="BUILT_NOT_QUALIFIED",elapsed_s=time.monotonic()-started)
         write_json(output/"native-build.json",receipt)
         source_files=[{"path":p.relative_to(output).as_posix(),"sha256":sha256(p),"bytes":p.stat().st_size}
@@ -203,6 +221,7 @@ def build(args):
         candidate={"schema_version":1,"candidate_id":identifier,"engine_version":args.engine,"platform":host,
             "runtime_version":version,"disposition":"EXPERIMENTAL_DRAFT_HOLD","status":"BUILT_NOT_QUALIFIED",
             "native_physics_source_changed":receipt["native_physics_source_changed"],"wrapper_commit":WRAPPER_COMMIT,
+            "native_scheduling_changed":args.cooperative_bvh_join,
             "build_receipt":{"path":"native-build.json","sha256":sha256(output/"native-build.json")},
             "files":files,"source_files":source_files}
         write_json(output/"native-candidate.json",candidate)
@@ -226,6 +245,10 @@ def main():
     parser.add_argument("--cache",type=Path,required=True);parser.add_argument("--jobs",type=int,default=1)
     parser.add_argument("--profile",choices=["dev","release"],default="release")
     parser.add_argument("--symbols",action="store_true",help="Separate native diagnostic build with matching PDB/DWARF; never symbolize a different DLL")
+    parser.add_argument("--cooperative-bvh-join",action="store_true",
+                        help="Opt in to the independent native deferred-optimizer scheduling correction")
+    parser.add_argument("--target-cache",type=Path,
+                        help="Reuse a compiler target directory outside the checkout; builds must be sequential")
     return build(parser.parse_args())
 
 
