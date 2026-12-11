@@ -44,6 +44,23 @@ The two retained application angular values are **0.00124637316912413** (cutter 
 
 D047 improves the advanced native geometry population from D021’s 54 to 44 failures and the additional common-frame population from 84 to 57, with no newly failed checks or worsened retained adverse depths. The retained peak phase depth is 2.994537 micrometres, an increase of 2.9206276 micrometres; both remain below the unchanged 5 mm bound. These scoped improvements do not resolve the full physical programme.
 
+## Later standalone diagnostics and limits
+
+D063 reuses the exact selected native sources in a **Linux standalone** diagnostic. It does not rerun the Windows application, the original120/990 instruments, the Godot1910/3737 populations or the portable wrappers.
+
+| Separate instrument and scope | Actual result |
+|---|---|
+| Added72-case/504-check common-velocity diagnostic, Linux native only | 486/504; 18 adverse checks:9 depth and9 near-miss reactions |
+| The144 added motion-progress checks within that504 | 144/144; zero detected stalled ticks and zero incoming-control failures |
+| Later54-case/216-check continuation query contract | Exact compile attempt is API-incompatible; zero cases/checks executed, no physical failure count |
+| Separate original spin-donor lifecycle preservation comparison | 41/42 both before/after the donor; one unchanged point-impulse effective-H failure |
+
+The largest **collision-enabled** depth is0.23661276337260095m (236.613mm), case `progress0_wren_yaw15_60hz`. The overall geometric-overlap maximum is1.9999999999999998m, with a2m native signed-query result, in nine deliberately collision-masked Wren pass-through controls. Those controls have no collision reaction and are explicitly exempt from the response/depth gate. The [source-bound diagnostic receipt](https://github.com/techrote/ENTROPY-STATION/blob/ee58a5c1323e5b2919a6663090be1521dfcf683d/docs/physics/evidence/collision-completion-002/d047-diagnostics-013/director-receipt.json) preserves every scoped metric and case label; zero stalls does not establish collision correctness. The [independent read-only peer audit](https://github.com/techrote/ENTROPY-STATION/blob/d381896b679f76340e2aad5a16e1ef27ec0cdb56/docs/physics/evidence/momentum-completion-002/d047-diagnostics-peer/director-review.json) independently verifies source, library, feature and instrument identities.
+
+The immutable216-check instrument requires rejected-continuation debug APIs absent from D047. Its retained compile exit101 (threeE0599 and two dependentE0282 diagnostics) is an instrument/API incompatibility, not216 physical failures or a216 pass. No adapter or native API was added. This is separate from the already completed216-scenario/1080-check phase suite.
+
+The separate spin-donor lifecycle ledger retains effective angular momentum0.001330725 above the unchanged0.001 bound in one point-impulse check. That comparison concerns D021 versus D021 plus the spin donor; it is preservation evidence, not a new D047 application qualification. D055 remains scoped and globally on HOLD.
+
 ## Exact provenance and hashes
 
 Physical freeze: `acad51dde37f5440f823df06dad2811389b353e2`. Actual source checkout used by the compiler and all build/application receipts: **`66acdfbf22240e1f3ab88556cea5fd73db5d6397`**. Only the workflow and its CI marker differ; the [physical-source equality receipt](evidence/scoped-wrapper-003/checkout-physical-source-equality.json) and all 1039 generated native file identities establish equivalence.

@@ -249,6 +249,103 @@
   "selection": {
     "decision": "D055",
     "scope": "Comparable Windows/Linux scoped support, capsule geometry and scheduling evaluator pair; no global physical acceptance",
-    "basis_commit": "0bd5fb32a20c668c1671dbb899722137e7ba0a30"
+    "basis_commit": "0bd5fb32a20c668c1671dbb899722137e7ba0a30",
+    "later_diagnostics_do_not_expand_both_OS_application_scope": true,
+    "D063_parent_scope_retained": true
+  },
+  "later_D063_linux_standalone_diagnostics": {
+    "platform": "Linux standalone native only",
+    "driver_source": "dbf87575a4bbe18a1dbacfd55751e16096fca32a",
+    "selected_native_source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+    "run": 48881497307,
+    "artifact": 16571687924,
+    "artifact_sha256": "c93ce6609be19a57f3449659b6f2d466e93fdc0b0b580d0d029643a7864ee0f1",
+    "receipt": {
+      "source": "ee58a5c1323e5b2919a6663090be1521dfcf683d",
+      "path": "docs/physics/evidence/collision-completion-002/d047-diagnostics-013/director-receipt.json"
+    },
+    "raw_archive": {
+      "source": "6f1cc7af7c73de3d7811fe2f44fc5a16283750f0",
+      "path": "docs/physics/evidence/collision-completion-002/ci-d047013-raw-archive.json"
+    },
+    "source_files_verified": 1039,
+    "archived_source_files_verified": 1137,
+    "source_edits": 0,
+    "wrapper_builds": 0,
+    "progress": {
+      "cases": 72,
+      "checks": 504,
+      "pass": 486,
+      "adverse": 18,
+      "depth_failures": 9,
+      "near_miss_reaction_failures": 9,
+      "added_motion_checks_pass": 144,
+      "maximum_detected_stall_ticks": 0,
+      "incoming_control_failures": 0,
+      "raw_sha256": "051399478633a7dbcb74072865366aa3604f122628b826c364722081f5eed6dc",
+      "retained_boosted_wren_depth_m": 0.23661276337260095,
+      "depth_scope": {
+        "overall_maximum_includes_masked_controls": true,
+        "maximum_masked_control_geometric_overlap_m": 1.9999999999999998,
+        "maximum_masked_control_native_query_overlap_m": 2,
+        "maximum_collision_enabled_depth_m": 0.23661276337260095,
+        "maximum_collision_enabled_native_query_depth_m": 0.23661263287067413,
+        "overall_maximum_cases": [
+          "progress0_wren_yaw15_masked_60hz",
+          "progress0_wren_yaw15_masked_120hz",
+          "progress0_wren_yaw15_masked_240hz",
+          "progress1_wren_yaw15_masked_60hz",
+          "progress1_wren_yaw15_masked_120hz",
+          "progress1_wren_yaw15_masked_240hz",
+          "progress2_wren_yaw15_masked_60hz",
+          "progress2_wren_yaw15_masked_120hz",
+          "progress2_wren_yaw15_masked_240hz"
+        ],
+        "collision_enabled_maximum_case": "progress0_wren_yaw15_60hz",
+        "interpretation": "The2m maximum is actual geometric overlap in nine collision-masked Wren pass-through controls: f64 oriented-box SAT and direct native signed-contact query agree. It is not a sentinel or active solver-contact depth. The immutable original check explicitly exempts masked controls from the5mm collision-response bound.236.613mm is the maximum collision-enabled depth, not the overall maximum."
+      }
+    },
+    "query_contract": {
+      "status": "INSTRUMENT_API_INCOMPATIBLE_ZERO_SCIENTIFIC_CHECKS",
+      "declared_cases": 54,
+      "declared_checks": 216,
+      "actual_cases_executed": 0,
+      "actual_checks_executed": 0,
+      "physical_failure_count": null,
+      "immutable_instrument_sha256": "a2e3273aed8cea0ee4f0f2ca2b5ebaaeb8f01b9f41217dd08e0f324526e5263c",
+      "actual_compile_exit": 101,
+      "error_codes": [
+        "E0599",
+        "E0599",
+        "E0599",
+        "E0282",
+        "E0282"
+      ],
+      "missing_apis": [
+        "entropy_continuation_contract_probe",
+        "entropy_zero_gap_continuation_counts"
+      ],
+      "compile_log_sha256": "230d7f2e34a07283bf6751a04d6ee8b4ad54c9121212b3cf4b1a1a9bd6637c4b"
+    },
+    "limits": [
+      "The236.613mm boosted-Wren depth and nine near-miss reactions are retained; zero stalls does not establish collision correctness",
+      "D047 cannot execute the immutable216 instrument because rejected-continuation APIs are absent. No API adapter, native transplant,216 physical failure count or216 pass is claimed",
+      "Only504 executed; original120/990, actual Godot3737/1910 and portable wrapper contents were not rerun or modified",
+      "The additional measured H values are diagnostic records, not a replacement for the original synchronized momentum oracle"
+    ],
+    "status": "D063_COMPLETE_LINUX_STANDALONE_ADVERSITY_AND_API_BOUNDARY_RETAINED",
+    "independent_peer": {
+      "source": "d381896b679f76340e2aad5a16e1ef27ec0cdb56",
+      "path": "docs/physics/evidence/momentum-completion-002/d047-diagnostics-peer/director-review.json",
+      "read_only": true
+    }
+  },
+  "separate_spin_donor_lifecycle_limit": {
+    "source": "9c02ad765a877760a52e705b23ef03678afd91fc",
+    "scope": "D021 versus D021+spin donor native preservation comparison; not a new D047 application qualification",
+    "checks": 42,
+    "pass": 41,
+    "unchanged_fail": 1,
+    "adverse": "Point-impulse effective angular momentum0.001330725 exceeds unchanged0.001 bound"
   }
 }
