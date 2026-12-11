@@ -1,0 +1,86 @@
+name: ES-PHYSICAL-005 exact cumulative advanced collision replay
+on:
+  push:
+    branches: [renaissance/physical-backend-005-collision-bound-ci-002]
+    paths:
+      - .github/workflows/physical-collision-bound-replay-002.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  CARGO_INCREMENTAL: "0"
+concurrency:
+  group: es-collision-bound-replay-002-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    name: Exact D021 original198/990 / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            artifact_id: 16552944136
+            digest: sha256:8eb555acb91df2cbbe823aa2b73505ff2731c6944fe4d1d0d31e60ee2e04a456
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Authenticate frozen upstream artifact metadata
+        shell: python
+        env:
+          ARTIFACT_ID: ${{ matrix.artifact_id }}
+          EXPECTED_DIGEST: ${{ matrix.digest }}
+          EXPECTED_NAME: cumulative002-state-joints-v2-${{ matrix.os }}
+          ARTIFACT_RECORD: ${{ runner.temp }}/upstream-artifact.json
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, urllib.request
+          from pathlib import Path
+          url='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+os.environ['ARTIFACT_ID']
+          request=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+          with urllib.request.urlopen(request,timeout=60) as response:record=json.load(response)
+          if record['name']!=os.environ['EXPECTED_NAME'] or record['digest']!=os.environ['EXPECTED_DIGEST'] or record['expired']:raise RuntimeError('Frozen artifact identity mismatch')
+          if record['workflow_run']['id']!=48835327565 or record['workflow_run']['head_sha']!='783194e1d51a4d90044822ea941452f90aaadaa8':raise RuntimeError('Wrong upstream source/run')
+          Path(os.environ['ARTIFACT_RECORD']).write_text(json.dumps(record,indent=2)+'\n')
+          print('Frozen upstream artifact identity verified',record['id'],record['digest'])
+      - name: Download already built four-role native package and exact source
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cumulative002-state-joints-v2-${{ matrix.os }}
+          run-id: 48835327565
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/cumulative-upstream
+      - name: Install exact native compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Replay original advanced cohort and audit archived native features
+        run: python tools/physical/native_collision_bound_replay_005.py --upstream "${{ runner.temp }}/cumulative-upstream" --root "${{ runner.temp }}/cumulative-bound-replay" --jobs 2
+      - name: Retain upstream provenance alongside replay evidence
+        if: always()
+        shell: python
+        env:
+          ARTIFACT_RECORD: ${{ runner.temp }}/upstream-artifact.json
+          OUTPUT: ${{ runner.temp }}/cumulative-bound-replay/evidence
+        run: |
+          import json, os, shutil
+          from pathlib import Path
+          output=Path(os.environ['OUTPUT']);output.mkdir(parents=True,exist_ok=True)
+          source=Path(os.environ['ARTIFACT_RECORD'])
+          if source.is_file():shutil.copy2(source,output/source.name)
+          path=output/'bound-replay.json'
+          result=json.loads(path.read_text()) if path.is_file() else {'status':'MISSING'}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out:
+              out.write('## Exact cumulative collision replay — Draft/HOLD\n\n')
+              out.write(json.dumps({k:result.get(k) for k in ('status','failure','original_advanced_operational','resolved_wrapper_features')})+'\n\n')
+              out.write('Existing four native libraries were authenticated, not rebuilt. The unchanged198-scenario/990-check advanced cohort is separate from original120 and actual3737. Adverse exits are retained.\n')
+      - name: Publish exact-source native replay artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative002-bound-advanced-${{ matrix.os }}-${{ github.sha }}
+          path: ${{ runner.temp }}/cumulative-bound-replay/evidence
+          if-no-files-found: error
+          retention-days: 30

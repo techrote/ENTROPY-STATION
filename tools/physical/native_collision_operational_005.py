@@ -21,6 +21,7 @@ from install_dependencies import acquire, sha256
 from native_ccd_experiment import RUST_TOOLCHAIN, WRAPPER_COMMIT, extract_crate
 from native_collision_build_005 import MODES, PARRY3D, prepare_sources
 from native_collision_probe_005 import acquire_seed, command, outside_source, write_json
+from native_collision_derivation_005 import DERIVATIONS, apply_derivation
 from native_momentum_probe import (PROBE_SOURCE_SHA256, SEED_BLOBS, fetch_seed,
                                    metadata, registry_rows, resolved_features)
 from run_lab import ROOT, run_logged, source_identity
@@ -42,11 +43,14 @@ def build_run(args):
         "relative_rotation": args.relative_rotation,
         "gap_continuation": args.gap_continuation,
         "capsule_support": args.capsule_support,
+        "experimental_derivation": args.experimental_derivation,
         "operational_probe_workers": 1, "worker_scope": "geometry causality only; two-worker application gates are separate"}
     build = output / "operational-build.json"
     started = time.monotonic()
     try:
         binding = None
+        if args.experimental_derivation != "none" and not args.native_candidate:
+            raise ValueError("Explicit collision derivation requires an authenticated native baseline")
         if args.native_candidate or args.native_source_work:
             if not args.native_candidate or not args.native_source_work:
                 raise ValueError("Exact-source qualification requires both native candidate and source work")
@@ -67,6 +71,8 @@ def build_run(args):
         (seed / "src/lib.rs").write_text("// Authenticated original wrapper lock metadata only.\n")
         for name in SEED_BLOBS: shutil.copy2(seed / name, output / ("wrapper-original-" + name))
         original_lock = (seed / "Cargo.lock").read_bytes()
+        command(["cargo", "+" + RUST_TOOLCHAIN, "fetch", "--locked",
+            *(["--offline"] if args.seed_root else [])], seed, output, "seed-fetch", receipt)
         data = metadata(command(["cargo", "+" + RUST_TOOLCHAIN, "metadata", "--locked", "--offline", "--format-version=1",
             "--features", "serde-serialize,parallel,single-dim3,api-custom"], seed, output, "wrapper-features", receipt))
         features = resolved_features(data); receipt["wrapper_3d_feature_union"] = features
@@ -85,6 +91,13 @@ def build_run(args):
             for name, root in sources.items():
                 overlay_bound_crate(binding, name, root)
                 shutil.copy2(root / "Cargo.toml", native / (name + "-source-Cargo.toml"))
+            if args.experimental_derivation != "none":
+                receipt["baseline_native_source_binding"] = receipt.pop("native_source_binding")
+                receipt["selector_scope"] = "Explicit standalone derived source; the input four native libraries are baseline evidence only"
+                receipt["experimental_collision_derivation"] = apply_derivation(sources, native, args.experimental_derivation)
+                receipt["relative_rotation"] = "rotation" in args.experimental_derivation
+                receipt["capsule_support"] = args.experimental_derivation.startswith("empty-capsule")
+                receipt["contact_mechanism"] = "empty-recycle" if receipt["capsule_support"] else "control"
         if args.relative_rotation:
             if args.mode != "capsule-bvh": raise ValueError("Rotational experiment requires exact capsule-BVH predecessor")
             from native_rotation_005 import apply_rotating_relative_sweep
@@ -107,11 +120,17 @@ def build_run(args):
         if sha256(historical) != PROBE_SOURCE_SHA256: raise RuntimeError("Historical native module changed")
         combined = historical.read_bytes() + b"\n" + fragment.read_bytes()
         runtime_extra = None
+        normal_observer = None
         if args.cohort == "support":
             runtime_extra = ROOT / "tools/physical/native_capsule_support_runtime_005.rs"
             combined += b"\n" + runtime_extra.read_bytes()
+        elif "normal" in args.experimental_derivation:
+            normal_observer = ROOT / "tools/physical/native_contact_normal_observer_005.rs"
+            combined += b"\n" + normal_observer.read_bytes()
         (project / "src/combined.rs").write_bytes(combined)
         entry = "capsule_support_runtime_main" if args.cohort == "support" else "operational_main"
+        if normal_observer is not None:
+            entry = "normal_refresh_observed_main"
         (project / "src/main.rs").write_text('#![recursion_limit="512"]\n#[path="combined.rs"]\n#[allow(dead_code)]\nmod probe;\nfn main(){probe::' + entry + '();}\n')
         for source in (historical, fragment): shutil.copy2(source, output / source.name)
         receipt["instruments"] = {"historical_sha256": sha256(historical), "additional_sha256": sha256(fragment),
@@ -119,6 +138,9 @@ def build_run(args):
         if runtime_extra is not None:
             shutil.copy2(runtime_extra, output / runtime_extra.name)
             receipt["instruments"]["support_runtime_sha256"] = sha256(runtime_extra)
+        if normal_observer is not None:
+            shutil.copy2(normal_observer, output / normal_observer.name)
+            receipt["instruments"]["normal_refresh_observer_sha256"] = sha256(normal_observer)
         manifest = '[package]\nname="entropy-operational005-native"\nversion="0.0.1"\nedition="2024"\nrust-version="1.94"\npublish=false\n[dependencies]\n'
         for name, spec in features.items():
             selection = "path=" + json.dumps(str(sources[name])) if name in sources else "version=" + json.dumps("=" + spec["version"])
@@ -146,10 +168,14 @@ def build_run(args):
             project, output, "build", receipt)
         finish_inventory(sources, source_inventory, receipt)
         if binding:
-            for name, root in sources.items():
-                if source_rows(root) != binding["inventory"][name]:
-                    raise RuntimeError("Native source changed during exact-source operational build: " + name)
-            receipt["native_source_binding"]["verified_after_operational_build"] = True
+            if args.experimental_derivation == "none":
+                for name, root in sources.items():
+                    if source_rows(root) != binding["inventory"][name]:
+                        raise RuntimeError("Native source changed during exact-source operational build: " + name)
+                receipt["native_source_binding"]["verified_after_operational_build"] = True
+            else:
+                authenticate_binding(args.native_candidate, args.native_source_work)
+                receipt["baseline_native_source_binding"]["input_libraries_and_source_reauthenticated_after_derived_build"] = True
         name = "entropy-operational005-native" + (".exe" if os.name == "nt" else "")
         binary = output / name; shutil.copy2(target / "debug" / name, binary)
         receipt["binary"] = {"path": binary.name, "sha256": sha256(binary), "bytes": binary.stat().st_size}
@@ -182,12 +208,19 @@ def build_run(args):
             "mode": args.mode, "build_receipt_sha256": sha256(build), "raw_sha256": sha256(output / "raw.log"),
             "checks": sum(len(s["checks"]) for s in scenarios), "failures": failures, "scenario_count": len(scenarios), "run": row,
             "incoming_control_checks": incoming_controls, "incoming_control_failures": incoming_failures,
-            "contact_mechanism": args.contact_mechanism, "diagnostic_disable_all_contact_recycling": args.disable_contact_recycling,
+            "contact_mechanism": receipt["contact_mechanism"], "diagnostic_disable_all_contact_recycling": args.disable_contact_recycling,
             "cohort": args.cohort,
-            "relative_rotation": args.relative_rotation,
+            "relative_rotation": receipt["relative_rotation"],
             "gap_continuation": args.gap_continuation,
-            "capsule_support": args.capsule_support,
+            "capsule_support": receipt["capsule_support"],
+            "experimental_derivation": args.experimental_derivation,
             "scenarios": [{k: v for k, v in s.items() if k not in ("trajectory", "first_contact_incoming_witness")} for s in scenarios]}
+        if normal_observer is not None:
+            prefix = "ES_NATIVE_NORMAL_REFRESH005 "
+            counts = [json.loads(line[len(prefix):]) for line in (output / "raw.log").read_text().splitlines() if line.startswith(prefix)]
+            if len(counts) != 1:
+                raise RuntimeError("Missing or duplicate native normal-cache observations")
+            report["normal_cache_observations"] = counts[0]
         write_json(output / "operational-observations.json", report)
         print(json.dumps({k: report[k] for k in ("status", "mode", "checks", "failures", "scenario_count")}), flush=True)
         return int(failures > 0 or incoming_failures > 0)
@@ -212,6 +245,8 @@ def main():
     parser.add_argument("--seed-root", type=Path, help="Recovered exact wrapper Cargo.toml/Cargo.lock directory")
     parser.add_argument("--native-candidate", type=Path, help="Authenticate and replay the actual completed four-library candidate source")
     parser.add_argument("--native-source-work", type=Path, help="Actual source work root named by the candidate's before/after inventory")
+    parser.add_argument("--experimental-derivation", choices=DERIVATIONS, default="none",
+        help="Explicit independently inventoried standalone derivative of the authenticated native source; never claims the original libraries contain it")
     parser.add_argument("--jobs", type=int, default=2)
     return build_run(parser.parse_args())
 
