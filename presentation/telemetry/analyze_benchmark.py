@@ -466,6 +466,7 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
         "source_identities": list(identities.values()), "source_qualification": qualification,
         "observation": {key: index.get(key) for key in (
             "status", "cancelled", "errors", "requested_dwell_s", "single_initial_warmup_s",
+            "warmup_observation", "boundary_observations", "archive_phase_totals", "render_timestamp_alignment",
             "capture_wall_duration_s", "actual_readback_size", "logical_viewport_size",
             "requested_readback_size", "readback_performed", "requested_rendering_method",
             "frame_cap", "vsync_mode", "transition_drained", "duration_semantics")},
@@ -482,7 +483,7 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
             "Wall intervals include scheduling and pacing; they are not GPU time.",
             "Viewport GPU and render-CPU timestamps can lag the wall interval and cannot be causally aligned per row.",
             "Null GPU/CPU values remain unavailable; no zero-cost timestamps are invented.",
-            "Compare sustained_motion separately from transition and capture_export administrative work.",
+            "Compare sustained_motion separately from initial_warmup, capture_boundary, transition, transition_boundary and capture_export work.",
             "First/last capture boundaries are retained as recorded; no fast frames, outliers or hitches are silently removed.",
             "Completed acquisition and verified archives do not imply a passed hardware performance target.",
             "A reported hardware adapter remains an observation, not independent owner hardware qualification."

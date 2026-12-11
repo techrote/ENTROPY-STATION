@@ -91,7 +91,7 @@ UTC-stamped child directory and prints the actual output location.
 | Option | Meaning |
 | --- | --- |
 | `--seconds=300` | Total sustained dwell across the entire plan. Five environments receive approximately 60 seconds each; loading/transition/checkpoint time is additional. The script's own default is 60 total seconds. |
-| `--warmup=5` | One initial wall-clock warmup, excluded explicitly. Later scene loads and shader work stay in the observed transition trace. |
+| `--warmup=5` | Initial wall-clock warmup plus at least eight actually drawn frames. Warmup remains in the raw trace under `initial_warmup`; it is separate from requested sustained dwell. |
 | `--quality=balanced` | `full`, `balanced`, or `performance`; original artwork resolution is preserved by the profiles. |
 | `--environment=all` | Visit the full catalogue. A zero-based index selects one environment. |
 | `--sweep-quality` | Visit all selected environments at each profile. `--seconds=900` gives approximately 60 seconds to each of fifteen scene/profile combinations. |
@@ -198,3 +198,27 @@ pooling across chunks, missing/corrupt history, ring-tail independence, source
 and context changes, nullable timestamps, classification, cancelled plans and
 report preservation. It does not measure rendering. Actual CI archive analysis
 and rendered quality sweeps are recorded separately with their exact revisions.
+
+## Capture and transition boundaries
+
+The initial software quality sweep exposed a delayed render timestamp: its first
+recorded wall interval was 1.641 ms while the API still returned 12,568.761 ms GPU
+and 2,959.960 ms render-CPU values from earlier work. That complete observation is
+preserved in run 48693435727; its full-profile GPU p99 is affected by the boundary
+and must not be described as a steady rendering cost.
+
+The runner now starts raw capture before warmup, retains at least eight actual
+rendered warmup frames, and records four conservative `capture_boundary` frames
+after the initial screenshot. Scene/profile changes retain three
+`transition_boundary` rendered frames before sustained dwell. Headless
+orchestration uses process frames and records zero rendered frames. Warmup,
+boundaries, transitions and checkpoint work all remain indexed; none are deleted
+from the raw archive. `archive_phase_totals`, `warmup_observation` and
+`boundary_observations` state their observed coverage.
+
+These frame counts are conservative instrumentation policy. The Godot timing APIs
+do not expose an identifier that joins an individual GPU/CPU measurement to its
+wall interval. Boundary phases reduce contamination without proving exact
+alignment. The analyzer retains all values and computes separate exact
+populations for every phase. Inspect the whole trace and boundary populations
+when assessing long observations; compare `sustained_motion` deliberately.

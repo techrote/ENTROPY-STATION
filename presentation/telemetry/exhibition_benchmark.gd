@@ -7,6 +7,9 @@ const EXHIBITION_PATH: String = "res://scenes/laboratories/visual/exhibition.tsc
 const QUALITY_NAMES: Array[String] = ["full", "balanced", "performance"]
 const SAMPLE_CAPACITY: int = 36000
 const MAX_ARCHIVE_CHUNKS: int = 4096
+const INITIAL_WARMUP_RENDERED_FRAMES: int = 8
+const CAPTURE_BOUNDARY_RENDERED_FRAMES: int = 4
+const TRANSITION_BOUNDARY_RENDERED_FRAMES: int = 3
 
 var _stage: Node3D
 var _telemetry: Node
@@ -43,6 +46,8 @@ var _frame_serial: int = 0
 var _capture_started_us: int = 0
 var _capture_ended_us: int = 0
 var _capture_image_size: Vector2i = Vector2i.ZERO
+var _warmup_observation: Dictionary = {}
+var _boundary_observations: Array[Dictionary] = []
 var _title_label: Label
 var _status_label: Label
 var _detail_label: Label
@@ -120,27 +125,43 @@ func _run() -> void:
 		return
 	_stage.set_quality(str(first["quality"]))
 	_stage.mock.enabled = false
+	# Capture begins before warmup so compilation/boundary observations remain
+	# in the raw archive under explicit phases instead of becoming hidden outliers.
+	_capture_capacity = clampi(_capture_capacity, 1, SAMPLE_CAPACITY)
+	_telemetry.start_capture(0, _capture_capacity)
+	_telemetry.enabled = true
+	_capture_started_us = Time.get_ticks_usec()
 	_set_context("initial_warmup")
 	var warmup_started: int = Time.get_ticks_usec()
-	while not _cancelled and _elapsed(warmup_started) < _warmup_s:
+	var warmup_process_frames: int = 0
+	var warmup_rendered_frames: int = 0
+	var warmup_frame_minimum: int = 2 if _headless_smoke else INITIAL_WARMUP_RENDERED_FRAMES
+	while not _cancelled and (_elapsed(warmup_started) < _warmup_s or warmup_process_frames < warmup_frame_minimum):
 		_poll_cancel()
 		_animate(_elapsed(warmup_started))
-		_update_overlay("Warming the first view", 0.0, _warmup_s - _elapsed(warmup_started))
+		_update_overlay("Warming the first view", 0.0, maxf(0.0, _warmup_s - _elapsed(warmup_started)))
+		await _maybe_archive()
 		await process_frame
-	# Each profile begins at the same fixture path origin. Warmup motion is outside
-	# the capture and never used as a hardware-performance observation.
+		warmup_process_frames += 1
+		if not _headless_smoke:
+			await RenderingServer.frame_post_draw
+			warmup_rendered_frames += 1
+	_warmup_observation = {
+		"requested_wall_s": _warmup_s, "actual_wall_s": _elapsed(warmup_started),
+		"minimum_rendered_frames": 0 if _headless_smoke else INITIAL_WARMUP_RENDERED_FRAMES,
+		"observed_rendered_frames": warmup_rendered_frames, "process_frames": warmup_process_frames,
+		"raw_phase": "initial_warmup", "cancelled": _cancelled
+	}
+	_set_context("capture_boundary")
 	_animate(0.0)
 	if not _headless_smoke and DisplayServer.get_name() != "headless" and not _cancelled:
 		await RenderingServer.frame_post_draw
 		_capture_image_size = await _save_view("start_view.png")
 	else:
-		# A dummy renderer has no image readback. Logical viewport dimensions are
-		# separately recorded and must not be presented as a rendered image size.
 		_capture_image_size = Vector2i.ZERO
-	_capture_capacity = clampi(_capture_capacity, 1, SAMPLE_CAPACITY)
-	_telemetry.start_capture(0, _capture_capacity)
-	_telemetry.enabled = true
-	_capture_started_us = Time.get_ticks_usec()
+	# Conservative frame drainage reduces stale warmup timestamps. It cannot
+	# establish exact wall/GPU frame alignment because the APIs expose no frame ID.
+	await _settle_boundary("capture_boundary", CAPTURE_BOUNDARY_RENDERED_FRAMES)
 	for index: int in _scenarios.size():
 		if _cancelled or not _errors.is_empty():
 			break
@@ -280,9 +301,32 @@ func _switch_scenario(scenario: Dictionary) -> void:
 			return
 	_stage.set_quality(str(scenario["quality"]))
 	_stage.mock.enabled = false
-	_set_context("transition_complete")
 	_transition_from_environment = ""
-	await process_frame
+	await _settle_boundary("transition_boundary", TRANSITION_BOUNDARY_RENDERED_FRAMES)
+
+func _settle_boundary(phase: String, minimum_rendered_frames: int) -> void:
+	_set_context(phase)
+	var started: int = Time.get_ticks_usec()
+	var process_frames: int = 0
+	var rendered_frames: int = 0
+	var count: int = 1 if _headless_smoke else minimum_rendered_frames
+	for _frame: int in count:
+		if _cancelled: break
+		_poll_cancel()
+		_animate(0.0)
+		await _maybe_archive()
+		await process_frame
+		process_frames += 1
+		if not _headless_smoke:
+			await RenderingServer.frame_post_draw
+			rendered_frames += 1
+	_boundary_observations.append({
+		"phase": phase, "scenario_index": _scenario_index,
+		"minimum_rendered_frames": 0 if _headless_smoke else minimum_rendered_frames,
+		"observed_rendered_frames": rendered_frames, "process_frames": process_frames,
+		"wall_s": _elapsed(started), "cancelled": _cancelled,
+		"timing_alignment": "Conservative boundary only; GPU/CPU timestamps have no matching wall-frame identifier."
+	})
 
 func _animate(t: float) -> void:
 	if not is_instance_valid(_stage) or not bool(_stage.get("ready_ok")):
@@ -385,6 +429,9 @@ func _export_observations(completed: bool) -> Dictionary:
 	var benchmark: Dictionary = {
 		"schema_version": 1, "status": status, "renderer_classification": classification,
 		"requested_dwell_s": _seconds, "single_initial_warmup_s": _warmup_s,
+		"warmup_observation": _warmup_observation.duplicate(true),
+		"boundary_observations": _boundary_observations.duplicate(true),
+		"archive_phase_totals": _phase_archive_coverage(),
 		"capture_wall_duration_s": float(maxi(0, _capture_ended_us - _capture_started_us)) / 1000000.0 if _capture_started_us > 0 else 0.0,
 		"headless_orchestration": _headless_smoke, "cancelled": _cancelled,
 		"transition_pending_at_shutdown": _transition_pending_at_shutdown, "transition_drained": _transition_drained,
@@ -403,7 +450,8 @@ func _export_observations(completed: bool) -> Dictionary:
 		"vsync_mode": DisplayServer.window_get_vsync_mode(root.get_window_id()) if DisplayServer.get_name() != "headless" else null,
 		"renderer": _renderer_identity.duplicate(true),
 		"motion": "Read-only visual fixture: continuous actor, camera and survey-light paths; no physics simulation.",
-		"duration_semantics": "Requested seconds are total dwell divided across scenarios; recorded transitions add to wall duration.",
+		"duration_semantics": "Requested seconds are sustained dwell divided across scenarios. Initial warmup, conservative capture/transition boundaries, scene transitions and checkpoint work are retained as separate raw phases and add to captured wall duration.",
+		"render_timestamp_alignment": "Viewport GPU and render-CPU results may describe earlier frames. No API frame identifier is available; retained boundary phases reduce contamination but do not prove exact wall/GPU alignment.",
 		"quantile_scope": "Exact nearest-rank quantiles per retained context segment and archived chunk. A view split across chunks has separate exact distributions; no combined quantile is invented.",
 		"checkpoint_overhead": "Trace exports are labelled capture_export and retained in raw history. Compare sustained_motion separately; transitions are preserved. Final export after capture is not timed.",
 		"automatic_target_acceptance": false, "errors": _errors.duplicate(),
@@ -428,6 +476,17 @@ func _export_observations(completed: bool) -> Dictionary:
 	return {"status": status, "output_directory": benchmark["output_directory"], "retained_frames": samples.size(),
 		"segments": segments.size(), "errors": _errors.duplicate(), "classification": classification,
 		"hardware_performance_acceptance": "NOT_CLAIMED", "headless_orchestration": _headless_smoke}
+
+func _phase_archive_coverage() -> Dictionary:
+	var totals: Dictionary = {}
+	for chunk: Dictionary in _archive_chunks:
+		for segment: Dictionary in chunk.get("segments", []):
+			var phase: String = str(segment.get("context", {}).get("benchmark_phase", "unknown"))
+			if not totals.has(phase):
+				totals[phase] = {"frames": 0, "wall_interval_sum_s": 0.0}
+			totals[phase]["frames"] += int(segment.get("frames", 0))
+			totals[phase]["wall_interval_sum_s"] += float(segment.get("wall_duration_s", 0.0))
+	return totals
 
 func _maybe_archive() -> float:
 	if _telemetry.get_recorded_sample_count() - _archive_next_serial >= _archive_sample_target:
