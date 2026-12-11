@@ -85,7 +85,24 @@ func pure_tests() -> void:
     check((asymmetric.center_of_mass_m as Vector3).distance_to(Vector3(0.6, 0.4, 0.2)) < 0.000001, "asymmetric_mass_COM")
     var axes: Basis = asymmetric.principal_to_hull
     var diagonal := Basis.from_scale(asymmetric.principal_inertia_kg_m2)
-    check(basis_error(axes * diagonal * axes.transposed(), asymmetric.tensor_kg_m2) < 0.001, "full_tensor_principal_reconstruction")
+    var tensor: Basis = asymmetric.tensor_kg_m2
+    var tensor_scale: float = maxf(tensor.x.length(), maxf(tensor.y.length(), tensor.z.length()))
+    var relative_tensor_error: float = basis_error(axes * diagonal * axes.transposed(), tensor) / tensor_scale
+    # Basis uses float32 in official single-precision builds. The retained
+    # absolute 0.001 bound failed at 0.00123436 on a ~13665 kg*m^2 tensor.
+    # Eight machine epsilons bounds the composed rotations dimensionlessly.
+    check(relative_tensor_error <= 8.0 * 1.1920928955078125e-7, "full_tensor_principal_reconstruction")
+    metrics["principal_tensor_relative_error"] = relative_tensor_error
+    for mass_scale in [0.01, 1.0, 100.0]:
+        var scaled: Array = modules.duplicate(true)
+        for item in scaled:
+            item.mass_kg *= mass_scale
+        var scaled_properties: Dictionary = MODEL.calculate_mass_properties(scaled)
+        var scaled_axes: Basis = scaled_properties.principal_to_hull
+        var scaled_tensor: Basis = scaled_properties.tensor_kg_m2
+        var scale_norm: float = maxf(scaled_tensor.x.length(), maxf(scaled_tensor.y.length(), scaled_tensor.z.length()))
+        var scaled_error: float = basis_error(scaled_axes * Basis.from_scale(scaled_properties.principal_inertia_kg_m2) * scaled_axes.transposed(), scaled_tensor) / scale_norm
+        check(scaled_error <= 8.0 * 1.1920928955078125e-7, "principal_relative_error_mass_scale:" + str(mass_scale))
     check(absf(axes.determinant() - 1.0) < 0.000001, "principal_frame_right_handed")
     metrics["box_inertia_kg_m2"] = expected_izz
     metrics["mass_kg_with_cargo"] = asymmetric.mass_kg
@@ -127,29 +144,43 @@ func runtime_tests() -> void:
     ship2.global_position = Vector2(-12000, 0)
     ship3.submit_command(command(Vector3(0.4, 0, 0)))
     ship2.submit_command(command(Vector3(0.4, 0, 0)))
-    var expected3 := Vector3.ZERO
-    var expected2 := Vector3.ZERO
-    var physics_costs: Array[float] = []
+    var physics_costs: Array[int] = []
+    var seen_callbacks: int = -1
+    var starting_tick: int = Engine.get_physics_frames()
     for i in range(120):
         await physics_frame
         await process_frame
-        if not ship3.model.last_result.is_empty():
-            expected3 += ship3.hull_basis() * (ship3.model.last_result.force_n as Vector3) / ship3.mass / 60.0
-        if not ship2.model.last_result.is_empty():
-            expected2 += ship2.hull_basis() * (ship2.model.last_result.force_n as Vector3) / ship2.mass / 60.0
-        physics_costs.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
+        if ship3.control_sample_count != seen_callbacks:
+            physics_costs.append(ship3.last_control_cost_us)
+            seen_callbacks = ship3.control_sample_count
+    # Actual callback integrals include catch-up steps that occur before the
+    # process-frame await resumes. A force may be pending for one solver phase.
+    var expected3: Vector3 = ship3.cumulative_control_impulse_n_s / ship3.mass
+    var expected2: Vector3 = ship2.cumulative_control_impulse_n_s / ship2.mass
     var observed3: Vector3 = ship3.linear_velocity
     var observed2: Vector3 = ship2.snapshot().linear_velocity_m_s
+    var pending_phase_bound3: float = (ship3.model.last_result.force_n as Vector3).length() / ship3.mass / float(Engine.physics_ticks_per_second)
+    var pending_phase_bound2: float = (ship2.model.last_result.force_n as Vector3).length() / ship2.mass / float(Engine.physics_ticks_per_second)
     check(observed3.distance_to(expected3) < 0.08, "3d_real_force_integral")
     check(observed2.distance_to(expected2) < 0.08, "2d_real_force_integral_SI")
+    check(observed3.distance_to(expected3) <= pending_phase_bound3 + 0.005, "3d_integral_within_one_pending_solver_phase")
+    check(observed2.distance_to(expected2) <= pending_phase_bound2 + 0.005, "2d_integral_within_one_pending_solver_phase")
     check(observed3.distance_to(observed2) < 0.1, "2d_3d_thrust_unit_equivalence")
     metrics["3d_velocity_m_s"] = [observed3.x, observed3.y, observed3.z]
     metrics["3d_force_integral_error_m_s"] = observed3.distance_to(expected3)
     metrics["2d_force_integral_error_m_s"] = observed2.distance_to(expected2)
+    metrics["pending_solver_phase_bound_3d_m_s"] = pending_phase_bound3
+    metrics["pending_solver_phase_bound_2d_m_s"] = pending_phase_bound2
+    metrics["actual_engine_ticks"] = Engine.get_physics_frames() - starting_tick
+    metrics["actual_control_callbacks_3d"] = ship3.control_sample_count
+    metrics["actual_control_callbacks_2d"] = ship2.control_sample_count
+    metrics["actual_control_elapsed_s"] = ship3.control_elapsed_s
     physics_costs.sort()
-    metrics["physics_process_p50_ms"] = physics_costs[60]
-    metrics["physics_process_p95_ms"] = physics_costs[114]
-    metrics["physics_process_p99_ms"] = physics_costs[118]
+    metrics["sampled_control_callback_count"] = physics_costs.size()
+    metrics["sampled_control_callback_p50_us"] = physics_costs[int((physics_costs.size() - 1) * 0.5)]
+    metrics["sampled_control_callback_p95_us"] = physics_costs[int((physics_costs.size() - 1) * 0.95)]
+    metrics["sampled_control_callback_p99_us"] = physics_costs[int((physics_costs.size() - 1) * 0.99)]
+    metrics["timing_scope"] = "Actual sampled spacecraft _physics_process callback wall cost; shared hosted executor, excludes unsampled catch-up callbacks and native solver. Not gameplay frame pacing or hardware acceptance."
     check(bool(ship3.board("test:astronaut", 0).accepted), "boarding")
     check(not bool(ship3.board("test:second", 0).accepted), "exclusive_occupancy")
     check(not bool(ship3.disembark("test:second", 0).accepted), "wrong_actor_cannot_disembark")

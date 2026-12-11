@@ -20,8 +20,16 @@ func request_dock(ship: Node, anchor: Node, options: Dictionary = {}) -> Diction
         return _receipt(false, "self_dock")
     if not _authority(ship):
         return _receipt(false, "not_authoritative")
+    if not options.get("ship_port_m", Vector3.ZERO) is Vector3 or not options.get("anchor_port_m", Vector3.ZERO) is Vector3:
+        return _receipt(false, "invalid_port_type")
+    for key in ["max_distance_m", "max_relative_speed_m_s", "max_angle_rad"]:
+        var value: Variant = options.get(key, 1.0)
+        if not (value is int or value is float) or not is_finite(float(value)) or float(value) < 0.0:
+            return _receipt(false, "invalid_capture_limit")
     var ship_port: Vector3 = options.get("ship_port_m", Vector3.ZERO)
     var anchor_port: Vector3 = options.get("anchor_port_m", Vector3.ZERO)
+    if not ship_port.is_finite() or not anchor_port.is_finite():
+        return _receipt(false, "nonfinite_port")
     var ship_point: Vector3 = _point(ship, ship_port)
     var anchor_point: Vector3 = _point(anchor, anchor_port)
     var relative_speed: float = (_velocity(ship, ship_port) - _velocity(anchor, anchor_port)).length()
@@ -29,6 +37,8 @@ func request_dock(ship: Node, anchor: Node, options: Dictionary = {}) -> Diction
     var ship_basis: Basis = _basis(ship)
     var anchor_basis: Basis = _basis(anchor)
     var angle: float = ship_basis.get_rotation_quaternion().angle_to(anchor_basis.get_rotation_quaternion())
+    if not is_finite(distance) or not is_finite(relative_speed) or not is_finite(angle):
+        return _receipt(false, "nonfinite_approach")
     if distance > float(options.get("max_distance_m", 1.25)):
         return _receipt(false, "outside_capture_radius", {"distance_m": distance})
     if relative_speed > float(options.get("max_relative_speed_m_s", 1.2)):
@@ -69,8 +79,32 @@ func request_dock(ship: Node, anchor: Node, options: Dictionary = {}) -> Diction
         "generation": _generation(ship), "anchor_generation": _generation(anchor),
         "entity_id": _entity_id(ship), "anchor_id": _entity_id(anchor)}
     docks[ship.get_instance_id()] = entry
+    for body in [ship, anchor]:
+        var refresh: Callable = _refresh_body_joints.bind(body)
+        if body.has_signal("mass_frame_changed") and not body.is_connected("mass_frame_changed", refresh):
+            body.connect("mass_frame_changed", refresh)
     return _receipt(true, "physical_joint_created", {"entity_id": entry.entity_id, "anchor_id": entry.anchor_id,
         "distance_m": distance, "relative_speed_m_s": relative_speed, "angle_rad": angle, "generation": entry.generation})
+
+func _refresh_body_joints(body: Node) -> void:
+    # Body-local constraint frames change when a spacecraft adopts new principal
+    # axes. Recreate the real joint at its existing world transform. Clearing a
+    # node path first leaked a RapierJointBase in the retained adverse fixture.
+    for key in docks.keys():
+        var entry: Dictionary = docks[key]
+        var ship: Node = entry.ship.get_ref()
+        var anchor: Node = entry.anchor.get_ref()
+        if not is_instance_valid(ship) or not is_instance_valid(anchor) or (body != ship and body != anchor):
+            continue
+        var previous: Node = entry.joint
+        if not is_instance_valid(previous):
+            continue
+        var replacement: Node = previous.duplicate(0)
+        previous.free()
+        add_child(replacement)
+        replacement.set("node_a", replacement.get_path_to(ship))
+        replacement.set("node_b", replacement.get_path_to(anchor))
+        entry.joint = replacement
 
 func release_dock(ship: Node) -> Dictionary:
     if not is_instance_valid(ship) or not docks.has(ship.get_instance_id()):
@@ -101,6 +135,10 @@ func attach_tow(ship: Node, cargo: Node, ship_local_anchor: Vector3 = Vector3.ZE
         return _receipt(false, "not_authoritative")
     if not is_finite(length_m) or length_m < 0.5 or not ship_local_anchor.is_finite() or not cargo_local_anchor.is_finite():
         return _receipt(false, "invalid_tow_geometry")
+    for key in ["stiffness_n_m", "damping_n_s_m", "break_force_n"]:
+        var coefficient: Variant = options.get(key, 1.0)
+        if not (coefficient is int or coefficient is float) or not is_finite(float(coefficient)) or float(coefficient) < 0.0 or (key != "damping_n_s_m" and float(coefficient) == 0.0):
+            return _receipt(false, "invalid_tow_coefficient")
     var tow_id: String = "tow:%d" % _next_tow
     _next_tow += 1
     tows[tow_id] = {"ship": weakref(ship), "cargo": weakref(cargo), "ship_anchor": ship_local_anchor, "cargo_anchor": cargo_local_anchor,

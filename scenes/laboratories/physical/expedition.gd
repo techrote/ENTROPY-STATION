@@ -104,7 +104,7 @@ func _ready() -> void:
     actor = ACTOR2.new()
     actor.configure(PLAYER,Vector3(1.7,1.4,0))
     actor.sector_id = INTERIOR
-    actor.set_gravity(Vector3(0,-9.81,0))
+    actor.set_gravity(interior_gravity_m_s2())
     interior.add_child(actor)
     var admitted: Dictionary = coordinator.register_entity(actor.snapshot(),actor)
     if not bool(admitted.get("accepted",false)):
@@ -145,7 +145,7 @@ func _actor_factory_2d(record: Dictionary) -> Node:
     var body = ACTOR2.new()
     body.configure(str(record.entity_id),Vector3.ZERO)
     body.sector_id = str(record.sector_id)
-    body.set_gravity(Vector3(0,-9.81,0))
+    body.set_gravity(interior_gravity_m_s2())
     return body
 
 func _actor_factory_3d(record: Dictionary) -> Node:
@@ -214,8 +214,8 @@ func _physics_process(delta: float) -> void:
             _camera_reset = true
             _update_visibility()
             if actor is RigidBody3D and _pending_board:
-                _pending_board = false
                 board_ship(true)
+                _pending_board = false
             else:
                 _pending_board = false
                 if actor is RigidBody2D and bool(ledger.recover):
@@ -305,6 +305,7 @@ func _approach_command(command: Dictionary) -> void:
 
 func interact() -> Dictionary:
     if not initialized or not is_instance_valid(actor): return {"accepted":false,"reason":"not_initialized"}
+    if _pending_board: return {"accepted":false,"reason":"airlock_handoff_pending"}
     if actor is RigidBody2D:
         if actor_position_m().distance_to(interior_layout.hatch_m) > 1.2:
             _message = "Move to the amber shuttle access on the right."
@@ -338,7 +339,7 @@ func request_domain(destination: String,capture: bool = false) -> Dictionary:
 
 func board_ship(from_secured_airlock: bool = false) -> Dictionary:
     if not actor is RigidBody3D: return {"accepted":false,"reason":"actor_not_in_exterior"}
-    var access: bool = from_secured_airlock and ship.docked and ship.global_position.length() < 2.0 and ship.generation == _pending_board_generation
+    var access: bool = from_secured_airlock and _pending_board and ship.docked and ship.global_position.length() < 2.0 and ship.generation == _pending_board_generation
     if from_secured_airlock and not access: return {"accepted":false,"reason":"airlock_seat_generation_or_berth_changed"}
     var boarding: Vector3 = ship.hull_point_to_world(ship.model.definition.boarding_point_m)
     if not access and actor.global_position.distance_to(boarding) > 3.2: return {"accepted":false,"reason":"vessel_out_of_reach"}
@@ -436,14 +437,18 @@ func toggle_grab() -> Dictionary:
     _message = "Carry the core toward your vessel." if accepted else "Move within arm's reach."
     return result
 
+func interior_gravity_m_s2() -> Vector3:
+    var vectors: Array[Vector3] = [Vector3(0,-9.81,0),Vector3(0,-1.62,0),Vector3.ZERO,Vector3(-3,0,0)]
+    return vectors[_gravity_index]
+
 func cycle_gravity() -> void:
     if not actor is RigidBody2D:
         _message = "Interior gravity controls apply inside the station."
         return
     _gravity_index = (_gravity_index+1)%4
-    var vectors: Array[Vector3] = [Vector3(0,-9.81,0),Vector3(0,-1.62,0),Vector3.ZERO,Vector3(-3,0,0)]
-    actor.set_gravity(vectors[_gravity_index])
-    interior_layout.cargo.constant_force = Vector2(vectors[_gravity_index].x,-vectors[_gravity_index].y) * interior_layout.cargo.mass * 64.0
+    var gravity: Vector3 = interior_gravity_m_s2()
+    actor.set_gravity(gravity)
+    interior_layout.cargo.constant_force = Vector2(gravity.x,-gravity.y) * interior_layout.cargo.mass * 64.0
     _message = ["Standard gravity","Low gravity","Zero gravity","Sideways gravity"][_gravity_index]
 
 func _witness_progress() -> void:
@@ -616,7 +621,7 @@ func _build_hud() -> void:
     _help.position=Vector2(320,20)
     _help.visible=false
     control.add_child(_help)
-    _help.add_child(_label("CONTROLS\n\nWASD / movement and translation\nSpace / Ctrl / jump, up and down\nArrows / hold RMB / look\nQ / Z / roll     Shift / brake\nF / assistance     E / interact\nC / dock or release     N / approach\nB / boots     T / tether or tow\nR / retract     G / grip cargo\nV / gravity     F5 / restart\n\nCONTROLLER\nLeft/right sticks / move and look\nA / LB / vertical     X / interact\nB / dock     Y / boots     RB / brake\nD-pad / equipment\n\nRelease equipment before boarding.\nAirlock return requires plane alignment.\nHigh-speed CCD remains unqualified.",15))
+    _help.add_child(_label("CONTROLS\n\nWASD / movement and translation\nSpace / Ctrl / jump, up and down\nArrows / hold RMB / look\nQ / Z / roll     Shift / brake\nF / assistance     E / interact\nC / dock or release     N / approach\nB / boots     T / tether or tow\nR / retract     G / grip cargo\nV / gravity     F5 / restart\n\nCONTROLLER\nLeft/right sticks / move and look\nA / LB / vertical     X / interact\nB / dock     Y / boots     RB / brake\nLT / RT / roll     D-pad / equipment\n\nRelease equipment before boarding.\nAirlock return requires plane alignment.\nHigh-speed CCD remains unqualified.",15))
 
 func _refresh_hud() -> void:
     if not is_instance_valid(actor) or not is_instance_valid(ship): return

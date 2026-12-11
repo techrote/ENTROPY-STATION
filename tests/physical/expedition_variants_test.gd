@@ -33,12 +33,18 @@ func _run() -> void:
         check(not is_instance_valid(retired),prefix+"previous_body_retired")
         check(lab.coordinator.active_authorities(lab.SHIP_ID)==1,prefix+"one_vehicle_authority")
         check(lab.ship.docked,prefix+"replacement_secured")
+        for gravity_step in range(index % 4): lab.cycle_gravity()
+        var restored_actor=lab._actor_factory_2d(lab.actor.snapshot())
+        check(restored_actor.import_physical_state(lab.actor.export_physical_state()) and restored_actor.gravity_m_s2.is_equal_approx(lab.interior_gravity_m_s2()),prefix+"destination_factory_preserves_selected_interior_field")
+        restored_actor.free()
         var empty_mass: float=lab.ship.mass
         lab.actor.position=Vector2(19.2,-1.1)*64.0
         lab.actor.linear_velocity=Vector2.ZERO
         lab.actor.angular_velocity=0.0
         await ticks(2)
         check(bool(lab.interact().get("accepted",false)),prefix+"airlock_transaction_queued")
+        var duplicate: Dictionary=lab.interact()
+        check(not bool(duplicate.get("accepted",false)) and str(duplicate.get("reason",""))=="airlock_handoff_pending",prefix+"duplicate_interaction_preserves_pending_handoff")
         check(not lab.select_vessel((index+1)%5),prefix+"selection_blocked_during_handoff")
         await ticks(8)
         if not check(lab.actor is RigidBody3D and lab.ship.occupant_id==lab.PLAYER,prefix+"secured_airlock_boards_actual_vessel"):
@@ -67,6 +73,7 @@ func _run() -> void:
         if check(bool(departure.get("accepted",false)),prefix+"clear_hatch_disembarks"):
             check(absf(lab.ship.mass-empty_mass)<0.01,prefix+"crew_mass_removed_once")
             check(not lab.actor.freeze and lab.actor.visible and lab.actor.collision_layer!=0,prefix+"departed_actor_reactivated")
+            check(not bool(lab.board_ship(true).get("accepted",false)),prefix+"secured_airlock_access_cannot_be_reused")
             check(bool(lab.board_ship().get("accepted",false)),prefix+"ordinary_exterior_hatch_reboards")
             lab.actor.global_position=Vector3(100,100,100)
             lab.actor.linear_velocity=Vector3(7,8,9)

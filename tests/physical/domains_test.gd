@@ -1,0 +1,432 @@
+extends SceneTree
+## Transaction, conservation, rotating-frame and real-body lifecycle qualification.
+
+const COORDINATOR = preload("res://core/physics_domains/domain_coordinator.gd")
+const FRAME = preload("res://core/physics_domains/reference_frame.gd")
+const U = preload("res://core/physics_domains/physical_units.gd")
+const BACKEND = preload("res://core/physics_domains/backend_identity.gd")
+
+class Refusing3D:
+	extends RigidBody3D
+	var refuse_activation: bool = true
+	func set_physics_authority(enabled: bool) -> bool:
+		return not (enabled and refuse_activation)
+
+class ReadyChannels3D:
+	extends RigidBody3D
+	func _ready() -> void:
+		collision_layer = 32
+		collision_mask = 32
+
+class FreezeRefusing2D:
+	extends RigidBody2D
+	var refuse_freeze: bool = false
+	func set_physics_authority(enabled: bool) -> bool:
+		return enabled or not refuse_freeze
+
+var checks: int = 0
+var failures: int = 0
+var rows: Array[Dictionary] = []
+var metrics: Dictionary = {}
+var coordinator: Node
+var host2: Node2D
+var host3: Node3D
+var factory_mode: String = "normal"
+var serial: int = 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func check(ok: bool, label: String, measured: Variant = null, expected: Variant = null) -> void:
+	checks += 1
+	rows.append({"case": label, "pass": ok, "measured": measured, "expected": expected})
+	if not ok:
+		failures += 1
+		push_error("ES domain: " + label + " measured=" + str(measured))
+
+func record(domain: String = "2d") -> Dictionary:
+	return {
+		"schema_version": 1, "entity_id": "test:astronaut", "sector_id": "interior" if domain == "2d" else "exterior",
+		"kind": "astronaut", "physics_domain": domain, "generation": 0,
+		"pose_m": {"position_xyz": [1.0, 2.0, 0.0], "quaternion_xyzw": U.array4(Quaternion(Vector3(0, 0, 1), 0.25))},
+		"linear_velocity_m_s": [2.0, -0.5, 0.0], "angular_velocity_rad_s": [0.0, 0.0, 0.3], "mass_kg": 4.0,
+		"state": {"equipment_ids": ["suit:17", "tether:21"], "inventory_ids": ["sample:9"], "damage_id": "damage:3"},
+	}
+
+func make2(value: Dictionary) -> Node:
+	if factory_mode == "null":
+		return null
+	if factory_mode == "wrong_type":
+		return Node2D.new()
+	var body: RigidBody2D = FreezeRefusing2D.new() if factory_mode == "refuse_freeze" else RigidBody2D.new()
+	body.mass = value["mass_kg"]
+	body.inertia = 2.0 * 64.0 * 64.0
+	body.gravity_scale = 0.0
+	body.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.linear_damp = 0.0
+	body.angular_damp = 0.0
+	body.can_sleep = false
+	body.collision_layer = 0
+	body.collision_mask = 0
+	var node := CollisionShape2D.new()
+	var shape := CircleShape2D.new()
+	shape.radius = 0.4 * 64.0
+	node.shape = shape
+	body.add_child(node)
+	return body
+
+func make3(value: Dictionary) -> Node:
+	if factory_mode == "null":
+		return null
+	if factory_mode == "wrong_type":
+		return Node3D.new()
+	var body: RigidBody3D = Refusing3D.new() if factory_mode == "refuse_activation" else (ReadyChannels3D.new() if factory_mode == "ready_channels" else RigidBody3D.new())
+	body.mass = value["mass_kg"]
+	body.inertia = Vector3(1.5, 1.5, 2.0)
+	body.gravity_scale = 0.0
+	body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	body.linear_damp = 0.0
+	body.angular_damp = 0.0
+	body.can_sleep = false
+	body.collision_layer = 0
+	body.collision_mask = 0
+	var node := CollisionShape3D.new()
+	var shape := SphereShape3D.new()
+	shape.radius = 0.4
+	node.shape = shape
+	body.add_child(node)
+	return body
+
+func request(destination: String, generation: int) -> Dictionary:
+	serial += 1
+	return {
+		"request_id": "transfer:" + str(serial), "entity_id": "test:astronaut", "expected_generation": generation,
+		"source_domain": "3d" if destination == "2d" else "2d", "destination_domain": destination,
+		"target_sector_id": "interior" if destination == "2d" else "exterior",
+		"requested_tick": Engine.get_physics_frames() + 1, "capture_policy": "reject",
+	}
+
+func advance() -> Array:
+	await physics_frame
+	return coordinator.advance_fixed_tick(Engine.get_physics_frames())
+
+func active_nodes() -> int:
+	var count: int = 0
+	for host in [host2, host3]:
+		for child in host.get_children():
+			if child.get_meta("physical_authority", false):
+				count += 1
+	return count
+
+func _run() -> void:
+	var identity: Dictionary = BACKEND.inspect()
+	check(identity["rapier_pair_active"], "actual_both_rapier_backends")
+	# Pure coordinate algebra has independent analytic answers.
+	var frame_source: Dictionary = FRAME.make(Transform3D.IDENTITY, Vector3(3, 0, 0), Vector3(0, 0, 2))
+	var analytic: Dictionary = record()
+	analytic["pose_m"]["position_xyz"] = [2.0, 0.0, 0.0]
+	analytic["linear_velocity_m_s"] = [1.0, 0.0, 0.0]
+	analytic["angular_velocity_rad_s"] = [0.0, 0.0, 0.4]
+	var world: Dictionary = FRAME.world_state(analytic, frame_source)
+	check(Vector3(world["velocity_m_s"]).distance_to(Vector3(4, 4, 0)) < 0.00001,
+		"rotating_frame_includes_omega_cross_r", U.array3(world["velocity_m_s"]), [4, 4, 0])
+	check(Vector3(world["angular_velocity_rad_s"]).distance_to(Vector3(0, 0, 2.4)) < 0.00001,
+		"rotating_frame_angular_velocity_addition")
+	var a: Dictionary = FRAME.make(Transform3D(Basis(Vector3(0, 0, 1), 0.4), Vector3(100, 5, 0)),
+		Vector3(3, 1, 0), Vector3(0, 0, 0.5))
+	var b: Dictionary = FRAME.make(Transform3D(Basis(Vector3(1, 0, 0), -0.3), Vector3(-10, 3, 1)),
+		Vector3(-2, 0, 1), Vector3(0, 0.1, 0))
+	var original: Dictionary = record()
+	var roundtrip: Dictionary = FRAME.convert(FRAME.convert(original, a, b, "exterior"), b, a, "interior")
+	check(U.vector3(roundtrip["pose_m"]["position_xyz"]).distance_to(U.vector3(original["pose_m"]["position_xyz"])) < 0.00003,
+		"frame_roundtrip_position")
+	check(absf(absf(U.quaternion(roundtrip["pose_m"]["quaternion_xyzw"]).dot(U.quaternion(original["pose_m"]["quaternion_xyzw"]))) - 1.0) < 0.00001,
+		"frame_roundtrip_orientation")
+	check(U.vector3(roundtrip["linear_velocity_m_s"]).distance_to(U.vector3(original["linear_velocity_m_s"])) < 0.00003,
+		"frame_roundtrip_linear_velocity")
+	check(U.vector3(roundtrip["angular_velocity_rad_s"]).distance_to(U.vector3(original["angular_velocity_rad_s"])) < 0.00001,
+		"frame_roundtrip_angular_velocity")
+	check(U.to_canvas(Vector3(1, 1, 0)) == Vector2(64, -64), "explicit_canvas_scale_and_handedness")
+	check(U.from_canvas(Vector2(128, -192)).is_equal_approx(Vector3(2, 3, 0)), "canvas_to_canonical_metres")
+	var invalid: Dictionary = record()
+	invalid["mass_kg"] = NAN
+	check(U.record_error(invalid) == "invalid_mass", "nonfinite_mass_rejected")
+	invalid = record()
+	invalid["state"]["handle"] = root
+	check(U.record_error(invalid) == "state_contains_nonfinite_or_runtime_handle", "engine_handles_not_persisted")
+	if not identity["rapier_pair_active"]:
+		finish(identity)
+		return
+	coordinator = COORDINATOR.new()
+	root.add_child(coordinator)
+	host2 = Node2D.new()
+	host3 = Node3D.new()
+	root.add_child(host2)
+	root.add_child(host3)
+	check(coordinator.register_frame("interior", Transform3D.IDENTITY)["accepted"], "register_planar_frame")
+	check(coordinator.register_frame("exterior", Transform3D.IDENTITY)["accepted"], "register_volumetric_frame")
+	check(not coordinator.register_frame("bad_scale", Transform3D(Basis.from_scale(Vector3(2, 2, 2)), Vector3.ZERO))["accepted"],
+		"scaled_frame_rejected")
+	check(not coordinator.register_frame("reflection", Transform3D(Basis.from_scale(Vector3(-1, 1, 1)), Vector3.ZERO))["accepted"],
+		"reflected_frame_rejected")
+	check(coordinator.register_domain("2d", host2, Callable(self, "make2"))["accepted"], "register_2d_factory")
+	check(coordinator.register_domain("3d", host3, Callable(self, "make3"))["accepted"], "register_3d_factory")
+	var source: Node = make2(record())
+	host2.add_child(source)
+	var persisted: Dictionary = JSON.parse_string(JSON.stringify(record()))
+	check(coordinator.register_entity(persisted, source)["accepted"], "register_real_body_through_json_roundtrip")
+	check(coordinator.snapshot("test:astronaut")["generation"] is int, "persisted_generation_normalized_to_runtime_integer")
+	check(not coordinator.register_entity(record(), source)["accepted"], "duplicate_entity_rejected")
+	var first: Dictionary = request("3d", 0)
+	first["requested_tick"] = Engine.get_physics_frames() + 3
+	check(coordinator.request_transfer(first)["status"] == "queued", "transfer_is_staged_not_immediate")
+	var early: Array = await advance()
+	check(early.is_empty() and active_nodes() == 1 and coordinator.current_body("test:astronaut") == source,
+		"future_request_preserves_source_authority")
+	await advance()
+	var committed: Array = await advance()
+	check(committed.size() == 1 and committed[0]["status"] == "committed", "2d_to_3d_real_ownership_commit", committed)
+	if committed.is_empty() or committed[0]["status"] != "committed":
+		finish(identity)
+		return
+	var receipt: Dictionary = committed[0]
+	check(coordinator.current_body("test:astronaut") is RigidBody3D, "destination_is_actual_rigidbody3d")
+	check(coordinator.active_authorities("test:astronaut") == 1 and active_nodes() == 1, "exactly_one_active_body_after_commit")
+	check(not source.is_inside_tree(), "source_retired_before_next_solve")
+	var state: Dictionary = coordinator.snapshot("test:astronaut")
+	check(state["entity_id"] == "test:astronaut" and state["generation"] == 1, "identity_preserved_generation_incremented")
+	check(state["state"]["equipment_ids"] == ["suit:17", "tether:21"] and state["state"]["inventory_ids"] == ["sample:9"]
+		and state["state"]["damage_id"] == "damage:3", "equipment_inventory_damage_references_preserved")
+	check(U.vector3(receipt["source_state"]["linear_velocity_m_s"]).distance_to(U.vector3(receipt["destination_state"]["linear_velocity_m_s"])) < 0.00001,
+		"linear_momentum_preserved_without_capture")
+	check(absf(receipt["source_state"]["angular_velocity_rad_s"][2] - receipt["destination_state"]["angular_velocity_rad_s"][2]) < 0.00001,
+		"planar_spin_preserved")
+	check(absf(float(receipt["destination_state"]["state"]["physical_inertia"]["planar_z_kg_m2"]) - 2.0) < 0.00001,
+		"planar_mass_inertia_carried_to_3d")
+	state["state"]["equipment_ids"].append("invalid:mutation")
+	check(coordinator.snapshot("test:astronaut")["state"]["equipment_ids"].size() == 2, "snapshot_is_independent_copy")
+	check(coordinator.request_transfer(first)["reason"] == "duplicate_request", "duplicate_transfer_rejected")
+	check(coordinator.request_transfer(request("2d", 0))["reason"] == "stale_generation", "stale_generation_transfer_rejected")
+	var command: Dictionary = {"entity_id": "test:astronaut", "generation": 0, "sequence": 0, "tick": Engine.get_physics_frames()}
+	check(not coordinator.accept_command(command)["accepted"], "stale_mutation_rejected")
+	command["generation"] = 1
+	check(coordinator.accept_command(command)["accepted"], "current_generation_fixed_tick_command")
+	check(not coordinator.accept_command(command)["accepted"], "duplicate_command_sequence_rejected")
+	var pending: Dictionary = request("2d", 1)
+	coordinator.request_transfer(pending)
+	check(coordinator.cancel_transfer(pending["request_id"])["status"] == "cancelled", "queued_transfer_cancelled")
+	check((await advance()).is_empty() and active_nodes() == 1, "cancel_retains_single_source_body")
+	# Construction failure preserves the exact source owner and its generation.
+	var before_rollback: Node = coordinator.current_body("test:astronaut")
+	factory_mode = "null"
+	coordinator.request_transfer(request("2d", 1))
+	var rolled: Array = await advance()
+	check(rolled.size() == 1 and rolled[0]["status"] == "rolled_back", "construction_failure_rolls_back")
+	check(coordinator.current_body("test:astronaut") == before_rollback and coordinator.snapshot("test:astronaut")["generation"] == 1,
+		"rollback_preserves_owner_generation")
+	factory_mode = "normal"
+	# Off-plane velocity must be captured explicitly; default transfer refuses it.
+	var volumetric := coordinator.current_body("test:astronaut") as RigidBody3D
+	volumetric.linear_velocity.z = 1.25
+	coordinator.request_transfer(request("2d", 1))
+	var refused: Array = await advance()
+	check(refused.size() == 1 and refused[0]["reason"] == "out_of_plane_state_requires_capture",
+		"uncaptured_out_of_plane_momentum_rejected")
+	check(active_nodes() == 1 and coordinator.current_body("test:astronaut") == volumetric, "rejected_capture_keeps_source_active")
+	coordinator.register_capture_anchor("airlock", "interior", Vector3(3, 2, 0), 5.0, 100.0, 100.0, 500.0)
+	var capture_request: Dictionary = request("2d", 1)
+	capture_request["capture_policy"] = "bounded_docking_capture"
+	capture_request["capture_anchor_id"] = "airlock"
+	coordinator.request_transfer(capture_request)
+	await physics_frame
+	# Witness an impact exactly at the boundary, before this tick is solved.
+	volumetric.position = Vector3(3, 2, 0.1)
+	volumetric.quaternion = Quaternion(Vector3(0, 0, 1), 0.25)
+	volumetric.linear_velocity = Vector3(2, -0.5, 1.25)
+	volumetric.angular_velocity = Vector3(0.2, 0.3, 0.4)
+	var captured: Array = coordinator.advance_fixed_tick(Engine.get_physics_frames())
+	check(captured.size() == 1 and captured[0]["status"] == "committed", "bounded_capture_commits_with_real_body", captured)
+	if captured.is_empty() or captured[0]["status"] != "committed":
+		finish(identity)
+		return
+	var detail: Dictionary = captured[0]["capture"]
+	var impulse: Vector3 = U.vector3(detail["impulse_world_ns"])
+	check(impulse.distance_to(Vector3(0, 0, -5.0)) < 0.00002, "capture_impulse_matches_removed_momentum", detail["impulse_world_ns"])
+	var angular_impulse: Vector3 = U.vector3(detail["angular_impulse_world_nms"])
+	check(angular_impulse.distance_to(Vector3(-0.3, -0.45, 0)) < 0.00002, "capture_torque_matches_removed_angular_momentum",
+		detail["angular_impulse_world_nms"])
+	var ledger: Dictionary = coordinator.capture_anchor_ledger("airlock")
+	check(U.vector3(ledger["impulse_received_ns"]).is_equal_approx(-impulse), "station_receives_equal_opposite_impulse")
+	# About anchor (3,2,0), the guide moves the 4 kg body's origin by -0.1 m
+	# along Z while it carries (8,-2,5) kg m/s. Its orbital loss is
+	# (0.2,0.8,0), in addition to spin loss (0.3,0.45,0).
+	check(U.vector3(ledger["angular_impulse_about_anchor_received_nms"]).distance_to(Vector3(0.5, 1.25, 0.0)) < 0.00003,
+		"capture_guide_displacement_accounts_for_orbital_angular_momentum",
+		ledger["angular_impulse_about_anchor_received_nms"], [0.5, 1.25, 0.0])
+	coordinator.register_capture_anchor("limited_airlock", "interior", Vector3(3, 2, 0), 5.0, 100.0, 1.0, 500.0)
+	var budget_request: Dictionary = capture_request.duplicate(true)
+	budget_request["capture_anchor_id"] = "limited_airlock"
+	var budget_result: Dictionary = coordinator._planar_capture(captured[0]["source_state"], budget_request, FRAME.make(Transform3D.IDENTITY))
+	check(budget_result.get("reason") == "capture_impulse_budget_exceeded",
+		"capture_budget_includes_guide_orbital_angular_momentum", budget_result)
+	check(coordinator.capture_anchor_ledger("limited_airlock")["captures"] == 0, "rejected_capture_does_not_charge_anchor")
+	check(float(ledger["heat_received_j"]) > 3.125 and float(ledger["heat_received_j"]) < 3.3,
+		"capture_energy_is_recorded_as_heat", ledger["heat_received_j"])
+	check(coordinator.current_body("test:astronaut") is RigidBody2D and active_nodes() == 1,
+		"captured_body_has_single_planar_authority")
+	var planar_before_failure: Node = coordinator.current_body("test:astronaut")
+	factory_mode = "refuse_activation"
+	coordinator.request_transfer(request("3d", 2))
+	var refused_activation: Array = await advance()
+	check(refused_activation.size() == 1 and refused_activation[0]["reason"] == "destination_activation_failed",
+		"activation_failure_reports_rollback")
+	check(coordinator.current_body("test:astronaut") == planar_before_failure and active_nodes() == 1
+		and coordinator.snapshot("test:astronaut")["generation"] == 2, "activation_rollback_restores_source")
+	factory_mode = "normal"
+	var generation: int = 2
+	for cycle in range(24):
+		for destination in ["3d", "2d"]:
+			coordinator.request_transfer(request(destination, generation))
+			var next: Array = await advance()
+			var ok: bool = next.size() == 1 and next[0]["status"] == "committed"
+			check(ok, "repeat_transfer_" + str(cycle) + "_" + destination)
+			if not ok:
+				finish(identity)
+				return
+			generation += 1
+			check(active_nodes() == 1 and coordinator.snapshot("test:astronaut")["generation"] == generation,
+				"repeat_single_authority_" + str(generation))
+	await process_frame
+	check(host2.get_child_count() == 1 and host3.get_child_count() == 0, "retired_body_nodes_do_not_accumulate")
+	generation = await adversarial(generation)
+	metrics["successful_transfers"] = generation
+	metrics["receipts"] = coordinator.receipts().size()
+	metrics["capture_ledger"] = ledger
+	metrics["final_state"] = coordinator.snapshot("test:astronaut")
+	metrics["evidence_kind"] = "actual_rapier_bodies_headless_functional"
+	finish(identity)
+
+func adversarial(generation: int) -> int:
+	# Recovered hardening checks need a fresh run; they do not inherit the lost
+	# checkpoint's 181-check observation.
+	var invalid: Dictionary = record()
+	invalid["generation"] = 1.5
+	check(U.record_error(invalid) == "invalid_generation", "fractional_persisted_generation_rejected")
+	invalid = record()
+	invalid["generation"] = INF
+	check(U.record_error(invalid) == "invalid_generation", "nonfinite_persisted_generation_rejected")
+	invalid = record()
+	invalid["state"]["adapter"] = [1, 2]
+	check(U.record_error(invalid) == "invalid_adapter_state", "malformed_adapter_payload_rejected")
+	invalid = record()
+	invalid["state"]["constraint_ids"] = 5
+	check(U.record_error(invalid) == "invalid_constraint_ids", "malformed_constraint_list_rejected")
+	invalid = record()
+	invalid["state"]["physical_inertia"] = {"diagonal_kg_m2": [1, -2, 3]}
+	check(U.record_error(invalid) == "invalid_physical_inertia", "negative_inertia_rejected")
+	invalid = record()
+	invalid["unexpected_handle"] = root
+	check(U.record_error(invalid) == "unknown_entity_field", "unknown_top_level_runtime_handle_rejected")
+	invalid = record()
+	invalid["pose_m"]["unexpected"] = 1
+	check(U.record_error(invalid) == "unknown_pose_field", "unknown_pose_field_rejected")
+	var rotating: Dictionary = FRAME.make(Transform3D.IDENTITY, Vector3.ZERO, Vector3(0, 0, 2))
+	var acceleration: Vector3 = FRAME.inertial_acceleration(Vector3(2, 0, 0), Vector3(1, 0, 0), rotating, Vector3(1, 0, 0))
+	check(acceleration.distance_to(Vector3(7, -4, 0)) < 0.00001, "explicit_centrifugal_coriolis_origin_acceleration", U.array3(acceleration))
+	check(not coordinator.register_capture_anchor("airlock", "interior", Vector3.ZERO)["accepted"], "capture_anchor_ledger_cannot_reset")
+	check(coordinator.capture_anchor_ledger("airlock")["captures"] == 1, "capture_ledger_preserved_after_duplicate")
+	var bad_frame: Dictionary = FRAME.make(Transform3D.IDENTITY)
+	bad_frame["linear_velocity"] = "invalid"
+	check(FRAME.error(bad_frame) == "invalid_frame_velocity", "frame_velocity_type_rejected")
+	var bad_request: Dictionary = request("3d", generation)
+	bad_request["unsafe_runtime_handle"] = root
+	check(not coordinator.request_transfer(bad_request)["accepted"], "nonjson_request_rejected")
+
+	factory_mode = "ready_channels"
+	coordinator.request_transfer(request("3d", generation))
+	var result: Array = await advance()
+	var committed: bool = result.size() == 1 and result[0]["status"] == "committed"
+	check(committed, "ready_configured_destination_commits", result)
+	if not committed:
+		factory_mode = "normal"
+		return generation
+	generation += 1
+	var ready_body := coordinator.current_body("test:astronaut") as RigidBody3D
+	check(ready_body.collision_layer == 32 and ready_body.collision_mask == 32, "ready_collision_channels_preserved")
+	await physics_frame
+	await process_frame
+	var ray := PhysicsRayQueryParameters3D.create(ready_body.global_position - Vector3(1, 0, 0), ready_body.global_position + Vector3(1, 0, 0), 32)
+	var hit: Dictionary = ready_body.get_world_3d().direct_space_state.intersect_ray(ray)
+	check(hit.get("collider") == ready_body, "ready_channel_actual_server_query")
+	host3.rotation.z = 0.2
+	check(coordinator.request_transfer(request("2d", generation)).get("reason") == "source_host_axes_changed", "changed_source_axes_rejected")
+	host3.rotation = Vector3.ZERO
+	host2.scale = Vector2(2, 2)
+	coordinator.request_transfer(request("2d", generation))
+	result = await advance()
+	check(result.size() == 1 and result[0]["reason"] == "destination_host_axes_changed", "changed_destination_axes_rejected")
+	host2.scale = Vector2.ONE
+	factory_mode = "normal"
+	coordinator.request_transfer(request("2d", generation))
+	result = await advance()
+	committed = result.size() == 1 and result[0]["status"] == "committed"
+	check(committed, "canonical_hosts_restore_transfer", result)
+	if not committed:
+		return generation
+	generation += 1
+
+	var extra_record: Dictionary = record()
+	extra_record["entity_id"] = "test:retire"
+	extra_record["generation"] = 7
+	var body: Node = make2(extra_record)
+	host2.add_child(body)
+	check(coordinator.register_entity(extra_record, body)["accepted"], "retirement_fixture_registered")
+	var pending: Dictionary = request("3d", 7)
+	pending["entity_id"] = "test:retire"
+	pending["requested_tick"] += 10
+	coordinator.request_transfer(pending)
+	var retired: Dictionary = coordinator.retire_entity("test:retire", 7)
+	check(retired["accepted"] and retired["record"]["physics_domain"] == "none" and retired["generation"] == 8, "retirement_preserves_identity_and_advances_generation")
+	check(coordinator.current_body("test:retire") == null and not body.is_inside_tree(), "retirement_removes_physical_authority")
+	var old_body: Node = make2(extra_record)
+	host2.add_child(old_body)
+	check(coordinator.register_entity(extra_record, old_body).get("reason") == "retired_generation", "retirement_tombstone_fences_old_generation")
+	old_body.queue_free()
+	extra_record["generation"] = 8
+	var next_body: Node = make2(extra_record)
+	host2.add_child(next_body)
+	check(coordinator.register_entity(extra_record, next_body)["accepted"], "new_generation_may_register_after_retirement")
+	coordinator.retire_entity("test:retire", 8)
+
+	extra_record = record()
+	extra_record["entity_id"] = "test:freeze"
+	factory_mode = "refuse_freeze"
+	var refusing := make2(extra_record) as FreezeRefusing2D
+	host2.add_child(refusing)
+	check(coordinator.register_entity(extra_record, refusing)["accepted"], "freeze_refusal_fixture_registered")
+	refusing.refuse_freeze = true
+	factory_mode = "normal"
+	var freeze_request: Dictionary = request("3d", 0)
+	freeze_request["entity_id"] = "test:freeze"
+	coordinator.request_transfer(freeze_request)
+	result = await advance()
+	check(result.size() == 1 and result[0]["reason"] == "source_freeze_failed", "source_freeze_refusal_reported")
+	check(coordinator.current_body("test:freeze") == refusing and not refusing.freeze and coordinator.active_authorities("test:freeze") == 1, "source_freeze_refusal_restores_authority")
+	check(coordinator.snapshot("test:freeze")["generation"] == 0, "source_freeze_refusal_preserves_generation")
+	refusing.refuse_freeze = false
+	coordinator.retire_entity("test:freeze", 0)
+	return generation
+
+func finish(identity: Dictionary) -> void:
+	var result: Dictionary = {"suite": "domains", "checks": checks, "failures": failures,
+		"backend_2d": identity["backend_2d"], "backend_3d": identity["backend_3d"],
+		"metrics": metrics, "cases": rows}
+	var directory: String = ProjectSettings.globalize_path("res://artifacts/physical")
+	if DirAccess.make_dir_recursive_absolute(directory) == OK:
+		var file := FileAccess.open(directory.path_join("domains-result.json"), FileAccess.WRITE)
+		if file != null:
+			file.store_string(JSON.stringify(result, "\t") + "\n")
+	print("ES_PHYSICAL_RESULT " + JSON.stringify(result))
+	quit(0 if failures == 0 else 1)

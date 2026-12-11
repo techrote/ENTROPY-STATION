@@ -26,6 +26,7 @@ func plan(view: Dictionary, command: Dictionary, profile: Dictionary, delta: flo
 	var basis: Basis = view.get("basis", Basis.IDENTITY)
 	var angular: Vector3 = view.get("angular_velocity_rad_s", Vector3.ZERO)
 	var support_velocity: Vector3 = view.get("support_velocity_m_s", Vector3.ZERO)
+	var support_angular: Vector3 = view.get("support_angular_velocity_rad_s", Vector3.ZERO)
 	var supported: bool = bool(view.get("supported", false))
 	var magnetic: bool = bool(view.get("magnetic", false))
 	var climbing: bool = bool(view.get("climbing", false))
@@ -46,7 +47,10 @@ func plan(view: Dictionary, command: Dictionary, profile: Dictionary, delta: flo
 	out.acceleration_m_s2 = gravity
 	if climbing:
 		mode = "climb"
-		var target: Vector3 = up * move.y * float(profile.climb_speed_m_s) + right * move.x * float(profile.climb_speed_m_s) * 0.45
+		var climb_axis: float = move.y
+		if not bool(view.get("planar", false)) and absf(climb_axis) < 0.1:
+			climb_axis = -move.z
+		var target: Vector3 = up * climb_axis * float(profile.climb_speed_m_s) + right * move.x * float(profile.climb_speed_m_s) * 0.45
 		var accel: Vector3 = ((target - (velocity - support_velocity)) / 0.18).limit_length(float(profile.climb_accel_m_s2))
 		out.support_accel_m_s2 = accel - gravity
 		out.acceleration_m_s2 += out.support_accel_m_s2
@@ -56,7 +60,8 @@ func plan(view: Dictionary, command: Dictionary, profile: Dictionary, delta: flo
 		var relative: Vector3 = velocity - support_velocity
 		var tangent: Vector3 = relative - up * relative.dot(up)
 		var target: Vector3 = (right * move.x - forward * move.z).limit_length(1.0) * top_speed
-		var walking: Vector3 = ((target - tangent) / 0.15).limit_length(float(profile.walk_accel_m_s2))
+		var hold: Vector3 = view.get("magnetic_hold_error_m", Vector3.ZERO) if magnetic else Vector3.ZERO
+		var walking: Vector3 = ((target - tangent) / 0.15 + hold * float(profile.magnet_hold_stiffness_s2)).limit_length(float(profile.walk_accel_m_s2))
 		out.support_accel_m_s2 = walking
 		out.acceleration_m_s2 += walking
 		if magnetic:
@@ -94,10 +99,12 @@ func plan(view: Dictionary, command: Dictionary, profile: Dictionary, delta: flo
 		var angle: float = atan2(axis.length(), clampf(basis.y.dot(up), -1.0, 1.0))
 		if axis.length_squared() < 0.00001 and basis.y.dot(up) < 0.0:
 			axis = Vector3.BACK if bool(view.get("planar", false)) else right
-		var desired: Vector3 = axis.normalized() * angle * float(profile.upright_stiffness) - angular * float(profile.upright_damping)
+		var relative_angular: Vector3 = angular - support_angular if (supported or magnetic or climbing) else angular
+		var desired: Vector3 = axis.normalized() * angle * float(profile.upright_stiffness) - relative_angular * float(profile.upright_damping)
 		if not bool(view.get("planar", false)):
 			desired += up * rotate.y * float(profile.rotation_speed_rad_s) * float(profile.upright_damping)
-		out.angular_accel_rad_s2 = desired.limit_length(float(profile.upright_accel_rad_s2)) if (supported or magnetic or climbing or can_thrust) else Vector3.ZERO
+		var attitude_limit: float = float(profile.upright_accel_rad_s2) if (supported or magnetic or climbing) else float(profile.rotation_accel_rad_s2)
+		out.angular_accel_rad_s2 = desired.limit_length(attitude_limit) if (supported or magnetic or climbing or can_thrust) else Vector3.ZERO
 	else:
 		var control: Vector3 = basis * rotate * float(profile.rotation_accel_rad_s2)
 		if bool(view.get("rotation_assist", true)) or bool(command.get("brake", false)):

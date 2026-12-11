@@ -45,6 +45,8 @@ static func install() -> void:
     _axis("es_yaw_right", JOY_AXIS_RIGHT_X, 1.0)
     _axis("es_pitch_up", JOY_AXIS_RIGHT_Y, -1.0)
     _axis("es_pitch_down", JOY_AXIS_RIGHT_Y, 1.0)
+    _axis("es_roll_left", JOY_AXIS_TRIGGER_LEFT, 1.0)
+    _axis("es_roll_right", JOY_AXIS_TRIGGER_RIGHT, 1.0)
 
 static func _axis(action: String, axis: int, value: float) -> void:
     var event := InputEventJoypadMotion.new()

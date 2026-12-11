@@ -162,7 +162,7 @@ static func calculate_mass_properties(modules: Array) -> Dictionary:
     for module in modules:
         total += float(module.mass_kg)
         center += (module.position_m as Vector3) * float(module.mass_kg)
-    if total <= 0.0:
+    if total <= 0.0 or not is_finite(total) or not center.is_finite():
         return {}
     center /= total
     var xx: float = 0.0
@@ -175,13 +175,20 @@ static func calculate_mass_properties(modules: Array) -> Dictionary:
         var m: float = module.mass_kg
         var s: Vector3 = module.size_m
         var r: Vector3 = module.position_m - center
-        xx += m * ((s.y * s.y + s.z * s.z) / 12.0 + r.y * r.y + r.z * r.z)
-        yy += m * ((s.x * s.x + s.z * s.z) / 12.0 + r.x * r.x + r.z * r.z)
-        zz += m * ((s.x * s.x + s.y * s.y) / 12.0 + r.x * r.x + r.y * r.y)
-        xy -= m * r.x * r.y
-        xz -= m * r.x * r.z
-        yz -= m * r.y * r.z
+        var own := Basis.from_scale(m * Vector3(s.y * s.y + s.z * s.z, s.x * s.x + s.z * s.z, s.x * s.x + s.y * s.y) / 12.0)
+        if module.has("inertia_tensor_kg_m2"):
+            if not DEFINITIONS.valid_inertia_tensor(module.inertia_tensor_kg_m2):
+                return {}
+            own = module.inertia_tensor_kg_m2
+        xx += own.x.x + m * (r.y * r.y + r.z * r.z)
+        yy += own.y.y + m * (r.x * r.x + r.z * r.z)
+        zz += own.z.z + m * (r.x * r.x + r.y * r.y)
+        xy += own.x.y - m * r.x * r.y
+        xz += own.x.z - m * r.x * r.z
+        yz += own.y.z - m * r.y * r.z
     var tensor := Basis(Vector3(xx, xy, xz), Vector3(xy, yy, yz), Vector3(xz, yz, zz))
+    if not DEFINITIONS.valid_inertia_tensor(tensor):
+        return {}
     var principal: Dictionary = diagonalize_symmetric(tensor)
     return {"mass_kg": total, "center_of_mass_m": center, "tensor_kg_m2": tensor,
         "principal_inertia_kg_m2": principal.diagonal, "principal_to_hull": principal.axes}

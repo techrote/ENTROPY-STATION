@@ -3,11 +3,18 @@ extends RigidBody3D
 ## public transforms and all authored modules remain in the original hull frame.
 
 const MODEL = preload("res://gameplay/spacecraft/spacecraft_model.gd")
+const CREW = preload("res://gameplay/spacecraft/crew_payload.gd")
+const STATE_CODEC = preload("res://gameplay/spacecraft/spacecraft_state_codec.gd")
+signal mass_frame_changed
 var model = MODEL.new()
 var entity_id: String = ""
 var sector_id: String = "physical:exterior"
 var generation: int = 0
 var occupant_id: String = ""
+var crew_payload: Dictionary = {}
+var occupancy_receipts: Array[Dictionary] = []
+var _boarding_rollback: Dictionary = {}
+var _disembark_rollback: Dictionary = {}
 var docked: bool = false
 var authoritative: bool = true
 var principal_to_hull: Basis = Basis.IDENTITY
@@ -15,6 +22,11 @@ var construction_receipts: Array[Dictionary] = []
 var _applied_transactions: Dictionary = {}
 var _pending_construction: Array[Dictionary] = []
 var _configured: bool = false
+var last_control_cost_us: int = 0
+var control_sample_count: int = 0
+var cumulative_control_impulse_n_s: Vector3 = Vector3.ZERO
+var cumulative_control_angular_impulse_nm_s: Vector3 = Vector3.ZERO
+var control_elapsed_s: float = 0.0
 
 func configure(vessel_id: String, stable_id: String, entity_generation: int = 0) -> bool:
     if stable_id.is_empty() or not model.configure(vessel_id):
@@ -54,6 +66,7 @@ func velocity_at_hull_point(point_m: Vector3) -> Vector3:
     return linear_velocity + angular_velocity.cross(offset)
 
 func _apply_mass_properties() -> void:
+    var previous_principal_axes: Basis = principal_to_hull
     var previous_hull_basis: Basis = basis * principal_to_hull.transposed()
     var props: Dictionary = model.mass_properties
     principal_to_hull = props.principal_to_hull
@@ -68,6 +81,8 @@ func _apply_mass_properties() -> void:
             child.queue_free()
     var inverse_frame: Basis = principal_to_hull.transposed()
     for module in model.definition.modules:
+        if str(module.get("kind", "")) == "crew":
+            continue
         var shape := CollisionShape3D.new()
         shape.set_meta("ship_module", true)
         var box := BoxShape3D.new()
@@ -100,8 +115,11 @@ func _apply_mass_properties() -> void:
     canopy.material_override = canopy_material
     canopy.transform = Transform3D(inverse_frame, inverse_frame * Vector3(0, dimensions.y * 0.53, -dimensions.z * 0.23))
     add_child(canopy)
+    if not previous_principal_axes.is_equal_approx(principal_to_hull):
+        mass_frame_changed.emit()
 
 func _physics_process(delta: float) -> void:
+    var started_us: int = Time.get_ticks_usec()
     if not _configured or not authoritative:
         return
     while not _pending_construction.is_empty():
@@ -113,6 +131,11 @@ func _physics_process(delta: float) -> void:
     var result: Dictionary = model.step(delta, frame.transposed() * linear_velocity, frame.transposed() * angular_velocity)
     for actuation in result.actuations:
         apply_force(frame * (actuation.force_n as Vector3), frame * (actuation.position_m as Vector3))
+    cumulative_control_impulse_n_s += frame * (result.force_n as Vector3) * delta
+    cumulative_control_angular_impulse_nm_s += frame * (result.torque_nm as Vector3) * delta
+    control_elapsed_s += delta
+    last_control_cost_us = Time.get_ticks_usec() - started_us
+    control_sample_count += 1
 
 func submit_command(input: Dictionary) -> Dictionary:
     if not authoritative:
@@ -129,26 +152,135 @@ func set_physics_authority(active: bool) -> void:
 func set_component_enabled(component_id: String, enabled: bool) -> bool:
     return model.set_thruster_enabled(component_id, enabled)
 
-func board(actor_id: String, expected_generation: int) -> Dictionary:
+func _occupancy_checkpoint() -> Dictionary:
+    return {"modules": model.definition.modules.duplicate(true), "pose": hull_transform(),
+        "linear_velocity": linear_velocity, "angular_velocity": angular_velocity,
+        "command": model.command.duplicate(true), "throttles": model.throttles.duplicate(),
+        "occupant_id": occupant_id, "crew_payload": crew_payload.duplicate(true),
+        "boarding_rollback": _boarding_rollback.duplicate(true),
+        "control_count": control_sample_count, "physics_frame": Engine.get_physics_frames()}
+
+func _restore_occupancy(saved: Dictionary) -> void:
+    model.definition.modules = saved.modules.duplicate(true)
+    model.mass_properties = MODEL.calculate_mass_properties(model.definition.modules)
+    _apply_mass_properties()
+    global_transform = Transform3D(saved.pose.basis * principal_to_hull, saved.pose.origin)
+    linear_velocity = saved.linear_velocity
+    angular_velocity = saved.angular_velocity
+    model.command = saved.command.duplicate(true)
+    model.throttles = saved.throttles.duplicate()
+    occupant_id = str(saved.occupant_id)
+    crew_payload = saved.crew_payload.duplicate(true)
+    _boarding_rollback = saved.boarding_rollback.duplicate(true)
+
+func board(actor_id: String, expected_generation: int, actor_state: Dictionary = {}) -> Dictionary:
     if expected_generation != generation or not authoritative:
         return {"accepted": false, "reason": "stale_generation_or_authority"}
     if actor_id.is_empty() or not occupant_id.is_empty():
         return {"accepted": false, "reason": "seat_unavailable"}
+    if not _pending_construction.is_empty():
+        return {"accepted": false, "reason": "assembly_pending"}
+    var seat := Vector3.ZERO
+    var frame: Basis = hull_basis()
+    var crew: Dictionary = CREW.read(actor_id, actor_state, hull_point_to_world(seat), velocity_at_hull_point(seat),
+        frame.get_rotation_quaternion(), 3, angular_velocity)
+    if not bool(crew.valid):
+        return {"accepted": false, "reason": crew.reason}
+    var old_props: Dictionary = model.mass_properties
+    var modules: Array = model.definition.modules.duplicate(true)
+    modules.append(CREW.module_for(crew, seat))
+    var new_props: Dictionary = MODEL.calculate_mass_properties(modules)
+    if new_props.is_empty():
+        return {"accepted": false, "reason": "invalid_crew_mass_properties"}
+    _boarding_rollback = _occupancy_checkpoint()
+    var receipt: Dictionary = CREW.merge(old_props, new_props, frame, global_position, linear_velocity, angular_velocity, crew, 3)
+    model.definition.modules = modules
+    model.mass_properties = new_props
+    crew_payload = crew.duplicate(true)
+    _disembark_rollback = {}
     occupant_id = actor_id
+    _apply_mass_properties()
+    linear_velocity = receipt.linear_velocity_m_s
+    angular_velocity = receipt.angular_velocity_rad_s
     model.stop()
-    return {"accepted": true, "entity_id": entity_id, "actor_id": actor_id, "generation": generation}
+    receipt.merge({"accepted": true, "reason": "crew_payload_boarded", "entity_id": entity_id, "actor_id": actor_id,
+        "generation": generation, "crew_mass_kg": crew.mass_kg, "ship_mass_kg": mass, "station_constraint_active": docked})
+    occupancy_receipts.append(receipt.duplicate(true))
+    return receipt
 
-func disembark(actor_id: String, expected_generation: int) -> Dictionary:
-    if expected_generation != generation or occupant_id != actor_id or actor_id.is_empty():
+func cancel_boarding(actor_id: String, expected_generation: int) -> Dictionary:
+    if not authoritative or actor_id != occupant_id or actor_id.is_empty() or expected_generation != generation or _boarding_rollback.is_empty():
+        return {"accepted": false, "reason": "boarding_rollback_mismatch"}
+    if int(_boarding_rollback.control_count) != control_sample_count or int(_boarding_rollback.physics_frame) != Engine.get_physics_frames():
+        return {"accepted": false, "reason": "boarding_already_advanced"}
+    var saved: Dictionary = _boarding_rollback
+    _restore_occupancy(saved)
+    var receipt: Dictionary = {"accepted": true, "reason": "boarding_rolled_back", "actor_id": actor_id, "entity_id": entity_id,
+        "generation": generation, "ship_mass_kg": mass}
+    occupancy_receipts.append(receipt.duplicate(true))
+    return receipt
+
+func preview_disembark(actor_id: String, expected_generation: int) -> Dictionary:
+    if not authoritative or expected_generation != generation or occupant_id != actor_id or actor_id.is_empty() or crew_payload.is_empty():
         return {"accepted": false, "reason": "occupancy_mismatch"}
-    occupant_id = ""
-    model.stop()
+    var modules: Array = []
+    for module in model.definition.modules:
+        if str(module.id) != "crew:" + actor_id:
+            modules.append(module.duplicate(true))
+    var remaining: Dictionary = MODEL.calculate_mass_properties(modules)
+    if remaining.is_empty():
+        return {"accepted": false, "reason": "invalid_remaining_mass"}
     var point: Vector3 = model.definition.boarding_point_m
-    return {"accepted": true, "entity_id": entity_id, "actor_id": actor_id, "generation": generation,
-        "position_m": hull_point_to_world(point), "linear_velocity_m_s": velocity_at_hull_point(point),
-        "orientation": hull_basis().get_rotation_quaternion()}
+    var receipt: Dictionary = CREW.separate(model.mass_properties, remaining, hull_basis(), global_position,
+        linear_velocity, angular_velocity, crew_payload, point, 3)
+    receipt.merge({"accepted": true, "reason": "crew_payload_disembark_preview", "entity_id": entity_id, "actor_id": actor_id,
+        "generation": generation, "ship_mass_kg": remaining.mass_kg, "station_constraint_active": docked,
+        "preview_physics_tick": Engine.get_physics_frames()})
+    return receipt
+
+func disembark(actor_id: String, expected_generation: int, options: Dictionary = {}) -> Dictionary:
+    if bool(options.get("rollback", false)):
+        return cancel_boarding(actor_id, expected_generation)
+    var receipt: Dictionary = preview_disembark(actor_id, expected_generation)
+    if not bool(receipt.accepted):
+        return receipt
+    _disembark_rollback = _occupancy_checkpoint()
+    _disembark_rollback["actor_id"] = actor_id
+    var modules: Array = []
+    for module in model.definition.modules:
+        if str(module.id) != "crew:" + actor_id:
+            modules.append(module.duplicate(true))
+    model.definition.modules = modules
+    model.mass_properties = MODEL.calculate_mass_properties(modules)
+    _apply_mass_properties()
+    linear_velocity = receipt.remaining_linear_velocity_m_s
+    angular_velocity = receipt.remaining_angular_velocity_rad_s
+    occupant_id = ""
+    crew_payload = {}
+    _boarding_rollback = {}
+    model.stop()
+    receipt["reason"] = "crew_payload_disembarked"
+    occupancy_receipts.append(receipt.duplicate(true))
+    return receipt
+
+func cancel_disembark(actor_id: String, expected_generation: int) -> Dictionary:
+    if not authoritative or not occupant_id.is_empty() or actor_id.is_empty() or expected_generation != generation or _disembark_rollback.is_empty() or str(_disembark_rollback.actor_id) != actor_id:
+        return {"accepted": false, "reason": "disembark_rollback_mismatch"}
+    if int(_disembark_rollback.control_count) != control_sample_count or int(_disembark_rollback.physics_frame) != Engine.get_physics_frames():
+        return {"accepted": false, "reason": "disembark_already_advanced"}
+    var saved: Dictionary = _disembark_rollback
+    _restore_occupancy(saved)
+    _disembark_rollback = {}
+    var receipt: Dictionary = {"accepted": true, "reason": "disembark_rolled_back", "actor_id": actor_id,
+        "entity_id": entity_id, "generation": generation, "ship_mass_kg": mass}
+    occupancy_receipts.append(receipt.duplicate(true))
+    return receipt
 
 func queue_construction(receipt: Dictionary) -> Dictionary:
+    if not authoritative:
+        return {"accepted": false, "reason": "not_authoritative"}
+    if docked or int(get_meta("es_mechanical_links", 0)) > 0:
+        return {"accepted": false, "reason": "constraint_active"}
     var transaction_id: String = str(receipt.get("transaction_id", ""))
     if not bool(receipt.get("approved", false)) or str(receipt.get("entity_id", "")) != entity_id:
         return {"accepted": false, "reason": "unapproved_or_wrong_entity"}
@@ -156,16 +288,24 @@ func queue_construction(receipt: Dictionary) -> Dictionary:
         return {"accepted": false, "reason": "stale_generation"}
     if transaction_id.is_empty() or _applied_transactions.has(transaction_id):
         return {"accepted": false, "reason": "duplicate_or_empty_transaction"}
+    if str(receipt.get("operation", "")) != "attach_module":
+        return {"accepted": false, "reason": "unsupported_operation"}
+    if not receipt.get("module") is Dictionary:
+        return {"accepted": false, "reason": "invalid_module"}
+    var module: Dictionary = receipt.module.duplicate(true)
+    if str(module.get("kind", "")) == "crew" or str(module.get("id", "")).begins_with("crew:"):
+        return {"accepted": false, "reason": "crew_is_occupancy_owned"}
     for pending in _pending_construction:
         if str(pending.transaction_id) == transaction_id:
             return {"accepted": false, "reason": "duplicate_pending_transaction"}
-    if str(receipt.get("operation", "")) != "attach_module":
-        return {"accepted": false, "reason": "unsupported_operation"}
-    var module: Dictionary = receipt.get("module", {}).duplicate(true)
+        if str(pending.module.get("id", "")) == str(module.get("id", "")):
+            return {"accepted": false, "reason": "duplicate_pending_module_id"}
     var proposed: Dictionary = model.definition.duplicate(true)
     proposed.modules.append(module)
     if not MODEL.DEFINITIONS.validate(proposed).is_empty():
         return {"accepted": false, "reason": "invalid_module"}
+    if not receipt.get("incoming_linear_velocity_m_s", Vector3.ZERO) is Vector3 or not receipt.get("incoming_angular_velocity_rad_s", Vector3.ZERO) is Vector3:
+        return {"accepted": false, "reason": "invalid_momentum_type"}
     var incoming_velocity: Vector3 = receipt.get("incoming_linear_velocity_m_s", Vector3.ZERO)
     var incoming_spin: Vector3 = receipt.get("incoming_angular_velocity_rad_s", Vector3.ZERO)
     if not incoming_velocity.is_finite() or not incoming_spin.is_finite():
@@ -177,27 +317,44 @@ func _apply_construction(receipt: Dictionary) -> void:
     if int(receipt.expected_generation) != generation:
         construction_receipts.append({"accepted": false, "reason": "stale_at_commit", "transaction_id": receipt.transaction_id})
         return
+    if not authoritative or docked or int(get_meta("es_mechanical_links", 0)) > 0:
+        construction_receipts.append({"accepted": false, "reason": "constraint_or_authority_changed_at_commit", "transaction_id": receipt.transaction_id})
+        return
+    var module: Dictionary = receipt.module.duplicate(true)
+    var proposed: Dictionary = model.definition.duplicate(true)
+    proposed.modules.append(module)
+    if not MODEL.DEFINITIONS.validate(proposed).is_empty():
+        construction_receipts.append({"accepted": false, "reason": "assembly_changed_at_commit", "transaction_id": receipt.transaction_id})
+        return
+    var new_properties: Dictionary = MODEL.calculate_mass_properties(proposed.modules)
+    var isolated_module: Dictionary = module.duplicate(true)
+    isolated_module.position_m = Vector3.ZERO
+    var incoming_properties: Dictionary = MODEL.calculate_mass_properties([isolated_module])
+    if new_properties.is_empty() or incoming_properties.is_empty():
+        construction_receipts.append({"accepted": false, "reason": "invalid_mass_properties_at_commit", "transaction_id": receipt.transaction_id})
+        return
     var frame: Basis = hull_basis()
     var old_props: Dictionary = model.mass_properties
     var old_com_world: Vector3 = global_position + frame * (old_props.center_of_mass_m as Vector3)
     var old_tensor_world: Basis = frame * (old_props.tensor_kg_m2 as Basis) * frame.transposed()
-    var module: Dictionary = receipt.module.duplicate(true)
     var incoming_mass: float = module.mass_kg
     var incoming_velocity: Vector3 = receipt.get("incoming_linear_velocity_m_s", Vector3.ZERO)
     var incoming_spin: Vector3 = receipt.get("incoming_angular_velocity_rad_s", Vector3.ZERO)
     var module_world: Vector3 = global_position + frame * (module.position_m as Vector3)
     var old_momentum: Vector3 = linear_velocity * float(old_props.mass_kg)
     var added_momentum: Vector3 = incoming_velocity * incoming_mass
-    model.definition.modules.append(module)
-    model.mass_properties = MODEL.calculate_mass_properties(model.definition.modules)
-    var new_com_world: Vector3 = global_position + frame * (model.mass_properties.center_of_mass_m as Vector3)
-    var incoming_props: Dictionary = MODEL.calculate_mass_properties([{"mass_kg": incoming_mass, "position_m": Vector3.ZERO, "size_m": module.size_m}])
-    var incoming_tensor_world: Basis = frame * (incoming_props.tensor_kg_m2 as Basis) * frame.transposed()
+    var new_com_world: Vector3 = global_position + frame * (new_properties.center_of_mass_m as Vector3)
+    var incoming_tensor_world: Basis = frame * (incoming_properties.tensor_kg_m2 as Basis) * frame.transposed()
     var angular_momentum: Vector3 = old_tensor_world * angular_velocity + (old_com_world - new_com_world).cross(old_momentum)
     angular_momentum += incoming_tensor_world * incoming_spin + (module_world - new_com_world).cross(added_momentum)
-    var new_tensor_world: Basis = frame * (model.mass_properties.tensor_kg_m2 as Basis) * frame.transposed()
-    var merged_velocity: Vector3 = (old_momentum + added_momentum) / float(model.mass_properties.mass_kg)
+    var new_tensor_world: Basis = frame * (new_properties.tensor_kg_m2 as Basis) * frame.transposed()
+    var merged_velocity: Vector3 = (old_momentum + added_momentum) / float(new_properties.mass_kg)
     var merged_spin: Vector3 = new_tensor_world.inverse() * angular_momentum
+    if not merged_velocity.is_finite() or not merged_spin.is_finite():
+        construction_receipts.append({"accepted": false, "reason": "nonfinite_merge_at_commit", "transaction_id": receipt.transaction_id})
+        return
+    model.definition.modules = proposed.modules
+    model.mass_properties = new_properties
     _apply_mass_properties()
     linear_velocity = merged_velocity
     angular_velocity = merged_spin
@@ -212,30 +369,46 @@ func snapshot() -> Dictionary:
         "position_m": global_position, "orientation": hull_basis().get_rotation_quaternion(),
         "linear_velocity_m_s": linear_velocity, "angular_velocity_rad_s": angular_velocity,
         "mass_kg": mass, "center_of_mass_m": model.mass_properties.get("center_of_mass_m", Vector3.ZERO),
-        "energy_j": model.energy_j, "occupant_id": occupant_id, "docked": docked,
+        "energy_j": model.energy_j, "occupant_id": occupant_id, "crew_mass_kg": crew_payload.get("mass_kg", 0.0), "docked": docked,
         "vessel_id": model.definition.get("vessel_id", ""), "authority": authoritative,
         "thrusters": model.last_result.duplicate(true)}
 
-func export_physical_state() -> Dictionary:
-    return {"vessel_id": model.definition.vessel_id, "modules": model.definition.modules.duplicate(true),
-        "thrusters": model.definition.thrusters.duplicate(true), "energy_j": model.energy_j, "occupant_id": occupant_id,
-        "last_sequence": model.last_sequence, "last_tick": model.last_tick,
-        "applied_transactions": _applied_transactions.duplicate(true)}
+func export_physical_state() -> Variant:
+    if not _configured:
+        return null
+    return STATE_CODEC.pack(model, occupant_id, crew_payload, _applied_transactions)
 
-func import_physical_state(state: Dictionary) -> void:
-    if state.is_empty():
-        return
-    var vessel_id: String = str(state.get("vessel_id", "utility_shuttle"))
-    model.configure(vessel_id)
-    model.definition.modules = state.get("modules", model.definition.modules).duplicate(true)
-    model.definition.thrusters = state.get("thrusters", model.definition.thrusters).duplicate(true)
-    model.mass_properties = MODEL.calculate_mass_properties(model.definition.modules)
-    model.energy_j = clampf(float(state.get("energy_j", model.energy_j)), 0.0, model.definition.energy_capacity_j)
-    occupant_id = str(state.get("occupant_id", ""))
-    model.last_sequence = int(state.get("last_sequence", -1))
-    model.last_tick = int(state.get("last_tick", -1))
-    _applied_transactions = state.get("applied_transactions", {}).duplicate(true)
+func import_physical_state(state: Dictionary) -> bool:
+    if not _configured:
+        return false
+    var decoded: Dictionary = STATE_CODEC.unpack(state)
+    if not bool(decoded.valid):
+        return false
+    if not decoded.crew_payload.is_empty() and int(decoded.crew_payload.dimensions) != 3:
+        return false
+    model = decoded.model
+    occupant_id = str(decoded.occupant_id)
+    crew_payload = decoded.crew_payload.duplicate(true)
+    _applied_transactions = decoded.applied_transactions.duplicate(true)
+    _pending_construction.clear()
+    _boarding_rollback = {}
+    _disembark_rollback = {}
     _apply_mass_properties()
+    return true
+
+func entity_record() -> Dictionary:
+    var state: Variant = export_physical_state()
+    if not state is Dictionary:
+        return {}
+    var q: Quaternion = basis.get_rotation_quaternion().normalized()
+    var carried: Vector3 = inertia
+    return {"schema_version": 1, "entity_id": entity_id, "sector_id": sector_id, "kind": "spacecraft",
+        "physics_domain": "3d", "generation": generation,
+        "pose_m": {"position_xyz": STATE_CODEC.array3(position), "quaternion_xyzw": STATE_CODEC.array4(q)},
+        "linear_velocity_m_s": STATE_CODEC.array3(linear_velocity), "angular_velocity_rad_s": STATE_CODEC.array3(angular_velocity),
+        "mass_kg": mass, "state": {"adapter": state, "pose_frame": "physical_principal_axes",
+        "linear_velocity_reference": "center_of_mass",
+        "physical_inertia": {"diagonal_kg_m2": STATE_CODEC.array3(carried), "planar_z_kg_m2": carried.z, "source": "explicit_body"}}}
 
 func can_transfer_domain(_destination_domain: String) -> bool:
-    return not docked and _pending_construction.is_empty() and int(get_meta("es_mechanical_links", 0)) == 0 and principal_to_hull.is_equal_approx(Basis.IDENTITY)
+    return export_physical_state() is Dictionary and occupant_id.is_empty() and not docked and _pending_construction.is_empty() and int(get_meta("es_mechanical_links", 0)) == 0 and principal_to_hull.is_equal_approx(Basis.IDENTITY) and (model.mass_properties.center_of_mass_m as Vector3).length() < 0.00001
