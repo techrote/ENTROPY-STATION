@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/visual-foundry-refinement-002.yml'
       - 'art_source/refine_habitat_vault.py'
+      - 'art_source/prefetch_blender.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +33,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Acquire pinned source renderer and baseline engine
         run: |
+          python art_source/prefetch_blender.py
           python presentation/exhibition/bootstrap_tools.py --blender
           python presentation/exhibition/bootstrap_tools.py
       - name: Authenticate wrapper dependency and exact original radiance
@@ -97,7 +99,7 @@ jobs:
           import os, shutil
           evidence=Path("art_source/evidence")/("refinement-"+os.environ["GITHUB_RUN_ID"])/os.environ["ES_ENVIRONMENT"]
           evidence.mkdir(parents=True,exist_ok=True)
-          for name in ["refinement-intake.json","depth-conversion.json","import-presets.json","foundry-validation.json",
+          for name in ["blender-prefetch.json","refinement-intake.json","depth-conversion.json","import-presets.json","foundry-validation.json",
                        "root-import-presets.json","root-import-check.json","root-asset-validation.json","refinement-native-import.log"]:
               shutil.copy2(Path("out")/name,evidence/name)
           for source in [Path("out/visual-toolchain/blender-receipt.json"),Path("out/refinement-internal/render_receipt.json")]:
@@ -148,7 +150,7 @@ jobs:
           preview=Path("out/refinement-preview")
           if preview.exists():
               shutil.copytree(preview,destination/"godot-comparison",dirs_exist_ok=True)
-          for source in [Path("out/refinement-intake.json"),Path("out/refinement-internal/render_receipt.json")]:
+          for source in [Path("out/blender-prefetch.json"),Path("out/refinement-intake.json"),Path("out/refinement-internal/render_receipt.json")]:
               if source.exists(): shutil.copy2(source,destination/source.name)
           PY
           git config user.name "Entropy Original Artwork Refinement"
