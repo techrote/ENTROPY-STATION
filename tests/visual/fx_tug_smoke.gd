@@ -156,6 +156,48 @@ func _run() -> void:
 	var local_fixture: Vector3=Vector3(2.0,-1.6,-0.45)
 	_check(tug.get_presented_transform().origin.is_equal_approx(calibration*local_fixture),"fixture receives exactly one artwork-to-sector transform")
 	tug.retire_environment()
+	var alias_tug: Node3D=TUG.new()
+	alias_tug.automatic_presentation=false
+	root.add_child(alias_tug)
+	var aliases: Dictionary={"main":"thruster:0","trim":"thruster:12"}
+	_check(alias_tug.configure_environment(manifest,Transform3D.IDENTITY,true,"physical:alias",aliases)["accepted"],"two explicit physical actuator aliases configure")
+	aliases["main"]="mutated_caller"
+	_check(alias_tug.get_statistics()["actuator_aliases"]["main"]=="thruster:0","caller alias map is copied without retaining mutation")
+	_check(alias_tug.get_statistics()["fixture_active"] and alias_tug.get_statistics()["nozzle_throttles"]["main"]>0,"external aliases preserve the live main/trim fixture")
+	_check(alias_tug.get("_nozzle_nodes")["main_exhaust"].source_entity_id==TUG.ADAPTER.nozzle_source_id(TUG.FIXTURE_ID,"main"),"fixture nozzle identities stay stable across external aliases")
+	var fixture_generation: int=int(alias_tug.get_statistics()["fixture_generation"])
+	_check(not alias_tug.configure_environment(manifest,Transform3D.IDENTITY,true,"",{"main":"same","trim":"same"})["accepted"],"duplicate actuator aliases reject before mutation")
+	_check(not alias_tug.configure_environment(manifest,Transform3D.IDENTITY,true,"",{"main":"a","trim":"b","extra":"c"})["accepted"],"additional actuator slots reject")
+	_check(not alias_tug.configure_environment(manifest,Transform3D.IDENTITY,true,"",{"main":"","trim":"b"})["accepted"],"empty actuator alias rejects")
+	_check(alias_tug.get_statistics()["fixture_generation"]==fixture_generation and alias_tug.get_statistics()["fixture_active"],"invalid alias configuration does not retire active fixture")
+	var aliased_record: Dictionary=_record("physical:alias",0,Vector3(1,2,-1))
+	aliased_record["thrusters"]["actuations"][0]["id"]="thruster:0"
+	aliased_record["thrusters"]["actuations"][1]["id"]="thruster:12"
+	var aliased_original: Dictionary=aliased_record.duplicate(true)
+	_check(alias_tug.submit_completed_snapshot(aliased_record,0,0)["accepted"],"explicit physical actuator IDs drive completed handoff")
+	_check(aliased_record==aliased_original,"aliased source snapshot stays immutable")
+	_check(alias_tug.get_statistics()["nozzle_throttles"]=={"main":0.8,"trim":0.2},"actual source fractions map to fixed visual slots")
+	alias_tug.set_quality("full")
+	alias_tug.advance_presentation(0.1)
+	_check(alias_tug.get("_nozzle_nodes")["main_exhaust"].source_entity_id==TUG.ADAPTER.nozzle_source_id("physical:alias","thruster:0"),"quality rebuild preserves aliased external nozzle identity")
+	_check(alias_tug.get_statistics()["nozzle_throttles"]["main"]==0.8,"quality rebuild looks up visual slot rather than source ID")
+	var aliases_bounded: bool=true
+	for index: int in 63:
+		var next_aliases: Dictionary={"main":"source-main:"+str(index),"trim":"source-trim:"+str(index)}
+		alias_tug.configure_environment(manifest,Transform3D.IDENTITY,false,"physical:alias",next_aliases)
+		aliased_record=_record("physical:alias",index+1,Vector3.ZERO)
+		aliased_record["thrusters"]["actuations"][0]["id"]=next_aliases["main"]
+		aliased_record["thrusters"]["actuations"][1]["id"]=next_aliases["trim"]
+		aliases_bounded=aliases_bounded and alias_tug.submit_completed_snapshot(aliased_record,0,0)["accepted"]
+	_check(aliases_bounded and alias_tug.get_statistics()["tracked_external_nozzle_sources"]==128,"actual alias turnover reaches the bounded128 nozzle identities")
+	alias_tug.configure_environment(manifest,Transform3D.IDENTITY,true,"physical:alias",{"main":"over-main","trim":"over-trim"})
+	aliased_record=_record("physical:alias",100,Vector3.ZERO)
+	aliased_record["thrusters"]["actuations"][0]["id"]="over-main"
+	aliased_record["thrusters"]["actuations"][1]["id"]="over-trim"
+	_check(not alias_tug.submit_completed_snapshot(aliased_record,0,0)["accepted"],"excess nozzle identities reject before physical handoff")
+	_check(alias_tug.get_statistics()["fixture_active"] and alias_tug.get_statistics()["exhaust"]["tracked_event_sources"]==130,"alias capacity rejection preserves fixture and bounded FX fences")
+	alias_tug.retire_environment()
+	alias_tug.free()
 	var receipt: Dictionary={"schema_version":1,"status":"PASS" if failures.is_empty() else "FAIL",
 		"scope":"headless_presentation_contract_and_resource_lifecycle",
 		"checks":checks,"check_count":checks.size(),"failures":failures,

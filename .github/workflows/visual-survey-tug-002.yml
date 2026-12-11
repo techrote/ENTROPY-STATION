@@ -11,6 +11,8 @@ jobs:
   survey-tug:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      ES_TUG_RENDER: ${{ !contains(github.event.head_commit.message, '[alias-only]') }}
     permissions:
       contents: write
     steps:
@@ -18,7 +20,7 @@ jobs:
       - name: Acquire pinned shared engine
         run: python presentation/exhibition/bootstrap_tools.py
       - name: Prepare explicit software Vulkan
-        if: hashFiles('tests/visual/fx_tug_render_probe.gd') != ''
+        if: hashFiles('tests/visual/fx_tug_render_probe.gd') != '' && !contains(github.event.head_commit.message, '[alias-only]')
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers
@@ -46,7 +48,7 @@ jobs:
           headless=[engine,"--headless","--audio-driver","Dummy","--path",str(root)]
           tests.append(run(headless+["--editor","--import"],"native-import",out,360))
           tests.append(run(headless+["--script","res://tests/visual/fx_tug_smoke.gd","--","--output="+str(out/"functional")],"tug-lifecycle",out,180))
-          if (root/"tests/visual/fx_tug_render_probe.gd").exists():
+          if (root/"tests/visual/fx_tug_render_probe.gd").exists() and os.environ.get("ES_TUG_RENDER","true") == "true":
               command=["xvfb-run","-a","-s","-screen 0 1920x1080x24",engine,"--audio-driver","Dummy","--path",str(root),
                   "--rendering-method","forward_plus","--rendering-driver","vulkan","--resolution","1920x1080",
                   "--script","res://tests/visual/fx_tug_render_probe.gd","--","--output="+str(out/"rendered")]

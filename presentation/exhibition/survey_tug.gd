@@ -10,6 +10,7 @@ const FX = preload("res://presentation/fx/spatial_fx.gd")
 const ADAPTER = preload("res://presentation/fx/sibling_event_adapter.gd")
 const FIXTURE_ID: String = "visual-fixture:survey-tug"
 const MAX_EXTERNAL_SOURCES: int = 64
+const MAX_EXTERNAL_NOZZLE_SOURCES: int = 128
 const FIXTURE_HZ: float = 60.0
 const MAX_NOZZLE_PARTICLES: int = 192
 
@@ -31,6 +32,9 @@ var _presenter: Node3D
 var _model: Node3D
 var _fx: Node3D
 var _bindings: Array[Dictionary] = []
+var _fixture_bindings: Array[Dictionary] = []
+var _actuator_aliases: Dictionary = {"main":"main","trim":"trim"}
+var _seen_external_nozzles: Dictionary = {}
 var _nozzle_nodes: Dictionary = {}
 var _nozzle_local_poses: Dictionary = {}
 var _last_nozzle_snapshots: Array[Dictionary] = []
@@ -47,7 +51,7 @@ func _process(delta: float) -> void:
 		advance_presentation(delta)
 
 func configure_environment(manifest: Dictionary, art_to_sector: Transform3D=Transform3D.IDENTITY,
-		use_fixture: bool=true, expected_external_entity: String="") -> Dictionary:
+		use_fixture: bool=true, expected_external_entity: String="", actuator_aliases: Dictionary={}) -> Dictionary:
 	var id: Variant=manifest.get("environment_id","")
 	var sector: Variant=manifest.get("sector_id","visual:"+str(id))
 	if not id is String or str(id).is_empty() or str(id).length()>256 or not sector is String or str(sector).is_empty() or str(sector).length()>256:
@@ -58,7 +62,12 @@ func configure_environment(manifest: Dictionary, art_to_sector: Transform3D=Tran
 		return {"accepted":false,"reason":"Art frame must be a finite, proper rigid transform in metres."}
 	if expected_external_entity==FIXTURE_ID or expected_external_entity.length()>256:
 		return {"accepted":false,"reason":"External identity cannot use the reserved fixture source."}
+	var aliases: Dictionary={"main":"main","trim":"trim"} if actuator_aliases.is_empty() else actuator_aliases.duplicate(true)
+	var alias_error: String=_validate_aliases(aliases)
+	if not alias_error.is_empty():
+		return {"accepted":false,"reason":alias_error}
 	retire_environment()
+	_actuator_aliases={"main":str(aliases["main"]),"trim":str(aliases["trim"])}
 	_environment_id=str(id)
 	_sector_id=str(sector)
 	_art_frame=art_to_sector
@@ -81,6 +90,7 @@ func configure_environment(manifest: Dictionary, art_to_sector: Transform3D=Tran
 		retire_environment()
 		return {"accepted":false,"reason":"Live model adoption failed."}
 	_bindings=get_nozzle_bindings()
+	_fixture_bindings=_make_nozzle_bindings({"main":"main","trim":"trim"})
 	if use_fixture:
 		_submit_fixture()
 	_apply_visibility()
@@ -136,6 +146,11 @@ func submit_completed_snapshot(record: Dictionary, completed_tick: int, sequence
 	var exhaust: Dictionary=ADAPTER.spacecraft_exhaust(record,_bindings,completed_tick,sequence)
 	if not exhaust.get("accepted",false):
 		return _reject(str(exhaust.get("reason","Invalid completed exhaust.")))
+	var new_nozzle_sources: int=0
+	for nozzle: Dictionary in exhaust["snapshots"]:
+		if not _seen_external_nozzles.has(str(nozzle["entity_id"])): new_nozzle_sources+=1
+	if _seen_external_nozzles.size()+new_nozzle_sources>MAX_EXTERNAL_NOZZLE_SOURCES:
+		return _reject("External nozzle identity capacity reached; start a new presentation session explicitly.")
 	# All input and bindings validate before retiring the active fixture.
 	var handoff: bool=_fixture_active
 	var receipt: Dictionary=_apply_snapshot(snapshot,exhaust)
@@ -144,6 +159,8 @@ func submit_completed_snapshot(record: Dictionary, completed_tick: int, sequence
 	_fixture_active=false
 	_external_fences[source]={"generation":snapshot["generation"],"tick":completed_tick,
 		"sequence":sequence,"sector_id":snapshot["sector_id"],"physics_domain":"3d"}
+	for nozzle: Dictionary in exhaust["snapshots"]:
+		_seen_external_nozzles[str(nozzle["entity_id"])]=true
 	_accepted_external+=1
 	if handoff: _fixture_handoffs+=1
 	_apply_visibility()
@@ -170,6 +187,7 @@ func retire_environment() -> void:
 	_fixture_active=false
 	_bound_source=""
 	_bindings.clear()
+	_fixture_bindings.clear()
 	_nozzle_nodes.clear()
 	_nozzle_local_poses.clear()
 	_last_nozzle_snapshots.clear()
@@ -190,10 +208,13 @@ func get_presented_transform() -> Transform3D:
 	return _presenter.transform if is_instance_valid(_presenter) else Transform3D.IDENTITY
 
 func get_nozzle_bindings() -> Array[Dictionary]:
+	return _make_nozzle_bindings(_actuator_aliases)
+
+func _make_nozzle_bindings(aliases: Dictionary) -> Array[Dictionary]:
 	return [
-		{"thruster_id":"main","region_id":"main_exhaust","local_position_m":[-2.22,0.07,0.0],
+		{"thruster_id":str(aliases["main"]),"visual_slot":"main","region_id":"main_exhaust","local_position_m":[-2.22,0.07,0.0],
 			"local_exhaust_direction":[-1,0,0],"environment_id":_environment_id},
-		{"thruster_id":"trim","region_id":"trim_exhaust","local_position_m":[0.65,-1.10,0.22],
+		{"thruster_id":str(aliases["trim"]),"visual_slot":"trim","region_id":"trim_exhaust","local_position_m":[0.65,-1.10,0.22],
 			"local_exhaust_direction":[0,-1,0],"environment_id":_environment_id}
 	]
 
@@ -205,6 +226,8 @@ func get_statistics() -> Dictionary:
 		"fixture_handoffs":_fixture_handoffs,"accepted_external":_accepted_external,
 		"rejected_external":_rejected_external,"last_rejection":_last_rejection,
 		"tracked_external_sources":_external_fences.size(),"external_source_capacity":MAX_EXTERNAL_SOURCES,
+		"actuator_aliases":_actuator_aliases.duplicate(),"tracked_external_nozzle_sources":_seen_external_nozzles.size(),
+		"external_nozzle_source_capacity":MAX_EXTERNAL_NOZZLE_SOURCES,
 		"scene_retirements":_retirements,"render_enabled":_render_enabled,"effects_enabled":_effects_enabled,"quality":_quality,
 		"model":_model.get_statistics() if is_instance_valid(_model) else {},
 		"pose":_presenter.get_statistics() if is_instance_valid(_presenter) else {},
@@ -220,7 +243,7 @@ func _submit_fixture() -> void:
 	if tick<=_fixture_tick: return
 	var record: Dictionary=_fixture_record(_fixture_clock)
 	var normalized: Dictionary=ADAPTER.physical_snapshot(record,tick,tick)
-	var exhaust: Dictionary=ADAPTER.spacecraft_exhaust(record,_bindings,tick,tick)
+	var exhaust: Dictionary=ADAPTER.spacecraft_exhaust(record,_fixture_bindings,tick,tick)
 	if not normalized.get("accepted",false) or not exhaust.get("accepted",false):
 		return
 	var result: Dictionary=_apply_snapshot(normalized["snapshot"],exhaust)
@@ -283,8 +306,9 @@ func _ensure_controller() -> void:
 
 func _bind_nozzles(source: String) -> Dictionary:
 	var regions: Array[Dictionary]=[]
-	for binding: Dictionary in _bindings:
-		var main: bool=binding["thruster_id"]=="main"
+	var bindings: Array[Dictionary]=_fixture_bindings if source==FIXTURE_ID else _bindings
+	for binding: Dictionary in bindings:
+		var main: bool=binding["visual_slot"]=="main"
 		regions.append({"id":binding["region_id"],"kind":"thruster","position_m":[0,0,0],
 			"extent_m":[0.18,0.18,0.18],"direction_xyz":[0,1,0],
 			"colour":[0.72,0.55,0.32] if main else [0.32,0.57,0.70],
@@ -303,7 +327,7 @@ func _restore_nozzle_state() -> void:
 		var region_id: String=str(_bindings[index]["region_id"])
 		if _nozzle_nodes.has(region_id):
 			_nozzle_nodes[region_id].update_pose(_last_nozzle_snapshots[index])
-			_fx.set_region_intensity(region_id,float(_throttles[str(_bindings[index]["thruster_id"])]))
+			_fx.set_region_intensity(region_id,float(_throttles[str(_bindings[index]["visual_slot"])]))
 	_sync_nozzles()
 
 func _sync_nozzles() -> void:
@@ -346,6 +370,17 @@ func _reject(reason: String) -> Dictionary:
 	_rejected_external+=1
 	_last_rejection=reason
 	return {"accepted":false,"reason":reason,"simulation_authority":false}
+
+static func _validate_aliases(aliases: Dictionary) -> String:
+	if aliases.size()!=2 or not aliases.has("main") or not aliases.has("trim"):
+		return "Actuator aliases require exactly the main and trim slots."
+	for slot: String in ["main","trim"]:
+		var id: Variant=aliases[slot]
+		if not id is String or str(id).is_empty() or str(id).length()>96:
+			return "Each actuator alias must contain 1..96 characters."
+	if aliases["main"]==aliases["trim"]:
+		return "Main and trim must bind distinct source actuator identities."
+	return ""
 
 static func _rigid_frame(value: Transform3D) -> bool:
 	return value.origin.is_finite() and value.origin.length()<999000.0 and value.basis.x.is_finite() and value.basis.y.is_finite() and value.basis.z.is_finite() and value.basis.determinant()>0.999 and value.basis.determinant()<1.001 and value.basis.is_equal_approx(value.basis.orthonormalized())
