@@ -42,7 +42,7 @@ jobs:
           PY
       - name: Acquire authenticated baseline runtime
         run: python presentation/exhibition/bootstrap_tools.py
-      - name: Compare actual Windows imports before and after narrow LF experiment
+      - name: Compare canonical Windows import bytes and stat-only index refresh
         run: python art_source/diagnose_windows_import.py
       - name: Preserve original and experimental evidence only on isolated branch
         if: always()

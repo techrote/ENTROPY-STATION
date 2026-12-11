@@ -95,30 +95,50 @@ def main():
     original=git("rev-parse","HEAD").stdout.decode().strip()
     write_json(OUT/"scope.json",{"diagnostic":True,"acceptance":"NO_PRODUCTION_ACCEPTANCE",
         "base_art_source_commit":"aa09c42ee20bba11c3610dd5d83288673b03835f","diagnostic_source_commit":original,
-        "purpose":"Preserve native Windows metadata changes, then independently test an explicit import LF policy."})
+        "purpose":"Compare every tracked import blob before a stat-only Git index refresh; preserve the original failure."})
     first_qualification=qualify("original-policy")
     first=capture("original-policy")
-    # Preserve the actual first failure before changing any attribute or metadata.
-    attributes=ROOT/".gitattributes"
-    previous=attributes.read_text(encoding="utf-8")
-    attributes.write_text(previous.rstrip()+"\n*.import text eol=lf\n",encoding="utf-8",newline="\n")
-    git("add","--",".gitattributes")
-    git("commit","-m","diagnostic experiment: explicit LF policy for Godot import metadata")
-    git("restore","--source=HEAD","--worktree","--","*.import")
-    if (ROOT/".godot").exists():
-        shutil.rmtree(ROOT/".godot")
-    before_second=capture("lf-policy-before-import")
-    second_qualification=qualify("lf-policy")
-    second=capture("lf-policy")
+    objects=[]
+    for entry in git("ls-tree","-rz","HEAD").stdout.split(b"\0"):
+        if not entry:
+            continue
+        prefix,name=entry.split(b"\t",1)
+        mode,kind,blob=prefix.decode().split()
+        path=name.decode("utf-8")
+        if not path.endswith(".import"):
+            continue
+        data=(ROOT/path).read_bytes()
+        actual=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+        objects.append({"path":path,"expected_blob":blob,"actual_blob":actual,
+                        "matches":blob==actual,"mode":mode,"bytes":len(data)})
+    audit={"files":objects,"file_count":len(objects),
+           "mismatches":[item for item in objects if not item["matches"]]}
+    write_json(OUT/"all-import-canonical-bytes.json",audit)
+    before_tree=git("write-tree").stdout.decode().strip()
+    refreshed=git("update-index","--refresh",check=False)
+    (OUT/"index-refresh.stdout.log").write_bytes(refreshed.stdout)
+    (OUT/"index-refresh.stderr.log").write_bytes(refreshed.stderr)
+    second=capture("after-index-refresh")
+    stronger=None
+    if not second["tracked_clean"]:
+        attempt=git("update-index","--really-refresh",check=False)
+        (OUT/"index-really-refresh.stdout.log").write_bytes(attempt.stdout)
+        (OUT/"index-really-refresh.stderr.log").write_bytes(attempt.stderr)
+        stronger={"exit_code":attempt.returncode,"comparison":capture("after-really-refresh")}
+    after_tree=git("write-tree").stdout.decode().strip()
     result={"diagnostic":True,"acceptance":"NO_PRODUCTION_ACCEPTANCE",
-            "original_policy":{"qualification":first_qualification,"comparison":first},
-            "lf_policy_before_import":before_second,
-            "lf_policy":{"qualification":second_qualification,"comparison":second},
+            "original_qualification":first_qualification,"original_comparison":first,
+            "canonical_import_files":len(objects),"canonical_import_mismatches":audit["mismatches"],
+            "index_refresh_exit":refreshed.returncode,"after_index_refresh":second,
+            "really_refresh":stronger,"index_tree_before":before_tree,"index_tree_after":after_tree,
+            "index_content_unchanged":before_tree==after_tree,
+            "source_commit_unchanged":git("rev-parse","HEAD").stdout.decode().strip()==original,
             "source_gate_waived":False}
     write_json(OUT/"diagnosis.json",result)
-    print(json.dumps({"original_changes":first["tracked_import_changes"],
-                      "lf_changes":second["tracked_import_changes"],
-                      "original_clean":first["tracked_clean"],"lf_clean":second["tracked_clean"],
+    print(json.dumps({"canonical_import_files":len(objects),"canonical_import_mismatches":len(audit["mismatches"]),
+                      "refresh_clean":second["tracked_clean"],
+                      "really_refresh_clean":stronger["comparison"]["tracked_clean"] if stronger else None,
+                      "index_content_unchanged":before_tree==after_tree,
                       "production_acceptance":"NOT_EVALUATED"},indent=2),flush=True)
 
 if __name__=="__main__":
