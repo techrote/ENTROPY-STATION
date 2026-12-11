@@ -1,0 +1,118 @@
+name: ES-VISUAL-002 quality and trace observations
+on:
+  push:
+    branches: [work/visual-fx-quality-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-quality-002-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  analyzer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Recover exact completed 6b source trace
+        run: |
+          git fetch --depth=1 origin 8114ac5a46b67eae9973222d8b16d1764fbe0212
+          mkdir -p out/reference-evidence
+          git archive FETCH_HEAD presentation/exhibition/evidence/run-48691930742/benchmark presentation/exhibition/evidence/run-48691930742/qualification.json | tar -x -C out/reference-evidence --strip-components=4
+      - name: Integrity fixtures and exact actual-archive analysis
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, subprocess, sys, time
+          out = pathlib.Path("out/analyzer-evidence")
+          out.mkdir(parents=True, exist_ok=True)
+          cases = [
+              ("synthetic-integrity", [sys.executable, "tests/visual/fx_trace_analysis_test.py"]),
+              ("actual-6b-campaign", [sys.executable, "presentation/telemetry/analyze_benchmark.py",
+               "out/reference-evidence/benchmark/benchmark_index.json",
+               "--qualification", "out/reference-evidence/qualification.json",
+               "--output", str(out/"actual-6b-analysis")])
+          ]
+          checks = []
+          for name, command in cases:
+              started = time.monotonic()
+              run = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
+              (out/(name+".log")).write_text(run.stdout, encoding="utf-8")
+              checks.append({"name":name,"command":command,"exit_code":run.returncode,
+                  "elapsed_s":time.monotonic()-started,"log_sha256":hashlib.sha256(run.stdout.encode()).hexdigest()})
+              print(name, run.returncode, run.stdout[-12000:], flush=True)
+          receipt = {"schema_version":1,"status":"PASS" if all(c["exit_code"] == 0 for c in checks) else "FAIL",
+              "scope":"Synthetic integrity regressions and exact previously acquired software-rendered raw trace",
+              "tests":checks,"source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              "source_tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+              "reference_evidence_commit":"8114ac5a46b67eae9973222d8b16d1764fbe0212",
+              "reference_acquisition_source":"6b306695b6d14f1b36398491d625c2edb09b3386",
+              "hardware_performance_acceptance":"NOT_CLAIMED"}
+          (out/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          raise SystemExit(0 if receipt["status"] == "PASS" else 1)
+          PY
+      - name: Preserve analyzer observations
+        if: always()
+        run: |
+          mkdir -p presentation/telemetry/evidence/analyzer-${{ github.run_id }}
+          if [ -d out/analyzer-evidence ]; then cp -a out/analyzer-evidence/. presentation/telemetry/evidence/analyzer-${{ github.run_id }}/; fi
+          git config user.name "Entropy Visual Qualification"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add -f presentation/telemetry/evidence
+          git commit -m "Whole-campaign analyzer evidence for ${{ github.sha }}"
+          git push origin HEAD:work/visual-analyzer-evidence-002-${{ github.run_id }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-analyzer-${{ github.sha }}
+          path: |
+            out/analyzer-evidence/
+            out/reference-evidence/
+          retention-days: 30
+          if-no-files-found: error
+  quality-sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install software Vulkan render surface
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers vulkan-tools
+      - name: Acquire pinned shared-baseline engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Identify actual software renderer
+        run: |
+          python - <<'PY'
+          import glob, os
+          drivers = glob.glob("/usr/share/vulkan/icd.d/*lvp*.json")
+          if len(drivers) != 1: raise RuntimeError("Expected one explicit lavapipe driver")
+          with open(os.environ["GITHUB_ENV"],"a") as out:
+              out.write("VK_ICD_FILENAMES="+drivers[0]+"\n")
+              out.write("LIBGL_ALWAYS_SOFTWARE=1\n")
+              out.write("LP_NUM_THREADS=4\n")
+          PY
+      - name: Sixty-second representative quality sweep and matched views
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" python tests/visual/fx_quality_check.py --godot "$ES_GODOT" --output out/quality-evidence
+      - name: Preserve actual quality observations including adverse results
+        if: always()
+        run: |
+          if [ -d out/quality-evidence ]; then
+            mkdir -p presentation/telemetry/evidence/quality-${{ github.run_id }}
+            cp -a out/quality-evidence/. presentation/telemetry/evidence/quality-${{ github.run_id }}/
+            git config user.name "Entropy Visual Qualification"
+            git config user.email "261801702+techrote@users.noreply.github.com"
+            git add -f presentation/telemetry/evidence
+            git commit -m "Software Vulkan quality evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-quality-evidence-002-${{ github.run_id }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-quality-${{ github.sha }}
+          path: |
+            out/quality-evidence/
+            out/visual-toolchain/godot-receipt.json
+          retention-days: 30
+          if-no-files-found: error
