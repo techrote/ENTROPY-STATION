@@ -1,0 +1,48 @@
+{
+  "status": "INCOMPLETE",
+  "native_source_inventory_sha256": "2d9fcca2a8419c251514f55cac1928057f4f52f734f8703873c73e57c6fd8474",
+  "target_name": "entropy-ccd-diagnostic-observed005-native",
+  "original_lock_sha256": "a92bfe79c5b0da17e5b5362ae8444d6371985230d40a15a714bf99b66e2bfa1d",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--format-version=1"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-observer009/work/probe",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.06496410299999411,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "metadata.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--offline",
+        "--locked",
+        "--bin",
+        "entropy-ccd-diagnostic-observed005-native",
+        "-j",
+        "2"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-observer009/work/probe",
+      "returncode": 101,
+      "process_returncode": 101,
+      "elapsed_s": 5.473201376999981,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "build.log"
+    }
+  ],
+  "original_resolved_native_feature_union_verified": true
+}

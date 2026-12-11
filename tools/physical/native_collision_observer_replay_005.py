@@ -168,7 +168,9 @@ def main():
         verify(roots,inventory);report["runs"]=[]
         for phase in ("unobserved","observed"):
             output=evidence/phase;output.mkdir()
-            if phase=="observed":report["observer_source_delta"]=apply_observer(roots["rapier3d"])
+            if phase=="observed":
+                report["observer_source_delta"]=apply_observer(roots["rapier3d"])
+                report["observed_native_source_archive"]=archive_sources(work,evidence)
             actual={n:source_rows(p) for n,p in roots.items()};write_json(output/"native-source-inventory.json",actual)
             target="entropy-ccd-diagnostic-"+phase+"005-native"
             (project/"Cargo.toml").write_text(manifest+'\n[[bin]]\nname='+json.dumps(target)+'\npath="src/main.rs"\n')

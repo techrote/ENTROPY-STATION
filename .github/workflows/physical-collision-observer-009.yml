@@ -45,7 +45,7 @@ jobs:
           path: ${{ runner.temp }}/observer-upstream
       - name: Install exact native compiler
         run: rustup toolchain install 1.94.0 --profile minimal
-      - name: Qualify unique query target and exact-record observer replay
+      - name: Qualify explicit std observer formatting and exact-record replay
         run: python tools/physical/native_collision_observer_replay_005.py --upstream "${{ runner.temp }}/observer-upstream" --root "${{ runner.temp }}/collision-observer009" --jobs 2
       - name: Preserve upstream identity and observed outcome
         if: always()

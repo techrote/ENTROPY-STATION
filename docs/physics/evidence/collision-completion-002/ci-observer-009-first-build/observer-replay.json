@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "INCOMPLETE",
+  "source": {
+    "commit": "fd58b6f57696c7f4db43674986b8a32fe71bb973",
+    "tree": "f08088d03dfd27074d91bd6ffd4323fc769312ad",
+    "dirty": false
+  },
+  "frozen_physical_source": "79eff58b3f8337adaf69ca6e03e2aa29845264a7",
+  "frozen_artifact_id": 16561154606,
+  "frozen_workflow_run": 48860485703,
+  "physical_candidate_status": "D050_REJECTED_UNCHANGED",
+  "implementation_scope": "Observer only; no new physical variant",
+  "cases": [
+    "wren_yaw15_60hz",
+    "wren_yaw45_240hz"
+  ],
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "fetch",
+        "--locked"
+      ],
+      "working_directory": "/home/runner/work/_temp/collision-observer009/work/probe",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.3652008709999848,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "fetch.log"
+    }
+  ],
+  "instrument": {
+    "original_combined_sha256": "00e66a4216d33ae064fb06ff60e1e2cc4a124691d3be2fa161ca7ef1ef619368",
+    "executed_combined_sha256": "576838e46c6436e0bc25948ffdc068bfcb70afbcf8ad405debece5f5d21eaf2a",
+    "diagnostic_sha256": "0e5a4143b4e93857f2efeb73f99da4badad047d1a440751c5a997b3e0028f2f6",
+    "original_modules_byte_identical": true,
+    "additional_driver_change": "Separate clone adds before-step log markers and bounded case entry"
+  },
+  "query_contracts": {
+    "test_name": "additional54 actual-native prefix query contracts / 216",
+    "scenarios": 54,
+    "checks": 216,
+    "failures": 12,
+    "raw_sha256": "2950080ef564cdb180c197358689b5903a240e9b454e269a002eae53f5b0f910",
+    "build_receipt_sha256": "9b20760440baf0417c9f317e450b5ecb8e3fdb7277b01fc279950630352eeef7"
+  },
+  "runs": [
+    {
+      "phase": "unobserved",
+      "case": "wren_yaw15_60hz",
+      "run": {
+        "command": [
+          "/home/runner/work/_temp/collision-observer009/evidence/unobserved/entropy-ccd-diagnostic-unobserved005-native"
+        ],
+        "working_directory": "/home/runner/work/_temp/collision-observer009/evidence/unobserved",
+        "returncode": 0,
+        "process_returncode": 0,
+        "elapsed_s": 0.016232518999999,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "wren_yaw15_60hz.log"
+      },
+      "raw_sha256": "9af5900cd8c67ce84e61635d3e706e1ea7f371e16fd77e1fd7df0c3b62c6b274",
+      "binary_sha256": "de17168b6c3210559614d39c7ef6bff6a6371bacd536072ffd2b113254493768",
+      "build_receipt_sha256": "51916f38af00da8c420772e3429f38f19373e8e6d3034de967fa6876edbffbf0",
+      "complete_physical_record_byte_identical_to_rejected79": true,
+      "retained_checks": {
+        "contact_fixture_has_reaction": true,
+        "finite": true,
+        "noncontact_has_no_reaction": true,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": false
+      },
+      "peak_depth_m": 0.13460747691886343,
+      "reaction_steps": 6
+    },
+    {
+      "phase": "unobserved",
+      "case": "wren_yaw45_240hz",
+      "run": {
+        "command": [
+          "/home/runner/work/_temp/collision-observer009/evidence/unobserved/entropy-ccd-diagnostic-unobserved005-native"
+        ],
+        "working_directory": "/home/runner/work/_temp/collision-observer009/evidence/unobserved",
+        "returncode": 0,
+        "process_returncode": 0,
+        "elapsed_s": 0.06448270699999625,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "wren_yaw45_240hz.log"
+      },
+      "raw_sha256": "9ebebff6019a41fa1ed5e080025d9f9aa48829f8d8d8912f00e79a804bce9bc2",
+      "binary_sha256": "de17168b6c3210559614d39c7ef6bff6a6371bacd536072ffd2b113254493768",
+      "build_receipt_sha256": "51916f38af00da8c420772e3429f38f19373e8e6d3034de967fa6876edbffbf0",
+      "complete_physical_record_byte_identical_to_rejected79": true,
+      "retained_checks": {
+        "contact_fixture_has_reaction": false,
+        "finite": true,
+        "noncontact_has_no_reaction": true,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": true
+      },
+      "peak_depth_m": 0.0,
+      "reaction_steps": 0
+    }
+  ],
+  "observer_source_delta": [
+    {
+      "path": "src/dynamics/ccd/sweeps.rs",
+      "before_sha256": "4eda1f01ad7efb0d628b34739756d3bd3c8128895f0fedfb0ec3420f5fc6f14a",
+      "after_sha256": "d78e035ec4c2adf5aa50a033e0600273e833f8f5d1d5c832a5589f18fc8c80c8",
+      "changes": "Read-only diagnostic logging; complete physical-record identity is a separate required gate"
+    },
+    {
+      "path": "src/dynamics/ccd/ccd_solver.rs",
+      "before_sha256": "a350842c39aedc75513616b6ae329ea7b21cd91d1f2e97bdfdfa9cb14ed7e4c1",
+      "after_sha256": "e6539e464f1f790af972542dae5dd318bd02a51c0ad3695ef08e0188771d54be",
+      "changes": "Read-only diagnostic logging; complete physical-record identity is a separate required gate"
+    },
+    {
+      "path": "src/geometry/narrow_phase/pair_update.rs",
+      "before_sha256": "9115a81ee9bc879c51f143bc3f2b2c96eab196950654f9a5e6f678812376a80d",
+      "after_sha256": "2d25c93304c61d26b17682558726b3a7c801c81a82bb1acc3fda550f2e7c8616",
+      "changes": "Read-only diagnostic logging; complete physical-record identity is a separate required gate"
+    }
+  ],
+  "failure": "AssertionError: observed native diagnostic compilation failed"
+}

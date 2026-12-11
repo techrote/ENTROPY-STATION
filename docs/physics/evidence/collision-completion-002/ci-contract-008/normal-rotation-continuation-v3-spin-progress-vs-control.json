@@ -1,0 +1,418 @@
+{
+  "reference": "authenticated D021 none",
+  "candidate": "normal-rotation-continuation-v3-spin",
+  "cohort": "progress",
+  "test_name": "additional72 common-velocity contact progress / 504",
+  "checks": 504,
+  "reference_failures": 27,
+  "candidate_failures": 36,
+  "closed_checks": [
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03421573275291834,
+      "after_depth_m": 0.0,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.03421695464729457,
+      "after_depth_m": 0.0,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+      "before_depth_m": 0.034217669903873316,
+      "after_depth_m": 0.001061454166509157,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress1_wren_yaw15_60hz",
+      "before_depth_m": 0.23638866367933797,
+      "after_depth_m": 0.0,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress1_wren_yaw_tight_nearmiss_60hz",
+      "before_depth_m": 0.09551502021104152,
+      "after_depth_m": 0.0,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress1_wren_yaw_tight_nearmiss_120hz",
+      "before_depth_m": 0.013699900402742937,
+      "after_depth_m": 0.0,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress1_wren_yaw_tight_nearmiss_240hz",
+      "before_depth_m": 0.012061071808232349,
+      "after_depth_m": 5.348069630550789e-05,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03380189770511888,
+      "after_depth_m": 0.0,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.033803209007303825,
+      "after_depth_m": 0.0,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_240hz",
+      "before_depth_m": 0.03380386465922558,
+      "after_depth_m": 0.0010451523758162606,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress2_wren_yaw15_120hz",
+      "before_depth_m": 0.03554784090541152,
+      "after_depth_m": 0.001189788842994588,
+      "check": "unmodified_5mm_exploratory_depth"
+    }
+  ],
+  "regressed_checks": [
+    {
+      "case": "progress0_wren_yaw15_240hz",
+      "before_depth_m": 0.0018974545995698033,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress0_wren_yaw15_240hz",
+      "before_depth_m": 0.0018974545995698033,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_60hz",
+      "before_depth_m": 9.975355065861002e-05,
+      "after_depth_m": 9.975355065861002e-05,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_60hz",
+      "before_depth_m": 9.975355065861002e-05,
+      "after_depth_m": 9.975355065861002e-05,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_120hz",
+      "before_depth_m": 2.555010596561047e-05,
+      "after_depth_m": 2.555010596561047e-05,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_120hz",
+      "before_depth_m": 2.555010596561047e-05,
+      "after_depth_m": 2.555010596561047e-05,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_240hz",
+      "before_depth_m": 1.7723455497886675e-05,
+      "after_depth_m": 1.7723455497886675e-05,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_240hz",
+      "before_depth_m": 1.7723455497886675e-05,
+      "after_depth_m": 1.7723455497886675e-05,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03421573275291834,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03421573275291834,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.03421695464729457,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.03421695464729457,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress1_wren_yaw15_60hz",
+      "before_depth_m": 0.23638866367933797,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress1_wren_yaw15_60hz",
+      "before_depth_m": 0.23638866367933797,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress1_wren_yaw15_240hz",
+      "before_depth_m": 0.0019044874836720016,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress1_wren_yaw15_240hz",
+      "before_depth_m": 0.0019044874836720016,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03380189770511888,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03380189770511888,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.033803209007303825,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.033803209007303825,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    }
+  ],
+  "physical_depth_increases": [],
+  "remaining_failed_checks": [
+    {
+      "case": "progress0_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03432078593848287,
+      "after_depth_m": 0.03432078593848287,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress0_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.034321948229055876,
+      "after_depth_m": 0.01658080457284461,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress0_capsule_near_parallel_z001_1mps_240hz",
+      "before_depth_m": 0.03432263368247068,
+      "after_depth_m": 0.007909669873569336,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress0_wren_yaw15_60hz",
+      "before_depth_m": 0.23661276337260095,
+      "after_depth_m": 0.026161280855787394,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress0_wren_yaw15_120hz",
+      "before_depth_m": 0.03411758515793584,
+      "after_depth_m": 0.03386233430308283,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress0_wren_yaw15_240hz",
+      "before_depth_m": 0.0018974545995698033,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress0_wren_yaw15_240hz",
+      "before_depth_m": 0.0018974545995698033,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_60hz",
+      "before_depth_m": 9.975355065861002e-05,
+      "after_depth_m": 9.975355065861002e-05,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_60hz",
+      "before_depth_m": 9.975355065861002e-05,
+      "after_depth_m": 9.975355065861002e-05,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_60hz",
+      "before_depth_m": 9.975355065861002e-05,
+      "after_depth_m": 9.975355065861002e-05,
+      "check": "noncontact_has_no_reaction"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_120hz",
+      "before_depth_m": 2.555010596561047e-05,
+      "after_depth_m": 2.555010596561047e-05,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_120hz",
+      "before_depth_m": 2.555010596561047e-05,
+      "after_depth_m": 2.555010596561047e-05,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_120hz",
+      "before_depth_m": 2.555010596561047e-05,
+      "after_depth_m": 2.555010596561047e-05,
+      "check": "noncontact_has_no_reaction"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_240hz",
+      "before_depth_m": 1.7723455497886675e-05,
+      "after_depth_m": 1.7723455497886675e-05,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_240hz",
+      "before_depth_m": 1.7723455497886675e-05,
+      "after_depth_m": 1.7723455497886675e-05,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress0_wren_yaw_tight_nearmiss_240hz",
+      "before_depth_m": 1.7723455497886675e-05,
+      "after_depth_m": 1.7723455497886675e-05,
+      "check": "noncontact_has_no_reaction"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03421573275291834,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03421573275291834,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.03421695464729457,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.03421695464729457,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress1_wren_yaw15_60hz",
+      "before_depth_m": 0.23638866367933797,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress1_wren_yaw15_60hz",
+      "before_depth_m": 0.23638866367933797,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress1_wren_yaw15_120hz",
+      "before_depth_m": 0.03440698932649733,
+      "after_depth_m": 0.02441122925176642,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress1_wren_yaw15_240hz",
+      "before_depth_m": 0.0019044874836720016,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress1_wren_yaw15_240hz",
+      "before_depth_m": 0.0019044874836720016,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress1_wren_yaw_tight_nearmiss_60hz",
+      "before_depth_m": 0.09551502021104152,
+      "after_depth_m": 0.0,
+      "check": "noncontact_has_no_reaction"
+    },
+    {
+      "case": "progress1_wren_yaw_tight_nearmiss_120hz",
+      "before_depth_m": 0.013699900402742937,
+      "after_depth_m": 0.0,
+      "check": "noncontact_has_no_reaction"
+    },
+    {
+      "case": "progress1_wren_yaw_tight_nearmiss_240hz",
+      "before_depth_m": 0.012061071808232349,
+      "after_depth_m": 5.348069630550789e-05,
+      "check": "noncontact_has_no_reaction"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03380189770511888,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.03380189770511888,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.033803209007303825,
+      "after_depth_m": 0.0,
+      "check": "continued_common_motion_after_contact"
+    },
+    {
+      "case": "progress2_capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.033803209007303825,
+      "after_depth_m": 0.0,
+      "check": "final_quarter_common_motion_within_original5mm_bound"
+    },
+    {
+      "case": "progress2_wren_yaw15_60hz",
+      "before_depth_m": 0.23550628721161715,
+      "after_depth_m": 0.047534254861283154,
+      "check": "unmodified_5mm_exploratory_depth"
+    },
+    {
+      "case": "progress2_wren_yaw_tight_nearmiss_60hz",
+      "before_depth_m": 0.0,
+      "after_depth_m": 0.0,
+      "check": "noncontact_has_no_reaction"
+    },
+    {
+      "case": "progress2_wren_yaw_tight_nearmiss_120hz",
+      "before_depth_m": 0.0,
+      "after_depth_m": 0.0,
+      "check": "noncontact_has_no_reaction"
+    },
+    {
+      "case": "progress2_wren_yaw_tight_nearmiss_240hz",
+      "before_depth_m": 0.0,
+      "after_depth_m": 0.0,
+      "check": "noncontact_has_no_reaction"
+    }
+  ]
+}

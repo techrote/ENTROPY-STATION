@@ -36,6 +36,7 @@ def emit(event, fields, indent="    "):
         text = isinstance(expression, tuple)
         if text:
             expression = expression[0]
+        expression = expression.replace("format!(", "::std::format!(")
         fmt += ',' + json.dumps(name) + (':"{}"' if text else ':{:?}')
         args.append(expression)
     fmt += '}}'

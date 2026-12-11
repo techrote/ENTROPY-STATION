@@ -1,0 +1,102 @@
+   Compiling rapier3d v0.36.1 (/home/runner/work/_temp/collision-observer009/work/sources/rapier3d)
+error: cannot find macro `format` in this scope
+   --> /home/runner/work/_temp/collision-observer009/work/sources/rapier3d/src/dynamics/ccd/sweeps.rs:834:357
+    |
+834 | ...rent2.handle.into_raw_parts().0, dt, rotating, hit.fraction, format!("{:?}",hit.status), format!("{:?}",accepted), limit);
+    |                                                                 ^^^^^^
+    |
+help: consider importing one of these macros
+    |
+ 16 + use std::format;
+    |
+ 16 + use alloc::format;
+    |
+
+error: cannot find macro `format` in this scope
+   --> /home/runner/work/_temp/collision-observer009/work/sources/rapier3d/src/dynamics/ccd/sweeps.rs:834:385
+    |
+834 | ...).0, dt, rotating, hit.fraction, format!("{:?}",hit.status), format!("{:?}",accepted), limit);
+    |                                                                 ^^^^^^
+    |
+help: consider importing one of these macros
+    |
+ 16 + use std::format;
+    |
+ 16 + use alloc::format;
+    |
+
+error: cannot find macro `format` in this scope
+    --> /home/runner/work/_temp/collision-observer009/work/sources/rapier3d/src/dynamics/ccd/sweeps.rs:1083:178
+     |
+1083 | ...},\"query\":\"{}\"}}", iteration, fraction, last_separated, format!("{:?}",prefix_query));
+     |                                                                ^^^^^^
+     |
+help: consider importing one of these macros
+     |
+  16 + use std::format;
+     |
+  16 + use alloc::format;
+     |
+
+error: cannot find macro `format` in this scope
+   --> /home/runner/work/_temp/collision-observer009/work/sources/rapier3d/src/dynamics/ccd/sweeps.rs:984:165
+    |
+984 | ...gin\":{:?},\"query\":\"{}\"}}", iteration, fraction, margin, format!("{:?}",raw_query));
+    |                                                                 ^^^^^^
+    |
+help: consider importing one of these macros
+    |
+ 16 + use std::format;
+    |
+ 16 + use alloc::format;
+    |
+
+error: cannot find macro `format` in this scope
+   --> /home/runner/work/_temp/collision-observer009/work/sources/rapier3d/src/dynamics/ccd/sweeps.rs:959:139
+    |
+959 | ...\"relative_translation\":{:?},\"relative_rotation\":{:?}}}", format!("{:?}",initial_query), initial.translation.to_array(), init...
+    |                                                                 ^^^^^^
+    |
+help: consider importing one of these macros
+    |
+ 16 + use std::format;
+    |
+ 16 + use alloc::format;
+    |
+
+error: cannot find macro `format` in this scope
+   --> /home/runner/work/_temp/collision-observer009/work/sources/rapier3d/src/dynamics/ccd/sweeps.rs:795:98
+    |
+795 |             entropy_diagnostic!("{{\"event\":\"physical_admission_return\",\"future\":\"{}\"}}", format!("{:?}",physical_hit));
+    |                                                                                                  ^^^^^^
+    |
+help: consider importing one of these macros
+    |
+ 16 + use std::format;
+    |
+ 16 + use alloc::format;
+    |
+
+error: cannot find macro `format` in this scope
+   --> /home/runner/work/_temp/collision-observer009/work/sources/rapier3d/src/dynamics/ccd/sweeps.rs:773:89
+    |
+773 |         entropy_diagnostic!("{{\"event\":\"translated_admission\",\"result\":\"{}\"}}", format!("{:?}",physical_hit));
+    |                                                                                         ^^^^^^
+    |
+help: consider importing one of these macros
+    |
+ 16 + use std::format;
+    |
+ 16 + use alloc::format;
+    |
+
+warning: unused import: `crate::utils::ScalarType`
+  --> /home/runner/work/_temp/collision-observer009/work/sources/rapier3d/src/dynamics/solver/joint_constraint/joint_constraint_builder.rs:16:5
+   |
+16 |     crate::utils::ScalarType,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rapier3d` (lib) generated 1 warning
+error: could not compile `rapier3d` (lib) due to 7 previous errors; 1 warning emitted
