@@ -1,0 +1,54 @@
+--- a/src/dynamics/ccd/ccd_solver.rs
++++ b/src/dynamics/ccd/ccd_solver.rs
+@@ -362,7 +362,50 @@
+                     &rb.pos.next_position,
+                     rb.mprops.local_mprops.local_com,
+                 );
+-                rb.pos.next_position = sweep.transform_at(result.fraction);
++
++                let clamped_pose = sweep.transform_at(result.fraction);
++                #[cfg(feature = "dim3")]
++                let boundary_observation = {
++                    use crate::dynamics::rigid_body::{angular_inertia_f64, angular_vector_f64};
++                    let principal = rb.mprops.local_mprops.principal_inertia();
++                    let frame = rb.mprops.local_mprops.principal_inertia_local_frame;
++                    let angular = angular_vector_f64(rb.vels.angvel);
++                    let before_spin = angular_inertia_f64(rb.pos.next_position.rotation * frame, principal) * angular;
++                    let after_unchanged_spin = angular_inertia_f64(clamped_pose.rotation * frame, principal) * angular;
++                    let before_center = rb.pos.next_position * rb.mprops.local_mprops.local_com;
++                    let after_center = clamped_pose * rb.mprops.local_mprops.local_com;
++                    let cached = rb.angular_momentum;
++                    let angular_valid = cached.is_some_and(|s| s.rotation == rb.pos.next_position.rotation
++                        && s.angular == rb.vels.angvel && s.principal == principal && s.frame == frame);
++                    let linear_valid = rb.translation_state.is_some_and(|s|
++                        s.expected_pose == rb.pos.next_position && s.velocity == rb.vels.linvel
++                        && s.mass == rb.mass() && s.local_com == rb.mprops.local_mprops.local_com);
++                    (before_spin, after_unchanged_spin, before_center, after_center,
++                     angular_valid, linear_valid, cached, rb.vels.angvel)
++                };
++
++                #[cfg(all(feature = "dim3", feature = "std"))]
++                {
++                    use crate::dynamics::rigid_body::{angular_inertia_f64, angular_vector_f64};
++                    let (before, unchanged, old_center, new_center, valid, linear_valid, cached, old_omega) = boundary_observation;
++                    let principal = rb.mprops.local_mprops.principal_inertia();
++                    let frame = rb.mprops.local_mprops.principal_inertia_local_frame;
++                    let actual = angular_inertia_f64(clamped_pose.rotation * frame, principal)
++                        * angular_vector_f64(rb.vels.angvel);
++                    let retained = cached.map(|s| std::format!("{:?}", [s.world.x, s.world.y, s.world.z]))
++                        .unwrap_or_else(|| "null".into());
++                    let momentum = angular_vector_f64(rb.vels.linvel) * rb.mass() as f64;
++                    std::eprintln!("ES005_CCD_BOUNDARY {{\"fraction\":{},\"before_spin\":{:?},\"unchanged_spin_at_clamped_frame\":{:?},\"actual_spin_after\":{:?},\"retained_spin\":{},\"old_center\":{:?},\"clamped_center\":{:?},\"linear_momentum\":{:?},\"angular_cache_valid_before\":{},\"linear_cache_valid_before\":{},\"omega_before\":{:?},\"omega_after\":{:?}}}",
++                        result.fraction,
++                        [before.x,before.y,before.z], [unchanged.x,unchanged.y,unchanged.z],
++                        [actual.x,actual.y,actual.z], retained,
++                        [old_center.x,old_center.y,old_center.z], [new_center.x,new_center.y,new_center.z],
++                        [momentum.x,momentum.y,momentum.z], valid, linear_valid,
++                        [old_omega.x,old_omega.y,old_omega.z],
++                        [rb.vels.angvel.x,rb.vels.angvel.y,rb.vels.angvel.z]);
++                }
++                rb.pos.next_position = clamped_pose;
++
+             }
+         }
+     }

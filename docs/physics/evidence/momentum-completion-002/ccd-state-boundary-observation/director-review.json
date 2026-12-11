@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "status": "READ_ONLY_CLAMP_CAUSAL_DISCONTINUITY_REPRODUCED",
+  "scope": "Authenticated collision continuation source only; not D021 application failure closure",
+  "source_ci_run": 48847433112,
+  "source_artifact_id": 16556233049,
+  "derived_inventory_sha256": "3d0e9c7372c23fa405ac9d3b1d0ea0e926e8b4480d4a561a28cd9ce5f1b4e828",
+  "original120_reference_sha256": "f8cff227693954f499e95b8fda81be0b155b8aac23ddf522791e635d3e5258e8",
+  "original20_parsed_records_identical_to_CI": true,
+  "clamp_count": 42,
+  "clamps_with_valid_postsolve_angular_cache": 42,
+  "original_checks": 120,
+  "unexpected_failed_checks": 6,
+  "expected_gyro_disabled_failures": 2,
+  "mechanism": "Internal CCD pose truncation rotates the body after solve without transporting omega to the clamped inertia frame. The postsolve retained world-H cache is valid before this internal change, then invalidated at the next phase. No contact impulse is applied at the clamp.",
+  "target_cases": [
+    {
+      "case": "utility_60hz_head_on",
+      "clamp_count": 4,
+      "angular_cache_valid_count": 4,
+      "linear_cache_valid_count": 4,
+      "positive_fraction_count": 4,
+      "original_failed_checks": [
+        "final_native_effective_angular_momentum",
+        "final_physical_angular_momentum"
+      ],
+      "original_final_physical_H_error": 0.001108189427775772,
+      "original_final_effective_H_error": 0.001104311318262907,
+      "sum_same_omega_clamp_H_jump": [
+        -0.0010725580057145366,
+        3.749204739914699e-07,
+        1.1554823581047216e-06
+      ],
+      "sum_actual_clamp_H_jump": [
+        -0.0010725580057145366,
+        3.749204739914699e-07,
+        1.1554823581047216e-06
+      ],
+      "peak_clamp_spin_jump_if_omega_unchanged": 0.0006196079444801471,
+      "peak_actual_clamp_H_jump": 0.0006196091516090849
+    },
+    {
+      "case": "utility_240hz_head_on",
+      "clamp_count": 10,
+      "angular_cache_valid_count": 10,
+      "linear_cache_valid_count": 10,
+      "positive_fraction_count": 10,
+      "original_failed_checks": [
+        "final_native_effective_angular_momentum",
+        "final_physical_angular_momentum"
+      ],
+      "original_final_physical_H_error": 1.6676385845840933,
+      "original_final_effective_H_error": 1.667633119930993,
+      "sum_same_omega_clamp_H_jump": [
+        -1.6676382293114373,
+        -0.0004924415181017189,
+        0.00019824550115168078
+      ],
+      "sum_actual_clamp_H_jump": [
+        -1.6676382293114373,
+        -0.0004924415181017189,
+        0.00019824550115168078
+      ],
+      "peak_clamp_spin_jump_if_omega_unchanged": 0.2103657736313594,
+      "peak_actual_clamp_H_jump": 0.21036577365593026
+    },
+    {
+      "case": "cutter_240hz_head_on",
+      "clamp_count": 8,
+      "angular_cache_valid_count": 8,
+      "linear_cache_valid_count": 8,
+      "positive_fraction_count": 8,
+      "original_failed_checks": [
+        "final_native_effective_angular_momentum",
+        "final_physical_angular_momentum"
+      ],
+      "original_final_physical_H_error": 0.9094584099182831,
+      "original_final_effective_H_error": 0.9094244826526702,
+      "sum_same_omega_clamp_H_jump": [
+        0.9095295982701297,
+        0.0006500831420003182,
+        0.00020259210696718945
+      ],
+      "sum_actual_clamp_H_jump": [
+        0.9095295982701297,
+        0.0006500831420003182,
+        0.00020259210696718945
+      ],
+      "peak_clamp_spin_jump_if_omega_unchanged": 1.2401551268225477,
+      "peak_actual_clamp_H_jump": 1.2401551268225477
+    }
+  ],
+  "important_limit": "The D021 cutter60/120 failures are not attributed to this: observed clamp spin jumps for those two cases are zero. No original gate is waived.",
+  "next": "Probe guarded per-body retained-world-spin transport across internal changed-orientation CCD clamp; no pair/global/orbital residual correction.",
+  "physical_correction_selected": false
+}

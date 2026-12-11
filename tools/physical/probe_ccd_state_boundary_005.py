@@ -52,7 +52,11 @@ TRANSPORT_ANGULAR = r'''
                     // authored pose change. Preserve the same body's retained
                     // world spin momentum at the newly published inertia frame.
                     // No pair residual, world-origin adjustment or new impulse.
-                    if state.rotation == rb.pos.next_position.rotation
+                    if rb.is_dynamic() && rb.forces.gyroscopic_forces_enabled
+                        && rb.is_rotation_locked() == [false; 3]
+                        && state.principal.min_element() > 0.0
+                        && clamped_pose.rotation != state.rotation
+                        && state.rotation == rb.pos.next_position.rotation
                         && state.angular == rb.vels.angvel
                         && state.principal == rb.mprops.local_mprops.principal_inertia()
                         && state.frame == rb.mprops.local_mprops.principal_inertia_local_frame
@@ -78,10 +82,10 @@ OBSERVE_AFTER = r'''
                     let frame = rb.mprops.local_mprops.principal_inertia_local_frame;
                     let actual = angular_inertia_f64(clamped_pose.rotation * frame, principal)
                         * angular_vector_f64(rb.vels.angvel);
-                    let retained = cached.map(|s| format!("{:?}", [s.world.x, s.world.y, s.world.z]))
+                    let retained = cached.map(|s| std::format!("{:?}", [s.world.x, s.world.y, s.world.z]))
                         .unwrap_or_else(|| "null".into());
                     let momentum = angular_vector_f64(rb.vels.linvel) * rb.mass() as f64;
-                    eprintln!("ES005_CCD_BOUNDARY {{\"fraction\":{},\"before_spin\":{:?},\"unchanged_spin_at_clamped_frame\":{:?},\"actual_spin_after\":{:?},\"retained_spin\":{},\"old_center\":{:?},\"clamped_center\":{:?},\"linear_momentum\":{:?},\"angular_cache_valid_before\":{},\"linear_cache_valid_before\":{},\"omega_before\":{:?},\"omega_after\":{:?}}",
+                    std::eprintln!("ES005_CCD_BOUNDARY {{\"fraction\":{},\"before_spin\":{:?},\"unchanged_spin_at_clamped_frame\":{:?},\"actual_spin_after\":{:?},\"retained_spin\":{},\"old_center\":{:?},\"clamped_center\":{:?},\"linear_momentum\":{:?},\"angular_cache_valid_before\":{},\"linear_cache_valid_before\":{},\"omega_before\":{:?},\"omega_after\":{:?}}}",
                         result.fraction,
                         [before.x,before.y,before.z], [unchanged.x,unchanged.y,unchanged.z],
                         [actual.x,actual.y,actual.z], retained,
@@ -99,6 +103,7 @@ def main():
     p.add_argument("--base-work", type=Path, required=True)
     p.add_argument("--derived-source", type=Path, help="Authenticated collision source archive root with operational/native-source-inventory.json")
     p.add_argument("--reference-raw", type=Path, help="Immutable original120 log for observation-only equality proof")
+    p.add_argument("--shared-parry", type=Path, help="Read-only previously compiled Parry source with exactly the authenticated inventory")
     p.add_argument("--variant", choices=("observe", "transport-angular"), required=True)
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--reports", type=Path, required=True)
@@ -154,6 +159,12 @@ def main():
                                       "after_sha256": digest(native), "patch_sha256": digest(reports / "ccd-state-boundary.patch")}]
         manifest = work / "probe/Cargo.toml"
         manifest.write_text(manifest.read_text().replace(str(args.base_work.resolve()), str(work)))
+        if args.shared_parry:
+            shared_parry = args.shared_parry.resolve()
+            if source_rows(shared_parry) != canonical_rows(inventory["parry3d"]):
+                raise ValueError("Shared Parry source differs from authenticated inventory")
+            manifest.write_text(manifest.read_text().replace(str(work / "parry3d"), str(shared_parry)))
+            receipt["shared_parry_source"] = str(shared_parry)
         env = os.environ.copy()
         env.update(CARGO_TARGET_DIR=str(target), CARGO_BUILD_JOBS="1", CARGO_INCREMENTAL="0",
                    CARGO_PROFILE_DEV_DEBUG="0", CARGO_PROFILE_DEV_OPT_LEVEL="1")
@@ -174,6 +185,8 @@ def main():
         build = run(["cargo", "+" + RUST_TOOLCHAIN, "build", "--locked", "--offline"], "build", 900)
         if build.returncode:
             raise RuntimeError("Native CCD boundary experiment compilation failed")
+        if args.shared_parry and source_rows(shared_parry) != canonical_rows(inventory["parry3d"]):
+            raise ValueError("Read-only shared Parry source changed during compilation")
         executable = work / ("native-ccd-boundary-" + args.variant)
         shutil.copy2(target / "debug/entropy-native-momentum", executable)
         receipt.update(status="BUILT_NOT_PHYSICS_QUALIFIED", executable=str(executable), executable_sha256=digest(executable),
