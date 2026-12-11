@@ -48,7 +48,13 @@ class CallbackSampler extends Node:
             set_physics_process(false)
 
 func _initialize() -> void:
+    phase("initialize")
     call_deferred("_run")
+
+func phase(label: String) -> void:
+    print("ES_SCALING_PHASE " + JSON.stringify({"phase": label, "checks": checks,
+        "failures": failures, "physics_tick": Engine.get_physics_frames(),
+        "monotonic_ms": Time.get_ticks_msec()}))
 
 func check(condition: bool, label: String) -> void:
     checks += 1
@@ -164,6 +170,7 @@ func statistics(values: Array[float]) -> Dictionary:
         "max": ordered[-1]}
 
 func active_cohort(dimensions: int, count: int, use_cache: bool) -> Dictionary:
+    phase("cohort_begin:" + str(dimensions) + ":" + str(count) + ":" + str(use_cache))
     var sampler := CallbackSampler.new()
     var ids: Array[String] = MODEL.DEFINITIONS.ids()
     for i in range(count):
@@ -208,10 +215,13 @@ func active_cohort(dimensions: int, count: int, use_cache: bool) -> Dictionary:
     check(finite_state, "active_body_state_finite:" + str(dimensions) + ":" + str(count) + ":" + str(use_cache))
     sampler.queue_free()
     await process_frame
+    phase("cohort_complete:" + str(dimensions) + ":" + str(count) + ":" + str(use_cache))
     return row
 
 func _run() -> void:
+    phase("numerical_equivalence_begin")
     cache_equivalence()
+    phase("numerical_equivalence_complete")
     var rows: Array[Dictionary] = []
     for dimensions in [2, 3]:
         for count in [1, 8, 32]:

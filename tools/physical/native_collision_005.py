@@ -104,13 +104,15 @@ def apply_swept_index_patch(rapier_source: Path, reports: Path, dimension: str):
         "    is_bullet, map_bodies_parallel, sweep_fast_body, entropy_collect_relative_targets,")
     ccd = _replace_once(ccd,
         "        let fractions = map_bodies_parallel(&fast_bodies, hooks, |handle, hooks| {",
-        "        let relative_targets = entropy_collect_relative_targets(\n"
-        "            bodies, colliders, dt, linear_slop, PseudoHitMode::Ignore,\n"
+        "        let relative_targets = fast_bodies.iter().any(|h| is_bullet(&bodies[*h])).then(||\n"
+        "            entropy_collect_relative_targets(\n"
+        "                bodies, colliders, dt, linear_slop, PseudoHitMode::Ignore,\n"
+        "            )\n"
         "        );\n"
         "        let fractions = map_bodies_parallel(&fast_bodies, hooks, |handle, hooks| {")
     ccd = _replace_once(ccd,
         "                CcdTargets::FullBvh(bvh),\n                dispatcher,",
-        "                CcdTargets::FullBvh(bvh),\n                Some(&relative_targets),\n                dispatcher,")
+        "                CcdTargets::FullBvh(bvh),\n                relative_targets.as_ref(),\n                dispatcher,")
     ccd = _replace_once(ccd,
         "                    targets,\n                    dispatcher,",
         "                    targets,\n                    None,\n                    dispatcher,")

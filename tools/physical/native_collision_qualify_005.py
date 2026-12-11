@@ -135,7 +135,7 @@ def main():
         # Explicit installation keeps this runner compatible with the original
         # stage helper as well as the additive candidate-aware helper.
         prepared=stage_project(stage,args.engine,args.cache)
-        expected_version="v0.36.1"
+        expected_version="0.36.1"
         if args.native_candidate:
             manifest=args.native_candidate.resolve();native=json.loads(manifest.read_text())
             expected_version=native["runtime_version"]
