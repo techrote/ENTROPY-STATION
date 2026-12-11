@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
-  "recorded_utc": "2026-12-11 21:20:40 UTC",
+  "recorded_utc": "2026-12-11 21:23:00 UTC",
   "repository": "techrote/ENTROPY-STATION",
   "pr": {
     "number": 4,
@@ -49,7 +49,6 @@
   "latest_evidence_sources": {
     "momentum": "19843e8514070e5147ec21ca5485c9772c03a6ea",
     "boundary_review": "8a9df8728481bd02d7fe26e853318931bce6dfc0",
-    "active_collision_composition": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
     "collision_causal_comparison": "997ae691a459da0f9094530bc3bcf9fd7016afef",
     "collision_continuation_qualification": "9eab6829aaed9bc5abd03f149faffc6e3efb7ab5",
     "collision_geometry_control": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
@@ -69,7 +68,8 @@
     "momentum_bounded_causal_review": "39eebc1f789f909cfa65aa6344ee9448baf4b8fc",
     "collision_D059_final_causal_receipt": "fddc90c5ba2db0c19b813b43df52124bb88ac695",
     "geometry_axis_C_native_source": "f5c98f33856c180514333be5ce82432f26acb001",
-    "geometry_axis_C_static_peer": "c27041544fbe91c6293f5de5d58d74c25f4ccde6"
+    "geometry_axis_C_static_peer": "c27041544fbe91c6293f5de5d58d74c25f4ccde6",
+    "rejected_collision_composition_7b": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0"
   },
   "rejected": [
     "first adaptive gap: tumble regression",
@@ -86,13 +86,14 @@
     "D050 harder continuation79eff58:Wren134.61mm,new240Hz no-response,239 frozen ticks,query-contract identity failure",
     "D057 A-only d0421a51:frame2 Wren70.286762→82.837263mm and peakH0.00827712→0.01317425 despite99044→43",
     "D058 B-only/A+B9ece5bff:near-miss reactions,60/504 progress failures,240 frozen ticks,37 newprogress failures,8.44–8.65x nativecost despite9909/8",
-    "D061 A+B+C f5c98f33:50/504 progress failures and239-tick complete stall despite99012/frame28 and near-miss closures"
+    "D061 A+B+C f5c98f33:50/504 progress failures and239-tick complete stall despite99012/frame28 and near-miss closures",
+    "D062 B+C f5c98f33:50/504 progress failures/max240stall;13/990,29/960,6/216query adverse; same72progress raw asABC"
   ],
   "active_next": [
-    "D055 remains sole selected comparable pair; final source/product/PR handoff in preparation",
-    "D060 B+C independent full preservation/progress/cost adjudication pending",
-    "D061 A+B+C rejected:50/504 progress failures and239-tick complete stall; no wrapper or integration",
-    "008–010 raw evidence durable at4c52a722; executable-byte limit retained"
+    "D055 is the sole selected and delivered comparable pair; global HOLD unchanged",
+    "D057 A, D058 B/AB and D061/D062 ABC/BC all rejected; no new physical variant or wrapper authorized",
+    "Finalize compact rejecting receipt/cost pointers and current-source/product/PR handoff",
+    "Durable004–007 and008–010 raw archives remain separate; preserve explicit executable-byte limits"
   ],
   "records": {
     "ledger": "delegated-completion-002-decisions.md",
@@ -104,23 +105,6 @@
     "preservation": "evidence/scoped-wrapper-003/preservation.json"
   },
   "specialists": 3,
-  "product_only": {
-    "run": 48850854296,
-    "packaging_source": "42a4263d320c0e1f2e2beeb52414b7b27ef1f699",
-    "windows_artifact": 16558385948,
-    "linux_artifact": 16559060683,
-    "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48850854296/artifacts/16558385948",
-    "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48850854296/artifacts/16559060683",
-    "guide": "delegated-completion-002-products.md",
-    "payload_bytes_unchanged": true,
-    "linux_permission_restore_required": true,
-    "status": "AUTHENTICATED_PRODUCT_AND_LAUNCH_PASS",
-    "initial_run": 48849687395,
-    "initial_windows_status": "LAUNCH_EVIDENCE_HARNESS_FAILURE_RETAINED",
-    "physics_rebuild": false,
-    "global_physical_selection": "REJECTED_D031",
-    "director_acceptance": "D041_WITHIN_EXISTING_D020_SCOPE_ONLY"
-  },
   "scoped_d047": {
     "status": "D055_SELECTED_SCOPED_PAIR_GLOBAL_HOLD",
     "physical_source": "acad51dde37f5440f823df06dad2811389b353e2",
@@ -207,7 +191,95 @@
       "path": "docs/physics/evidence/momentum-completion-002/ccd-empty-cache-native-review/director-review.json"
     }
   },
-  "active_B_retry": {
+  "observer_D059": {
+    "source": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
+    "scope": "Two-case observer-only exact-record replay; no new physical correction",
+    "momentum_peer_receipt": "39eebc1f789f909cfa65aa6344ee9448baf4b8fc",
+    "nominal_time_limit": "Raw elapsed_s in original records is nominal tick/hz, not independent internal timestep consumption",
+    "phase_limit": "Endpoint H alone does not separate contact/lever-arm exchange from private-H or CCD phase",
+    "status": "COMPLETE_OBSERVER_ONLY",
+    "run": 48874431768,
+    "artifact": 16569501328,
+    "sha256": "4ab34c6e8bdb08ab792d2b832bf44495c4cee7e5b9f193e8169e73a22d0c3421",
+    "four_exact_record_identities_pass": true,
+    "finding": "Non-separating GJK-derived certificate axis and missing invariant box-Y separating plane; arithmetic allowance not causal",
+    "final_causal_receipt": {
+      "source": "fddc90c5ba2db0c19b813b43df52124bb88ac695",
+      "path": "docs/physics/evidence/collision-completion-002/ci-interval-observer-011/director-receipt.json"
+    }
+  },
+  "geometry_axis_D060": {
+    "status": "BOTH_ROUTES_REJECTED_D061_D062_FINAL_COST_RECEIPT_PENDING",
+    "source": "f5c98f33856c180514333be5ce82432f26acb001",
+    "run": 48876415279,
+    "routes": [
+      "B+C",
+      "A+B+C"
+    ],
+    "static_peer": "c27041544fbe91c6293f5de5d58d74c25f4ccde6",
+    "physical_selection": false,
+    "wrapper_authorized": false,
+    "PR_integrated": false,
+    "D055_unchanged": true,
+    "ABC": {
+      "artifact": 16570721574,
+      "decision": "D061_REJECTED",
+      "progress_failures": 50,
+      "progress_checks": 504,
+      "selected_complete_stall_ticks": 239,
+      "native990_failures": 12,
+      "common_frame960_failures": 28,
+      "cost_status": "PENDING_FULL_AUTHENTICATION",
+      "wrapper_authorized": false
+    },
+    "BC": {
+      "artifact": 16570921834,
+      "artifact_sha256": "f3a43da5e1e8aab5e906d1dc69b559ad8e529be026d8bd035a03c08e1c3d1b79",
+      "decision": "D062_REJECTED",
+      "progress_failures": 50,
+      "progress_checks": 504,
+      "maximum_stall_ticks": 240,
+      "progress72_raw_equal_ABC": true,
+      "native990_failures": 13,
+      "common_frame960_failures": 29,
+      "query_contract_failures": 6,
+      "query_contract_checks": 216,
+      "cost_status": "PENDING_FULL_AUTHENTICATION",
+      "wrapper_authorized": false
+    }
+  },
+  "collision_raw_archive_008_010": {
+    "commit": "4c52a722464d97f000eb84f49d4f8c384c9baa47",
+    "manifest": "docs/physics/evidence/collision-completion-002/ci-completion008010-raw-archive.json",
+    "archive_bytes": 84025884,
+    "sha256": "0cf130aa6ded5ccd3aaefe71a2e6e0f0395ce945d2b60ef75d0f30d3363059d5",
+    "parts": 43,
+    "original_artifact_paths": 1105,
+    "unique_content_hashes": 469,
+    "input_artifacts": 14,
+    "compiled_executable_members_not_in_archive": 52,
+    "verification": "Each remote part Gitblob equals local bytes; immutable source archive and final manifest verified. No full remote re-download claimed.",
+    "limit": "52 compiled executable members retain hashes/index and original Actions locations; their bytes are not in this source/scientific archive.",
+    "preservation": "Pointer only; no duplicate bulk archive in assigned PR"
+  },
+  "historical_d021_product_only": {
+    "run": 48850854296,
+    "packaging_source": "42a4263d320c0e1f2e2beeb52414b7b27ef1f699",
+    "windows_artifact": 16558385948,
+    "linux_artifact": 16559060683,
+    "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48850854296/artifacts/16558385948",
+    "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48850854296/artifacts/16559060683",
+    "guide": "delegated-completion-002-products.md",
+    "payload_bytes_unchanged": true,
+    "linux_permission_restore_required": true,
+    "status": "AUTHENTICATED_PRODUCT_AND_LAUNCH_PASS",
+    "initial_run": 48849687395,
+    "initial_windows_status": "LAUNCH_EVIDENCE_HARNESS_FAILURE_RETAINED",
+    "physics_rebuild": false,
+    "global_physical_selection": "REJECTED_D031",
+    "director_acceptance": "D041_WITHIN_EXISTING_D020_SCOPE_ONLY"
+  },
+  "rejected_B_AB_campaign": {
     "source": "9ece5bffa933b27673b71e36f056230c7ea3df0e",
     "run": 48872064148,
     "scope": "B-only/A+B independent native research; no wrapper selection",
@@ -234,61 +306,5 @@
       "source": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
       "path": "docs/physics/evidence/collision-completion-002/ci-causal-010-B/director-receipt.json"
     }
-  },
-  "observer_D059": {
-    "source": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
-    "scope": "Two-case observer-only exact-record replay; no new physical correction",
-    "momentum_peer_receipt": "39eebc1f789f909cfa65aa6344ee9448baf4b8fc",
-    "nominal_time_limit": "Raw elapsed_s in original records is nominal tick/hz, not independent internal timestep consumption",
-    "phase_limit": "Endpoint H alone does not separate contact/lever-arm exchange from private-H or CCD phase",
-    "status": "COMPLETE_OBSERVER_ONLY",
-    "run": 48874431768,
-    "artifact": 16569501328,
-    "sha256": "4ab34c6e8bdb08ab792d2b832bf44495c4cee7e5b9f193e8169e73a22d0c3421",
-    "four_exact_record_identities_pass": true,
-    "finding": "Non-separating GJK-derived certificate axis and missing invariant box-Y separating plane; arithmetic allowance not causal",
-    "final_causal_receipt": {
-      "source": "fddc90c5ba2db0c19b813b43df52124bb88ac695",
-      "path": "docs/physics/evidence/collision-completion-002/ci-interval-observer-011/director-receipt.json"
-    }
-  },
-  "geometry_axis_D060": {
-    "status": "ABC_REJECTED_D061_BC_ADJUDICATION_PENDING",
-    "source": "f5c98f33856c180514333be5ce82432f26acb001",
-    "run": 48876415279,
-    "routes": [
-      "B+C",
-      "A+B+C"
-    ],
-    "static_peer": "c27041544fbe91c6293f5de5d58d74c25f4ccde6",
-    "physical_selection": false,
-    "wrapper_authorized": false,
-    "PR_integrated": false,
-    "D055_unchanged": true,
-    "ABC": {
-      "artifact": 16570721574,
-      "decision": "D061_REJECTED",
-      "progress_failures": 50,
-      "progress_checks": 504,
-      "selected_complete_stall_ticks": 239,
-      "native990_failures": 12,
-      "common_frame960_failures": 28,
-      "cost_status": "PENDING_FULL_AUTHENTICATION",
-      "wrapper_authorized": false
-    }
-  },
-  "collision_raw_archive_008_010": {
-    "commit": "4c52a722464d97f000eb84f49d4f8c384c9baa47",
-    "manifest": "docs/physics/evidence/collision-completion-002/ci-completion008010-raw-archive.json",
-    "archive_bytes": 84025884,
-    "sha256": "0cf130aa6ded5ccd3aaefe71a2e6e0f0395ce945d2b60ef75d0f30d3363059d5",
-    "parts": 43,
-    "original_artifact_paths": 1105,
-    "unique_content_hashes": 469,
-    "input_artifacts": 14,
-    "compiled_executable_members_not_in_archive": 52,
-    "verification": "Each remote part Gitblob equals local bytes; immutable source archive and final manifest verified. No full remote re-download claimed.",
-    "limit": "52 compiled executable members retain hashes/index and original Actions locations; their bytes are not in this source/scientific archive.",
-    "preservation": "Pointer only; no duplicate bulk archive in assigned PR"
   }
 }

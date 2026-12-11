@@ -329,7 +329,7 @@
     "A": "D057_REJECTED",
     "B_and_AB": "D058_REJECTED",
     "C": {
-      "status": "ABC_REJECTED_D061_BC_ADJUDICATION_PENDING",
+      "status": "BOTH_ROUTES_REJECTED_D061_D062_FINAL_COST_RECEIPT_PENDING",
       "source": "f5c98f33856c180514333be5ce82432f26acb001",
       "run": 48876415279,
       "routes": [
@@ -351,8 +351,24 @@
         "common_frame960_failures": 28,
         "cost_status": "PENDING_FULL_AUTHENTICATION",
         "wrapper_authorized": false
+      },
+      "BC": {
+        "artifact": 16570921834,
+        "artifact_sha256": "f3a43da5e1e8aab5e906d1dc69b559ad8e529be026d8bd035a03c08e1c3d1b79",
+        "decision": "D062_REJECTED",
+        "progress_failures": 50,
+        "progress_checks": 504,
+        "maximum_stall_ticks": 240,
+        "progress72_raw_equal_ABC": true,
+        "native990_failures": 13,
+        "common_frame960_failures": 29,
+        "query_contract_failures": 6,
+        "query_contract_checks": 216,
+        "cost_status": "PENDING_FULL_AUTHENTICATION",
+        "wrapper_authorized": false
       }
     },
-    "receipt_guide": "delegated-completion-002-recovery.json"
+    "receipt_guide": "delegated-completion-002-recovery.json",
+    "new_wrapper_authorized": false
   }
 }
