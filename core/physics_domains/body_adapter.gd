@@ -91,6 +91,30 @@ func _inertia() -> Dictionary:
 				source = "actual_server_principal_axes"
 	return {"diagonal_kg_m2": U.array3(diagonal), "planar_z_kg_m2": diagonal.z, "source": source}
 
+func _capture_observations(inertia: Dictionary) -> Dictionary:
+	# This optional hook owns exactly two derived physical fields. It cannot
+	# replace persistent inventory, damage, equipment, adapter state or identity.
+	var observed: Variant = body.call("export_physical_observations")
+	if not observed is Dictionary or not U.json_safe(observed):
+		return {}
+	if observed.size() != 2 or not observed.has("physical_geometry") or not observed.has("physical_inertia_kg_m2"):
+		return {}
+	if not observed["physical_geometry"] is Dictionary or observed["physical_geometry"].is_empty():
+		return {}
+	var diagonal: Variant = observed["physical_inertia_kg_m2"]
+	if not U.numeric_array(diagonal, 3):
+		return {}
+	for axis in range(3):
+		var value: float = float(diagonal[axis])
+		if domain == "2d" and axis < 2:
+			if value != 0.0:
+				return {}
+			continue
+		var expected: float = float(inertia["diagonal_kg_m2"][axis])
+		if not U.native_positive_scalar(value) or absf(value - expected) > maxf(absf(expected), 0.000001) * 0.00000095367431640625:
+			return {}
+	return observed.duplicate(true)
+
 func capture(record: Dictionary) -> Dictionary:
 	if not valid():
 		return {}
@@ -118,6 +142,12 @@ func capture(record: Dictionary) -> Dictionary:
 		diagonal[2] = inertia["planar_z_kg_m2"]
 		inertia["diagonal_kg_m2"] = diagonal
 	result["state"]["physical_inertia"] = inertia
+	if body.has_method("export_physical_observations"):
+		var observed: Dictionary = _capture_observations(inertia)
+		if observed.is_empty():
+			return {}
+		for key in ["physical_geometry", "physical_inertia_kg_m2"]:
+			result["state"][key] = observed[key].duplicate(true)
 	if body.has_method("export_physical_state"):
 		var exported: Variant = body.call("export_physical_state")
 		if not exported is Dictionary or not U.json_safe(exported):

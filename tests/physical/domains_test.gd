@@ -39,6 +39,22 @@ class Admission2D:
 	func can_transfer_domain(_destination: String) -> bool:
 		return true # Structured refusal must take precedence over the legacy hook.
 
+class Observing2D:
+	extends RigidBody2D
+	func export_physical_observations() -> Dictionary:
+		return {"physical_geometry": {"kind": "circle", "radius_m": 0.4},
+			"physical_inertia_kg_m2": [0.0, 0.0, inertia / 4096.0]}
+
+class Observing3D:
+	extends RigidBody3D
+	var override_observations: bool = false
+	var observed: Variant = null
+	func export_physical_observations() -> Variant:
+		if override_observations:
+			return observed
+		return {"physical_geometry": {"kind": "sphere", "radius_m": 0.4},
+			"physical_inertia_kg_m2": [inertia.x, inertia.y, inertia.z]}
+
 var checks: int = 0
 var failures: int = 0
 var rows: Array[Dictionary] = []
@@ -48,6 +64,7 @@ var host2: Node2D
 var host3: Node3D
 var factory_mode: String = "normal"
 var factory_calls_3d: int = 0
+var factory_calls_2d: int = 0
 var serial: int = 0
 
 func _initialize() -> void:
@@ -70,11 +87,12 @@ func record(domain: String = "2d") -> Dictionary:
 	}
 
 func make2(value: Dictionary) -> Node:
+	factory_calls_2d += 1
 	if factory_mode == "null":
 		return null
 	if factory_mode == "wrong_type":
 		return Node2D.new()
-	var body: RigidBody2D = FreezeRefusing2D.new() if factory_mode == "refuse_freeze" else (Admission2D.new() if factory_mode == "admission" else RigidBody2D.new())
+	var body: RigidBody2D = Observing2D.new() if factory_mode == "observations" else (FreezeRefusing2D.new() if factory_mode == "refuse_freeze" else (Admission2D.new() if factory_mode == "admission" else RigidBody2D.new()))
 	body.mass = value["mass_kg"]
 	body.inertia = 2.0 * 64.0 * 64.0
 	body.gravity_scale = 0.0
@@ -98,7 +116,7 @@ func make3(value: Dictionary) -> Node:
 		return null
 	if factory_mode == "wrong_type":
 		return Node3D.new()
-	var body: RigidBody3D = Refusing3D.new() if factory_mode == "refuse_activation" else (ReadyChannels3D.new() if factory_mode == "ready_channels" else (RecordValidating3D.new() if factory_mode == "validate_record" else RigidBody3D.new()))
+	var body: RigidBody3D = Observing3D.new() if factory_mode == "observations" else (Refusing3D.new() if factory_mode == "refuse_activation" else (ReadyChannels3D.new() if factory_mode == "ready_channels" else (RecordValidating3D.new() if factory_mode == "validate_record" else RigidBody3D.new())))
 	body.mass = value["mass_kg"]
 	body.inertia = Vector3(1.5, 1.5, 2.0)
 	body.gravity_scale = 0.0
@@ -368,6 +386,7 @@ func _run() -> void:
 	finish(identity)
 
 func adversarial(generation: int) -> int:
+	await physical_observation_checks()
 	await pose_publication_checks()
 	await transfer_admission_checks()
 	# Recovered hardening checks need a fresh run; they do not inherit the lost
@@ -504,6 +523,84 @@ func adversarial(generation: int) -> int:
 	refusing.refuse_freeze = false
 	coordinator.retire_entity("test:freeze", 0)
 	return generation
+
+func physical_observation_checks() -> void:
+	var value: Dictionary = record()
+	value["entity_id"] = "test:observations"
+	value["state"]["physical_geometry"] = {"kind": "stale_source", "radius_m": 99.0}
+	value["state"]["physical_inertia_kg_m2"] = [7.0, 8.0, 9.0]
+	var original_state: Dictionary = value["state"].duplicate(true)
+	factory_mode = "observations"
+	var source: Node = make2(value)
+	host2.add_child(source)
+	check(coordinator.register_entity(value, source)["accepted"], "physical_observation_fixture_registered")
+	var planar: Dictionary = coordinator.snapshot(value["entity_id"])
+	check(planar["state"]["physical_inertia_kg_m2"] == [0.0, 0.0, 2.0]
+		and planar["state"]["physical_geometry"]["kind"] == "circle", "live_planar_observations_replace_stale_derived_fields")
+	check(value["state"] == original_state, "observation_capture_does_not_mutate_caller_record")
+	var command: Dictionary = request("3d", 0)
+	command["entity_id"] = value["entity_id"]
+	coordinator.request_transfer(command)
+	var completed: Array = await advance()
+	var committed: bool = completed.size() == 1 and completed[0]["status"] == "committed"
+	check(committed, "physical_observations_follow_actual_2d_to_3d_handoff", completed)
+	if not committed:
+		coordinator.retire_entity(value["entity_id"], 0)
+		factory_mode = "normal"
+		return
+	var target := coordinator.current_body(value["entity_id"]) as Observing3D
+	var volume: Dictionary = coordinator.snapshot(value["entity_id"])
+	check(volume["state"]["physical_inertia_kg_m2"] == volume["state"]["physical_inertia"]["diagonal_kg_m2"]
+		and volume["state"]["physical_geometry"]["kind"] == "sphere", "volumetric_observations_match_current_canonical_body")
+	check(volume["state"]["equipment_ids"] == original_state["equipment_ids"]
+		and volume["state"]["inventory_ids"] == original_state["inventory_ids"]
+		and volume["state"]["damage_id"] == original_state["damage_id"], "observation_refresh_preserves_persistent_references")
+	var good: Dictionary = target.export_physical_observations()
+	var reserved: Dictionary = good.duplicate(true)
+	reserved["inventory_ids"] = ["unauthorized:replacement"]
+	var nonfinite: Dictionary = good.duplicate(true)
+	nonfinite["physical_inertia_kg_m2"][0] = NAN
+	var mismatch: Dictionary = good.duplicate(true)
+	mismatch["physical_inertia_kg_m2"][0] = 9.0
+	var runtime_handle: Dictionary = good.duplicate(true)
+	runtime_handle["physical_geometry"]["handle"] = root
+	var oversized: Dictionary = good.duplicate(true)
+	oversized["physical_inertia_kg_m2"][0] = 1e100
+	var candidates: Array = [null, {}, reserved, nonfinite, mismatch, runtime_handle, oversized,
+		{"physical_geometry": "not_geometry", "physical_inertia_kg_m2": [1.5, 1.5, 2.0]}]
+	for index in range(candidates.size()):
+		target.override_observations = true
+		target.observed = candidates[index]
+		var mass_before: float = target.mass
+		var inertia_before: Vector3 = target.inertia
+		check(coordinator.snapshot(value["entity_id"]).is_empty()
+			and target.mass == mass_before and target.inertia == inertia_before,
+			"invalid_observation_is_read_only_rejection_" + str(index))
+		var refused: Dictionary = request("2d", 1)
+		refused["entity_id"] = value["entity_id"]
+		coordinator.request_transfer(refused)
+		var calls_before: int = factory_calls_2d
+		var result: Array = await advance()
+		check(result.size() == 1 and result[0]["reason"] == "source_snapshot_invalid"
+			and result[0]["generation"] == 1 and factory_calls_2d == calls_before,
+			"invalid_observation_prevents_destination_construction_" + str(index), result)
+		check(coordinator.current_body(value["entity_id"]) == target
+			and coordinator.active_authorities(value["entity_id"]) == 1 and not target.freeze,
+			"invalid_observation_preserves_source_authority_" + str(index))
+		target.override_observations = false
+	check(coordinator.snapshot(value["entity_id"])["state"]["inventory_ids"] == original_state["inventory_ids"],
+		"reserved_hook_key_cannot_replace_inventory")
+	var returning: Dictionary = request("2d", 1)
+	returning["entity_id"] = value["entity_id"]
+	coordinator.request_transfer(returning)
+	completed = await advance()
+	check(completed.size() == 1 and completed[0]["status"] == "committed", "physical_observations_return_to_planar_body", completed)
+	var returned: Dictionary = coordinator.snapshot(value["entity_id"])
+	check(returned["state"]["physical_inertia_kg_m2"] == [0.0, 0.0, 2.0]
+		and returned["state"]["physical_inertia"]["diagonal_kg_m2"][0] == 1.5,
+		"planar_observation_reports_only_simulated_axis_while_canonical_carries_3d_inertia")
+	check(coordinator.retire_entity(value["entity_id"], 2)["accepted"], "observation_fixture_retired")
+	factory_mode = "normal"
 
 func pose_publication_checks() -> void:
 	var quarter_turn: float = PI * 0.5
