@@ -54,6 +54,7 @@ def main():
     for script in scripts:
         receipt["tests"].append(run(headless+["--script",script],Path(script).stem,out,240))
     receipt["tests"].append(run([sys.executable,"tests/visual/source_identity_test.py"],"source-content-gate",out))
+    receipt["tests"].append(run([sys.executable,"tests/visual/fx_trace_analysis_test.py"],"trace-analysis-integrity",out))
     receipt["tests"].append(run([sys.executable,"tests/visual/foundry_validation_test.py"],"python-importer",out))
     receipt["tests"].append(run([sys.executable,"tests/visual/foundry_data_pipeline_test.py","--godot",args.godot,
         "--receipt",str(out/"native-texture-precision.json")],"data-pipeline",out))

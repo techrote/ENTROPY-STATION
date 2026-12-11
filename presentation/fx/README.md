@@ -136,18 +136,21 @@ No extrapolated physical state is created.
 
 `sibling_event_adapter.gd` is a pure, optional normalization layer for actual
 sibling data shapes observed during this mission. It imports no solver code.
-Observed physical source: 353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1;
-observed habitat source: 31360c36b4ec26457dde48f972b82f4c4121316d.
+Observed physical source: beb3691f7379983e181f2507b9ba377179baeffd;
+observed habitat source: 12ad0396b05654d37366b87aebfe781201632dbc.
 These are interface observations, not qualification or cumulative admission of
 either sibling. The primary exhibition can continue to use labelled mock data.
-`sibling_intake.json` records pinned blob identities and function-section digests.
-Later astronaut changes added inertia in the ignored state object; the consumed
-identity/pose fields still match the pinned source.
+`sibling_intake.json` records the current pinned blob identities and preserves
+the earlier function-section observations separately. The latest inspection
+found and corrected the flow envelope's nested-payload boundary.
 
 - `physical_snapshot(record, completed_tick, sequence)` accepts the astronaut
   contract arrays or spacecraft Vector3/Quaternion snapshots. It copies and
   validates the pose, requires explicit presentation ordering and does not
-  multiply planar spacecraft positions by pixels-per-metre again.
+  multiply planar spacecraft positions by pixels-per-metre again. Persistent
+  spacecraft records marked `physical_principal_axes` are rejected: use the
+  live `ship.snapshot()` hull transform or perform an explicit qualified frame
+  conversion before presenting a hull-authored model.
 - `spacecraft_exhaust(record, bindings, completed_tick, sequence)` uses the
   force/fraction actually applied by the ship model. Bindings declare
   thruster_id, region_id, local_position_m and local_exhaust_direction. Each
@@ -161,10 +164,18 @@ identity/pose fields still match the pinned source.
   and target identities into an unambiguous visual source. It maps breaker
   trip to arc, thermal trip to illumination off, structural breach to debris,
   and fire extinguished to smoke off. Other events request a state-based mapping.
-- `pressure_flow(request, binding, sequence)` requires an authored aperture
-  location or linked steam region. Its supplied pressure difference only
-  controls the display mapping; no force is applied. The integration owner
-  supplies sequence because the observed force request has no sequence field.
+- `pressure_flow(request, binding, sequence=-1)` reads the current graph event's
+  `payload.connection_id` and `payload.pressure_delta_pa`, preserving its own
+  canonical tick, sequence and generation. It requires an independently authored
+  aperture location or linked steam region. A supplied sequence must match an
+  existing envelope sequence; it may provide ordering for an explicitly unsequenced
+  legacy caller. Flat legacy flow fields remain a separately labelled input shape;
+  mixing flat and payload fields is rejected. Pressure is only a nonnegative SI
+  display input. No force, gas transfer or physical outcome is applied or inferred.
+  Flow requests are finite observations, not a persistent atmosphere state. Use
+  a bounded transient lifetime for outbox-driven plumes. A persistent steam
+  region needs a separately supplied zero/expiry policy when flow stops; silence
+  from the outbox must not be interpreted as an indefinitely active breach.
 - `machine_state(machine, binding, completed_tick, sequence)` maps the completed
   power_fraction to illumination. It does not infer electrical state from art.
 

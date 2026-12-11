@@ -300,6 +300,14 @@ func _test_sibling_adapters() -> void:
 	_check(trip["event"]["event_type"] == "electrical.failure", "breaker trip maps to local discharge")
 	_check(trip["event"]["tick"] == 60, "already-canonical habitat event tick is not rescaled")
 	_check(graph_event.has("graph_id") and graph_event.has("entity_id"), "habitat authority record stays immutable")
+	var thermal_event: Dictionary = graph_event.duplicate(true)
+	thermal_event.event_type = "thermal_trip"
+	var thermal_visual: Dictionary = SIBLING_ADAPTER.habitat_event(thermal_event, {"region_id": "lamp", "power_fraction": 0.8})
+	_check(thermal_visual.accepted and thermal_visual.event.payload.power_fraction == 0.0, "actual thermal trip overrides stale binding power")
+	var extinguished: Dictionary = graph_event.duplicate(true)
+	extinguished.event_type = "fire_extinguished"
+	var smoke_off: Dictionary = SIBLING_ADAPTER.habitat_event(extinguished, {"region_id": "smoke", "smoke_density": 0.8})
+	_check(smoke_off.accepted and smoke_off.event.payload.smoke_density == 0.0, "actual extinguish event overrides stale binding smoke")
 	var flow: Dictionary = {
 		"schema_version": 1, "graph_id": "graph:one", "connection_id": "leak:one", "generation": 4,
 		"tick": 66, "event_type": "pressure_flow_request", "pressure_delta_pa": 85000.0
@@ -308,6 +316,53 @@ func _test_sibling_adapters() -> void:
 	_check(gas["accepted"] and gas["event"]["sequence"] == 9, "unsequenced flow requires explicit visual ordering")
 	_check(gas["event"]["payload"]["pressure_delta_pa"] == 85000.0, "supplied pressure remains an SI presentation input")
 	_check(not SIBLING_ADAPTER.pressure_flow(flow, {}, 10)["accepted"], "flow cannot invent an aperture position")
+
+	# Exact current ES-003 envelope shape, reconstructed from the pinned emitter;
+	# synthetic values exercise the boundary and are not a running habitat solver.
+	var current_flow: Dictionary = {
+		"schema_version": 1, "graph_id": "graph:one", "generation": 4,
+		"tick": 72, "sequence": 10, "event_type": "pressure_flow_request",
+		"payload": {"connection_id": "leak:one", "from_compartment_id": "room:a",
+			"to_compartment_id": "vacuum", "pressure_delta_pa": 85000.0,
+			"mass_flow_kg_s": 0.12, "pressure_force_bound_n": 170.0,
+			"duration_s": 0.1, "physics_authority": "mission_001"}
+	}
+	var untouched: Dictionary = current_flow.duplicate(true)
+	var current_binding: Dictionary = {"position_m": [1, 2, -1], "direction_xyz": [0, 1, 0]}
+	var current_gas: Dictionary = SIBLING_ADAPTER.pressure_flow(current_flow, current_binding)
+	_check(current_gas.get("accepted", false), "current nested habitat flow envelope normalizes")
+	if current_gas.get("accepted", false):
+		_check(current_gas.event.tick == 72 and current_gas.event.sequence == 10, "current envelope ordering survives without rescaling")
+		_check(current_gas.source_envelope_shape == "payload" and not current_gas.physical_force_applied, "flow normalization records shape and never claims applied force")
+		_check(current_gas.event.entity_id == SIBLING_ADAPTER.habitat_source_id("graph:one", "flow:leak:one"), "connection identity remains stable across nested envelope")
+		_check(current_gas.event.payload.pressure_delta_pa == 85000.0, "nested upstream pressure remains a scalar SI display input")
+		_check(not current_gas.event.payload.has("pressure_force_bound_n"), "visual event does not forward a force as an applied physical result")
+	_check(current_flow == untouched and current_binding == {"position_m": [1, 2, -1], "direction_xyz": [0, 1, 0]}, "current source envelope and geometry binding remain immutable")
+	_check(SIBLING_ADAPTER.pressure_flow(current_flow, current_binding, 10).accepted, "matching explicit ordering remains accepted")
+	_check(not SIBLING_ADAPTER.pressure_flow(current_flow, current_binding, 11).accepted, "caller cannot silently resequence authoritative flow")
+	_check(not SIBLING_ADAPTER.pressure_flow(current_flow, {}).accepted, "current flow still requires separately authored aperture geometry")
+	for bad_value: Variant in [NAN, INF, -1.0, "high"]:
+		var malformed: Dictionary = current_flow.duplicate(true)
+		malformed.payload.pressure_delta_pa = bad_value
+		_check(not SIBLING_ADAPTER.pressure_flow(malformed, current_binding).accepted, "invalid nested pressure rejected")
+	for bad_payload: Variant in ["flat string", [], null]:
+		var malformed: Dictionary = current_flow.duplicate(true)
+		malformed.payload = bad_payload
+		_check(not SIBLING_ADAPTER.pressure_flow(malformed, current_binding).accepted, "non-object flow payload rejected")
+	var ambiguous: Dictionary = current_flow.duplicate(true)
+	ambiguous.connection_id = "different:leak"
+	_check(not SIBLING_ADAPTER.pressure_flow(ambiguous, current_binding).accepted, "mixed flat and payload identity rejected")
+	var missing_order: Dictionary = current_flow.duplicate(true)
+	missing_order.erase("sequence")
+	_check(not SIBLING_ADAPTER.pressure_flow(missing_order, current_binding).accepted, "current flow cannot invent ordering")
+	_check(SIBLING_ADAPTER.pressure_flow(missing_order, current_binding, 12).accepted, "explicit sequencing supports a labelled unsequenced caller")
+	var principal: Dictionary = actor.duplicate(true)
+	principal.kind = "spacecraft"
+	principal.state = {"pose_frame": "physical_principal_axes"}
+	_check(not SIBLING_ADAPTER.physical_snapshot(principal, 30, 7).accepted, "persistent spacecraft principal frame cannot masquerade as the hull frame")
+	_check(not SIBLING_ADAPTER.spacecraft_exhaust(principal, bindings, 30, 7).accepted, "principal frame cannot misplace hull-mounted nozzle effects")
+	actor.state = {"pose_frame": "sector_local_canonical", "adapter": {}}
+	_check(SIBLING_ADAPTER.physical_snapshot(actor, 30, 7).accepted, "current astronaut canonical sector frame remains accepted")
 	var machine: Dictionary = {"id": "fan:one", "generation": 4, "power_fraction": 0.4}
 	var light: Dictionary = SIBLING_ADAPTER.machine_state(machine, {"region_id": "fan_light"}, 66, 3)
 	_check(light["accepted"] and light["event"]["payload"]["power_fraction"] == 0.4, "completed machine power drives illumination input")

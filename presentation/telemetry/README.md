@@ -91,7 +91,7 @@ UTC-stamped child directory and prints the actual output location.
 | Option | Meaning |
 | --- | --- |
 | `--seconds=300` | Total sustained dwell across the entire plan. Five environments receive approximately 60 seconds each; loading/transition/checkpoint time is additional. The script's own default is 60 total seconds. |
-| `--warmup=5` | One initial wall-clock warmup, excluded explicitly. Later scene loads and shader work stay in the observed transition trace. |
+| `--warmup=5` | Initial wall-clock warmup plus at least eight actually drawn frames. Warmup remains in the raw trace under `initial_warmup`; it is separate from requested sustained dwell. |
 | `--quality=balanced` | `full`, `balanced`, or `performance`; original artwork resolution is preserved by the profiles. |
 | `--environment=all` | Visit the full catalogue. A zero-based index selects one environment. |
 | `--sweep-quality` | Visit all selected environments at each profile. `--seconds=900` gives approximately 60 seconds to each of fifteen scene/profile combinations. |
@@ -147,3 +147,78 @@ API semantics checked against:
 https://docs.godotengine.org/en/4.7/classes/class_renderingserver.html
 (viewport_set_measure_render_time, viewport_get_measured_render_time_gpu,
 viewport_get_measured_render_time_cpu, get_frame_setup_time_cpu).
+
+## Exact whole-campaign analysis
+
+The standard-library companion verifies every indexed raw chunk and recomputes
+the complete campaign, including scenes that have left the live 36,000-frame
+ring:
+
+```sh
+python3 presentation/telemetry/analyze_benchmark.py /absolute/capture/benchmark_index.json --output /absolute/capture/analysis
+python3 presentation/telemetry/analyze_benchmark.py /absolute/capture/benchmark_index.json --qualification /absolute/evidence/qualification.json
+python3 tests/visual/fx_trace_analysis_test.py
+```
+
+Python 3.10 or later is sufficient. The analyzer writes `analysis.json`,
+`summary.md` and `metrics.csv`. An existing report is preserved in place and a
+new timestamped directory is used. Exact nearest-rank p50/p95/p99/max, means,
+60/120 Hz wall-budget exceedances and 50/100 ms hitches are computed separately
+for the complete campaign, each environment, quality, phase, and combined
+environment/quality/phase. Each value comes from raw samples; chunk quantiles
+are never averaged. The cumulative `observations.json` tail is not an input.
+
+Both JSON and CSV chunk hashes are checked against the index, followed by
+contiguous sample serials, reconciled monotonic wall intervals, context
+membership, stable source/manifest identity and completed-plan coverage.
+A missing, corrupt, duplicated or contradictory chunk produces a
+`REJECTED_INTEGRITY` receipt and exit code 2, with no whole-campaign metrics.
+Cancelled or failed acquisitions remain labelled as such even when their
+available raw history is complete. Null GPU/render-CPU timestamps remain
+unavailable in JSON and blank in CSV. Wall intervals are not GPU measurements.
+A reported hardware adapter does not grant performance acceptance.
+
+The optional qualification file retains an exact source commit/tree when it
+matches the capture's embedded identity. For source checkouts whose runner
+records `UNRECORDED_SOURCE_CHECKOUT`, the wrapper must explicitly reference
+the original capture output directory. The report states this weaker binding
+rather than replacing the runner's own identity. Hashes detect changes relative
+to the supplied index; they do not cryptographically authenticate acquisition.
+
+Reviewed bounds are 4,096 chunks, 2,000,000 frames, 32 MiB per raw file, 16 MiB
+index, 2 GiB total input, 32,768 context IDs and 4,096 metric groups. Compact
+numeric arrays retain exact populations within those bounds. An excessive
+archive is rejected rather than silently truncated; split longer evaluations
+into complete campaigns. `--max-samples` can lower the limit. Relative archive
+paths must stay within the capture directory; absolute paths, traversal,
+duplicate files and ambiguous JSON are rejected.
+
+The integrity suite uses explicitly synthetic captures and includes raw
+pooling across chunks, missing/corrupt history, ring-tail independence, source
+and context changes, nullable timestamps, classification, cancelled plans and
+report preservation. It does not measure rendering. Actual CI archive analysis
+and rendered quality sweeps are recorded separately with their exact revisions.
+
+## Capture and transition boundaries
+
+The initial software quality sweep exposed a delayed render timestamp: its first
+recorded wall interval was 1.641 ms while the API still returned 12,568.761 ms GPU
+and 2,959.960 ms render-CPU values from earlier work. That complete observation is
+preserved in run 48693435727; its full-profile GPU p99 is affected by the boundary
+and must not be described as a steady rendering cost.
+
+The runner now starts raw capture before warmup, retains at least eight actual
+rendered warmup frames, and records four conservative `capture_boundary` frames
+after the initial screenshot. Scene/profile changes retain three
+`transition_boundary` rendered frames before sustained dwell. Headless
+orchestration uses process frames and records zero rendered frames. Warmup,
+boundaries, transitions and checkpoint work all remain indexed; none are deleted
+from the raw archive. `archive_phase_totals`, `warmup_observation` and
+`boundary_observations` state their observed coverage.
+
+These frame counts are conservative instrumentation policy. The Godot timing APIs
+do not expose an identifier that joins an individual GPU/CPU measurement to its
+wall interval. Boundary phases reduce contamination without proving exact
+alignment. The analyzer retains all values and computes separate exact
+populations for every phase. Inspect the whole trace and boundary populations
+when assessing long observations; compare `sustained_motion` deliberately.

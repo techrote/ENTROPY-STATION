@@ -4,15 +4,14 @@
   "disposition": "Draft/HOLD",
   "baseline_commit": "fec78b6c98a73dccdd9aba3788146ea461a96e4c",
   "baseline_tree": "cb54ad3a2e657c4a6f86ae836f1ad038da82a2b5",
-  "recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
   "art_plate_dimensions": [
     1920,
     1080
   ],
   "samples": 32,
   "denoising": true,
-  "indexed_pack_bytes": 77074466,
-  "selection": "Full-resolution original Blender collection selected for cumulative native and rendered qualification; source-run and owner-hardware acceptance are separate.",
+  "indexed_pack_bytes": 69763905,
+  "selection": "Original full-HD collection with independently reviewed Habitat/Vault refinement, selected for exact cumulative native/rendered qualification. Hardware acceptance remains separate.",
   "environment_count": 5,
   "layers_per_environment": 5,
   "hardware_acceptance": "PENDING_OWNER_HARDWARE",
@@ -39,6 +38,63 @@
     },
     {
       "id": "pressure_habitat",
+      "art_source_commit": "fb215057c7260e44eb1716f6933f0d48859183aa",
+      "pack_tree": "4939ad135c24f06aec572ef5b0ea551dab930382",
+      "evidence_tree": "818313bada33fad953ea55b5f202c080e2498d59",
+      "source_run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48693282954",
+      "indexed_bytes": 12829462,
+      "manifest_blob": "cdcd12946cd65daa6ee4501504c049e404c9c397",
+      "evidence_path": "art_source/evidence/refinement-48693282954/pressure_habitat",
+      "metadata_selection_run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48695014833"
+    },
+    {
+      "id": "biomechanical_vault",
+      "art_source_commit": "fb215057c7260e44eb1716f6933f0d48859183aa",
+      "pack_tree": "3b6d7c6d0e3bb2975cf1b93a5e02afc68dc9ab67",
+      "evidence_tree": "9ab8e817e6efaaea9ff91c400c21607b78345ddd",
+      "source_run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48693282954",
+      "indexed_bytes": 14463871,
+      "manifest_blob": "9f36f7cf518d914dea2840856147d445c87a712e",
+      "evidence_path": "art_source/evidence/refinement-48693282954/biomechanical_vault",
+      "metadata_selection_run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48695014833"
+    },
+    {
+      "id": "orbital_approach",
+      "art_source_commit": "0cf920767e069a24bf7db906e2914214dbf31766",
+      "pack_tree": "d9048582260036e4ba69a05cba3efef9662bce90",
+      "evidence_tree": "48012e19e1592216ece2072c85654ae9599bc1be",
+      "source_run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014961",
+      "indexed_bytes": 13200361,
+      "manifest_blob": "7987c3ceeb2271187e0e0be224584aa5d42b0d3a",
+      "evidence_path": "art_source/evidence/foundry-48685014961/orbital_approach"
+    }
+  ],
+  "independent_report": "res://art_source/evidence/selected_collection.json",
+  "combined_art_bytes_excluding_import_metadata_and_evidence": 82092990,
+  "recipes": [
+    {
+      "path": "art_source/build_orbitals.py",
+      "revision": "ES-FOUNDRY-002.3",
+      "sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+      "frozen_source_commit": "bb5c5f6c333699015a2ab8d150c62fc48eb3079a"
+    },
+    {
+      "path": "art_source/refine_habitat_vault.py",
+      "revision": "ES-FOUNDRY-002.4-HV1",
+      "sha256": "cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675",
+      "source_commit": "9b63e55a6ebc0fb0d877ee2c2350e1e1cbae7cae",
+      "base_recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+      "selected_environments": [
+        "pressure_habitat",
+        "biomechanical_vault"
+      ],
+      "metadata_postprocess": "art_source/finalize_refinement_selection.py",
+      "metadata_revision": "ES-HV-METADATA-1"
+    }
+  ],
+  "superseded_pack_selection": [
+    {
+      "id": "pressure_habitat",
       "art_source_commit": "d5c75023f8bdc723a411d5cd62f324de3999128e",
       "pack_tree": "46c621dad8c5a49c56355910caa566aa9cf50494",
       "evidence_tree": "24098dfed16de469adbae554259075c00b6518e0",
@@ -56,17 +112,6 @@
       "indexed_bytes": 18181730,
       "manifest_blob": "e65b5790ef3c2438cf6e24045f285bec79f4ca04",
       "evidence_path": "art_source/evidence/foundry-48686497702/biomechanical_vault"
-    },
-    {
-      "id": "orbital_approach",
-      "art_source_commit": "0cf920767e069a24bf7db906e2914214dbf31766",
-      "pack_tree": "d9048582260036e4ba69a05cba3efef9662bce90",
-      "evidence_tree": "48012e19e1592216ece2072c85654ae9599bc1be",
-      "source_run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014961",
-      "indexed_bytes": 13200361,
-      "manifest_blob": "7987c3ceeb2271187e0e0be224584aa5d42b0d3a",
-      "evidence_path": "art_source/evidence/foundry-48685014961/orbital_approach"
     }
-  ],
-  "independent_report": "res://art_source/evidence/selected_collection.json"
+  ]
 }

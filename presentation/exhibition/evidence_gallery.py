@@ -10,6 +10,7 @@ import html
 import json
 from pathlib import Path
 import struct
+import shutil
 from urllib.parse import quote
 
 def read_json(path):
@@ -43,15 +44,48 @@ def e(value):
 def image_url(relative):
     return "../" + quote(relative, safe="/-_.")  # index.html is in evidence/gallery/
 
+def stage_art_comparisons(evidence_root):
+    source_root = Path(__file__).resolve().parents[2]
+    index = source_root / "art_source/evidence/refinement-selection/comparison-sources.json"
+    if not index.is_file():
+        return {}
+    value = read_json(index)
+    rows = value.get("images", [])
+    if not isinstance(rows, list) or len(rows) > 16:
+        raise ValueError("Invalid art comparison inventory")
+    destination = evidence_root / "art-comparison"
+    destination.mkdir(exist_ok=True)
+    result = {}
+    for row in rows:
+        name = row["output"]
+        if Path(name).name != name or not name.endswith(".png") or "\\" in name:
+            raise ValueError("Unsafe art comparison output")
+        source = source_root / row["source_path"]
+        safe_image(source_root, source)
+        if source.stat().st_size > 16 * 1024 * 1024:
+            raise ValueError("Art comparison source exceeds 16 MiB")
+        if "art-comparison/" + name in result:
+            raise ValueError("Duplicate art comparison output")
+        data = source.read_bytes()
+        git_blob = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + bytes([0]) + data).hexdigest()
+        if git_blob != row["git_blob"]:
+            raise ValueError("Art comparison differs from its authenticated Git blob")
+        shutil.copyfile(source, destination / name)
+        result["art-comparison/" + name] = row
+    (destination / "comparison-sources.json").write_text(json.dumps(value, indent=2) + chr(10), encoding="utf-8")
+    return result
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args()
     root = args.evidence.resolve()
+    art_sources = stage_art_comparisons(root)
     qualification = read_json(root / "qualification.json")
+    analysis = read_json(root / "analysis/analysis.json")
     exhibition = read_json(root / "exhibition/exhibition-render.json")
     captions = {item["file"]: item for item in exhibition.get("images", [])}
-    paths = sorted(path for group in ("exhibition", "compositor", "fx", "donor", "motion", "benchmark")
+    paths = sorted(path for group in ("exhibition", "compositor", "fx", "donor", "motion", "benchmark", "art-comparison")
                    for path in (root / group).glob("*.png"))
     if not paths:
         raise RuntimeError("No actual rendered PNGs exist; refusing an empty evidence gallery")
@@ -61,13 +95,14 @@ def main():
     for path in paths:
         width, height = safe_image(root, path)
         relative = path.relative_to(root).as_posix()
-        source = captions.get(path.name, {}) if relative.startswith("exhibition/") else {}
+        source = captions.get(path.name, {}) if relative.startswith("exhibition/") else art_sources.get(relative, {})
         images.append({"file": relative, "bytes": path.stat().st_size,
                        "sha256": digest(path), "width": width, "height": height,
                        "purpose": source.get("purpose", path.stem.replace("-", " ").replace("_", " ")),
                        "environment_id": source.get("environment_id"),
                        "quality": source.get("quality"),
-                       "decoded_pixel_sha256": source.get("decoded_pixel_sha256")})
+                       "decoded_pixel_sha256": source.get("decoded_pixel_sha256"),
+                       "historical_source": art_sources.get(relative)})
     by_file = {item["file"]: item for item in images}
     selected = [item for item in images if item["file"].startswith("exhibition/")
                 and Path(item["file"]).name[:2].isdigit()]
@@ -76,6 +111,12 @@ def main():
     source = qualification.get("source_commit", "unrecorded")
     tree = qualification.get("source_tree", "unrecorded")
     comparisons = [
+        ("art-comparison/habitat-before.png", "art-comparison/habitat-selected.png",
+         "Habitat art refinement", "Prior full-HD art", "Selected refinement",
+         "Unchanged painted vista; deliberately revised Blender geometry and lighting. Live particle phases are not locked."),
+        ("art-comparison/vault-before.png", "art-comparison/vault-selected.png",
+         "Vault art refinement", "Prior full-HD art", "Selected refinement",
+         "The bright radial wheel and repeated lamps give way to asymmetric framing. Actual source revisions remain in the image inventory."),
         ("exhibition/relight-left.png", "exhibition/relight-right.png",
          "Moving local illumination", "Survey light at left", "Survey light at right",
          "The source artwork and geometry are identical. Effects are disabled for the lighting comparison."),
@@ -114,6 +155,7 @@ def main():
                          ("fx", "Spatial effects at actual depth"),
                          ("donor", "Independent donor and preserved adverse results"),
                          ("motion", "Fractional camera motion and actor coverage"),
+                         ("art-comparison", "Preserved art alternatives"),
                          ("benchmark", "Sustained benchmark captures")):
         subset = [item for item in images if item["file"].startswith(group + "/") and item not in selected]
         if subset:
@@ -124,6 +166,7 @@ def main():
     tests = "".join('<tr><td>' + e(test["name"]) + '</td><td>' +
                     ("PASS" if test.get("passed") else "FAIL") + '</td><td>' +
                     e(test.get("elapsed_s", "")) + '</td></tr>' for test in qualification.get("tests", []))
+    analysis_link = ('<p><a href="../analysis/summary.md">Verified raw-frame analysis</a> · <a href="../analysis/analysis.json">Analysis JSON</a> · <span>' + e(analysis.get("analysis_status", "unrecorded")) + '</span></p>') if analysis else ""
     style = """
 :root{color-scheme:dark;--bg:#0b1215;--panel:#132026;--line:#30434a;--ink:#e6e4d8;--muted:#b3bcb9;--accent:#8ec1b8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
@@ -160,7 +203,7 @@ This offline gallery preserves the rendered pixels and their source receipts. It
         """</code></p><p><a href="../qualification.json">Exact-source qualification receipt</a> · <a href="gallery-manifest.json">Image byte inventory</a> ·
 <a href="../exhibition/exhibition-render.json">Exhibition capture record</a> · <a href="../benchmark/benchmark_index.json">Benchmark campaign index</a></p>
 <table><thead><tr><th>Gate</th><th>Result</th><th>Elapsed seconds</th></tr></thead><tbody>""" + tests + \
-        """</tbody></table><p>Elapsed gate time is not gameplay frame time. Software-rendered and headless evidence never qualify the owner TITAN RTX target.</p>
+        """</tbody></table>""" + analysis_link + """<p>Elapsed gate time is not gameplay frame time. Software-rendered and headless evidence never qualify the owner TITAN RTX target.</p>
 </section></main><footer>All images remain original PNG files beside this gallery. No image generation, resampling, colour alteration or concealed replacement occurs here.
 Baked environmental colour is relit artistically; geometry-derived auxiliary channels and unmeasured AI artwork have different provenance.</footer>
 <script>document.querySelectorAll('.slider input').forEach(input=>input.addEventListener('input',()=>input.closest('.comparison').querySelector('.compare').style.setProperty('--reveal',input.value+'%')));</script>
@@ -172,6 +215,7 @@ Baked environmental colour is relit artistically; geometry-derived auxiliary cha
     manifest = {"schema_version": 1, "source_commit": source, "source_tree": tree,
                 "qualification_status": status, "renderer": renderer,
                 "hardware_acceptance": False, "images": images,
+                "trace_analysis_status": analysis.get("analysis_status", "NOT_RECORDED"),
                 "comparison_count": len(valid_comparisons),
                 "source_pixels_modified": False}
     (output / "gallery-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

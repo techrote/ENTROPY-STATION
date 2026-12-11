@@ -16,6 +16,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Compile evidence tools before acquisition
+        run: python -m py_compile presentation/exhibition/evidence_gallery.py presentation/telemetry/analyze_benchmark.py
       - name: Install software Vulkan render surface
         run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers vulkan-tools
       - name: Acquire pinned shared-baseline engine
@@ -33,6 +35,9 @@ jobs:
           PY
       - name: Functional and actual rendered gates
         run: xvfb-run -a -s "-screen 0 1920x1080x24" python presentation/exhibition/run_checks.py --godot "$ES_GODOT" --render --output out/visual-evidence
+      - name: Verify every benchmark frame and recompute distributions
+        if: always()
+        run: python presentation/telemetry/analyze_benchmark.py out/visual-evidence/benchmark/benchmark_index.json --qualification out/visual-evidence/qualification.json --output out/visual-evidence/analysis
       - name: Build offline gallery from actual rendered pixels
         if: always()
         run: python presentation/exhibition/evidence_gallery.py --evidence out/visual-evidence

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mission": "ES-LAYERED-VISUAL-RENAISSANCE-002",
   "disposition": "Experimental / Draft / HOLD",
-  "evidence_class": "Exact-source offline Blender CPU renders, manifest/index validation and native-import workflow success. No hardware gameplay-performance acceptance.",
+  "evidence_class": "Exact-source offline Blender CPU renders, manifest/index validation, native import and actual Godot Forward+ software-Vulkan artistic comparisons. No hardware gameplay-performance acceptance.",
   "baseline": {
     "commit": "fec78b6c98a73dccdd9aba3788146ea461a96e4c",
     "tree": "cb54ad3a2e657c4a6f86ae836f1ad038da82a2b5"
@@ -30,12 +30,12 @@
     "blender_rgba_layers": 20,
     "painted_radiance_layers": 5,
     "indexed_pack_files": 130,
-    "indexed_pack_bytes": 77074466,
+    "indexed_pack_bytes": 69763905,
     "shared_painting_bytes": 12329085,
-    "combined_bytes_excluding_import_metadata_and_evidence": 89403551,
-    "retained_png16_depth_bytes": 4296838,
-    "selected_exr_depth_bytes": 4558316,
-    "offline_render_seconds_sum": 1167.651
+    "combined_bytes_excluding_import_metadata_and_evidence": 82092990,
+    "retained_png16_depth_bytes": 3493715,
+    "selected_exr_depth_bytes": 3475211,
+    "offline_render_seconds_sum": 1097.998
   },
   "packs": [
     {
@@ -177,6 +177,302 @@
     {
       "id": "pressure_habitat",
       "title": "A House Without Breath",
+      "asset_commit": "fb215057c7260e44eb1716f6933f0d48859183aa",
+      "asset_tree": "4baa1d039f8f6588c410484d3a49bcb210a5d730",
+      "workflow_run": 48693282954,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48693282954",
+      "source_head": "9b63e55a6ebc0fb0d877ee2c2350e1e1cbae7cae",
+      "manifest": "content/architecture/pressure_habitat/environment.json",
+      "manifest_git_blob": "cdcd12946cd65daa6ee4501504c049e404c9c397",
+      "asset_index": "content/architecture/pressure_habitat/asset_index.json",
+      "asset_index_git_blob": "2123093c4d6bb73daa07d001ccf34c952c5e968a",
+      "indexed_files": 26,
+      "indexed_bytes": 12829462,
+      "source_objects": 205,
+      "offline_render_seconds": 136.934,
+      "render_camera": {
+        "projection": "ORTHO",
+        "position_m": [
+          0.0,
+          0.0,
+          32.0
+        ],
+        "forward_xyz": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "up_xyz": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "horizontal_extent_at_target_m": 32.0,
+        "vertical_extent_at_target_m": 18.0
+      },
+      "projection": "side",
+      "shared_source": {
+        "path": "res://content/architecture/shared/pressure_habitat_vista.png",
+        "role": "unlit painted remote radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "bfa51ba2733c1aebfe010e1af780d75f1b52e7da6576acf9d5f8a07e45cc830a",
+        "bytes": 3059968,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success",
+        "actual_godot_comparison": "PASS",
+        "metadata_only_reindex": "PASS"
+      },
+      "receipt_directory": "art_source/evidence/refinement-48693282954/pressure_habitat",
+      "tracked_receipt_names": [
+        "blender-prefetch.json",
+        "blender-receipt.json",
+        "refinement-intake.json",
+        "render_receipt.json",
+        "depth-conversion.json",
+        "foundry-validation.json",
+        "root-import-check.json",
+        "root-asset-validation.json",
+        "refinement-native-import.log"
+      ],
+      "asset_pack_tree": "4939ad135c24f06aec572ef5b0ea551dab930382",
+      "source_recipe": "art_source/refine_habitat_vault.py",
+      "source_recipe_revision": "ES-FOUNDRY-002.4-HV1",
+      "source_recipe_sha256": "cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675",
+      "source_object_count_semantics": "mesh construction counter; excludes authored curve primitives, cameras and lights",
+      "rendered_artifact": {
+        "commit": "144ae94d1191ff6546381ea8b5af8c3ce3fb02e6",
+        "pack_tree": "38d4b4d2b7b04783479d64622b64b3625841fb10",
+        "metadata_superseded_only": true,
+        "pixels_modified": false
+      },
+      "metadata_revision": "ES-HV-METADATA-1",
+      "metadata_receipt": "art_source/evidence/refinement-selection/metadata-calibration.json",
+      "comparison": {
+        "image": "art_source/evidence/refinement-48693282954/pressure_habitat/godot-comparison/03-pressure_habitat.png",
+        "source_commit": "aaed3eba361d833589998d0e393383569ee6abae",
+        "source_tree": "6153e79db624a4a07841e411a3e2c8894760993b",
+        "decoded_pixel_sha256": "0c37ca773f3cecc58f247e40c34ac5f71136af77c7b15b9071158bbc69b97543",
+        "classification": "software_rendered",
+        "hardware_acceptance": false,
+        "prior_evidence_commit": "6967b6148d8f93e7a39e0bd6e6fc142c4469b4ce",
+        "selection_review": "Selected after exact Godot before/after review: broken asymmetric pressure fragments preserve the green refuge vista and remove the regular foreground hex grid."
+      }
+    },
+    {
+      "id": "biomechanical_vault",
+      "title": "The Unwritten Organ",
+      "asset_commit": "fb215057c7260e44eb1716f6933f0d48859183aa",
+      "asset_tree": "4baa1d039f8f6588c410484d3a49bcb210a5d730",
+      "workflow_run": 48693282954,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48693282954",
+      "source_head": "9b63e55a6ebc0fb0d877ee2c2350e1e1cbae7cae",
+      "manifest": "content/architecture/biomechanical_vault/environment.json",
+      "manifest_git_blob": "9f36f7cf518d914dea2840856147d445c87a712e",
+      "asset_index": "content/architecture/biomechanical_vault/asset_index.json",
+      "asset_index_git_blob": "19777f34f84bab0c079c0dcedcf78e9ffbf181a6",
+      "indexed_files": 26,
+      "indexed_bytes": 14463871,
+      "source_objects": 194,
+      "offline_render_seconds": 166.131,
+      "render_camera": {
+        "projection": "ORTHO",
+        "position_m": [
+          7.5,
+          3.0,
+          32.0
+        ],
+        "forward_xyz": [
+          -0.22724664211273193,
+          -0.09089864790439606,
+          -0.969585657119751
+        ],
+        "up_xyz": [
+          -0.020742284134030342,
+          0.9958601593971252,
+          -0.08850041031837463
+        ],
+        "horizontal_extent_at_target_m": 32.0,
+        "vertical_extent_at_target_m": 18.0
+      },
+      "projection": "oblique",
+      "shared_source": {
+        "path": "res://content/architecture/shared/biomechanical_vault_vista.png",
+        "role": "unlit painted remote radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "706b30e3daa74926b818a5e2f670c5ac46824b8bca28ab892633eb2452792623",
+        "bytes": 2490528,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success",
+        "actual_godot_comparison": "PASS",
+        "metadata_only_reindex": "PASS"
+      },
+      "receipt_directory": "art_source/evidence/refinement-48693282954/biomechanical_vault",
+      "tracked_receipt_names": [
+        "blender-prefetch.json",
+        "blender-receipt.json",
+        "refinement-intake.json",
+        "render_receipt.json",
+        "depth-conversion.json",
+        "foundry-validation.json",
+        "root-import-check.json",
+        "root-asset-validation.json",
+        "refinement-native-import.log"
+      ],
+      "asset_pack_tree": "3b6d7c6d0e3bb2975cf1b93a5e02afc68dc9ab67",
+      "source_recipe": "art_source/refine_habitat_vault.py",
+      "source_recipe_revision": "ES-FOUNDRY-002.4-HV1",
+      "source_recipe_sha256": "cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675",
+      "source_object_count_semantics": "mesh construction counter; excludes authored curve primitives, cameras and lights",
+      "rendered_artifact": {
+        "commit": "82c22ad7631a4548726c3e9c4f5b4f5f08a567f6",
+        "pack_tree": "84d2fa85133222c5a9623deab08dd024ad6032bb",
+        "metadata_superseded_only": true,
+        "pixels_modified": false
+      },
+      "metadata_revision": "ES-HV-METADATA-1",
+      "metadata_receipt": "art_source/evidence/refinement-selection/metadata-calibration.json",
+      "comparison": {
+        "image": "art_source/evidence/refinement-48693282954/biomechanical_vault/godot-comparison/04-biomechanical_vault.png",
+        "source_commit": "971746791ba8124a138cccc84501075bbd2c91f9",
+        "source_tree": "384a590eecbc72bfa1e8ee0c9ff2b16894a9a74d",
+        "decoded_pixel_sha256": "6e84608370a71001f849f1e82ac8a32b1f7ba4d2df5c484d77db21b27cb8fe20",
+        "classification": "software_rendered",
+        "hardware_acceptance": false,
+        "prior_evidence_commit": "6967b6148d8f93e7a39e0bd6e6fc142c4469b4ce",
+        "selection_review": "Selected after exact Godot before/after review: asymmetric shadowed cradle and service harnesses reveal the distant cold aperture; the luminous radial wheel and repeated bright lamps are removed."
+      }
+    },
+    {
+      "id": "orbital_approach",
+      "title": "The Broken Meridian",
+      "asset_commit": "0cf920767e069a24bf7db906e2914214dbf31766",
+      "asset_tree": "a46271a0d5bb63eb1909cf42bbb20ae3edafba2c",
+      "workflow_run": 48685014961,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014961",
+      "source_head": "6d9340c8f93c60e07857b0e63bd4e10a71578b00",
+      "manifest": "content/architecture/orbital_approach/environment.json",
+      "manifest_git_blob": "7987c3ceeb2271187e0e0be224584aa5d42b0d3a",
+      "asset_index": "content/architecture/orbital_approach/asset_index.json",
+      "asset_index_git_blob": "af713703d8c8d502d93133c4e2086bd114a1527b",
+      "indexed_files": 26,
+      "indexed_bytes": 13200361,
+      "source_objects": 540,
+      "offline_render_seconds": 196.421,
+      "render_camera": {
+        "projection": "PERSP",
+        "position_m": [
+          0,
+          0,
+          32
+        ],
+        "forward_xyz": [
+          0,
+          0,
+          -1
+        ],
+        "up_xyz": [
+          0,
+          1,
+          0
+        ],
+        "horizontal_extent_at_target_m": 32,
+        "vertical_extent_at_target_m": 18
+      },
+      "projection": "perspective",
+      "shared_source": {
+        "path": "res://content/architecture/shared/orbital_vista.png",
+        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "fa98dff76fcf2f4433bd47fb1b007e6c036478034e80c0e576e34028640e136c",
+        "bytes": 2248414,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success"
+      },
+      "receipt_directory": "art_source/evidence/foundry-48685014961/orbital_approach",
+      "tracked_receipt_names": [
+        "blender-receipt.json",
+        "depth-conversion.json",
+        "foundry-intake.json",
+        "foundry-validation.json",
+        "import-presets.json",
+        "render_receipt.json"
+      ]
+    }
+  ],
+  "calibration": {
+    "source_import_commit": "aaac09fb5c0f3c726dcab099451840bb1565b116",
+    "godot_float_precision": "art_source/evidence/texture_precision_godot_4_7_2.json",
+    "optional_ao_and_material": "art_source/evidence/optional_auxiliary_qualification.json",
+    "independent_compositor_commit": "6d9340c8f93c60e07857b0e63bd4e10a71578b00",
+    "independent_receipts": [
+      "tests/visual/compositor-evidence/alpha-probe/alpha-file-witness.json",
+      "tests/visual/compositor-evidence/data-output-before-neutralization/verified-pixels.json",
+      "tests/visual/compositor-evidence/data-output-neutral/verified-pixels.json",
+      "tests/visual/compositor-evidence/oblique-normal-basis/verified-pixels.json"
+    ]
+  },
+  "recovery": {
+    "first_adverse_render_commit": "51662f2d5c06bfd2548f2cffc678f043186e3d04",
+    "first_render_run": 48677489923,
+    "first_full_hd_run": 48685014961,
+    "recovery_run": 48686497702,
+    "reason": "Two first-run jobs failed while fetching checksum text with HTTP 403. Recovery authenticated the archive using the previously verified hard pin and reran only Hangar and Vault."
+  },
+  "limitations": [
+    "Baked-lit plate RGB is not pure reflectance; runtime relighting is approximate.",
+    "Shared paintings remain native 1672x941 radiance layers without inferred metric geometry.",
+    "Each Blender collection is rendered independently, so cross-collection shadows are not baked.",
+    "Optional AO and material extraction was qualified on a 640x360 pilot, not added to the selected full-HD packs.",
+    "PNG8 normals include quantization, antialiased boundary coverage and approximately one output-dither code of variation.",
+    "PNG16 depth is retained for source provenance; selected linear EXR avoids Godot PNG8 import quantization.",
+    "Tessellated runtime depth reconstruction is an optional diagnostic approximation; hidden surfaces are not recovered.",
+    "Storage exceeds the initial soft 60 MB budget; full-HD layers and exact depth witnesses are retained deliberately.",
+    "TITAN RTX 60/120 FPS acceptance is not established by offline CPU rendering or headless importer tests.",
+    "Original ES-FOUNDRY-002.3 import logs remain in Actions; selected refinement logs are force-committed with their receipts.",
+    "Artistic selection reviewed actual Godot frames. Procedural foreground microdetail remains lower than the painted radiance.",
+    "Metadata floor height and catwalk dimensions are explicit visual references, not authoritative contact simulation.",
+    "Parent integration owns the final combined exhibition, streaming, package source gate and hardware acceptance."
+  ],
+  "superseded_packs": [
+    {
+      "id": "pressure_habitat",
+      "title": "A House Without Breath",
       "asset_commit": "d5c75023f8bdc723a411d5cd62f324de3999128e",
       "asset_tree": "505a437670e607d2fd4e1425573c7c557e383faa",
       "workflow_run": 48685014961,
@@ -309,106 +605,28 @@
         "import-presets.json",
         "render_receipt.json"
       ]
-    },
-    {
-      "id": "orbital_approach",
-      "title": "The Broken Meridian",
-      "asset_commit": "0cf920767e069a24bf7db906e2914214dbf31766",
-      "asset_tree": "a46271a0d5bb63eb1909cf42bbb20ae3edafba2c",
-      "workflow_run": 48685014961,
-      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014961",
-      "source_head": "6d9340c8f93c60e07857b0e63bd4e10a71578b00",
-      "manifest": "content/architecture/orbital_approach/environment.json",
-      "manifest_git_blob": "7987c3ceeb2271187e0e0be224584aa5d42b0d3a",
-      "asset_index": "content/architecture/orbital_approach/asset_index.json",
-      "asset_index_git_blob": "af713703d8c8d502d93133c4e2086bd114a1527b",
-      "indexed_files": 26,
-      "indexed_bytes": 13200361,
-      "source_objects": 540,
-      "offline_render_seconds": 196.421,
-      "render_camera": {
-        "projection": "PERSP",
-        "position_m": [
-          0,
-          0,
-          32
-        ],
-        "forward_xyz": [
-          0,
-          0,
-          -1
-        ],
-        "up_xyz": [
-          0,
-          1,
-          0
-        ],
-        "horizontal_extent_at_target_m": 32,
-        "vertical_extent_at_target_m": 18
-      },
-      "projection": "perspective",
-      "shared_source": {
-        "path": "res://content/architecture/shared/orbital_vista.png",
-        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
-        "source": "original ImageGen contribution coordinated by parent",
-        "sha256": "fa98dff76fcf2f4433bd47fb1b007e6c036478034e80c0e576e34028640e136c",
-        "bytes": 2248414,
-        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
-      },
-      "depth_conversion": {
-        "tool": "res://art_source/convert_depth.py",
-        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
-        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
-        "source_png_retained": true,
-        "source_quantization": "declared metre range / 65535"
-      },
-      "checks": {
-        "manifest_and_index": "PASS",
-        "depth_conversion": "PASS",
-        "import_presets": "PASS",
-        "native_engine_import_job_step": "success"
-      },
-      "receipt_directory": "art_source/evidence/foundry-48685014961/orbital_approach",
-      "tracked_receipt_names": [
-        "blender-receipt.json",
-        "depth-conversion.json",
-        "foundry-intake.json",
-        "foundry-validation.json",
-        "import-presets.json",
-        "render_receipt.json"
-      ]
     }
   ],
-  "calibration": {
-    "source_import_commit": "aaac09fb5c0f3c726dcab099451840bb1565b116",
-    "godot_float_precision": "art_source/evidence/texture_precision_godot_4_7_2.json",
-    "optional_ao_and_material": "art_source/evidence/optional_auxiliary_qualification.json",
-    "independent_compositor_commit": "6d9340c8f93c60e07857b0e63bd4e10a71578b00",
-    "independent_receipts": [
-      "tests/visual/compositor-evidence/alpha-probe/alpha-file-witness.json",
-      "tests/visual/compositor-evidence/data-output-before-neutralization/verified-pixels.json",
-      "tests/visual/compositor-evidence/data-output-neutral/verified-pixels.json",
-      "tests/visual/compositor-evidence/oblique-normal-basis/verified-pixels.json"
-    ]
+  "selection_revision": "ES-FOUNDRY-002.4-HV1-selected",
+  "refinement_recipe": {
+    "path": "art_source/refine_habitat_vault.py",
+    "revision": "ES-FOUNDRY-002.4-HV1",
+    "sha256": "cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675",
+    "source_commit": "9b63e55a6ebc0fb0d877ee2c2350e1e1cbae7cae",
+    "base_recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+    "selected_environments": [
+      "pressure_habitat",
+      "biomechanical_vault"
+    ],
+    "metadata_postprocess": "art_source/finalize_refinement_selection.py",
+    "metadata_revision": "ES-HV-METADATA-1"
   },
-  "recovery": {
-    "first_adverse_render_commit": "51662f2d5c06bfd2548f2cffc678f043186e3d04",
-    "first_render_run": 48677489923,
-    "first_full_hd_run": 48685014961,
-    "recovery_run": 48686497702,
-    "reason": "Two first-run jobs failed while fetching checksum text with HTTP 403. Recovery authenticated the archive using the previously verified hard pin and reran only Hangar and Vault."
-  },
-  "limitations": [
-    "Baked-lit plate RGB is not pure reflectance; runtime relighting is approximate.",
-    "Shared paintings remain native 1672x941 radiance layers without inferred metric geometry.",
-    "Each Blender collection is rendered independently, so cross-collection shadows are not baked.",
-    "Optional AO and material extraction was qualified on a 640x360 pilot, not added to the selected full-HD packs.",
-    "PNG8 normals include quantization, antialiased boundary coverage and approximately one output-dither code of variation.",
-    "PNG16 depth is retained for source provenance; selected linear EXR avoids Godot PNG8 import quantization.",
-    "Tessellated runtime depth reconstruction is an optional diagnostic approximation; hidden surfaces are not recovered.",
-    "Storage exceeds the initial soft 60 MB budget; full-HD layers and exact depth witnesses are retained deliberately.",
-    "Native import logs are Actions logs/artifacts, not tracked files in the immutable art branches.",
-    "Whole-exhibition presentation, texture residency and hardware frame pacing require the parent integration qualification.",
-    "TITAN RTX 60/120 FPS acceptance is not established by offline CPU rendering or headless importer tests."
-  ]
+  "refinement_recovery": {
+    "archive_fetch_failure_run": 48692037393,
+    "render_success_native_import_failure_run": 48692405087,
+    "selected_success_run": 48693282954,
+    "failure_reason": "Godot scanned Blender startup .blend files inside the temporary out tool cache; no environment asset failed.",
+    "correction": "Place out/.gdignore before acquiring authoring tools. Keep exact frozen render settings and archive pin.",
+    "earlier_rendered_results_preserved": true
+  }
 }

@@ -108,6 +108,14 @@ def validate_report(case: dict, expect_cancelled: bool, expect_sweep: bool = Tru
     check(index["raw_history_complete_on_disk"] and index["archive_missing_frames"] == 0, "complete disk history is reported accurately")
     check(any(context.get("benchmark_phase") == "transition" for context in archive_contexts), "transition intervals survive the capture")
     check(any(context.get("benchmark_phase") == "capture_export" for context in archive_contexts), "checkpoint cost is retained and identified")
+    check(any(context.get("benchmark_phase") == "initial_warmup" for context in archive_contexts), "warmup raw intervals remain explicitly attributed")
+    check(any(context.get("benchmark_phase") == "capture_boundary" for context in archive_contexts), "capture boundary intervals remain explicitly attributed")
+    if not expect_cancelled:
+        check(any(context.get("benchmark_phase") == "transition_boundary" for context in archive_contexts), "quality and scene boundary intervals remain attributed")
+    check(index["warmup_observation"]["observed_rendered_frames"] == 0, "headless warmup never claims rendered frames")
+    check(all(item["observed_rendered_frames"] == 0 for item in index["boundary_observations"]), "headless boundaries never claim rendered frames")
+    check(sum(item["frames"] for item in index["archive_phase_totals"].values()) == len(archive_samples), "phase totals cover every archived raw frame")
+
     qualities = {context.get("quality") for context in archive_contexts}
     if not expect_cancelled:
         expected_qualities = {"full", "balanced", "performance"} if expect_sweep else {"balanced"}

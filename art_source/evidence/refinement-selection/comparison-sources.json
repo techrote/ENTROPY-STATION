@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "purpose": "Original full-HD rendered before/after art review; no image editing, resampling or auxiliary-map inference.",
+  "source_pixels_modified": false,
+  "images": [
+    {
+      "output": "habitat-before.png",
+      "source_path": "art_source/evidence/refinement-selection/before-pressure_habitat.png",
+      "git_blob": "95765fc3920425b93e6239e9a23fce0d6bc89c5f",
+      "rendered_source_commit": "6b306695b6d14f1b36398491d625c2edb09b3386",
+      "run_id": 48691930742,
+      "environment_id": "es:pressure_habitat",
+      "purpose": "Prior full-HD habitat: repeated hex grid and lamp pattern dominate the refuge vista."
+    },
+    {
+      "output": "habitat-selected.png",
+      "source_path": "art_source/evidence/refinement-48693282954/pressure_habitat/godot-comparison/03-pressure_habitat.png",
+      "git_blob": "4d3ba2bef6c0d68a5d4da8e715adf8e49deed742",
+      "rendered_source_commit": "aaed3eba361d833589998d0e393383569ee6abae",
+      "run_id": 48693282954,
+      "environment_id": "es:pressure_habitat",
+      "purpose": "Selected habitat refinement: broken pressure fragments and sparse service equipment preserve the refuge vista."
+    },
+    {
+      "output": "vault-before.png",
+      "source_path": "art_source/evidence/refinement-selection/before-biomechanical_vault.png",
+      "git_blob": "f93d2ae7b4feb3ca8abfeed2de29fb850dcb7411",
+      "rendered_source_commit": "6b306695b6d14f1b36398491d625c2edb09b3386",
+      "run_id": 48691930742,
+      "environment_id": "es:biomechanical_vault",
+      "purpose": "Prior full-HD vault: bright radial wheel and repeating lamps obscure the distant focal mechanism."
+    },
+    {
+      "output": "vault-selected.png",
+      "source_path": "art_source/evidence/refinement-48693282954/biomechanical_vault/godot-comparison/04-biomechanical_vault.png",
+      "git_blob": "fbd871eaf12cf0adb751c0ca90025a5abfbdac4e",
+      "rendered_source_commit": "971746791ba8124a138cccc84501075bbd2c91f9",
+      "run_id": 48693282954,
+      "environment_id": "es:biomechanical_vault",
+      "purpose": "Selected vault refinement: asymmetric dark cradle and localized service harnesses frame the cold distant aperture."
+    }
+  ],
+  "limitations": [
+    "All frames are actual Godot4.7.2 Forward+/Vulkan software readbacks, not hardware performance evidence.",
+    "The source camera/actor/light test pose is matched; free-running particle phases are not locked.",
+    "Source artwork and geometry intentionally differ between prior and selected views. These are artistic comparisons, not a numerical renderer-equivalence test.",
+    "The captures precede the selected metadata-only machinery-anchor correction; their texture pixels, lights and camera are unchanged."
+  ]
+}
