@@ -1,0 +1,3082 @@
+[
+  {
+    "case": "wren_yaw15_60hz",
+    "events": [
+      {
+        "outgoing_tick": 3,
+        "event": "cache_store",
+        "edge": 0,
+        "dt": 0.016666668,
+        "max_drift": 0.05,
+        "active": true,
+        "manifolds": 1,
+        "points": 6,
+        "relative_translation": [
+          3.6421144,
+          -0.040336624,
+          0.49631393
+        ],
+        "prediction_distance": 0.02
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "indexed_candidates",
+        "body": 0,
+        "collider": 0,
+        "dt": 0.016666668,
+        "post_solve": false,
+        "count": 2,
+        "candidates": [
+          0,
+          1
+        ],
+        "mins": [
+          -4.915345,
+          -3.3960767,
+          -3.395985
+        ],
+        "maxs": [
+          1.9162499,
+          3.396907,
+          3.4053624
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "pair_candidate",
+        "dt": 0.016666668,
+        "post_solve": false,
+        "body1": 0,
+        "body2": 1,
+        "limit": 1.0,
+        "start1": [
+          -1.5192595,
+          8.914753e-06,
+          0.00010066524
+        ],
+        "end1": [
+          -1.4798356,
+          0.00082153984,
+          0.009276813
+        ],
+        "q1": [
+          0.00026473246,
+          0.06768935,
+          0.0055146795,
+          0.99769115
+        ],
+        "q1_end": [
+          -0.0016962341,
+          0.066881664,
+          -0.01669925,
+          0.9976197
+        ],
+        "start2": [
+          2.1567376,
+          -8.914753e-06,
+          -0.00010066524
+        ],
+        "end2": [
+          2.1173139,
+          -0.00082153984,
+          -0.009276813
+        ],
+        "q2": [
+          0.00032905058,
+          0.063063666,
+          -0.005373718,
+          0.99799496
+        ],
+        "q2_end": [
+          0.0023166824,
+          0.059056614,
+          0.017892538,
+          0.9980915
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_initial",
+        "result": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+        "relative_translation": [
+          3.6421154,
+          -0.04033663,
+          0.49631405
+        ],
+        "relative_rotation": [
+          0.00077560876,
+          -0.00463881,
+          -0.010859357,
+          0.9999302
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_query",
+        "iteration": 0,
+        "fraction": 0.0,
+        "margin": 0.3934463,
+        "query": "Ok(WithinMargin(Vec3(1.8, -1.0, 2.7000003), Vec3(-1.8000014, -0.99578846, 2.2221017)))"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_query",
+        "iteration": 95,
+        "fraction": 0.08566666,
+        "margin": 0.35974172,
+        "query": "Ok(WithinMargin(Vec3(1.8, -1.0, 2.7), Vec3(-1.8000002, -0.9949197, 2.2262042)))"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_exhausted",
+        "fraction": 0.08661095
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "physical_admission_return",
+        "future": "None"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "indexed_candidates",
+        "body": 1,
+        "collider": 1,
+        "dt": 0.016666668,
+        "post_solve": false,
+        "count": 2,
+        "candidates": [
+          0,
+          1
+        ],
+        "mins": [
+          -1.2787716,
+          -3.396907,
+          -3.4053624
+        ],
+        "maxs": [
+          5.5528235,
+          3.3960767,
+          3.395985
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "pair_candidate",
+        "dt": 0.016666668,
+        "post_solve": false,
+        "body1": 1,
+        "body2": 0,
+        "limit": 1.0,
+        "start1": [
+          2.1567376,
+          -8.914753e-06,
+          -0.00010066524
+        ],
+        "end1": [
+          2.1173139,
+          -0.00082153984,
+          -0.009276813
+        ],
+        "q1": [
+          0.00032905058,
+          0.063063666,
+          -0.005373718,
+          0.99799496
+        ],
+        "q1_end": [
+          0.0023166824,
+          0.059056614,
+          0.017892538,
+          0.9980915
+        ],
+        "start2": [
+          -1.5192595,
+          8.914753e-06,
+          0.00010066524
+        ],
+        "end2": [
+          -1.4798356,
+          0.00082153984,
+          0.009276813
+        ],
+        "q2": [
+          0.00026473246,
+          0.06768935,
+          0.0055146795,
+          0.99769115
+        ],
+        "q2_end": [
+          -0.0016962341,
+          0.066881664,
+          -0.01669925,
+          0.9976197
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_initial",
+        "result": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+        "relative_translation": [
+          3.6421154,
+          -0.04033663,
+          0.49631405
+        ],
+        "relative_rotation": [
+          0.00077560876,
+          -0.00463881,
+          -0.010859357,
+          0.9999302
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_query",
+        "iteration": 0,
+        "fraction": 0.0,
+        "margin": 0.3934463,
+        "query": "Ok(WithinMargin(Vec3(1.8, -1.0, 2.7000003), Vec3(-1.8000014, -0.99578846, 2.2221017)))"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_query",
+        "iteration": 95,
+        "fraction": 0.08566666,
+        "margin": 0.35974172,
+        "query": "Ok(WithinMargin(Vec3(1.8, -1.0, 2.7), Vec3(-1.8000002, -0.9949197, 2.2262042)))"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_exhausted",
+        "fraction": 0.08661095
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "physical_admission_return",
+        "future": "None"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_initial",
+        "result": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+        "relative_translation": [
+          3.6421154,
+          -0.04033663,
+          0.49631405
+        ],
+        "relative_rotation": [
+          0.00077560876,
+          -0.00463881,
+          -0.010859357,
+          0.9999302
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_query",
+        "iteration": 0,
+        "fraction": 0.0,
+        "margin": 0.3934483,
+        "query": "Ok(WithinMargin(Vec3(1.8, -1.0, 2.7000003), Vec3(-1.8000014, -0.99578846, 2.2221017)))"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_query",
+        "iteration": 95,
+        "fraction": 0.08567413,
+        "margin": 0.3597406,
+        "query": "Ok(WithinMargin(Vec3(1.8000002, -1.0000001, 2.7000003), Vec3(-1.8000007, -0.99495274, 2.2261934)))"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_exhausted",
+        "fraction": 0.08661661
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "physical_admission_return",
+        "future": "None"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_initial",
+        "result": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+        "relative_translation": [
+          3.6421154,
+          -0.04033663,
+          0.49631405
+        ],
+        "relative_rotation": [
+          0.00077560876,
+          -0.00463881,
+          -0.010859357,
+          0.9999302
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_query",
+        "iteration": 0,
+        "fraction": 0.0,
+        "margin": 0.3934483,
+        "query": "Ok(WithinMargin(Vec3(1.8, -1.0, 2.7000003), Vec3(-1.8000014, -0.99578846, 2.2221017)))"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_query",
+        "iteration": 95,
+        "fraction": 0.08567413,
+        "margin": 0.3597406,
+        "query": "Ok(WithinMargin(Vec3(1.8000002, -1.0000001, 2.7000003), Vec3(-1.8000007, -0.99495274, 2.2261934)))"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "admission_exhausted",
+        "fraction": 0.08661661
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "physical_admission_return",
+        "future": "None"
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.016666668,
+        "body": 0,
+        "fraction": 1.0,
+        "start": [
+          -1.5192595,
+          8.914753e-06,
+          0.00010066524
+        ],
+        "start_q": [
+          0.00026473246,
+          0.06768935,
+          0.0055146795,
+          0.99769115
+        ],
+        "predicted": [
+          -1.4798356,
+          0.0008215399,
+          0.009276814
+        ],
+        "predicted_q": [
+          -0.0016827729,
+          0.066877805,
+          -0.016700346,
+          0.99762
+        ],
+        "velocity": [
+          2.365429,
+          0.048757505,
+          0.5505689
+        ],
+        "omega": [
+          -0.41150558,
+          -0.09766825,
+          -2.6442647
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.016666668,
+        "body": 1,
+        "fraction": 1.0,
+        "start": [
+          2.1567376,
+          -8.914753e-06,
+          -0.00010066524
+        ],
+        "start_q": [
+          0.00032905058,
+          0.063063666,
+          -0.005373718,
+          0.99799496
+        ],
+        "predicted": [
+          2.1173139,
+          -0.0008215399,
+          -0.009276814
+        ],
+        "predicted_q": [
+          0.0022462024,
+          0.05905206,
+          0.017897911,
+          0.99809194
+        ],
+        "velocity": [
+          -2.365429,
+          -0.048757505,
+          -0.5505689
+        ],
+        "omega": [
+          0.3947564,
+          -0.48408043,
+          2.7737734
+        ]
+      }
+    ]
+  },
+  {
+    "case": "wren_yaw45_240hz",
+    "events": [
+      {
+        "outgoing_tick": 1,
+        "event": "cache_store",
+        "edge": 0,
+        "dt": 0.004166667,
+        "max_drift": 0.02,
+        "active": false,
+        "manifolds": 1,
+        "points": 0,
+        "relative_translation": [
+          5.001981,
+          0.0,
+          0.0
+        ],
+        "prediction_distance": 0.02
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "indexed_candidates",
+        "body": 0,
+        "collider": 0,
+        "dt": 0.004166667,
+        "post_solve": false,
+        "count": 2,
+        "candidates": [
+          0,
+          1
+        ],
+        "mins": [
+          -3.6104999,
+          -1.0005,
+          -2.7005
+        ],
+        "maxs": [
+          0.040499963,
+          1.0005,
+          2.7005
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "pair_candidate",
+        "dt": 0.004166667,
+        "post_solve": false,
+        "body1": 0,
+        "body2": 1,
+        "limit": 1.0,
+        "start1": [
+          -1.81,
+          0.0,
+          0.0
+        ],
+        "end1": [
+          -1.76,
+          0.0,
+          0.0
+        ],
+        "q1": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "q1_end": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "start2": [
+          3.1919806,
+          0.0,
+          0.0
+        ],
+        "end2": [
+          3.1419806,
+          0.0,
+          0.0
+        ],
+        "q2": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "q2_end": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "caller_choice",
+        "post_solve": false,
+        "body1": 0,
+        "body2": 1,
+        "dt": 0.004166667,
+        "rotating": false,
+        "proxy_fraction": 0.19500193,
+        "proxy_status": "Hit",
+        "accepted": "Some(0.19500193)",
+        "previous_limit": 1.0
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "indexed_candidates",
+        "body": 1,
+        "collider": 1,
+        "dt": 0.004166667,
+        "post_solve": false,
+        "count": 2,
+        "candidates": [
+          0,
+          1
+        ],
+        "mins": [
+          -0.040499963,
+          -1.0005,
+          -3.1824803
+        ],
+        "maxs": [
+          6.3744617,
+          1.0005,
+          3.1824803
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "pair_candidate",
+        "dt": 0.004166667,
+        "post_solve": false,
+        "body1": 1,
+        "body2": 0,
+        "limit": 1.0,
+        "start1": [
+          3.1919806,
+          0.0,
+          0.0
+        ],
+        "end1": [
+          3.1419806,
+          0.0,
+          0.0
+        ],
+        "q1": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "q1_end": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "start2": [
+          -1.81,
+          0.0,
+          0.0
+        ],
+        "end2": [
+          -1.76,
+          0.0,
+          0.0
+        ],
+        "q2": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "q2_end": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "caller_choice",
+        "post_solve": false,
+        "body1": 1,
+        "body2": 0,
+        "dt": 0.004166667,
+        "rotating": false,
+        "proxy_fraction": 0.19500145,
+        "proxy_status": "Hit",
+        "accepted": "Some(0.19500145)",
+        "previous_limit": 1.0
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0012317762,
+        "body": 0,
+        "fraction": 0.6596087,
+        "start": [
+          -1.81,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.7952186,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0012317762,
+        "body": 1,
+        "fraction": 0.6596139,
+        "start": [
+          3.1919806,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1771991,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "empty_or_active_cache_reuse",
+        "edge": 0,
+        "dt": 0.0012317762,
+        "drift": 0.019500256,
+        "max_drift": 0.02,
+        "rot_cos": 1.0,
+        "active": false,
+        "manifolds": 1,
+        "points": 0,
+        "stored_relative_translation": [
+          5.001981,
+          0.0,
+          0.0
+        ],
+        "current_relative_translation": [
+          4.9824805,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "prefix_parameters",
+        "speed": 0.07043797,
+        "roundoff": 0.00018376127,
+        "scale": 11.844089,
+        "coordinate": 3.1822305,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "prefix_return",
+        "fraction": 0.0022445458,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "prefix_parameters",
+        "speed": 0.07043797,
+        "roundoff": 0.00018376127,
+        "scale": 11.844089,
+        "coordinate": 3.1822305,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "prefix_return",
+        "fraction": 0.0022445458,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0004192701,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.7952188,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0004192701,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1771991,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "empty_or_active_cache_reuse",
+        "edge": 0,
+        "dt": 0.0004192701,
+        "drift": 0.019500256,
+        "max_drift": 0.02,
+        "rot_cos": 1.0,
+        "active": false,
+        "manifolds": 1,
+        "points": 0,
+        "stored_relative_translation": [
+          5.001981,
+          0.0,
+          0.0
+        ],
+        "current_relative_translation": [
+          4.9824805,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00041927013,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.7952188,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00041927013,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1771991,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00041927016,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.7952188,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00041927016,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1771991,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00041927016,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.7952188,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00041927016,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1771991,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00041927016,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.7952188,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00041927016,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1771991,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0004192702,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.7952188,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0004192702,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1771991,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0004192702,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.7952188,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 1,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0004192702,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1771991,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "empty_or_active_cache_reuse",
+        "edge": 0,
+        "dt": 0.004166667,
+        "drift": 0.019500256,
+        "max_drift": 0.02,
+        "rot_cos": 1.0,
+        "active": false,
+        "manifolds": 1,
+        "points": 0,
+        "stored_relative_translation": [
+          5.001981,
+          0.0,
+          0.0
+        ],
+        "current_relative_translation": [
+          4.9824805,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "indexed_candidates",
+        "body": 0,
+        "collider": 0,
+        "dt": 0.004166667,
+        "post_solve": false,
+        "count": 2,
+        "candidates": [
+          0,
+          1
+        ],
+        "mins": [
+          -3.60075,
+          -1.0005,
+          -2.7005
+        ],
+        "maxs": [
+          0.050249852,
+          1.0005,
+          2.7005
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "pair_candidate",
+        "dt": 0.004166667,
+        "post_solve": false,
+        "body1": 0,
+        "body2": 1,
+        "limit": 1.0,
+        "start1": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "end1": [
+          -1.7502501,
+          0.0,
+          0.0
+        ],
+        "q1": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "q1_end": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "start2": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "end2": [
+          3.1322305,
+          0.0,
+          0.0
+        ],
+        "q2": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "q2_end": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "prefix_parameters",
+        "speed": 0.100000665,
+        "roundoff": 0.00018421236,
+        "scale": 11.8736515,
+        "coordinate": 3.1822305,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "prefix_return",
+        "fraction": 0.0015787466,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "caller_choice",
+        "post_solve": false,
+        "body1": 0,
+        "body2": 1,
+        "dt": 0.004166667,
+        "rotating": false,
+        "proxy_fraction": 0.0,
+        "proxy_status": "Hit",
+        "accepted": "Some(0.0015787466)",
+        "previous_limit": 1.0
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "indexed_candidates",
+        "body": 1,
+        "collider": 1,
+        "dt": 0.004166667,
+        "post_solve": false,
+        "count": 2,
+        "candidates": [
+          0,
+          1
+        ],
+        "mins": [
+          -0.05025009,
+          -1.0005,
+          -3.1824803
+        ],
+        "maxs": [
+          6.3647113,
+          1.0005,
+          3.1824803
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "pair_candidate",
+        "dt": 0.004166667,
+        "post_solve": false,
+        "body1": 1,
+        "body2": 0,
+        "limit": 1.0,
+        "start1": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "end1": [
+          3.1322305,
+          0.0,
+          0.0
+        ],
+        "q1": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "q1_end": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "start2": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "end2": [
+          -1.7502501,
+          0.0,
+          0.0
+        ],
+        "q2": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "q2_end": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "prefix_parameters",
+        "speed": 0.100000665,
+        "roundoff": 0.00018421236,
+        "scale": 11.8736515,
+        "coordinate": 3.1822305,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "prefix_return",
+        "fraction": 0.0015787466,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "caller_choice",
+        "post_solve": false,
+        "body1": 1,
+        "body2": 0,
+        "dt": 0.004166667,
+        "rotating": false,
+        "proxy_fraction": 0.0,
+        "proxy_status": "Hit",
+        "accepted": "Some(0.0015787466)",
+        "previous_limit": 1.0
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 0,
+        "fraction": 0.012683438,
+        "start": [
+          -1.80025,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.794,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 1,
+        "fraction": 0.012683438,
+        "start": [
+          3.1822305,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1759806,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "empty_or_active_cache_reuse",
+        "edge": 0,
+        "dt": 0.00052083336,
+        "drift": 0.019659042,
+        "max_drift": 0.02,
+        "rot_cos": 1.0,
+        "active": false,
+        "manifolds": 1,
+        "points": 0,
+        "stored_relative_translation": [
+          5.001981,
+          0.0,
+          0.0
+        ],
+        "current_relative_translation": [
+          4.9823217,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 0,
+        "fraction": 0.0063320794,
+        "start": [
+          -1.8001708,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.7939208,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 1,
+        "fraction": 0.0063320794,
+        "start": [
+          3.182151,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1759012,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 2,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "empty_or_active_cache_reuse",
+        "edge": 0,
+        "dt": 0.004166667,
+        "drift": 0.019738197,
+        "max_drift": 0.02,
+        "rot_cos": 1.0,
+        "active": false,
+        "manifolds": 1,
+        "points": 0,
+        "stored_relative_translation": [
+          5.001981,
+          0.0,
+          0.0
+        ],
+        "current_relative_translation": [
+          4.9822426,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "indexed_candidates",
+        "body": 0,
+        "collider": 0,
+        "dt": 0.004166667,
+        "post_solve": false,
+        "count": 2,
+        "candidates": [
+          0,
+          1
+        ],
+        "mins": [
+          -3.600631,
+          -1.0005,
+          -2.7005
+        ],
+        "maxs": [
+          0.050368823,
+          1.0005,
+          2.7005
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "pair_candidate",
+        "dt": 0.004166667,
+        "post_solve": false,
+        "body1": 0,
+        "body2": 1,
+        "limit": 1.0,
+        "start1": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "end1": [
+          -1.7501311,
+          0.0,
+          0.0
+        ],
+        "q1": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "q1_end": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "start2": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "end2": [
+          3.1321115,
+          0.0,
+          0.0
+        ],
+        "q2": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "q2_end": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "prefix_parameters",
+        "speed": 0.100000665,
+        "roundoff": 0.0001842086,
+        "scale": 11.873413,
+        "coordinate": 3.1821115,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "prefix_return",
+        "fraction": 0.0,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "caller_choice",
+        "post_solve": false,
+        "body1": 0,
+        "body2": 1,
+        "dt": 0.004166667,
+        "rotating": false,
+        "proxy_fraction": 0.0,
+        "proxy_status": "Hit",
+        "accepted": "Some(0.0)",
+        "previous_limit": 1.0
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "indexed_candidates",
+        "body": 1,
+        "collider": 1,
+        "dt": 0.004166667,
+        "post_solve": false,
+        "count": 2,
+        "candidates": [
+          0,
+          1
+        ],
+        "mins": [
+          -0.05036906,
+          -1.0005,
+          -3.1824803
+        ],
+        "maxs": [
+          6.364592,
+          1.0005,
+          3.1824803
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "pair_candidate",
+        "dt": 0.004166667,
+        "post_solve": false,
+        "body1": 1,
+        "body2": 0,
+        "limit": 1.0,
+        "start1": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "end1": [
+          3.1321115,
+          0.0,
+          0.0
+        ],
+        "q1": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "q1_end": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "start2": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "end2": [
+          -1.7501311,
+          0.0,
+          0.0
+        ],
+        "q2": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "q2_end": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "prefix_parameters",
+        "speed": 0.100000665,
+        "roundoff": 0.0001842086,
+        "scale": 11.873413,
+        "coordinate": 3.1821115,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "prefix_return",
+        "fraction": 0.0,
+        "limit": 1.0,
+        "first_prefix": true
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "caller_choice",
+        "post_solve": false,
+        "body1": 1,
+        "body2": 0,
+        "dt": 0.004166667,
+        "rotating": false,
+        "proxy_fraction": 0.0,
+        "proxy_status": "Hit",
+        "accepted": "Some(0.0)",
+        "previous_limit": 1.0
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "empty_or_active_cache_reuse",
+        "edge": 0,
+        "dt": 0.00052083336,
+        "drift": 0.019738197,
+        "max_drift": 0.02,
+        "rot_cos": 1.0,
+        "active": false,
+        "manifolds": 1,
+        "points": 0,
+        "stored_relative_translation": [
+          5.001981,
+          0.0,
+          0.0
+        ],
+        "current_relative_translation": [
+          4.9822426,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.00052083336,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 0,
+        "fraction": 0.0,
+        "start": [
+          -1.8001311,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "predicted": [
+          -1.793881,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "velocity": [
+          12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "outgoing_tick": 3,
+        "event": "actual_ccd_clamp",
+        "dt": 0.0005208334,
+        "body": 1,
+        "fraction": 0.0,
+        "start": [
+          3.1821115,
+          0.0,
+          0.0
+        ],
+        "start_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "predicted": [
+          3.1758616,
+          0.0,
+          0.0
+        ],
+        "predicted_q": [
+          0.0,
+          0.38268346,
+          0.0,
+          0.9238795
+        ],
+        "velocity": [
+          -12.0,
+          0.0,
+          0.0
+        ],
+        "omega": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

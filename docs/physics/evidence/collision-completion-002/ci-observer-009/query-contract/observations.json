@@ -1,0 +1,833 @@
+{
+  "checks": 216,
+  "failures": 12,
+  "rows": [
+    {
+      "axis": 0,
+      "case": "first_positive_prefix",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "positive",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.04994849115610123,
+      "prefix_queries": 2,
+      "reversed": false
+    },
+    {
+      "axis": 0,
+      "case": "initial_arithmetic_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": false,
+        "conservative_prefix_policy": false,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 0,
+      "case": "no_representable_pose_progress",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": false
+    },
+    {
+      "axis": 0,
+      "case": "initial_overlap",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 0,
+      "case": "initial_touch",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 0,
+      "case": "no_future_hit_receding",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 0,
+      "case": "uninflated_near_miss",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 0,
+      "case": "large_origin_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.125,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": false
+    },
+    {
+      "axis": 0,
+      "case": "nonfinite_prefix_request",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 0,
+      "case": "first_positive_prefix",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "positive",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.04994849115610123,
+      "prefix_queries": 2,
+      "reversed": true
+    },
+    {
+      "axis": 0,
+      "case": "initial_arithmetic_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": false,
+        "conservative_prefix_policy": false,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 0,
+      "case": "no_representable_pose_progress",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": true
+    },
+    {
+      "axis": 0,
+      "case": "initial_overlap",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 0,
+      "case": "initial_touch",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 0,
+      "case": "no_future_hit_receding",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 0,
+      "case": "uninflated_near_miss",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 0,
+      "case": "large_origin_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.125,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": true
+    },
+    {
+      "axis": 0,
+      "case": "nonfinite_prefix_request",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 1,
+      "case": "first_positive_prefix",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "positive",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.04994849115610123,
+      "prefix_queries": 2,
+      "reversed": false
+    },
+    {
+      "axis": 1,
+      "case": "initial_arithmetic_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": false,
+        "conservative_prefix_policy": false,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 1,
+      "case": "no_representable_pose_progress",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": false
+    },
+    {
+      "axis": 1,
+      "case": "initial_overlap",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 1,
+      "case": "initial_touch",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 1,
+      "case": "no_future_hit_receding",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 1,
+      "case": "uninflated_near_miss",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 1,
+      "case": "large_origin_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.125,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": false
+    },
+    {
+      "axis": 1,
+      "case": "nonfinite_prefix_request",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 1,
+      "case": "first_positive_prefix",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "positive",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.04994849115610123,
+      "prefix_queries": 2,
+      "reversed": true
+    },
+    {
+      "axis": 1,
+      "case": "initial_arithmetic_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": false,
+        "conservative_prefix_policy": false,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 1,
+      "case": "no_representable_pose_progress",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": true
+    },
+    {
+      "axis": 1,
+      "case": "initial_overlap",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 1,
+      "case": "initial_touch",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 1,
+      "case": "no_future_hit_receding",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 1,
+      "case": "uninflated_near_miss",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 1,
+      "case": "large_origin_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.125,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": true
+    },
+    {
+      "axis": 1,
+      "case": "nonfinite_prefix_request",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 2,
+      "case": "first_positive_prefix",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "positive",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.04994849115610123,
+      "prefix_queries": 2,
+      "reversed": false
+    },
+    {
+      "axis": 2,
+      "case": "initial_arithmetic_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": false,
+        "conservative_prefix_policy": false,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 2,
+      "case": "no_representable_pose_progress",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": false
+    },
+    {
+      "axis": 2,
+      "case": "initial_overlap",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 2,
+      "case": "initial_touch",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 2,
+      "case": "no_future_hit_receding",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 2,
+      "case": "uninflated_near_miss",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 2,
+      "case": "large_origin_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.125,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": false
+    },
+    {
+      "axis": 2,
+      "case": "nonfinite_prefix_request",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 0,
+      "reversed": false
+    },
+    {
+      "axis": 2,
+      "case": "first_positive_prefix",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "positive",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.04994849115610123,
+      "prefix_queries": 2,
+      "reversed": true
+    },
+    {
+      "axis": 2,
+      "case": "initial_arithmetic_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": false,
+        "conservative_prefix_policy": false,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 2,
+      "case": "no_representable_pose_progress",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": true
+    },
+    {
+      "axis": 2,
+      "case": "initial_overlap",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 2,
+      "case": "initial_touch",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 2,
+      "case": "no_future_hit_receding",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 2,
+      "case": "uninflated_near_miss",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "none",
+      "future_hit": null,
+      "prefix": null,
+      "prefix_queries": 0,
+      "reversed": true
+    },
+    {
+      "axis": 2,
+      "case": "large_origin_uncertainty",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.125,
+      "prefix": 0.0,
+      "prefix_queries": 1,
+      "reversed": true
+    },
+    {
+      "axis": 2,
+      "case": "nonfinite_prefix_request",
+      "checks": {
+        "actual_future_hit_admission": true,
+        "conservative_prefix_policy": true,
+        "prefix_query_bound_unchanged": true,
+        "returned_pose_separated": true
+      },
+      "expected_policy": "hold",
+      "future_hit": 0.09999990463256836,
+      "prefix": 0.0,
+      "prefix_queries": 0,
+      "reversed": true
+    }
+  ],
+  "scenarios": 54,
+  "test_name": "additional54 actual-native prefix query contracts / 216",
+  "run": {
+    "command": [
+      "/home/runner/work/_temp/collision-observer009/evidence/query-contract/entropy-continuation-contract005-native"
+    ],
+    "working_directory": "/home/runner/work/_temp/collision-observer009/evidence/query-contract",
+    "returncode": 1,
+    "process_returncode": 1,
+    "elapsed_s": 0.003624517000005767,
+    "timed_out": false,
+    "aborted_script_error": false,
+    "script_errors": [],
+    "log": "raw.log"
+  },
+  "raw_sha256": "2950080ef564cdb180c197358689b5903a240e9b454e269a002eae53f5b0f910",
+  "build_receipt_sha256": "7fc77221b96065b4e95472a5020a808758ad3e5f76587e48b65d1d68ba7861e4"
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "source": "5042c90b39dba1d0c8623e97370b88d8a20b4fcd",
+  "run": 48866636580,
+  "artifact_id": 16565840759,
+  "artifact_sha256": "1d11108eefa4bf3949c93e539b67bd0f17eda0c4b15f3c0ad52e64039d99fe1f",
+  "artifact_bytes": 14836646,
+  "status": "OBSERVATIONAL_IDENTITY_AUTHENTICATED_PHYSICAL_FAILURES_RETAINED",
+  "native_files_authenticated": 1039,
+  "three_observer_only_native_file_deltas": [
+    {
+      "path": "src/dynamics/ccd/sweeps.rs",
+      "before_sha256": "4eda1f01ad7efb0d628b34739756d3bd3c8128895f0fedfb0ec3420f5fc6f14a",
+      "after_sha256": "7ebbb28c37a94235ea41fc8c51dee2b833c5c468d6a72f31f11af1e8dba70066",
+      "changes": "Read-only diagnostic logging; complete physical-record identity is a separate required gate"
+    },
+    {
+      "path": "src/dynamics/ccd/ccd_solver.rs",
+      "before_sha256": "a350842c39aedc75513616b6ae329ea7b21cd91d1f2e97bdfdfa9cb14ed7e4c1",
+      "after_sha256": "e6539e464f1f790af972542dae5dd318bd02a51c0ad3695ef08e0188771d54be",
+      "changes": "Read-only diagnostic logging; complete physical-record identity is a separate required gate"
+    },
+    {
+      "path": "src/geometry/narrow_phase/pair_update.rs",
+      "before_sha256": "9115a81ee9bc879c51f143bc3f2b2c96eab196950654f9a5e6f678812376a80d",
+      "after_sha256": "2d25c93304c61d26b17682558726b3a7c801c81a82bb1acc3fda550f2e7c8616",
+      "changes": "Read-only diagnostic logging; complete physical-record identity is a separate required gate"
+    }
+  ],
+  "all_four_complete_records_equal_frozen79": true,
+  "original_physics_source": "79eff58b3f8337adaf69ca6e03e2aa29845264a7",
+  "query_contract_54_216": {
+    "test_name": "additional54 actual-native prefix query contracts / 216",
+    "scenarios": 54,
+    "checks": 216,
+    "failures": 12,
+    "raw_sha256": "2950080ef564cdb180c197358689b5903a240e9b454e269a002eae53f5b0f910",
+    "build_receipt_sha256": "7fc77221b96065b4e95472a5020a808758ad3e5f76587e48b65d1d68ba7861e4"
+  },
+  "cases": [
+    {
+      "case": "wren_yaw15_60hz",
+      "event_counts": {
+        "indexed_candidates": 276,
+        "indexed_target": 544,
+        "actual_ccd_clamp": 138,
+        "pair_candidate": 268,
+        "translated_admission": 6,
+        "caller_choice": 20,
+        "cache_store": 65,
+        "prefix_parameters": 16,
+        "prefix_query": 120,
+        "prefix_clearance": 120,
+        "prefix_return": 16,
+        "admission_initial": 262,
+        "admission_speed": 202,
+        "admission_query": 2588,
+        "admission_advance": 2402,
+        "admission_exhausted": 16,
+        "physical_admission_return": 262,
+        "empty_or_active_cache_reuse": 1,
+        "prefix_next": 104
+      },
+      "per_body_clamp_time_totals": {
+        "0": {
+          "clamps": 67,
+          "allocated_ccd_dt_s": 1.0000000792200014,
+          "zero_fraction_hold_s": 0.0014975063149999998,
+          "fraction_motion_loss_s": 0.0029584462969335,
+          "zero_fraction_clamps": 2
+        },
+        "1": {
+          "clamps": 67,
+          "allocated_ccd_dt_s": 1.0000000792200014,
+          "zero_fraction_hold_s": 0.0014975063149999998,
+          "fraction_motion_loss_s": 0.002958463363191875,
+          "zero_fraction_clamps": 2
+        }
+      },
+      "longest_consecutive_identical_pair_pose_ticks": 0,
+      "reaction_steps": 6,
+      "first_reaction_tick": 1,
+      "peak_depth_m": 0.13460747691886343,
+      "retained_original_checks": {
+        "contact_fixture_has_reaction": true,
+        "finite": true,
+        "noncontact_has_no_reaction": true,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": false
+      },
+      "scope": "Per-body charged time uses actual post-solve clamp results; pre-solve query counts are separate. No pose/COM repair."
+    },
+    {
+      "case": "wren_yaw45_240hz",
+      "event_counts": {
+        "indexed_candidates": 7182,
+        "indexed_target": 14352,
+        "actual_ccd_clamp": 3830,
+        "cache_store": 1,
+        "pair_candidate": 7170,
+        "translated_admission": 7170,
+        "caller_choice": 7170,
+        "empty_or_active_cache_reuse": 1911,
+        "prefix_parameters": 7166,
+        "prefix_query": 14332,
+        "prefix_clearance": 14332,
+        "prefix_next": 7166,
+        "prefix_return": 7166
+      },
+      "per_body_clamp_time_totals": {
+        "0": {
+          "clamps": 1913,
+          "allocated_ccd_dt_s": 1.0000000993500033,
+          "zero_fraction_hold_s": 0.9935599894300032,
+          "fraction_motion_loss_s": 0.9950110381362107,
+          "zero_fraction_clamps": 1909
+        },
+        "1": {
+          "clamps": 1913,
+          "allocated_ccd_dt_s": 1.0000000993500033,
+          "zero_fraction_hold_s": 0.9935599894300032,
+          "fraction_motion_loss_s": 0.9950110317309745,
+          "zero_fraction_clamps": 1909
+        }
+      },
+      "longest_consecutive_identical_pair_pose_ticks": 237,
+      "reaction_steps": 0,
+      "first_reaction_tick": null,
+      "peak_depth_m": 0.0,
+      "retained_original_checks": {
+        "contact_fixture_has_reaction": false,
+        "finite": true,
+        "noncontact_has_no_reaction": true,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": true
+      },
+      "scope": "Per-body charged time uses actual post-solve clamp results; pre-solve query counts are separate. No pose/COM repair."
+    }
+  ],
+  "causal_findings": [
+    {
+      "case": "wren_yaw15_60hz",
+      "first_divergence": "Tick3 to4: positive346.674544um independent gap to134.607477mm penetration",
+      "candidate_discovery": "Present for both body roles in pre-solve and post-solve phases",
+      "initial_intersection": "Explicitly false in all4 queries",
+      "first_gate_losing_guarantee": "All4 physical-hit admission calls exhaust96 iterations; post-solve reached fraction0.08661661 only, returnedNone, and caller retained bodyfraction1",
+      "actual_substep_dt_s": 0.016666668,
+      "active_contact_points": 6,
+      "next_correction_scope": "Admission uncertainty is distinct from proven no-hit; empty-cache repair alone does not address this case"
+    },
+    {
+      "case": "wren_yaw45_240hz",
+      "first_divergence": "Empty one-manifold/zero-point cache stored at20mm boundary is reused after19.500256mm then19.738197mm drift under20mm max_drift",
+      "result": "No refreshed geometric contacts; repeated certified future-hit conservative holds retain incoming velocity while simulation time is consumed",
+      "actual_zero_fraction_clamps_per_body": 1909,
+      "actual_zero_fraction_held_time_s_per_body": 0.9935599894300032,
+      "allocated_ccd_time_s_per_body": 1.0000000993500033,
+      "longest_identical_pose_ticks": 237,
+      "contact_response_steps": 0,
+      "next_correction_scope": "Invalidate only truly empty cached pairs incident to actual internal CCD-clamped bodies; preserve active and inactive-populated manifolds and ordinary non-CCD paths"
+    }
+  ],
+  "limits": [
+    "These are two focused record-identical observer replays, not a new physics qualification.",
+    "The broader additionalprogress504 population separately retains its239tick maximum stall; this selected Wren trace stalls237ticks.",
+    "54/216 actual query contract has12 adverse checks in tiny-gap uncertainty; no oracle change.",
+    "Diagnostic logging cost is not a native performance measurement.",
+    "Full rawlogs, binaries, manifests, feature metadata and observed source archive are in the authenticated named artifact."
+  ]
+}

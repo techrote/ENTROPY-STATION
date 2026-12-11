@@ -52,7 +52,7 @@ def main():
     assert digest(args.baseline_reference.read_bytes()) == "c3415ee189b07e7c235ed51ea919e433aa0ce1561a244ba99b26a56db255edb5"
     scoped = zipfile.ZipFile(args.scoped_reference)
     baseline = zipfile.ZipFile(args.baseline_reference)
-    root = args.extracted / "advanced"
+    root = args.extracted / "advanced" if (args.extracted / "advanced").is_dir() else args.extracted
     build_path = root / "operational/operational-build.json"
     build = json.loads(build_path.read_text())
     assert not build["source"]["dirty"]
@@ -156,7 +156,7 @@ def main():
     receipt["limits"] = ["Actual application3737, support1910 and original momentum120 are independently audited by momentum.",
         "Remaining44 original990 and57 common-frame960 adverse checks remain unqualified.",
         "Only measured timing fields differ in191/42; no performance improvement is inferred.",
-        "The retained within-bound2.994537um phase depth is unchanged; no tolerance is relaxed."]
+        "The largest retained within-bound increase is2.9206276um, resulting in2.994537um phase depth; smaller increases remain in per-case receipts. No tolerance is relaxed."]
     write(args.output / "receipt.json", receipt)
     print(json.dumps({"receipt": str(args.output / "receipt.json"), "authenticated_native_files": files,
         "identical_collision_records": total_records, "distinct_executables": 4}))
