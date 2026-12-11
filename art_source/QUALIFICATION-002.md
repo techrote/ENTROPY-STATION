@@ -12,7 +12,13 @@ Habitat and Vault use `art_source/refine_habitat_vault.py`, **ES-FOUNDRY-002.4-H
 
 All selected renders used official Blender 4.3.2, Cycles CPU, two render threads, 32 samples and OpenImageDenoise. The archive digest is `4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6`. The following times measure offline production, not game frame rate. The recipe's object counter counts mesh constructions; it excludes curve primitives, cameras and lights.
 
-<!-- SELECTED-PACK-TABLE -->
+| Original location | Source camera | Recipe-counted meshes | Offline seconds | Indexed pack bytes | Selected asset commit |
+| --- | --- | ---: | ---: | ---: | --- |
+| The Ossuary Conduit | Side orthographic | 506 | 311.735 | 15,488,505 | [a6b0290](https://github.com/techrote/ENTROPY-STATION/commit/a6b02901901a040fff07a7f11016947f89b95792) |
+| The Weight of Lost Suns | Side orthographic | 556 | 286.777 | 13,781,706 | [e1d99d3](https://github.com/techrote/ENTROPY-STATION/commit/e1d99d37f69e09f6bdd3a78062f2281b1d6a9485) |
+| A House Without Breath | Side orthographic | 205 | 136.934 | 12,829,462 | [fb21505](https://github.com/techrote/ENTROPY-STATION/commit/fb215057c7260e44eb1716f6933f0d48859183aa) |
+| The Unwritten Organ | Oblique orthographic | 194 | 166.131 | 14,463,871 | [fb21505](https://github.com/techrote/ENTROPY-STATION/commit/fb215057c7260e44eb1716f6933f0d48859183aa) |
+| The Broken Meridian | Perspective | 540 | 196.421 | 13,200,361 | [0cf9207](https://github.com/techrote/ENTROPY-STATION/commit/0cf920767e069a24bf7db906e2914214dbf31766) |
 
 Each environment contains one original AI-assisted radiance painting and four independently rendered Blender collections: remote structure, architecture, infrastructure and foreground. Paintings retain their native 1672×941 pixels and exact provenance; they receive no inferred normals or metric depth. The twenty Blender colour plates are genuine transparent RGBA at 1920×1080, each with camera-space RGB normals, authored geometric depth, emissive and roughness channels.
 
@@ -93,9 +99,9 @@ Portable packaging reads canonical Git blobs through `git cat-file --batch`, ver
 
 ## Storage and remaining boundaries
 
-The current selection contains <!-- SELECTED-STORAGE -->, excluding native import metadata and evidence. It contains 130 indexed files, twenty transparent Blender plates and five shared paintings. The revised Habitat/Vault reduce stored art size while retaining full-HD maps and independent layers. This remains above the initial soft 60 MB aim.
+The current selection contains 69,763,905 indexed pack bytes plus 12,329,085 shared radiance bytes: **82,092,990 bytes** combined (78.29 MiB), excluding native import metadata and evidence. It contains 130 indexed files, twenty transparent Blender plates and five shared paintings. The revised Habitat/Vault reduce stored art size while retaining full-HD maps and independent layers. This remains above the initial soft 60 MB aim.
 
-Depth storage is <!-- SELECTED-DEPTH-SIZES -->. Retained PNG sources need not be decoded during gameplay. No temporary Blender cache or intermediate scene dump is committed; the authenticated recipes and seeds remain editable/reproducible. Optional `.blend` archives can be retained separately by authors.
+Depth storage is 3,493,715 source PNG16 bytes and 3,475,211 selected float EXR bytes. Retained PNG sources need not be decoded during gameplay. No temporary Blender cache or intermediate scene dump is committed; the authenticated recipes and seeds remain editable/reproducible. Optional `.blend` archives can be retained separately by authors.
 
 The conservative RGBA-with-mipmaps estimate is about 229,575,211 bytes per environment; actual native formats and cache policy affect residency. It is not driver-reported VRAM. Parent integration owns texture residency, transition pacing, retirement and long-duration presentation qualification.
 
