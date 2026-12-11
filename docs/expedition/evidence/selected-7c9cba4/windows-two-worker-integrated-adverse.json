@@ -1,0 +1,108 @@
+{
+  "source": {
+    "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+    "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+    "dirty": false,
+    "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+    "file_count": 1073
+  },
+  "status": "FAIL",
+  "suite_count": 13,
+  "passed_suites": 11,
+  "configuration": {
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 23,
+    "evidence_class": "actual_godot_configuration_observation",
+    "failures": [],
+    "hardware_acceptance": false,
+    "observed_threads": 2,
+    "physics_ticks_per_second": 60,
+    "profile_id": "rapier-workers-2",
+    "requested_threads": 2,
+    "source_commit": "7c9cba4a2b75b048848d0f8842d1db606421b303"
+  },
+  "failed": [
+    {
+      "suite": "tests/expedition/habitat_application_campaign.gd",
+      "seconds": 900.141,
+      "returncode": 124,
+      "timed_out": true,
+      "script_errors": [],
+      "last_witness": [
+        "ES_NATIVE_HABITAT_PROGRESS flight tick=43 elapsed_s=0.5"
+      ]
+    },
+    {
+      "suite": "tests/expedition/physical_vessels_test.gd",
+      "seconds": 360.125,
+      "returncode": 124,
+      "timed_out": true,
+      "script_errors": [],
+      "last_witness": [
+        "ES_EXPEDITION_VESSEL_FLIGHT salvage_tug 600 (-0.0, 0.0, -26.77313) (0.0, 0.0, -2.403159)"
+      ]
+    }
+  ],
+  "archive": null,
+  "delivery_decision": {
+    "allowed": false,
+    "classification": "BLOCKED",
+    "qualification_status": "FAIL",
+    "failed_gates": [
+      {
+        "command": [
+          "D:\\a\\_temp\\es-004-cache\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "D:\\a\\_temp\\ES 004 stage",
+          "--script",
+          "res://tests/expedition/habitat_application_campaign.gd"
+        ],
+        "working_directory": null,
+        "returncode": 124,
+        "process_returncode": 1,
+        "elapsed_s": 900.141,
+        "timed_out": true,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "tests_expedition_habitat_application_campaign.gd.log",
+        "pass": false,
+        "timeout_s": 900,
+        "suite": "tests/expedition/habitat_application_campaign.gd"
+      },
+      {
+        "command": [
+          "D:\\a\\_temp\\es-004-cache\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "D:\\a\\_temp\\ES 004 stage",
+          "--script",
+          "res://tests/expedition/physical_vessels_test.gd"
+        ],
+        "working_directory": null,
+        "returncode": 124,
+        "process_returncode": 1,
+        "elapsed_s": 360.125,
+        "timed_out": true,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "tests_expedition_physical_vessels_test.gd.log",
+        "pass": false,
+        "timeout_s": 360,
+        "suite": "tests/expedition/physical_vessels_test.gd"
+      }
+    ],
+    "hardware_acceptance": false,
+    "reason": "Failed gates are not eligible for the explicitly bounded early evaluator"
+  },
+  "error": "Failed gates are not eligible for the explicitly bounded early evaluator",
+  "run_id": 48830039107,
+  "job_id": 150141642632,
+  "artifact_id": 16551947093,
+  "outer_sha256": "b71c7178b589c1214aafdbcca3c6ab338b4b243af67e0bbcbe329fe5f2f9cd66"
+}

@@ -1,0 +1,167 @@
+{
+  "platform": "linux",
+  "extended": [
+    {
+      "suite": "actors_soak",
+      "required": true,
+      "status": "PASS",
+      "returncode": 0,
+      "checks": 21,
+      "failure_count": 0,
+      "retained_failure_count": 0,
+      "timing": "accelerated_fixed_fps_60"
+    },
+    {
+      "suite": "actors_support_momentum",
+      "required": false,
+      "status": "FAIL",
+      "returncode": 1,
+      "checks": 6,
+      "failure_count": 3,
+      "retained_failure_count": 3,
+      "timing": "accelerated_fixed_fps_60"
+    },
+    {
+      "suite": "actors_support_exchange_experiment",
+      "required": false,
+      "status": "FAIL",
+      "returncode": 1,
+      "checks": 148,
+      "failure_count": 18,
+      "retained_failure_count": 18,
+      "timing": "accelerated_fixed_fps_60"
+    }
+  ],
+  "cumulative": [
+    {
+      "suite": "tests/expedition/application_test.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_APPLICATION_RESULT ",
+          "checks": 53,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/habitat_application_campaign.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_HABITAT_NATIVE_RESULT ",
+          "checks": 215,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/habitat_bridge_test.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "",
+          "checks": 99,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/habitat_native_campaign.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_HABITAT_NATIVE_RESULT ",
+          "checks": 214,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/habitat_near_goal_navigation.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_NEAR_GOAL_RESULT ",
+          "checks": 19,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/native_configuration_test.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_NATIVE_CONFIGURATION=",
+          "checks": 23,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/physical_constraints_test.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_PHYSICAL_CONSTRAINT_RESULT ",
+          "checks": 21,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/physical_route_test.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_PHYSICAL_RESULT ",
+          "checks": 18,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/physical_state_test.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_PHYSICAL_STATE_RESULT ",
+          "checks": 18,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/physical_transaction_test.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_PHYSICAL_TRANSACTION_RESULT ",
+          "checks": 24,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/physical_vessels_test.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_PHYSICAL_VESSELS_RESULT ",
+          "checks": 50,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/presentation_boundary.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "",
+          "checks": 85,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/presentation_scar_route.gd",
+      "assertion_receipts": [
+        {
+          "prefix": "ES_EXPEDITION_SCAR_RESULT ",
+          "checks": 72,
+          "failures": []
+        }
+      ]
+    }
+  ]
+}

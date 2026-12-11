@@ -8,6 +8,8 @@ This cumulative application composes the selected physical, visual and habitat i
 
 ## Play
 
+- [Selected evaluator, complete owner guide and final qualification](final-report.md)
+- [Machine-readable selected product and delivery identities](selected-product.json)
 - [Controls and accessible settings](controls.md)
 - [Physical owner guide](physical-owner-guide.md)
 - [Expedition walkthrough](walkthrough.md)
@@ -24,6 +26,8 @@ The physical coordinator alone authorizes motion, contacts, constraints and dime
 Save with F9 and resume with F10 or Continue. **Checkpoints** lets you choose the manual, automatic or previous committed state after a bad decision. Save publication rejects inconsistent state. Stand upright and finish any pending domain transfer before saving. Manual and automatic evaluation saves live under `user://expedition-004/`, separate from the donor laboratory saves.
 
 ## Qualification boundary
+
+The selected product is commit `7c9cba4a2b75b048848d0f8842d1db606421b303` with the explicit `rapier-workers-1` package configuration. Both Windows and Linux passed all 44 cumulative/donor suites; the actual selected Linux product completed the rendered expedition with 228 checks. The preserved two-worker Windows reference jobs still failed with native process timeouts. This selection does not claim a native backend correction. Consult the final report for exact runs, artifacts, adverse evidence and ownership limits.
 
 Headless actual-backend tests establish bounded functional behavior. Rendered software-Vulkan captures establish presentation and causal behavior only. The owner target is Windows 11, Ryzen 5 5600X, TITAN RTX, 1920×1080 Forward+ / Vulkan, sustained 60 FPS with scalable quality toward 120 FPS. No headless or software-rendered result establishes that target.
 

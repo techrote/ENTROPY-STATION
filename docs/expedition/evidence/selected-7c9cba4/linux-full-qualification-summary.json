@@ -1,0 +1,139 @@
+{
+  "platform": "linux",
+  "status": "PASS",
+  "source": {
+    "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+    "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+    "dirty": false,
+    "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+    "file_count": 1073
+  },
+  "suite_count": 44,
+  "unique_suite_count": 44,
+  "failed": [],
+  "all_cumulative": [
+    {
+      "suite": "tests/expedition/application_test.gd",
+      "pass": true,
+      "seconds": 5.378068137000014,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/habitat_application_campaign.gd",
+      "pass": true,
+      "seconds": 333.56282352000005,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/habitat_bridge_test.gd",
+      "pass": true,
+      "seconds": 1.9364378149999766,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/habitat_native_campaign.gd",
+      "pass": true,
+      "seconds": 331.99903421199997,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/habitat_near_goal_navigation.gd",
+      "pass": true,
+      "seconds": 36.24657111599993,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/native_configuration_test.gd",
+      "pass": true,
+      "seconds": 0.16438927200010767,
+      "assertion_receipts": [
+        {
+          "marker": "ES_EXPEDITION_NATIVE_CONFIGURATION",
+          "checks": 23,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "suite": "tests/expedition/physical_constraints_test.gd",
+      "pass": true,
+      "seconds": 0.7174058949999562,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/physical_route_test.gd",
+      "pass": true,
+      "seconds": 23.15090506799993,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/physical_state_test.gd",
+      "pass": true,
+      "seconds": 5.112109418999921,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/physical_transaction_test.gd",
+      "pass": true,
+      "seconds": 0.7174774190000335,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/physical_vessels_test.gd",
+      "pass": true,
+      "seconds": 72.60034532299994,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/presentation_boundary.gd",
+      "pass": true,
+      "seconds": 2.7065469849999317,
+      "assertion_receipts": []
+    },
+    {
+      "suite": "tests/expedition/presentation_scar_route.gd",
+      "pass": true,
+      "seconds": 93.71543674899999,
+      "assertion_receipts": []
+    }
+  ],
+  "native_config": {
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 23,
+    "evidence_class": "actual_godot_configuration_observation",
+    "failures": [],
+    "hardware_acceptance": false,
+    "observed_threads": 1,
+    "physics_ticks_per_second": 60,
+    "profile_id": "rapier-workers-1",
+    "requested_threads": 1,
+    "source_commit": "7c9cba4a2b75b048848d0f8842d1db606421b303"
+  },
+  "package": {
+    "artifact": "ENTROPY-STATION-004-Linux-workers1-7c9cba4a2b75.zip",
+    "bytes": 341943434,
+    "sha256": "be92b318dadaff0784e29d77850ab800b8ecb927e295880e54437ac0134d6271"
+  },
+  "fresh_launch": {
+    "status": "PASS",
+    "file_count": 2108,
+    "path_contains_spaces": true,
+    "unrelated_working_directory": true,
+    "elapsed_s": 3.1985877740000888
+  },
+  "fresh_startup_checks": 9,
+  "extended_status": "REQUIRED_SOAK_PASS_ADVERSE_RETAINED",
+  "extended_keys": [
+    "schema_version",
+    "disposition",
+    "timing_mode",
+    "hardware_performance_accepted",
+    "selection_policy",
+    "suites",
+    "failures",
+    "stage_integrity",
+    "source",
+    "status"
+  ]
+}

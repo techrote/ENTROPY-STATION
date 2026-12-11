@@ -1,0 +1,90 @@
+{
+  "status": "FAIL",
+  "run_id": 48830039107,
+  "job_id": 150141643109,
+  "source_commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+  "source_tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+  "native_worker_profile": {
+    "schema_version": 1,
+    "id": "rapier-workers-2",
+    "requested_threads": 2,
+    "default_threads": 2,
+    "experimental": false,
+    "setting_key": "physics/rapier/solver/num_threads",
+    "source": {
+      "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+      "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+      "dirty": false,
+      "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+      "file_count": 1073
+    },
+    "engine_binary_sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643",
+    "rapier_tag": "v0.36.1",
+    "rapier_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "generated_override_sha256": "cf46eb62805ed242be0255acac3698c6801467347e9428f647a47a28e465df13",
+    "configuration_change": {
+      "setting_key": "physics/rapier/solver/num_threads",
+      "default_threads": 2,
+      "requested_threads": 2,
+      "only_setting_changed": false,
+      "installed_override_sha256": "c39bacdf5c7723ed6c43daa7258071c28e0f1e3b969f995b2cfc8a20f64a1e50",
+      "configured_override_before_scene_sha256": "c39bacdf5c7723ed6c43daa7258071c28e0f1e3b969f995b2cfc8a20f64a1e50"
+    },
+    "qualification_claim": "Not asserted by configuration; see exact-stage qualification results",
+    "hardware_acceptance": false
+  },
+  "rows": 47,
+  "named_suites": 44,
+  "unique_suites": 44,
+  "passing_named_suites": 41,
+  "nonsuite_rows": 3,
+  "failed_suites": [
+    {
+      "suite": "tests/expedition/habitat_application_campaign.gd",
+      "returncode": 124,
+      "elapsed_s": 900.125,
+      "timeout_s": 900,
+      "timed_out": true,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "tests_expedition_habitat_application_campaign.gd.log"
+    },
+    {
+      "suite": "tests/expedition/physical_route_test.gd",
+      "returncode": 124,
+      "elapsed_s": 360.10900000000015,
+      "timeout_s": 360,
+      "timed_out": true,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "tests_expedition_physical_route_test.gd.log"
+    },
+    {
+      "suite": "tests/expedition/presentation_scar_route.gd",
+      "returncode": 124,
+      "elapsed_s": 360.14099999999985,
+      "timeout_s": 360,
+      "timed_out": true,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "tests_expedition_presentation_scar_route.gd.log"
+    }
+  ],
+  "native_worker_configuration": {
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 23,
+    "evidence_class": "actual_godot_configuration_observation",
+    "failures": [],
+    "hardware_acceptance": false,
+    "observed_threads": 2,
+    "physics_ticks_per_second": 60,
+    "profile_id": "rapier-workers-2",
+    "requested_threads": 2,
+    "source_commit": "7c9cba4a2b75b048848d0f8842d1db606421b303"
+  },
+  "hardware_owner_acceptance": false,
+  "artifact_id": 16551404084,
+  "outer_archive_sha256": "c11b11267dc7cfd15f3363c1f134e36ffc580d15ff4db895df5d66c92b44d527",
+  "interpretation": "Original two-worker reference failures are retained. Selected one-worker full qualification is separate; no native correction or root cause is established."
+}

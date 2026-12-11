@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "mission": "ES-EXPEDITION-CONVERGENCE-004",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "selected_product": {
+    "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+    "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+    "canonical_source_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+    "canonical_source_files": 1073
+  },
+  "integration_branch": "integration/expedition-convergence-004",
+  "draft_pr": "https://github.com/techrote/ENTROPY-STATION/pull/5",
+  "foundation": "fec78b6c98a73dccdd9aba3788146ea461a96e4c",
+  "native_worker_profile": "rapier-workers-1",
+  "engine": {
+    "version": "4.7.2-stable",
+    "official_build_commit": "ed1daf0bf001b61586d9930840f2f1394092c079"
+  },
+  "rapier": {
+    "version": "0.36.1",
+    "source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "native_correction_admitted": false,
+    "domains": [
+      "2D",
+      "3D"
+    ]
+  },
+  "products": [
+    {
+      "platform": "Windows",
+      "filename": "ENTROPY-STATION-004-Windows-workers1-7c9cba4a2b75.zip",
+      "bytes": 350323123,
+      "sha256": "8bb2b5d6545a2aae5ccd48409f42e9834a76432ef60a432cadf1ef517861e465",
+      "manifest_files_excluding_manifest_itself": 2109,
+      "exact_recovery_files_including_manifest": 2110,
+      "manifest_sha256": "f2aff9d71bb8cd366df0021489006889b112769b2cf1348e4734475c62586b79",
+      "ci_job_id": 150141643147,
+      "ci_artifact_id": 16551110092,
+      "outer_ci_artifact_sha256": "87fc5b360a94c343dda5ddc945922c23cf900737f84d2c7bbc27f8fb8bed41f8",
+      "launcher": "EntropyStation/000PLAY.bat",
+      "fresh_launcher_checks": 9,
+      "fresh_launcher_seconds": 4.25,
+      "ci_artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48830039107/artifacts/16551110092",
+      "named_suites": 44,
+      "cumulative_named_suites": 13,
+      "preserved_donor_named_suites": 31,
+      "named_suite_status": "PASS",
+      "nonsuite_rows": 3,
+      "actual_native_configuration_checks": 23,
+      "observed_native_workers": 1,
+      "python_helpers": 106,
+      "visual_helper_populations": [
+        5,
+        32,
+        35
+      ],
+      "required_actor_soak_checks": 21,
+      "ordinary_native_hardware_acceptance": false
+    },
+    {
+      "platform": "Linux",
+      "filename": "ENTROPY-STATION-004-Linux-workers1-7c9cba4a2b75.zip",
+      "bytes": 341943434,
+      "sha256": "be92b318dadaff0784e29d77850ab800b8ecb927e295880e54437ac0134d6271",
+      "manifest_files_excluding_manifest_itself": 2108,
+      "exact_recovery_files_including_manifest": 2109,
+      "manifest_sha256": "cec15ca6dc0b4a452496a4f251c877b031bba1a3f84a189144b5ae94562345a8",
+      "ci_job_id": 150141643095,
+      "ci_artifact_id": 16548976888,
+      "outer_ci_artifact_sha256": "a6a0315a3ecb09fdde53cfefdb6200be49288cb926514b382415da3741222140",
+      "launcher": "EntropyStation/000PLAY.sh",
+      "fresh_launcher_checks": 9,
+      "fresh_launcher_seconds": 3.2,
+      "ci_artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48830039107/artifacts/16548976888",
+      "named_suites": 44,
+      "cumulative_named_suites": 13,
+      "preserved_donor_named_suites": 31,
+      "named_suite_status": "PASS",
+      "nonsuite_rows": 3,
+      "actual_native_configuration_checks": 23,
+      "observed_native_workers": 1,
+      "python_helpers": 106,
+      "visual_helper_populations": [
+        5,
+        32,
+        35
+      ],
+      "required_actor_soak_checks": 21,
+      "ordinary_native_hardware_acceptance": false
+    }
+  ],
+  "qualification_run": {
+    "id": 48830039107,
+    "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48830039107",
+    "overall_conclusion": "failure",
+    "selected_one_worker_jobs": "both_success",
+    "reason_overall_failed": "Preserved Windows two-worker integrated and full reference cohorts timed out; never represented as passing."
+  },
+  "rendered_selected_product": {
+    "profile": "rapier-workers-1",
+    "platform": "Linux",
+    "renderer": "llvmpipe / Forward+ / Vulkan",
+    "checks": 228,
+    "failures": 0,
+    "native_ticks": 24630,
+    "simulated_habitat_seconds": 410.3,
+    "campaign_wall_seconds": 488.681722,
+    "render_wrapper_seconds": 491.45635092299926,
+    "completed_queued_operations": 51,
+    "hatch_operations": 36,
+    "hatch_evidence": "Accepted operations match connection/open-state requests after physical synchronization; not a separate retained native-receipt array.",
+    "inventory_mass_receipts": 7,
+    "physical_shelter_attachment_receipts": 1,
+    "finite_coolant_refill_kg": 20,
+    "captures_1920x1080": 9,
+    "selected_environments_captured": 5,
+    "offscreen_samples": 0,
+    "screen_samples": 3708,
+    "phase_saves_preserved": 6,
+    "phase_saves_actually_reloaded": [
+      "approach",
+      "foothold"
+    ],
+    "owner_acceptance": false,
+    "audio": "Dummy diagnostic driver; sound generation active, audible playback not established",
+    "evidence_filename": "ENTROPY-STATION-004-7c9cba4-workers1-rendered-application-evidence.zip",
+    "evidence_sha256": "cf9d10878cd6ad435795c11ac071cd90ed4ccda0e9c3973501f9f1eaf8e4d29f",
+    "receipt": "evidence/selected-7c9cba4/rendered-postflight.json"
+  },
+  "retained_adverse": {
+    "windows_two_worker_integrated": {
+      "job_id": 150141642632,
+      "passing_suites": 11,
+      "total_suites": 13,
+      "artifact_id": 16551947093,
+      "receipt": "evidence/selected-7c9cba4/windows-two-worker-integrated-adverse.json"
+    },
+    "windows_two_worker_full": {
+      "job_id": 150141643109,
+      "passing_suites": 41,
+      "total_suites": 44,
+      "all_original_donor_suites_passed": true,
+      "artifact_id": 16551404084,
+      "receipt": "evidence/selected-7c9cba4/windows-two-worker-full-adverse.json"
+    },
+    "stock_support_momentum": {
+      "failures": 3,
+      "checks": 6
+    },
+    "isolated_support_exchange": {
+      "failures": 18,
+      "checks": 148,
+      "selected_for_gameplay": false
+    },
+    "native_root_cause_established": false,
+    "no_failure_relabelled_as_pass": true
+  },
+  "recovery_kit": {
+    "filename": "ENTROPY-STATION-004-Recovery-Kit.zip",
+    "bytes": 1416575,
+    "sha256": "3b45535d8c9e5b065d8937b8036ff29a9891804970aa030771170510e7abab6e",
+    "full_platform_payloads_restored_and_byte_verified": [
+      "Windows",
+      "Linux"
+    ],
+    "refusal_checks": 6,
+    "execution_host": "Linux",
+    "game_executed_by_recovery_tool": false,
+    "original_zip_container_reproduction_claimed": false,
+    "receipt": "evidence/selected-7c9cba4/compact-recovery-validation.json"
+  },
+  "hardware_owner_acceptance": false,
+  "mainline_merge_authorized": false,
+  "release_admission_claimed": false,
+  "documentation_boundary": "This delivery record is added in a later documentation-only commit. It does not change or repackage the immutable selected product source above.",
+  "supplemental_tow_persistence": {
+    "source_unchanged": true,
+    "raw_original_results": {
+      "run-native-001": "FAIL 20/21; unsafe absolute save path refused",
+      "run-native-002": "FAIL 46/47; raw inventory Dictionary equality",
+      "run-native-003": "FAIL 46/47 unchanged original predicates; raw inventory Dictionary equality"
+    },
+    "additional_diagnostic": "PASS 1/1 existing donor Values.equivalent comparison; original failed assertion retained",
+    "observed_type_differences": 10,
+    "type_change": "integer 1 before JSON restore; floating point 1.0 afterward",
+    "inventory_mass_kg": 3.3,
+    "physical_cargo_mass_kg": 18,
+    "inventory_duplication_or_loss_observed": false,
+    "physical_save_load_tow_and_release_assertions_passed": true,
+    "receipt": "evidence/selected-7c9cba4/tow-persistence-summary.json",
+    "summary_sha256": "81393462ca397553d3deea3073a1fddf43c40bcb6a73531347b531113c197b27",
+    "full_evidence_filename": "tow-persistence-supplemental.zip",
+    "full_evidence_sha256": "d2d85e6d2131e120d4d9035ded9c710a4fee4cbb23eeb9f5c21cce561c18d96c"
+  },
+  "selected_source_foundation_run": {
+    "id": 48830039138,
+    "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48830039138",
+    "windows": "PASS",
+    "linux": "PASS"
+  },
+  "complete_ci_population_receipt": {
+    "path": "evidence/selected-7c9cba4/complete-ci-population-receipt.json",
+    "sha256": "438a08ff714c62de2a30f192efe5a43b8f2d76832c3efacc8a0ee8a241ad14d4"
+  }
+}

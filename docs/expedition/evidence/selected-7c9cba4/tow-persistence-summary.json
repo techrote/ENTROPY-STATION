@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "evidence_class": "supplemental_actual_backend_tow_persistence_with_retained_raw_failures",
+  "selected_source": {
+    "commit": "7c9cba4a2b75b048848d0f8842d1db606421b303",
+    "tree": "ee57da976a17dd4b66e971795af45589581bd3a7",
+    "dirty": false,
+    "content_sha256": "9b71792c902fa370cac857e3e5a47ea561daa95032e92d5c787e001c9b9f7cb8",
+    "file_count": 1073
+  },
+  "worker_profile": {
+    "id": "rapier-workers-1",
+    "requested_threads": 1.0,
+    "actual_observed_threads": 1,
+    "profile_json_sha256": "e1b943c1d56416f48388f0494bad7a922c7617685342bed68e9f6e3ec24b8fec",
+    "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+    "rapier_tag": "v0.36.1",
+    "rapier_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "generated_configuration_sha256": {
+      "override.cfg": "b070fe1d45a421ef801d05b2604a6add4cf37588b1db1a7f8ab869430ae9bb2d",
+      ".godot/extension_list.cfg": "226859dd94bdde44d3a5f21e9935af46feb31a2bca6e91e150b2cbdc922034d6",
+      "native-worker-profile.json": "e1b943c1d56416f48388f0494bad7a922c7617685342bed68e9f6e3ec24b8fec"
+    },
+    "physics_ticks_per_second": 60,
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D"
+  },
+  "preflight": {
+    "status": "REFUSED_BEFORE_GODOT_LAUNCH",
+    "native_executed": false,
+    "cause": "Staging-only verification attempted the preserved historical CI engine path after portable relocation. The external guard was corrected to check actual packaged engine bytes against original receipts and full source/dependency/package hashes. No package receipt path was edited.",
+    "original_runner_sha256": "35b4964f59d3e1319dcca4b591291699e7a210cda4fe6a4e77609f2755f94e1a"
+  },
+  "runs": [
+    {
+      "id": "run-native-001",
+      "status": "FAIL",
+      "original_predicates": {
+        "checks": 21,
+        "passed": 20,
+        "failed": 1,
+        "failures": [
+          "normal cross-authority disk save accepts the occupied towed state"
+        ]
+      },
+      "process": {
+        "returncode": 1,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "elapsed_s": 11.826698890001353,
+        "timeout_s": 360
+      },
+      "probe_sha256": "3dbca8edbcb24e54b63fb63fca2ab051b49f7c118fae46d9e3b58e7b91a604b6",
+      "package_manifest_files_verified": 2108,
+      "package_manifest_sha256": "cec15ca6dc0b4a452496a4f251c877b031bba1a3f84a189144b5ae94562345a8",
+      "package_files_unchanged": true,
+      "canonical_source_files_verified": 1073,
+      "installed_dependency_files_verified": 104,
+      "source_dependency_configuration_unchanged": true,
+      "evidence_sha256": {
+        "tow-persistence.log": "5749cb096fcc8bf629626e9782f4d070c594e6151bd0be5e65e2658138e1dfb2",
+        "process.json": "d63f575e06e667bd7872d0b4c8345f8c153981cca71a59ebc1357ee1ad6aa5fe",
+        "tow-persistence-observation.json": "b118e2c97945e827206a26a9b3d6145918a8a08aab5d82ac2e640bd8242364c7",
+        "supplemental-result.json": "53588be43c5574a98759914d92b26776f86d2699be882f87ad406aa964f897e5",
+        "provenance-before-run.json": "bec3393f1242e71b85033d921120f72ff3a1b512c47c8e2b2380994a0183a82e",
+        "run-file-manifest.json": "a3cbdba1e274fba8df2f9c62717edacd87942e91de1b11ac0d1d97b6d0775b03"
+      },
+      "diagnosis": "Unsupported absolute save-slot path was refused; no tow restore occurred."
+    },
+    {
+      "id": "run-native-002",
+      "status": "FAIL",
+      "original_predicates": {
+        "checks": 47,
+        "passed": 46,
+        "failed": 1,
+        "failures": [
+          "single gameplay inventory is unchanged by load"
+        ]
+      },
+      "process": {
+        "returncode": 1,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "elapsed_s": 13.676472360999469,
+        "timeout_s": 360
+      },
+      "probe_sha256": "1143274679522a45b65660901bf5885715c64f4db98553fd86f8aded6a7b5d00",
+      "package_manifest_files_verified": 2108,
+      "package_manifest_sha256": "cec15ca6dc0b4a452496a4f251c877b031bba1a3f84a189144b5ae94562345a8",
+      "package_files_unchanged": true,
+      "canonical_source_files_verified": 1073,
+      "installed_dependency_files_verified": 104,
+      "source_dependency_configuration_unchanged": true,
+      "evidence_sha256": {
+        "tow-persistence.log": "119318eae913d6f8fe3399e843607a26672b5d19f34357a8384a083991f15ad6",
+        "process.json": "ddbb28396fe0bfb140be2bfdcbed31638da0370777f5560bec90a642220ba521",
+        "tow-persistence-observation.json": "835e42015fe98ad23513aace517444fa05b8301724052f66469b6e159e1a1f4e",
+        "supplemental-result.json": "0d61851ccc4246df0dd3540d5c51814677ef82ee1bf3ccdc2fce325952218fc2",
+        "provenance-before-run.json": "a7a0c2705d268432f2e6ba95f7e2922d8a086c3f0f5ba975623c817c1a87814d",
+        "run-file-manifest.json": "7055ca488e939d62398c32c85768a499eb59ce5b5fb2d09f4cba9afaa65ce210"
+      },
+      "diagnosis": "Raw complete-inventory Dictionary equality failed; the after snapshot was not recorded in this run. Status remains FAIL."
+    },
+    {
+      "id": "run-native-003",
+      "status": "FAIL",
+      "original_predicates": {
+        "checks": 47,
+        "passed": 46,
+        "failed": 1,
+        "failures": [
+          "single gameplay inventory is unchanged by load"
+        ]
+      },
+      "process": {
+        "returncode": 1,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "elapsed_s": 13.864866841000548,
+        "timeout_s": 360
+      },
+      "probe_sha256": "0ed58a14e882ba3043778d23057df6b021f50861dc10c58c468890c3481e8beb",
+      "package_manifest_files_verified": 2108,
+      "package_manifest_sha256": "cec15ca6dc0b4a452496a4f251c877b031bba1a3f84a189144b5ae94562345a8",
+      "package_files_unchanged": true,
+      "canonical_source_files_verified": 1073,
+      "installed_dependency_files_verified": 104,
+      "source_dependency_configuration_unchanged": true,
+      "evidence_sha256": {
+        "tow-persistence.log": "8debc3ce82476f6a5152512dc66a36311154e4c1b9b740e13ccfaa5a20c7c752",
+        "process.json": "50edba7bc8aef350b48e1a7f587cd3ba3cfa216c908bd4cf4309351879153281",
+        "tow-persistence-observation.json": "ac1ca332d77ec900e459285e48c249b5076dc0ec9b5822de3077a18dc87f33f9",
+        "supplemental-result.json": "afe9812b41f7c581488591a1fcc5b4bfd58ad407c0fbe61798114040dcd3b588",
+        "provenance-before-run.json": "ee05e46afc681fabd77f8ad23e0313bbffe7f089b5284bfe614120778d2dd7fa",
+        "run-file-manifest.json": "b27cf4006ce6a9246882844da663e339a117d0de1883193a8183f18363eee661"
+      },
+      "diagnosis": "Original raw equality still failed; complete before/after witness established only ten int-to-float count representation differences.",
+      "added_diagnostic": {
+        "checks": 1,
+        "passed": 1,
+        "failed": 0,
+        "status": "PASS",
+        "failures": []
+      }
+    }
+  ],
+  "inventory_diagnostic": {
+    "observed_in": "run-native-003",
+    "raw_dictionary_equality": false,
+    "donor_semantic_equivalence": true,
+    "before_after_item_counts_ledger_and_transaction_map_equal": true,
+    "inventory_mass_kg": 3.3,
+    "exact_type_differences": [
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.items.sealant"
+      },
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.items.oxygen_cartridge"
+      },
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.items.battery"
+      },
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.items.medkit"
+      },
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.items.sensor"
+      },
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.ledger[0].credit.sealant"
+      },
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.ledger[0].credit.oxygen_cartridge"
+      },
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.ledger[0].credit.battery"
+      },
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.ledger[0].credit.medkit"
+      },
+      {
+        "after": 1.0,
+        "after_type_id": 3,
+        "after_type_name": "float",
+        "before": 1,
+        "before_type_id": 2,
+        "before_type_name": "int",
+        "donor_semantically_equivalent": true,
+        "path": "$.ledger[0].credit.sensor"
+      }
+    ],
+    "comparator": {
+      "name": "Values.equivalent",
+      "source_path": "gameplay/habitat/habitat_values.gd",
+      "source_file_sha256": "3f94c5bdd6c89332bd9f60f6987ed4be282398efc5627e6f1c06f868f3820bd0",
+      "function_text_sha256": "7e718c3fa3f8c925823f8520bee5a9dd320e66966f9a9200e3a28ddb136e03b6",
+      "existing_donor_comparator_unchanged": true
+    }
+  },
+  "physical_results": {
+    "ordinary_physical_approach_dock_eva_and_reboard_completed": true,
+    "normal_disk_save_revision": 1,
+    "normal_physical_restore_receipt": {
+      "accepted": true,
+      "active_actor_authorities": 1,
+      "active_ship_authorities": 1,
+      "actor_generation": 1,
+      "ok": true,
+      "reason": "physical_world_replaced_atomically",
+      "ship_generation": 1
+    },
+    "same_cargo_entity_id": "cargo:survey_core",
+    "cargo_mass_kg": 18.0,
+    "actor_mass_kg": 103.300003051758,
+    "occupied_ship_mass_kg": 2503.30004882812,
+    "single_cargo_runtime_identity_assertion_passed": true,
+    "exact_tow_state_before": {
+      "active": true,
+      "break_force_n": 18000.0,
+      "cargo_anchor_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "damping_n_s_m": 600.0,
+      "length_m": 5.97333333333333,
+      "ship_anchor_m": [
+        0.0,
+        0.0,
+        2.70000004768372
+      ],
+      "stiffness_n_m": 1800.0,
+      "work_j": 22.4966929626434
+    },
+    "exact_tow_state_after": {
+      "active": true,
+      "break_force_n": 18000.0,
+      "cargo_anchor_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "damping_n_s_m": 600.0,
+      "length_m": 5.97333333333333,
+      "ship_anchor_m": [
+        0.0,
+        0.0,
+        2.70000004768372
+      ],
+      "stiffness_n_m": 1800.0,
+      "work_j": 22.4966929626434
+    },
+    "tow_work_and_attachment_equality_assertion_passed": true,
+    "actual_post_load_ship_displacement_m": 1.07885468006134,
+    "actual_post_load_cargo_displacement_m": 2.95502471923828,
+    "normal_release_receipt": {
+      "accepted": true,
+      "reason": "tow_released",
+      "tow_id": "tow:1"
+    },
+    "final_tow_state": {},
+    "both_body_link_counts_cleared_assertion_passed": true
+  },
+  "probe_sources_sha256": {
+    "tow_persistence_probe_original_unrun.gd": "6d4b5fbc7083f304b8c9b549b8e8e111ac19898cb6ce085ffd7d088894de8f55",
+    "tow_persistence_probe_recovered.gd": "3dbca8edbcb24e54b63fb63fca2ab051b49f7c118fae46d9e3b58e7b91a604b6",
+    "tow_persistence_probe_user_slot.gd": "1143274679522a45b65660901bf5885715c64f4db98553fd86f8aded6a7b5d00",
+    "tow_persistence_probe_inventory_diagnostic.gd": "0ed58a14e882ba3043778d23057df6b021f50861dc10c58c468890c3481e8beb"
+  },
+  "predeclared_policy_sha256": "a76747ea8bc549d5029127eeec07dfe5147c5ea900f36d8f96083d106e983095",
+  "save_slot_correction_diff_sha256": "4d5ea55adaf3df6de921489bb82cf32aa249a03d36e96ed5d5a49b0e211c5495",
+  "diagnostic_only_diff_sha256": "6e0f4f39a65619efb83f9a10c5eddb11928bd832570fd3b83dbc54de2941a414",
+  "diagnostic_policy_sha256": "a1b3887596e0842e255ca59260b4cc8f280ff29b160015981f333e4a9c48bcd8",
+  "evidence_boundaries": {
+    "original_native_002_and_003_statuses_remain_FAIL": true,
+    "original_47_predicates_controls_limits_and_physical_tolerances_preserved": true,
+    "added_semantic_check_reported_separately": true,
+    "no_item_duplication_or_loss_observed": true,
+    "candidate_or_package_modified": false,
+    "existing_ci_suite_population_modified": false,
+    "no_further_native_run_performed": true,
+    "windows_native_execution_claim": false,
+    "owner_hardware_performance_claim": false,
+    "physical_owner_acceptance": false
+  }
+}

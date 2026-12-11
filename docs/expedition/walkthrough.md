@@ -28,7 +28,7 @@ Each step may be refused if the tool, diagnosis, knowledge, local reach or recei
 
 Reach the Service Palimpsest and study its access sequence. Its interpretation builds on the workshop's coolant knowledge. The resulting service cadence permits local authentication at the Unassigned Installation; approaching the obsolete sentinel without it can provoke hostile activity. Inhabitants reason at compartment level in this slice, and that limitation remains visible in diagnostics.
 
-Recover the coupler and data core from the installation after obtaining the required knowledge. The physical source's identity and contents are consumed once; re-entering or reloading must not duplicate them.
+Recover the coupler and data core from the installation after obtaining the required knowledge. The source's finite contents can be recovered only once. Its persistent identity and emptied physical container remain; re-entering or reloading must not refill it. The accepted transaction removes the recovered contents' mass from the container and adds those contents and mass to the explorer.
 
 ## Establish a foothold or return
 
