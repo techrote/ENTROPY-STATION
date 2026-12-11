@@ -1,0 +1,392 @@
+{
+  "schema_version": 2,
+  "environment_id": "es:ossuary_conduit",
+  "title": "The Ossuary Conduit",
+  "description": "An arterial service way whose pressure ribs have outlived every machine they once supplied.",
+  "projection": "side",
+  "extent_m": [
+    32.0,
+    18.0
+  ],
+  "camera": {
+    "position_m": [
+      0,
+      0,
+      32.0
+    ],
+    "target_m": [
+      0,
+      0,
+      0
+    ],
+    "up_xyz": [
+      0,
+      1,
+      0
+    ],
+    "vertical_size_m": 18.0,
+    "fov_degrees": 31.41727565803149,
+    "near_m": 0.1,
+    "far_m": 200
+  },
+  "layers": [
+    {
+      "id": "astral",
+      "depth_m": 22.0,
+      "order": 0,
+      "alpha_mode": "opaque",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/ossuary_conduit/astral.png",
+      "parallax": 0.06,
+      "dimensions_px": [
+        480,
+        270
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": false,
+      "maps": {
+        "normal": "res://content/architecture/ossuary_conduit/astral_normal.png",
+        "depth": "res://content/architecture/ossuary_conduit/astral_depth.png",
+        "emissive": "res://content/architecture/ossuary_conduit/astral_emissive.png",
+        "roughness": "res://content/architecture/ossuary_conduit/astral_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -0.56,
+        "max_m": 0.349999,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32
+    },
+    {
+      "id": "remote",
+      "depth_m": 10.0,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/ossuary_conduit/remote.png",
+      "parallax": 0.25,
+      "dimensions_px": [
+        480,
+        270
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/ossuary_conduit/remote_normal.png",
+        "depth": "res://content/architecture/ossuary_conduit/remote_depth.png",
+        "emissive": "res://content/architecture/ossuary_conduit/remote_emissive.png",
+        "roughness": "res://content/architecture/ossuary_conduit/remote_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.0525,
+        "max_m": 0.918678,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32
+    },
+    {
+      "id": "architecture",
+      "depth_m": 4.5,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/ossuary_conduit/architecture.png",
+      "parallax": 0.55,
+      "dimensions_px": [
+        480,
+        270
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/ossuary_conduit/architecture_normal.png",
+        "depth": "res://content/architecture/ossuary_conduit/architecture_depth.png",
+        "emissive": "res://content/architecture/ossuary_conduit/architecture_emissive.png",
+        "roughness": "res://content/architecture/ossuary_conduit/architecture_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.155,
+        "max_m": 1.01714,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32
+    },
+    {
+      "id": "infrastructure",
+      "depth_m": 0.8,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/ossuary_conduit/infrastructure.png",
+      "parallax": 0.92,
+      "dimensions_px": [
+        480,
+        270
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/ossuary_conduit/infrastructure_normal.png",
+        "depth": "res://content/architecture/ossuary_conduit/infrastructure_depth.png",
+        "emissive": "res://content/architecture/ossuary_conduit/infrastructure_emissive.png",
+        "roughness": "res://content/architecture/ossuary_conduit/infrastructure_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.355,
+        "max_m": 1.25,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32
+    },
+    {
+      "id": "foreground",
+      "depth_m": -2.8,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/ossuary_conduit/foreground.png",
+      "parallax": 1.28,
+      "dimensions_px": [
+        480,
+        270
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/ossuary_conduit/foreground_normal.png",
+        "depth": "res://content/architecture/ossuary_conduit/foreground_depth.png",
+        "emissive": "res://content/architecture/ossuary_conduit/foreground_emissive.png",
+        "roughness": "res://content/architecture/ossuary_conduit/foreground_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -0.78,
+        "max_m": 0.85,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32
+    }
+  ],
+  "colliders": [
+    {
+      "id": "walkway",
+      "geometry_ref": "res://content/architecture/ossuary_conduit/proxies.json"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "entry",
+      "position_m": [
+        -12,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "exit",
+      "position_m": [
+        12,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "inspection",
+      "position_m": [
+        0,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "machinery",
+      "position_m": [
+        8,
+        -2,
+        0
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "moving_worklight",
+      "position_m": [
+        -5,
+        4,
+        5
+      ],
+      "color": [
+        1,
+        0.62,
+        0.3
+      ],
+      "energy": 1.8,
+      "range_m": 14
+    },
+    {
+      "id": "cold_fill",
+      "position_m": [
+        8,
+        3,
+        4
+      ],
+      "color": [
+        0.25,
+        0.6,
+        0.8
+      ],
+      "energy": 1.1,
+      "range_m": 12
+    }
+  ],
+  "fx_regions": [
+    {
+      "id": "suspended_dust",
+      "kind": "dust",
+      "position_m": [
+        0,
+        1,
+        -3
+      ],
+      "direction_xyz": [
+        0,
+        1,
+        0
+      ],
+      "extent_m": [
+        28,
+        12,
+        5
+      ],
+      "intensity": 0.25,
+      "colour": [
+        0.7,
+        0.8,
+        0.85
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:ossuary_conduit:suspended_dust"
+    },
+    {
+      "id": "pump_leak",
+      "kind": "steam",
+      "position_m": [
+        -9,
+        -2,
+        -0.1
+      ],
+      "direction_xyz": [
+        0,
+        1,
+        0
+      ],
+      "extent_m": [
+        1.2,
+        3,
+        1
+      ],
+      "intensity": 0.55,
+      "colour": [
+        0.7,
+        0.8,
+        0.85
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:ossuary_conduit:pump_leak"
+    },
+    {
+      "id": "failing_bus",
+      "kind": "sparks",
+      "position_m": [
+        8,
+        4,
+        -0.5
+      ],
+      "direction_xyz": [
+        0.2,
+        -1,
+        0
+      ],
+      "extent_m": [
+        1,
+        1,
+        1
+      ],
+      "intensity": 0.5,
+      "colour": [
+        1,
+        0.48,
+        0.12
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:ossuary_conduit:failing_bus"
+    }
+  ],
+  "connections": [
+    {
+      "anchor_id": "exit",
+      "target_environment_id": "es:salvage_hangar",
+      "target_anchor_id": "entry"
+    },
+    {
+      "anchor_id": "entry",
+      "target_environment_id": "es:orbital_approach",
+      "target_anchor_id": "exit"
+    }
+  ],
+  "traversal": {
+    "mode": "visual_mock",
+    "floor_y_m": -5.5,
+    "bounds_m": [
+      -14,
+      14,
+      -5.5,
+      6.5
+    ]
+  },
+  "provenance": {
+    "type": "original_procedural_blender",
+    "recipe": "res://art_source/build_orbitals.py",
+    "recipe_revision": "ES-FOUNDRY-002.1",
+    "seed": 22107,
+    "blender_version": "4.3.2",
+    "recipe_sha256": "9a5ce16c3162328a5cdb4dc63b9f9033b1ef868b28b69f604b596ad76a0d14f1",
+    "rights": "Original project-authored geometry and procedural materials; no third-party art. Public project licence is not yet selected.",
+    "auxiliary_truth": "Normal and position passes from authored 3D geometry. Roughness AOV exact assigned material value. No monocular estimates.",
+    "beauty_semantics": "AgX tone-mapped baked illumination, not pure reflectance. Runtime relighting is an artistic approximation.",
+    "emissive_semantics": "Tone-mapped sRGB emission texture with separately authored runtime gain, not a radiometric HDR measurement.",
+    "alpha": "straight",
+    "render_engine": "Cycles CPU",
+    "samples": 2,
+    "render_seconds": 8.494
+  }
+}
