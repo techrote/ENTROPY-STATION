@@ -1,4 +1,6 @@
 extends SceneTree
+const Actor2 = preload("res://gameplay/actors/astronaut_2d.gd")
+const InputBridge = preload("res://gameplay/actors/actor_input.gd")
 var checks: int = 0
 var failures: int = 0
 var retained_failures: Array[String] = []
@@ -29,6 +31,28 @@ func _run() -> void:
 	_check(scene.actor2.authority_active and not scene.actor3.authority_active, "Initial planar laboratory is active")
 	_check(scene.actor2.entity_id != scene.actor3.entity_id, "Supplementary laboratory actors have independent identities")
 	_check(InputMap.has_action("es_actor_left") and InputMap.has_action("es_actor_tether"), "Runtime bindings installed")
+	var roll := InputEventJoypadButton.new()
+	roll.device = 0
+	roll.button_index = JOY_BUTTON_DPAD_LEFT
+	roll.pressed = true
+	Input.parse_input_event(roll)
+	Input.flush_buffered_events()
+	var left_command: Dictionary = InputBridge.sample("3d", Engine.get_physics_frames(), scene.actor3.generation)
+	_check(float(left_command.rotate.z) > 0.5, "Controller left D-pad produces positive roll authority")
+	roll.pressed = false
+	Input.parse_input_event(roll)
+	Input.flush_buffered_events()
+	roll = InputEventJoypadButton.new()
+	roll.device = 0
+	roll.button_index = JOY_BUTTON_DPAD_RIGHT
+	roll.pressed = true
+	Input.parse_input_event(roll)
+	Input.flush_buffered_events()
+	var right_command: Dictionary = InputBridge.sample("3d", Engine.get_physics_frames(), scene.actor3.generation)
+	_check(float(right_command.rotate.z) < -0.5, "Controller right D-pad produces negative roll authority")
+	roll.pressed = false
+	Input.parse_input_event(roll)
+	Input.flush_buffered_events()
 	scene._tether()
 	await _step(3)
 	_check(scene.actor2.tether_render_state().active, "Planar laboratory anchors reachable")
@@ -48,6 +72,17 @@ func _run() -> void:
 	await _step(3)
 	_check(not scene.actor3.has_active_constraints(), "Laboratory reset releases active equipment")
 	_check(scene.actor3.global_position.is_finite(), "Laboratory actor remains finite")
+	scene.gravity_mode = 2
+	await _step(3)
+	var before2: Vector3 = Actor2.canonical(scene.cargo2[2].linear_velocity)
+	var before3: Vector3 = scene.cargo3[2].linear_velocity
+	var gravity_start: int = Engine.get_physics_frames()
+	await _step(16)
+	var actual_seconds: float = float(Engine.get_physics_frames() - gravity_start) / float(Engine.physics_ticks_per_second)
+	var delta2: Vector3 = Actor2.canonical(scene.cargo2[2].linear_velocity) - before2
+	var delta3: Vector3 = scene.cargo3[2].linear_velocity - before3
+	_check(absf(delta2.x + 4.0 * actual_seconds) < 0.03, "Planar cargo follows selected sideways field at actual fixed ticks")
+	_check(absf(delta3.y + 2.0 * actual_seconds) < 0.03, "Volumetric cargo follows selected local field at actual fixed ticks")
 	scene.queue_free()
 	await process_frame
 	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors_lab", "checks": checks,

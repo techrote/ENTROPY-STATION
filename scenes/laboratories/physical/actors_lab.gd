@@ -62,6 +62,19 @@ func _physics_process(_delta: float) -> void:
 	else:
 		actor3.set_gravity(Vector3(0.0, -2.0, 0.0) if gravity_mode == 2 else Vector3.ZERO)
 	actor.submit_input(InputBridge.sample(domain, Engine.get_physics_frames(), actor.generation))
+	# Cargo samples the same authored field at its own position, in either laboratory.
+	for body: RigidBody2D in cargo2:
+		if not is_instance_valid(body):
+			continue
+		var cargo_gravity := Vector3.ZERO if Actor2.canonical(body.global_position).x >= 18.0 else Vector3(0.0, -9.81, 0.0)
+		if gravity_mode == 1:
+			cargo_gravity = Vector3.ZERO
+		elif gravity_mode == 2:
+			cargo_gravity = Vector3(-4.0, 0.0, 0.0)
+		body.constant_force = Actor2.canvas(cargo_gravity * body.mass)
+	for body: RigidBody3D in cargo3:
+		if is_instance_valid(body):
+			body.constant_force = Vector3(0.0, -2.0, 0.0) * body.mass if gravity_mode == 2 else Vector3.ZERO
 
 func _process(delta: float) -> void:
 	if actor2 == null or actor3 == null:
@@ -192,7 +205,10 @@ func _build_plane() -> void:
 		body.position = Actor2.canvas(Vector3(20.0 + i * 2.0, 3.5 + i, 0.0))
 		body.mass = 35.0 + i * 20.0
 		body.gravity_scale = 0.0
+		body.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+		body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 		body.linear_damp = 0.0
+		body.angular_damp = 0.0
 		body.collision_layer = 4
 		var shape := RectangleShape2D.new()
 		shape.size = Vector2(0.7, 0.7) * 64.0
@@ -275,7 +291,10 @@ func _build_volume() -> void:
 		body.position = Vector3(i * 1.6, 0.0, 2.8 - i)
 		body.mass = 40.0 + i * 30.0
 		body.gravity_scale = 0.0
+		body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+		body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
 		body.linear_damp = 0.0
+		body.angular_damp = 0.0
 		body.collision_layer = 4
 		var shape := BoxShape3D.new()
 		shape.size = Vector3.ONE * 0.7
