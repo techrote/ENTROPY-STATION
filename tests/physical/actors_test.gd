@@ -10,6 +10,7 @@ var checks: int = 0
 var failures: int = 0
 var sequence: int = 0
 var metrics: Dictionary = {}
+var retained_failures: Array[String] = []
 var world: Node
 
 func _initialize() -> void:
@@ -19,6 +20,7 @@ func _check(value: bool, message: String) -> void:
 	checks += 1
 	if not value:
 		failures += 1
+		retained_failures.append(message)
 		push_error("ACTORS: " + message)
 
 func _near(actual: float, expected: float, tolerance: float, message: String) -> void:
@@ -99,12 +101,14 @@ func _feed(actor: Node, command: Dictionary) -> void:
 	value.generation = actor.generation
 	actor.submit_input(value)
 
-func _step(frames: int, controls: Array = []) -> void:
+func _step(frames: int, controls: Array = []) -> int:
+	var start_tick: int = Engine.get_physics_frames()
 	for frame: int in range(frames):
 		for pair: Array in controls:
 			_feed(pair[0], pair[1])
 		await physics_frame
 		await process_frame
+	return Engine.get_physics_frames() - start_tick
 
 func _floor2(position_m: Vector3, size_m: Vector2, magnetic_surface: bool = false) -> StaticBody2D:
 	var body := StaticBody2D.new()
@@ -168,6 +172,80 @@ func _cargo3(position_m: Vector3) -> RigidBody3D:
 	world.add_child(body)
 	return body
 
+func _ground_recovery() -> void:
+	_floor2(Vector3(-123.0, -0.5, 0.0), Vector2(22.0, 1.0), true)
+	_floor3(Vector3(-123.0, -0.5, 0.0), Vector3(22.0, 1.0, 10.0), true)
+	var suits: Array = []
+	for index: int in range(2):
+		var angle: float = PI / 2.0 if index == 0 else PI
+		var p := Vector3(-120.0 - index * 6.0, 0.35 if index == 0 else 0.95, 0.0)
+		var suit2 = Actor2.new()
+		suit2.configure("test:righting2:" + str(index), p)
+		suit2.rotation = -angle
+		world.add_child(suit2)
+		var suit3 = Actor3.new()
+		suit3.configure("test:righting3:" + str(index), p)
+		suit3.quaternion = Quaternion(Vector3.BACK, angle)
+		suit3.set_gravity(Vector3(0.0, -9.81, 0.0))
+		world.add_child(suit3)
+		suits.append([suit2, suit3])
+	await _step(180)
+	var errors: Array = []
+	for index: int in range(suits.size()):
+		var suit2 = suits[index][0]
+		var suit3 = suits[index][1]
+		var dot2: float = Basis(Vector3.BACK, -suit2.global_rotation).y.dot(Vector3.UP)
+		var dot3: float = suit3.global_transform.basis.y.dot(Vector3.UP)
+		errors.append([rad_to_deg(acos(clampf(dot2, -1.0, 1.0))), rad_to_deg(acos(clampf(dot3, -1.0, 1.0)))])
+		_check(dot2 > cos(0.1), "2D real ground self-righting from " + ("horizontal" if index == 0 else "inverted"))
+		_check(dot3 > cos(0.1), "3D real ground self-righting from " + ("horizontal" if index == 0 else "inverted"))
+		_check(Actor2.canonical(suit2.global_position).y > 0.84 and suit3.global_position.y > 0.84, "recovered suit stands on its feet " + str(index))
+		suit2.queue_free()
+		suit3.queue_free()
+	metrics.ground_recovery_error_degrees = errors
+	await process_frame
+
+func _occupancy_restore_and_clearance() -> void:
+	var seat2 = Actor2.new()
+	seat2.configure("test:restored-seat2", Vector3(200.0, 8.0, 0.0))
+	seat2.set_gravity(Vector3.ZERO)
+	world.add_child(seat2)
+	var seat3 = Actor3.new()
+	seat3.configure("test:restored-seat3", Vector3(200.0, 8.0, 0.0))
+	world.add_child(seat3)
+	var hatch2 := _floor2(Vector3(210.0, 8.0, 0.0), Vector2(1.0, 1.0))
+	var hatch3 := _floor3(Vector3(210.0, 8.0, 0.0), Vector3.ONE)
+	await _step(3)
+	for seat: Node in [seat2, seat3]:
+		var record: Dictionary = seat.export_physical_state()
+		record.vehicle_id = "ship:restored"
+		_check(seat.import_physical_state(record), "seated persistent state admitted " + seat.entity_id)
+		_check(seat.freeze and not seat.visible and seat.collision_layer == 0 and seat.collision_mask == 0, "restored seat has no independent physical participation " + seat.entity_id)
+		seat.freeze = false
+		seat.visible = true
+		seat.collision_layer = 2
+		seat.collision_mask = 13
+		seat.set_physics_authority(true)
+		_check(seat.freeze and not seat.visible and seat.collision_layer == 0 and seat.collision_mask == 0, "domain reactivation preserves seated exclusion " + seat.entity_id)
+		var snapshot: Dictionary = seat.snapshot()
+		_check(seat.import_snapshot(snapshot) and seat.freeze and not seat.visible and seat.collision_layer == 0, "full seated snapshot restoration preserves exclusion " + seat.entity_id)
+		_check(not seat.attach_tether(hatch2 if seat == seat2 else hatch3), "seated astronaut cannot create an independent tether " + seat.entity_id)
+		var before: Dictionary = seat.export_physical_state()
+		_check(not seat.import_physical_state({"vehicle_id": {"invalid": true}}), "malformed seat identity rejected " + seat.entity_id)
+		_check(seat.export_physical_state() == before, "rejected seat restore is atomic " + seat.entity_id)
+		_check(not seat.can_exit_vehicle(Vector3(210.0, 8.0, 0.0), Vector3.ZERO), "actual blocked hatch refuses departure " + seat.entity_id)
+		_check(not seat.exit_vehicle(Vector3(210.0, 8.0, 0.0), Vector3.ZERO), "blocked departure cannot remove actor occupancy " + seat.entity_id)
+		_check(seat.session.vehicle_id == "ship:restored" and seat.freeze, "blocked departure retains seat transaction " + seat.entity_id)
+		_check(seat.can_exit_vehicle(Vector3(215.0, 8.0, 0.0), Vector3.RIGHT), "clear hatch admits projected departure " + seat.entity_id)
+		_check(seat.exit_vehicle(Vector3(215.0, 8.0, 0.0), Vector3.RIGHT), "clear departure commits actor participation " + seat.entity_id)
+		_check(not seat.freeze and seat.visible and seat.collision_layer == 2 and seat.collision_mask == 13, "departure restores original collision channels " + seat.entity_id)
+		seat.set_physics_authority(false)
+		_check(seat.freeze and not seat.visible and seat.collision_layer == 0, "inactive actor cannot participate independently " + seat.entity_id)
+		seat.set_physics_authority(true)
+		_check(not seat.freeze and seat.visible and seat.collision_layer == 2, "unseated reactivation restores participation " + seat.entity_id)
+		seat.queue_free()
+	await process_frame
+
 func _run() -> void:
 	var backend2: String = PhysicsServer2D.get_class()
 	var backend3: String = PhysicsServer3D.get_class()
@@ -196,13 +274,16 @@ func _run() -> void:
 	eva3.session.translation_assist = false
 	eva3.session.rotation_assist = false
 	world.add_child(eva3)
-	await _step(120, [[eva2, {"move": Vector3.RIGHT}], [eva3, {"move": Vector3.RIGHT}]])
+	var force_ticks: int = await _step(120, [[eva2, {"move": Vector3.RIGHT}], [eva3, {"move": Vector3.RIGHT}]])
 	var v2: Vector3 = Actor2.canonical(eva2.linear_velocity)
 	var v3: Vector3 = eva3.linear_velocity
-	metrics.linear_acceleration_2d_m_s2 = v2.x / 2.0
-	metrics.linear_acceleration_3d_m_s2 = v3.x / 2.0
-	_near(v2.x, 5.6, 0.16, "Rapier2D force integration in canonical units")
-	_near(v3.x, 5.6, 0.16, "Rapier3D force integration in canonical units")
+	var force_seconds: float = float(force_ticks) / float(Engine.physics_ticks_per_second)
+	metrics.force_integration_actual_ticks = force_ticks
+	metrics.force_integration_seconds = force_seconds
+	metrics.linear_acceleration_2d_m_s2 = v2.x / force_seconds
+	metrics.linear_acceleration_3d_m_s2 = v3.x / force_seconds
+	_near(v2.x, 2.8 * force_seconds, 0.16, "Rapier2D force integration in canonical units")
+	_near(v3.x, 2.8 * force_seconds, 0.16, "Rapier3D force integration in canonical units")
 	_near(v2.x, v3.x, 0.06, "dual-dimensional suit acceleration agrees")
 	_check(walker2.grounded, "2D suit retains floor support")
 	_check(walker3.grounded, "3D suit retains floor support")
@@ -291,8 +372,10 @@ func _run() -> void:
 	_check(eva3.linear_velocity == Vector3(1.0, 2.0, 3.0), "3D exit preserves all velocity components")
 	_check(eva2.snapshot().state.adapter.equipment_ids.size() == 3, "2D schema snapshot exposes persistent adapter payload")
 	_check(eva3.snapshot().pose_m.quaternion_xyzw.size() == 4, "3D schema snapshot exposes full orientation")
+	await _ground_recovery()
+	await _occupancy_restore_and_clearance()
 	metrics.test_physics_ticks = Engine.get_physics_frames()
 	world.queue_free()
 	await process_frame
-	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors", "checks": checks, "failures": failures, "backend_2d": backend2, "backend_3d": backend3, "metrics": metrics}))
+	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors", "checks": checks, "failures": failures, "retained_failures": retained_failures, "backend_2d": backend2, "backend_3d": backend3, "metrics": metrics}))
 	quit(0 if failures == 0 else 1)
