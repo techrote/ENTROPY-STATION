@@ -1,0 +1,78 @@
+{
+  "source": {
+    "commit": "b2050b6f78f87a9ba1ea79fd687ddbfc22369621",
+    "tree": "cc8d87331cb381328937c8eaba716db9326371bd",
+    "dirty": false
+  },
+  "manifest_source_count": 157,
+  "manifest_vs_published_git_mismatches": [],
+  "archive_sha256": "82fbcbcbed0d711ddd09a1ef12db33ce5193c32b2529499ac2f09db248fd236f",
+  "archive_bytes": 133232268,
+  "archive_digest_matches_receipt": true,
+  "archive_bytes_match": true,
+  "evidence_source_consistency": {
+    "physics.json": {
+      "source_digest_mismatches": [],
+      "passed": 42,
+      "failed": 0
+    },
+    "default-approach.json": {
+      "source_digest_mismatches": [],
+      "passed": 10,
+      "failed": 0
+    },
+    "district-contacts.json": {
+      "source_digest_mismatches": [],
+      "passed": 23,
+      "failed": 0
+    }
+  },
+  "route_gate_count": 42,
+  "route_failures": [],
+  "route_scope": "Input-driven ordinary MilestoneA route; no transform/velocity writes except initial spawn and explicit save reload",
+  "extracted_launch": {
+    "ready": true,
+    "startup_error": "",
+    "physics_backend": "RapierPhysicsServer2D",
+    "physics_domain": "2d",
+    "actor_count": 4,
+    "configured_native_workers": 1,
+    "completed_ticks": 300,
+    "display_server": "headless",
+    "renderer": "gl_compatibility",
+    "renderer_device": "",
+    "timing_mode": "wall_clock",
+    "hardware_acceptance": false
+  },
+  "receipt_sha256": {
+    "PACKAGE-RECEIPT.json": "9ddeefcc39a7e89dba5505c4c764b45373808b6c5eb90c0b42e2158d7196111c",
+    "delivery.json": "7cffc19ba98a4e67c8efd53e50f2ad65ff97db75d4f0d071e8eb2c0287b0f92d",
+    "physics.json": "947b2cb939b379ef74bce43cbf4a1d071bf73e082ce7cfb557e37cece3de2cbc",
+    "default-approach.json": "1811ecfed6da2d53a51b62e527bd0c34fa538df66a0de57a37f02eed4f0d832b",
+    "route.json": "5014d0dea8b9a64c64c23158f8c6143baade6c1e25fb9a59f2bd398763289ea3",
+    "district-contacts.json": "0417c7cbf6b9be8ab6f392aff21394b72367093b34f7cfbdb214b20aeff71026",
+    "extracted-launch.json": "3858dc5bc85d06ba396ef54da30f86f9f34970cda70b187d136a295395974660"
+  },
+  "ci": {
+    "run_id": 48895939219,
+    "head_sha": "b2050b6f78f87a9ba1ea79fd687ddbfc22369621",
+    "conclusion": "failure",
+    "windows_job_id": 150374337136,
+    "windows_failure": "Extracted source custody mismatch: art_source/reclamation/actors/buggy.png.import",
+    "windows_extracted_launcher_passed": false,
+    "artifacts": [
+      {
+        "id": 16580132667,
+        "platform": "windows",
+        "outer_sha256": "0fd8fc27dca213056489041bf48fc766fad5a34d0c57500790484fe03a8dcfc8",
+        "status": "retained_adverse"
+      },
+      {
+        "id": 16579809615,
+        "platform": "linux",
+        "outer_sha256": "2e32d9b676f0386816fac9779d96f1f32dd5679bb5f2b6b2c2b7d5f50f49cc78"
+      }
+    ]
+  },
+  "recovery_scope": "Reconstructed from pre-interruption actual review output and authenticated GitHub CI metadata; no new local execution after executor offline."
+}

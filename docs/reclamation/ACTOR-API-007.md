@@ -96,3 +96,33 @@ Each chassis accepts ordinary visual child nodes inheriting its real physical
 transform. Set `procedural_skin_enabled=false` to use the environment specialist's
 skin. Wheels are real sibling bodies in `actor.wheels`; attach wheel visuals to
 them separately. The fleet draws the capture strut between attached bodies.
+
+### Read-only material and effect observations
+
+| Field | Completed-state meaning |
+|---|---|
+| `temperature_k` | Actual actor temperature in kelvin; thermal integrity loss begins above 480 K |
+| `integrity` | 0..1 hull condition; propulsion is inhibited at or below 0.05 |
+| `energy_j`, `energy_fraction` | Remaining electrical store, joules and normalized fraction |
+| `actuator.force_n` | Final energy-scaled actuator force in canonical SI/+Y-up; excludes gravity, includes hover and braking |
+| `actuator.torque_nm` | Final energy-scaled canonical counter-clockwise torque |
+| `actuator.throttle` | Signed lagged main-throttle request **before** electrical scaling |
+| `actuator.energy_scale` | Applied 0..1 electrical availability multiplier |
+| `actuator.power_w` | Paid electrical power, including idle/events; idle power alone does not imply exhaust |
+| `wheel.motor_torque_nm` | Actual scaled axle torque on the real wheel; the observation's requested wheel-torque array needs `energy_scale` applied |
+
+A plume based on throttle must use `throttle * energy_scale` and require
+`actuator.powered` and no attachment. Propulsion also stops at 620 K. Residual
+smoke may persist from actual heat after power stops; it must not create a new
+fire, oxygen or damage authority. Actor-local force is obtained by converting
+canonical force to Canvas `(Fx,-Fy)` and rotating by negative body rotation.
+Exhaust points opposite that local force. Reverse/lateral/braking jets should
+use the appropriate hull side rather than always depicting main-nozzle thrust.
+
+The actual body transform owns nozzle pose. Registered presentation anchors are
+ship-local `(±69,66)` px, with the current drone art using that pair scaled by
+0.17. Their equal pair represents the central-force main actuator; they are not
+additional physical bodies. Actual support contact accent may read
+`_support_point` in Canvas world pixels and `support_normal` in the world basis,
+only while `grounded` and `_support_body` remains valid. Never rotate the world
+normal by the wheel rotation again, and never render a stale unsupported point.

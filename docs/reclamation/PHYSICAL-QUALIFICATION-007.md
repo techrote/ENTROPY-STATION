@@ -5,8 +5,17 @@ Exact source `cac93c0cc146a2c6433a86fa0e4e05e203198191` passes **42/42** cases i
 `physics-qualification-007.json`. It records six source SHA-256 hashes, complete
 per-case results and actual backend class `RapierPhysicsServer2D`. Engine is
 Godot `4.7.2.stable.official.ed1daf0bf`; extension is Rapier2D 0.36.1 recovered
-and independently manifest-checked by integration against ES-004. One worker,
-60 Hz fixed-step, 64 px/metre. This is a native headless execution, not a rendered
+and independently manifest-checked by integration against ES-004. The isolated
+run used 60 Hz fixed-step and 64 px/metre. **Its earlier one-worker description
+is withdrawn:** the isolated project wrote the unregistered
+`physics/rapier/parallel/num_threads` key, so the effective worker count was not
+established. The actual cumulative product uses the authenticated
+`physics/rapier/solver/num_threads=1` key. Its staged preview01 native rerun
+passes the same 42 cases against byte-identical actor source; that product rerun,
+not this historical harness description, supplies the one-worker qualification.
+See `PREVIEW-ADMISSION-REVIEW-007.md` for the independent custody check.
+
+This is a native headless execution, not a rendered
 performance benchmark or Windows owner test. The accelerated command-line
 runtime must not be described as gameplay FPS.
 
