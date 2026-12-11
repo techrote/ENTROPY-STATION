@@ -78,11 +78,19 @@ def build_run(args):
         fragment = ROOT / "tools/physical/native_collision_operational_005.rs"
         if sha256(historical) != PROBE_SOURCE_SHA256: raise RuntimeError("Historical native module changed")
         combined = historical.read_bytes() + b"\n" + fragment.read_bytes()
+        runtime_extra = None
+        if args.cohort == "support":
+            runtime_extra = ROOT / "tools/physical/native_capsule_support_runtime_005.rs"
+            combined += b"\n" + runtime_extra.read_bytes()
         (project / "src/combined.rs").write_bytes(combined)
-        (project / "src/main.rs").write_text('#![recursion_limit="512"]\n#[path="combined.rs"]\n#[allow(dead_code)]\nmod probe;\nfn main(){probe::operational_main();}\n')
+        entry = "capsule_support_runtime_main" if args.cohort == "support" else "operational_main"
+        (project / "src/main.rs").write_text('#![recursion_limit="512"]\n#[path="combined.rs"]\n#[allow(dead_code)]\nmod probe;\nfn main(){probe::' + entry + '();}\n')
         for source in (historical, fragment): shutil.copy2(source, output / source.name)
         receipt["instruments"] = {"historical_sha256": sha256(historical), "additional_sha256": sha256(fragment),
             "combined_sha256": sha256(project / "src/combined.rs"), "historical_prefix_unmodified": combined.startswith(historical.read_bytes())}
+        if runtime_extra is not None:
+            shutil.copy2(runtime_extra, output / runtime_extra.name)
+            receipt["instruments"]["support_runtime_sha256"] = sha256(runtime_extra)
         manifest = '[package]\nname="entropy-operational005-native"\nversion="0.0.1"\nedition="2024"\nrust-version="1.94"\npublish=false\n[dependencies]\n'
         for name, spec in features.items():
             selection = "path=" + json.dumps(str(sources[name])) if name in sources else "version=" + json.dumps("=" + spec["version"])
@@ -119,7 +127,7 @@ def build_run(args):
         if row["timed_out"] or row["returncode"] not in (0, 1): raise RuntimeError("Native operational simulation did not complete")
         prefix = "ES_NATIVE_OPERATIONAL005 "
         scenarios = [json.loads(line[len(prefix):]) for line in (output / "raw.log").read_text().splitlines() if line.startswith(prefix)]
-        expected_count = 216 if args.cohort == "phase" else 198
+        expected_count = {"phase":216,"operational":198,"support":144}[args.cohort]
         if len(scenarios) != expected_count or len({s["case"] for s in scenarios}) != expected_count: raise RuntimeError("Missing or duplicate scenarios for declared cohort")
         if any(len(s["trajectory"]) != s["physics_hz"] + 1 or len(s["checks"]) != 5 for s in scenarios): raise RuntimeError("Incomplete native trajectory/checks")
         failures = sum(sum(not p for p in s["checks"].values()) for s in scenarios)
@@ -161,7 +169,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=MODES, required=True)
     parser.add_argument("--contact-mechanism", choices=("control", "empty-recycle"), default="control")
-    parser.add_argument("--cohort", choices=("operational", "phase"), default="operational")
+    parser.add_argument("--cohort", choices=("operational", "phase", "support"), default="operational")
     parser.add_argument("--relative-rotation", action="store_true", help="Separate actual-Sweep rotational admission experiment")
     parser.add_argument("--gap-continuation", action="store_true", help="Query-only shell continuation after an earlier CCD substep")
     parser.add_argument("--capsule-support", action="store_true", help="Geometrically certified speculative capsule support plus incomplete-feature refresh; requires empty-recycle")
