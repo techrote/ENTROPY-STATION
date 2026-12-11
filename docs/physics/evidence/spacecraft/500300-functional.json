@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "evidence_class": "hosted_functional_not_hardware_performance",
+  "source": {
+    "commit": "500300395734723eb8bdddcb9e9e3bdf067c4581",
+    "tree": "3db0f517a771d5e3fbee17902955d58bc4bb5c56"
+  },
+  "workflow_run": 48694920527,
+  "engine": "Godot 4.7.2 stable",
+  "backends": {
+    "physics_2d": "RapierPhysicsServer2D",
+    "physics_3d": "RapierPhysicsServer3D",
+    "package_version": "0.36.1"
+  },
+  "platforms": [
+    {
+      "os": "Linux",
+      "job_id": 149679486608,
+      "job_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48694920527/job/149679486608",
+      "checks": 255,
+      "failures": 0,
+      "suites": [
+        {
+          "suite": "spacecraft",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 66,
+            "evidence_class": "headless_functional_not_hardware_performance",
+            "failures": 0,
+            "metrics": {
+              "2d_force_integral_error_m_s": 0.020005464553833,
+              "3d_force_integral_error_m_s": 0.0199971199035645,
+              "3d_velocity_m_s": [
+                2.40180540084839,
+                5.79282698254246e-7,
+                -1.57742761075497e-8
+              ],
+              "actual_control_callbacks_2d": 129,
+              "actual_control_callbacks_3d": 129,
+              "actual_control_elapsed_s": 2.15,
+              "actual_engine_ticks": 129,
+              "box_inertia_kg_m2": 3391.9998626709,
+              "dock_drift_m": 0,
+              "mass_kg_with_cargo": 3000,
+              "pending_solver_phase_bound_2d_m_s": 0.019999996609158,
+              "pending_solver_phase_bound_3d_m_s": 0.019999996609158,
+              "principal_tensor_error": 0.0012343596899882,
+              "principal_tensor_relative_error": 9.0326931991117e-8,
+              "sampled_control_callback_count": 120,
+              "sampled_control_callback_p50_us": 701,
+              "sampled_control_callback_p95_us": 748,
+              "sampled_control_callback_p99_us": 763,
+              "timing_scope": "Actual sampled spacecraft _physics_process callback wall cost; shared hosted executor, excludes unsampled catch-up callbacks and native solver. Not gameplay frame pacing or hardware acceptance.",
+              "tow_momentum_error_kg_m_s": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft"
+          },
+          "elapsed_s": 5.1128635249999945,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_assembly",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 20,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "assembled_impulse_velocity_m_s": 0.5,
+              "custom_inertia_capture_angular_momentum_error_kg_m2_s": 0,
+              "retained_pre_fix_error_kg_m2_s": 669.328063964844,
+              "same_tick_construction_angular_error_rad_s": 2.13392814529811e-9,
+              "same_tick_construction_linear_error_m_s": 0,
+              "same_tick_construction_physics_frame": 4,
+              "same_tick_construction_principal_frame_error": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_assembly"
+          },
+          "elapsed_s": 0.6333560269999907,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_crew",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 89,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "2d:cached_vs_native_spin_before_publication_rad_s": 0,
+              "2d:capture_angular_momentum_error_kg_m2_s": 0.001953125,
+              "2d:capture_linear_momentum_error_kg_m_s": 0,
+              "2d:native_crew_mass_impulse_velocity_m_s": 1,
+              "2d:publication_native_angular_delta_rad_s": 0,
+              "2d:publication_native_linear_delta_m_s": 0,
+              "2d:same_tick_departed_angular_error_rad_s": 9.31322574615479e-10,
+              "2d:same_tick_departed_linear_velocity_m_s": 1,
+              "2d:same_tick_occupied_angular_error_rad_s": 0,
+              "2d:same_tick_occupied_linear_velocity_m_s": 1,
+              "2d:separation_angular_momentum_error_kg_m2_s": 0,
+              "2d:separation_linear_momentum_error_kg_m_s": 0,
+              "3d:cached_vs_native_spin_before_publication_rad_s": 0.0000424139252572786,
+              "3d:capture_angular_momentum_error_kg_m2_s": 0.00146484375,
+              "3d:capture_linear_momentum_error_kg_m_s": 0.00006103515625,
+              "3d:native_crew_mass_impulse_velocity_m_s": 1,
+              "3d:publication_native_angular_delta_rad_s": 0,
+              "3d:publication_native_linear_delta_m_s": 0,
+              "3d:same_tick_departed_angular_error_rad_s": 0,
+              "3d:same_tick_departed_linear_velocity_m_s": 1,
+              "3d:same_tick_occupied_angular_error_rad_s": 1.0412538609117e-9,
+              "3d:same_tick_occupied_linear_velocity_m_s": 1,
+              "3d:separation_angular_momentum_error_kg_m2_s": 0,
+              "3d:separation_linear_momentum_error_kg_m_s": 0,
+              "docked_mass_frame_change_drift_m": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_crew"
+          },
+          "elapsed_s": 1.2031292749999807,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_hatch",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 14,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "obstructed_displacement_m": 0.599962115287781,
+              "open_displacement_m": 1.79187989234924
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_hatch"
+          },
+          "elapsed_s": 9.555753829999986,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_state",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 66,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "2d:json_payload_bytes": 1045,
+              "3d:json_payload_bytes": 1097,
+              "actual_transfer_receipt_count": 2,
+              "final_owner_generation": 2
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_state"
+          },
+          "elapsed_s": 0.36472819600004414,
+          "timed_out": false,
+          "aborted_script_error": false
+        }
+      ]
+    },
+    {
+      "os": "Windows",
+      "job_id": 149679486648,
+      "job_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48694920527/job/149679486648",
+      "checks": 255,
+      "failures": 0,
+      "suites": [
+        {
+          "suite": "spacecraft",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 66,
+            "evidence_class": "headless_functional_not_hardware_performance",
+            "failures": 0,
+            "metrics": {
+              "2d_force_integral_error_m_s": 0.0200061798095703,
+              "3d_force_integral_error_m_s": 0.0199964046478271,
+              "3d_velocity_m_s": [
+                2.46180605888367,
+                6.21774233877659e-7,
+                -1.70257408171892e-8
+              ],
+              "actual_control_callbacks_2d": 132,
+              "actual_control_callbacks_3d": 132,
+              "actual_control_elapsed_s": 2.2,
+              "actual_engine_ticks": 132,
+              "box_inertia_kg_m2": 3391.9998626709,
+              "dock_drift_m": 0,
+              "mass_kg_with_cargo": 3000,
+              "pending_solver_phase_bound_2d_m_s": 0.019999996609158,
+              "pending_solver_phase_bound_3d_m_s": 0.019999996609158,
+              "principal_tensor_error": 0.0012343596899882,
+              "principal_tensor_relative_error": 9.0326931991117e-8,
+              "sampled_control_callback_count": 120,
+              "sampled_control_callback_p50_us": 755,
+              "sampled_control_callback_p95_us": 1192,
+              "sampled_control_callback_p99_us": 1241,
+              "timing_scope": "Actual sampled spacecraft _physics_process callback wall cost; shared hosted executor, excludes unsampled catch-up callbacks and native solver. Not gameplay frame pacing or hardware acceptance.",
+              "tow_momentum_error_kg_m_s": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft"
+          },
+          "elapsed_s": 5.312999999999988,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_assembly",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 20,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "assembled_impulse_velocity_m_s": 0.5,
+              "custom_inertia_capture_angular_momentum_error_kg_m2_s": 0,
+              "retained_pre_fix_error_kg_m2_s": 669.328063964844,
+              "same_tick_construction_angular_error_rad_s": 2.13392814529811e-9,
+              "same_tick_construction_linear_error_m_s": 0,
+              "same_tick_construction_physics_frame": 8,
+              "same_tick_construction_principal_frame_error": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_assembly"
+          },
+          "elapsed_s": 0.75,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_crew",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 89,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "2d:cached_vs_native_spin_before_publication_rad_s": 0,
+              "2d:capture_angular_momentum_error_kg_m2_s": 0.0009765625,
+              "2d:capture_linear_momentum_error_kg_m_s": 0,
+              "2d:native_crew_mass_impulse_velocity_m_s": 1,
+              "2d:publication_native_angular_delta_rad_s": 0,
+              "2d:publication_native_linear_delta_m_s": 0,
+              "2d:same_tick_departed_angular_error_rad_s": 9.31322574615479e-10,
+              "2d:same_tick_departed_linear_velocity_m_s": 1,
+              "2d:same_tick_occupied_angular_error_rad_s": 0,
+              "2d:same_tick_occupied_linear_velocity_m_s": 1,
+              "2d:separation_angular_momentum_error_kg_m2_s": 0,
+              "2d:separation_linear_momentum_error_kg_m_s": 0.00006103515625,
+              "3d:cached_vs_native_spin_before_publication_rad_s": 0.0000424139252572786,
+              "3d:capture_angular_momentum_error_kg_m2_s": 0.00146484375,
+              "3d:capture_linear_momentum_error_kg_m_s": 0.00006103515625,
+              "3d:native_crew_mass_impulse_velocity_m_s": 1,
+              "3d:publication_native_angular_delta_rad_s": 0,
+              "3d:publication_native_linear_delta_m_s": 0,
+              "3d:same_tick_departed_angular_error_rad_s": 0,
+              "3d:same_tick_departed_linear_velocity_m_s": 1,
+              "3d:same_tick_occupied_angular_error_rad_s": 1.0412538609117e-9,
+              "3d:same_tick_occupied_linear_velocity_m_s": 1,
+              "3d:separation_angular_momentum_error_kg_m2_s": 0,
+              "3d:separation_linear_momentum_error_kg_m_s": 0,
+              "docked_mass_frame_change_drift_m": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_crew"
+          },
+          "elapsed_s": 1.3130000000000166,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_hatch",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 14,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "obstructed_displacement_m": 0.599962115287781,
+              "open_displacement_m": 1.79187989234924
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_hatch"
+          },
+          "elapsed_s": 9.561999999999983,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_state",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 66,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "2d:json_payload_bytes": 1045,
+              "3d:json_payload_bytes": 1097,
+              "actual_transfer_receipt_count": 2,
+              "final_owner_generation": 2
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_state"
+          },
+          "elapsed_s": 0.48500000000001364,
+          "timed_out": false,
+          "aborted_script_error": false
+        }
+      ]
+    }
+  ],
+  "configuration_integrity_fixture_tests": 55,
+  "notes": [
+    "Actual native-backed fixed-step numerical and lifecycle evidence. Numerical guards were not weakened.",
+    "Same-tick occupied/departed 2500kg/2400kg linear responses are1m/s for corresponding SI impulses;3D construction angular error2.133928e-9rad/s.",
+    "Pending principal-frame notification was flushed before native inertia publication; measured native-vs-node principal basis error0.",
+    "Pure mass-property republishing supplied zero native linear/angular velocity delta; previous invariance failure compared stale Node cache to a newer native state.",
+    "General dynamic CCD qualification remains HOLD; this cohort does not admit fast opposing contacts.",
+    "The later command-token and docking-port changes at37cc5d7 are not qualified by this earlier source identity."
+  ]
+}
