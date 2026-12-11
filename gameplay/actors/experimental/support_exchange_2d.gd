@@ -77,14 +77,33 @@ func configure(id: String, position_m: Vector3 = Vector3.ZERO, profile_id: Strin
 func _ready() -> void:
 	if not _configured:
 		configure(entity_id, canonical(position))
+	if not has_canonical_simulation_host():
+		set_physics_authority(false)
+
+func has_canonical_simulation_host() -> bool:
+	# Detached construction is provisional. Live physical coordinates are sector-local;
+	# an effective Node ancestor transform must not supply a second reference frame.
+	if not is_inside_tree():
+		return get_parent() == null
+	return global_transform.is_equal_approx(transform)
+
+func coordinate_frame_status() -> Dictionary:
+	var accepted: bool = has_canonical_simulation_host()
+	return {"accepted": accepted, "reason": "canonical_identity_host" if accepted else "nonidentity_simulation_host",
+		"pose_frame": "sector_local_canonical", "sector_id": sector_id}
 
 func set_gravity(value: Vector3) -> bool:
+	if not has_canonical_simulation_host():
+		return false
 	if not value.is_finite() or absf(value.z) > 0.00001:
 		return false
 	gravity_m_s2 = value
 	return true
 
 func submit_input(command: Dictionary) -> bool:
+	if not has_canonical_simulation_host():
+		session.rejected_commands += 1
+		return false
 	if not authority_active:
 		session.rejected_commands += 1
 		return false
@@ -95,11 +114,13 @@ func submit_input(command: Dictionary) -> bool:
 		return false
 	return session.submit(command, generation, Engine.get_physics_frames())
 
-func set_physics_authority(active: bool) -> void:
-	authority_active = active
-	if not active:
+func set_physics_authority(active: bool) -> bool:
+	var accepted: bool = not active or has_canonical_simulation_host()
+	authority_active = active and accepted
+	if not authority_active:
 		_pending_support_exchange.clear()
 	_refresh_participation()
+	return accepted
 
 func _refresh_participation() -> void:
 	if collision_layer != 0 or collision_mask != 0:
@@ -122,19 +143,23 @@ func _refresh_participation() -> void:
 	elif session.mode == "seated":
 		session.mode = "drift"
 
-func set_authority_active(active: bool) -> void:
-	set_physics_authority(active)
+func set_authority_active(active: bool) -> bool:
+	return set_physics_authority(active)
 
 func has_active_constraints() -> bool:
 	return magnetic or session.tether.active or _valid(_grabbed) != null or not session.vehicle_id.is_empty()
 
 func can_transfer_domain(_destination_domain: String) -> bool:
+	if not has_canonical_simulation_host():
+		return false
 	return not has_active_constraints()
 
 func export_physical_state() -> Dictionary:
 	return session.export_state()
 
 func import_physical_state(value: Dictionary) -> bool:
+	if not has_canonical_simulation_host():
+		return false
 	if not session.import_state(value):
 		return false
 	release_tether()
@@ -145,16 +170,20 @@ func import_physical_state(value: Dictionary) -> bool:
 	return true
 
 func snapshot() -> Dictionary:
-	var q := Quaternion(Vector3.BACK, -global_rotation)
+	if not has_canonical_simulation_host():
+		return {}
+	var q := Quaternion(Vector3.BACK, -rotation)
 	var v: Vector3 = canonical(linear_velocity)
 	return {"schema_version": 1, "entity_id": entity_id, "sector_id": sector_id, "kind": "astronaut",
 		"physics_domain": "2d", "generation": generation,
-		"pose_m": {"position_xyz": _array(canonical(global_position)), "quaternion_xyzw": [q.x, q.y, q.z, q.w]},
+		"pose_m": {"position_xyz": _array(canonical(position)), "quaternion_xyzw": [q.x, q.y, q.z, q.w]},
 		"linear_velocity_m_s": _array(v), "angular_velocity_rad_s": [0.0, 0.0, -angular_velocity],
-		"mass_kg": mass, "state": {"adapter": export_physical_state(), "physical_inertia_kg_m2": [0.0, 0.0, inertia / (PPM * PPM)], "mode": session.mode,
+		"mass_kg": mass, "state": {"adapter": export_physical_state(), "pose_frame": "sector_local_canonical", "simulation_host": "identity", "physical_inertia_kg_m2": [0.0, 0.0, inertia / (PPM * PPM)], "mode": session.mode,
 		"grounded": grounded, "magnetic": magnetic, "climbing": climbing, "tether": session.tether.snapshot(), "grip": grip_state()}}
 
 func import_snapshot(record: Dictionary) -> bool:
+	if not has_canonical_simulation_host():
+		return false
 	var parsed: Dictionary = Session.read_record(record, "2d")
 	if parsed.is_empty():
 		return false
@@ -165,9 +194,9 @@ func import_snapshot(record: Dictionary) -> bool:
 	entity_id = str(record.entity_id)
 	sector_id = str(record.sector_id)
 	generation = int(record.generation)
-	global_position = canvas(parsed.position)
+	position = canvas(parsed.position)
 	var q: Quaternion = parsed.orientation
-	global_rotation = -2.0 * atan2(q.z, q.w)
+	rotation = -2.0 * atan2(q.z, q.w)
 	linear_velocity = canvas(parsed.velocity)
 	angular_velocity = -parsed.spin.z
 	inertia *= float(parsed.mass) / mass
@@ -175,6 +204,8 @@ func import_snapshot(record: Dictionary) -> bool:
 	return true
 
 func enter_vehicle(id: String) -> bool:
+	if not has_canonical_simulation_host():
+		return false
 	if not authority_active or id.is_empty() or not session.vehicle_id.is_empty() or session.tether.active or _valid(_grabbed) != null:
 		return false
 	session.vehicle_id = id
@@ -182,6 +213,8 @@ func enter_vehicle(id: String) -> bool:
 	return true
 
 func can_exit_vehicle(position_m: Vector3, velocity_m_s: Vector3, departure: Dictionary = {}) -> bool:
+	if not is_inside_tree() or not has_canonical_simulation_host():
+		return false
 	var spin: Variant = Session.read_vector(departure.get("angular_velocity_rad_s", Vector3.ZERO))
 	var orientation: Variant = Session.read_orientation(departure.get("orientation", Quaternion(Vector3.BACK, -global_rotation)))
 	if not authority_active or session.vehicle_id.is_empty() or not position_m.is_finite() or not velocity_m_s.is_finite() or spin == null or orientation == null or not is_inside_tree() or _shape == null:
@@ -210,6 +243,8 @@ func exit_vehicle(position_m: Vector3, velocity_m_s: Vector3, departure: Diction
 	return true
 
 func attach_tether(anchor: Node2D, local_point_m: Vector3 = Vector3.ZERO, length_m: float = -1.0) -> bool:
+	if not has_canonical_simulation_host():
+		return false
 	if not authority_active or not session.vehicle_id.is_empty() or session.tether.active or not is_instance_valid(anchor) or anchor == self or not local_point_m.is_finite() or absf(local_point_m.z) > 0.00001:
 		return false
 	var point: Vector3 = canonical(anchor.to_global(canvas(local_point_m)))
@@ -221,6 +256,8 @@ func attach_tether(anchor: Node2D, local_point_m: Vector3 = Vector3.ZERO, length
 	return true
 
 func tether_render_state() -> Dictionary:
+	if not has_canonical_simulation_host():
+		return {"active": false, "reason": "nonidentity_simulation_host"}
 	var anchor: Object = _valid(_tether_anchor)
 	if not session.tether.active or not anchor is Node2D:
 		return {"active": false}
@@ -232,6 +269,8 @@ func release_tether() -> void:
 	_tether_anchor = null
 
 func grab_body(body: RigidBody2D, local_point_m: Vector3 = Vector3.ZERO) -> bool:
+	if not has_canonical_simulation_host():
+		return false
 	if not authority_active or not session.vehicle_id.is_empty() or _valid(_grabbed) != null or not local_point_m.is_finite() or absf(local_point_m.z) > 0.00001 or not is_instance_valid(body) or body == self or body.freeze or body.mass > float(session.profile.grab_max_mass_kg):
 		return false
 	var point: Vector3 = canonical(body.to_global(canvas(local_point_m)))
@@ -243,6 +282,8 @@ func grab_body(body: RigidBody2D, local_point_m: Vector3 = Vector3.ZERO) -> bool
 	return true
 
 func grip_state() -> Dictionary:
+	if not has_canonical_simulation_host():
+		return {"active": false, "reason": "nonidentity_simulation_host"}
 	var body: Object = _valid(_grabbed)
 	if not body is RigidBody2D or body.freeze:
 		return {"active": false}
@@ -257,6 +298,8 @@ func release_object() -> void:
 	_grabbed = null
 
 func apply_hazard_force(force_n: Vector3, damage_amount: float = 0.0) -> bool:
+	if not has_canonical_simulation_host():
+		return false
 	if not force_n.is_finite() or absf(force_n.z) > 0.00001 or not is_finite(damage_amount) or damage_amount < 0.0:
 		return false
 	apply_central_force(canvas(force_n))
@@ -270,6 +313,9 @@ func _queue_support_exchange(force: Vector3, torque: Vector3, impulse: Vector3) 
 		"force_n": force, "torque_nm": torque, "impulse_ns": impulse}
 
 func _physics_process(_delta: float) -> void:
+	if authority_active and not has_canonical_simulation_host():
+		set_physics_authority(false)
+		return
 	if _pending_support_exchange.is_empty():
 		return
 	var pending: Dictionary = _pending_support_exchange
@@ -302,6 +348,8 @@ func _physics_process(_delta: float) -> void:
 			surface.apply_torque_impulse(-reaction_spin.z * PPM * PPM)
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if not has_canonical_simulation_host():
+		return
 	if not authority_active or not session.vehicle_id.is_empty():
 		return
 	var dt: float = state.step
