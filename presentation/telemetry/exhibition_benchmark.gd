@@ -48,6 +48,7 @@ var _capture_ended_us: int = 0
 var _capture_image_size: Vector2i = Vector2i.ZERO
 var _warmup_observation: Dictionary = {}
 var _boundary_observations: Array[Dictionary] = []
+var _streamer_shutdown_observation: Dictionary = {}
 var _title_label: Label
 var _status_label: Label
 var _detail_label: Label
@@ -175,6 +176,7 @@ func _run() -> void:
 		var started: int = Time.get_ticks_usec()
 		var frames_before: int = _frame_serial
 		var counters_before: Dictionary = TELEMETRY.get_render_counters()
+		var streamer_before: Dictionary = _streamer_observation()
 		var checkpoint_time_s: float = 0.0
 		while not _cancelled and _elapsed(started) - checkpoint_time_s < float(scenario["dwell_s"]):
 			_poll_cancel()
@@ -190,6 +192,7 @@ func _run() -> void:
 			"scenario_wall_s": _elapsed(started), "checkpoint_administrative_s": checkpoint_time_s,
 			"orchestration_frames": _frame_serial - frames_before,
 			"render_counters_before": counters_before, "render_counters_after": TELEMETRY.get_render_counters(),
+			"streamer_before": streamer_before, "streamer_after": _streamer_observation(),
 			"compositor": _stage.compositor.get_statistics(), "spatial_fx": _stage.spatial_fx.get_statistics(),
 			"actor": _stage.actor.get_statistics() if _stage.actor.has_method("get_statistics") else {},
 			"cancelled": _cancelled
@@ -399,6 +402,7 @@ func _finish(completed: bool) -> void:
 	if is_instance_valid(_telemetry): _telemetry.enabled = false
 	_update_overlay("Saving captured observations", 1.0 if completed else 0.0, 0.0)
 	# A requested close/Escape finishes any pending scene handoff before retiring it.
+	_streamer_shutdown_observation["before_transition_drain"] = _streamer_observation()
 	_transition_pending_at_shutdown = is_instance_valid(_stage) and bool(_stage.get("_transition_busy"))
 	var drain_started: int = Time.get_ticks_usec()
 	while is_instance_valid(_stage) and bool(_stage.get("_transition_busy")) and _elapsed(drain_started) < 10.0:
@@ -406,6 +410,7 @@ func _finish(completed: bool) -> void:
 	if is_instance_valid(_stage) and bool(_stage.get("_transition_busy")):
 		_transition_drained = false
 		_errors.append("Pending transition did not drain before shutdown.")
+	_streamer_shutdown_observation["after_transition_drain"] = _streamer_observation()
 	if not _headless_smoke and DisplayServer.get_name() != "headless" and _output_prepared:
 		await RenderingServer.frame_post_draw
 		_capture_image_size = await _save_view("final_view.png")
@@ -417,6 +422,17 @@ func _finish(completed: bool) -> void:
 	await process_frame
 	await process_frame
 	quit(0 if _errors.is_empty() else 1)
+
+func _streamer_observation() -> Dictionary:
+	# Sparse, copied observations only: no per-frame polling or retained resource references.
+	if not is_instance_valid(_stage):
+		return {"available": false, "reason": "stage_unavailable"}
+	var streamer: Node = _stage.get("streamer")
+	if not is_instance_valid(streamer) or not streamer.has_method("get_status"):
+		return {"available": false, "reason": "streamer_status_unavailable"}
+	return {"available": true, "observed_us": Time.get_ticks_usec(),
+		"status": streamer.get_status().duplicate(true),
+		"scope": "Controller references and request counts before stage retirement; not driver residency."}
 
 func _export_observations(completed: bool) -> Dictionary:
 	var summary: Dictionary = _telemetry.get_summary() if is_instance_valid(_telemetry) else {}
@@ -431,6 +447,7 @@ func _export_observations(completed: bool) -> Dictionary:
 		"requested_dwell_s": _seconds, "single_initial_warmup_s": _warmup_s,
 		"warmup_observation": _warmup_observation.duplicate(true),
 		"boundary_observations": _boundary_observations.duplicate(true),
+		"streamer_shutdown_observation": _streamer_shutdown_observation.duplicate(true),
 		"archive_phase_totals": _phase_archive_coverage(),
 		"capture_wall_duration_s": float(maxi(0, _capture_ended_us - _capture_started_us)) / 1000000.0 if _capture_started_us > 0 else 0.0,
 		"headless_orchestration": _headless_smoke, "cancelled": _cancelled,

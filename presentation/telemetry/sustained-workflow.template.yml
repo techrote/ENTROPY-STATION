@@ -78,11 +78,21 @@ jobs:
                          r["spatial_fx"]["light_capacity"] <= r["spatial_fx"]["light_budget"] and
                          r["compositor"]["full_resolution_layer_viewports"] == 0
                          for r in index["scenario_receipts"])
+              streamer_samples = [index["streamer_shutdown_observation"]["after_transition_drain"]]
+              for r in index["scenario_receipts"]:
+                  streamer_samples.extend((r["streamer_before"], r["streamer_after"]))
+              assert all(s["available"] and s["status"]["idle"] and
+                         s["status"]["inflight_texture_requests"] == 0 and
+                         s["status"]["prepared_textures"] == 0 and
+                         s["status"]["prepared_rgba8_estimate_bytes"] == 0 and
+                         s["status"]["high_water_requests"] <= s["status"]["max_concurrent_requests"] <= 8
+                         for s in streamer_samples)
               tests.append({"name":"complete-rendered-lifecycle-coverage","passed":True,
                   "phase_totals":index["archive_phase_totals"],
                   "resource_observations":[{"environment_id":r["scenario"]["environment_id"],
                       "render_before":r["render_counters_before"],"render_after":r["render_counters_after"],
-                      "compositor":r["compositor"],"spatial_fx":r["spatial_fx"],"actor":r["actor"]}
+                      "compositor":r["compositor"],"spatial_fx":r["spatial_fx"],"actor":r["actor"],
+                      "streamer_before":r["streamer_before"],"streamer_after":r["streamer_after"]}
                       for r in index["scenario_receipts"]],
                   "memory_interpretation":"Engine counters and logical estimates only; driver caching/residency is not inferred."})
           except (OSError, ValueError, KeyError, TypeError, AssertionError) as exc:

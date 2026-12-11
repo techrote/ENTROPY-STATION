@@ -116,6 +116,24 @@ def validate_report(case: dict, expect_cancelled: bool, expect_sweep: bool = Tru
     check(all(item["observed_rendered_frames"] == 0 for item in index["boundary_observations"]), "headless boundaries never claim rendered frames")
     check(sum(item["frames"] for item in index["archive_phase_totals"].values()) == len(archive_samples), "phase totals cover every archived raw frame")
 
+    streamer_samples = [index["streamer_shutdown_observation"]["after_transition_drain"]]
+    for scene in index["scenario_receipts"]:
+        streamer_samples.extend((scene["streamer_before"], scene["streamer_after"]))
+        check(scene["streamer_before"]["observed_us"] <= scene["streamer_after"]["observed_us"],
+              "streamer observations retain before/after order")
+    for observed in streamer_samples:
+        check(observed["available"] is True, "real exhibition streamer status is available")
+        status = observed["status"]
+        check(status["idle"] and not status["queued_latest"] and status["active_ticket"] == -1,
+              "settled streamer has no active or queued environment")
+        check(status["inflight_texture_requests"] == 0 and status["prepared_textures"] == 0 and
+              status["prepared_rgba8_estimate_bytes"] == 0,
+              "settled streamer releases prepared texture references and pending requests")
+        check(0 <= status["high_water_requests"] <= status["max_concurrent_requests"] <= 8,
+              "streamer observed high-water requests stay within the explicit concurrency bound")
+    check(index["streamer_shutdown_observation"]["before_transition_drain"]["available"] is True,
+          "shutdown records status before draining the transition")
+
     qualities = {context.get("quality") for context in archive_contexts}
     if not expect_cancelled:
         expected_qualities = {"full", "balanced", "performance"} if expect_sweep else {"balanced"}
