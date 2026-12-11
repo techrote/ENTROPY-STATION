@@ -20,7 +20,7 @@ static func build_interior(host: Node2D) -> Dictionary:
     _wall_2d(host, "Step2", Vector2(5.9, 0.22), Vector2(0.65, 0.44), 0.0)
     _wall_2d(host, "Ramp", Vector2(8.0, 0.34), Vector2(2.7, 0.25), 0.24)
     _wall_2d(host, "RaisedWalkway", Vector2(10.4, 0.65), Vector2(2.2, 0.3), 0.0)
-    var climb := _wall_2d(host, "ServiceLadder", Vector2(12.0, 2.0), Vector2(0.25, 3.6), 0.0)
+    var climb := _wall_2d(host, "ServiceLadder", Vector2(12.0, 4.4), Vector2(0.25, 3.6), 0.0)
     climb.add_to_group("es_climbable")
     climb.set_meta("es_climb", true)
     _wall_2d(host, "UpperWalkway", Vector2(14.6, 3.9), Vector2(5.3, 0.3), 0.0)
