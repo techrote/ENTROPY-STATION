@@ -175,7 +175,13 @@ func _restore_occupancy(saved: Dictionary) -> void:
 
 
 func has_supported_physical_host() -> bool:
-    return is_inside_tree() and global_position.distance_to(position) <= 0.000001 and global_basis.is_equal_approx(basis)
+    if not is_inside_tree():
+        return false
+    var host: Node = get_parent()
+    if not host is Node3D:
+        return true
+    var frame: Transform3D = host.global_transform
+    return frame.origin.length() <= 0.000001 and frame.basis.x.distance_to(Vector3.RIGHT) <= 0.000001 and frame.basis.y.distance_to(Vector3.UP) <= 0.000001 and frame.basis.z.distance_to(Vector3.BACK) <= 0.000001
 
 func board(actor_id: String, expected_generation: int, actor_state: Dictionary = {}) -> Dictionary:
     if expected_generation != generation or not authoritative:
