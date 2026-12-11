@@ -1,8 +1,4 @@
-"""Run source-bound physical suites on the actual installed backends.
-
-A missing suite marker, parser error, timeout or skipped suite cannot become a
-pass.  Hosted/software rendering proves functional behavior only.
-"""
+"""Source-bound actual-backend qualification with separate adverse capability evidence."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -10,84 +6,101 @@ import json
 from pathlib import Path
 import platform
 import shutil
-import sys
 import tempfile
-from run_lab import stage_project, run_logged, ROOT
+from run_lab import stage_project,run_logged,record_import_metadata,ROOT
+from stage_integrity import verify_stage
 
-REQUIRED = {"engine", "domains", "actors", "spacecraft", "expedition"}
+REQUIRED = {"engine","domains","actors","actors_lab","spacecraft","spacecraft_crew","spacecraft_state","spacecraft_assembly","expedition","expedition_variants"}
+SUITE_FILES = {name:name+"_test.gd" for name in REQUIRED}
+SUITE_FILES["actors_lab"]="actors_lab_smoke.gd"
+
+def inspect_marker(log: str, suite: str) -> dict:
+    markers=[line.split("ES_PHYSICAL_RESULT ",1)[1] for line in log.splitlines() if "ES_PHYSICAL_RESULT " in line]
+    if len(markers)!=1: raise ValueError("Expected exactly one suite marker")
+    result=json.loads(markers[0])
+    if result.get("suite")!=suite: raise ValueError("Suite identity mismatch")
+    if type(result.get("checks")) is not int or result["checks"]<=0: raise ValueError("No executed checks")
+    if type(result.get("failures")) is not int: raise ValueError("Invalid failure count")
+    if result.get("backend_2d")!="RapierPhysicsServer2D" or result.get("backend_3d")!="RapierPhysicsServer3D":
+        raise ValueError("Actual Rapier pair was not identified")
+    return result
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--engine", default="4.7.2-stable",
-                        choices=["4.7.2-stable", "4.8-stable"])
-    parser.add_argument("--output", type=Path, default=ROOT / "artifacts" / "physical")
-    parser.add_argument("--cache", type=Path)
-    parser.add_argument("--stage", type=Path)
-    parser.add_argument("--suite", action="append")
-    args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=True)
-    report = {"schema_version": 1, "status": "RUNNING",
-              "engine": args.engine, "platform": platform.platform(),
-              "evidence_class": "headless_functional",
-              "hardware_performance_accepted": False, "suites": [], "failures": [],
-              "requested_suites": args.suite or sorted(REQUIRED),
-              "complete_program": set(args.suite or REQUIRED) == REQUIRED}
-    stage = args.stage or Path(tempfile.mkdtemp(prefix="entropy-qualification-"))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--engine",default="4.7.2-stable",choices=["4.7.2-stable","4.8-stable"])
+    parser.add_argument("--output",type=Path,default=ROOT/"artifacts/physical")
+    parser.add_argument("--stage",type=Path)
+    parser.add_argument("--cache",type=Path)
+    parser.add_argument("--suite",action="append")
+    parser.add_argument("--fixed-fps",type=int,default=0,help="Explicit accelerated fixed-frame experiment; zero retains normal timing")
+    args=parser.parse_args()
+    args.output.mkdir(parents=True,exist_ok=True)
+    wanted=set(args.suite or REQUIRED)
+    report={"schema_version":1,"status":"RUNNING","platform":platform.platform(),"engine":args.engine,
+            "evidence_class":"headless_functional","hardware_performance_accepted":False,
+            "requested_suites":sorted(wanted),"complete_program":wanted==REQUIRED,
+            "fixed_fps_experiment":args.fixed_fps,"suites":[],"failures":[],
+            "collision_suitability":"NOT_RUN","disposition":"EXPERIMENTAL_DRAFT_HOLD"}
+    stage=args.stage or Path(tempfile.mkdtemp(prefix="entropy-qualification-"))
     try:
-        prepared = stage_project(stage, args.engine, args.cache)
-        report["source"] = prepared["receipt"]["source"]
-        report["dependencies"] = prepared["receipt"]["dependencies"]
-        base = [prepared["engine"], "--headless", "--path", str(stage)]
-        imported = run_logged(base + ["--editor", "--import"], args.output / "import.log")
-        report["import"] = imported
+        prepared=stage_project(stage,args.engine,args.cache)
+        report["source"]=prepared["receipt"]["source"]
+        report["dependencies"]=prepared["receipt"]["dependencies"]
+        base=[prepared["engine"],"--headless","--path",str(stage)]
+        imported=run_logged(base+["--editor","--import"],args.output/"import.log")
+        report["import"]=imported
         if imported["returncode"] or imported["script_errors"]:
             report["failures"].append("import")
         else:
-            files = sorted((stage / "tests" / "physical").glob("*_test.gd"))
-            wanted = set(args.suite) if args.suite else REQUIRED
-            seen = set()
-            for path in files:
-                suite = path.name.removesuffix("_test.gd")
-                if suite not in wanted:
+            report["import_metadata"]=record_import_metadata(stage)
+            report["stage_integrity"]=verify_stage(stage)
+            timing=["--fixed-fps",str(args.fixed_fps)] if args.fixed_fps else []
+            for suite in sorted(wanted):
+                path=stage/"tests/physical"/SUITE_FILES.get(suite,suite+"_test.gd")
+                if not path.is_file():
+                    report["failures"].append("missing_suite:"+suite)
                     continue
-                row = run_logged(base + ["--script", "res://" + path.relative_to(stage).as_posix()],
-                                 args.output / (suite + ".log"), timeout=300)
-                row["suite"] = suite
-                text = (args.output / row["log"]).read_text(encoding="utf-8")
-                markers = [line.split("ES_PHYSICAL_RESULT ", 1)[1] for line in text.splitlines()
-                           if "ES_PHYSICAL_RESULT " in line]
+                row=run_logged(base+timing+["--script","res://"+path.relative_to(stage).as_posix()],args.output/(suite+".log"),timeout=300)
+                row["suite"]=suite
+                log=(args.output/row["log"]).read_text(encoding="utf-8",errors="replace")
                 try:
-                    if len(markers) != 1:
-                        raise ValueError("Expected exactly one final suite marker")
-                    row["result"] = json.loads(markers[0])
-                    if row["result"].get("suite") != suite:
-                        raise ValueError("Suite marker identity mismatch")
-                    if not isinstance(row["result"].get("checks"), int) or row["result"]["checks"] <= 0:
-                        raise ValueError("No executed checks")
-                    if row["result"].get("failures") != 0:
-                        raise ValueError("Suite contains failed checks")
-                except (ValueError, TypeError) as exc:
-                    row["marker_error"] = str(exc)
-                row["pass"] = not (row["returncode"] or row["script_errors"] or row.get("marker_error"))
-                seen.add(suite)
+                    row["result"]=inspect_marker(log,suite)
+                    if row["result"]["failures"]!=0: raise ValueError("Suite contains failed checks")
+                except (ValueError,TypeError) as exc:
+                    row["marker_error"]=str(exc)
+                row["pass"]=not (row["returncode"] or row["script_errors"] or row.get("marker_error"))
                 if not row["pass"]:
                     report["failures"].append(suite)
+                    print("FAILED SUITE LOG: "+suite+"\n"+log,flush=True)
                 report["suites"].append(row)
-            for missing in sorted(wanted - seen):
-                report["failures"].append("missing_suite:" + missing)
-        stage_receipt = stage / "physical-stage.json"
-        if stage_receipt.exists():
-            shutil.copy2(stage_receipt, args.output / stage_receipt.name)
+            adverse=stage/"tests/physical/engine_collision_adverse.gd"
+            if wanted==REQUIRED and adverse.is_file():
+                row=run_logged(base+["--script","res://tests/physical/engine_collision_adverse.gd"],args.output/"collision-adverse.log",timeout=300)
+                log=(args.output/"collision-adverse.log").read_text(encoding="utf-8",errors="replace")
+                try:
+                    row["result"]=inspect_marker(log,"engine_collision_adverse")
+                    report["collision_suitability"]="FAIL" if row["result"]["failures"] else "BOUNDED_CASES_PASS"
+                except (ValueError,TypeError) as exc:
+                    row["marker_error"]=str(exc)
+                    report["collision_suitability"]="INCOMPLETE"
+                row["original_nonzero_exit_retained"]=row["returncode"]!=0
+                report["collision_probe"]=row
+            for path in (stage/"artifacts/physical").glob("engine-collision-adverse-*.json"):
+                shutil.copy2(path,args.output/path.name)
+        for name in ["physical-stage.json","physical-source-files.json","import-metadata-layout.json"]:
+            if (stage/name).is_file(): shutil.copy2(stage/name,args.output/name)
+        dependency=stage/"artifacts/physical/dependency-install.json"
+        if dependency.is_file(): shutil.copy2(dependency,args.output/dependency.name)
     except Exception as exc:
-        report["failures"].append(type(exc).__name__ + ": " + str(exc))
-    report["status"] = "FAIL" if report["failures"] else "PASS"
-    report["artifact_hashes"] = {
-        path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in sorted(args.output.glob("*")) if path.is_file() and path.name != "qualification.json"}
-    (args.output / "qualification.json").write_text(json.dumps(report, indent=2, default=str) + "\n",
-                                                   encoding="utf-8")
-    print(json.dumps(report, indent=2, default=str), flush=True)
+        report["failures"].append(type(exc).__name__+": "+str(exc))
+    report["status"]="CORE_FAIL" if report["failures"] else "CORE_PASS"
+    report["artifact_hashes"]={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.output.glob("*")) if p.is_file() and p.name!="qualification.json"}
+    (args.output/"qualification.json").write_text(json.dumps(report,indent=2,default=str)+"\n",encoding="utf-8")
+    print(json.dumps({"status":report["status"],"source":report.get("source"),"failures":report["failures"],
+        "collision_suitability":report["collision_suitability"],"disposition":report["disposition"],
+        "suites":[{"suite":x["suite"],"pass":x["pass"],"checks":x.get("result",{}).get("checks"),"failures":x.get("result",{}).get("failures"),"elapsed_s":x["elapsed_s"]} for x in report["suites"]],
+        "report":str(args.output/"qualification.json")},indent=2),flush=True)
     return 1 if report["failures"] else 0
 
-if __name__ == "__main__":
+if __name__=="__main__":
     raise SystemExit(main())
