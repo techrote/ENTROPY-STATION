@@ -1,0 +1,159 @@
+{
+	"assertions": [
+		{
+			"detail": "",
+			"name": "Actual atlas initializes in fresh process",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Reader consumes completed writer receipt",
+			"ok": true
+		},
+		{
+			"detail": {
+				"reader": 2,
+				"writer": 5.0
+			},
+			"name": "Writer and reader are distinct OS processes",
+			"ok": true
+		},
+		{
+			"detail": {
+				"ok": true,
+				"scope": "laboratory_fixture_only"
+			},
+			"name": "Fresh process loads actual saved curtain travel",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Fresh load retains intermediate curtain position",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Fresh load retains pending open target",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Intermediate restored curtain still blocks actual passage graph",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Intermediate restored curtain collision rejects passage occupant",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Restored interrupted curtain completes pending target",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Completed restored curtain admits actual capsule",
+			"ok": true
+		},
+		{
+			"detail": {
+				"ok": true,
+				"scope": "laboratory_fixture_only"
+			},
+			"name": "Fresh process restores capsule saved IN open passage",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Open restoration aligns graph and capsule collision",
+			"ok": true
+		},
+		{
+			"detail": {
+				"active": true,
+				"adapter": "builtin_godot_collision_fixture",
+				"authority": "laboratory_fixture",
+				"contacts": 1,
+				"crouching": false,
+				"current_height_m": 1.65,
+				"environment_id": "es:low_bell_bunks",
+				"facing": 1.0,
+				"fixture_tick": 35,
+				"generation": 1,
+				"lane": "floor",
+				"on_floor": true,
+				"physics_claim": "laboratory proxy only; not Rapier",
+				"position_art_m": [
+					3.86166596412659,
+					-1.8683750629425,
+					-0.449999988079071
+				],
+				"schema_version": 1,
+				"standing_height_m": 1.65,
+				"tether_fixture": false,
+				"velocity_m_s": [
+					1.39999997615814,
+					0.0,
+					0.0
+				]
+			},
+			"name": "Fresh-process loaded native actor walks through passage",
+			"ok": true
+		},
+		{
+			"detail": {
+				"ok": true,
+				"scope": "laboratory_fixture_only"
+			},
+			"name": "Fresh process restores clinic and validates dormant occupied open passage",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Clinic partial position and glass state survive fresh load",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Clinic supply remains interrupted after fresh load",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Powerless restored divider remains at saved intermediate position",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Restored divider accepts restored supply",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Powered divider resumes saved target and completes travel",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Fresh reader revisits dormant Low-Bell location",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "Re-entry retains saved-open passage and admitted actor pose",
+			"ok": true
+		}
+	],
+	"checks": 21,
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"phase": "read",
+	"physical_game_integration": false,
+	"process_id": 2,
+	"render_evidence": false,
+	"schema_version": 1,
+	"scope": "Actual atlas session, interrupted actuators, collision actor and dormant open passage",
+	"status": "PASS",
+	"suite": "ES006-fresh-process-machinery-session"
+}

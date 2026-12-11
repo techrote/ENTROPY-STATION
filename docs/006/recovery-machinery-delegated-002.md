@@ -26,3 +26,9 @@ Fresh qualification is recorded below; historical receipt files remain separate.
 
 - Fresh Godot `4.7.2.stable.official.ed1daf0bf`: recovered persistence suite **199/199 PASS**. Command: `godot --headless --path . --script tests/machinery006_persistence.gd -- --output=res://out/es006-machinery-delegated-002/persistence-first.json`. Receipt: `docs/evidence/es006-machinery-delegated-002/persistence-recovered.json`.
 - Passage restoration qualification awaits the staged spatial/session integration.
+
+## Published recovery and fresh acceptance
+
+Recovered source is published at `ec3820a6438e91077065844c1521a3269a8a0a00` (tree `8d51a46d2118688e91d608bc214f41361141044b`), based on authenticated recovered source `50027a9f6d636013bcf31ba7a8ec9cea56bf45e0`. Fresh receipts and source identities are in `docs/evidence/es006-machinery-delegated-002/README.md`. Actual curtain passage29/29 and two-process interrupted-travel35/35 pass with the staged spatial/session fix. Full-resolution mirror/membrane and crane captures are preserved in that evidence directory.
+
+Acceptance review identified missing physical gate bindings for the clinic divider and membrane study; their state declared passability without a corresponding spatial obstacle. The parent approved registered bindings and new cross-process threshold qualification. Specialist3 owns the spatial source changes; machinery owns actual passage, interrupted-state and power/pressure regression qualification.

@@ -126,6 +126,11 @@ It advances every generation, clears request deduplication history and emits fre
 snapshots. Root session storage adds atomic file replacement and actor fixture state.
 This proves laboratory restoration, not a completed expedition/gameplay save.
 
+The laboratory authority retains a process-wide generation high-water mark. Successful configuration and restoration reserve a generation newer than every previous fixture lifetime, so repeatedly loading the same older save cannot resurrect a delayed command. A saved generation also participates in the maximum after a fresh process starts. Validation probes may advance this process-local counter but do not mutate live scene state. A complete save with inconsistent derived flags is recalculated: a closed actuator cannot admit traversal because its saved `passable` flag says true, and an open membrane with a declared differential above 3,000 Pa retains its visible open fault while refusing admission.
+
+Session restoration validates the staged saved actor against the staged saved machinery collision state before replacing the live scene. The retiring world's bodies are excluded from that candidate admission check; an invalid candidate preserves the active scene. The physical corridor binding remains the spatial sidecar's explicit responsibility—`passable` alone does not invent an obstacle.
+
+
 ## Images, coverage and calibration
 
 All source plates keep their original dimensions. Common-alpha colour transitions
