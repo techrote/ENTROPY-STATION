@@ -4,6 +4,7 @@ Recovered from the recorded implementation after executor loss. No downloads,
 mutations or engine execution occur here. Requalify this recovered commit.
 """
 from __future__ import annotations
+import configparser
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -165,8 +166,44 @@ def verify_stage(stage: Path | str) -> dict:
             native_count += 1
         transformations[original] = (exported, digest)
         export_paths.add(exported)
+    import_rows = []
+    if (root / "import-metadata-layout.json").exists():
+        import_rows = _json(_file(root, "import-metadata-layout.json"))
+        if not isinstance(import_rows, list):
+            raise StageIntegrityError("Invalid texture import metadata layout")
+    import_transformations = {}
+    import_evidence = []
+    for row in import_rows:
+        if not isinstance(row, dict):
+            raise StageIntegrityError("Invalid texture import metadata row")
+        relative = _relative(row.get("path"))
+        if relative not in expected_files or not relative.endswith(".import"):
+            raise StageIntegrityError("Texture import transformation is not an authenticated import file: " + relative)
+        if relative in import_transformations or relative in transformations:
+            raise StageIntegrityError("Duplicate texture import transformation: " + relative)
+        upstream = _digest(row.get("upstream_sha256"), relative + " import upstream")
+        generated = _digest(row.get("generated_sha256"), relative + " regenerated import")
+        generator = _digest(row.get("generator_engine_sha256"), relative + " import generator")
+        if upstream != expected_files[relative]:
+            raise StageIntegrityError("Texture import ledger does not match authenticated upstream bytes: " + relative)
+        if generator != engine_actual:
+            raise StageIntegrityError("Texture import ledger names a different generator engine: " + relative)
+        path = _file(root, relative)
+        _expect_file(root, relative, generated, "Texture import metadata")
+        parser = configparser.ConfigParser(interpolation=None, strict=True)
+        try:
+            parser.read_string(path.read_text(encoding="utf-8"), source=relative)
+        except (OSError, UnicodeError, configparser.Error) as exc:
+            raise StageIntegrityError("Invalid texture import metadata contents: " + relative) from exc
+        if parser.get("remap", "importer", fallback="").strip() != '"texture"':
+            raise StageIntegrityError("Only the texture importer may regenerate authenticated metadata: " + relative)
+        import_transformations[relative] = generated
+        import_evidence.append({"path": relative, "upstream_sha256": upstream,
+                                "generated_sha256": generated, "generator_engine_sha256": generator})
     for relative, expected in expected_files.items():
         exported, digest = transformations.get(relative, (relative, expected))
+        if relative in import_transformations:
+            digest = import_transformations[relative]
         _expect_file(root, exported, digest, "Dependency")
     known_paths = set(manifest) | set(expected_files) | export_paths
     executable_count = 0
@@ -188,5 +225,7 @@ def verify_stage(stage: Path | str) -> dict:
         "engine_binary": {"path": str(engine), "sha256": engine_actual},
         "dependency_files_verified": len(expected_files), "native_libraries_renamed": native_count,
         "extension_descriptors_transformed": descriptor_count,
+        "texture_import_metadata_transformed": len(import_transformations),
+        "texture_import_metadata": import_evidence,
         "executable_source_files_inventoried": executable_count,
     }

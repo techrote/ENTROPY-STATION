@@ -195,5 +195,87 @@ class StageIntegrityFixtures(unittest.TestCase):
         with self.assertRaisesRegex(StageIntegrityError, "Unrecorded executable source"):
             verify_stage(self.stage)
 
+    def texture_import_regeneration(self, importer: str = "texture") -> dict:
+        relative = "addons/godot-rapier3d/logo_square_3d.png.import"
+        upstream = b'[remap]\nimporter="texture"\npath="res://.godot/imported/upstream.ctex"\n'
+        generated = ('[remap]\nimporter="' + importer +
+                     '"\npath="res://.godot/imported/engine-regenerated.ctex"\n').encode()
+        self.write(relative, generated)
+        self.receipt["dependencies"]["installed_files"].append(
+            {"path": relative, "sha256": digest(upstream), "bytes": len(upstream)})
+        self.write_receipt()
+        row = {"path": relative, "upstream_sha256": digest(upstream),
+               "generated_sha256": digest(generated),
+               "generator_engine_sha256": self.receipt["dependencies"]["engine_binary_sha256"],
+               "transformation": "Godot texture import metadata regeneration"}
+        self.write_json("import-metadata-layout.json", [row])
+        return row
+
+    def test_authenticated_texture_regeneration_and_export_layouts_coexist(self) -> None:
+        self.project_export()
+        self.namespace_export()
+        row = self.texture_import_regeneration()
+        result = verify_stage(self.stage)
+        self.assertTrue(result["accepted"])
+        self.assertEqual(result["texture_import_metadata_transformed"], 1)
+        self.assertEqual(result["texture_import_metadata"][0]["path"], row["path"])
+        self.assertEqual(result["texture_import_metadata"][0]["generator_engine_sha256"],
+                         self.receipt["dependencies"]["engine_binary_sha256"])
+        self.assertEqual(result["dependency_files_verified"], 5)
+        self.assertEqual(result["native_libraries_renamed"], 2)
+
+    def test_regenerated_import_without_ledger_is_rejected(self) -> None:
+        self.texture_import_regeneration()
+        (self.stage / "import-metadata-layout.json").unlink()
+        with self.assertRaisesRegex(StageIntegrityError, "Dependency hash mismatch"):
+            verify_stage(self.stage)
+
+    def test_texture_ledger_must_bind_authenticated_upstream(self) -> None:
+        row = self.texture_import_regeneration()
+        row["upstream_sha256"] = "0" * 64
+        self.write_json("import-metadata-layout.json", [row])
+        with self.assertRaisesRegex(StageIntegrityError, "authenticated upstream bytes"):
+            verify_stage(self.stage)
+
+    def test_texture_ledger_must_bind_actual_generator_engine(self) -> None:
+        row = self.texture_import_regeneration()
+        row["generator_engine_sha256"] = "0" * 64
+        self.write_json("import-metadata-layout.json", [row])
+        with self.assertRaisesRegex(StageIntegrityError, "different generator engine"):
+            verify_stage(self.stage)
+
+    def test_post_ledger_texture_edit_is_rejected(self) -> None:
+        row = self.texture_import_regeneration()
+        self.write(row["path"], b'[remap]\nimporter="texture"\npath="changed again"\n')
+        with self.assertRaisesRegex(StageIntegrityError, "Texture import metadata hash mismatch"):
+            verify_stage(self.stage)
+
+    def test_texture_exception_does_not_admit_script_importer(self) -> None:
+        self.texture_import_regeneration(importer="script")
+        with self.assertRaisesRegex(StageIntegrityError, "Only the texture importer"):
+            verify_stage(self.stage)
+
+    def test_import_ledger_cannot_waive_a_native_dependency(self) -> None:
+        row = self.texture_import_regeneration()
+        row["path"] = self.receipt["dependencies"]["installed_files"][0]["path"]
+        self.write_json("import-metadata-layout.json", [row])
+        with self.assertRaisesRegex(StageIntegrityError, "not an authenticated import file"):
+            verify_stage(self.stage)
+
+    def test_duplicate_texture_transformations_are_rejected(self) -> None:
+        row = self.texture_import_regeneration()
+        self.write_json("import-metadata-layout.json", [row, row])
+        with self.assertRaisesRegex(StageIntegrityError, "Duplicate texture import"):
+            verify_stage(self.stage)
+
+    def test_importer_text_in_wrong_section_does_not_authorize_change(self) -> None:
+        row = self.texture_import_regeneration()
+        generated = b'[remap]\nimporter="script"\n[params]\nimporter="texture"\n'
+        self.write(row["path"], generated)
+        row["generated_sha256"] = digest(generated)
+        self.write_json("import-metadata-layout.json", [row])
+        with self.assertRaisesRegex(StageIntegrityError, "Only the texture importer"):
+            verify_stage(self.stage)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
