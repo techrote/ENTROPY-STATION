@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "D021_NATIVE120_UNCHANGED_WITH_DONOR",
+  "source_donor_commit": "d52c057d542b1ec92da293e3707c9649973f94bb",
+  "scope": "Uninstrumented independently selectable correction on D021 native source; no actual application rebuild",
+  "checks": 120,
+  "positive_checks_passed": 114,
+  "gyro_disabled_passed_checks": 4,
+  "gyro_disabled_expected_failed_checks": 2,
+  "raw_bytes_identical_to_D021_original": true,
+  "raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa",
+  "existing_identical_raw_gzip": "../native-internal-state-probe/base-trajectories.jsonl.gz",
+  "executable_sha256": "87a28f1bfce380a91a6a95fc08f24a7c95b422773ec2eabae89d5ba41aa2ea9b",
+  "source": {
+    "correction": "internal-ccd-spin-transport-v1",
+    "applied": true,
+    "source": "src/dynamics/ccd/ccd_solver.rs",
+    "input": "D021 capsule-BVH CCD solver",
+    "original_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+    "modified_sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171",
+    "patch_sha256": "c294f92ad785fb2ce053978a77e99427fffc843b98e22ac16a80958e398396b3",
+    "tool_sha256": "8a137e66606f012c8370a2236cc93171036c8b48bf0f48e784f6a85aa804bf9f",
+    "scope": "Internal dynamic changed-orientation CCD clamp only; validated per-body retained spin, no pair or orbital residual repair",
+    "authored_state_semantics_changed": false,
+    "linear_velocity_changed": false,
+    "collision_fraction_or_queries_changed": false,
+    "selected_backend_changed": false
+  },
+  "conclusion": "All original20 records including2640 snapshots are byte-identical to D021. The donor fixes a concrete continuation-induced clamp discontinuity but does not resolve D021 application cutter failures.",
+  "global_physical_selection": false
+}
