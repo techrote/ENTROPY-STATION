@@ -89,3 +89,39 @@ Successful path relocation alone is not a completed candidate audit. The helper
 rejects incomplete native builds and an oracle receipt bound to another native
 candidate. The initial mechanism review covers actual Linux path relocation and
 a synthetic Windows path-syntax control; it makes no Windows runtime claim.
+
+## D047 workflow and D048 operational ordering review
+
+The frozen D047 source is `acad51dde37f5440f823df06dad2811389b353e2`, with
+workflow-only successor `66acdfbf22240e1f3ab88556cea5fd73db5d6397` and Actions
+run [48858806038](https://github.com/techrote/ENTROPY-STATION/actions/runs/48858806038).
+Its prepared 1,039 native file identities exactly match the independently
+reviewed capsule-scoped native artifact. The CCD helper is the unchanged
+qualified donor. The workflow keeps actual1910, full3737, original120 and the
+advanced populations distinct, preserves adverse exit status, and continues
+relevant diagnostics and artifact publication after a failed physical gate.
+
+Focused review found one ordering-only defect in the separate operational990
+driver: its post-build comparison used canonical source rows against an
+authenticated inventory in the runner's original listing order. On the
+completed D021 Windows artifact, 14 Parry row positions differ while every
+path, byte count and SHA256 agrees. The same comparison succeeds directly on
+Linux and both Rapier inventories. This is a reproduction of the metadata
+defect using completed archived inputs, not a new D047 numerical result.
+
+Decision D048 permits an exact two-line correction to the frozen operational
+driver: import `canonical_rows` and compare against
+`canonical_rows(binding["inventory"][name])`. Both completed OS packages and
+their four native libraries are authenticated before and after the review.
+The corrected comparison still rejects changed hashes and duplicate paths;
+the original inventory bytes and digest remain unchanged.
+
+The patch, original and corrected driver bytes, initial failing comparison and
+corrected receipts are preserved under
+`evidence/momentum-completion-002/scoped-wrapper-workflow-review/`.
+`tools/physical/review_operational_inventory_order_005.py` reproduces that review
+and refuses a driver other than the exact frozen input. A necessary Windows
+advanced replay must reuse the completed authenticated native package and
+source archive. It does not require another wrapper build, change physical
+inputs or turn an earlier failed gate into a pass. The original120 builder
+already uses canonical comparison and is unaffected by this callsite defect.

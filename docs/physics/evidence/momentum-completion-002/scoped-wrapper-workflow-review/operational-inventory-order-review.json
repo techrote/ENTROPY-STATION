@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "METADATA_ORDERING_CORRECTION_VALIDATED_NO_NEW_PHYSICS_RUN",
+  "physical_source": "acad51dde37f5440f823df06dad2811389b353e2",
+  "frozen_workflow": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+  "tool_sha256": "e94984bda16ee1599795a5319117c80bc2c8d8a9362fd3df413909a3391c153d",
+  "before_driver_git_blob": "b4bccce7c97d6e69f951619aebe3d3c06237b328",
+  "before_driver_sha256": "a53effaee277e9a9f647d22b6bf0c84791f1616ed086b4fd2435557148048670",
+  "after_driver_git_blob": "39837375e1aeeb4281f25ee86054625f8ceca740",
+  "after_driver_sha256": "57f7173a93d3ee522ea76e6f9f16aa39669ef3cccee15a96d52978ae458411ae",
+  "patch_sha256": "af4abf33bba8cf77357d01ba301aa0fb5a44d655c7ab30942d5f4d1b09f42cd8",
+  "original_inventory_bytes_unchanged": true,
+  "actual_library_source_oracle_changed": false,
+  "new_physical_qualification": false,
+  "artifacts": [
+    {
+      "label": "linux",
+      "candidate_id": "es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+      "manifest_sha256": "b96ae1fdfc6e310cb1f1b8c0901076a66641e725bb12bf62e66cad2e71301924",
+      "build_receipt_sha256": "0be990d15e12a3af162967039f1e9e7a762800f9e2dd66673d7c5cb2dfe8a3fc",
+      "source_inventory_sha256": "6a3f65825c0bae998199b9da003207b7751c56a1010c6ab172bfdce82c706296",
+      "four_library_sha256": [
+        "62322ca029449a42e0535d85d4832fc30196ecdc58d1618675c7fa1f08c02782",
+        "85c01be241b66902effbb19cba8ad771729a291a729f7a51362421f2816081fe",
+        "c193dd98e32d4a0719d3596e9c93d9db0a0ad5885d07a8a814cb87dc69edb0f3",
+        "e292f2f17f322417d1f3d98f2b4d3a9d2adc6545abac971ff6de35176d2b9235"
+      ],
+      "crates": [
+        {
+          "crate": "parry3d",
+          "files": 431,
+          "direct_comparison_equal": true,
+          "canonical_comparison_equal": true,
+          "order_mismatch_positions": 0,
+          "first_order_mismatch": null,
+          "changed_hash_rejected": true,
+          "duplicate_path_rejected": true
+        },
+        {
+          "crate": "rapier2d",
+          "files": 285,
+          "direct_comparison_equal": true,
+          "canonical_comparison_equal": true,
+          "order_mismatch_positions": 0,
+          "first_order_mismatch": null,
+          "changed_hash_rejected": true,
+          "duplicate_path_rejected": true
+        },
+        {
+          "crate": "rapier3d",
+          "files": 323,
+          "direct_comparison_equal": true,
+          "canonical_comparison_equal": true,
+          "order_mismatch_positions": 0,
+          "first_order_mismatch": null,
+          "changed_hash_rejected": true,
+          "duplicate_path_rejected": true
+        }
+      ]
+    },
+    {
+      "label": "windows",
+      "candidate_id": "es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+      "manifest_sha256": "37f1971da8d8f273c1825b4269c36b0f4a6586b2c0512ca7214b6bf1820f4a29",
+      "build_receipt_sha256": "eded9b928d96b19e8f1f7efd105c5d6fd2073e0b3306804fa3c6cd97a9f75ff9",
+      "source_inventory_sha256": "038477c05ed4aa19aad59855c2134839cff2256d62935f8f70b41a9fc48e2de5",
+      "four_library_sha256": [
+        "882bbac1f3e67a4934e651c1b4d3dbba67df5d6c248e250d79cf7655d8ca167b",
+        "5fac668f0e3798fb149eb4b58993e1bbe567ccd0d5fea729b6c9ceebdf5ef68b",
+        "a366b4c46c839aa608baf2f02101c948f7af99341aa4ffd33a193b6596c3d040",
+        "0faecc7ae44a8c4b5bfc391cc6cd86c9fd274cc6e4319bb0f3fd5ec9a4db47aa"
+      ],
+      "crates": [
+        {
+          "crate": "parry3d",
+          "files": 431,
+          "direct_comparison_equal": false,
+          "canonical_comparison_equal": true,
+          "order_mismatch_positions": 14,
+          "first_order_mismatch": {
+            "index": 0,
+            "actual": "Cargo.lock",
+            "inventory": "benches/all.rs"
+          },
+          "changed_hash_rejected": true,
+          "duplicate_path_rejected": true
+        },
+        {
+          "crate": "rapier2d",
+          "files": 285,
+          "direct_comparison_equal": true,
+          "canonical_comparison_equal": true,
+          "order_mismatch_positions": 0,
+          "first_order_mismatch": null,
+          "changed_hash_rejected": true,
+          "duplicate_path_rejected": true
+        },
+        {
+          "crate": "rapier3d",
+          "files": 323,
+          "direct_comparison_equal": true,
+          "canonical_comparison_equal": true,
+          "order_mismatch_positions": 0,
+          "first_order_mismatch": null,
+          "changed_hash_rejected": true,
+          "duplicate_path_rejected": true
+        }
+      ]
+    }
+  ]
+}
