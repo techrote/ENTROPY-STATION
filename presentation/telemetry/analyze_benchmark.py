@@ -249,7 +249,8 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
     index = parse_json(index_bytes, index_path.name)
     require(type(index.get("schema_version")) is int and index["schema_version"] == SCHEMA_VERSION,
             "Unsupported benchmark index schema")
-    require(index.get("status") in KNOWN_STATUS, "Unknown observation status")
+    require(isinstance(index.get("status"), str) and index["status"] in KNOWN_STATUS,
+            "Unknown observation status")
     require(index.get("automatic_target_acceptance") is False, "Input must not claim automatic acceptance")
     require(index.get("raw_history_complete_on_disk") is True, "Index declares incomplete raw history")
     require(integer(index.get("archive_missing_frames"), "archive_missing_frames") == 0,
@@ -291,7 +292,7 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
             require(planned_sources[environment] == identity, "Planned environment changed source identity")
         planned_sources[environment] = identity
     groups: dict[tuple[str, str, str], Population] = {}
-    contexts: dict[int, dict] = {}
+    contexts: dict[int, str] = {}
     scenario_counts: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     next_serial, last_timestamp, first_timestamp = 0, None, None
     first_sample = None
@@ -347,16 +348,24 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
             label(context.get("quality"), "quality", 64)
             label(context.get("benchmark_phase"), "benchmark_phase", 64)
             integer(context.get("scenario_index"), "scenario_index", 0, len(scenarios) - 1)
+            if context["benchmark_phase"] == "sustained_motion":
+                plan = scenarios[context["scenario_index"]]
+                require(context["environment_id"] == plan["environment_id"] and
+                        context["quality"] == plan["quality"],
+                        "Sustained frame scenario identity disagrees with the plan")
             require(context["environment_id"] in planned_sources, "Frame refers to an unplanned environment")
             expected_manifest = planned_sources[context["environment_id"]]
             require((context.get("manifest_path"), context.get("manifest_sha256")) == expected_manifest,
                     "Frame manifest identity disagrees with the plan")
             same_source(context.get("source_identity"), source, identities)
+            context_bytes = json.dumps(context, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+            require(len(context_bytes) <= 262144, "One context exceeds its metadata bound")
+            fingerprint = hashlib.sha256(context_bytes).hexdigest()
             if segment_id in contexts:
-                require(contexts[segment_id] == context, "A retained context ID was relabelled")
+                require(contexts[segment_id] == fingerprint, "A retained context ID was relabelled")
             else:
                 require(len(contexts) < limits.max_contexts, "Context history exceeds analysis bounds")
-                contexts[segment_id] = context
+                contexts[segment_id] = fingerprint
             local_contexts[segment_id] = segment
         membership: dict[int, int] = defaultdict(int)
         for sample in samples:
@@ -401,6 +410,8 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
     if index["status"] == "COMPLETED_OBSERVATION":
         require(next_serial > 0 and index.get("cancelled") is False,
                 "Completed observation has no frames or is cancelled")
+        require(index.get("errors") == [] and index.get("transition_drained") is True,
+                "Completed observation retains errors or an undrained handoff")
     receipts = index.get("scenario_receipts", [])
     require(isinstance(receipts, list), "Scenario receipts must be an array")
     if index["status"] == "COMPLETED_OBSERVATION":
@@ -410,6 +421,11 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
                     "Completed scenario has no sustained-motion samples")
             require(isinstance(receipts[number], dict) and receipts[number].get("scenario") == scenario,
                     "Scenario receipt does not match the plan")
+            planned, observed = scenario.get("dwell_s"), receipts[number].get("actual_dwell_s")
+            require(type(planned) in (int, float) and math.isfinite(planned) and planned > 0 and
+                    type(observed) in (int, float) and math.isfinite(observed) and observed + 1e-9 >= planned,
+                    "Completed scenario did not provide its requested dwell")
+            require(receipts[number].get("cancelled") is False, "Completed scenario receipt is cancelled")
     coverage = [{"scenario_index": number, "scenario": scenario,
                  "recorded_frames": sum(scenario_counts[number].values()),
                  "frames_by_phase": dict(sorted(scenario_counts[number].items())),
@@ -438,6 +454,7 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
     return {
         "schema_version": SCHEMA_VERSION, "analysis_status": analysis_status,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "analyzer_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "input_index": str(index_path), "input_index_sha256": hashlib.sha256(index_bytes).hexdigest(),
         "integrity": {"status": "VERIFIED", "raw_history_complete": True,
                       "verified_frames": next_serial, "serial_range": [0, next_serial],
@@ -459,6 +476,7 @@ def analyze(index_path: Path, limits: Limits = Limits(), qualification_path: Pat
         "hardware_performance_acceptance": "NOT_CLAIMED",
         "notes": [
             "Every distribution is recomputed from verified raw samples across all indexed chunks.",
+            "Hash checks bind raw bytes to the supplied index; they are not a signature authenticating the acquisition.",
             "Chunk quantiles and the cumulative retained-tail summary are never averaged or used as raw data.",
             "Exact percentiles use nearest rank: sorted[ceil(p * n) - 1].",
             "Wall intervals include scheduling and pacing; they are not GPU time.",
