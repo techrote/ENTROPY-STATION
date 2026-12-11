@@ -1,0 +1,81 @@
+{
+  "probe": "exact-foundry-data-file-output",
+  "blender_version": "4.3.2",
+  "recipe_sha256": "8074581aa8a733e4c3a71bfd3b52d7df0dad209ce8db611e50aa59d46c52c612",
+  "checks": [
+    {
+      "file": "colour_recipe_0001.png",
+      "pixels_rgb": [
+        [
+          172,
+          172,
+          189
+        ],
+        [
+          178,
+          188,
+          0
+        ]
+      ],
+      "maximum_error_code_values": 67.0,
+      "pass": false,
+      "sha256": "4a4ffec74ca26b7a8b4f99f6af37f7698907428d6bf4b6e75b5f570b613ed3d9"
+    },
+    {
+      "file": "colour_explicit_neutral_0001.png",
+      "pixels_rgb": [
+        [
+          128,
+          128,
+          255
+        ],
+        [
+          166,
+          255,
+          0
+        ]
+      ],
+      "maximum_error_code_values": 0.5,
+      "pass": true,
+      "sha256": "b95056b3868fdf3fb18deafd8ded01933384abe92191125f30f74a8f07bf318c"
+    },
+    {
+      "file": "scalar_recipe_0001.png",
+      "pixels_rgb": [
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          166,
+          166,
+          166
+        ]
+      ],
+      "maximum_error_code_values": 0.5,
+      "pass": true,
+      "sha256": "5dc695aaf7a2315736c9655245ba78a10eb4b534e87cda8491bcbcb2e59fe017"
+    },
+    {
+      "file": "scalar_explicit_neutral_0001.png",
+      "pixels_rgb": [
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          166,
+          166,
+          166
+        ]
+      ],
+      "maximum_error_code_values": 0.5,
+      "pass": true,
+      "sha256": "5dc695aaf7a2315736c9655245ba78a10eb4b534e87cda8491bcbcb2e59fe017"
+    }
+  ],
+  "pass": false,
+  "scope": "Raw colour/scalar file-output calibration; not Godot rendering or GPU performance."
+}

@@ -27,6 +27,7 @@ uniform float relight_strength : hint_range(0.0, 4.0) = 0.45;
 uniform float depth_min_m = 0.0;
 uniform float depth_max_m = 0.0;
 uniform float perspective_depth_scale = 0.0;
+uniform vec2 depth_ray_origin_xy = vec2(0.0);
 uniform int debug_view = 0;
 
 vec3 es_display_data(vec3 value) {
@@ -38,7 +39,9 @@ void vertex() {
 	if (has_depth && depth_enabled) {
 		float offset_m = mix(depth_min_m, depth_max_m, textureLod(depth_texture, UV, 0.0).r);
 		// Preserve the reference-camera projection when reconstructing perspective depth.
-		VERTEX.xy *= 1.0 + offset_m * perspective_depth_scale;
+		// An off-centre source carrier still reconstructs along its authored camera ray.
+		// The carrier translation itself is outside VERTEX, so include that origin here.
+		VERTEX.xy += (VERTEX.xy + depth_ray_origin_xy) * offset_m * perspective_depth_scale;
 		VERTEX.z -= offset_m;
 	}
 }

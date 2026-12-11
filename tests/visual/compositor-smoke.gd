@@ -37,6 +37,10 @@ func _run() -> void:
 	for bad in ["res://../escape.png", "res://art/../escape.png", "res://art/./x.png", "res://%2e%2e/x.png", "res://art\\x.png", "res://art//x.png", "res://.godot/x.png", "user://x.png", "/tmp/x.png", "https://x/x.png", "res://art/x.gd", "res://art/x.tscn", "res://art/x:bad.png", "res://art/\nx.png"]:
 		_check(not Guard.safe_resource_path(bad, true), "unsafe path rejected: " + bad)
 	_check(Guard.validate(_pack()).ok, "valid v2 pack accepted")
+	var png_depth := _pack()
+	png_depth.layers[0].maps.depth = "res://tests/visual/depth16.png"
+	var png_receipt: Dictionary = Guard.validate(png_depth)
+	_check(png_receipt.ok and "8 bits per channel" in str(png_receipt.warnings), "PNG depth precision boundary is explicit before import")
 	_check(Guard.validate(JSON.parse_string(JSON.stringify(_pack()))).ok, "JSON numeric schema values accepted")
 	_check(Guard.parse_source("res://tests/visual/compositor-valid.json").ok, "actual JSON manifest path parses")
 	var colour_error := _pack()
@@ -170,6 +174,21 @@ func _run() -> void:
 	compositor.set_camera_pan(Vector2(0.1, 0.0))
 	records = compositor.get_layer_records()
 	_check(absf(float(records[0].position_art_m[0]) - 0.074) < 0.000001, "perspective parallax compensates registered layer scale")
+	var wide_depth := _pack()
+	wide_depth.projection = "perspective"
+	wide_depth.layers = [wide_depth.layers[0].duplicate(true)]
+	wide_depth.layers[0].offset_m = [80, 0]
+	wide_depth.layers[0].extent_m = [100, 50]
+	_check(compositor.load_manifest(wide_depth).ok, "wide off-centre calibrated carrier stages")
+	var carrier: MeshInstance3D = compositor.get_node("LayeredEnvironment/AuthoredCameraFrame/foreground")
+	var carrier_bounds: AABB = carrier.mesh.get_aabb().grow(carrier.extra_cull_margin)
+	for x in [-1.0, 1.0]:
+		for y in [-1.0, 1.0]:
+			for depth_offset in [-0.2, 0.3]:
+				var corner := carrier.position + Vector3(x * carrier.mesh.size.x * 0.5, y * carrier.mesh.size.y * 0.5, 0)
+				var distance := 20.0 - corner.z
+				var ray_point := Vector3(corner.x * (distance + depth_offset) / distance, corner.y * (distance + depth_offset) / distance, corner.z - depth_offset)
+				_check(carrier_bounds.has_point(ray_point - carrier.position), "culling retains displaced off-centre source ray corner")
 	_check(compositor.load_manifest(rotated).ok, "camera-frame pack stages")
 	var point := Vector3(1.2, -0.3, -2.0)
 	_check(compositor.sector_to_art(compositor.art_to_sector(point)).is_equal_approx(point), "art/sector basis round trip")

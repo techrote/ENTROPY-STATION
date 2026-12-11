@@ -1,6 +1,7 @@
 extends SceneTree
 ## Full environment intake and presentation integration. Headless evidence only.
 const Scene = preload("res://scenes/laboratories/visual/exhibition.tscn")
+const Preflight = preload("res://presentation/exhibition/manifest_preflight.gd")
 var checks: int = 0
 var failures: Array[String] = []
 func _initialize() -> void:
@@ -16,6 +17,9 @@ func _run() -> void:
 	await process_frame
 	check(exhibition.ready_ok, "Exhibition loads an actual authored environment")
 	check(exhibition.catalogue.size() >= 1, "Catalogue has usable environment entries")
+	for broken_catalogue in [{}, {"environments":[]}, {"environments":["not an entry"]}, {"environments":[{"id":"x","manifest":"../outside.json"}]}, {"environments":[{"id":"x","manifest":"res://tests/fixtures/environment.json","title":5}]}]:
+		check(not Preflight.inspect_catalogue(broken_catalogue).ok, "Malformed catalogue is rejected before UI construction")
+	check(Preflight.inspect_catalogue({"environments":exhibition.catalogue}).ok, "Authenticated catalogue passes entry-level validation")
 	var expected := OS.get_environment("ES_VISUAL_EXPECTED_ENVIRONMENTS")
 	if not expected.is_empty():
 		check(exhibition.catalogue.size() == int(expected), "Expected complete collection is present")
@@ -55,6 +59,64 @@ func _run() -> void:
 		invalid.pose_m.position_xyz = [NAN,0,0]
 		check(not exhibition.actor.apply_snapshot(invalid), "Nonfinite pose is rejected")
 	check(not exhibition.set_quality("unknown"), "Invalid quality rejected")
+	check(exhibition.load_environment_index(0), "Reset fixture before external snapshot handoff")
+	var external: Dictionary = exhibition.mock.snapshot()
+	external.entity_id = "physical_probe:astronaut"
+	external.physics_domain = "3d"
+	external.state = {}
+	external.generation = 1
+	external.erase("tick")
+	external.erase("sequence")
+	check(not exhibition.apply_actor_snapshot(external), "Bare physical record requires completed transport timing")
+	check(exhibition.mock.enabled, "Rejected handoff retains fixture binding")
+	check(exhibition.apply_actor_snapshot(external,10,20), "Actual entity shape accepts external completed tick/sequence")
+	check(not exhibition.mock.enabled, "Accepted physical record retires fixture motion")
+	var first_position: Vector3 = exhibition.actor.position
+	external.pose_m.position_xyz[0] = first_position.x + 1.0
+	check(exhibition.apply_actor_snapshot(external,11,21), "Next completed record accepted")
+	exhibition.actor.advance_presentation(1.0/120.0)
+	check(exhibition.actor.position.x > first_position.x and exhibition.actor.position.x < first_position.x+1.0, "External transforms interpolate at sub-tick intervals")
+	check(not exhibition.apply_actor_snapshot(external,11,21), "Duplicate completed transport record rejected")
+	var wrong_entity: Dictionary = external.duplicate(true)
+	wrong_entity.entity_id = "physical_probe:other"
+	check(not exhibition.apply_actor_snapshot(wrong_entity,12,22), "Unannounced external entity replacement rejected")
+	var before_hold: Vector3 = exhibition.actor.position
+	exhibition.actor.advance_presentation(1.0)
+	var held_pose: Vector3 = exhibition.actor.position
+	exhibition.actor.advance_presentation(1.0)
+	check(exhibition.actor.position == held_pose and held_pose.x > before_hold.x, "Missing updates hold the completed pose without extrapolation or rewind")
+	check(exhibition.load_environment_index(0) and exhibition.mock.enabled, "Explicit environment transition restores labelled exhibition fixture")
+	var malformed_fields: Array = [
+		["lights", "string instead of an array"],
+		["lights", ["string instead of a descriptor"]],
+		["lights", [{"position_m":[0,1]}]],
+		["lights", [{"position_m":[0,1,2],"energy":"bright"}]],
+		["lights", [{"position_m":[0,1,2],"color":[-1,0,0]}]],
+		["traversal", "invalid object"],
+		["traversal", {"bounds_m":[1,-1,-5,5]}],
+		["traversal", {"bounds_m":[-1,1,-5,5],"floor_y_m":100}],
+		["fx_regions", ["invalid descriptor"]],
+		["fx_regions", [{"id":"bad","kind":"steam","position_m":[NAN,0,0]}]],
+		["title", ["not a string"]]
+	]
+	for field in malformed_fields:
+		var candidate: Dictionary = exhibition.current_manifest.duplicate(true)
+		candidate[field[0]] = field[1]
+		check(not Preflight.inspect(candidate).ok, "Malformed consumed metadata rejected: " + str(field[0]))
+	var previous_id: String = str(exhibition.current_manifest.environment_id)
+	var previous_generation: int = int(exhibition.compositor.get_statistics().generation)
+	var invalid_metadata: Dictionary = exhibition.current_manifest.duplicate(true)
+	invalid_metadata["lights"] = ["This formerly reached _rebuild_lights after replacing artwork"]
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://out"))
+	var invalid_path := "res://out/exhibition-invalid-intake.json"
+	var invalid_file := FileAccess.open(invalid_path, FileAccess.WRITE)
+	invalid_file.store_string(JSON.stringify(invalid_metadata))
+	invalid_file.close()
+	check(not await exhibition._request_manifest(invalid_path), "Threaded UI path rejects malformed light metadata")
+	check(str(exhibition.current_manifest.environment_id) == previous_id, "Malformed preview retains current environment")
+	check(int(exhibition.compositor.get_statistics().generation) == previous_generation, "Malformed preview does not publish a partial scene")
+	check(exhibition.spatial_fx.environment_id == previous_id, "Effects and art remain in the same environment after rejection")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(invalid_path))
 	var current: String = str(exhibition.compositor.get_manifest().environment_id)
 	var invalid_load: Dictionary = exhibition.compositor.load_manifest({"schema_version":999})
 	check(not invalid_load.ok, "Malformed environment rejected")

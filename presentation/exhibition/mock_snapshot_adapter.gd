@@ -17,7 +17,7 @@ func enter_environment(manifest: Dictionary) -> void:
 	var traversal: Dictionary = manifest.get("traversal", {})
 	var bounds: Array = traversal.get("bounds_m", [-14.0,14.0,-5.5,6.5])
 	bounds_m = Vector4(float(bounds[0]),float(bounds[1]),float(bounds[2]),float(bounds[3]))
-	position_m = Vector3(-9.0, float(traversal.get("floor_y_m", -5.5)), 0.0)
+	position_m = Vector3(clampf(-9.0,bounds_m.x,bounds_m.y), float(traversal.get("floor_y_m", -5.5)), 0.0)
 
 func advance(delta: float, movement: Vector3) -> Dictionary:
 	tick += 1

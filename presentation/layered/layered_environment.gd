@@ -117,9 +117,14 @@ func load_manifest(source: Variant) -> Dictionary:
 		var offset: Array = layer.get("offset_m", [0.0, 0.0])
 		var base_position := Vector3(float(offset[0]) * projection_scale, float(offset[1]) * projection_scale, -float(layer.depth_m) + float(ties[index]))
 		carrier.position = base_position
+		material.set_shader_parameter("depth_ray_origin_xy", Vector2(base_position.x, base_position.y))
 		# Shader depth displacement must not be culled at the undisplaced quad bounds.
 		if has_depth:
-			carrier.extra_cull_margin = maxf(absf(float(layer.depth_encoding.min_m)), absf(float(layer.depth_encoding.max_m))) + 0.05
+			var maximum_offset := maxf(absf(float(layer.depth_encoding.min_m)), absf(float(layer.depth_encoding.max_m)))
+			var ray_extent := 1.0
+			if perspective:
+				ray_extent = maxf(1.0, maxf(absf(base_position.x) + mesh.size.x * 0.5, absf(base_position.y) + mesh.size.y * 0.5) / plane_distance)
+			carrier.extra_cull_margin = maximum_offset * ray_extent + 0.05
 		art_root.add_child(carrier)
 		staged_records.append({
 			"source": layer, "node": carrier, "material": material, "mesh": mesh,

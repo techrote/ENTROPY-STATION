@@ -99,11 +99,18 @@ func apply_snapshot(snapshot: Dictionary) -> bool:
 	_last_tick = tick
 	position = Vector3(float(coordinates[0]),float(coordinates[1]),float(coordinates[2]))
 	var velocity: Array = snapshot.get("linear_velocity_m_s", [0.0,0.0,0.0])
-	if velocity.size() == 3:
-		_speed = minf(absf(float(velocity[0])), 6.0)
-		if absf(float(velocity[0])) > .01:
-			_facing = signf(float(velocity[0]))
+	apply_motion_hint(velocity)
 	return true
+
+func apply_motion_hint(velocity: Array) -> void:
+	if velocity.size() != 3:
+		return
+	for component in velocity:
+		if not (component is float or component is int) or not is_finite(float(component)):
+			return
+	_speed = minf(absf(float(velocity[0])), 6.0)
+	if absf(float(velocity[0])) > .01:
+		_facing = signf(float(velocity[0]))
 
 func _process(delta: float) -> void:
 	_walk_phase += delta * _speed * 2.5

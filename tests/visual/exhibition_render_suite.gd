@@ -56,7 +56,7 @@ func _run() -> void:
 		exhibition.load_environment_index(index)
 		exhibition.paused = true
 		exhibition.mock.position_m = Vector3(-6,-5.5,0)
-		exhibition.actor.apply_snapshot(exhibition.mock.snapshot())
+		exhibition.actor.apply_snapshot(exhibition.mock.advance(0.0,Vector3.ZERO))
 		exhibition.compositor.set_camera_pan(Vector2(.35,.06))
 		await capture("%02d-%s" % [index+1,str(exhibition.current_manifest.environment_id).trim_prefix("es:")],"Integrated environment, live actor, spatial FX and normal/emissive response",exhibition)
 	exhibition.load_environment_index(0)

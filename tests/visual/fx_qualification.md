@@ -45,8 +45,6 @@ correctness nor NVIDIA TITAN RTX performance. The separate rendered probe
 exercises foreground cutout ordering and all material families. The parent
 will retain its screenshots, renderer identity and JSON receipt separately.
 
-## Remaining gates
-
 ## First actual rendered run and probe-coordinate correction
 
 GitHub Actions run 48680805107, exact integrated source
@@ -60,7 +58,7 @@ The first numerical image probe failed because camera.unproject_position gave
 logical 1920x1080 coordinates while screenshot readback was 960x540. The sampled
 regions missed the visible objects, producing three zero differences. The probe
 now maps logical camera coordinates to actual image pixels and records both
-sizes and sample rectangles. It must be rerun; the original failed result is
+sizes and sample rectangles. The original failed result is
 retained. Offline analysis of those preserved images using corrected rectangles
 gave mean RGB differences 0.0 behind the opaque half, 0.0889532 through the
 aperture, and 0.0718409 in front of the opaque half. That analysis corroborates
@@ -70,14 +68,41 @@ The run also reported unavailable audio hardware before falling back to dummy
 audio. The dedicated FX runner now explicitly selects --audio-driver Dummy for
 render qualification, keeping genuine engine errors gated.
 
+The corrected probe was then actually rerun in
+[Actions run 48682110778](https://github.com/techrote/ENTROPY-STATION/actions/runs/48682110778),
+at exact integrated source `b474d73d813539307d94c720dc76871deb09d605`.
+All twelve functional/render gates passed with zero detected engine errors.
+The [FX receipt](https://github.com/techrote/ENTROPY-STATION/blob/work/visual-rendered-002-48682110778/presentation/exhibition/evidence/run-48682110778/fx/fx_render_report.json)
+records seven checks and zero failures: mean RGB difference is 0.0 behind the
+opaque half, 0.08834033 through the aperture, and 0.07199295 ahead of the opaque
+half. Logical viewport 1920x1080, actual readback 960x540 and calibrated sample
+rectangles are recorded. All eleven FX kinds were instantiated with 720 particle
+slots, six light slots and two fog volumes inside the bounded high profile.
+This is actual Forward+/Vulkan software-rendered evidence on llvmpipe, not a
+TITAN RTX throughput measurement. The prior adverse evidence remains relevant.
+
 Three further functional checks (415 total) cover ownership generation changes:
 presentation snaps to a newly owned completed state instead of interpolating
 across an unknown ownership/sector discontinuity, and explicit wrong-environment
 snapshots are rejected. Sibling normalization now retains sector_id for routing.
 
+## Sustained benchmark orchestration
+
+The automated exhibition benchmark has been executed against the parent's live
+integration with the new snapshot-presenter actor. A dedicated headless fixture
+uses the actual scene streamer, repeats a manifest only if the checkout catalogue
+contains one environment, sweeps all quality profiles, and cancels during an
+asynchronous handoff. A 48-frame ring and 16-frame archive target deliberately
+force cumulative overwrite. All original raw serials survive in indexed chunks;
+early scene/quality coverage is not lost from the campaign evidence. The original
+192-check run also verified cancellation drain, explicit missing GPU measurements,
+correct per-segment quantiles, and preservation of pre-existing observations.
+The subsequent 250-check run additionally verifies chunk file digests. These are functional
+orchestration results. No rendered or hardware throughput claim follows from them.
+
 ## Remaining gates
 
-- Execute fx_render_probe.gd under Forward+; inspect effects, halos and alpha.
+- Extend the passing focused Forward+ probes with final-gallery inspection of halos and translucent intersections.
 - Compare matched quality states with complete environment artwork.
 - Run sustained 1080p Windows hardware captures, including transitions.
 - Review proxy shadow/light leakage and transparent interpenetration in real art.

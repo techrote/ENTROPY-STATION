@@ -180,9 +180,20 @@ func get_summary() -> Dictionary:
 	return summary
 
 func get_raw_samples() -> Array[Dictionary]:
+	return get_raw_samples_since(0)
+
+func get_recorded_sample_count() -> int:
+	## Monotonic capture serial, including frames that have left the bounded ring.
+	return _total_recorded
+
+func get_raw_samples_since(first_serial: int) -> Array[Dictionary]:
+	## A bounded checkpoint reader. Callers must compare the first returned serial
+	## with the requested serial to identify any history already overwritten.
 	var samples: Array[Dictionary] = []
 	for logical: int in _count:
 		var index: int = _physical_index(logical)
+		if _sample_serials[index] < first_serial:
+			continue
 		samples.append({
 			"sample_serial": _sample_serials[index], "context_segment": _sample_segments[index],
 			"timestamp_us": _time_us[index],

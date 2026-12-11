@@ -198,6 +198,8 @@ static func validate(manifest: Dictionary) -> Dictionary:
 				errors.append("%s depth reference must identify authored_geometry or estimated." % label)
 			elif encoding.reference == "estimated":
 				warnings.append("%s depth is estimated; it is a visual approximation, not metric physical geometry." % label)
+			if maps.depth is String and maps.depth.get_extension().to_lower() == "png":
+				warnings.append("%s PNG depth is imported at at most 8 bits per channel by Godot 4.7, even for a 16-bit source. Preserve finer calibrated samples with a qualified linear EXR import." % label)
 		if layer.get("alpha_mode") == "blend":
 			warnings.append("%s is blended: intersecting transparent geometry is not order-independent." % label)
 	if declared_bytes > MAX_DECLARED_TEXTURE_BYTES:

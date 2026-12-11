@@ -4,6 +4,7 @@ extends SceneTree
 
 const LayeredRenderer = preload("res://presentation/layered/layered_environment.gd")
 const ShadowProxies = preload("res://presentation/layered/shadow_proxy_set.gd")
+const HybridActor = preload("res://presentation/layered/hybrid_actor_presenter.gd")
 const BASE := "res://tests/visual/compositor-"
 var checks: int = 0
 var failures: int = 0
@@ -65,6 +66,17 @@ func _rgb(colour: Color) -> Array:
 func _luminance(colour: Color) -> float:
 	return colour.r * 0.2126 + colour.g * 0.7152 + colour.b * 0.0722
 
+func _mean_difference(first: Image, second: Image) -> float:
+	var difference: float = 0.0
+	var count: int = 0
+	for y in range(0, mini(first.get_height(), second.get_height()), 2):
+		for x in range(0, mini(first.get_width(), second.get_width()), 2):
+			var a: Color = first.get_pixel(x, y)
+			var b: Color = second.get_pixel(x, y)
+			difference += (absf(a.r - b.r) + absf(a.g - b.g) + absf(a.b - b.b)) / 3.0
+			count += 1
+	return difference / float(maxi(count, 1))
+
 func _box(position: Vector3, colour: Color) -> void:
 	var mesh := BoxMesh.new()
 	mesh.size = Vector3(0.7, 0.5, 0.25)
@@ -89,6 +101,17 @@ func _soft_effect(position: Vector3) -> void:
 	instance.material_override = material
 	instance.position = position
 	actors.add_child(instance)
+
+func _sprite_actor(position: Vector3) -> void:
+	var presenter := HybridActor.new()
+	actors.add_child(presenter)
+	_check(presenter.load_sprite({"albedo": BASE + "blue.svg", "lit": false}, Vector2(0.7, 0.5)).ok, "hybrid actor card loads")
+	_check(presenter.set_representation("sprite"), "hybrid sprite representation activates")
+	_check(presenter.submit_snapshot({
+		"schema_version": 1, "entity_id": "witness:card:%s" % position.x,
+		"sector_id": "witness:occlusion", "physics_domain": "2d", "generation": 0,
+		"pose_m": {"position_xyz": [position.x, position.y, position.z], "quaternion_xyzw": [0, 0, 0, 1]}
+	}, 0, 0).ok, "hybrid actor card consumes a completed shared pose")
 
 func _run() -> void:
 	output_dir = OS.get_environment("ES_VISUAL_EVIDENCE_DIR")
@@ -139,6 +162,8 @@ func _run() -> void:
 	_box(Vector3(-2, 1, 2), Color.BLUE)
 	_soft_effect(Vector3(-2, -1, 0))
 	_soft_effect(Vector3(2, -1, 0))
+	_sprite_actor(Vector3(-1, 1, 0))
+	_sprite_actor(Vector3(1, 1, 0))
 	var occluded := await _capture("01-cutout-actor-effects")
 	samples["pixel_sampling"] = {
 		"logical_viewport_px": [camera.get_viewport().get_visible_rect().size.x, camera.get_viewport().get_visible_rect().size.y],
@@ -155,6 +180,10 @@ func _run() -> void:
 	_check(front_actor.b > 0.8 and front_actor.r < 0.1, "actor in front of bulkhead remains visible", _rgb(front_actor))
 	_check(hidden_effect.r > 0.8 and hidden_effect.g < 0.1, "cutout bulkhead occludes transparent spatial effect", _rgb(hidden_effect))
 	_check(open_effect.r > 0.4 and open_effect.g > 0.8 and open_effect.b < 0.1, "effect at same depth visible through aperture", _rgb(open_effect))
+	var hidden_sprite: Color = _pixel(occluded, Vector3(-1, 1.25, 0))
+	var open_sprite: Color = _pixel(occluded, Vector3(1, 1.25, 0))
+	_check(hidden_sprite.r > 0.8 and hidden_sprite.b < 0.1, "foreground cutout occludes hybrid actor sprite", _rgb(hidden_sprite))
+	_check(open_sprite.b > 0.8 and open_sprite.r < 0.1, "hybrid sprite appears through architectural aperture", _rgb(open_sprite))
 	occlusion.layers[1].alpha_cutoff = 0.0
 	_check(compositor.load_manifest(occlusion).ok, "zero cutoff comparison loads")
 	await _frames()
@@ -254,6 +283,40 @@ func _run() -> void:
 	var without_shadow: float = _luminance(_pixel(unshadowed, Vector3(0, 0, -2)))
 	var with_shadow: float = _luminance(_pixel(shadowed, Vector3(0, 0, -2)))
 	_check(without_shadow > with_shadow + 0.08, "proxy occludes light reaching pre-rendered architecture", [without_shadow, with_shadow])
+	proxy_set.queue_free()
+	light.shadow_enabled = false
+	var oblique_surface := _layer("oblique", "gray", 0)
+	oblique_surface.lit = true
+	oblique_surface.maps = {"normal": BASE + "normal.svg"}
+	oblique_surface.normal_space = "camera_opengl"
+	var oblique_pack := _pack("witness:oblique-basis", [oblique_surface])
+	oblique_pack.projection = "oblique"
+	oblique_pack.camera.position_m = [3, 2, 12]
+	_check(compositor.load_manifest(oblique_pack).ok, "true oblique source camera calibration loads")
+	light.light_energy = 4.0
+	light.position = compositor.art_to_sector(Vector3(6, 0, 3))
+	var oblique_right := await _capture("14-oblique-normal-light-right")
+	light.position = compositor.art_to_sector(Vector3(-6, 0, 3))
+	var oblique_left := await _capture("15-oblique-normal-light-left")
+	var sample_left: Vector3 = compositor.art_to_sector(Vector3(-2, 0, 0))
+	var sample_right: Vector3 = compositor.art_to_sector(Vector3(2, 0, 0))
+	var oblique_left_response := [_luminance(_pixel(oblique_right, sample_left)), _luminance(_pixel(oblique_left, sample_left))]
+	var oblique_right_response := [_luminance(_pixel(oblique_right, sample_right)), _luminance(_pixel(oblique_left, sample_right))]
+	_check(oblique_left_response[0] > oblique_left_response[1] + 0.08, "oblique camera +X normals preserve authored light direction", oblique_left_response)
+	_check(oblique_right_response[1] > oblique_right_response[0] + 0.08, "oblique camera -X normals preserve authored light direction", oblique_right_response)
+	var offset_ramp := reconstruction.duplicate(true)
+	offset_ramp.offset_m = [1.5, 0.5]
+	offset_ramp.extent_m = [4.0, 2.0]
+	var offset_pack := _pack("witness:off-centre-depth", [offset_ramp])
+	offset_pack.projection = "perspective"
+	_check(compositor.load_manifest(offset_pack).ok, "off-centre perspective depth package loads")
+	compositor.set_depth_enabled(false)
+	var offset_flat := await _capture("16-offset-carrier-depth-disabled")
+	compositor.set_depth_enabled(true)
+	var offset_depth := await _capture("17-offset-carrier-depth-enabled")
+	var registration_difference := _mean_difference(offset_flat, offset_depth)
+	_check(registration_difference < 0.01, "off-centre reconstruction preserves the authored reference-camera image", registration_difference)
+	samples["depth_registration_mean_rgb_difference"] = registration_difference
 	var adapter: String = RenderingServer.get_video_adapter_name()
 	var report := {
 		"suite": "compositor-render", "checks": checks, "failures": failures,

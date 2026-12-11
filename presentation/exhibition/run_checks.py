@@ -37,11 +37,15 @@ def main():
     headless=[args.godot,"--headless","--audio-driver","Dummy","--path",str(ROOT)]
     receipt["tests"].append(run(headless+["--editor","--import"],"import",out,360))
     scripts=["tests/foundation/smoke.gd","tests/visual/compositor-smoke.gd",
-             "tests/visual/compositor-streaming.gd","tests/visual/foundry_import_smoke.gd",
+             "tests/visual/compositor-streaming.gd","tests/visual/compositor-snapshots.gd",
+             "tests/visual/foundry_import_smoke.gd",
              "tests/visual/fx_smoke.gd","tests/visual/exhibition_smoke.gd"]
     for script in scripts:
         receipt["tests"].append(run(headless+["--script",script],Path(script).stem,out,240))
     receipt["tests"].append(run([sys.executable,"tests/visual/foundry_validation_test.py"],"python-importer",out))
+    receipt["tests"].append(run([sys.executable,"tests/visual/foundry_data_pipeline_test.py"],"data-pipeline",out))
+    receipt["tests"].append(run([sys.executable,"tests/visual/fx_benchmark_check.py","--godot",args.godot,
+        "--output",str(out/"benchmark-orchestration")],"benchmark-orchestration",out))
     receipt["tests"].append(run([sys.executable,"addons/entropy_authoring/validate_environment.py",
         "--project",str(ROOT),"--verify-index","--output",str(out/"asset-validation.json")],"actual-assets",out))
     if args.render:
@@ -53,7 +57,9 @@ def main():
         base=[args.godot,"--audio-driver","Dummy","--path",str(ROOT),"--rendering-method","forward_plus","--rendering-driver","vulkan","--resolution","1920x1080"]
         rendered=[("compositor-render",base+["--script","tests/visual/compositor-render.gd"]),
                   ("fx-render",base+["--script","tests/visual/fx_render_probe.gd","--","--output="+str(out/"fx")]),
-                  ("exhibition-render",base+["--script","tests/visual/exhibition_render_suite.gd","--","--output="+str(out/"exhibition")])]
+                  ("exhibition-render",base+["--script","tests/visual/exhibition_render_suite.gd","--","--output="+str(out/"exhibition")]),
+                  ("exhibition-benchmark",base+["--disable-vsync","--script","presentation/telemetry/exhibition_benchmark.gd",
+                   "--","--seconds=30","--warmup=3","--quality=balanced","--output="+str(out/"benchmark")])]
         for name,command in rendered:
             receipt["tests"].append(run(command,name,out,600,render_env))
     receipt["status"]="PASS" if all(t["passed"] for t in receipt["tests"]) else "FAIL"

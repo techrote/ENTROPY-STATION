@@ -7,8 +7,10 @@ const LayeredRenderer = preload("res://presentation/layered/layered_environment.
 const EnvironmentStreamer = preload("res://presentation/layered/environment_streamer.gd")
 const SpatialFX = preload("res://presentation/fx/spatial_fx.gd")
 const Telemetry = preload("res://presentation/telemetry/frame_telemetry.gd")
-const PreviewActor = preload("res://presentation/exhibition/preview_actor.gd")
+const PreviewActor = preload("res://presentation/exhibition/exhibition_actor.gd")
+const SnapshotInterpolator = preload("res://presentation/layered/snapshot_interpolator.gd")
 const MockAdapter = preload("res://presentation/exhibition/mock_snapshot_adapter.gd")
+const ManifestPreflight = preload("res://presentation/exhibition/manifest_preflight.gd")
 const CATALOGUE: String = "res://content/architecture/catalogue.json"
 const QUALITY_NAMES := ["performance","balanced","full"]
 const DEBUG_NAMES := ["lit","albedo","normal","emissive","depth","alpha","roughness","ao"]
@@ -72,8 +74,9 @@ func _ready() -> void:
 		exhibition_ready.emit()
 		return
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(CATALOGUE))
-	if not parsed is Dictionary or not parsed.get("environments", null) is Array or parsed.environments.is_empty():
-		_fail("The environment catalogue is invalid or empty.")
+	var catalogue_report: Dictionary = ManifestPreflight.inspect_catalogue(parsed)
+	if not catalogue_report.ok:
+		_fail("The environment catalogue was rejected: " + str(catalogue_report.errors))
 		exhibition_ready.emit()
 		return
 	catalogue = parsed.environments
@@ -142,7 +145,11 @@ func load_environment_index(index: int) -> bool:
 	return true
 
 func _load_manifest(path: String) -> bool:
-	var receipt: Dictionary = compositor.load_manifest(path)
+	var checked: Dictionary = ManifestPreflight.inspect(path)
+	if not checked.ok:
+		_status.text = "Environment rejected: " + str(checked.errors)
+		return false
+	var receipt: Dictionary = compositor.load_manifest(checked.manifest)
 	if not receipt.get("ok", false):
 		_fail("Environment rejected: " + str(receipt.get("errors", [])))
 		return false
@@ -158,6 +165,8 @@ func _finish_loaded_manifest() -> bool:
 	camera_pan = Vector2.ZERO
 	compositor.set_camera_pan(camera_pan)
 	mock.enter_environment(current_manifest)
+	mock.enabled = true
+	actor.reset_entity(mock.entity_id)
 	actor.apply_snapshot(mock.snapshot())
 	_place_label.text = str(current_manifest.get("title", current_manifest.environment_id))
 	_description.text = str(current_manifest.get("description", ""))
@@ -184,8 +193,12 @@ func _stream_failed(ticket: int, errors: Array) -> void:
 	_request_results[ticket] = false
 
 func _request_manifest(path: String) -> bool:
+	var checked: Dictionary = ManifestPreflight.inspect(path)
+	if not checked.ok:
+		_status.text = "Environment rejected: " + str(checked.errors)
+		return false
 	_request_results.clear()
-	var ticket: int = streamer.request_environment(path)
+	var ticket: int = streamer.request_environment(checked.manifest)
 	var started: int = Time.get_ticks_msec()
 	while not _request_results.has(ticket):
 		await get_tree().process_frame
@@ -254,8 +267,15 @@ func set_survey_light(position_m: Vector3, energy: float) -> void:
 	_survey_light.light_energy = energy
 	_survey_light.visible = true
 
-func apply_actor_snapshot(snapshot: Dictionary) -> bool:
-	if actor.apply_snapshot(snapshot):
+func apply_actor_snapshot(snapshot: Dictionary, completed_tick: Variant = null, completed_sequence: Variant = null) -> bool:
+	# A first external handoff is explicit and validated before releasing the fixture
+	# binding. Subsequent updates retain entity, generation and transport fences.
+	if mock.enabled:
+		var probe := SnapshotInterpolator.new()
+		if not probe.submit_snapshot(snapshot, completed_tick, completed_sequence).ok:
+			return false
+		actor.reset_entity(str(snapshot.entity_id))
+	if actor.apply_snapshot(snapshot, completed_tick, completed_sequence):
 		mock.enabled = false
 		_telemetry_context["motion_source"] = "external_completed_snapshot"
 		telemetry.set_context(_telemetry_context)
@@ -269,6 +289,8 @@ func _process(delta: float) -> void:
 	if not ready_ok:
 		return
 	_clock += delta
+	if paused and mock.enabled:
+		actor.apply_motion_hint([0,0,0])
 	if not paused and mock.enabled:
 		var movement := Vector3.ZERO
 		var focus: Control = get_viewport().gui_get_focus_owner()
@@ -592,7 +614,7 @@ func _fail(message: String) -> void:
 	push_error(message)
 
 func _source_revision() -> String:
-	var path := "res://presentation/exhibition/build_identity.json"
+	var path := "res://presentation/exhibition/BUILD_IDENTITY.json"
 	if FileAccess.file_exists(path):
 		var value: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if value is Dictionary:

@@ -55,10 +55,20 @@ def copy_project(project):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
         copied.append(name)
+        # Fresh imports may create per-source remaps that are intentionally not
+        # tracked. They are required to address the native imported resources.
+        # Their bytes are subsequently recorded in the package's complete manifest.
+        remap = Path(str(source) + ".import")
+        if remap.is_file():
+            if remap.is_symlink():
+                raise RuntimeError("Unreviewed import-remap symlink: " + str(remap))
+            shutil.copy2(remap, Path(str(target) + ".import"))
     # Import resources on the package's native OS. Do not redistribute shader caches.
     imported = ROOT / ".godot" / "imported"
     if not imported.is_dir():
         raise RuntimeError("Native project import has not run")
+    if imported.is_symlink() or any(path.is_symlink() for path in imported.rglob("*")):
+        raise RuntimeError("Unreviewed symlink in native imported resources")
     shutil.copytree(imported, project / ".godot" / "imported")
     for name in ("global_script_class_cache.cfg", "uid_cache.bin", "extension_list.cfg"):
         source = ROOT / ".godot" / name
@@ -72,17 +82,17 @@ def write_launchers(package, receipt):
     engine = engine_path.name
     launcher_engine = engine.replace("_console.exe", ".exe") if windows else engine
     scene_args = '--path "project" --rendering-method forward_plus --rendering-driver vulkan --resolution 1920x1080'
-    benchmark_args = '--audio-driver Dummy --disable-vsync --script ' + BENCHMARK + ' -- --seconds=60 --quality=balanced --output=captures'
+    benchmark_args = '--audio-driver Dummy --disable-vsync --script ' + BENCHMARK + ' -- --seconds=300 --quality=balanced'
     if windows:
         normal = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + launcher_engine + '" ' + scene_args + ' ' + SCENE + ' -- %*\r\n'
-        lab = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + launcher_engine + '" ' + scene_args + ' ' + SCENE + ' -- --lab %*\r\n'
-        benchmark = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + engine + '" ' + scene_args + ' ' + benchmark_args + ' %*\r\npause\r\n'
+        lab = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + launcher_engine + '" ' + scene_args + ' ' + SCENE + ' -- --visual-lab %*\r\n'
+        benchmark = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + engine + '" ' + scene_args + ' ' + benchmark_args + ' "--output=%CD%\\captures" %*\r\npause\r\n'
         for name, text in (("000PLAY.bat", normal), ("VISUAL_LAB.bat", lab), ("RUN_BENCHMARK.bat", benchmark)):
             (package / name).write_bytes(text.encode("utf-8"))
     else:
         for name, suffix in (("000PLAY.sh", SCENE + ' -- "$@"'),
-                             ("VISUAL_LAB.sh", SCENE + ' -- --lab "$@"'),
-                             ("RUN_BENCHMARK.sh", benchmark_args + ' "$@"')):
+                             ("VISUAL_LAB.sh", SCENE + ' -- --visual-lab "$@"'),
+                             ("RUN_BENCHMARK.sh", benchmark_args + ' "--output=$PWD/captures" "$@"')):
             text = '#!/usr/bin/env sh\nset -eu\ncd -- "$(dirname -- "$0")"\nexec "./engine/' + engine + '" ' + scene_args + ' ' + suffix + '\n'
             target = package / name
             target.write_text(text, encoding="utf-8")
@@ -91,7 +101,7 @@ def write_launchers(package, receipt):
 def smoke_layout(package, executable):
     logpath = package / "PORTABLE_SMOKE.log"
     command = [str(executable), "--headless", "--audio-driver", "Dummy",
-               "--path", str(package / "project"), SCENE, "--quit-after", "30"]
+               "--path", str(package / "project"), "--script", "res://tests/visual/portable_smoke.gd"]
     proc = subprocess.run(command, cwd=package, text=True, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, timeout=120)
     logpath.write_text(proc.stdout, encoding="utf-8")
@@ -102,6 +112,22 @@ def smoke_layout(package, executable):
     return {"command": command, "exit_code": proc.returncode,
             "engine_error_count": len(errors),
             "scope": "Native OS executable loads copied assets and scene; headless functional only."}
+
+def verify_source_copy(project, copied, commit, tree):
+    if command_output(["git", "rev-parse", "HEAD"]) != commit or command_output(["git", "rev-parse", "HEAD^{tree}"]) != tree:
+        raise RuntimeError("Source identity changed while packaging; discard and rebuild")
+    if command_output(["git", "status", "--porcelain", "--untracked-files=no"]):
+        raise RuntimeError("Tracked source changed while packaging; discard and requalify")
+    objects = {}
+    for record in subprocess.check_output(["git", "ls-tree", "-rz", commit], cwd=ROOT).split(b"\0"):
+        if record:
+            prefix, name = record.split(b"\t", 1)
+            objects[name.decode()] = prefix.decode().split()[2]
+    for name in copied:
+        data = (project / name).read_bytes()
+        digest = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if digest != objects[name]:
+            raise RuntimeError("Copied project bytes differ from the authenticated Git blob: " + name)
 
 def main():
     parser = argparse.ArgumentParser()
@@ -139,9 +165,16 @@ def main():
     bindir = package / "engine"
     bindir.mkdir()
     engine_source = Path(engine["executable"])
-    for source in engine_source.parent.iterdir():
-        if source.is_file():
-            shutil.copy2(source, bindir / source.name)
+    # Distribute only members of the checksum-verified official archive, never
+    # unrelated leftovers in the tool-cache directory.
+    with zipfile.ZipFile(engine["archive"]) as official:
+        for member in official.infolist():
+            if member.is_dir():
+                continue
+            path = Path(member.filename)
+            if path.parent != Path("."):
+                raise RuntimeError("Official engine archive layout changed; review before packaging")
+            shutil.copy2(engine_source.parent / path, bindir / path)
     for name in ("GODOT_LICENSE.txt", "GODOT_COPYRIGHT.txt"):
         shutil.copy2(ROOT / "presentation/exhibition" / name, bindir / name)
     (package / "captures").mkdir()
@@ -175,9 +208,11 @@ The quality selector and laboratory remain available during ordinary exploration
 VISUAL_LAB starts with the diagnostic panel. It exposes layers, light response,
 normal/emissive/depth maps, effects, camera, manifest preview and capture controls.
 
-RUN_BENCHMARK runs a repeatable sweep of the five environments for 60 seconds per
-environment at Balanced quality, retaining transition hitches in its JSON/CSV.
-Examples: RUN_BENCHMARK.bat --seconds=120 --sweep-quality
+RUN_BENCHMARK runs a repeatable 300-second total dwell sweep of the five environments
+at Balanced quality (approximately 60 seconds per environment). Transitions add
+to wall-clock duration and their hitches remain in the evidence. The --seconds
+argument always sets total dwell across the selected views and quality settings.
+Examples: RUN_BENCHMARK.bat --seconds=900 --sweep-quality
            RUN_BENCHMARK.bat --environment=0 --seconds=180
 Captures are written in the captures folder beside the launcher. Escape cancels.
 Actual hardware identity and rendering mode are recorded. Software rendering and
@@ -193,6 +228,7 @@ QUALIFICATION.json for provenance, limitations and validation scope.
 """
     (package / "START_HERE.txt").write_text(start, encoding="utf-8")
     smoke = smoke_layout(package, bindir / engine_source.name)
+    verify_source_copy(project, tracked, commit, tree)
     write_json(package / "PORTABLE_SMOKE.json", smoke)
     files = [{"path": path.relative_to(package).as_posix(), "bytes": path.stat().st_size,
               "sha256": sha256(path)}

@@ -57,13 +57,72 @@ def safe_asset(project, path):
         raise ValueError("symlink escapes project root")
     return resolved
 
+def exr_header(data):
+    """Bounded header inspection for ordinary single-part scanline OpenEXR."""
+    if len(data) < 8 or data[:4] != b"\x76\x2f\x31\x01":
+        raise ValueError("invalid OpenEXR signature")
+    version = struct.unpack_from("<I", data, 4)[0]
+    if version & ~0x400 != 2:
+        raise ValueError("curate ordinary single-part scanline EXR; deep/tiled/multipart unsupported")
+    offset = 8
+    attributes = {}
+    def string(at):
+        end = data.find(b"\0", at, min(len(data), at + 256))
+        if end < 0:
+            raise ValueError("EXR header string exceeds bounded size")
+        return data[at:end], end + 1
+    while offset < len(data):
+        name, offset = string(offset)
+        if not name:
+            break
+        kind, offset = string(offset)
+        if offset + 4 > len(data):
+            raise ValueError("truncated EXR header length")
+        length = struct.unpack_from("<I", data, offset)[0]
+        offset += 4
+        if length > 65536 or offset + length > len(data):
+            raise ValueError("EXR header exceeds 64 KiB inspection limit")
+        if name in attributes:
+            raise ValueError("duplicate EXR header attribute")
+        attributes[name] = (kind, data[offset:offset + length])
+        offset += length
+    else:
+        raise ValueError("unterminated EXR header")
+    kind, window = attributes.get(b"dataWindow", (None, b""))
+    if kind != b"box2i" or len(window) != 16:
+        raise ValueError("EXR requires a dataWindow box2i")
+    xmin, ymin, xmax, ymax = struct.unpack("<iiii", window)
+    width, height = xmax - xmin + 1, ymax - ymin + 1
+    if not 1 <= width <= MAX_DIMENSION or not 1 <= height <= MAX_DIMENSION:
+        raise ValueError("EXR dataWindow dimensions outside 1..8192")
+    kind, channels = attributes.get(b"channels", (None, b""))
+    if kind != b"chlist" or not channels or channels[-1] != 0:
+        raise ValueError("EXR requires a terminated channel list")
+    names = set()
+    at = 0
+    while at < len(channels) - 1:
+        end = channels.find(b"\0", at)
+        if end < 0 or end == at or end + 17 > len(channels):
+            raise ValueError("truncated EXR channel declaration")
+        name = channels[at:end]
+        pixel_type, linear, xsample, ysample = struct.unpack_from("<iB3xii", channels, end + 1)
+        if pixel_type not in (0, 1, 2) or linear not in (0, 1) or xsample != 1 or ysample != 1:
+            raise ValueError("unsupported EXR channel type or subsampling")
+        names.add(name)
+        at = end + 17
+    if not names or not names <= {b"R", b"G", b"B", b"A", b"Y"}:
+        raise ValueError("runtime EXR requires ordinary R/G/B/A or Y channels")
+    return width, height, b"A" in names
+
 def image_header(path):
-    """Return (width,height,alpha) for PNG, SVG, JPEG and WebP headers."""
+    """Return (width,height,alpha) for PNG, EXR, SVG, JPEG and WebP headers."""
     if path.stat().st_size>MAX_ASSET_BYTES:
         raise ValueError(f"asset exceeds {MAX_ASSET_BYTES} bytes")
     with path.open("rb") as f:
         data=f.read(65536)
     suffix=path.suffix.lower()
+    if data[:4] == b"\x76\x2f\x31\x01":
+        return exr_header(data)
     if data[:8]==b"\x89PNG\r\n\x1a\n":
         if len(data)<33 or data[12:16]!=b"IHDR":
             raise ValueError("truncated PNG IHDR")
@@ -117,7 +176,14 @@ def image_header(path):
             return (value&0x3fff)+1,((value>>14)&0x3fff)+1,bool(value&(1<<28))
         if kind==b"VP8 ":
             return int.from_bytes(data[26:28],"little")&0x3fff,int.from_bytes(data[28:30],"little")&0x3fff,False
-    raise ValueError("unsupported image header; curate PNG, WebP, JPEG or safe SVG for runtime")
+    raise ValueError("unsupported image header; curate PNG, scanline EXR, WebP, JPEG or safe SVG for runtime")
+
+def file_sha256(path):
+    digest=hashlib.sha256()
+    with Path(path).open("rb") as source:
+        for block in iter(lambda:source.read(1024*1024),b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 def validate_manifest(manifest, project, check_files=True):
     errors=[];warnings=[];assets={};total_pixels=0
@@ -294,12 +360,32 @@ def validate_file(path,project,check_files=True,verify_index=False):
     if verify_index:
         index_path=path.parent/"asset_index.json"
         try:
+            if index_path.stat().st_size>MAX_MANIFEST_BYTES: raise ValueError("inventory exceeds 2 MiB")
             index=json.loads(index_path.read_text())
-            for entry in index["files"]:
+            entries=index["files"]
+            if not isinstance(entries,list) or len(entries)>2048: raise ValueError("inventory must contain at most 2048 entries")
+            indexed=set()
+            for entry in entries:
+                if not isinstance(entry,dict) or not isinstance(entry.get("path"),str): raise ValueError("invalid inventory entry")
+                if not isinstance(entry.get("bytes"),int) or isinstance(entry["bytes"],bool) or not 0<=entry["bytes"]<=MAX_ASSET_BYTES: raise ValueError("invalid inventory byte count")
+                if not isinstance(entry.get("sha256"),str) or not re.fullmatch(r"[0-9a-f]{64}",entry["sha256"]): raise ValueError("invalid inventory SHA-256")
                 candidate=(path.parent/entry["path"]).resolve()
                 if not candidate.is_relative_to(path.parent.resolve()): raise ValueError("index path escapes package")
+                if candidate in indexed: raise ValueError("duplicate inventory entry")
+                indexed.add(candidate)
+                if candidate.stat().st_size>MAX_ASSET_BYTES: raise ValueError("indexed file exceeds 128 MiB")
                 if candidate.stat().st_size!=entry["bytes"]: report["errors"].append("index size mismatch: "+entry["path"])
-                if hashlib.sha256(candidate.read_bytes()).hexdigest()!=entry["sha256"]: report["errors"].append("index SHA-256 mismatch: "+entry["path"])
+                if file_sha256(candidate)!=entry["sha256"]: report["errors"].append("index SHA-256 mismatch: "+entry["path"])
+            for asset in report["assets"]:
+                candidate=safe_asset(project,asset["path"])
+                if candidate.is_relative_to(path.parent.resolve()) and candidate not in indexed:
+                    report["errors"].append("asset missing from inventory: "+asset["path"])
+            for source in data.get("provenance",{}).get("source_assets",[]):
+                if isinstance(source,dict) and "path" in source and "sha256" in source:
+                    candidate=safe_asset(project,source["path"])
+                    if not re.fullmatch(r"[0-9a-f]{64}",str(source["sha256"])) or candidate.stat().st_size>MAX_ASSET_BYTES:
+                        raise ValueError("invalid external source digest or size")
+                    if file_sha256(candidate)!=source["sha256"]: report["errors"].append("external source SHA-256 mismatch: "+source["path"])
         except (OSError,ValueError,KeyError,TypeError) as ex:
             report["errors"].append("asset_index: "+str(ex))
         report["ok"]=not report["errors"]

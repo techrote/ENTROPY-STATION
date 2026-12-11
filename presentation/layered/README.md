@@ -65,8 +65,63 @@ untouched. The streamer prepares resources before calling that same entry point.
 
 The module does not move authoritative bodies, infer collisions from pixels, solve
 habitat state, install a physics backend or change shared project settings.
-Presentation snapshots and events remain the responsibilities of the exhibition
-and sibling adapters.
+It consumes completed entity snapshots through the optional presentation adapter
+below. Producing those authoritative snapshots and environmental events remains
+the responsibility of the exhibition's identified mock source or sibling systems.
+
+## Completed snapshots and hybrid actors
+
+snapshot_interpolator.gd accepts immutable shared v1 entity records. The foundation
+entity schema intentionally has no transport timing fields. Pass a completed tick
+and a monotonically increasing snapshot sequence alongside a bare record; explicit
+timing takes precedence over the optional fields on exhibition mock records.
+
+~~~gdscript
+const HybridActor = preload("res://presentation/layered/hybrid_actor_presenter.gd")
+var actor_view := HybridActor.new()
+
+func configure_actor(visual_model: Node3D) -> void:
+    add_child(actor_view)  # This parent defines the canonical sector origin.
+    actor_view.adopt_live_model(visual_model)  # Transfers visual subtree ownership.
+    actor_view.set_interpolation_period(1.0 / 60.0)
+
+func completed_physical_snapshot(record: Dictionary, tick: int, sequence: int) -> void:
+    var receipt: Dictionary = actor_view.submit_snapshot(record, tick, sequence)
+    if not receipt.ok:
+        print(receipt.reason)
+~~~
+
+The pure interpolator stores exactly two lightweight pose records. It copies
+positions, quaternions and optional velocities; it does not retain inventory,
+damage state, solver handles or caller-owned arrays. Position lerp and quaternion
+slerp stay inside the completed sample interval. Sampling never extrapolates or
+updates physical authority. Duplicate/stale ticks or sequences, older generations,
+invalid quaternions and nonfinite coordinates are rejected. A sector or physics
+domain handoff must advance the generation and cuts directly to the destination.
+An explicit cut flag handles same-sector teleports without sweeping across rooms.
+
+The Node3D adapter can present an owned live model, a normal/emissive RGBA card or
+both. load_sprite(layer_metadata, size_m, foot_offset_m) uses the same validated
+texture contract as environments; set_representation accepts live_model, sprite or
+hybrid. The card's origin is its feet and its depth testing is ordinary 3D depth
+testing. Card depth reconstruction is unsupported; use a live model for that
+geometry. Collision objects and interaction areas anywhere in an adopted subtree
+are rejected so the presentation cannot accidentally move authoritative bodies.
+
+Automatic presentation blends once from the displayed pose to each newly arrived
+completed pose over the configured source period, then holds. It does not cycle
+the engine's physics interpolation fraction when no new source arrives, which
+would rewind a stationary buffer. This supplies smooth 120 Hz presentation from
+60 Hz arrivals with bounded one-period visual latency and no predicted motion.
+Applications with a common render clock may set automatic_interpolation=false and
+call apply_interpolation(fraction), or use sample_at_tick on the pure interpolator.
+Built-in physics interpolation is disabled on the adapter to avoid double delay.
+Diagnostic controls can set interpolation_enabled=false for the latest exact pose.
+
+The regression suite consumes the actual JSON entity fixture, exercises arrival
+and generation ordering, checks read-only ownership, holds across missing updates,
+simulates 120 Hz display steps and bounds the buffer after a longer source stream.
+Rendered witnesses separately check cards behind and through real cutout coverage.
 
 ## Artwork and canonical coordinates
 
@@ -212,11 +267,24 @@ and reference = authored_geometry or estimated. Estimated depth remains labelled
 as a visual estimate; assigning metre units does not make a monocular prediction
 physically calibrated.
 
+Source bit depth and runtime sample precision are separate facts. Godot 4.7
+imports PNG channels at at most 8 bits, including a 16-bit source PNG. Before
+filtering, that quantizes this encoding to roughly `(max_m-min_m)/255`. The
+runtime guard warns on PNG depth. A precision-preserving package must supply a
+linear EXR and qualified import settings retaining a floating-point red channel;
+merely changing the extension or enabling HDR compression is not sufficient.
+The foundry's source-to-runtime precision witnesses document its chosen decoder,
+conversion and imported image format. Fine depth support must never be inferred
+solely from the source file's bit-depth header.
+
 Reconstruction is disabled in the ordinary presentation by default. When enabled,
 a bounded quad grid samples the source depth at its vertices. Perspective XY
-coordinates are adjusted along reference camera rays so source registration is
-preserved at the reference viewpoint. The ordinary GPU projection writes depth;
-the shader does not write an ad-hoc fragment DEPTH value.
+coordinates, including each carrier's authored offset, follow the reference
+camera rays so sampled vertices preserve source registration. Texture
+interpolation between vertices remains a tessellated approximation. Culling
+bounds include the complete possible XYZ displacement, including wider rays near
+the image edges. The ordinary GPU projection writes depth; the shader does not
+write an ad-hoc fragment DEPTH value.
 
 This is tessellated depth reconstruction, not exact per-pixel geometry. Thin
 occluders and abrupt discontinuities can produce stretched triangles or silhouette
@@ -317,11 +385,12 @@ fabricated benchmark of implementations that were never built.
 godot --headless --path . --editor --import
 godot --headless --path . --script tests/visual/compositor-smoke.gd
 godot --headless --path . --script tests/visual/compositor-streaming.gd
+godot --headless --path . --script tests/visual/compositor-snapshots.gd
 
 # A rendering display and Vulkan implementation are required for pixel witnesses:
 ES_VISUAL_EVIDENCE_DIR=/absolute/evidence/path \
   xvfb-run -a godot --path . --rendering-method forward_plus \
-  --rendering-driver vulkan --script tests/visual/compositor-render.gd
+  --rendering-driver vulkan --audio-driver Dummy --script tests/visual/compositor-render.gd
 ~~~
 
 The headless suites cover contracts, actual JSON file intake, validation,
@@ -330,7 +399,7 @@ ownership, repeated transitions, streaming cancellation and proxy authoring.
 They make no rendered-pixel or frame-rate claim. The rendered suite refuses to
 claim pixels from Godot's headless display and exits with an explicit SKIP.
 
-The rendered suite produces thirteen images and a machine-readable receipt with
+The rendered suite produces seventeen images and a machine-readable receipt with
 actual adapter, renderer, engine, viewport and every sampled assertion. Software
 rendered correctness is useful evidence but does not qualify the Windows 11 /
 Ryzen 5 5600X / TITAN RTX 1080p target. Sustained 60–120 FPS and hardware frame
@@ -348,11 +417,44 @@ blender -b --python tests/visual/compositor-alpha-probe.py -- /tmp/es-alpha-prob
 python3 tests/visual/compositor-check-alpha.py /tmp/es-alpha-probe
 ~~~
 
+The independent data-output probe uncovered a real foundry calibration defect:
+setting a FileOutput node to Raw alone preserved the scene's contrast look and
+exposure for colour-valued passes. A constant encoded normal `(0.5,0.5,1)` became
+PNG bytes `(172,172,189)` instead of `(128,128,255)`. Explicitly setting Raw,
+look None, exposure 0 and gamma 1 restored the expected bytes. Scalar AOV
+channels remained correct in that comparison. The exact failing source hash,
+output settings and before/after PNGs are retained in
+tests/visual/compositor-evidence/data-output-before-neutralization. This is an
+adverse artifact that should continue to fail its independent byte checker;
+new environment packages must use neutral data output and pass a fresh probe.
+
+~~~sh
+blender -b -t 2 --python tests/visual/compositor-data-output-probe.py -- \
+  /absolute/project/art_source/build_orbitals.py /tmp/es-data-output-probe
+python3 tests/visual/compositor-check-data-output.py /tmp/es-data-output-probe
+~~~
+
+The corrected recipe is independently recorded in data-output-neutral. A separate
+oblique-normal-basis witness renders three known world-axis planes through the
+exact foundry compositor graph at the vault's `[7.5,3,32]` camera position. Its
+byte checker compares the result with the dot products of those world normals
+and the authored camera basis. All three RGB normals match within one 8-bit
+code value after neutral data output. This proves the geometry-to-map basis
+conversion for that calibrated camera; the Godot shader's map-to-view response
+is qualified separately by the rendered light-direction witness.
+
+~~~sh
+blender -b -t 2 --python tests/visual/compositor-normal-basis-probe.py -- \
+  /absolute/project/art_source/build_orbitals.py /tmp/es-normal-basis-probe
+python3 tests/visual/compositor-check-normal-basis.py /tmp/es-normal-basis-probe
+~~~
+
 Primary references consulted for the implementation:
 
 - [Godot 4.7 spatial shaders](https://docs.godotengine.org/en/4.7/tutorials/shaders/shader_reference/spatial_shader.html): coverage, source-colour samplers, normal matrices and emission.
 - [Godot 4.7 rendering limits](https://docs.godotengine.org/en/4.7/tutorials/3d/3d_rendering_limitations.html): transparent ordering, texture limits and coverage tradeoffs.
 - [Godot 4.7 Camera3D](https://docs.godotengine.org/en/4.7/classes/class_camera3d.html): orthographic/perspective camera calibration.
+- [Godot 4.7 image import](https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_images.html): PNG channel precision and floating-point texture import boundaries.
 - [Godot 4.7 QuadMesh](https://docs.godotengine.org/en/4.7/classes/class_quadmesh.html) and [PlaneMesh](https://docs.godotengine.org/en/4.7/classes/class_planemesh.html): front-facing carriers and bounded subdivision.
 - [Owner reference](https://techrote.github.io/dotsandmaps/backrooms/): independently inspectable image layers and responsive authoring presentation.
 
