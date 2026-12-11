@@ -1,0 +1,67 @@
+name: ES-PHYSICAL-005 collision completion frozen populations
+on:
+  push:
+    branches: [renaissance/physical-backend-005-collision-ci-002]
+    paths:
+      - .github/workflows/physical-collision-completion-002.yml
+      - tools/physical/collision_completion_002_ci.json
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  CARGO_INCREMENTAL: "0"
+concurrency:
+  group: es-collision-completion-002-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  standalone:
+    name: Frozen collision ${{ matrix.variant }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: control
+            source_ref: workflow
+          - variant: empty
+            source_ref: workflow
+          - variant: c3-recovered
+            source_ref: 532957e3c7b3c23cd655f1732e113b491d109ebc
+          - variant: narrowed
+            source_ref: workflow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.source_ref == 'workflow' && github.sha || matrix.source_ref }}
+      - name: Install exact native compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Preserve immutable original and added populations
+        run: python tools/physical/native_collision_campaign_005.py --variant ${{ matrix.variant }} --root "${{ runner.temp }}/collision-completion-${{ matrix.variant }}" --jobs 2
+      - name: Publish observed counts without a physical acceptance claim
+        if: always()
+        shell: python
+        env:
+          CAMPAIGN: ${{ runner.temp }}/collision-completion-${{ matrix.variant }}/evidence/campaign.json
+        run: |
+          import json, os
+          from pathlib import Path
+          path=Path(os.environ['CAMPAIGN'])
+          result=json.loads(path.read_text()) if path.is_file() else {'status':'MISSING'}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out:
+              out.write('## Frozen collision completion — Draft/HOLD\n\n')
+              out.write('Variant: '+str(result.get('variant'))+'; source: '+str(result.get('source'))+'; status: '+str(result['status'])+'.\n\n')
+              for row in result.get('populations',[]):
+                  counts=row.get('results',{'checks':row.get('checks'),'failures':row.get('failures')})
+                  out.write('- '+row['label']+': '+json.dumps(counts)+'; actual scientific exit '+str(row['actual_exit'])+'.\n')
+              out.write('\nCompleted evidence collection is distinct from physical qualification. Original thresholds, negative controls and adverse trajectories are retained.\n')
+      - name: Retain complete native sources, raw logs, binaries and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collision-completion-002-${{ matrix.variant }}-${{ github.sha }}
+          path: ${{ runner.temp }}/collision-completion-${{ matrix.variant }}/evidence
+          if-no-files-found: error
+          retention-days: 30
