@@ -112,6 +112,7 @@ func _run() -> void:
 	stage.compositor.set_camera_pan(Vector2.ZERO)
 	stage.set_effects_enabled(false)
 	tug.set_effects_enabled(false)
+	_check(tug.get("_model").get("_lamp_glass").material_override==tug.get("_model").get("_lamp_off_material"),"actual FX-off suppresses lamp glass emission without allocating a material")
 	stage.world_environment.environment.glow_enabled=false
 	stage.world_environment.environment.volumetric_fog_enabled=false
 	stage.world_environment.environment.fog_enabled=false

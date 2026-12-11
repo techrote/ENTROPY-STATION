@@ -8,6 +8,9 @@ var _meshes: int = 0
 var _mesh_resources: Dictionary = {}
 var _materials: Array[Material] = []
 var _lamp: OmniLight3D
+var _lamp_glass: MeshInstance3D
+var _lamp_on_material: Material
+var _lamp_off_material: Material
 var _main_core: MeshInstance3D
 var _trim_core: MeshInstance3D
 var _requested_light: bool = true
@@ -67,7 +70,9 @@ func build() -> void:
 	_rod("AntennaRoot",Vector3(-0.66,0.91,-0.12),Vector3(-0.91,1.48,-0.12),0.027,dark)
 	_sphere("AntennaCeramic",Vector3(-0.91,1.48,-0.12),0.075,chalk)
 	_box("LampHousing",Vector3(1.05,0.76,0.40),Vector3(0.30,0.18,0.25),dark)
-	_box("LampGlass",Vector3(1.05,0.76,0.535),Vector3(0.22,0.10,0.018),amber)
+	_lamp_glass=_box("LampGlass",Vector3(1.05,0.76,0.535),Vector3(0.22,0.10,0.018),amber)
+	_lamp_on_material=amber
+	_lamp_off_material=dark
 	_lamp=OmniLight3D.new()
 	_lamp.name="RestrainedSurveyLamp"
 	_lamp.position=Vector3(1.1,0.79,0.72)
@@ -103,10 +108,12 @@ func set_render_enabled(value: bool) -> void:
 func set_lamp_enabled(value: bool) -> void:
 	_requested_light=value
 	if is_instance_valid(_lamp): _lamp.visible=_render_enabled and value
+	if is_instance_valid(_lamp_glass): _lamp_glass.material_override=_lamp_on_material if value else _lamp_off_material
 
 func get_statistics() -> Dictionary:
 	return {"mesh_instances":_meshes,"unique_mesh_resources":_mesh_resources.size(),
-		"material_resources":_materials.size(),"local_lights":int(is_instance_valid(_lamp)),
+		"material_resources":_materials.size(),"material_count_scope":"Explicit hull materials; engine font material is separate.",
+		"local_lights":int(is_instance_valid(_lamp)),
 		"labels":1 if _built else 0,"node_count":_count_nodes(self),
 		"original_geometry":true,"physics_bodies":0,"collision_shapes":0,
 		"per_frame_resource_construction":false}
