@@ -118,6 +118,7 @@ func register_entity(record: Dictionary, body: Node) -> Dictionary:
 	if not adapter.valid() or not body.is_inside_tree():
 		return {"accepted": false, "reason": "invalid_live_body"}
 	if not adapter.apply_record(record) or not adapter.set_authority(true):
+		adapter.set_authority(false)
 		return {"accepted": false, "reason": "initial_body_activation_failed"}
 	var captured: Dictionary = adapter.capture(record)
 	if captured.is_empty() or not U.record_error(captured).is_empty():

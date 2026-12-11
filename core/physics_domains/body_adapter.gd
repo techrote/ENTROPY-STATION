@@ -114,6 +114,10 @@ func apply_record(record: Dictionary) -> bool:
 	record = U.normalized_record(record)
 	if record.is_empty() or not valid():
 		return false
+	if body.has_method("validate_physical_record"):
+		var admitted: Variant = body.call("validate_physical_record", record.duplicate(true))
+		if not admitted is bool or not admitted:
+			return false
 	if body.has_method("import_physical_state") and record["state"].has("adapter"):
 		var imported: Variant = body.call("import_physical_state", record["state"].get("adapter", {}).duplicate(true))
 		if imported is bool and not imported:
