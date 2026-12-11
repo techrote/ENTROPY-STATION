@@ -95,7 +95,7 @@ func _run() -> void:
 	var report: Dictionary = {
 		"schema_version": 1, "test": "fx_render_probe", "checks": _checks,
 		"failures": _failures, "renderer": TELEMETRY.get_renderer_identity(),
-		"mean_linear_rgb_difference": {
+		"mean_viewport_rgb_difference": {
 			"behind_opaque_half": hidden_difference, "behind_open_half": open_difference,
 			"in_front_of_opaque_half": front_difference
 		},

@@ -332,7 +332,7 @@ func _make_debris() -> void:
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.mesh = mesh
 	var max_debris: int = int(_profile.get("debris_per_effect", 12))
-	debris_capacity = clampi(int(descriptor.get("count", 12)), 1, max_debris)
+	debris_capacity = 1 if str(descriptor.get("motion_mode", "decorative")) == "snapshot" else clampi(int(descriptor.get("count", 12)), 1, max_debris)
 	multimesh.instance_count = debris_capacity
 	_debris.multimesh = multimesh
 	add_child(_debris)
@@ -342,6 +342,8 @@ func _make_debris() -> void:
 	var direction: Vector3 = _vector(descriptor.get("direction_xyz", [0, 1, 0]), Vector3.UP)
 	for index: int in debris_capacity:
 		var offset := Vector3(rng.randf_range(-0.5, 0.5), rng.randf_range(-0.5, 0.5), rng.randf_range(-0.5, 0.5)) * extent
+		if str(descriptor.get("motion_mode", "decorative")) == "snapshot":
+			offset = Vector3.ZERO
 		var velocity := Vector3(rng.randf_range(-0.7, 0.7), rng.randf_range(-0.3, 0.6), rng.randf_range(-0.5, 0.5))
 		velocity += direction * (0.15 if persistent else 1.4) * intensity
 		_debris_state.append({
@@ -355,6 +357,10 @@ func _make_debris() -> void:
 func _update_debris(delta: float) -> void:
 	for index: int in _debris_state.size():
 		var state: Dictionary = _debris_state[index]
+		if str(descriptor.get("motion_mode", "decorative")) == "snapshot":
+			var physical_size: Vector3 = _vector(descriptor.get("debris_size_m", [0.14, 0.08, 0.06]))
+			_debris.multimesh.set_instance_transform(index, Transform3D(Basis.IDENTITY.scaled(physical_size), Vector3.ZERO))
+			continue
 		var rotation_value: Vector3 = state["rotation"]
 		rotation_value += (state["spin"] as Vector3) * delta
 		state["rotation"] = rotation_value

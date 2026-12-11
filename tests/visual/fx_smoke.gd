@@ -23,6 +23,13 @@ func _event(sequence: int, kind: String = "sparks", source: String = "test:gener
 	}
 
 func _run() -> void:
+	for shader_path: String in [
+		"res://presentation/fx/shaders/plume.gdshader",
+		"res://presentation/fx/shaders/glow_particle.gdshader",
+		"res://presentation/fx/shaders/hologram.gdshader",
+		"res://presentation/fx/shaders/distortion.gdshader"]:
+		var shader: Shader = load(shader_path)
+		_check(shader != null and shader.get_shader_uniform_list().size() >= 2, "shader compiles/reflection available: " + shader_path)
 	var fx = FX.new()
 	root.add_child(fx)
 	fx.set_process(false)
@@ -143,6 +150,26 @@ func _run() -> void:
 	_check(fx.get_child_count() == 0, "stream unload retires every visual node")
 	_check(fx.get_statistics()["particle_capacity"] == 0, "stream unload releases particle capacity")
 	_check(fx.get_statistics()["tracked_event_sources"] == before_clear_sources, "stream unload preserves replay fences")
+	fx.reset_session()
+	var shard_receipt: Dictionary = fx.set_environment({
+		"environment_id": "test:physical_shard",
+		"fx_regions": [{
+			"id": "physical_shard", "kind": "debris", "position_m": [0, 0, 0],
+			"motion_mode": "snapshot", "source_entity_id": "shard:one", "debris_size_m": [0.2, 0.1, 0.05]
+		}]
+	})
+	_check(shard_receipt["accepted"], "physical shard presentation accepts snapshot mode")
+	var shard_snapshot: Dictionary = {
+		"schema_version": 1, "tick": 1, "sequence": 1, "entity_id": "shard:one", "generation": 1,
+		"position_m": [4, 3, -2]
+	}
+	_check(fx.update_snapshot(shard_snapshot)["accepted"], "physical shard consumes authoritative pose")
+	fx.advance_presentation(12.0)
+	var shard = fx.get_region_nodes()["physical_shard"]
+	_check(shard.position == Vector3(4, 3, -2), "physical shard never drifts beyond supplied pose")
+	_check(shard.get_statistics()["debris_capacity"] == 1, "physical shard has exactly one visual instance")
+	var mesh: MultiMeshInstance3D = shard.get_node("DecorativeDebris")
+	_check(mesh.multimesh.get_instance_transform(0).origin == Vector3.ZERO, "physical shard has no decorative pose offset")
 	fx.reset_session()
 	_check(fx.get_statistics()["tracked_event_sources"] == 0, "explicit session reset clears replay fences")
 	_check(fx.get_statistics()["simulation_authority"] == false, "presentation declares no simulation authority")

@@ -409,6 +409,17 @@ static func validate_region(data: Dictionary) -> String:
 			return field + " must be boolean"
 	if data.has("source_entity_id") and not data["source_entity_id"] is String:
 		return "source_entity_id must be a string"
+	if data.has("motion_mode") and not str(data["motion_mode"]) in ["decorative", "snapshot"]:
+		return "motion_mode must be decorative or snapshot"
+	if str(data.get("motion_mode", "decorative")) == "snapshot":
+		if str(data.get("kind", "")) != "debris" or str(data.get("source_entity_id", "")).is_empty():
+			return "snapshot debris requires a source_entity_id"
+	if data.has("debris_size_m"):
+		if not _valid_vector(data["debris_size_m"], 16.0):
+			return "debris_size_m must contain three finite sizes <=16m"
+		for value: Variant in data["debris_size_m"]:
+			if float(value) <= 0.0:
+				return "debris_size_m dimensions must be positive"
 	if data.has("count"):
 		if not _is_number(data["count"]) or not is_finite(float(data["count"])):
 			return "count must be an integer in [1, 64]"

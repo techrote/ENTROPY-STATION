@@ -10,6 +10,8 @@ the layered compositor. Position coordinates are canonical sector metres:
 +X right, +Y up, +Z towards the side camera. A layer at depth_m D sits at
 world Z = -D. The controller never creates a physics body or modifies habitat
 state. It reads immutable event envelopes and completed entity snapshots.
+Call Node mutation methods on the main thread. Worker integrations must queue
+completed immutable payloads to their main-thread presentation adapter.
 
     const SpatialFX = preload("res://presentation/fx/spatial_fx.gd")
     var fx = SpatialFX.new()
@@ -53,8 +55,9 @@ by controller validation, so callers bypassing the importer are still checked.
 
 Required: id, kind, position_m. IDs are environment-local and unique.
 Optional fields: direction_xyz, extent_m, intensity, colour, enabled,
-source_entity_id, duration_s, count, light_energy, light_range_m, shadow.
-Colours are linear RGB intensity values, not image texture pixels.
+source_entity_id, duration_s, count, light_energy, light_range_m, shadow,
+motion_mode, debris_size_m.
+Colours are authoring RGB values interpreted through Godot colour-property conventions, not image texture pixels; use light_energy for brightness changes.
 Extent is the full size in metres, not half extents. The default direction is
 +Y. Directions are normalized only after finite/nonzero validation.
 
@@ -75,8 +78,10 @@ Supported kinds:
 | light_pulse | Bounded OmniLight3D | Machine illumination/pulse |
 
 Debris trajectories are decorative, not collision-authoritative. Binding the
-group to an entity snapshot moves the representation only. A physical shard
-must still be owned by mission 001 and should publish its completed pose.
+group to an entity snapshot moves the representation only. For a physical shard, use kind=debris, motion_mode=snapshot, a stable
+source_entity_id and debris_size_m. This produces exactly one shard at the
+interpolated completed pose, with no decorative motion or offset. Its physics
+must still be owned by mission 001; this consumer never integrates its velocity.
 No built-in physics is silently substituted for Rapier.
 
 ## Event adapter
@@ -177,8 +182,8 @@ authoritative entity's identity is safe to forget.
 ## Qualification commands
 
     godot --headless --path . --editor --import
-    godot --headless --path . --script tests/visual/fx_smoke.gd
-    godot --path . --rendering-method forward_plus --script tests/visual/fx_render_probe.gd -- --output=user://visual_benchmarks/fx_probe
+    python3 tests/visual/fx_check.py --output artifacts/fx-functional
+    python3 tests/visual/fx_check.py --render --output artifacts/fx-rendered
 
 The smoke suite checks atomic invalid intake, finite inputs, event fencing,
 snapshot interpolation, bounded bursts, quality transitions, retirement,
@@ -188,8 +193,13 @@ It writes exact rendered PNGs and a JSON renderer-identified receipt.
 Headless mode intentionally refuses to claim a rendered probe pass.
 
 Initial source checkpoint was authored during a disconnected execution host.
-Until a real CI/runtime receipt is attached, the commands above are NOT RUN.
-No local NVIDIA/TITAN performance has been asserted.
+Once execution recovered, the first smoke exposed an invalid shader helper
+builtin reference despite an exit code of zero. The helper now receives its
+inverse-projection matrix explicitly. Shader reflection assertions and the
+Python runner's engine-error log gate prevent a false pass of that kind.
+The corrected local Godot 4.7.2 headless run completed 380 checks with no
+assertion or engine errors. Rendered and hardware qualification remain separate;
+see tests/visual/fx_qualification.md and the exact-source runner receipts.
 
 ## Primary API references
 
