@@ -94,6 +94,10 @@ def build(args):
         receipt["engine_version"]=prepared["receipt"]["dependencies"]["engine_version"]
         wrapper=work/"wrapper"
         wrapper.mkdir()
+        if args.engine=="4.7.2-stable":
+            checked=command([engine,"--headless","--path",stage,"--editor","--import"],"prebuild-script-import",reports,receipt,timeout=240)
+            if receipt["commands"][-1]["script_errors"] or "panicked at" in checked:
+                raise RuntimeError("Fixture import failed before native compilation")
         command(["git","init"],"source-init",reports,receipt,wrapper)
         command(["git","config","core.autocrlf","false"],"source-eol",reports,receipt,wrapper)
         command(["git","fetch","--depth=1","https://github.com/appsinacup/godot-rapier-physics.git",WRAPPER_COMMIT],"source-fetch",reports,receipt,wrapper)
@@ -139,7 +143,7 @@ def build(args):
         manifest+="\n[patch.crates-io]\n"
         for name,path in local_sources.items(): manifest+=name+" = { path = "+json.dumps(str(path))+" }\n"
         (wrapper/"Cargo.toml").write_text(manifest,encoding="utf-8",newline="\n")
-        metadata_text=command(["cargo","+"+RUST_TOOLCHAIN,"metadata","--offline","--format-version=1"],"resolve-local-patch",reports,receipt,wrapper)
+        metadata_text=command(["cargo","+"+RUST_TOOLCHAIN,"metadata","--offline","--format-version=1","--features","single-dim2,single-dim3"],"resolve-local-patch",reports,receipt,wrapper)
         metadata_start=metadata_text.find('{"packages"')
         if metadata_start<0: raise RuntimeError("Cargo metadata JSON missing")
         metadata=json.JSONDecoder().raw_decode(metadata_text[metadata_start:])[0]
@@ -203,7 +207,9 @@ def build(args):
     except Exception as error:
         receipt["status"]="BUILD_FAILED"
         receipt["failure"]=type(error).__name__+": "+str(error)
-        (reports/"build-exception.txt").write_text(traceback.format_exc(),encoding="utf-8")
+        trace=traceback.format_exc()
+        (reports/"build-exception.txt").write_text(trace,encoding="utf-8")
+        print("ES_NATIVE_BUILD_FAILURE "+json.dumps({"failure":receipt["failure"],"traceback":trace}),flush=True)
         return 1
     finally:
         receipt["build_elapsed_s"]=time.monotonic()-start

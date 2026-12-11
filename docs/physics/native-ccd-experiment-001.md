@@ -129,3 +129,21 @@ controls qualify the measurement helper. The nonround swept-center chord
 remains only an inscribed-sphere lower bound; it does not certify continuous
 full-hull nonpenetration. Reports retain peak/tail/last overlap, settling time
 or censored observation, rebound, momentum, energy and complete trajectories.
+
+### Retained orchestration failure
+
+[Run 48695333809](https://github.com/techrote/ENTROPY-STATION/actions/runs/48695333809)
+at `72cdff1b739818d09f24124a9d8803120f0029af` stopped all six lanes before
+native compilation with `Unexpected Parry package resolution`. The new
+source-audit query used Cargo metadata with the wrapper's empty default
+feature set, so optional dimensional Parry dependencies were omitted. This
+was a build-orchestration failure, not a physics result or changed source hash.
+
+The exact Linux failed artifact is 16478464494, ZIP SHA256
+`6b15f824e4c3f7318c6c66696c04f35567f8be457396a014c6cc7651d6db36fa`.
+The read-only audit in run 48695650549/job 149681971285 verified those bytes and
+printed the retained traceback. The follow-up metadata query explicitly enables
+both dimensional dependency graphs for inspection; each native compilation
+still enables exactly one dimension. Archive/source pins are unchanged.
+Build exceptions now appear directly in job logs, and the reference-engine
+GDScript import runs before costly native compilation.
