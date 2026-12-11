@@ -111,18 +111,23 @@ def main():
     launcher = 'PLAY-RECIPROCAL-SUPPORT.bat' if args.platform == 'windows' else 'play-reciprocal-support.sh'
     executable = 'EntropyStation.exe' if args.platform == 'windows' else 'EntropyStation.x86_64'
     assert '--es-reciprocal-support' in (args.product / launcher).read_text()
+    # The original Windows launcher waits for the GUI executable, whose stdout is
+    # not a console pipe. Ask that same child to write its own engine log instead.
+    engine_log = (args.reports / 'product-engine.log').resolve()
+    smoke_args = ['--headless', '--fixed-fps', '60', '--log-file', str(engine_log), '--', '--physical-export-smoke']
     guide = '# ENTROPY STATION — scoped physical evaluator\n\nExperimental / Draft / HOLD. Owner hardware acceptance has not been run.\n\n'
     guide += '## Run reciprocal support\n\n'
     if args.platform == 'windows':
         guide += 'Double-click **PLAY-RECIPROCAL-SUPPORT.bat** in this folder. Keep all files and folders together.\n\n'
-        command = ['cmd.exe', '/d', '/c', launcher, '--headless', '--fixed-fps', '60', '--', '--physical-export-smoke']
+        assert (args.product / launcher).read_bytes() == b'@echo off\r\ncd /d "%~dp0"\r\nstart "" /wait "%~dp0EntropyStation.exe" %* -- --es-reciprocal-support\r\n'
+        command = ['cmd.exe', '/d', '/c', launcher, *smoke_args]
     else:
         guide += 'GitHub artifact ZIPs normalize file permissions. In this extracted folder run:\n\n```sh\nchmod +x EntropyStation.x86_64 play-reciprocal-support.sh\n./play-reciprocal-support.sh\n```\n\n'
         (args.product / executable).chmod(0o755)
         (args.product / launcher).chmod(0o755)
-        command = ['./' + launcher, '--headless', '--fixed-fps', '60', '--', '--physical-export-smoke']
+        command = ['./' + launcher, *smoke_args]
     guide += 'The ordinary 000PLAY.bat / play.sh launcher retains the unpaired support control. The reciprocal launcher enables the support mode used by the scoped application checks.\n\n'
-    guide += '## Known qualification boundary\n\nThe actual support population passes, but two cutter collision checks and54 of990 advanced collision checks remain adverse. This product is not globally physics-qualified. No tolerance or negative control was changed. Repackaging does not create a new physics result.\n\n'
+    guide += '## Known qualification boundary\n\nThe actual support population passes, but two cutter collision checks and 54 of 990 advanced collision checks remain adverse. This product is not globally physics-qualified. No tolerance or negative control was changed. Repackaging does not create a new physics result.\n\n'
     guide += 'Exact source, original artifact and payload hashes are in EVALUATOR-PROVENANCE.json. The original MANIFEST.json remains byte-for-byte unchanged. Full scientific evidence: ' + config['science_url'] + '\n'
     (args.product / '000-START-HERE.md').write_text(guide, encoding='utf-8')
     provenance = {'schema_version': 1, 'operation': 'PRODUCT_ONLY_REPACKAGING_NO_NATIVE_REBUILD',
@@ -132,15 +137,21 @@ def main():
         'original_payload_files_verified': len(manifest['files']), 'original_payload_bytes_changed': False,
         'packaging_source_commit': os.environ.get('GITHUB_SHA', 'LOCAL'),
         'required_launcher': launcher, 'linux_permission_restore_required': args.platform == 'linux',
-        'qualification_scope': 'Previously authenticated1910 and exact-native positive/control scope; global D021 rejected D031',
+        'qualification_scope': 'Previously authenticated 1910 and exact-native positive/control scope; global D021 rejected D031',
         'owner_hardware_acceptance': 'NOT_RUN'}
     (args.product / 'EVALUATOR-PROVENANCE.json').write_text(json.dumps(provenance, indent=2) + '\n')
     completed = subprocess.run(command, cwd=args.product.resolve(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
     (args.reports / 'product-reciprocal-launch.log').write_bytes(completed.stdout)
-    rows = [json.loads(line.split(' ', 1)[1]) for line in completed.stdout.decode(errors='replace').splitlines()
+    attempt = {'command': command, 'cwd': str(args.product.resolve()), 'launcher_sha256': sha(args.product / launcher),
+               'returncode': completed.returncode, 'windows_child_wait': args.platform == 'windows',
+               'engine_log_exists': engine_log.is_file(), 'stdout_bytes': len(completed.stdout)}
+    (args.reports / 'launch-attempt.json').write_text(json.dumps(attempt, indent=2) + '\n')
+    assert engine_log.is_file(), 'The actual exported child did not write its requested engine log'
+    engine_output = engine_log.read_bytes()
+    rows = [json.loads(line.split(' ', 1)[1]) for line in engine_output.decode(errors='replace').splitlines()
             if line.startswith(('ES_PHYSICAL_RESULT ', 'ES_EXPORTED_RESULT '))]
     results = [row for row in rows if row.get('suite') == 'export']
-    assert completed.returncode == 0 and len(results) == 1, completed.stdout.decode(errors='replace')
+    assert completed.returncode == 0 and len(results) == 1, engine_output.decode(errors='replace')
     result = results[0]
     assert result['checks'] == 7 and result['failures'] == 0 and result['reciprocal_support_active'] is True
     assert result['rapier_version_3d'] == reciprocal['rapier_version_3d']
@@ -157,6 +168,7 @@ def main():
         'source_payload_bytes_changed': False, 'reciprocal_launcher': launcher,
         'launch_command': command, 'launch_result': result, 'returncode': completed.returncode,
         'launch_log_sha256': sha(args.reports / 'product-reciprocal-launch.log'),
+        'engine_log_sha256': sha(engine_log),
         'qualification_scope': 'Packaging layout and unchanged launcher only; no new physics qualification'}
     (args.reports / 'repackage-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps({key: receipt[key] for key in ('status', 'platform', 'source_payload_bytes_changed', 'payload_files')}))
