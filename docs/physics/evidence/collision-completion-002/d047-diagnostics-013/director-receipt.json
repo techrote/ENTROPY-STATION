@@ -33,6 +33,26 @@
     "incoming_control_failures": 0,
     "raw_sha256": "051399478633a7dbcb74072865366aa3604f122628b826c364722081f5eed6dc",
     "maximum_depth_m": 1.9999999999999998,
+    "depth_scope": {
+      "overall_maximum_includes_masked_controls": true,
+      "maximum_masked_control_geometric_overlap_m": 1.9999999999999998,
+      "maximum_masked_control_native_query_overlap_m": 2.0,
+      "maximum_collision_enabled_depth_m": 0.23661276337260095,
+      "maximum_collision_enabled_native_query_depth_m": 0.23661263287067413,
+      "overall_maximum_cases": [
+        "progress0_wren_yaw15_masked_60hz",
+        "progress0_wren_yaw15_masked_120hz",
+        "progress0_wren_yaw15_masked_240hz",
+        "progress1_wren_yaw15_masked_60hz",
+        "progress1_wren_yaw15_masked_120hz",
+        "progress1_wren_yaw15_masked_240hz",
+        "progress2_wren_yaw15_masked_60hz",
+        "progress2_wren_yaw15_masked_120hz",
+        "progress2_wren_yaw15_masked_240hz"
+      ],
+      "collision_enabled_maximum_case": "progress0_wren_yaw15_60hz",
+      "interpretation": "The2m maximum is actual geometric overlap in nine collision-masked Wren pass-through controls: f64 oriented-box SAT and direct native signed-contact query agree. It is not a sentinel or active solver-contact depth. The immutable original check explicitly exempts masked controls from the5mm collision-response bound.236.613mm is the maximum collision-enabled depth, not the overall maximum."
+    },
     "maximum_measured_angular_momentum_error": 0.021968494406892636,
     "adverse_cases": [
       {
@@ -335,7 +355,7 @@
   ],
   "recommendation": "Retain D055 only within its existing scoped qualification, subject to parent review of this additional adversity. D047 is adverse18/504, with all144 motion checks passing. Existing successor rejections stand. No global physical acceptance.",
   "limits": [
-    "The236.613mm boosted-Wren depth and nine near-miss reactions are retained; zero stalls does not establish collision correctness",
+    "The collision-enabled maximum236.613mm boosted-Wren depth, nine near-miss reactions and overall2m masked-control geometric overlap are all retained; zero stalls does not establish collision correctness",
     "D047 cannot execute the immutable216 instrument because rejected-continuation APIs are absent. No API adapter, native transplant,216 physical failure count or216 pass is claimed",
     "Only504 executed; original120/990, actual Godot3737/1910 and portable wrapper contents were not rerun or modified",
     "The additional measured H values are diagnostic records, not a replacement for the original synchronized momentum oracle"
