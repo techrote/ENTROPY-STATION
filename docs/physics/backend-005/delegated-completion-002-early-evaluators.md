@@ -32,7 +32,9 @@ The capsule/BVH products pass the original207-check application collision probe 
 
 Download the artifact, extract it, then find the inner `ENTROPY-STATION-Physical-*.zip` under its `portable` directory and extract that entire ZIP. Keep the executable, PCK, native libraries and notices together. In the final `EntropyStation` folder, Windows users run `000PLAY.bat`; Linux users run `play.sh` (restore executable permission if their extractor drops it). All six packages include these launchers. See each package's `START-HERE.md` and `OWNER-GUIDE.md`.
 
-Each candidate is independently selectable through its included `NATIVE-CANDIDATE.json` and source build recipe. Use`--native-candidate /absolute/package/native-candidate.json` with the matching engine selector; do not substitute4.8 native libraries into a4.7.2 product. Combining fixes requires a separately identified native build and qualification. Production dependency locks and mission004 active dependencies are unchanged.
+For source integration, use the complete `native/` directory from the outer CI artifact and preserve its directory structure. The installer selector is `--native-candidate /absolute/artifact/native/native-candidate.json`, using the actual lowercase filename and the matching `--engine 4.7.2-stable` or `--engine 4.8-stable`. Scheduling artifacts place this directory under `ENTROPY-STATION/ENTROPY-STATION/artifacts/cooperative/`; compatibility artifacts place it at their root. Keep its original `binaries/`, source witnesses and lowercase `native-build.json` alongside the manifest.
+
+The final portable game contains uppercase `NATIVE-CANDIDATE.json` and `NATIVE-BUILD.json` as provenance copies, with runtime libraries relocated for the exported application. Those copies document the playable product; source installation requires the outer artifact directory described above. Combining fixes requires a separately identified native build and qualification. Production dependency locks and mission004 active dependencies are unchanged.
 
 ## Evidence interpretation
 

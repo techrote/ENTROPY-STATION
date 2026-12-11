@@ -22,6 +22,10 @@ This compact ledger records director decisions; workstream details remain in the
 | D017 | Capsule prototype remains unselected after reversed-order asymmetry; require no-regression and unordered world-contact/normal equivalence. This does not block early scheduling/compatibility delivery. |
 | D016 | Add separate stockCCD native120 matching wrapper source/features; retain historical priorCCD120 unchanged and labelled. Avoid repeating full cold builds merely for labelling. |
 
+## Early delivery acceptance
+
+D018: the director independently reviewed publication `0bf17f1a1464842aca708f8c91a2b24fee5b5eb6`, confirmed PR4 draft/open/unmerged with unchanged base, and accepted the six early evaluators within their documented evidence scope. Source integration uses the outer artifact's lowercase `native/native-candidate.json` and intact directory structure; portable uppercase metadata remains provenance. The corrected recipe does not require repeating authenticated export tests.
+
 ## Protected source and mode boundaries
 
 The shared-file review found collision additions in the native builder/selectors and CCD/contact-recycling files; momentum adds modes in `native_momentum_005.py` and private skipped-serialization native state. There is no requested serialization/ABI change or production dependency-lock change. Integration must retain the union of explicit selectors.
