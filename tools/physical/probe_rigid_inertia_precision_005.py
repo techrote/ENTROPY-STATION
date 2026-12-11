@@ -43,6 +43,9 @@ def main() -> int:
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--reports", type=Path, required=True)
     p.add_argument("--target", type=Path, required=True)
+    p.add_argument("--shared-parry", type=Path, help="Read-only authenticated Parry source for warm-target reuse")
+    p.add_argument("--inverse", choices=("published-f32", "coherent-f64"), default="published-f32",
+                   help="Keep historical midpoint inverse, or derive it from the same principal inertia as retained world-H")
     args = p.parse_args()
     work, reports, target = (x.resolve() for x in (args.work, args.reports, args.target))
     for path in (work, reports, target):
@@ -81,8 +84,33 @@ def main() -> int:
         (reports / "rigid-unit-inertia.patch").write_text(patch)
         receipt["native_changes"] = [{"path": "rapier3d/src/dynamics/rigid_body.rs", "before_sha256": before_sha,
                                       "after_sha256": digest(native), "patch_sha256": digest(reports / "rigid-unit-inertia.patch")}]
+        if args.inverse == "coherent-f64":
+            worker = work / "rapier3d/src/dynamics/solver/staged_island_solver/worker.rs"
+            worker_before, worker_sha = worker.read_text(), digest(worker)
+            anchor = '''let inverse = na::Vector3::new(gyro.inv_principal_inertia.x as f64,
+                                gyro.inv_principal_inertia.y as f64, gyro.inv_principal_inertia.z as f64);'''
+            replacement = '''// Use the inverse of the same principal inertia that defines
+                            // retained world-H. A separately rounded Real inverse is a
+                            // different constitutive matrix in the f64 midpoint solve.
+                            let inverse = na::Vector3::new(1.0 / gyro.principal_inertia.x as f64,
+                                1.0 / gyro.principal_inertia.y as f64, 1.0 / gyro.principal_inertia.z as f64);'''
+            if worker_before.count(anchor) != 1:
+                raise ValueError("Midpoint inverse-inertia source must uniquely match")
+            worker_after = worker_before.replace(anchor, replacement)
+            worker.write_text(worker_after)
+            patch_path = reports / "coherent-midpoint-inverse.patch"
+            patch_path.write_text("".join(difflib.unified_diff(worker_before.splitlines(True), worker_after.splitlines(True),
+                                 "a/src/dynamics/solver/staged_island_solver/worker.rs", "b/src/dynamics/solver/staged_island_solver/worker.rs")))
+            receipt["native_changes"].append({"path": "rapier3d/src/dynamics/solver/staged_island_solver/worker.rs",
+                                               "before_sha256": worker_sha, "after_sha256": digest(worker), "patch_sha256": digest(patch_path)})
         manifest = work / "probe/Cargo.toml"
         manifest.write_text(manifest.read_text().replace(str(args.base_work.resolve()), str(work)))
+        if args.shared_parry:
+            shared_parry = args.shared_parry.resolve()
+            if source_rows(shared_parry) != canonical_rows(binding["source_inventory"]["parry3d"]):
+                raise ValueError("Shared Parry source differs from bound inventory")
+            manifest.write_text(manifest.read_text().replace(str(work / "parry3d"), str(shared_parry)))
+            receipt["shared_parry_source"] = str(shared_parry)
         env = os.environ.copy()
         env.update(CARGO_TARGET_DIR=str(target), CARGO_BUILD_JOBS="1", CARGO_INCREMENTAL="0",
                    CARGO_PROFILE_DEV_DEBUG="0", CARGO_PROFILE_DEV_OPT_LEVEL="1")
@@ -103,10 +131,12 @@ def main() -> int:
         build = run(["cargo", "+" + RUST_TOOLCHAIN, "build", "--locked", "--offline"], "build", 900)
         if build.returncode:
             raise RuntimeError("Experimental native compilation failed")
+        if args.shared_parry and source_rows(shared_parry) != canonical_rows(binding["source_inventory"]["parry3d"]):
+            raise ValueError("Shared Parry source changed during compilation")
         executable = work / "native-unit-frame-momentum"
         shutil.copy2(target / "debug/entropy-native-momentum", executable)
         receipt.update(status="BUILT_NOT_PHYSICS_QUALIFIED", executable=str(executable), executable_sha256=digest(executable),
-                       original_probe_sha256=PROBE_SOURCE_SHA256, mode="state-joints-v2-unit-frame-prototype",
+                       original_probe_sha256=PROBE_SOURCE_SHA256, mode="state-joints-v2-unit-frame-" + args.inverse + "-prototype",
                        precision=base["precision"], ccd_mode=base["ccd_mode"], probe_feature_union=expected)
         # Keep the actual four-library base binding separate: this modified crate
         # has not been built into the wrapper or authenticated as that package.
