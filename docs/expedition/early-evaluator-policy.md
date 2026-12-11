@@ -21,7 +21,8 @@ when the sole failed population is `physical_vessels_test.gd`, its process reach
 the unchanged 360-second timeout with code 124, and no script error is recorded.
 The complete ordinary application campaign, standalone native expedition, optional
 scar route, cross-authority contract tests, physical state/constraint/transaction
-tests, presentation boundary and application launch must all pass on that exact
+tests, near-goal navigation regression, actual native worker configuration,
+presentation boundary and application launch must all pass on that exact
 stage. Missing, duplicate or partial populations cannot satisfy the publisher.
 
 The failed vessel result stays **FAIL**. The complete qualification report stays
@@ -33,7 +34,7 @@ deadline, worker count, native library or physical admission is changed.
 
 Assertion failures, script failures, missing source integrity, any second failed
 population, and any other test timeout prevent even this early delivery. The
-policy is covered by nine focused refusal/publication boundary tests. The recorded
+policy is covered by ten focused refusal/publication boundary tests. The recorded
 timeout budget and elapsed time must both retain the original 360-second boundary.
 Source, dependency and configuration integrity is verified again after every test
 has finished and must match the original admitted stage. A failed freshly extracted

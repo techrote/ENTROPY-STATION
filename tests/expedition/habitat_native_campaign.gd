@@ -281,14 +281,18 @@ func move_2d(target: Vector3, limit: int = 1800, climb: bool = false, interactio
 			move = basis.transposed() * desired / float(physical.actor.session.profile.eva_speed_m_s)
 		else:
 			move = Vector3(clampf(error.x * 0.8, -0.65, 0.65), clampf(error.y * 0.8, -1.0, 1.0) if climb else 0.0, 0)
-		if absf(error.x) > 0.8 and absf(velocity.x) < 0.12 and physical.actor.grounded:
+		# A low obstacle can block the last fraction of a metre. Keep ordinary
+		# recovery active until horizontal arrival, without jumping while only
+		# the existing vertical/speed conditions are still settling.
+		var recovery_active: bool = _navigation_recovery_active(error)
+		if recovery_active and absf(velocity.x) < 0.12 and physical.actor.grounded:
 			stalled_ticks += 1
 		else:
 			stalled_ticks = 0
 		# A visible physical crate is an actual obstacle. Use the ordinary jump
 		# command when blocked; never alter a body transform or velocity.
 		var low_obstacle: bool = false
-		if absf(error.x) > 0.8:
+		if recovery_active:
 			var feet_ray: Vector3 = p - Vector3(0, 0.55, 0)
 			low_obstacle = not physical.actor._ray(feet_ray, feet_ray + Vector3(signf(error.x) * 1.2, 0, 0)).is_empty()
 		var jump: bool = physical.actor.grounded and ((climb and error.y > 1.0 and i % 45 < 2) or (low_obstacle or stalled_ticks > 25) and i % 45 < 2)
@@ -296,6 +300,11 @@ func move_2d(target: Vector3, limit: int = 1800, climb: bool = false, interactio
 		await ticks(1)
 	findings["navigation_failure"] = {"stage": stage, "target_m": arr(target), "position_m": arr(physical.actor_position_m()), "mode": physical.actor.session.mode, "propellant_ns": physical.actor.session.propellant_ns, "location": physical.location_snapshot(), "velocity_px": str(physical.actor.linear_velocity), "last_plan": str(physical.actor.last_plan)}
 	return false
+
+func _navigation_recovery_active(error: Vector3) -> bool:
+	# Preserve the original horizontal arrival boundary. The focused native
+	# regression overrides this hook to reproduce the old >0.8 m gate.
+	return absf(error.x) >= 0.22
 
 func go(alias: String) -> bool:
 	var target: String = str(bridge.world.roles[alias])
@@ -379,11 +388,52 @@ func act(action: String, target: String, params: Dictionary = {}) -> bool:
 	var target_position: Vector3 = vec(point.world_position_m)
 	if not check(await move_2d(target_position, 1800, false, str(point.id)), "physical approach within declared reach to " + action):
 		return false
+	var issued_tick: int = Engine.get_physics_frames()
 	var receipt: Dictionary = await _perform_field(action, target, params)
+	if not receipt.get("ok", false):
+		_capture_field_refusal(action, target, target_position, issued_tick, receipt)
 	if not check(receipt.ok, "confirmed operation " + action + ": " + str(receipt)):
 		return false
 	check(absf(physical.inventory_mass_kg - bridge.gameplay.inventory.mass_kg()) < 0.00001, "single inventory mass after " + action)
 	return true
+
+func _capture_field_refusal(action: String, target: String, target_m: Vector3, issued_tick: int, receipt: Dictionary) -> void:
+	# This witness preserves the failed assertion and never retries the action.
+	# Its query is a later read-only observation, not the original contact.
+	var witness: Dictionary = {"action": action, "target": target, "stage": stage,
+		"command_issued_tick": issued_tick, "receipt_observed_tick": Engine.get_physics_frames(),
+		"receipt": receipt.duplicate(true), "navigation_target_m": arr(target_m),
+		"physical_snapshot": physical.capture_state(), "location": physical.location_snapshot(),
+		"inventory": bridge.gameplay.inventory.snapshot(), "construction": bridge.gameplay.construction.snapshot()}
+	if action in ["construct", "establish_refuge"] and physical.actor is RigidBody2D:
+		var query := PhysicsShapeQueryParameters2D.new()
+		var box := RectangleShape2D.new()
+		box.size = Vector2(0.55, 0.55) * 64.0
+		query.shape = box
+		query.transform = Transform2D(0, Vector2(target_m.x, -target_m.y) * 64.0)
+		query.collision_mask = 7
+		var observed_tick: int = Engine.get_physics_frames()
+		var hits: Array = physical.interior.get_world_2d().direct_space_state.intersect_shape(query, 8)
+		var observed: Array = []
+		for hit: Dictionary in hits:
+			var collider: Object = hit.get("collider")
+			var row: Dictionary = {"instance_id": hit.get("collider_id", 0), "shape_index": hit.get("shape", -1)}
+			if is_instance_valid(collider) and collider is Node:
+				row["node_path"] = str(collider.get_path())
+				row["entity_id"] = physical.PLAYER if collider == physical.actor else str(collider.get_meta("entity_id", ""))
+				if collider is Node2D:
+					row["world_position_m"] = [collider.global_position.x / 64.0, -collider.global_position.y / 64.0, 0.0]
+					row["rotation_rad"] = collider.global_rotation
+				if collider is CollisionObject2D:
+					row["collision_layer"] = collider.collision_layer
+					row["collision_mask"] = collider.collision_mask
+			observed.append(row)
+		witness["placement_query_observation"] = {"tick": observed_tick,
+			"timing": "read-only repeat after the refusal; not the original exact contact",
+			"centre_m": arr(target_m), "size_m": [0.55, 0.55], "collision_mask": 7,
+			"max_results": 8, "hits": observed}
+	if not findings.has("field_refusals"): findings["field_refusals"] = []
+	if findings.field_refusals.size() < 4: findings.field_refusals.append(witness)
 
 func _driver_failure() -> Dictionary:
 	return driver.failure if driver != null else {}

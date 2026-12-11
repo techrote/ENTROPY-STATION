@@ -143,3 +143,54 @@ jobs:
           path: artifacts/donors
           if-no-files-found: error
           retention-days: 30
+  worker_profile_one:
+    name: Experimental one-worker full qualification / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/es-004-cache
+          key: es-004-dependencies-${{ runner.os }}-${{ hashFiles('addons/rapier/*.json') }}
+      - name: Verify every retained helper with explicit exit aggregation
+        shell: python
+        run: |
+          import json, pathlib, subprocess, sys
+          commands=[
+              [sys.executable,'tools/validate_foundation.py'],
+              [sys.executable,'-m','unittest','discover','-s','tests/physical','-p','test_*.py','-v'],
+              [sys.executable,'tests/visual/source_identity_test.py'],
+              [sys.executable,'tests/visual/fx_trace_analysis_test.py'],
+              [sys.executable,'tests/visual/foundry_validation_test.py'],
+          ]
+          results=[]
+          for command in commands:
+              result={'command':command,'returncode':subprocess.call(command)}
+              results.append(result)
+              print(json.dumps(result),flush=True)
+          output=pathlib.Path('artifacts/workers1/helper-command-results.json')
+          output.parent.mkdir(parents=True,exist_ok=True)
+          output.write_text(json.dumps(results,indent=2)+'\n')
+          sys.exit(1 if any(result['returncode']!=0 for result in results) else 0)
+      - name: Qualify full cumulative and donor populations with explicit one-worker profile
+        if: ${{ !cancelled() }}
+        run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 workers1" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/workers1 --native-worker-threads 1 --donors --package
+      - name: Retain unchanged extended qualification on this profile
+        if: ${{ always() && !cancelled() }}
+        run: python tools/physical/extended_qualification.py --stage "${{ runner.temp }}/ES 004 workers1" --output artifacts/workers1/extended
+      - name: Retain separately labelled profile and every adverse result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: expedition-004-workers1-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/workers1
+          if-no-files-found: error
+          retention-days: 30

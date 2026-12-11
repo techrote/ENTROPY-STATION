@@ -15,6 +15,8 @@ class ExpeditionDeliveryPolicy(unittest.TestCase):
     def complete(self):
         return {'source':{'dirty':False},'stage_integrity':{'accepted':True},
             'stage_integrity_after_tests':{'accepted':True},
+            'native_worker_profile':{'requested_threads':2},
+            'native_worker_configuration':{'requested_threads':2,'observed_threads':2,'failures':[]},
             'selected_assets_verified':True,'application_smoke':{'checks':9,'failures':[]},
             'results':[{'suite':name,'pass':True,'returncode':0,'timed_out':False,'script_errors':[]}
                 for name in sorted(policy.CORE_SUITES|{policy.VESSEL_SUITE})]}
@@ -79,6 +81,12 @@ class ExpeditionDeliveryPolicy(unittest.TestCase):
     def test_post_qualification_mutation_or_missing_recheck_prevents_publication(self):
         for after in (None,{'accepted':True,'source':'different'}, {'accepted':False}):
             report=self.timed_out();report['stage_integrity_after_tests']=after
+            self.assertFalse(policy.delivery_decision(report,True)['allowed'])
+
+    def test_actual_runtime_worker_observation_is_required(self):
+        for observed in ({}, {'requested_threads':2,'observed_threads':1,'failures':[]},
+                         {'requested_threads':2,'observed_threads':2,'failures':['backend']}):
+            report=self.timed_out();report['native_worker_configuration']=observed
             self.assertFalse(policy.delivery_decision(report,True)['allowed'])
 
 

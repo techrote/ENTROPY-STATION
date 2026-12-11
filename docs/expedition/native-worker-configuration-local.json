@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "scope": "Actual Godot runtime configuration in explicit minimal Linux fixtures; no expedition stability, OS-thread census, owner-hardware or release claim",
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "configuration_test_sha256": "95e8fcc27c353de3f3a2e416c0da26fa44f2928217b14ceb3b565b695d218c18",
+  "source_base_commit": "97d8007f983a0494df808166bcdbbf4aff9e6a8e",
+  "source_was_working_tree": true,
+  "observations": [
+    {
+      "backend_2d": "RapierPhysicsServer2D",
+      "backend_3d": "RapierPhysicsServer3D",
+      "checks": 23,
+      "evidence_class": "actual_godot_configuration_observation",
+      "failures": [],
+      "hardware_acceptance": false,
+      "observed_threads": 2,
+      "physics_ticks_per_second": 60,
+      "profile_id": "rapier-workers-2",
+      "requested_threads": 2,
+      "source_commit": "97d8007f983a0494df808166bcdbbf4aff9e6a8e",
+      "elapsed_s": 0.3011729240006389,
+      "returncode": 0,
+      "log_sha256": "ba77625736a722fa48e4c4ffc65e6369a836c5dafad0566fc93beb3296593bdc"
+    },
+    {
+      "backend_2d": "RapierPhysicsServer2D",
+      "backend_3d": "RapierPhysicsServer3D",
+      "checks": 23,
+      "evidence_class": "actual_godot_configuration_observation",
+      "failures": [],
+      "hardware_acceptance": false,
+      "observed_threads": 1,
+      "physics_ticks_per_second": 60,
+      "profile_id": "rapier-workers-1",
+      "requested_threads": 1,
+      "source_commit": "97d8007f983a0494df808166bcdbbf4aff9e6a8e",
+      "elapsed_s": 0.16704539300008037,
+      "returncode": 0,
+      "log_sha256": "9a8c6173bc57a1de4fa3c8b0af83ad1bff770959c16bd5c3b1c2697c2b9a8373"
+    }
+  ],
+  "python_helper_result": {
+    "tests": 106,
+    "failures": 0,
+    "errors": 0,
+    "successful": true,
+    "log_sha256": "492756ac672fce8c1a80e2e7761adb7d101cab4b91b73bdeafec65af5647b7eb",
+    "scope": "Python helpers only; actual native configuration observations are separate"
+  },
+  "existing_workflow_preserved_as_exact_prefix": true,
+  "default_two_worker_installer_unchanged": true,
+  "physical_owner_acceptance": false
+}

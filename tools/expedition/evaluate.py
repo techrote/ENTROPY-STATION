@@ -32,6 +32,7 @@ from delivery_policy import delivery_decision
 
 SCENE = 'res://scenes/expedition/anchorage.tscn'
 MARKER = 'ES_EXPEDITION_SMOKE='
+CONFIGURATION_MARKER = 'ES_EXPEDITION_NATIVE_CONFIGURATION='
 DISPOSITION = 'EXPERIMENTAL_DRAFT_HOLD'
 ERROR = re.compile(r'^(?:SCRIPT ERROR:|SHADER ERROR:|ERROR:)', re.MULTILINE)
 DONOR_SUITES = [
@@ -56,7 +57,54 @@ def identity():
     return {'commit':git('rev-parse','HEAD'), 'tree':git('rev-parse','HEAD^{tree}'),
             'dirty':bool(git('status','--porcelain','--untracked-files=no'))}
 
-def stage_project(stage, cache):
+def configure_native_workers(stage, threads):
+    """Change only the freshly installed override's supported worker setting."""
+    if type(threads) is not int or threads not in (1,2):
+        raise ValueError('Native worker threads must be exactly 1 or 2')
+    path=Path(stage)/'override.cfg'
+    original=path.read_bytes()
+    lines=original.splitlines(keepends=True)
+    section=b''
+    changed=[]
+    matches=0
+    for line in lines:
+        value=line.rstrip(b'\r\n')
+        if value.startswith(b'[') and value.endswith(b']'):
+            section=value
+        if value.startswith(b'rapier/solver/num_threads='):
+            if section!=b'[physics]' or value!=b'rapier/solver/num_threads=2':
+                raise ValueError('Fresh pinned installation has an unexpected native worker setting')
+            matches+=1
+            line=b'rapier/solver/num_threads='+str(threads).encode('ascii')+line[len(value):]
+        changed.append(line)
+    if matches!=1:
+        raise ValueError('Fresh pinned installation must declare exactly one native worker setting')
+    configured=b''.join(changed)
+    if configured!=original:
+        path.write_bytes(configured)
+    return {'setting_key':'physics/rapier/solver/num_threads','default_threads':2,
+        'requested_threads':threads,'only_setting_changed':configured!=original,
+        'installed_override_sha256':hashlib.sha256(original).hexdigest(),
+        'configured_override_before_scene_sha256':hashlib.sha256(configured).hexdigest()}
+
+def native_configuration(log, profile):
+    text=Path(log).read_text(encoding='utf-8',errors='replace')
+    rows=[json.loads(line[len(CONFIGURATION_MARKER):]) for line in text.splitlines() if line.startswith(CONFIGURATION_MARKER)]
+    if len(rows)!=1:
+        raise RuntimeError('Expected one actual native worker configuration receipt')
+    result=rows[0]
+    if (result.get('failures')!=[] or result.get('checks',0)<23
+            or result.get('profile_id')!=profile['id']
+            or result.get('requested_threads')!=profile['requested_threads']
+            or result.get('observed_threads')!=profile['requested_threads']
+            or result.get('source_commit')!=profile['source']['commit']
+            or result.get('backend_2d')!='RapierPhysicsServer2D'
+            or result.get('backend_3d')!='RapierPhysicsServer3D'
+            or result.get('physics_ticks_per_second')!=60):
+        raise RuntimeError('Actual Godot native worker configuration differs from requested profile')
+    return result
+
+def stage_project(stage, cache, native_worker_threads=2):
     source = identity()
     if source['dirty']:
         raise RuntimeError('Publish a source checkpoint before exact-source evaluation')
@@ -77,12 +125,24 @@ def stage_project(stage, cache):
     installed = install(stage, cache_dir=cache)
     dependency = json.loads(Path(installed['receipt']).read_text(encoding='utf-8'))
     dependency['engine_binary_sha256']=sha256(Path(installed['engine']))
+    worker_change=configure_native_workers(stage,native_worker_threads)
     # Explicit main scene selection; original laboratory launchers select theirs.
     with (stage / 'override.cfg').open('a', encoding='utf-8') as out:
         out.write('\n[application]\nrun/main_scene="' + SCENE + '"\n')
+    profile={'schema_version':1,'id':'rapier-workers-'+str(native_worker_threads),
+        'requested_threads':native_worker_threads,'default_threads':2,
+        'experimental':native_worker_threads==1,'setting_key':'physics/rapier/solver/num_threads',
+        'source':source.copy(),'engine_binary_sha256':dependency['engine_binary_sha256'],
+        'rapier_tag':dependency['rapier_tag'],'rapier_source_commit':dependency['rapier_source_commit'],
+        'generated_override_sha256':sha256(stage/'override.cfg'),'configuration_change':worker_change,
+        'qualification_claim':'Not asserted by configuration; see exact-stage qualification results',
+        'hardware_acceptance':False}
+    write_json(stage/'native-worker-profile.json',profile)
+    dependency['native_worker_profile']=profile
+    write_json(Path(installed['receipt']),dependency)
     receipt = {'schema_version':2,'source':source, 'source_files':source_files, 'dependencies':dependency,
-        'engine_version':'4.7.2-stable','scene':SCENE,
-        'generated_configuration':{path:sha256(stage/path) for path in ('override.cfg','.godot/extension_list.cfg')},
+        'engine_version':'4.7.2-stable','scene':SCENE,'native_worker_profile':profile,
+        'generated_configuration':{path:sha256(stage/path) for path in ('override.cfg','.godot/extension_list.cfg','native-worker-profile.json')},
         'application':SCENE, 'disposition':DISPOSITION,
         'hardware_acceptance':False, 'created_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
     write_json(stage / 'expedition-source.json', receipt)
@@ -221,6 +281,10 @@ def package(stage, executable, receipt, cache, output, qualification=None):
                 shutil.copy2(source,product/source.name)
     if qualification is not None:
         write_json(product/'QUALIFICATION.json',qualification)
+        write_json(product/'NATIVE-WORKER-PROFILE.json',{
+            'configuration':receipt['native_worker_profile'],
+            'actual_godot_observation':qualification.get('native_worker_configuration'),
+            'qualification_status':qualification['status'],'hardware_acceptance':False})
         evidence=product/'qualification-evidence'
         evidence.mkdir()
         for log in output.glob('*.log'):
@@ -231,10 +295,14 @@ def package(stage, executable, receipt, cache, output, qualification=None):
         if outcome['classification']=='EARLY_EVALUATOR_WITH_RETAINED_NATIVE_STALL':
             start=product/'README.md'
             start.write_text('> **EARLY EVALUATOR — QUALIFICATION REMAINS FAIL.** The full ordinary expedition passed, but the unchanged five-vessel native process timed out. Intermittent native stalls remain unresolved. See [QUALIFICATION.json](QUALIFICATION.json) and the [physical owner guide](physical-owner-guide.md). No native correction or owner acceptance is claimed.\n\n'+start.read_text(encoding='utf-8'),encoding='utf-8')
+        if receipt['native_worker_profile']['requested_threads']==1:
+            start=product/'README.md'
+            start.write_text('> **EXPERIMENTAL NATIVE WORKER PROFILE: 1.** This evaluator explicitly selects one worker for the unchanged stock Rapier backend. The default remains two workers. This configuration is not a native correction or physical owner acceptance; see [the bound profile and actual Godot observation](NATIVE-WORKER-PROFILE.json) and [qualification](QUALIFICATION.json). Historical two-worker failures remain retained.\n\n'+start.read_text(encoding='utf-8'),encoding='utf-8')
     write_json(product/'DELIVERY.json',receipt)
     files={p.relative_to(product).as_posix():sha256(p) for p in sorted(product.rglob('*')) if p.is_file()}
     write_json(product/'MANIFEST.json',{'schema_version':1,'source':receipt['source'],'files':files})
-    archive=output/('ENTROPY-STATION-004-'+platform.system()+'-'+receipt['source']['commit'][:12]+'.zip')
+    profile_suffix='-workers1' if receipt['native_worker_profile']['requested_threads']==1 else ''
+    archive=output/('ENTROPY-STATION-004-'+platform.system()+profile_suffix+'-'+receipt['source']['commit'][:12]+'.zip')
     try:
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as target:
             for path in sorted(product.rglob('*')):
@@ -265,6 +333,7 @@ def package(stage, executable, receipt, cache, output, qualification=None):
         raise
     write_json(output/'delivery-receipt.json',{'source':receipt['source'],'artifact':archive.name,
         'bytes':archive.stat().st_size,'sha256':sha256(archive),'fresh_extraction':fresh,'disposition':DISPOSITION,
+        'native_worker_profile':receipt['native_worker_profile'],
         'delivery_decision':qualification.get('delivery_decision') if qualification is not None else None})
     return archive
 
@@ -276,14 +345,17 @@ def main():
     parser.add_argument('--package',action='store_true')
     parser.add_argument('--early-evaluator',action='store_true',help='Permit a labelled package only if all complete expedition gates pass and the sole failure is the retained five-vessel native timeout. Qualification still fails.')
     parser.add_argument('--donors',action='store_true')
+    parser.add_argument('--native-worker-threads',type=int,choices=(1,2),default=2,
+        help='Explicit stock Rapier worker profile; default 2 is unchanged. Profile 1 is independently qualified and distinctly labelled.')
     parser.add_argument('--suite',action='append',default=[])
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     report={'status':'RUNNING','disposition':DISPOSITION,'platform':platform.platform(),'results':[],
             'hardware_acceptance':False}
     try:
-        executable,receipt=stage_project(args.stage,args.cache)
+        executable,receipt=stage_project(args.stage,args.cache,args.native_worker_threads)
         report['source']=receipt['source']
+        report['native_worker_profile']=receipt['native_worker_profile']
         assets=checked([sys.executable,args.stage/'tools/expedition/inventory_assets.py'],args.output/'selected-assets.log',120)
         report['results'].append(assets)
         report['selected_assets_verified']=assets['pass']
@@ -305,6 +377,12 @@ def main():
             campaign=suite in ('tests/expedition/habitat_native_campaign.gd','tests/expedition/habitat_application_campaign.gd')
             result=checked(base+['--script','res://'+suite],log,900 if campaign else 360)
             result['suite']=suite
+            if suite=='tests/expedition/native_configuration_test.gd' and result['pass']:
+                try:
+                    report['native_worker_configuration']=native_configuration(log,receipt['native_worker_profile'])
+                except (ValueError,KeyError,TypeError,RuntimeError) as error:
+                    result['pass']=False
+                    result['configuration_receipt_error']=str(error)
             report['results'].append(result)
             write_json(args.output/'qualification-progress.json',report)
         result=checked(base+[SCENE,'--','--expedition-smoke'],args.output/'application.log',180)

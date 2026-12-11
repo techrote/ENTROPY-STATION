@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "disposition": "Experimental / Draft / HOLD; no physical owner acceptance",
+  "evidence_class": "test_only_navigation_recovery_and_read_only_refusal_witness",
+  "base_commit": "97d8007f983a0494df808166bcdbbf4aff9e6a8e",
+  "scope": {
+    "runtime_or_native_changes": false,
+    "test_populations_removed": false,
+    "arrival_tolerances_changed": false,
+    "navigation_attempt_budget_changed": false,
+    "full_campaign_rerun_locally_for_this_change": false,
+    "new_required_suite": "tests/expedition/habitat_near_goal_navigation.gd"
+  },
+  "controller": {
+    "previous_gate": "absf(error.x) > 0.8",
+    "selected_gate": "absf(error.x) >= 0.22",
+    "horizontal_arrival_m": 0.22,
+    "vertical_arrival_m": 0.32,
+    "original_grounded_height_alternative_retained": true,
+    "arrival_speed_m_s": 0.55,
+    "attempt_budget": 1800,
+    "jump_schedule_unchanged": "i % 45 < 2",
+    "no_body_pose_or_velocity_writes_after_declared_fixture_setup": true
+  },
+  "local_final_qualification": {
+    "execution": 4,
+    "command": [
+      "/usr/local/bin/godot",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/795998ad4e6a/ENTROPY-STATION",
+      "--script",
+      "res://tests/expedition/habitat_near_goal_navigation.gd"
+    ],
+    "returncode": 0,
+    "checks": 19,
+    "failures": [],
+    "actual_ticks": 2198,
+    "wall_elapsed_s": 36.528213,
+    "loaded_test_sha256": "1000950ecc6a0e57c60cbf54b2d26819a6f5449187e24eb142f8c74b0f33a6ce",
+    "loaded_controller_sha256": "a6ada59ac3cf3ab2d847bac6956a62ecb3b3931ffe06656117faf957daeb7375",
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "result": "evidence/controller-recovery/final-fixture-result.json",
+    "log": "evidence/controller-recovery/final-fixture-result.log",
+    "fixture_identifies_ci7_obstacle": false,
+    "qualification_limits": [
+      "Original arrival predicate only; no sustained-position or complete-obstacle-clearance claim",
+      "The failure witness was loaded but no refused construction was exercised by this focused fixture",
+      "Full native and actual-application route qualification belongs to subsequent exact-source CI",
+      "No Windows owner hardware or native scheduler acceptance"
+    ]
+  },
+  "retained_local_history": [
+    {
+      "execution": 1,
+      "checks": 19,
+      "failures": 1,
+      "reason": "Extra post-braking stable-X condition failed; original arrival had succeeded",
+      "result": "evidence/controller-recovery/first-fixture-adverse.json",
+      "source": "evidence/controller-recovery/first-fixture-source.gd.txt"
+    },
+    {
+      "execution": 2,
+      "checks": 19,
+      "failures": 1,
+      "reason": "Extra post-braking full capsule clearance/support condition failed; original arrival had succeeded",
+      "result": "evidence/controller-recovery/second-fixture-adverse.json",
+      "source": "evidence/controller-recovery/second-fixture-source.gd.txt"
+    },
+    {
+      "execution": 3,
+      "checks": 19,
+      "failures": 0,
+      "reason": "Intermediate unconditional recovery hook; original arrival met; post-braking drift recorded as observation",
+      "result": "evidence/controller-recovery/third-fixture-result.json",
+      "source": "evidence/controller-recovery/third-fixture-source.gd.txt",
+      "controller": "evidence/controller-recovery/third-controller-source.gd.txt"
+    }
+  ],
+  "preserved_ci_adverse": [
+    {
+      "run_id": 48821012295,
+      "job_id": 150109520469,
+      "artifact_id": 16545015030,
+      "source": "6204bb3efec50afbc5958b553e6131aa018e5d70",
+      "checks": 197,
+      "failures": 1,
+      "timed_out": false,
+      "condition": "Unmet return waypoint in confirmed controller recovery blind interval; historical physical blocker unknown",
+      "analysis": "evidence/controller-recovery/ci7-analysis.json"
+    },
+    {
+      "run_id": 48823877136,
+      "job_id": 150119725624,
+      "artifact_id": 16544009809,
+      "source": "97d8007f983a0494df808166bcdbbf4aff9e6a8e",
+      "checks": 156,
+      "failures": 1,
+      "timed_out": false,
+      "condition": "Separate construction_volume_occupied refusal; intersecting collider identity not recorded",
+      "analysis": "evidence/controller-recovery/ci9-analysis.json"
+    }
+  ],
+  "refusal_witness": {
+    "read_only": true,
+    "retries": 0,
+    "original_assertion_preserved": true,
+    "fields": [
+      "actual receipt",
+      "command issued tick",
+      "receipt observed tick",
+      "physical capture including bodies",
+      "inventory snapshot",
+      "construction snapshot",
+      "later placement query tick",
+      "collider IDs and current transforms"
+    ],
+    "query_size_m": [
+      0.55,
+      0.55
+    ],
+    "query_collision_mask": 7,
+    "query_max_results": 8,
+    "query_time_label": "read-only repeat after the refusal; not the original exact contact",
+    "unresolved_ci9_cause": true
+  },
+  "distinct_native_stalls": {
+    "document": "native-worker-profiles.md",
+    "windows_ci6_artifact": 16542614944,
+    "scope": "Actual-application and original-donor native-process timeouts remain failed; neither Linux assertion failure is assigned as their cause",
+    "profile_selection_made_here": false
+  },
+  "retained_runtime_hashes_match_ci_sources": {
+    "gameplay/expedition/expedition_bridge.gd": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+    "physics/expedition/expedition_physics.gd": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+    "scenes/expedition/anchorage.gd": "5b4575602a317d709e6f5612fd6c57c7377ea161ba9ae7b5c38726293330f4de"
+  },
+  "files": [
+    {
+      "path": "evidence/controller-recovery/ci7-analysis.json",
+      "bytes": 7400,
+      "sha256": "320703fa7c79f3d42fa0edf2757d6ebb1fe94ef332d03eb0528ca6036ef12556"
+    },
+    {
+      "path": "evidence/controller-recovery/ci7-artifact-download-receipt.json",
+      "bytes": 9335,
+      "sha256": "e8ebd22aff7aa7618af06209ad09590499cb9ec76ce468819a4f30eee539ad5b"
+    },
+    {
+      "path": "evidence/controller-recovery/ci7-native-adverse.log",
+      "bytes": 20498,
+      "sha256": "b29ec0e25fa0e76a1d096000434d9337a1f5a8b42772f237ace5607112e7bbf9"
+    },
+    {
+      "path": "evidence/controller-recovery/ci9-analysis.json",
+      "bytes": 8559,
+      "sha256": "75fd030ca60e19607d2196a5bc97242bcc24dc40a1b442bd049ecfb60d4807d4"
+    },
+    {
+      "path": "evidence/controller-recovery/ci9-artifact-download-receipt.json",
+      "bytes": 3277,
+      "sha256": "b8566bc89bbfec9240b42e4946856427c219551775284fdb45932c053580bdc6"
+    },
+    {
+      "path": "evidence/controller-recovery/ci9-native-adverse.log",
+      "bytes": 15749,
+      "sha256": "191ab65144c50199e84c38ed7260540e368ff9812cac3d9399f4d17d598df01e"
+    },
+    {
+      "path": "evidence/controller-recovery/final-controller-source.gd.txt",
+      "bytes": 29613,
+      "sha256": "a6ada59ac3cf3ab2d847bac6956a62ecb3b3931ffe06656117faf957daeb7375"
+    },
+    {
+      "path": "evidence/controller-recovery/final-fixture-result.json",
+      "bytes": 14568,
+      "sha256": "d362dc9f1cb3160319c997b8f700148983ebe2bb1b98cc55c9a8a168d0faece8"
+    },
+    {
+      "path": "evidence/controller-recovery/final-fixture-result.log",
+      "bytes": 8747,
+      "sha256": "1e5756ef545b79310d22aed62ce9c995fd2462e8e11afdecf1b2e00d3509d78f"
+    },
+    {
+      "path": "evidence/controller-recovery/final-fixture-source.gd.txt",
+      "bytes": 8733,
+      "sha256": "1000950ecc6a0e57c60cbf54b2d26819a6f5449187e24eb142f8c74b0f33a6ce"
+    },
+    {
+      "path": "evidence/controller-recovery/first-fixture-adverse.json",
+      "bytes": 16051,
+      "sha256": "5991896755de9486f00f4d96e5cb275a3ad137612a00af3a735e2538722988e5"
+    },
+    {
+      "path": "evidence/controller-recovery/first-fixture-adverse.log",
+      "bytes": 8697,
+      "sha256": "b32ccf50e8c8edcea5546b01565d28245995413b757482571a5f033a7684cdfd"
+    },
+    {
+      "path": "evidence/controller-recovery/first-fixture-source.gd.txt",
+      "bytes": 7619,
+      "sha256": "36bbb61499c0ece7cc6b8c5cc57c13382756520478130d505348623b8b0d5c28"
+    },
+    {
+      "path": "evidence/controller-recovery/second-fixture-adverse.json",
+      "bytes": 17191,
+      "sha256": "c6e0584388241a79611b9b95f345426c3957f2844eee381909544cb794611ecb"
+    },
+    {
+      "path": "evidence/controller-recovery/second-fixture-adverse.log",
+      "bytes": 9305,
+      "sha256": "7ba2cbf5aa8deee6582469b8656cf8cbeb205c0367b635ecd0d7c3275c40ff11"
+    },
+    {
+      "path": "evidence/controller-recovery/second-fixture-source.gd.txt",
+      "bytes": 8281,
+      "sha256": "52daa98148cd84e4632164b6cad98dfe7026f2c038d4fabd2d60c2c8bfd718ef"
+    },
+    {
+      "path": "evidence/controller-recovery/third-controller-source.gd.txt",
+      "bytes": 26964,
+      "sha256": "8bc114efc7dd40075742f8a3a7bf4c625de15001793a0ba78903727d975d44a7"
+    },
+    {
+      "path": "evidence/controller-recovery/third-fixture-result.json",
+      "bytes": 14565,
+      "sha256": "ee9aa28fb936119a4da79e536ea743c92eee03258727db78e63542fa3171ecfe"
+    },
+    {
+      "path": "evidence/controller-recovery/third-fixture-result.log",
+      "bytes": 8744,
+      "sha256": "17252bdccd32a3f406d806256ed504db217f1bce9f2623bc0cd3bb2c9fd3b9fa"
+    },
+    {
+      "path": "evidence/controller-recovery/third-fixture-source.gd.txt",
+      "bytes": 8733,
+      "sha256": "1000950ecc6a0e57c60cbf54b2d26819a6f5449187e24eb142f8c74b0f33a6ce"
+    },
+    {
+      "path": "evidence/controller-recovery/witness-parse-receipt.json",
+      "bytes": 674,
+      "sha256": "cf437fbf94b3cf1e04d4fd7609f3cdb65df07defc275f3001f8b44b76054da66"
+    },
+    {
+      "path": "evidence/controller-recovery/witness-parse.log",
+      "bytes": 377,
+      "sha256": "b3959e92f5b07bb5901e2f623c65ef85b95bef01ae9b58471e32cf07d3f96b93"
+    }
+  ],
+  "hardware_acceptance": false
+}

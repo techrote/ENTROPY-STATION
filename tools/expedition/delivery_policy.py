@@ -9,7 +9,7 @@ CORE_SUITES = frozenset('tests/expedition/' + name + '.gd' for name in (
     'application_test', 'habitat_application_campaign', 'habitat_bridge_test',
     'habitat_native_campaign', 'physical_constraints_test', 'physical_route_test',
     'physical_state_test', 'physical_transaction_test', 'presentation_boundary',
-    'presentation_scar_route',
+    'presentation_scar_route', 'habitat_near_goal_navigation', 'native_configuration_test',
 ))
 VESSEL_SUITE = 'tests/expedition/physical_vessels_test.gd'
 
@@ -27,10 +27,16 @@ def delivery_decision(report: dict, early_requested: bool = False) -> dict:
         decision['reason'] = 'Complete unique cumulative population is required; partial selections cannot publish a product'
         return decision
     smoke = report.get('application_smoke', {})
+    profile = report.get('native_worker_profile', {})
+    observed = report.get('native_worker_configuration', {})
     if (report.get('source', {}).get('dirty') is not False
             or report.get('stage_integrity', {}).get('accepted') is not True
             or report.get('stage_integrity_after_tests') != report.get('stage_integrity')
             or report.get('selected_assets_verified') is not True
+            or profile.get('requested_threads') not in (1,2)
+            or observed.get('requested_threads') != profile.get('requested_threads')
+            or observed.get('observed_threads') != profile.get('requested_threads')
+            or observed.get('failures') != []
             or smoke.get('failures') != [] or smoke.get('checks', 0) < 9):
         decision['reason'] = 'Exact source, art, dependency integrity and actual application launch must all pass'
         return decision
