@@ -19,6 +19,7 @@ import zipfile
 
 from bootstrap_tools import ROOT, install_godot, sha256
 from source_identity import snapshot_source, require_clean
+from portable_launcher_probe import probe_launcher
 
 ERROR = re.compile(r"^(?:SCRIPT ERROR:|SHADER ERROR:|ERROR:)", re.MULTILINE)
 INCLUDE = {"addons", "art_source", "content", "core", "docs", "gameplay",
@@ -108,35 +109,41 @@ def write_launchers(package, receipt):
     launcher_engine = engine.replace("_console.exe", ".exe") if windows else engine
     scene_args = '--path "project" --rendering-method forward_plus --rendering-driver vulkan --resolution 1920x1080'
     benchmark_args = '--audio-driver Dummy --disable-vsync --script ' + BENCHMARK + ' -- --seconds=300 --quality=balanced'
+    smoke_args = '--headless --audio-driver Dummy --path "project" --script res://tests/visual/portable_smoke.gd --'
     if windows:
-        normal = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + launcher_engine + '" ' + scene_args + ' ' + SCENE + ' -- %*\r\n'
-        lab = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + launcher_engine + '" ' + scene_args + ' ' + SCENE + ' -- --visual-lab %*\r\n'
-        benchmark = '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n"engine\\' + engine + '" ' + scene_args + ' ' + benchmark_args + ' "--output=%CD%\\captures" %*\r\npause\r\n'
+        normal = (
+            '@echo off\r\nsetlocal DisableDelayedExpansion\r\ncd /d "%~dp0"\r\n'
+            'if "%~1"=="--portable-smoke" goto portable_smoke\r\n'
+            '"engine\\' + launcher_engine + '" ' + scene_args + ' ' + SCENE + ' -- %*\r\n'
+            'exit /b %errorlevel%\r\n'
+            ':portable_smoke\r\n'
+            '"engine\\' + engine + '" ' + smoke_args + ' %*\r\n'
+            'exit /b %errorlevel%\r\n'
+        )
+        lab = '@echo off\r\nsetlocal DisableDelayedExpansion\r\ncd /d "%~dp0"\r\n"engine\\' + launcher_engine + '" ' + scene_args + ' ' + SCENE + ' -- --visual-lab %*\r\n'
+        benchmark = '@echo off\r\nsetlocal DisableDelayedExpansion\r\ncd /d "%~dp0"\r\n"engine\\' + engine + '" ' + scene_args + ' ' + benchmark_args + ' "--output=%CD%\\captures" %*\r\npause\r\n'
         for name, text in (("000PLAY.bat", normal), ("VISUAL_LAB.bat", lab), ("RUN_BENCHMARK.bat", benchmark)):
             (package / name).write_bytes(text.encode("utf-8"))
     else:
         for name, suffix in (("000PLAY.sh", SCENE + ' -- "$@"'),
                              ("VISUAL_LAB.sh", SCENE + ' -- --visual-lab "$@"'),
                              ("RUN_BENCHMARK.sh", benchmark_args + ' "--output=$PWD/captures" "$@"')):
-            text = '#!/usr/bin/env sh\nset -eu\ncd -- "$(dirname -- "$0")"\nexec "./engine/' + engine + '" ' + scene_args + ' ' + suffix + '\n'
+            text = '#!/usr/bin/env sh\nset -eu\ncd -- "$(dirname -- "$0")"\n'
+            if name == "000PLAY.sh":
+                text += 'if [ "${1-}" = "--portable-smoke" ]; then\n  exec "./engine/' + engine + '" ' + smoke_args + ' "$@"\nfi\n'
+            text += 'exec "./engine/' + engine + '" ' + scene_args + ' ' + suffix + '\n'
             target = package / name
             target.write_text(text, encoding="utf-8")
             target.chmod(0o755)
 
-def smoke_layout(package, executable):
-    logpath = package / "PORTABLE_SMOKE.log"
-    command = [str(executable), "--headless", "--audio-driver", "Dummy",
-               "--path", str(package / "project"), "--script", "res://tests/visual/portable_smoke.gd"]
-    proc = subprocess.run(command, cwd=package, text=True, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, timeout=120)
-    logpath.write_text(proc.stdout, encoding="utf-8")
-    errors = ERROR.findall(proc.stdout)
-    if proc.returncode != 0 or errors:
-        raise RuntimeError("Portable layout failed: exit=%s errors=%s; %s" %
-                           (proc.returncode, len(errors), logpath))
-    return {"command": command, "exit_code": proc.returncode,
-            "engine_error_count": len(errors),
-            "scope": "Native OS executable loads copied assets and scene; headless functional only."}
+
+def smoke_layout(package):
+    receipt = probe_launcher(package, package / "PORTABLE_SMOKE.log")
+    write_json(package / "PORTABLE_SMOKE.json", receipt)
+    if receipt["status"] != "PASS":
+        raise RuntimeError("Shipped portable launcher failed: " + json.dumps(receipt))
+    return receipt
+
 
 def verify_source_copy(project, copied, commit, tree):
     verification = snapshot_source(ROOT)
@@ -227,6 +234,12 @@ Windows requires a Vulkan-capable hardware driver. The target is 1920x1080 Forwa
 The packaged official engine is pinned to the shared Godot 4.7.2 baseline.
 This package includes the source project and native imported resources.
 
+Portable diagnostic
+000PLAY.bat --portable-smoke (Windows) or ./000PLAY.sh --portable-smoke (Linux)
+runs a fixed headless scene/streaming check and exits. Put this explicit mode first.
+It does not measure ordinary graphical startup or hardware performance. Remaining
+arguments are forwarded unchanged as user arguments; no engine override is accepted.
+
 Controls
 A / D: move. W / S: float. Z / X: move through the authored depth interval.
 Mouse: aim the survey light. Q / E: previous / next location.
@@ -256,7 +269,7 @@ See project/presentation/exhibition/README.md, BUILD_IDENTITY.json and
 QUALIFICATION.json for provenance, limitations and validation scope.
 """
     (package / "START_HERE.txt").write_text(start, encoding="utf-8")
-    smoke = smoke_layout(package, bindir / engine_source.name)
+    smoke = smoke_layout(package)
     verify_source_copy(project, tracked, commit, tree)
     write_json(package / "PORTABLE_SMOKE.json", smoke)
     files = [{"path": path.relative_to(package).as_posix(), "bytes": path.stat().st_size,

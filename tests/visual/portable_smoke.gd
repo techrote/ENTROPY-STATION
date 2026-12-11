@@ -27,6 +27,10 @@ func _run() -> void:
 	scene.queue_free()
 	await process_frame
 	print("ES_PORTABLE_SMOKE=" + JSON.stringify({"checks":checks,"failures":failures,
+		"invocation":{"user_arguments":OS.get_cmdline_user_args(),
+			"engine_arguments":OS.get_cmdline_args(),
+			"headless":DisplayServer.get_name()=="headless",
+			"project_root":ProjectSettings.globalize_path("res://")},
 		"classification":"native_os_headless_layout_validation","rendered_hardware_acceptance":false}))
 	quit(0 if failures.is_empty() else 1)
 
