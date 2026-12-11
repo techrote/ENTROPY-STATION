@@ -4,6 +4,8 @@
 
 The hosted Windows Godot 4.7.2 job [149664304675](https://github.com/techrote/ENTROPY-STATION/actions/runs/48690481221/job/149664304675) ran source `e220a32bdd629068b21b567449641789727bb921`, tree `174caa55055103e2f71a5302edb93b8a06f7a380`, with both actual Rapier backends. Actors passed 155/155, the focused laboratory passed 15/15, and the long-duration suite passed 21/21. Full extended result rows and core summary counts are retained in `docs/physics/evidence/actors-e220-windows472.json`.
 
+The corresponding [Ubuntu job 149664305180](https://github.com/techrote/ENTROPY-STATION/actions/runs/48690481221/job/149664305180) independently passed the same 155 actor, 15 laboratory, and 21 long-duration checks. Its support experiment retained the same four angular failures, with loaded residuals 9.87127/9.88913 kg·m²/s for support-first order and 9.89315/9.90668 for actor-first order. Its complete extended rows are retained in `docs/physics/evidence/actors-e220-linux472.json`. Godot 4.8 did not reach these suites because the pinned Rapier extension failed editor method binding; no 4.8 actor result is inferred.
+
 The selected support controller still fails the dedicated free-platform test: total linear-momentum residuals were 23.3166 and 23.3280 N·s; angular residuals were 384.105 and 374.841 kg·m²/s in 2D and 3D respectively.
 
 The isolated common-phase exchange reduced the maximum measured linear residual to 0.000519 N·s across both creation orders. It did **not** qualify angular closure. Loaded angular residuals were approximately 9.87–9.91 kg·m²/s and remained approximately 9.79–9.89 after six no-force ticks. Four of 18 assertions failed. The 2 kg·m²/s limit is unchanged. The experiment remains unselected.
