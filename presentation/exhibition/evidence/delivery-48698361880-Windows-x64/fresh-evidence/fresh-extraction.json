@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "classification": "fresh_extracted_native_os_shipped_launcher_headless",
+  "archive": "ENTROPY-STATION-Visual002-Windows-x64-e9446321a865.zip",
+  "archive_sha256": "3b1ea7cc117d86b4bfcde4a9ca6d8c53f5ddd463d30850ab8c25443b76a3890b",
+  "source_commit": "e9446321a8652a2d02def322f68a7d8178741ea8",
+  "source_tree": "9c1a36fd3f0e5ecac40145bf7f49f7fca1a070c0",
+  "verified_files": 908,
+  "verified_bytes": 598793225,
+  "platform": "Windows-x64",
+  "extraction_root": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh-extracted\\extracted evaluator with spaces",
+  "package_root": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh-extracted\\extracted evaluator with spaces\\ES-V002-Windows-x64-e9446321a865",
+  "exit_code": 0,
+  "engine_error_count": 0,
+  "scene_probe_ran": true,
+  "hardware_rendered_acceptance": false,
+  "ordinary_graphical_startup_measured": false,
+  "launcher": {
+    "schema_version": 1,
+    "status": "PASS",
+    "classification": "native_os_shipped_launcher_headless_layout",
+    "platform": "Windows",
+    "launcher": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh-extracted\\extracted evaluator with spaces\\ES-V002-Windows-x64-e9446321a865\\000PLAY.bat",
+    "launcher_sha256": "02f8d0323451ada28fd58b06194b01e7ae346247fa64d29db68049415e2619fd",
+    "mode": "--portable-smoke",
+    "command": "\"C:\\Windows\\System32\\cmd.exe\" /d /s /c \"\"D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh-extracted\\extracted evaluator with spaces\\ES-V002-Windows-x64-e9446321a865\\000PLAY.bat\" \"--portable-smoke\" \"--launcher-witness=argument with spaces\" \"--launcher-marker=ES_PORTABLE_LAUNCHER_V1\" \"--launcher-literal=semi;colon&literal\" \"--launcher-empty=\"\"",
+    "caller_cwd": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\es-portable-unrelated-cwd-jkkkys8q",
+    "caller_cwd_unrelated_to_package": true,
+    "package_path_contains_spaces": true,
+    "fixed_diagnostic_command_observed": true,
+    "expected_user_arguments": [
+      "--portable-smoke",
+      "--launcher-witness=argument with spaces",
+      "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+      "--launcher-literal=semi;colon&literal",
+      "--launcher-empty="
+    ],
+    "actual_user_arguments": [
+      "--portable-smoke",
+      "--launcher-witness=argument with spaces",
+      "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+      "--launcher-literal=semi;colon&literal",
+      "--launcher-empty="
+    ],
+    "user_arguments_preserved": true,
+    "project_root": "D:/a/ENTROPY-STATION/ENTROPY-STATION/out/fresh-extracted/extracted evaluator with spaces/ES-V002-Windows-x64-e9446321a865/project/",
+    "project_root_matches_package": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "engine_error_count": 0,
+    "scene_probe_ran": true,
+    "scene_assertions_passed": true,
+    "scene_probe": {
+      "checks": 6,
+      "classification": "native_os_headless_layout_validation",
+      "failures": [],
+      "invocation": {
+        "engine_arguments": [
+          "--script",
+          "res://tests/visual/portable_smoke.gd"
+        ],
+        "headless": true,
+        "project_root": "D:/a/ENTROPY-STATION/ENTROPY-STATION/out/fresh-extracted/extracted evaluator with spaces/ES-V002-Windows-x64-e9446321a865/project/",
+        "user_arguments": [
+          "--portable-smoke",
+          "--launcher-witness=argument with spaces",
+          "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+          "--launcher-literal=semi;colon&literal",
+          "--launcher-empty="
+        ]
+      },
+      "rendered_hardware_acceptance": false
+    },
+    "hardware_rendered_acceptance": false,
+    "ordinary_graphical_startup_measured": false,
+    "log": "out\\fresh-evidence\\fresh-extraction.log",
+    "scope": "Actual shipped launcher, native OS, unrelated caller cwd, fixed headless scene/streaming diagnostic; not hardware or ordinary gameplay acceptance."
+  },
+  "log": "fresh-extraction.log",
+  "status": "PASS"
+}
