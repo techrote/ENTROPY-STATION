@@ -131,3 +131,44 @@ source PNG alpha to select independent witnesses and is explicitly a source-tree
 gate; exported-package acceptance is a separate integration responsibility.
 Audio fell back to the dummy driver in this software-rendering environment.
 Neither this gate nor its frame dimensions establish owner-GPU performance.
+
+## Rejected near-open admission and pending geometric correction
+
+Peer review of the actual restored passage captures rejected the former fixed
+0.85 curtain/divider and 0.999 membrane admission rules. The full-open endpoints
+were visually clear, but an interrupted near-open mechanism could leave ample
+visible clearance while its fixed gate still blocked the actor. Logical tests
+passing those thresholds did not establish graphical/physical agreement.
+The original divider and membrane blocked captures and exact read receipt are
+retained under `rejected-partial-clearance/`, explicitly as adverse evidence.
+
+The parent selected pose-derived geometric passage clearance. Pressure continues
+to interlock membrane actuation; it cannot create an invisible wall inside an
+already open aperture. The earlier pressure-dependent admission sentence above
+and its 0.999 numeric clearance example describe the superseded checkpoint.
+
+Offline native source witnesses, checked against the actual settled standing
+capsule from the machinery probe, produce the following proposed crossovers with
+one source pixel of margin:
+
+| Mechanism | Moving bound at rest → full travel | Standing capsule limit | Proposed fraction |
+|---|---:|---:|---:|
+| Curtain | left x 1441.5 → 1771.5 | right x 1549.0 | 0.325757576 |
+| Clinic divider | right x 1373.5 → 1205.5 | left x 1276.2 | 0.579166667 |
+| Membrane | bottom y 857.5 → 637.5 | top y 682.5856 | 0.795065455 |
+
+These are standing-capsule authoring measurements, not a runtime pixel collision
+engine. The membrane's actual settled foot is y=848.5856, so its standing head
+is y=683.5856; the earlier y=844 assumption was corrected before admission.
+Transform, native texture identity, actor dimensions and gate/floor geometry must
+be bound to the authored clearance so later edits cannot silently keep stale
+fractions. The full numeric proposal is
+`art_source/006_qa/proposed-geometric-clearance.json`. Runtime application,
+fresh-process restoration and visual crossover tests remain pending on the
+machinery/integration workstreams at this checkpoint.
+
+The diagnostic study SVG floor strokes also sat 15 native pixels below their
+actual spatial floor lines. The authored SVG and generator now use height−175,
+aligning the membrane floor at y=849 and mirror floor at y=766. Their asset
+inventories carry the corrected SVG hashes. Raw donor PNGs and actor routes were
+not changed.
