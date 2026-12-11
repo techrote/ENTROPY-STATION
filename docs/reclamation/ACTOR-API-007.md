@@ -26,6 +26,11 @@ fleet.submit_control({"entity_id": fleet.selected_id,
   "hop": supported_hop, "assistance": "assisted"})
 ```
 
+Unselected grounded rolling/wheeled actors apply their bounded physical parking
+brake in assisted/damped/vector modes. Drift mode coasts. Unsupported bodies
+retain ballistic motion; selection does not change instantaneous pose/velocity.
+Parking consumes the available actuator energy and is exposed in observations.
+
 Commands expire after 0.25 s without heartbeat; stale generations/sequences and
 nonfinite values are refused. `cancel_controls()` clears input and revokes the
 current generation. `assisted` (default) retains body-axis Arcadelander thrust,
@@ -38,7 +43,7 @@ strong counter-thrust in any flight mode. No controller writes body velocity.
 Gyrocrate A/D drives real rolling torque; primary/charge stores flywheel energy,
 hop spends it only while supported, recovery counterspins the hull. Buggy A/D
 (or W/S) drives its real wheels; Q/E/trim leans in air; Space hops while supported.
-Two circular wheel bodies have groove guides and damped springs. Axle motors
+Two circular wheel bodies have native groove guides and SI spring/damper force pairs (3200 N/m, 360 N·s/m). Axle motors
 apply equal/opposite chassis reactions. No ground-only horizontal teleport or
 traction impulse is used.
 

@@ -1,0 +1,298 @@
+{
+  "backend": "RapierPhysicsServer2D",
+  "checks": [
+    {
+      "case": "ordinary_runtime",
+      "detail": {
+        "backend": "RapierPhysicsServer2D"
+      },
+      "pass": true
+    },
+    {
+      "case": "qualified_route_save_checksum",
+      "detail": {
+        "checksum": "523c3a83bcbb2ae3c74d72b265380ceb303977808653f96243671b66a6554c08",
+        "file_sha256": "83545ceb1d80aea39b638f697d5d5db24e2b494f140193e4128dc87a427687bf"
+      },
+      "pass": true
+    },
+    {
+      "case": "restore_completed_ordinary_route",
+      "detail": {
+        "ok": true,
+        "reason": "Completed planar world restored. Control lease renewed."
+      },
+      "pass": true
+    },
+    {
+      "case": "single_planar_gameplay_authority_no_legacy_avatar",
+      "detail": {
+        "actor_ids": [
+          "buggy",
+          "drone",
+          "gyro",
+          "ship"
+        ],
+        "all_controllable_rigids_under_fleet": true,
+        "all_physical_2d_bodies": 28,
+        "backend": "RapierPhysicsServer2D",
+        "character_bodies_2d": 0,
+        "joint_2d_count": 4,
+        "machinery_ids": [
+          "main_gate",
+          "service_shutter",
+          "salvage_lift"
+        ],
+        "physics_3d_bodies": 0,
+        "rigid_2d_bodies": 6,
+        "single_world_2d": true
+      },
+      "pass": true
+    },
+    {
+      "case": "drone_shape_fits_registered_service_duct",
+      "detail": [],
+      "pass": true
+    },
+    {
+      "case": "gyro_shape_physically_excluded_service_duct",
+      "detail": [
+        "World_service_roof",
+        "World_service_floor"
+      ],
+      "pass": true
+    },
+    {
+      "case": "ship_shape_physically_excluded_main_aperture",
+      "detail": [
+        "main_gate",
+        "World_seal_wall",
+        "World_berth_deck",
+        "World_gallery_deck",
+        "World_berth_deck",
+        "World_gallery_deck",
+        "World_gallery_deck",
+        "World_gallery_deck"
+      ],
+      "pass": true
+    },
+    {
+      "case": "buggy_drives_to_lift_control",
+      "detail": {
+        "accepted": true,
+        "error_m": -0.110771179199219,
+        "position_px": [
+          5167.08935546875,
+          1771.40747070312
+        ],
+        "speed_m_s": -0.193912252783775,
+        "ticks": 503
+      },
+      "pass": true
+    },
+    {
+      "case": "lift_lower_control_reached_physically",
+      "detail": {
+        "generation": 6,
+        "ok": true,
+        "reason": "Motor command accepted; clearance follows the physical gate.",
+        "target": 0.0
+      },
+      "pass": true
+    },
+    {
+      "case": "platform_lower_stop",
+      "detail": {
+        "y": 1804.0
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_boards_actual_lift",
+      "detail": {
+        "accepted": true,
+        "error_m": -0.0902175903320312,
+        "position_px": [
+          5333.77392578125,
+          1771.37646484375
+        ],
+        "speed_m_s": 0.163101315498352,
+        "ticks": 282
+      },
+      "pass": true
+    },
+    {
+      "case": "rider_operates_reachable_lower_control",
+      "detail": {
+        "generation": 7,
+        "ok": true,
+        "reason": "Motor command accepted; clearance follows the physical gate.",
+        "target": 1.0
+      },
+      "pass": true
+    },
+    {
+      "case": "native_contacts_carry_rider_upward",
+      "detail": {
+        "grounded": true,
+        "relative_y_px": -31.9156494140625,
+        "rise_m": 3.3640308380127
+      },
+      "pass": true
+    },
+    {
+      "case": "moving_lift_selected_rider_restore",
+      "detail": {
+        "ok": true,
+        "reason": "Completed planar world restored. Control lease renewed."
+      },
+      "pass": true
+    },
+    {
+      "case": "restored_rider_finishes_physical_lift_trip",
+      "detail": {
+        "grounded": true,
+        "lift_y": 1292.0,
+        "relative_y_px": -32.5518798828125,
+        "resume_maximum_speed_m_s": 1.79425644874573,
+        "rider_y": 1259.44812011719,
+        "speed_m_s": 0.000596846686676145
+      },
+      "pass": false
+    },
+    {
+      "case": "buggy_drives_off_lift_to_upper_gallery",
+      "detail": {
+        "accepted": true,
+        "error_m": -0.124603271484375,
+        "position_px": [
+          5617.974609375,
+          1259.38623046875
+        ],
+        "speed_m_s": -0.138903498649597,
+        "ticks": 365
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_physically_reboards_upper_car",
+      "detail": {
+        "accepted": true,
+        "error_m": 0.128166198730469,
+        "position_px": [
+          5367.79736328125,
+          1259.51550292969
+        ],
+        "speed_m_s": 0.127474710345268,
+        "ticks": 334
+      },
+      "pass": true
+    },
+    {
+      "case": "car_button_requests_loaded_descent",
+      "detail": {
+        "generation": 9,
+        "ok": true,
+        "reason": "Motor command accepted; clearance follows the physical gate.",
+        "target": 0.0
+      },
+      "pass": true
+    },
+    {
+      "case": "interlock_allows_supported_rider_descent",
+      "detail": {
+        "blocked": false,
+        "lift_y": 1804.0,
+        "rider_y": 1771.31091308594
+      },
+      "pass": true
+    },
+    {
+      "case": "obstruction_fixture_reached_by_drive",
+      "detail": {
+        "drive_under": {
+          "accepted": true,
+          "error_m": -0.0377883911132812,
+          "position_px": [
+            5212.41845703125,
+            1771.3779296875
+          ],
+          "speed_m_s": 0.183709964156151,
+          "ticks": 137
+        },
+        "stand_clear": {
+          "accepted": true,
+          "error_m": 0.126045227050781,
+          "position_px": [
+            5151.93310546875,
+            1771.47570800781
+          ],
+          "speed_m_s": 0.129948273301125,
+          "ticks": 319
+        }
+      },
+      "pass": true
+    },
+    {
+      "case": "descending_lift_interlock_stops_before_rider",
+      "detail": {
+        "blocked": true,
+        "lift_y": 1733.01196289062,
+        "maximum_speed_m_s": 0.183714121580124,
+        "vehicle_delta_m": 0.109887585043907
+      },
+      "pass": true
+    },
+    {
+      "case": "blocked_lift_can_reverse_safely",
+      "detail": {
+        "lift_y": 1292.0,
+        "receipt": {
+          "generation": 12,
+          "ok": true,
+          "reason": "Motor command accepted; clearance follows the physical gate.",
+          "target": 1.0
+        }
+      },
+      "pass": true
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "failed": 1,
+  "hardware": "native headless",
+  "passed": 21,
+  "scope": "Actual ordinary scene restored from sealed input-driven route save; movements are admitted actor controls and reachable machinery interaction; no traversal pose or velocity writes",
+  "source_route_save_sha256": "83545ceb1d80aea39b638f697d5d5db24e2b494f140193e4128dc87a427687bf",
+  "status": "FAIL",
+  "suite": "ES007 cumulative contact and lift review",
+  "trace": [
+    {
+      "actor": "ship",
+      "grounded": false,
+      "lift_y": 1804.0,
+      "position_px": [
+        768.0,
+        1050.0
+      ],
+      "tick": 0,
+      "velocity_m_s": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "actor": "ship",
+      "grounded": false,
+      "lift_y": 1292.0,
+      "position_px": [
+        1092.03588867188,
+        1048.34692382812
+      ],
+      "tick": 8105,
+      "velocity_m_s": [
+        0.256161093711853,
+        0.0532501041889191
+      ]
+    }
+  ]
+}

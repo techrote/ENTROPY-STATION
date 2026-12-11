@@ -103,9 +103,9 @@ func _run():
  var drive_receipt: Dictionary=await pilot.hold(fleet,"buggy",{"move":Vector2(1,0)},180)
  _check("buggy_stays_upright_under_acceleration",drive_receipt.maximum_abs_angle_rad<0.45,drive_receipt)
  _check("real_axle_traction_drives",buggy.global_position.x>bx+250,{"travel_m":(buggy.global_position.x-bx)/64.0,"speed_m_s":buggy.linear_velocity.length()/64.0,"wheel_offsets_m":wheel_offsets})
- var braking_receipt: Dictionary=await pilot.hold(fleet,"buggy",{"move":Vector2.ZERO,"brake":true},120)
+ var braking_receipt: Dictionary=await pilot.hold(fleet,"buggy",{"move":Vector2.ZERO,"brake":true},180)
  _check("buggy_stays_upright_under_braking",braking_receipt.maximum_abs_angle_rad<.5,braking_receipt)
- _check("wheel_brake_stops",buggy.linear_velocity.length()/64<.8,buggy.linear_velocity.length()/64.0)
+ _check("wheel_brake_stops",buggy.linear_velocity.length()/64<.25,buggy.linear_velocity.length()/64.0)
  var wheel_save: Dictionary=fleet.snapshot()
  var saved_motion: Dictionary=wheel_save.actors[0].motion
  var restored: Dictionary=fleet.restore(wheel_save)
@@ -151,6 +151,84 @@ func _run():
  var save_receipt: Dictionary=fleet.restore(save)
  await _idle(120)
  _check("docked_fleet_restore_stability",valid.is_empty() and save_receipt.accepted and fleet.attachments.size()==2 and fleet.actor("craft").linear_velocity.length()/64<.2,{"validation":valid,"receipt":save_receipt,"constraints":fleet.attachments.size()})
+ await _fresh()
+ _floor()
+ gyro=_spawn("gyro","gyrocrate",Vector2(700,1120),Vector2(0,-4))
+ await _idle(180)
+ gyro.energy_j=.5
+ before_hop=gyro.global_position.y
+ await pilot.hold(fleet,"gyro",{"charge":true,"hop":true},20)
+ _check("near_empty_flywheel_cannot_create_work",gyro.spin_j<=.5*.82 and gyro.global_position.y>before_hop-2.0,{"spin_j":gyro.spin_j,"energy_j":gyro.energy_j,"rise_m":(before_hop-gyro.global_position.y)/64.0})
+ await _fresh()
+ _floor()
+ buggy=_spawn("buggy","buggy",Vector2(700,1120),Vector2(0,-4))
+ await _idle(240)
+ buggy.energy_j=.01
+ var by: float=buggy.global_position.y
+ await pilot.hold(fleet,"buggy",{"hop":true},20)
+ _check("near_empty_buggy_cannot_full_hop",buggy.global_position.y>by-2.0 and buggy.energy_j>=0.0,{"rise_m":(by-buggy.global_position.y)/64.0,"energy_j":buggy.energy_j})
+ await _fresh()
+ drone=_spawn("a","drone",Vector2(700,800))
+ var other=_spawn("b","drone",Vector2(800,800))
+ var nan_bound: Dictionary=fleet.attach_actor("a","b",{"max_distance_m":NAN})
+ var nan_speed: Dictionary=fleet.dock_actor("a","dock",Vector2(700,800),{"max_speed_m_s":NAN})
+ _check("nonfinite_capture_bounds_rejected",not nan_bound.accepted and not nan_speed.accepted,{"attach":nan_bound.reason,"dock":nan_speed.reason})
+ await pilot.hold(fleet,"a",{"move":Vector2(0,-1)},60)
+ var empty_speed: float=-drone.linear_velocity.y/64.0
+ await _fresh()
+ drone=_spawn("a","drone",Vector2(700,800))
+ var cargo: Dictionary=fleet.set_cargo_mass("a",16.0,"salvage:one")
+ var duplicate: Dictionary=fleet.set_cargo_mass("a",16.0,"salvage:one")
+ await pilot.hold(fleet,"a",{"move":Vector2(0,-1)},60)
+ var loaded_speed: float=-drone.linear_velocity.y/64.0
+ _check("cargo_mass_changes_real_acceleration",cargo.accepted and not duplicate.accepted and loaded_speed<empty_speed*.8,{"unloaded_1s_m_s":empty_speed,"loaded_1s_m_s":loaded_speed,"mass_kg":drone.mass,"duplicate":duplicate.reason})
+ await _fresh()
+ _floor()
+ # Authored 12 cm threshold followed by an equal descent, no terrain helper.
+ var threshold=StaticBody2D.new()
+ threshold.collision_layer=1
+ threshold.collision_mask=2
+ var step_shape=CollisionShape2D.new()
+ var step_rect=RectangleShape2D.new()
+ step_rect.size=Vector2(480,7.68)
+ step_shape.shape=step_rect
+ threshold.add_child(step_shape)
+ stage.add_child(threshold)
+ threshold.position=Vector2(1440,1196.16)
+ buggy=_spawn("buggy","buggy",Vector2(700,1120),Vector2(0,-4))
+ await _idle(240)
+ var step_receipt: Dictionary=await pilot.hold(fleet,"buggy",{"move":Vector2(1,0)},360)
+ _check("buggy_threshold_and_descent_contacts",buggy.global_position.x>1900 and step_receipt.maximum_abs_angle_rad<.55,{"final_x_px":buggy.global_position.x,"max_angle_rad":step_receipt.maximum_abs_angle_rad,"step_height_m":.12})
+ await pilot.hold(fleet,"buggy",{"brake":true},240)
+ var suspension_good: bool=true
+ var extents: Array=[]
+ for wheel in buggy.wheels:
+  var relative: Vector2=buggy.to_local(wheel.global_position)/64.0
+  extents.append(_v(relative))
+  if relative.y<-.03 or relative.y>.45 or absf(absf(relative.x)-.85)>.03:suspension_good=false
+ _check("native_guides_preserve_suspension_travel",suspension_good,{"wheel_centres_local_m":extents,"chassis_speed_m_s":buggy.linear_velocity.length()/64.0})
+ await _fresh()
+ _floor()
+ gyro=_spawn("gyro","gyrocrate",Vector2(700,1120),Vector2(0,-4))
+ drone=_spawn("remote","drone",Vector2(1400,600))
+ await _idle(180)
+ await pilot.hold(fleet,"gyro",{"move":Vector2(1,0),"assistance":"assisted"},90)
+ var switching_motion:Dictionary=Profiles.body_state(gyro)
+ fleet.select_actor("remote")
+ _check("parking_does_not_instantly_change_momentum",_motion_near(switching_motion,Profiles.body_state(gyro),.000001))
+ await _idle(180)
+ _check("unselected_supported_gyro_parks_by_torque",gyro.linear_velocity.length()/64<.25 and bool(gyro.actuator.parking_brake),{"speed_m_s":gyro.linear_velocity.length()/64.0,"parking":gyro.actuator.parking_brake})
+ await pilot.hold(fleet,"gyro",{"move":Vector2(1,0),"assistance":"drift"},90)
+ var coasting_speed:float=gyro.linear_velocity.length()/64.0
+ fleet.select_actor("remote")
+ await _idle(90)
+ _check("unselected_drift_preserves_coast",gyro.linear_velocity.length()/64>coasting_speed*.75 and not bool(gyro.actuator.parking_brake),{"before_m_s":coasting_speed,"after_m_s":gyro.linear_velocity.length()/64.0})
+ await _fresh()
+ drone=_spawn("a","drone",Vector2(700,800),Vector2(3,0))
+ drone.assistance="drift"
+ var gx: float=drone.global_position.x
+ await _idle(60)
+ _check("arbitrary_planar_gravity_moves_real_body",drone.global_position.x>gx+80,{"delta_x_m":(drone.global_position.x-gx)/64.0})
  _finish()
 
 func _finish():
@@ -160,6 +238,11 @@ func _finish():
  var report: Dictionary={"schema":"es007-native-physics-qualification-v1","status":"PASS" if failed==0 else "FAIL","engine":Engine.get_version_info(),"backend_class":PhysicsServer2D.get_class(),"checks":checks,"passed":checks.size()-failed,"failed":failed,"metrics":metrics,"wall_seconds":(Time.get_ticks_msec()-started)/1000.0,"rendering":"headless","owner_hardware_or_control_feel":"NOT_RUN"}
  var args=OS.get_cmdline_user_args()
  var output: String = args[0] if not args.is_empty() else "user://physics-qualification-007.json"
+ report["source_revision"]=str(args[1]) if args.size()>1 else "UNSPECIFIED"
+ var hashes: Dictionary={}
+ for path in ["res://scripts/reclamation/actors/actor_profiles.gd","res://scripts/reclamation/actors/planar_actor.gd","res://scripts/reclamation/actors/planar_wheel.gd","res://scripts/reclamation/actors/actor_fleet.gd","res://tests/reclamation/actuator_pilot_007.gd","res://tests/reclamation/physics_qualification_007.gd"]:
+  hashes[path]=FileAccess.get_sha256(path)
+ report["source_sha256"]=hashes
  var file=FileAccess.open(output,FileAccess.WRITE)
  if file:file.store_string(JSON.stringify(report,"  ")+"\n")
  print("ES007 PHYSICS ",checks.size()-failed,"/",checks.size()," output=",output)

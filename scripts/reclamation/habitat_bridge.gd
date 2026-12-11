@@ -12,6 +12,7 @@ var survival_mode: String = "standard"
 var gravity_requested: bool = true
 var charging_actor: String = ""
 var cargo_owner: String = "ship"
+var regions: Array = []
 var _connection_values: Dictionary = {"main_gate": 0.0, "service_shutter": 0.0}
 
 func initialise() -> Dictionary:
@@ -28,14 +29,16 @@ func initialise() -> Dictionary:
 		return result
 	var infrastructure: Dictionary = {
 		"schema_version": 1,
-		"circuits": [{"id": "service_bus", "capacity_w": 7000.0, "voltage_v": 120.0, "breaker_closed": true}],
+		"circuits": [{"id": "service_bus", "capacity_w": 7000.0, "voltage_v": 120.0, "breaker_closed": true},{"id":"berth_reserve","capacity_w":200.0,"voltage_v":48.0,"breaker_closed":true}],
+		"batteries":[{"id":"berth_cell","circuit_id":"berth_reserve","energy_j":2000000.0,"capacity_j":2000000.0,"max_discharge_w":200.0,"max_charge_w":0.0}],
 		"machines": [
+			{"id":"berth_capture","kind":"load","compartment_id":"gallery","circuit_id":"berth_reserve","demand_w":90.0,"priority":0},
 			{"id": "generator", "kind": "generator", "compartment_id": "gallery", "circuit_id": "service_bus", "generation_w": 6000.0, "damaged": true, "generator_efficiency": 0.82, "temperature_k": 299.0, "heat_capacity_j_k": 120000.0, "coolant_conductance_w_k": 180.0, "coolant_reservoir_id": "coolant", "coolant_pump_id": "coolant_pump"},
 			{"id": "coolant_pump", "kind": "pump", "compartment_id": "gallery", "circuit_id": "service_bus", "demand_w": 140.0, "priority": 0},
 			{"id": "gravity", "kind": "load", "compartment_id": "gallery", "circuit_id": "service_bus", "demand_w": 900.0, "priority": 1},
 			{"id": "doors", "kind": "load", "compartment_id": "gallery", "circuit_id": "service_bus", "demand_w": 120.0, "priority": 1},
 			{"id": "lift", "kind": "load", "compartment_id": "gallery", "circuit_id": "service_bus", "demand_w": 600.0, "priority": 2},
-			{"id": "charger", "kind": "load", "compartment_id": "gallery", "circuit_id": "service_bus", "demand_w": 180.0, "priority": 3},
+			{"id": "charger", "kind": "load", "compartment_id": "gallery", "circuit_id": "service_bus", "demand_w": 180.0, "priority": 3, "heat_fraction": 0.15},
 			{"id": "lighting", "kind": "load", "compartment_id": "gallery", "circuit_id": "service_bus", "demand_w": 160.0, "priority": 4},
 			{"id": "ventilator", "kind": "ventilator", "compartment_id": "gallery", "circuit_id": "service_bus", "demand_w": 1200.0, "priority": 5, "gas_source_id": "air_reserve", "target_compartment_id": "gallery", "flow_mol_s": 220.0, "target_pressure_pa": 65000.0, "heat_fraction": 0.25}
 		],
@@ -126,19 +129,36 @@ func advance(delta: float) -> Dictionary:
 func power_fraction(machine_id: String) -> float:
 	return float(simulation.machine(machine_id).get("power_fraction", 0.0))
 
+func set_regions(authored: Array) -> void:
+	regions=authored.duplicate(true)
+
 func environment_at(position: Vector2) -> Dictionary:
-	var inside: bool = position.x >= 3744.0 and position.x < 6144.0 and position.y > 1050.0 and position.y < 1850.0
-	var room: Dictionary = simulation.compartment("gallery")
-	return {"inside": inside, "compartment_id": "gallery" if inside else "vacuum", "pressure_pa": float(room.get("pressure_pa", 0.0)) if inside else 0.0, "temperature_k": float(room.get("temperature_k", 282.0)) if inside else 270.0, "radiation_sv_s": float(room.get("radiation_sv_s", 0.0)) if inside else 0.0, "gravity_mps2": 3.2 * power_fraction("gravity") if inside else (1.1 if position.x >= 2200.0 and position.y > 1450.0 else 0.0)}
+	var inside: bool=false
+	var gravity:=Vector2.ZERO
+	for region in regions:
+		var r: Array=region.get("rect",[])
+		if r.size()!=4 or not Rect2(float(r[0]),float(r[1]),float(r[2]),float(r[3])).has_point(position):continue
+		inside=str(region.get("kind",""))=="habitat"
+		var g: Array=region.get("gravity_mps2",[0.0,0.0])
+		var fraction: float=power_fraction(str(region.source_machine)) if region.has("source_machine") else 1.0
+		gravity=Vector2(float(g[0]),-float(g[1]))*fraction
+	var room: Dictionary=simulation.compartment("gallery")
+	return {"inside":inside,"compartment_id":"gallery" if inside else "vacuum","pressure_pa":float(room.get("pressure_pa",0.0)) if inside else 0.0,"temperature_k":float(room.get("temperature_k",282.0)) if inside else 270.0,"radiation_sv_s":float(room.get("radiation_sv_s",0.0)) if inside else 0.0,"gravity_mps2":gravity.length(),"gravity_vector_mps2":gravity}
 
 func snapshot() -> Dictionary:
-	return {"simulation": simulation.snapshot(), "inventory": inventory.snapshot(), "progress": progress.duplicate(true), "sequence": sequence, "gravity_requested": gravity_requested, "cargo_owner": cargo_owner, "survival_mode": survival_mode, "connection_values": _connection_values.duplicate(true)}
+	return {"simulation": simulation.snapshot(), "inventory": inventory.snapshot(), "progress": progress.duplicate(true), "sequence": sequence, "gravity_requested": gravity_requested, "cargo_owner": cargo_owner, "charging_actor":charging_actor, "survival_mode": survival_mode, "connection_values": _connection_values.duplicate(true)}
 
 func validate_restore(data: Dictionary) -> Dictionary:
 	var sim = Simulation.new()
 	var result: Dictionary = sim.restore(data.get("simulation", {}))
 	if not result.ok:
 		return result
+	if str(sim.state.graph_id)!="mooring_loom:district:v1":
+		return {"ok":false,"reason":"save belongs to a different district topology"}
+	for group in ["compartments","connections","circuits","batteries","machines","reservoirs","pipes","gas_sources","thermal_nodes","thermal_links","radiation_sources","structures"]:
+		var expected: Array=simulation.state[group].keys();expected.sort()
+		var actual: Array=sim.state[group].keys();actual.sort()
+		if expected!=actual:return {"ok":false,"reason":"saved district topology does not match this content revision: "+group}
 	var resources = Resources.new()
 	result = resources.restore(data.get("inventory", {}))
 	if not result.ok:
@@ -154,6 +174,13 @@ func validate_restore(data: Dictionary) -> Dictionary:
 		return {"ok": false, "reason": "invalid discoveries"}
 	if data.progress.salvage_collected != resources.transactions.has("mooring_loom:archive_salvage") or data.progress.power_restored != resources.transactions.has("mooring_loom:generator_fuse"):
 		return {"ok": false, "reason": "progress and paid resource receipts disagree"}
+	if bool(data.gravity_requested)!=bool(sim.state.machines.gravity.enabled):
+		return {"ok":false,"reason":"gravity request and infrastructure state disagree"}
+	if not data.get("connection_values") is Dictionary:
+		return {"ok":false,"reason":"missing completed pressure aperture receipts"}
+	for id in _connection_values:
+		if not data.connection_values.has(id) or absf(float(data.connection_values[id])-float(sim.state.connections[id].open_fraction))>0.0001:
+			return {"ok":false,"reason":"pressure aperture receipt does not match infrastructure"}
 	return {"ok": true}
 
 func restore(data: Dictionary) -> Dictionary:
@@ -166,6 +193,7 @@ func restore(data: Dictionary) -> Dictionary:
 	sequence = int(data.get("sequence", 0))
 	gravity_requested = data.gravity_requested
 	cargo_owner = str(data.get("cargo_owner", "ship"))
+	charging_actor = str(data.get("charging_actor", ""))
 	survival_mode = str(data.survival_mode)
 	_connection_values = data.get("connection_values", {}).duplicate(true)
 	return {"ok": true}

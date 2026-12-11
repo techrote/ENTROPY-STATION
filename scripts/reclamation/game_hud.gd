@@ -6,10 +6,14 @@ var settings_panel: PanelContainer
 var help_panel: PanelContainer
 var _settings: Dictionary = {}
 var _updating: bool = false
+var _intro_panel: PanelContainer
+var _readout_panel: PanelContainer
+var _compact: bool = false
 
 func _ready() -> void:
 	layer = 50
 	var top := PanelContainer.new()
+	_intro_panel=top
 	top.position = Vector2(24,20)
 	top.size = Vector2(930,76)
 	top.add_theme_stylebox_override("panel", _panel(Color(0.025,0.042,0.052,0.88), Color(0.22,0.42,0.43,0.6)))
@@ -22,7 +26,7 @@ func _ready() -> void:
 	add_child(metrics); var m := VBoxContainer.new(); metrics.add_child(m)
 	_label(m,"metrics","— FPS · — ms · physics 60 Hz",17,Color("b9d9d5"))
 	_label(m,"backend","Rapier2D 0.36.1 · Godot 4.7.2 · planar XY",14,Color("8ba5a5"))
-	var readout := PanelContainer.new(); readout.position = Vector2(24,114); readout.size = Vector2(400,254)
+	var readout := PanelContainer.new();_readout_panel=readout; readout.position = Vector2(24,114); readout.size = Vector2(400,254)
 	readout.add_theme_stylebox_override("panel", _panel(Color(0.025,0.042,0.052,0.84),Color(0.22,0.42,0.43,0.35)))
 	add_child(readout); var data := VBoxContainer.new();data.add_theme_constant_override("separation",9);readout.add_child(data)
 	_label(data,"actor","KESTREL / ORBITAL LANDER",20,Color("e4c080"))
@@ -37,6 +41,7 @@ func _ready() -> void:
 	var message := Label.new(); message.position=Vector2(460,905);message.size=Vector2(1000,70);message.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	message.add_theme_font_size_override("font_size",21);message.add_theme_color_override("font_color",Color("ead5a2"));message.add_theme_color_override("font_shadow_color",Color(0,0,0,0.85));message.add_theme_constant_override("shadow_offset_x",2);message.add_theme_constant_override("shadow_offset_y",2)
 	add_child(message);labels.message=message
+	var nav:=Label.new();nav.position=Vector2(670,112);nav.size=Vector2(580,40);nav.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;nav.add_theme_font_size_override("font_size",20);nav.add_theme_color_override("font_color",Color("e6c78d"));nav.add_theme_color_override("font_shadow_color",Color(0,0,0,0.9));nav.add_theme_constant_override("shadow_offset_x",2);nav.add_theme_constant_override("shadow_offset_y",2);add_child(nav);labels.navigation=nav
 	_build_help();_build_settings()
 	for node in [top,metrics,readout,footer]:
 		node.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -62,7 +67,7 @@ func _build_help() -> void:
 	add_child(help_panel);var box:=VBoxContainer.new();box.add_theme_constant_override("separation",17);help_panel.add_child(box)
 	_label(box,"help_title","THE MOORING LOOM  /  FIELD NOTES",27,Color("e3c38c"))
 	var text:=Label.new();text.add_theme_font_size_override("font_size",19);text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;text.custom_minimum_size=Vector2(950,510)
-	text.text="A derelict mooring frame hangs inside an older orbital. Your relay controls four physical machines in one connected world. Selection transfers control; every unselected body remains where you left it.\n\n1  Kestrel spacecraft: W thrust, A/D rotate, Q/E lateral jets, Shift strong airbrake. Land on the amber berth and X to secure or release.\n2  Mote drone: same controls at compact scale. G releases the cradle, or recovers near a slow spacecraft. Reach the high service shutter and F to open it.\n3  Tumbler: A/D rolls, hold W to charge the flywheel, Space to hop, R to counterspin and recover.\n4  Rook buggy: A/D drives actual sprung wheels, Space hops, Q/E leans in air, Shift brakes.\n\nRestore the service generator inside the gallery with F. Power enables the main gate, lift, artificial gravity, charging and air reserve. F operates nearby controls and collects the archive salvage upstairs. Open gates vent real gas; gravity failure changes actual planar forces. Robots use energy rather than breathing oxygen.\n\nReturn the drone to its spacecraft cradle, G to recover it, select1 and X to release the berth. Save with F5 and resume with F9. F2 opens flight assistance, camera, survival and quality settings. Mouse wheel adjusts zoom."
+	text.text="A derelict mooring frame hangs inside an older orbital. Your relay operates four machines. Select one by number. The others remain in place and keep drawing power.\n\n1  Kestrel spacecraft: W thrust, A/D rotate, Q/E lateral jets, Shift strong airbrake. Land on the amber berth and X to secure or release.\n2  Mote drone: same controls at compact scale. G releases the cradle, or recovers near a slow spacecraft. Reach the high service shutter and F to open it.\n3  Tumbler: A/D rolls, hold W to charge the flywheel, Space to hop, R to counterspin and recover.\n4  Rook buggy: A/D drives actual sprung wheels, Space hops, Q/E leans in air, Shift brakes.\n\nRestore the service generator inside the gallery with F. Power enables the main gate, lift, artificial gravity, charging and air reserve. F operates nearby controls and collects the archive salvage upstairs. Open gates vent real gas; gravity failure changes actual planar forces. Robots use energy rather than breathing oxygen.\n\nReturn the drone to its spacecraft cradle, G to recover it, select1 and X to release the berth. Save with F5 and resume with F9. F2 opens flight assistance, camera, survival and quality settings. Mouse wheel adjusts zoom."
 	box.add_child(text);_button(box,"Close field notes  [F1]","help")
 
 func _build_settings() -> void:
@@ -72,13 +77,14 @@ func _build_settings() -> void:
 	_label(box,"settings_title","FLIGHT DECK  /  CONFIGURATION",26,Color("e3c38c"))
 	_option(box,"Flight assistance","assistance",["assisted","damped","drift","vector"])
 	_option(box,"Camera profile","camera_profile",["flight","exploration","precision","comfort"])
+	_option(box,"Actor camera handoff","camera_handoff",["smooth","calm","instant"])
 	_slider(box,"Camera zoom","camera_zoom",0.45,2.2,0.05,1.0)
 	_slider(box,"Camera response","camera_follow_speed",2.0,12.0,0.5,5.0)
 	_slider(box,"Flight lookahead (seconds)","camera_lookahead_s",0.0,1.5,0.05,0.45)
 	_option(box,"Survival complexity","survival",["relaxed","standard","survival"])
 	_option(box,"Graphical detail","quality",["high","medium","low"])
 	_option(box,"Frame cap","frame_cap",["60","120","unlimited"])
-	_label(box,"settings_note","All flight modes apply real forces. Vector assistance provides direct WASD thrust/velocity guidance. Settings do not disable contacts or substitute the physical backend.",16,Color("a6bdbc"),true)
+	_label(box,"settings_note","Vector assistance gives direct WASD flight guidance. Assisted flight uses body thrust and rapid attitude control; Damped and Drift provide progressively less automatic stabilisation.",16,Color("a6bdbc"),true)
 	var row:=HBoxContainer.new();box.add_child(row);_button(row,"Save expedition  [F5]","save");_button(row,"Load expedition  [F9]","load");_button(row,"Resume  [F2]","settings")
 
 func _option(parent: Node, title: String, key: String, values: Array) -> void:
@@ -117,5 +123,15 @@ func toggle_settings() -> void:
 func menu_visible() -> bool:
 	return settings_panel.visible or help_panel.visible
 func update_state(data: Dictionary) -> void:
-	for key in ["actor","telemetry","environment","objective","metrics","interaction","message","controls"]:
+	for key in ["actor","telemetry","environment","objective","metrics","interaction","message","controls","navigation"]:
 		if data.has(key):labels[key].text=str(data[key])
+
+func compact_after_intro(elapsed: float, moving: bool) -> void:
+	if elapsed>8.0 and not _compact:
+		_compact=true
+		labels.title.text="THE MOORING LOOM"
+		labels.title.add_theme_font_size_override("font_size",18)
+		labels.subtitle.hide()
+		_intro_panel.size=Vector2(286,48)
+		_readout_panel.position.y=86.0
+	_readout_panel.modulate.a=0.65 if _compact and moving and not menu_visible() else 1.0

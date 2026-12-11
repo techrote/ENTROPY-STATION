@@ -1,0 +1,40 @@
+name: ES007 planar gameplay evaluator
+on:
+  push:
+    branches: [integration/2d-gameplay-reclamation-007]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: es007-evaluator-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  evaluator:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ES007-EVALUATOR]')
+    name: Exact product and extracted launcher / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/es007-runtime-cache
+          key: es007-4-7-2-rapier-0-36-1-${{ runner.os }}
+      - name: Qualify source, planar route, native actors and actual extracted launcher
+        run: python tools/reclamation/evaluate.py --stage "${{ runner.temp }}/ES007 product" --cache "${{ runner.temp }}/es007-runtime-cache" --output artifacts/es007
+      - name: Retain portable ZIP and exact evidence including adverse results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ES007-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/es007
+          if-no-files-found: error
+          retention-days: 30

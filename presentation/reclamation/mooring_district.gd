@@ -5,6 +5,9 @@ extends Node2D
 const LAYOUT_PATH := "res://world/districts/mooring_loom/geometry.json"
 const CAMERA_SCRIPT := preload("res://presentation/reclamation/reclamation_camera.gd")
 const ATMOSPHERE_SHADER := preload("res://presentation/reclamation/shaders/atmosphere.gdshader")
+const RELIGHT_SHADER := preload("res://presentation/reclamation/shaders/layer_relight.gdshader")
+const SPINDLE_SCRIPT := preload("res://presentation/reclamation/gravity_spindle.gd")
+const ART_ROOT := "res://art_source/reclamation/mooring_loom/"
 
 var _layout: Dictionary = {}
 var _machines: Dictionary = {}
@@ -18,6 +21,11 @@ var _camera: Camera2D
 var _last_camera_position := Vector2.ZERO
 var _visual_time := 0.0
 var _quality := "high"
+var _textures: Dictionary = {}
+var _relight_materials: Array[ShaderMaterial] = []
+var _gallery_layer: Sprite2D
+var _far_layer: Sprite2D
+var _spindle: Node2D
 
 func _init() -> void:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
@@ -26,7 +34,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	name = "MooringLoom"
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_build_presentation()
 	queue_redraw()
 
@@ -74,6 +82,10 @@ func bind_machine(id: String, body: Node2D) -> void:
 func apply_environment_state(state: Dictionary) -> void:
 	for key in state:
 		_environment[key] = state[key]
+	for item in _relight_materials:
+		item.set_shader_parameter("power_fraction",clampf(float(_environment.get("power_fraction",0.15)),0.0,1.0))
+	if is_instance_valid(_spindle):
+		_spindle.call("apply_observation",float(_environment.get("power_fraction",0.15)),float(_environment.get("gravity_mps2",0.0)))
 	queue_redraw()
 
 func set_camera(camera: Camera2D) -> void:
@@ -81,9 +93,15 @@ func set_camera(camera: Camera2D) -> void:
 
 func set_quality(value: String) -> void:
 	_quality = value
+	if is_instance_valid(_spindle):
+		_spindle.call("set_quality",value)
 	queue_redraw()
 
 func _build_presentation() -> void:
+	for file_name in ["far_orbit", "gallery_backing", "platform_trim", "berth_rib"]:
+		var path: String = ART_ROOT + String(file_name) + ".png"
+		if ResourceLoader.exists(path):
+			_textures[file_name] = load(path)
 	_background = Node2D.new()
 	_background.name = "DistantDepth"
 	_background.z_index = -100
@@ -95,6 +113,23 @@ func _build_presentation() -> void:
 	shader_material.shader = ATMOSPHERE_SHADER
 	sky.material = shader_material
 	_background.add_child(sky)
+	if _textures.has("far_orbit"):
+		# Child z is relative to _background (-100). The plate must be ABOVE its
+		# opaque sky, not -99 again (which would put it at -199 and hide it).
+		_far_layer = _picture(_textures.far_orbit,Rect2(-128,256,6400,6400.0/3.0),_background,1,false)
+	if _textures.has("gallery_backing"):
+		_gallery_layer = _picture(_textures.gallery_backing,Rect2(3744,1088,2336,704),self,-8,true)
+	if _textures.has("berth_rib"):
+		_picture(_textures.berth_rib,Rect2(2152,-96,1552,2656),self,-12,true)
+	if _textures.has("platform_trim"):
+		for entry in _layout.get("static_rects", []):
+			if String(entry.surface) not in ["landing","floor"]:
+				continue
+			var values: Array = entry.rect
+			var width := float(values[2])
+			var detail_height := minf(width / 3.0,320.0)
+			var trim := _picture(_textures.platform_trim,Rect2(float(values[0]),float(values[1])-detail_height*0.193,width,detail_height),self,-4,true)
+			trim.name = String(entry.id) + "_registered_trim"
 	_foreground = Node2D.new()
 	_foreground.name = "ForegroundOcclusion"
 	_foreground.z_index = 18
@@ -107,6 +142,25 @@ func _build_presentation() -> void:
 		marker.z_index = 5
 		add_child(marker)
 		_machine_visuals[item.id] = marker
+	_spindle = SPINDLE_SCRIPT.new()
+	_spindle.position = Vector2(5664,1608)
+	_spindle.z_index = -3
+	add_child(_spindle)
+
+func _picture(texture: Texture2D, rect: Rect2, parent: Node, depth: int, relight: bool) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.position = rect.get_center()
+	sprite.scale = rect.size / texture.get_size()
+	sprite.z_index = depth
+	if relight:
+		var effect := ShaderMaterial.new()
+		effect.shader = RELIGHT_SHADER
+		effect.set_shader_parameter("power_fraction",float(_environment.power_fraction))
+		sprite.material = effect
+		_relight_materials.append(effect)
+	parent.add_child(sprite)
+	return sprite
 
 func _process(delta: float) -> void:
 	_visual_time += delta
@@ -118,6 +172,8 @@ func _process(delta: float) -> void:
 		# Continuous floating-point parallax. Never quantise to source texture pixels.
 		_background.position = (_camera.global_position - Vector2(3072,1280)) * 0.09
 		_last_camera_position = _camera.global_position
+		for material in _relight_materials:
+			material.set_shader_parameter("actor_light_position",_camera.global_position)
 	queue_redraw()
 
 func _draw() -> void:
@@ -133,20 +189,25 @@ func _draw() -> void:
 		var points := PackedVector2Array()
 		for p in entry.points:
 			points.append(Vector2(float(p[0]), float(p[1])))
-		draw_colored_polygon(points, Color("333333"))
+		if _textures.has("gallery_backing"):
+			var bounds := Rect2(points[0],Vector2.ZERO)
+			for p in points:
+				bounds = bounds.expand(p)
+			var uv := PackedVector2Array()
+			for p in points:
+				uv.append((p-bounds.position)/Vector2(maxf(bounds.size.x,1.0),maxf(bounds.size.y,1.0)))
+			draw_polygon(points,PackedColorArray([Color(0.58,0.60,0.61,1.0)]),uv,_textures.gallery_backing)
+		else:
+			draw_colored_polygon(points, Color("333333"))
 		draw_polyline(points, Color("71675a"), 3.0, true)
 	_draw_machine_observations()
 	_draw_anchors()
 
 func _draw_architectural_backing() -> void:
 	# Structural backing remains behind actors; playable edges are drawn separately.
-	draw_rect(Rect2(3744,1088,2336,704), Color("121d23"))
-	for x in range(3840, 6080, 256):
-		draw_rect(Rect2(x,1096,224,656), Color("182329"))
-		draw_rect(Rect2(x+9,1106,206,636), Color("253034"), false, 2.0)
-		for y in range(1140, 1700, 120):
-			draw_line(Vector2(x+12,y), Vector2(x+212,y), Color("34403f"), 1.0, true)
-	for x in [2304.0, 3008.0, 3584.0, 4224.0, 5504.0, 6016.0]:
+	if not _textures.has("gallery_backing"):
+		draw_rect(Rect2(3744,1088,2336,704), Color("121d23"))
+	for x in [3584.0, 6016.0]:
 		draw_line(Vector2(x,640), Vector2(x,2304), Color(0.13,0.16,0.17,0.75), 24.0, true)
 		draw_line(Vector2(x+12,640), Vector2(x+12,2304), Color(0.28,0.25,0.2,0.65), 5.0, true)
 	# Lift rails are backing, not extra collision or fictitious passage.
@@ -162,6 +223,17 @@ func _draw_architectural_backing() -> void:
 func _draw_surface(rect: Rect2, kind: String) -> void:
 	var base := Color("53504a") if kind in ["landing","floor","duct"] else Color("454344")
 	draw_rect(rect, base)
+	if kind == "wall" and _textures.has("gallery_backing"):
+		# Square native material patches preserve texel aspect on tall wall faces;
+		# squeezing a 2172px horizontal trim into an80px column made streaks.
+		var y := rect.position.y
+		while y < rect.end.y:
+			var height := minf(128.0,rect.end.y-y)
+			var width := minf(rect.size.x,128.0)
+			draw_texture_rect_region(_textures.gallery_backing,Rect2(rect.position.x,y,width,height),Rect2(1120,256,width*2.0,height*2.0),Color(0.72,0.72,0.72,1.0))
+			y += height
+	elif _textures.has("platform_trim"):
+		draw_texture_rect_region(_textures.platform_trim,rect,Rect2(0,140,2172,72),Color(0.8,0.8,0.8,1.0))
 	draw_rect(rect, Color("1d252b"), false, 3.0)
 	draw_line(rect.position, rect.position+Vector2(rect.size.x,0), Color("a59c82"), 3.0, true)
 	var count := maxi(1, int(rect.size.x / 96.0))
@@ -186,9 +258,13 @@ func _draw_machine_observations() -> void:
 				draw_line(Vector2(rect.position.x+4,y),Vector2(rect.end.x-4,y-6),Color("b79255"),3.0,true)
 		else:
 			draw_line(rect.position,rect.position+Vector2(size.x,0),Color("c6b891"),3.0,true)
+			var button := pose+Vector2(0,-76)
+			draw_line(pose-Vector2(0,12),button+Vector2(0,15),Color("665e4d"),4.0,true)
+			draw_rect(Rect2(button-Vector2(12,15),Vector2(24,30)),Color("263e40"))
+			draw_rect(Rect2(button-Vector2(7,10),Vector2(14,12)),Color("7bddd2"))
 
 func _draw_anchors() -> void:
-	for id in ["gate_control","service_control","power","gravity","charge"]:
+	for id in ["gate_control","service_control","gate_control_inside","service_control_inside","power","gravity","charge"]:
 		var a: Array = _layout.anchors[id]
 		var pos := Vector2(float(a[0]),float(a[1]))
 		var colour := Color("58bdc0") if id in ["charge","service_control"] else Color("e3af68")
@@ -201,3 +277,8 @@ func _draw_anchors() -> void:
 		draw_rect(Rect2(pos-Vector2(22,20),Vector2(44,38)),Color("696653"))
 		draw_rect(Rect2(pos-Vector2(22,20),Vector2(44,38)),Color("d5b67c"),false,2.0)
 		draw_line(pos+Vector2(-16,-12),pos+Vector2(16,11),Color("343e40"),5.0,true)
+	# Berth lights remain fixed to the actual pad surface, not camera coordinates.
+	for x in [2420.0,2600.0,2780.0,2960.0,3140.0,3320.0]:
+		var at := Vector2(x,1784)
+		draw_rect(Rect2(at-Vector2(7,4),Vector2(14,8)),Color("eac47e"))
+		draw_line(at-Vector2(0,2),at-Vector2(0,32),Color(0.9,0.66,0.32,0.17),3.0,true)

@@ -88,7 +88,13 @@ func advance(delta: float) -> void:
 			else:
 				body.position = candidate
 		elif id == "salvage_lift":
-			body.position = candidate
+			# Descending machinery stops before actors below its platform.
+			# Non-recovery sweeps do not classify its supported rider as a crush.
+			var collision := KinematicCollision2D.new()
+			if movement.y>0.0 and body.test_move(body.global_transform,movement,collision,0.02,false):
+				blocked[id]=true
+			else:
+				body.position=candidate
 		accepted[id] = _observation(id)
 
 func _observation(id: String) -> Dictionary:

@@ -12,7 +12,11 @@ Status: Experimental / Draft / HOLD. No merge or production admission.
 | D006 | Route qualification uses forces, torques and contacts; fixture only sets initial state. | No objective teleportation or cosmetic traversal passes. |
 | D007 | Robots consume energy and receive thermal/environmental effects; no universal human O2 drain. | Actor-specific operational requirements. |
 | D008 | First district: The Mooring Loom, 96×40m connected exterior/berth/gallery/drone service route/lift. | Approved perspective reference; coherent flight and vehicle exploration. |
-| D009 | Main/design branch lineage; selective exact004 gas/infrastructure/inventory/save engineering,006 art technique, stock Rapier2D0.36.1 initially. | No blind donor merges. Native variants remain separate scoped experiments. |
+| D009 | Compact HUD after the opening, unobtrusive direction/distance cue, consistent frame metrics; implementation details stay in diagnostics. | Preserve screen space and ordinary play readability. |
+| D010 | Unselected supported ground actors use bounded physical parking brakes in Assisted/Damped; Drift retains coasting. | Preserve momentum at selection, finite actuation and unsupported ballistic motion. |
+| D011 | Descending lift has an actual obstruction interlock, controls outside its crush envelope and a reachable car button; stop/reverse remains recoverable. | Native contact review found an impact and control-reach defect. |
+| D013 | Drive Rook through the powered gate and park clear before sending Tumbler through; contextual guidance explains the movable obstruction. | Improved parking revealed a real garage obstruction. No objective order, collision bypass or in-play relocation is introduced. |
+| E001 | Main/design branch lineage; selective exact004 gas/infrastructure/inventory/save engineering,006 art technique, stock Rapier2D0.36.1 with one worker initially. | Approved engineering foundation; no blind donor merges. Native variants remain separate scoped experiments. |
 
 ## Ownership
 

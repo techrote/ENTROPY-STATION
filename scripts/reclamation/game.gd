@@ -6,6 +6,7 @@ const District = preload("res://presentation/reclamation/mooring_district.gd")
 const Camera = preload("res://presentation/reclamation/reclamation_camera.gd")
 const Habitat = preload("res://scripts/reclamation/habitat_bridge.gd")
 const Machinery = preload("res://scripts/reclamation/machinery_authority.gd")
+const ActorVisual = preload("res://presentation/reclamation/actor_visual.gd")
 const Hud = preload("res://scripts/reclamation/game_hud.gd")
 const Save = preload("res://core/persistence/planar_save_store.gd")
 const SAVE_PATH: String = "user://es007/mooring-loom.json"
@@ -19,10 +20,11 @@ var camera: Camera2D
 var hud: CanvasLayer
 var habitat = Habitat.new()
 var layout: Dictionary = {}
-var settings: Dictionary = {"assistance":"assisted","camera_profile":"flight","camera_zoom":0.62,"camera_follow_speed":3.8,"camera_lookahead_s":0.45,"survival":"standard","quality":"high","frame_cap":"60"}
+var settings: Dictionary = {"assistance":"assisted","camera_profile":"flight","camera_zoom":0.62,"camera_follow_speed":3.8,"camera_lookahead_s":0.45,"camera_handoff":"smooth","survival":"standard","quality":"high","frame_cap":"60","family_cameras":{}}
 var tick: int = 0
 var sequence: int = 0
 var revision: int = 0
+var save_slot: String = SAVE_PATH
 var ready_ok: bool = false
 var startup_error: String = ""
 var external_control: bool = false
@@ -40,10 +42,14 @@ var _smoke_seconds: float = -1.0
 var _report_path: String = ""
 var _screenshot_path: String = ""
 var _screenshot_done: bool = false
+var _capture_after: float = 2.5
 var _last_cargo_mass: float = -1.0
 var _cargo_sequence: int = 0
 var _interaction_cooldown: float = 0.0
 var _pressures: Dictionary = {}
+var _wall_frame_us: int = 0
+var _recent_intervals: Array[float] = []
+var _camera_actor_id: String = "ship"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -57,6 +63,7 @@ func _ready() -> void:
 		return
 	district = District.new();district.process_mode=Node.PROCESS_MODE_PAUSABLE;add_child(district)
 	layout = district.get_layout()
+	habitat.set_regions(layout.get("regions",[]))
 	var geometry := Node2D.new();geometry.name="PlanarWorldGeometry";geometry.process_mode=Node.PROCESS_MODE_PAUSABLE;add_child(geometry)
 	district.build_collision(geometry)
 	machinery = Machinery.new();machinery.name="PhysicalMachinery";machinery.process_mode=Node.PROCESS_MODE_PAUSABLE;add_child(machinery)
@@ -73,15 +80,24 @@ func _ready() -> void:
 	var cradle: Dictionary = fleet.attach_actor("drone","ship",{"parent_anchor_px":CRADLE,"constraint_id":"mooring_loom:drone_cradle"})
 	if not cradle.get("accepted",cradle.get("ok",false)):
 		_fail_start("Initial physical cradle failed: " + str(cradle));return
+	_dress_actors()
 	fleet.control_changed.connect(_actor_changed)
 	camera = Camera.new();camera.name="SideOnCamera";camera.process_mode=Node.PROCESS_MODE_PAUSABLE;add_child(camera);camera.set_target(fleet.selected_actor());district.set_camera(camera)
 	hud = Hud.new();add_child(hud);hud.action_requested.connect(_ui_action)
 	_load_settings();_apply_settings()
 	_parse_arguments()
+	var existing_save: Dictionary=Save.load_save(save_slot)
+	if existing_save.ok:revision=int(existing_save.revision)
 	ready_ok = true
 	_update_cargo()
 	_update_hud()
 	print("ES007_READY " + JSON.stringify({"backend":backend_class,"actors":fleet.actors.keys(),"district":"mooring_loom","main_scene":"res://scenes/reclamation/mooring_loom.tscn","physics_domain":"2d","runtime":Engine.get_version_info().string}))
+
+func _dress_actors() -> void:
+	for body in fleet.actors.values():
+		var skin=ActorVisual.new()
+		body.add_child(skin)
+		if not skin.configure(body):skin.queue_free()
 
 func _fail_start(reason: String) -> void:
 	startup_error=reason;push_error(reason)
@@ -97,6 +113,7 @@ func _parse_arguments() -> void:
 		if arg=="--es007-smoke":_smoke_seconds=4.0
 		elif arg.begins_with("--es007-seconds="):_smoke_seconds=float(arg.get_slice("=",1))
 		elif arg.begins_with("--es007-report="):_report_path=arg.trim_prefix("--es007-report=")
+		elif arg.begins_with("--es007-capture-after="):_capture_after=float(arg.get_slice("=",1))
 		elif arg.begins_with("--es007-screenshot="):_screenshot_path=arg.trim_prefix("--es007-screenshot=")
 
 func _physics_process(delta: float) -> void:
@@ -111,7 +128,7 @@ func _physics_process(delta: float) -> void:
 	for id in fleet.actors:
 		var body = fleet.actor(id)
 		var environment: Dictionary = habitat.environment_at(body.global_position)
-		fleet.set_environment(id,Vector2(0.0,-float(environment.gravity_mps2)),float(environment.temperature_k),float(environment.radiation_sv_s)*0.5)
+		fleet.set_environment(id,environment.gravity_vector_mps2,float(environment.temperature_k),float(environment.radiation_sv_s)*0.5)
 		if settings.survival == "relaxed":
 			body.receive_energy(float(body.profile.idle_w)*delta*0.75)
 		if str(id)==habitat.charging_actor and body.global_position.distance_to(_anchor("charge"))<150.0 and habitat.power_fraction("charger")>0.95:
@@ -134,19 +151,24 @@ func _submit_keyboard_control() -> void:
 	var strafe: float=float(Input.is_physical_key_pressed(KEY_E))-float(Input.is_physical_key_pressed(KEY_Q))
 	var body=fleet.selected_actor()
 	var is_ground: bool=body.family in ["gyrocrate","buggy"]
-	fleet.submit_control({"entity_id":fleet.selected_id,"generation":fleet.authority_generation,"sequence":sequence,"move":move,"strafe":strafe,"trim":strafe,"primary":Input.is_physical_key_pressed(KEY_W),"brake":Input.is_physical_key_pressed(KEY_SHIFT),"recover":Input.is_physical_key_pressed(KEY_R),"charge":Input.is_physical_key_pressed(KEY_W),"hop":is_ground and Input.is_physical_key_pressed(KEY_SPACE),"assistance":str(settings.assistance)})
+	fleet.submit_control({"entity_id":fleet.selected_id,"generation":fleet.authority_generation,"sequence":sequence,"move":move,"strafe":strafe,"trim":strafe if is_ground else 0.0,"primary":Input.is_physical_key_pressed(KEY_W) and body.family!="buggy","brake":Input.is_physical_key_pressed(KEY_SHIFT),"recover":Input.is_physical_key_pressed(KEY_R),"charge":Input.is_physical_key_pressed(KEY_W),"hop":is_ground and Input.is_physical_key_pressed(KEY_SPACE),"assistance":str(settings.assistance)})
 
 func _process(delta: float) -> void:
 	if not ready_ok:return
 	if not get_tree().paused:
 		_elapsed+=delta;_ui_clock+=delta;_sample_clock+=delta;_message_left=maxf(0.0,_message_left-delta)
-		_frame_samples.append(delta*1000.0)
+		var now_us: int=Time.get_ticks_usec()
+		var interval_ms: float=float(now_us-_wall_frame_us)/1000.0 if _wall_frame_us>0 else delta*1000.0
+		_wall_frame_us=now_us
+		_frame_samples.append(interval_ms)
+		_recent_intervals.append(interval_ms)
+		if _recent_intervals.size()>60:_recent_intervals.pop_front()
 		if _frame_samples.size()>7200:_frame_samples.pop_front()
 		if _sample_clock>=1.0:
 			_tick_hz=float(_tick_samples)/_sample_clock;_tick_samples=0;_sample_clock=0.0
 	if _ui_clock>=0.1:
-		_ui_clock=0.0;_update_hud();_update_presentation()
-	if not _screenshot_path.is_empty() and _elapsed>2.5 and not _screenshot_done and DisplayServer.get_name()!="headless":
+		_ui_clock=0.0;_update_hud();_update_presentation();hud.compact_after_intro(_elapsed,fleet.selected_actor().linear_velocity.length()>40.0)
+	if not _screenshot_path.is_empty() and _elapsed>_capture_after and not _screenshot_done and DisplayServer.get_name()!="headless":
 		_screenshot_done=true
 		_save_screenshot.call_deferred()
 	if _smoke_seconds>0.0 and _elapsed>=_smoke_seconds:
@@ -180,14 +202,18 @@ func select_actor(id: String) -> Dictionary:
 	_notify_receipt(result,"Control relay transferred. The other actors remain physical.")
 	return result
 
-func _actor_changed(_id: String, _generation: int) -> void:
+func _actor_changed(id: String, _generation: int) -> void:
 	sequence=0
 	if is_instance_valid(camera):
+		if not settings.has("family_cameras"):settings.family_cameras={}
+		settings.family_cameras[_camera_actor_id]={"camera_profile":settings.camera_profile,"camera_zoom":settings.camera_zoom,"camera_follow_speed":settings.camera_follow_speed,"camera_lookahead_s":settings.camera_lookahead_s}
+		_camera_actor_id=id
 		camera.set_target(fleet.selected_actor())
-		if fleet.selected_actor().family=="spacecraft":
-			settings.camera_profile="flight";settings.camera_zoom=0.62
+		if settings.family_cameras.has(id):
+			for key in settings.family_cameras[id]:settings[key]=settings.family_cameras[id][key]
 		else:
-			settings.camera_profile="exploration";settings.camera_zoom=1.18 if fleet.selected_actor().family=="drone" else 1.08
+			settings.camera_profile="flight" if fleet.selected_actor().family=="spacecraft" else "exploration"
+			settings.camera_zoom=0.62 if fleet.selected_actor().family=="spacecraft" else (1.18 if fleet.selected_actor().family=="drone" else 1.08)
 		_apply_camera()
 
 func secure_or_release() -> Dictionary:
@@ -227,11 +253,12 @@ func nearest_interaction() -> Dictionary:
 	var actor=fleet.selected_actor()
 	var selected: Dictionary={}
 	var best: float=145.0
-	for id in ["gate_control","gate_control_inside","service_control","service_control_inside","power","salvage","gravity","charge","lift_lower","lift_upper"]:
-		if not layout.get("anchors",{}).has(id):continue
-		var distance: float=actor.global_position.distance_to(_anchor(id))
+	for id in ["gate_control","gate_control_inside","service_control","service_control_inside","power","salvage","gravity","charge","lift_lower","lift_upper","lift_car"]:
+		if not layout.get("anchors",{}).has(id) and id!="lift_car":continue
+		var at: Vector2=machinery.machines.salvage_lift.global_position+Vector2(0,-76) if id=="lift_car" else _anchor(id)
+		var distance: float=actor.global_position.distance_to(at)
 		if distance<best:
-			best=distance;selected={"id":id,"position_px":_anchor(id),"distance_px":distance}
+			best=distance;selected={"id":id,"position_px":at,"distance_px":distance}
 	return selected
 
 func interact(requested: String="") -> Dictionary:
@@ -251,7 +278,7 @@ func interact(requested: String="") -> Dictionary:
 		"charge":
 			habitat.charging_actor=str(fleet.selected_id)
 			result={"ok":habitat.power_fraction("charger")>0.95,"reason":"Charging while this actor remains within reach." if habitat.power_fraction("charger")>0.95 else "Restore service power to enable charging."}
-		"lift_lower","lift_upper":result=machinery.command("salvage_lift",0.0 if float(machinery.targets.salvage_lift)>0.5 else 1.0)
+		"lift_lower","lift_upper","lift_car":result=machinery.command("salvage_lift",0.0 if float(machinery.targets.salvage_lift)>0.5 else 1.0)
 		_:result={"ok":false,"reason":"Unknown interaction."}
 	_interaction_cooldown=0.22
 	_notify_receipt(result,"Infrastructure command accepted.")
@@ -283,6 +310,8 @@ func _ok(receipt: Dictionary) -> bool:
 	return bool(receipt.get("ok",receipt.get("accepted",false)))
 func _notify_receipt(receipt: Dictionary, fallback: String) -> void:
 	var reason: String=str(receipt.get("reason",receipt.get("status","")))
+	var friendly: Dictionary={"dock_requires_actual_support":"Land with the landing gear touching the berth before engaging the clamp.","dock_rotation_too_fast":"Reduce rotation before engaging the berth clamp.","dock_out_of_reach":"Move onto the illuminated berth before engaging the clamp.","dock_speed_too_high":"Slow to below 0.85 m/s before engaging the clamp.","dock_too_fast":"Slow to below 0.85 m/s before engaging the clamp.","dock_attitude_outside_capture":"Settle upright before engaging the berth clamp.","attachment_out_of_reach":"Bring the Mote to the spacecraft's outer cradle, within 0.35 m, then press G.","attachment_relative_speed":"Match the spacecraft's speed and stabilise the drone before recovery."}
+	if friendly.has(reason):reason=friendly[reason]
 	_message=fallback if reason.is_empty() or _ok(receipt) and not " " in reason else reason
 	_message_left=7.0
 func _show_failure(reason: String) -> Dictionary:
@@ -293,7 +322,7 @@ func _record(kind: String, receipt: Dictionary) -> void:
 
 func snapshot() -> Dictionary:
 	var authority: Dictionary=habitat.snapshot()
-	return {"schema_version":1,"physics_domain":"2d","content_id":Save.CONTENT_ID,"tick":tick,"fleet":fleet.snapshot(),"simulation":authority.simulation,"inventory":authority.inventory,"machinery":machinery.snapshot(),"progress":authority.progress,"settings":settings.duplicate(true),"habitat_metadata":{"sequence":authority.sequence,"gravity_requested":authority.gravity_requested,"cargo_owner":authority.cargo_owner,"survival_mode":authority.survival_mode,"connection_values":authority.connection_values},"route_receipts":route_receipts.duplicate(true)}
+	return {"schema_version":1,"physics_domain":"2d","content_id":Save.CONTENT_ID,"tick":tick,"fleet":fleet.snapshot(),"simulation":authority.simulation,"inventory":authority.inventory,"machinery":machinery.snapshot(),"progress":authority.progress,"settings":settings.duplicate(true),"habitat_metadata":{"sequence":authority.sequence,"gravity_requested":authority.gravity_requested,"cargo_owner":authority.cargo_owner,"charging_actor":authority.charging_actor,"survival_mode":authority.survival_mode,"connection_values":authority.connection_values},"route_receipts":route_receipts.duplicate(true)}
 
 func validate_snapshot(data: Dictionary) -> Dictionary:
 	var result: Dictionary=Save.validate_payload(data)
@@ -307,16 +336,28 @@ func validate_snapshot(data: Dictionary) -> Dictionary:
 	result=habitat.validate_restore(authority)
 	if not result.ok:return result
 	for key in settings:
+		if key in ["family_cameras","camera_handoff"]:continue
 		if not data.settings.has(key):return {"ok":false,"reason":"incomplete settings snapshot"}
+	if not str(data.settings.assistance) in ["assisted","damped","drift","vector"] or not str(data.settings.survival) in ["relaxed","standard","survival"] or not str(data.settings.quality) in ["low","medium","high"] or not str(data.settings.frame_cap) in ["60","120","unlimited"]:
+		return {"ok":false,"reason":"invalid saved control or quality settings"}
+	if not data.settings.get("family_cameras",{}) is Dictionary:
+		return {"ok":false,"reason":"invalid saved actor camera profiles"}
+	if not str(data.settings.get("camera_handoff","smooth")) in ["smooth","calm","instant"]:
+		return {"ok":false,"reason":"invalid saved camera handoff"}
 	var owner: String=str(authority.get("cargo_owner",""))
+	var charging: String=str(authority.get("charging_actor",""))
 	var cargo_total: float=0.0
 	var owner_found: bool=false
+	var charging_found: bool=charging.is_empty()
 	for actor in data.fleet.actors:
 		cargo_total+=float(actor.cargo_kg)
 		if str(actor.entity_id)==owner:owner_found=true
-	var resources=habitat.inventory.get_script().new()
+		elif float(actor.cargo_kg)>0.0001:return {"ok":false,"reason":"physical cargo is assigned outside its inventory owner"}
+		if str(actor.entity_id)==charging:charging_found=true
+	var resources=Habitat.Resources.new()
 	resources.restore(data.inventory)
 	if not owner_found or absf(cargo_total-resources.mass_kg())>0.001:return {"ok":false,"reason":"inventory mass does not reconcile with physical cargo"}
+	if not charging_found:return {"ok":false,"reason":"charging actor identity is absent from fleet"}
 	for id in ["main_gate","service_shutter"]:
 		if absf(float(data.simulation.connections[id].open_fraction)-float(data.machinery.machines[id].open_fraction))>0.0001:return {"ok":false,"reason":"pressure aperture and completed machinery disagree"}
 	return {"ok":true}
@@ -331,7 +372,8 @@ func restore_snapshot(data: Dictionary) -> Dictionary:
 	var result: Dictionary=fleet.restore(data.fleet)
 	if not _ok(result):return result
 	machinery.restore(data.machinery);habitat.restore(authority)
-	settings=data.settings.duplicate(true);tick=int(data.tick);sequence=0
+	_dress_actors()
+	settings=data.settings.duplicate(true);settings.family_cameras=settings.get("family_cameras",{});settings.camera_handoff=settings.get("camera_handoff","smooth");tick=int(data.tick);sequence=0;_camera_actor_id=str(fleet.selected_id)
 	route_receipts=data.get("route_receipts",[]).duplicate(true)
 	_last_cargo_mass=habitat.inventory.mass_kg()
 	camera.set_target(fleet.selected_actor());_apply_settings();_update_presentation()
@@ -342,13 +384,13 @@ func request_save() -> Dictionary:
 	var checked: Dictionary=validate_snapshot(data)
 	if not checked.ok:
 		_notify_receipt(checked,"Save rejected.");return checked
-	var result: Dictionary=Save.save(SAVE_PATH,data,revision)
+	var result: Dictionary=Save.save(save_slot,data,revision)
 	if result.ok:revision=int(result.revision)
 	_notify_receipt(result,"Expedition saved with all actors, attachments and machinery.")
 	_record("save",result);return result
 
 func request_load() -> Dictionary:
-	var loaded: Dictionary=Save.load_save(SAVE_PATH)
+	var loaded: Dictionary=Save.load_save(save_slot)
 	if not loaded.ok:
 		_notify_receipt(loaded,"Load rejected; existing game preserved.");return loaded
 	var result: Dictionary=restore_snapshot(loaded.payload)
@@ -374,7 +416,7 @@ func _toggle_menu(kind: String) -> void:
 
 func _apply_camera() -> void:
 	camera.set_profile(str(settings.camera_profile))
-	camera.apply_profile({"zoom":float(settings.camera_zoom),"response":float(settings.camera_follow_speed),"lookahead_seconds":float(settings.camera_lookahead_s)})
+	camera.apply_profile({"zoom":float(settings.camera_zoom),"response":float(settings.camera_follow_speed),"lookahead_seconds":float(settings.camera_lookahead_s),"handoff_mode":str(settings.camera_handoff)})
 	if is_instance_valid(hud):hud.sync_settings(settings)
 func _apply_settings() -> void:
 	_apply_camera();habitat.survival_mode=str(settings.survival)
@@ -388,7 +430,12 @@ func _load_settings() -> void:
 	if parsed is Dictionary:
 		for key in settings:
 			if parsed.has(key) and typeof(parsed[key])==typeof(settings[key]):settings[key]=parsed[key]
+		if settings.family_cameras.has("ship"):
+			for key in settings.family_cameras.ship:settings[key]=settings.family_cameras.ship[key]
+		else:
+			settings.camera_profile="flight";settings.camera_zoom=0.62
 func _write_settings() -> void:
+	settings.family_cameras[_camera_actor_id]={"camera_profile":settings.camera_profile,"camera_zoom":settings.camera_zoom,"camera_follow_speed":settings.camera_follow_speed,"camera_lookahead_s":settings.camera_lookahead_s}
 	DirAccess.make_dir_recursive_absolute("user://es007")
 	var file:=FileAccess.open(SETTINGS_PATH,FileAccess.WRITE)
 	if file!=null:file.store_string(JSON.stringify(settings,"\t"));file.close()
@@ -403,7 +450,7 @@ func _objective() -> String:
 	if p.returned:return "Drone recovered. Select1, X to release the berth, then fly out to the left."
 	if p.salvage_collected and p.ground_vehicle_used:return "Return the Mote to the spacecraft cradle and G to recover."
 	if p.power_restored:
-		return "Drive a rolling or wheeled actor through the gallery. Explore the upper archive and recover salvage."
+		return "Drive the parked Rook [4] through the powered gate to clear the lane, then explore with the Tumbler [3]. The upper archive holds salvage."
 	if p.deployed:return "Use the drone service shutter above the main gate. Find and repair the gallery generator[F]."
 	if p.secured:return "Spacecraft secured. G releases the drone; 1–4 selects physical actors."
 	return "Approach the illuminated berth. Land gently, then X to secure."
@@ -411,16 +458,53 @@ func _objective() -> String:
 func _update_hud() -> void:
 	var body=fleet.selected_actor();var obs: Dictionary=body.observation();var env: Dictionary=habitat.environment_at(body.global_position)
 	var near: Dictionary=nearest_interaction()
-	var interaction: String="F: "+str(near.id).replace("_"," ").capitalize() if not near.is_empty() else "Remote relay · all four actors share this physical district"
+	var interaction: String="F: "+str(near.id).replace("_"," ").capitalize() if not near.is_empty() else "Relay linked · select 1 Kestrel, 2 Mote, 3 Tumbler, 4 Rook"
+	if body.entity_id=="gyro" and body.global_position.x<3500.0 and fleet.actor("buggy").global_position.x<3650.0:
+		interaction="ROOK BLOCKS THE LANE · select 4 and drive it through the powered gate first"
+	if body.attached:
+		interaction="BERTH CLAMP ENGAGED · X releases the spacecraft" if body.entity_id=="ship" else ("STOWED IN CRADLE · G deploys the Mote" if fleet.actor("ship").attached else "STOWED IN CRADLE · land and secure the spacecraft first")
+	elif body.entity_id=="ship" and body.global_position.distance_to(_anchor("ship_dock"))<260.0:
+		interaction="Dock: %s · %.2f m/s · %.0f° tilt · X secure"%["contact" if body.grounded else "landing gear clear",body.linear_velocity.length()/64.0,absf(rad_to_deg(wrapf(body.rotation,-PI,PI)))]
+	if bool(machinery.observation("salvage_lift").get("blocked",false)):
+		interaction+="  ·  LIFT STOPPED: clear below the platform or pressF to reverse"
 	var controls: String="W thrust · A/D turn · Q/E lateral · Shift brake · X secure · G deploy/recover · F interact · 1–4 actors · F1 help · F2 settings · F5 save · F9 load"
 	if body.family=="gyrocrate":controls="A/D roll · W charge flywheel · Space hop · R self-right · Shift brake · F interact · 1–4 actors · F1 help · F2 settings · F5 save · F9 load"
 	elif body.family=="buggy":controls="A/D drive · Q/E air lean · Space hop · Shift wheel brake · F interact · 1–4 actors · F1 help · F2 settings · F5 save · F9 load"
-	hud.update_state({"actor":str(obs.name).to_upper(),"telemetry":"Energy %3.0f%%  ·  Hull %3.0f%%  ·  %.1f m/s\nMass %.1f kg  ·  %s  ·  %s"%[float(obs.energy_fraction)*100.0,float(obs.integrity)*100.0,body.linear_velocity.length()/64.0,float(obs.mass_kg),"CONTACT" if obs.grounded else "FREE",str(settings.assistance).to_upper()],"environment":"%s  ·  %.1f kPa  ·  %.0f K\nGravity %.1f m/s²  ·  Cargo %.1f kg"%[str(env.compartment_id).to_upper(),float(env.pressure_pa)/1000.0,float(env.temperature_k),float(env.gravity_mps2),habitat.inventory.mass_kg()],"objective":_objective(),"metrics":"%d FPS · %.2f ms · physics %.1f Hz"%[Engine.get_frames_per_second(),Performance.get_monitor(Performance.TIME_PROCESS)*1000.0,_tick_hz],"interaction":interaction,"message":_message if _message_left>0.0 else "","controls":controls})
+	var interval_ms: float=0.0
+	for frame_ms in _recent_intervals:interval_ms+=frame_ms
+	interval_ms/=maxi(1,_recent_intervals.size())
+	var shown_fps: float=1000.0/maxf(0.01,interval_ms)
+	var energy_text: String=str(roundi(float(obs.energy_fraction)*100.0))+"%"
+	var hull_text: String=str(roundi(float(obs.integrity)*100.0))+"%"
+	var telemetry: String="Energy "+energy_text+"  ·  Hull "+hull_text+"  ·  %.1f m/s\nMass %.1f kg  ·  %s  ·  %s"%[body.linear_velocity.length()/64.0,float(obs.mass_kg),"CONTACT" if obs.grounded else "FREE",str(settings.assistance).to_upper()]
+	hud.update_state({"navigation":_navigation_hint(),"actor":str(obs.name).to_upper(),"telemetry":telemetry,"environment":"%s  ·  %.1f kPa  ·  %.0f K\nGravity %.1f m/s²  ·  Cargo %.1f kg"%[str(env.compartment_id).to_upper(),float(env.pressure_pa)/1000.0,float(env.temperature_k),float(env.gravity_mps2),habitat.inventory.mass_kg()],"objective":_objective(),"metrics":"%d FPS · %.2f ms/frame · %.1f Hz physics"%[shown_fps,interval_ms,_tick_hz],"interaction":interaction,"message":_message if _message_left>0.0 else "","controls":controls})
+
+
+func _navigation_hint() -> String:
+	var target_id: String="ship_dock"
+	var label: String="BERTH"
+	var p: Dictionary=habitat.progress
+	if p.secured and not p.deployed:
+		return "BERTH SECURED  ·  G deploys the Mote"
+	if p.deployed and not p.power_restored:
+		target_id="service_control" if fleet.selected_actor().global_position.x<3740.0 else "power"
+		label="SERVICE SHUTTER" if target_id=="service_control" else "SERVICE GENERATOR"
+	elif p.power_restored and not p.salvage_collected:
+		target_id="salvage";label="ARCHIVE CRADLE"
+	elif p.salvage_collected and not p.returned:
+		target_id="ship_dock";label="SPACECRAFT CRADLE"
+	elif p.returned:
+		target_id="departure";label="DEPARTURE"
+	var vector: Vector2=_anchor(target_id)-fleet.selected_actor().global_position
+	var arrows: Array[String]=["→","↘","↓","↙","←","↖","↑","↗"]
+	var direction:int=posmod(int(round(vector.angle()/(PI/4.0))),8)
+	var vertical: String="  ·  %.1f m %s"%[absf(vector.y)/64.0,"below" if vector.y>0.0 else "above"] if absf(vector.y)>96.0 else ""
+	return "%s  %s  %.1f m"%[label,arrows[direction],vector.length()/64.0]+vertical
 
 func diagnostics() -> Dictionary:
 	var samples: Array=_frame_samples.duplicate();samples.sort()
 	var n:int=samples.size()
-	return {"schema_version":1,"source":"ES007 cumulative application","ready":ready_ok,"startup_error":startup_error,"physics_backend":backend_class,"engine":Engine.get_version_info().string,"physics_domain":"2d","physics_tick_hz":_tick_hz,"completed_ticks":tick,"render_frames":n,"frame_p50_ms":samples[int(n*0.5)] if n>0 else 0.0,"frame_p95_ms":samples[mini(n-1,int(n*0.95))] if n>0 else 0.0,"frame_p99_ms":samples[mini(n-1,int(n*0.99))] if n>0 else 0.0,"display_server":DisplayServer.get_name(),"renderer":RenderingServer.get_current_rendering_method(),"hardware_acceptance":false,"actor_count":fleet.actors.size(),"selected_id":fleet.selected_id,"attachments":fleet.attachments.size(),"machinery":machinery.snapshot(),"progress":habitat.progress.duplicate(true),"inventory":habitat.inventory.items.duplicate(true),"gas_balance":habitat.simulation.balance(),"disposition":"EXPERIMENTAL_DRAFT_HOLD"}
+	return {"schema_version":1,"source":"ES007 cumulative application","ready":ready_ok,"startup_error":startup_error,"physics_backend":backend_class,"engine":Engine.get_version_info().string,"physics_domain":"2d","physics_tick_hz":_tick_hz,"completed_ticks":tick,"render_frames":n,"frame_p50_ms":samples[int(n*0.5)] if n>0 else 0.0,"frame_p95_ms":samples[mini(n-1,int(n*0.95))] if n>0 else 0.0,"frame_p99_ms":samples[mini(n-1,int(n*0.99))] if n>0 else 0.0,"display_server":DisplayServer.get_name(),"resolution":[get_viewport_rect().size.x,get_viewport_rect().size.y],"renderer":RenderingServer.get_current_rendering_method(),"configured_native_workers":ProjectSettings.get_setting("physics/rapier/solver/num_threads"),"timing_mode":"accelerated_fixed_fps" if "--fixed-fps" in OS.get_cmdline_args() else "wall_clock","renderer_device":RenderingServer.get_video_adapter_name(),"hardware_acceptance":false,"actor_count":fleet.actors.size(),"selected_id":fleet.selected_id,"attachments":fleet.attachments.size(),"machinery":machinery.snapshot(),"progress":habitat.progress.duplicate(true),"inventory":habitat.inventory.items.duplicate(true),"gas_balance":habitat.simulation.balance(),"disposition":"EXPERIMENTAL_DRAFT_HOLD"}
 
 func _save_screenshot() -> void:
 	await RenderingServer.frame_post_draw

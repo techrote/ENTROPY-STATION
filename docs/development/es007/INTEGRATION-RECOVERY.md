@@ -1,0 +1,30 @@
+# ES007 cumulative recovery
+
+Experimental / Draft / HOLD. No merge or production admission.
+
+## Ordinary application
+
+`scenes/reclamation/mooring_loom.tscn` runs `scripts/reclamation/game.gd`. The game creates one registered Mooring Loom district, one fleet, one habitat/inventory bridge and one machinery authority. All actor selection, control, dock/recovery, interaction and persistence routes are shared by ordinary play and qualification. The physics specialist owns actors; the environment specialist owns registered geometry and presentation; integration owns cumulative application and delivery.
+
+The source foundation is exact corrected design311f93d0. Exact004 infrastructure/resource/atomic-save engineering was selectively recovered. Stock Rapier2D0.36.1 at one native worker is pinned by archive and file hashes in `native-dependencies.json`; the005 experimental native variants were not promoted. CyberSand behaviour is independently reconstructed with causal donor provenance. No pixel engine or volumetric gameplay was imported.
+
+## Recoverable qualification
+
+- `tests/reclamation/route_qualification.gd`: same ordinary scene and interaction routes, actual admitted forces through the full expedition. Vector assistance is explicit; ground motion uses ordinary wheel/roller commands. Exports its checksum-sealed completed save for the separate contact review.
+- `tests/reclamation/district_contact_review_007.gd`: actual loaded buggy lift, mid-lift save/restore, upper exit, loaded descent, obstruction interlock/reversal, shape clearance and one-world authority inventory.
+- `tests/reclamation/physics_qualification_007.gd`: native force, torque, handling, resource, attachment and parking checks.
+- `tests/reclamation/keyboard_routing.gd`: actual normal keyboard events for lateral flight and buggy W behavior.
+- `tests/reclamation/infrastructure_test.gd`: paid machinery, finite gas consequences, persistent charging, invalid progression/topology and incompatible legacy saves.
+- `tests/reclamation/visual_route_007.gd`: renders the inherited admitted-control expedition rather than a separate fixture scene.
+
+Retained adverse evidence includes the initial invalid mezzanine descent waypoint, the parked buggy blocking the roller, earlier native contact/suspension and lift-control/impact defects. These are scoped findings, not hidden by later passing receipts. Source-bound specialist receipts remain under `docs/reclamation/`.
+
+## Publication and delivery
+
+Draft PR7 is https://github.com/techrote/ENTROPY-STATION/pull/7. Branch: `integration/2d-gameplay-reclamation-007`. Git-data API publication can produce a different commit ID than local cherry-picks. Before packaging, fetch the published commit, verify exact tree equality and align the local branch. `evaluate.py` stages `git archive HEAD` and refuses tracked changes. The embedded manifest records the actual selected product commit/tree and all source, native, engine and generated runtime-resource hashes.
+
+`tools/reclamation/evaluate.py` qualifies, packages and independently extracts the product, then invokes the actual shipped launcher from a path containing spaces. GitHub Actions provides separate Linux and Windows native execution. `tools/reclamation/render.py` captures actual software GL frames and timing, with renderer/resolution attribution. Neither establishes TITAN RTX performance or owner feel. Final product identity and delivery receipts must be recorded after final visual and physical candidate qualification.
+
+## Workspace recovery
+
+The task-owned isolated worktrees are `/home/agent/es007-workspaces/integration`, `physics` and `environment`. The original task scratch directory contains symlinks; unrelated caches are read-only sources. Live native inputs are excluded from Git and reconstructed by `install_runtime.py` or independently hash-verified donor custody. Do not remove or overwrite historical001–006 branches, products or evidence.

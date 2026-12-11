@@ -148,18 +148,6 @@ func build_assembly(root: Node2D) -> void:
   groove.node_a=groove.get_path_to(self)
   groove.node_b=groove.get_path_to(wheel)
   assembly_nodes.append(groove)
-  var spring := DampedSpringJoint2D.new()
-  spring.name=wheel.name+"_spring"
-  spring.length=0.44*PPM
-  spring.rest_length=0.42*PPM
-  spring.stiffness=4200.0
-  spring.damping=105.0
-  spring.disable_collision=true
-  root.add_child(spring)
-  spring.global_transform=global_transform*Transform2D(0,Vector2(side*0.85,-0.20)*PPM)
-  spring.node_a=spring.get_path_to(self)
-  spring.node_b=spring.get_path_to(wheel)
-  assembly_nodes.append(spring)
  for wheel in wheels:
   for other in wheels:
    if wheel!=other:wheel.add_collision_exception_with(other)
@@ -220,6 +208,23 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
  var omega := state.angular_velocity
  var angle := state.transform.get_rotation()
  _read_support(state,g)
+ var parked := not controlled and grounded and family in ["gyrocrate","buggy"] and assistance!="drift"
+ if parked:brake=true
+ # Pairwise suspension force is expressed in SI and applied to the two
+ # actual bodies. The native groove constrains axle travel, not tyre traction.
+ for i in wheels.size():
+  var wheel=wheels[i]
+  var side: float = -1.0 if i==0 else 1.0
+  var lever_px := state.transform.basis_xform(Vector2(side*.85,-.20)*PPM)
+  var anchor_px := state.transform.origin+lever_px
+  var down := Vector2.DOWN.rotated(angle)
+  var length_m: float = (wheel.global_position-anchor_px).dot(down)/PPM
+  var point_velocity := state.linear_velocity+Vector2(-lever_px.y,lever_px.x)*omega
+  var separating_m_s: float = (wheel.linear_velocity-point_velocity).dot(down)/PPM
+  var spring_n := clampf((0.44-length_m)*3200.0-separating_m_s*360.0,-1600.0,2400.0)
+  var pair_force := down*spring_n
+  wheel.spring_force_n=pair_force
+  state.apply_force(-pair_force*PPM,lever_px)
  var force_n := Vector2.ZERO
  var torque_nm: float = 0.0
  var requested_w: float = float(profile.idle_w)
@@ -299,8 +304,12 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
     var wheel=wheels[i]
     var target := drive*float(profile.max_speed_m_s)/float(profile.wheel_radius_m)
     if brake:target=0.0
-    var axle := clampf((target-wheel.angular_velocity)*18.0,-wheel_limit,wheel_limit)
+    var axle := clampf((target-wheel.angular_velocity)*(30.0 if brake else 18.0),-wheel_limit,wheel_limit)
     if absf(drive)<.001 and not brake:axle=0.0
+    if brake:
+     # A dissipative brake may not reverse an unloaded wheel in one step.
+     var stop_torque: float = absf(wheel.angular_velocity)*wheel.inertia/(PPM*PPM*dt)
+     axle=clampf(axle,-stop_torque,stop_torque)
     _wheel_torques[i]=axle
     torque_nm-=axle
    var lean := float(command.get("trim",0.0))
@@ -352,7 +361,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
  _last_velocity=velocity_m
  actuator={"force_n":[force_n.x,-force_n.y],"torque_nm":-torque_nm,
   "throttle":_throttle,"power_w":(spent+event_spent_j)/dt,"energy_scale":energy_scale,
-  "assistance":assistance,"powered":powered,"wheel_torques_nm":_wheel_torques.duplicate(),
+  "assistance":assistance,"powered":powered,"parking_brake":parked,"wheel_torques_nm":_wheel_torques.duplicate(),
   "flywheel_j":spin_j,"cooldown_s":_cooldown,"tick":tick}
  queue_redraw()
 
@@ -362,12 +371,13 @@ func _read_support(state: PhysicsDirectBodyState2D, g: Vector2) -> void:
  contact_count=state.get_contact_count()
  var up := -g.normalized() if g.length_squared()>0.001 else Vector2.UP
  for i in contact_count:
-  var normal := state.transform.basis_xform(state.get_contact_local_normal(i)).normalized()
+  # Rapier contact normals already use the world basis (local means this body).
+  var normal := state.get_contact_local_normal(i).normalized()
   if normal.dot(up)>0.3:
    grounded=true
    support_normal=normal
    _support_body=state.get_contact_collider_object(i)
-   _support_point=state.transform*state.get_contact_local_position(i)
+   _support_point=state.get_contact_local_position(i)
  for wheel in wheels:
   if wheel.supported:
    grounded=true

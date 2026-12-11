@@ -67,3 +67,25 @@ this return. An insufficient original buggy gate allowed a tipped chassis to cou
 as travelled: later qualification includes upright attitude and suspension travel.
 Energy refinement additionally reserves electrical work before flywheel charging
 or a buggy hop and applies supported impulse reaction to a dynamic support body.
+
+## Native contact and suspension correction
+
+A source/API audit found a local integration error: Rapier2D contact normals
+were already in the world basis but ES-007 transformed them by the rotating
+wheel again. This made flat-deck support direction rotate with the tyre and fed
+false slope targets into the chassis stabilizer. The correction uses the reported
+normal directly and treats contact positions as global. Checked primary sources:
+[Godot PhysicsDirectBodyState2D](https://docs.godotengine.org/en/stable/classes/class_physicsdirectbodystate2d.html),
+[Rapier v0.36.1 contact publication](https://github.com/appsinacup/godot-rapier-physics/blob/v0.36.1/src/spaces/rapier_space_callbacks.rs),
+and [direct-state getter](https://github.com/appsinacup/godot-rapier-physics/blob/v0.36.1/src/bodies/rapier_direct_body_state_impl.rs)
+(blob `c7932212ef9f11d9aa49d7f0b692f2901fa49b29`).
+
+The released actor uses native groove guides with explicit equal/opposite SI
+spring/damper forces (3200 N/m, 360 N·s/m, bounded -1600..2400 N). This replaces
+the initially underdamped native spring setup and keeps genuine wheel contacts,
+load support and suspension travel. Axle drive is bounded, braking is dissipative
+and cannot reverse an unloaded wheel within a single tick. No chassis velocity
+clamp, synthetic traction or position write supplies vehicle motion. At the
+slice's 4 m/s² artificial gravity, a ~7 m/s full-speed stop is a several-second
+physical manoeuvre. The qualification records a three-second braking endpoint;
+the earlier two-second failures remain adverse receipts, not rewritten passes.

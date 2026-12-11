@@ -24,7 +24,11 @@ func _initialize() -> void:
 	check(bridge.inventory.count("data_core") == 1, "stable salvage inventory")
 	var restored = Bridge.new()
 	restored.initialise()
+	bridge.charging_actor="drone"
 	check(restored.restore(bridge.snapshot()).ok, "habitat/resources/progress restore")
+	check(restored.charging_actor=="drone","charging connection identity survives restore")
+	var foreign: Dictionary=bridge.snapshot();foreign.simulation.graph_id="other_district"
+	check(not restored.restore(foreign).ok,"foreign district topology explicitly rejected")
 	var bad: Dictionary = bridge.snapshot(); bad.progress.salvage_collected = false
 	check(not restored.restore(bad).ok, "inconsistent paid progression rejected")
 	var pressure: float = float(bridge.simulation.compartment("gallery").pressure_pa)
