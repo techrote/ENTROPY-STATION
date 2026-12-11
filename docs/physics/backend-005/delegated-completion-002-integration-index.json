@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "selected_predecessor": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+  "protected_branch": "renaissance/physical-foundation-001",
+  "assigned_pr": 4,
+  "merge_authorized": false,
+  "owner_hardware_acceptance": "NOT_RUN",
+  "default_engine": "4.7.2-stable",
+  "preservation_receipt": "evidence/delegated-completion-002-preservation.json",
+  "donors": [
+    {
+      "id": "cooperative-stock",
+      "source": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "stock-rebuild",
+        "--cooperative-bvh-join"
+      ],
+      "acceptance": "D018_SCHEDULING_SCOPE_ONLY",
+      "adverse": "32/207 and474/3737 application collision failures",
+      "run": 48810539056,
+      "windows_artifact": 16540502392,
+      "linux_artifact": 16538990104,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16540502392",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16538990104"
+    },
+    {
+      "id": "cooperative-historical-capsule",
+      "source": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--cooperative-bvh-join"
+      ],
+      "acceptance": "D018_SCHEDULING_AND_ORIGINAL207_SCOPE_ONLY",
+      "adverse": "6/3737 full application collision failures",
+      "run": 48810539056,
+      "windows_artifact": 16539119291,
+      "linux_artifact": 16536089855,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16539119291",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16536089855"
+    },
+    {
+      "id": "isolated-godot48",
+      "source": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+      "engine": "4.8-stable",
+      "builder": "tools/physical/native_compatibility_005.py",
+      "flags": [
+        "--engine",
+        "4.8-stable"
+      ],
+      "acceptance": "D018_ISOLATED_COMPATIBILITY_SCOPE_ONLY",
+      "adverse": "32/207 application collision failures; contains no cooperative or momentum correction",
+      "run": 48808326194,
+      "windows_artifact": 16537967387,
+      "linux_artifact": 16536357476,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16537967387",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16536357476"
+    },
+    {
+      "id": "capsule-state-joints-v1-reference",
+      "source": "d2fa5265c9804dd8f65190442d517483e330e48f",
+      "complete_recovery_source": "96976a5798c1ade2e59720a8780e61edd1bf3663",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--momentum-mode",
+        "state-joints-v1",
+        "--cooperative-bvh-join"
+      ],
+      "acceptance": "REFERENCE_NOT_GLOBALLY_QUALIFIED",
+      "adverse": "1/3737 collision and2/148 candidate support failures",
+      "run": 48826654084,
+      "windows_artifact": 16550200877,
+      "linux_artifact": 16546692434,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48826654084/artifacts/16550200877",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48826654084/artifacts/16546692434"
+    },
+    {
+      "id": "d021-scoped-support",
+      "source": "783194e1d51a4d90044822ea941452f90aaadaa8",
+      "physical_source": "bf0f6e15d832aac19f76c39a9f5760a8ac40b807",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--momentum-mode",
+        "state-joints-v2",
+        "--cooperative-bvh-join"
+      ],
+      "required_absent_flags": [
+        "--empty-contact-recycle",
+        "--relative-rotation",
+        "--gap-continuation",
+        "--capsule-support"
+      ],
+      "acceptance": "D020_SUPPORT_1910_AND_EXACT_MOMENTUM120_SCOPE_ONLY_GLOBAL_REJECTED_D031",
+      "adverse": "2/3737 full application collision failures, one new and existing cutter failure worsened; exact advanced198/990 authenticated receipt pending",
+      "run": 48835327565,
+      "windows_artifact": 16552944136,
+      "linux_artifact": 16553185692,
+      "reciprocal_windows_launcher": "PLAY-RECIPROCAL-SUPPORT.bat",
+      "reciprocal_linux_launcher": "play-reciprocal-support.sh",
+      "application_argument": "--es-reciprocal-support",
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48835327565/artifacts/16552944136",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48835327565/artifacts/16553185692"
+    },
+    {
+      "id": "narrowed-capsule-source",
+      "source": "940f0587c22e2feaee2da6a50d8003c2095ab6be",
+      "evidence_source": "5aaba6ad33801a3c205aafad9876bdccf7bf5cc7",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--empty-contact-recycle",
+        "--capsule-support",
+        "--cooperative-bvh-join"
+      ],
+      "required_absent_flags": [
+        "--relative-rotation",
+        "--gap-continuation"
+      ],
+      "acceptance": "D033_GEOMETRY_INDEX_PHASE_BODY_ORDER_SCOPE_ONLY_NOT_WRAPPER_COMPOSITION",
+      "adverse": "Original198/990 retains45 failures in its legacy standalone configuration; do not transfer to actual D021 source",
+      "composition_note": "Native momentum module at this donor has v1 modes. v2 is a separate authenticated module/source union and requires new complete qualification; no qualified v2 composition inferred.",
+      "receipt": "docs/physics/evidence/collision-completion-002/ci-narrowed/receipt.json"
+    }
+  ]
+}
