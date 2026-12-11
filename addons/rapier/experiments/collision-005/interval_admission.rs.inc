@@ -136,7 +136,7 @@ fn entropy_sweep_physical_hit(
     if matches!(dispatcher.intersection_test(&relative(1.0),shape1,shape2),Ok(result) if result.intersecting) {
         return EntropySweepAdmission::Impact(1.0);
     }
-    let mut pending=Vec::with_capacity(96);pending.push((0.0,1.0));
+    let mut pending: Vec<(Real,Real)>=Vec::with_capacity(96);pending.push((0.0,1.0));
     let mut prefix: Real=0.0;
     // Initial+endpoint queries plus at most94 interval queries:96 in total.
     for _ in 0..94 {
