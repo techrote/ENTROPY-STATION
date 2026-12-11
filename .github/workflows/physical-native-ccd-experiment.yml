@@ -1,0 +1,64 @@
+name: ES native CCD experiment (unqualified)
+on:
+  push:
+    branches: [experiment/physical-native-ccd-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-native-ccd-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build-probe:
+    name: ${{ matrix.os }} / ${{ matrix.mode }} / Godot 4.7.2
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        mode: [stock-rebuild, relative-convex]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check orchestration syntax
+        run: python -m py_compile tools/physical/native_ccd_experiment.py
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Install Linux binding generator
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libclang-dev clang
+      - name: Select hosted Windows binding generator
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $clangPath = Join-Path $env:ProgramFiles 'LLVM/bin'
+          if (-not (Test-Path (Join-Path $clangPath 'libclang.dll'))) { throw 'Hosted libclang.dll absent' }
+          "LIBCLANG_PATH=$clangPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Build both dimensions from authenticated sources
+        run: python tools/physical/native_ccd_experiment.py build --mode ${{ matrix.mode }} --engine 4.7.2-stable --work "${{ runner.temp }}/es-native-work" --reports "${{ runner.temp }}/es-native-reports" --cache "${{ runner.temp }}/es-native-cache"
+      - name: Run adverse fixture and retain actual nonzero result
+        continue-on-error: true
+        run: python tools/physical/native_ccd_experiment.py probe --work "${{ runner.temp }}/es-native-work" --reports "${{ runner.temp }}/es-native-reports"
+      - name: Show experiment disposition
+        if: always()
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          path=Path(os.environ["RUNNER_TEMP"])/"es-native-reports"/"native-qualification.json"
+          result=json.loads(path.read_text()) if path.is_file() else {"status":"BUILD_OR_PROBE_INCOMPLETE"}
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as output:
+              output.write("## Native CCD experiment — HOLD\n\n")
+              output.write("Mode: ${{ matrix.mode }}. Result: **"+str(result["status"])+"**.\n\n")
+              output.write("Checks: "+str(result.get("checks"))+"; failures: "+str(result.get("failures"))+".\n\n")
+              output.write("This does not change the selected backend or qualify rotation, compounds, multi-body contact, exports or owner hardware.\n")
+      - name: Preserve source derivation and numerical evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-ccd-${{ matrix.os }}-${{ matrix.mode }}
+          path: ${{ runner.temp }}/es-native-reports
+          if-no-files-found: error
+          retention-days: 30
