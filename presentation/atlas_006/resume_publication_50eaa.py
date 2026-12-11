@@ -169,12 +169,12 @@ def main() -> int:
                "native_groups_per_os": 24, "rendered_groups": 34, "verified_assets": verified,
                "status": "VERIFIED_EXISTING_DRAFT", "rebuild_performed": False}
     (args.output / "RECOVERY_RECEIPT.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    existing_tag = subprocess.run(["gh", "api", f"repos/{REPO}/commits/{TAG}"],
+    existing_tag = subprocess.run(["gh", "api", f"repos/{REPO}/git/ref/tags/{TAG}"],
                                   text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if existing_tag.returncode == 0:
-        require(json.loads(existing_tag.stdout)["sha"] == PRODUCT, "Existing tag targets another commit; refusing publication")
+        require(api("commits/" + TAG)["sha"] == PRODUCT, "Existing tag targets another commit; refusing publication")
     else:
-        require("404" in existing_tag.stderr, "Cannot safely establish the existing tag state")
+        require("404" in existing_tag.stderr, "Cannot safely establish the existing tag state: " + existing_tag.stderr)
     if release["draft"]:
         release = api(f"releases/{release['id']}", method="PATCH",
                       body={"draft": False, "prerelease": True, "target_commitish": PRODUCT})
