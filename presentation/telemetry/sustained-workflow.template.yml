@@ -14,7 +14,7 @@ concurrency:
 jobs:
   sustained:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       contents: write
     steps:
@@ -34,7 +34,7 @@ jobs:
               out.write("LIBGL_ALWAYS_SOFTWARE=1\n")
               out.write("LP_NUM_THREADS=4\n")
           PY
-      - name: Five-scene 300-second rendered lifecycle campaign
+      - name: Five-scene, three-profile 900-second rendered lifecycle campaign
         run: |
           xvfb-run -a -s "-screen 0 1920x1080x24" python - <<'PY'
           import json, os, pathlib, sys
@@ -48,7 +48,7 @@ jobs:
           receipt = {"schema_version":1,"source_commit":before["source_commit"],
               "source_tree":before["source_tree"],"source_dirty":not before["canonical_source_clean"],
               "source_verification_start":before,"tests":[],
-              "scope":"Five-scene rendered lifecycle observation; software Vulkan, not hardware acceptance",
+              "scope":"Five-scene, three-profile rendered lifecycle observation; software Vulkan, not hardware acceptance",
               "hardware_performance_acceptance":"NOT_CLAIMED"}
           engine = os.environ["ES_GODOT"]
           tests = receipt["tests"]
@@ -57,20 +57,22 @@ jobs:
           command = [engine,"--audio-driver","Dummy","--path",str(root),"--rendering-method","forward_plus",
               "--rendering-driver","vulkan","--resolution","1920x1080","--disable-vsync",
               "--script","res://presentation/telemetry/exhibition_benchmark.gd","--",
-              "--seconds=300","--warmup=5","--quality=balanced","--environment=all",
+              "--seconds=900","--warmup=5","--quality=balanced","--environment=all","--sweep-quality",
               "--output="+str(out/"benchmark")]
-          tests.append(run(command,"sustained-campaign",out,900))
+          tests.append(run(command,"sustained-campaign",out,1500))
           try:
               index = json.loads((out/"benchmark/benchmark_index.json").read_text(encoding="utf-8"))
               assert index["status"] == "COMPLETED_OBSERVATION", "Campaign did not complete"
               assert index["actual_readback_size"] == [1920,1080], "Actual readback differs from full HD"
               assert index["renderer_classification"] == "software_rendered", "Unexpected renderer identity"
-              assert len(index["scenarios"]) == 5, "Expected the final five-environment collection"
+              assert len(index["scenarios"]) == 15, "Expected five environments across three profiles"
               assert len({s["environment_id"] for s in index["scenarios"]}) == 5, "Repeated scene is not full coverage"
-              assert all(s["quality"] == "balanced" and s["dwell_s"] >= 60 for s in index["scenarios"])
+              assert {s["quality"] for s in index["scenarios"]} == {"full","balanced","performance"}
+              assert len({(s["environment_id"],s["quality"]) for s in index["scenarios"]}) == 15, "Each environment/profile pair must occur once"
+              assert all(s["dwell_s"] >= 60 for s in index["scenarios"])
               assert index["transition_drained"] and index["raw_history_complete_on_disk"]
               assert index["warmup_observation"]["observed_rendered_frames"] >= 8
-              assert len(index["boundary_observations"]) == 5
+              assert len(index["boundary_observations"]) == 15
               assert all(b["observed_rendered_frames"] >= b["minimum_rendered_frames"] for b in index["boundary_observations"])
               assert all(r["actual_dwell_s"] >= r["scenario"]["dwell_s"] for r in index["scenario_receipts"])
               assert all(r["spatial_fx"]["enabled"] and
