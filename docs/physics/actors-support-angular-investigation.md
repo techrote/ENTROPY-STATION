@@ -26,3 +26,11 @@ The 3D momentum calculation already uses the rotated body inertia tensor, not co
 ## Qualification boundary
 
 No fresh run is claimed for this telemetry checkpoint. It does not select a controller, change momentum tolerances, replace the retained baseline adverse test, or infer owner-hardware performance from the hosted headless loop.
+
+## Independent controls added after the residual was observed
+
+The isolated suite retains all 18 original assertions and their tolerances. It adds two contact-free paired-force cases, one for each body creation order. These use ordinary RigidBodies with the same explicit mass and inertia scales, both collision layers and masks disabled, zero gravity and zero damping, and a single Node physics callback applying the force/torque pair. They contain no astronaut control callbacks. Actual callback duration determines the expected force impulse. Loaded and flushed linear residuals must remain below 0.05 N·s; the new contact-free angular limit is 0.05 kg·m²/s.
+
+A separate no-contact, no-torque control follows a planar rotor and an anisotropic 3D rotor for at least 600 actual ticks. The 3D rotor starts away from a principal rotation axis. The observation retains both rotated explicit-inertia momentum and direct-server inverse-tensor momentum, plus kinetic energy. It tests 2D scalar momentum, 3D world momentum (0.05 kg·m²/s limit), and energy change (0.5 percent limit). These controls are diagnostic; they do not change the controller or its tolerance to obtain a pass. The expanded suite intends 36 executed checks. No result for the new controls is claimed before execution.
+
+Separately, source `612490a44bd05217086a94426b03cc1ba303e6da` qualified the canonical-host actor guard on both operating systems: 297/297 actors, 15/15 laboratory, and 21/21 sustained checks. Actor adapter and primary-test Git blob identities match specialist checkpoint `647f1640b6d7688bfe2addc10a7e4ff2213c6a1f`; exact results are retained in `docs/physics/evidence/actors-612490-both-platforms.json`. Its support exchange still has the four angular failures and does not include the new telemetry or controls.
