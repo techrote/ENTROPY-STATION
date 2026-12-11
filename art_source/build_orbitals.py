@@ -21,9 +21,11 @@ import sys
 import time
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
+from bpy_extras.object_utils import world_to_camera_view
 
-REVISION = "ES-FOUNDRY-002.1"
+REVISION = "ES-FOUNDRY-002.2"
+RECIPE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 WIDTH_M, HEIGHT_M, CAMERA_Z = 32.0, 18.0, 32.0
 PI = math.pi
 SEEDS = {"ossuary_conduit": 22107, "salvage_hangar": 72119, "pressure_habitat": 39161,
@@ -57,6 +59,7 @@ def arguments():
     parser.add_argument("--samples", type=int, default=24)
     parser.add_argument("--environments", default="all")
     parser.add_argument("--save-blend", action="store_true")
+    parser.add_argument("--no-denoise", action="store_true", help="Disable denoising explicitly for diagnostic renders")
     parser.add_argument("--geometry-only", action="store_true", help="Create editable scenes without claiming renders")
     values = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     args = parser.parse_args(values)
@@ -79,34 +82,69 @@ def material(name, base, rust=None, metallic=0.65, roughness=0.78, emission=0.0)
     bsdf.inputs["Base Color"].default_value = (*base, 1)
     bsdf.inputs["Metallic"].default_value = metallic
     bsdf.inputs["Roughness"].default_value = roughness
+    roughness_signal = None
     if emission:
         bsdf.inputs["Emission Color"].default_value = (*base, 1)
         bsdf.inputs["Emission Strength"].default_value = emission
     if rust:
+        geometry = nt.nodes.new("ShaderNodeNewGeometry")
         tex = nt.nodes.new("ShaderNodeTexNoise")
-        tex.inputs["Scale"].default_value = 5.5
-        tex.inputs["Detail"].default_value = 4.0
+        tex.inputs["Scale"].default_value = 1.3
+        tex.inputs["Detail"].default_value = 5.0
         tex.inputs["Roughness"].default_value = 0.78
+        nt.links.new(geometry.outputs["Position"], tex.inputs["Vector"])
         ramp = nt.nodes.new("ShaderNodeValToRGB")
         ramp.color_ramp.elements[0].position = 0.28
         ramp.color_ramp.elements[0].color = (*base, 1)
         ramp.color_ramp.elements[1].position = 0.73
         ramp.color_ramp.elements[1].color = (*rust, 1)
         nt.links.new(tex.outputs["Fac"], ramp.inputs["Fac"])
-        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+        # Broad irregular corrosion is metre-scaled; avoid stretched wood-like bands.
+        stretch = nt.nodes.new("ShaderNodeVectorMath")
+        stretch.operation = "MULTIPLY"
+        stretch.inputs[1].default_value = (1.6, 0.8, 1.2)
+        nt.links.new(geometry.outputs["Position"], stretch.inputs[0])
+        streaks = nt.nodes.new("ShaderNodeTexNoise")
+        streaks.inputs["Scale"].default_value = 1.6
+        streaks.inputs["Detail"].default_value = 3.5
+        streaks.inputs["Roughness"].default_value = 0.8
+        nt.links.new(stretch.outputs["Vector"], streaks.inputs["Vector"])
+        stain = nt.nodes.new("ShaderNodeValToRGB")
+        stain.color_ramp.elements[0].position = 0.37
+        stain.color_ramp.elements[0].color = (0.22, 0.25, 0.24, 1)
+        stain.color_ramp.elements[1].position = 0.64
+        stain.color_ramp.elements[1].color = (1, 1, 1, 1)
+        nt.links.new(streaks.outputs["Fac"], stain.inputs["Fac"])
+        multiply = nt.nodes.new("ShaderNodeMixRGB")
+        multiply.blend_type = "MULTIPLY"
+        multiply.inputs[0].default_value = 0.46
+        nt.links.new(ramp.outputs["Color"], multiply.inputs[1])
+        nt.links.new(stain.outputs["Color"], multiply.inputs[2])
+        nt.links.new(multiply.outputs[0], bsdf.inputs["Base Color"])
         bumptex = nt.nodes.new("ShaderNodeTexNoise")
-        bumptex.inputs["Scale"].default_value = 105.0
+        bumptex.inputs["Scale"].default_value = 42.0
         bumptex.inputs["Detail"].default_value = 2.0
+        nt.links.new(geometry.outputs["Position"], bumptex.inputs["Vector"])
         bump = nt.nodes.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value = 0.22
-        bump.inputs["Distance"].default_value = 0.055
+        bump.inputs["Strength"].default_value = 0.38
+        bump.inputs["Distance"].default_value = 0.004
         nt.links.new(bumptex.outputs["Fac"], bump.inputs["Height"])
         nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+        varied_roughness = nt.nodes.new("ShaderNodeMath")
+        varied_roughness.operation = "MULTIPLY_ADD"
+        varied_roughness.inputs[1].default_value = 0.24
+        varied_roughness.inputs[2].default_value = max(0.0, roughness - 0.12)
+        varied_roughness.use_clamp = True
+        nt.links.new(tex.outputs["Fac"], varied_roughness.inputs[0])
+        nt.links.new(varied_roughness.outputs[0], bsdf.inputs["Roughness"])
+        roughness_signal = varied_roughness.outputs[0]
     aov = nt.nodes.new("ShaderNodeOutputAOV")
     aov.name = "ES_Roughness"
     if hasattr(aov, "aov_name"):
         aov.aov_name = "ES_Roughness"
     aov.inputs["Value"].default_value = roughness
+    if roughness_signal is not None:
+        nt.links.new(roughness_signal, aov.inputs["Value"])
     return mat
 
 
@@ -124,7 +162,14 @@ def setup(env_id, args):
     SCENE.render.engine = "CYCLES"
     SCENE.cycles.device = "CPU"
     SCENE.cycles.samples = args.samples
-    SCENE.cycles.use_denoising = True
+    try:
+        import _cycles
+        has_denoiser = bool(getattr(_cycles, "with_openimagedenoise", False))
+    except ImportError:
+        has_denoiser = False
+    SCENE.cycles.use_denoising = has_denoiser and not args.no_denoise
+    if not SCENE.cycles.use_denoising:
+        print("ES_FOUNDRY_NOTICE denoising disabled; retain sample count and renderer provenance")
     SCENE.cycles.max_bounces = 4
     SCENE.cycles.diffuse_bounces = 2
     SCENE.cycles.glossy_bounces = 2
@@ -140,7 +185,7 @@ def setup(env_id, args):
     SCENE.render.use_file_extension = True
     SCENE.view_settings.view_transform = "AgX"
     SCENE.view_settings.look = "AgX - Medium High Contrast"
-    SCENE.view_settings.exposure = 0.55
+    SCENE.view_settings.exposure = -0.55
     world = bpy.data.worlds.new("Diffuse archaeological fill")
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.12, 0.16, 0.2, 1)
@@ -149,18 +194,27 @@ def setup(env_id, args):
     camera_data = bpy.data.cameras.new("Calibrated front-parallel camera")
     camera_data.type = "ORTHO"
     camera_data.ortho_scale = WIDTH_M  # Blender ortho_scale is horizontal at landscape aspect.
+    camera_data.sensor_fit = "HORIZONTAL"
+    camera_data.sensor_width = 36.0
+    if env_id == "orbital_approach":
+        camera_data.type = "PERSP"
+        camera_data.lens = camera_data.sensor_width * CAMERA_Z / WIDTH_M
     camera_data.clip_start = 0.1
     camera_data.clip_end = 200.0
     camera = bpy.data.objects.new("Camera", camera_data)
     SCENE.collection.objects.link(camera)
-    camera.location = (0, 0, CAMERA_Z)
-    camera.rotation_euler = (0, 0, 0)  # Blender camera looks along local -Z, local Y up.
+    camera.location = (7.5, 3.0, CAMERA_Z) if env_id == "biomechanical_vault" else (0, 0, CAMERA_Z)
+    forward = (Vector((0.0, 0.0, 0.0)) - camera.location).normalized()
+    right = forward.cross(Vector((0.0, 1.0, 0.0))).normalized()
+    up = right.cross(forward).normalized()
+    camera.rotation_euler = Matrix((right, up, -forward)).transposed().to_euler()
+    # Source camera basis is exported; oblique source normals/depth are transformed below.
     SCENE.camera = camera
     MAT = {
-        "iron": material("ancient_iron", (0.11, 0.145, 0.15), (0.27, 0.16, 0.095)),
+        "iron": material("ancient_iron", (0.055, 0.085, 0.09), (0.16, 0.085, 0.04)),
         "dark": material("graphitic_casting", (0.028, 0.038, 0.043), (0.095, 0.08, 0.062)),
-        "rust": material("deep_ochre_corrosion", (0.16, 0.07, 0.025), (0.42, 0.25, 0.09)),
-        "bone": material("vitrified_calcium_alloy", (0.48, 0.46, 0.36), (0.16, 0.19, 0.16), 0.25),
+        "rust": material("deep_ochre_corrosion", (0.045, 0.044, 0.037), (0.13, 0.085, 0.048)),
+        "bone": material("vitrified_calcium_alloy", (0.38, 0.36, 0.29), (0.12, 0.16, 0.13), 0.25),
         "verdigris": material("green_pressure_skin", (0.075, 0.19, 0.17), (0.27, 0.24, 0.11), 0.6),
         "purple": material("iridescent_organ_shell", (0.13, 0.085, 0.14), (0.32, 0.25, 0.23), 0.35),
         "silver": material("exposed_cold_alloy", (0.4, 0.47, 0.48), (0.13, 0.2, 0.2)),
@@ -180,6 +234,16 @@ def setup(env_id, args):
     view.use_pass_emit = True
     aov = view.aovs.add()
     aov.name, aov.type = "ES_Roughness", "VALUE"
+    bpy.context.view_layer.update()
+    center = world_to_camera_view(SCENE, camera, Vector((0, 0, 0)))
+    edge_right = world_to_camera_view(SCENE, camera, right * (WIDTH_M / 2))
+    edge_up = world_to_camera_view(SCENE, camera, up * (HEIGHT_M / 2))
+    if abs(center.x - .5) > 1e-5 or abs(center.y - .5) > 1e-5:
+        raise RuntimeError("Camera target does not project to the image centre")
+    if abs(edge_right.x - 1) > 1e-4 or abs(edge_up.y - 1) > 1e-4:
+        raise RuntimeError("Authored metre extents do not match the actual camera projection")
+    if right.dot(Vector((1, 0, 0))) < .9 or up.dot(Vector((0, 1, 0))) < .9:
+        raise RuntimeError("Camera roll/handedness is inconsistent with canonical up/right")
 
 
 def area_light(name, position, power, colour, size, target=(0, 0, -3)):
@@ -322,14 +386,76 @@ def aperture(group, x, y, z, w=3.2, h=6.2, mat="iron"):
             box(group,(x+side*(w/2+.23),y-h/2+.5+k*.77,z+.1),(.22,.36,.65),"rust")
     light_strip(group,(x,y+h/2-.3,z+.46),(w*.5,.06),"cold")
 
+def plate(group, points, z, thickness=.25, mat="iron", name="fractured_pressure_skin"):
+    """An authored torn silhouette, extruded without filling its negative space."""
+    n=len(points)
+    verts=[(x,y,z-thickness/2) for x,y in points]+[(x,y,z+thickness/2) for x,y in points]
+    faces=[tuple(reversed(range(n))),tuple(range(n,2*n))]
+    faces += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
+    return object_from_mesh(name,verts,faces,group,mat,.018)
+
+
+def brace(group,a,b,width=.18,depth=.3,mat="iron"):
+    delta=Vector(b)-Vector(a)
+    obj=box(group,((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2),
+            (delta.length,width,depth),mat,.025,math.atan2(delta.y,delta.x),"braced_retrofit")
+    return obj
+
+
+def flange_pipe(group,origin,length,radius=.2,axis="X",mat="rust",rings=12):
+    cylinder(group,origin,radius,length,mat,24,axis=axis,name="retrofitted_service_main")
+    for j in range(rings):
+        t=-length/2+(j+.5)*length/rings
+        p=list(origin)
+        p[0 if axis=="X" else 1]+=t
+        band=cylinder(group,tuple(p),radius*1.28,.065,"iron",20,axis=axis,name="old_pipe_clamp")
+        if j%3==0:
+            q=list(p);q[2]+=radius+.05
+            box(group,tuple(q),(.22,.18,.08),"rust",.018)
+
+
+def access_cluster(group,x,y,z,scale=1.0,mat="iron"):
+    # Asymmetric modern repairs attached to a much older pressure structure.
+    box(group,(x,y,z),(2.2*scale,1.6*scale,.24),mat,.07)
+    box(group,(x-.38*scale,y+.1*scale,z+.17),(.85*scale,1.03*scale,.12),"dark",.025)
+    for j in range(7):
+        box(group,(x-.38*scale,y-.27*scale+j*.1*scale,z+.25),(.7*scale,.025*scale,.03),"iron",.004)
+    for j in range(3):
+        cylinder(group,(x+.51*scale,y+.34*scale-j*.32*scale,z+.24),.11*scale,.06,"rust",16)
+        cylinder(group,(x+.51*scale,y+.34*scale-j*.32*scale,z+.28),.065*scale,.025,"amber" if j==0 else "dark",12)
+    for dx,dy in [(-.92,-.64),(.92,-.64),(-.92,.64),(.92,.64)]:
+        cylinder(group,(x+dx*scale,y+dy*scale,z+.16),.045*scale,.03,"silver",6)
+    tube(group,[(x+.98*scale,y-.45*scale,z),(x+1.35*scale,y-.55*scale,z),
+                (x+1.4*scale,y-1.3*scale,z)],.07*scale,"dark")
+
+
+def radial_greebles(group,center,radius,count,mat="iron"):
+    for i in range(count):
+        a=2*PI*i/count
+        x,y=center[0]+radius*math.cos(a),center[1]+radius*math.sin(a)
+        box(group,(x,y,center[2]),(.12+RNG.random()*.15,.45+RNG.random()*.5,.25),
+            mat,.015,a-PI/2)
+        if i%4==0:
+            cylinder(group,(x,y,center[2]+.2),.11,.06,"rust",8)
+
+
+def crack(group,points,z,radius=.018):
+    tube(group,[(x,y,z) for x,y in points],radius,"black","ancient_stress_fracture")
+
 
 def sky(interior=True):
     box("astral",(0,0,-22),(40,24,.1),"sky",0)
     if interior:
-        # Layered remote silhouette windows remain part of the far painted space.
-        for k in range(65):
-            x,y=RNG.uniform(-19,19),RNG.uniform(-10,10)
-            box("astral",(x,y,-21.8),(RNG.uniform(.15,1),RNG.uniform(.4,3),.12),"dark",0)
+        # A coherent distant service district, not scattered floating rectangle decals.
+        for x in [-17,-10,-1,8,16]:
+            box("astral",(x,0,-21.8),(.7,23,.4),"dark",.03)
+            for y in [-7,-2,4,8]:
+                box("astral",(x+.7,y,-21.6),(2.1,.17,.3),"dark",.01)
+        for y in [-6.2,3.8]:
+            box("astral",(0,y,-21.5),(36,.16,.25),"dark",.01)
+        for x in [-15,-6,3,12]:
+            brace("astral",(x,-8,-21.6),(x+5,7,-21.6),.15,.2,"dark")
+        ring("astral",(4,1,-21.4),8.2,7.96,.25,"dark",96,start=.3,end=5.7)
     else:
         for i in range(185):
             x,y=RNG.uniform(-18,18),RNG.uniform(-10,10)
@@ -342,39 +468,68 @@ def sky(interior=True):
 
 def maintenance():
     sky()
-    panels("remote",-15,-6,11,5,3,3,-10.5,"dark")
-    for x in [-12,-4,4,12]:
-        aperture("remote",x,-.8,-9.8,3.8,9,"dark")
-        for k in range(5):
-            box("remote",(x,-.3+k*.55,-9.7),(2.5,.06,.2),"rust",0)
-    panels("architecture",-15,-7,11,2,3,2,-5.1,"iron")
-    for x in [-15,-9,-3,3,9,15]:
-        box("architecture",(x,.3,-4.5),(.35,16,1.25),"iron",.08)
-        for side in [-1,1]:
-            box("architecture",(x+side*.8,6.8,-4.4),(1.9,.4,1.2),"rust",.05,side*.65)
-        for y in [-5,-2,1,4,6]:
-            box("architecture",(x,y,-3.8),(.75,.16,.28),"rust",.03)
-    for k in range(11):
-        cable("architecture",-17,17,7.5-k*.17,1.0+k*.1,-3.7-k*.04,.055,"dark",k)
+    # A ruptured elder pressure shell leaves a broad dark opening through the central third.
+    # The silhouettes are deliberately irregular and retain real transparent negative space.
+    plate("remote",[(-18,-9),(-11,-9),(-11.5,-5.5),(-12.8,-3.8),(-11.5,-2.9),(-13.4,-.6),(-12.3,1.1),(-14.2,3.3),(-12.8,5.4),(-14,9),(-18,10)],-10.3,.55,"dark")
+    plate("remote",[(-15,9),(18,10),(18,6.6),(14.2,6.8),(12.3,5.9),(10.7,6.7),(7.1,5.6),(3.8,6.4),(1.8,5.8),(-2,7.3),(-5.7,6.2),(-9.5,7.2)],-10.1,.5,"iron")
+    plate("remote",[(11.8,-9),(18,-9),(18,9),(15.1,8),(14.6,5.5),(12.7,4.9),(13.1,2.4),(11.7,1.3),(13,-1.4),(11.6,-4.3)],-10.0,.45,"verdigris")
+    # Older architectural epochs: skewed partial arches, then narrow newer service galleries.
+    ring("remote",(-3.5,-1.3,-9.7),9.2,8.78,.55,"dark",100,start=-.2,end=3.5)
+    ring("remote",(-3.5,-1.3,-9.4),8.5,8.3,.28,"rust",96,start=.25,end=3.1)
+    catwalk("remote",-1.2,-9.2,-13.5,-5.1,rail=True)
+    catwalk("remote",3.7,-9.2,4.6,13.8,rail=True)
+    for x,y in [(-12,-4.5),(13.7,4.2),(8.6,7.2)]:
+        access_cluster("remote",x,y,-9.3,.75,"dark")
+    # Main near pressure arch is an asymmetrical incomplete oval, with overlapping repairs.
+    ring("architecture",(-3.3,-1.1,-4.9),10.7,10.14,.9,"iron",100,start=.12,end=3.65)
+    ring("architecture",(-3.3,-1.1,-4.4),9.9,9.7,.4,"rust",100,start=.22,end=3.3)
+    radial_greebles("architecture",(-3.3,-1.1,-3.9),10.35,43)
+    plate("architecture",[(-18,7.8),(-14.2,8.4),(-11.2,5.8),(-12.6,4.9),(-12,2.2),(-13.1,1.7),(-13.8,-3.3),(-15.3,-5.7),(-18,-4)],-4.7,.9,"iron")
+    # Break exposes an inner edge and gasket fingers, not a rectangular window decal.
+    for i in range(16):
+        x=-12.7+RNG.uniform(-.12,.12); y=-3.4+i*.56
+        box("architecture",(x,y,-4.05),(.4+RNG.random()*.2,.12,.3),"bone",.02,.15)
+    plate("architecture",[(10.7,-8),(17.5,-8),(17.5,7.9),(14.5,6.8),(13.1,3.7),(11.4,2.8),(12,-.8),(10.6,-2.2)],-4.7,.65,"rust")
+    panels("architecture",13.5,-5.8,2,4,1.4,2.4,-4.2,"iron")
+    for i in range(8):
+        y=7.5-i*.18
+        cable("architecture",-17,15,y,1.0+i*.13,-3.7-i*.045,.05,"dark",i)
+    for points in [[(-15.5,6),(-14.2,5.6),(-14.6,4.4),(-13.7,3.8)],[(15,2),(13.7,1.4),(14.2,.2),(12.4,-.5)]]:
+        crack("architecture",points,-3.95,.025)
+    # Diagonally grafted service lines and sparse load-bearing patches across the opening.
+    brace("architecture",(-11,-5.5,-4.1),(-7,5.4,-4.1),.18,.3,"verdigris")
+    brace("architecture",(7.3,-5.5,-4.1),(11.8,6.4,-4.1),.23,.35,"iron")
+    for y in [-3,0,3]:
+        box("architecture",(8.65+y*.37,y,-3.85),(.65,.25,.15),"rust",.035,.35)
     catwalk("infrastructure",-5.9,-.7,rail=False)
-    for x,y,r in [(-10,-2.8,1.7),(9,-2.8,1.35)]:
-        cylinder("infrastructure",(x,y,-1),r,1.5,"iron",48)
-        ring("infrastructure",(x,y,-.15),r*.86,r*.68,.3,"rust",48)
-        cylinder("infrastructure",(x,y,.05),r*.43,.12,"dark",36)
-        bolts("infrastructure",(x,y,.22),r*.78,18,size=.075)
-        for j in range(9):
-            box("infrastructure",(x-1.2+j*.3,y+1.8,-.4),(.14,1.1,.2),"iron",.02)
-    for k in range(5):
-        z=-.3+k*.05
-        tube("infrastructure",[(-16,-4.3+k*.17,z),(-5,-4.3+k*.17,z),(-3,-2+k*.17,z),(2,-2+k*.17,z)],.085,"rust")
-    for x in [-7,6]:
-        light_strip("infrastructure",(x,4.9,-.1),(1.8,.08),"amber")
-    for side in [-1,1]:
-        box("foreground",(side*16.05,0,2.75),(1.4,20,1.0),"dark",.12,side*.035)
-        box("foreground",(side*13.7,7.4,2.8),(6.5,.75,.8),"iron",.1,side*.14)
-    cable("foreground",-16,15,9,3.0,3.0,.13,"dark")
-    cable("foreground",-16,6,8.6,2.8,3.2,.08,"dark",2)
-    box("foreground",(-13,-6.2,2.8),(3.8,1.5,.8),"dark",.08,-.09)
+    # The main circulation pump has an asymmetric shell, concentric seals and exposed turbines.
+    x,y=-8.7,-3.0
+    cylinder("infrastructure",(x,y,-1),2.1,1.5,"iron",64)
+    ring("infrastructure",(x,y,-.15),1.85,1.53,.34,"rust",64,start=.2,end=5.9)
+    cylinder("infrastructure",(x,y,.05),1.3,.12,"dark",48)
+    for i in range(21):
+        angle=2*PI*i/21
+        box("infrastructure",(x+.85*math.cos(angle),y+.85*math.sin(angle),.13),(.15,1.3,.08),"iron",.012,angle+.4)
+    bolts("infrastructure",(x,y,.3),1.68,28,size=.075)
+    access_cluster("infrastructure",-10.2,-.2,-.1,.7,"verdigris")
+    flange_pipe("infrastructure",(-5.4,-4.3,-.4),8.5,.24,"X","rust",16)
+    flange_pipe("infrastructure",(8.4,-2.1,-.5),6.5,.34,"Y","iron",14)
+    cylinder("infrastructure",(8.4,.3,-.1),.9,.6,"iron",40)
+    ring("infrastructure",(8.4,.3,.28),.81,.64,.15,"rust",40)
+    bolts("infrastructure",(8.4,.3,.4),.72,12,size=.065)
+    access_cluster("infrastructure",5.8,-3,-.3,.8,"dark")
+    for k in range(6):
+        z=-.2+k*.06
+        tube("infrastructure",[(-16,-4.9+k*.13,z),(-12,-4.9+k*.13,z),(-12,-.7+k*.13,z),(-8.2,-.7+k*.13,z)],.045,"dark")
+    light_strip("infrastructure",(-6.3,4.6,-.1),(1.8,.065),"amber")
+    light_strip("infrastructure",(10.8,3.8,-.1),(.09,1.9),"cold")
+    # Near frame is sparse, damaged and asymmetric; it leaves the traversal lane visible.
+    plate("foreground",[(-18,-9),(-14.4,-9),(-14.6,-5),(-15.6,-3.8),(-15.2,1.5),(-14,2.1),(-15.1,5.8),(-13.2,8.3),(-18,10)],2.7,.8,"dark")
+    plate("foreground",[(12.7,9),(18,10),(18,-9),(15,-9),(15.4,-4.2),(16.1,-3.1),(15.4,4.8),(13.6,5.7)],2.8,1.0,"dark")
+    brace("foreground",(-17,6.9,3),(-9.6,8.5,3),.7,.8,"iron")
+    cable("foreground",-16,15,9.0,2.1,3.2,.105,"dark")
+    cable("foreground",-16,6,8.6,2.9,3.35,.055,"dark",2)
+    plate("foreground",[(-16,-8),(-10.2,-8),(-10.8,-6.8),(-12,-6.6),(-12.6,-5.9),(-16,-6.4)],2.9,.65,"iron")
 
 
 def hangar():
@@ -382,7 +537,9 @@ def hangar():
     # Monumental three-stage coaxial engine, dwarfing newer catwalks.
     for r,w,z in [(7.6,.65,-10.7),(6.4,.5,-10.2),(5.35,.42,-9.7)]:
         ring("remote",(1,1.7,z),r,r-w,.6,"dark",96)
-    cylinder("remote",(1,1.7,-11),4.8,.6,"black",64)
+    # A ruptured engine throat is a real alpha opening onto the deeper foundry vista.
+    ring("remote",(1,1.7,-11),4.8,4.15,.6,"dark",80,start=.25,end=5.6)
+    radial_greebles("remote",(1,1.7,-9.2),6.9,57,"dark")
     for i in range(40):
         a=2*PI*i/40
         box("remote",(1+5.8*math.cos(a),1.7+5.8*math.sin(a),-9.7),(.14,1.0,.4),"iron",.02,a-PI/2)
@@ -397,6 +554,7 @@ def hangar():
     catwalk("infrastructure",-6.25,-.8,rail=False)
     # Gantry carriage / hanging claw.
     box("infrastructure",(-5.5,5.3,-.7),(4.2,1.25,1.1),"rust",.09)
+    access_cluster("infrastructure",-5.5,5.35,-.05,.63,"dark")
     for x in [-6.7,-4.3]:
         cylinder("infrastructure",(x,5.2,-.1),.55,.25,"dark",24)
         tube("infrastructure",[(x,4.8,-.4),(x,1.4,-.4)],.055,"dark")
@@ -405,7 +563,12 @@ def hangar():
         tube("infrastructure",[(-5.5+s*1.25,1.1,-.3),(-5.5+s*1.8,-.4,-.3),(-5.5+s*.85,-1.0,-.3)],.18,"iron")
     for i in range(9):
         x=RNG.uniform(-13,13); y=RNG.uniform(-5.8,-4.9)
-        box("infrastructure",(x,y,-.3),(RNG.uniform(.8,2.8),RNG.uniform(.5,1.7),.9),"dark",.06,RNG.uniform(-.12,.12))
+        width=RNG.uniform(.8,2.8);height=RNG.uniform(.5,1.7)
+        box("infrastructure",(x,y,-.3),(width,height,.9),"dark",.06,RNG.uniform(-.12,.12))
+        for side in [-1,1]:
+            box("infrastructure",(x+side*width*.34,y,.19),(.1,height*.92,.08),"rust",.015)
+        for j in range(3):
+            box("infrastructure",(x,y-height*.27+j*height*.27,.2),(width*.45,.035,.04),"iron",.006)
     light_strip("infrastructure",(11,3.8,-.1),(.12,2.1),"cold")
     light_strip("infrastructure",(-11,3.4,-.1),(.12,1.4),"amber")
     # Giant upper near crane rail, open center for traversal.
@@ -414,6 +577,11 @@ def hangar():
         box("foreground",(x,0,2.7),(1.4,19,1.6),"dark",.12)
     cable("foreground",-16,7,8.1,2.1,3.2,.12,"dark")
     box("foreground",(12.8,-6.9,3),(6.7,1.2,1.6),"iron",.08,.08)
+    plate("foreground",[(-18,9),(-11,9),(-12.6,7.1),(-12.1,5.9),(-14.7,4.8),(-15.6,1.8),(-18,1.3)],3.1,.5,"iron")
+    plate("foreground",[(14,8),(18,9),(18,-6),(15.3,-5.4),(15.6,-1.2),(14.4,.8)],3.15,.6,"dark")
+    flange_pipe("foreground",(-15.2,0,3.1),11,.22,"Y","dark",22)
+    for y in [-4,1,5]:
+        access_cluster("architecture",13.25,y,-3.4,.55,"dark")
 
 
 def habitat():
@@ -422,11 +590,15 @@ def habitat():
     for x in [-12,-6,0,6,12]:
         for y in [-4,2,8]:
             ring("remote",(x,y,-10.1),2.72,2.38,.45,"dark",6,start=PI/6,end=PI/6+2*PI)
-            cylinder("remote",(x,y,-10.5),2.35,.15,"verdigris",6)
+            # Central pressure cells are open to the deeper habitat; some side cells remain sealed.
+            if abs(x)>10 or y>7:
+                cylinder("remote",(x,y,-10.5),2.35,.15,"verdigris",6)
             light_strip("remote",(x,y+1.4,-9.7),(1.3,.045),"cold")
     ring("architecture",(-2,1,-4.8),8.5,7.9,1.1,"verdigris",96,start=-.1,end=5.4)
     ring("architecture",(-2,1,-4.3),7.65,7.43,.4,"iron",96,start=.1,end=5.7)
     bolts("architecture",(-2,1,-3.8),8.17,48,size=.09)
+    radial_greebles("architecture",(-2,1,-3.7),7.6,39,"bone")
+    plate("architecture",[(-17,7.8),(-12.5,7),(-11.7,4.5),(-12.2,3.6),(-10.7,1.5),(-11.6,-2),(-13.6,-4.9),(-17,-5.2)],-4.25,.45,"verdigris")
     panels("architecture",10,-5,3,6,2.5,2.2,-4.8,"verdigris")
     aperture("architecture",10,-1,-3.9,3.2,7.5,"bone")
     for i in range(13):
@@ -440,6 +612,8 @@ def habitat():
             ring_obj=ring("infrastructure",(x,y,-.8),.9,.78,.18,"iron",24)
             ring_obj.rotation_euler.x=PI/2
         light_strip("infrastructure",(x,-4.2+h*.45,.1),(.06,h*.5),"amber")
+    access_cluster("infrastructure",8.8,-3.3,-.05,.6,"verdigris")
+    flange_pipe("infrastructure",(12.6,-2.1,-.2),6,.13,"Y","rust",14)
     # Original mineral roots: no vegetation asset or photograph.
     for i in range(20):
         x=RNG.uniform(-14,14); y=-5.5
@@ -454,12 +628,16 @@ def habitat():
     ring("foreground",(-2,1,2.8),11.8,11.4,.8,"dark",96,start=0,end=2.9)
     cable("foreground",-16,16,8.7,2.6,3.0,.08,"dark")
     box("foreground",(-12.9,-6.8,3),(5.9,1.8,.6),"dark",.08,-.07)
+    plate("foreground",[(11.2,9),(17,9),(18,-7),(15.7,-6.4),(15,-1),(13.8,0),(14.4,3.7),(12.1,5.4)],3.1,.8,"dark")
+    for k in range(11):
+        y=7-k*.51
+        tube("foreground",[(-16.1,y,3.4),(-14.8,y-.15,3.3),(-14.2,y-.5,3.4)],.045,"bone","near_calcified_filament")
 
 
 def vault():
     sky()
     # Deep radial socket with overlapping antique ceramic anatomical structures.
-    cylinder("remote",(0,1,-10.7),7.4,.3,"black",96)
+    ring("remote",(0,1,-10.7),7.4,6.8,.3,"dark",96,start=.1,end=5.8)
     for r in [7.0,6.2,5.4,4.6,3.7]:
         ring("remote",(0,1,-10.4+(7-r)*.12),r,r-.17,.3,"purple",80,start=.12,end=6.0)
     for i in range(22):
@@ -477,7 +655,9 @@ def vault():
         box("architecture",(2.7*math.cos(a),1+2.7*math.sin(a),-4.1),(.65,2.3,.5),"bone",.08,a-.5)
     ring("architecture",(0,1,-3.6),2.8,2.55,.35,"iron",64)
     ring("architecture",(0,1,-3.4),1.95,1.85,.1,"cold",64)
-    cylinder("architecture",(0,1,-4.8),1.84,.2,"black",64)
+    # The iris remains open; its source image is not hidden beneath an opaque black disk.
+    ring("architecture",(0,1,-4.8),1.84,1.66,.2,"dark",64,start=.08,end=6.1)
+    radial_greebles("architecture",(0,1,-3.5),4.3,31,"purple")
     for x in [-12,-8,8,12]:
         box("architecture",(x,1,-4.5),(.5,16,1),"purple",.15,.12 if x<0 else -.12)
         for y in [-3.5,-.2,3.1,6.4]:
@@ -488,6 +668,10 @@ def vault():
     for s in [-1,1]:
         for k in range(7):
             tube("infrastructure",[(s*15,7-k*.35,-.7),(s*11,5-k*.6,-.4),(s*7,1-k*.5,-.6)],.05,"purple")
+    for i in range(9):
+        a=.1+i*.38
+        x,y=6.7*math.cos(a),1+6.7*math.sin(a)
+        tube("architecture",[(x,y,-3.6),(x+.3,y+.9,-3.3),(x-.2,y+1.3,-3.6)],.08,"bone","fractured_ceramic_ligament")
     for s in [-1,1]:
         tube("foreground",[(s*16,-9,2.6),(s*14,-5,2.9),(s*15,0,3.0),(s*13,6,2.9),(s*8,9,2.6)],.65,"dark")
         for k in range(7):
@@ -519,6 +703,9 @@ def exterior():
     for x in [-10,-3,5,12]:
         cylinder("architecture",(x,-2.2,-3.3),1.2,.7,"iron",32)
         ring("architecture",(x,-2.2,-2.85),1.1,.86,.2,"rust",32)
+    for x in [-12,-5,3,11]:
+        brace("architecture",(x,-3.3,-3.2),(x+2.8,-.6,-3.2),.12,.25,"rust")
+        access_cluster("architecture",x,-2.6,-2.7,.4,"dark")
     catwalk("infrastructure",-5.6,-.3,-16,16,rail=True)
     for x in [-11,10]:
         box("infrastructure",(x,-1.8,-.4),(.65,7.5,1.1),"iron",.08)
@@ -532,6 +719,8 @@ def exterior():
     cable("foreground",-17,-7,8.2,3.0,3.2,.12,"dark")
     for k in range(4):
         box("foreground",(14.4-k*.35,7-k*.2,3.1),(.15,4,1),"dark",.03,.35)
+    plate("foreground",[(-18,-9),(-9.7,-9),(-10.4,-7.6),(-12.3,-7.4),(-12.7,-5.8),(-14.1,-5.1),(-16.6,-2.3),(-18,-2.1)],3.25,.5,"iron")
+    flange_pipe("infrastructure",(13.3,-2.5,.4),5.7,.12,"Y","dark",10)
 
 
 BUILDERS = {"ossuary_conduit":maintenance,"salvage_hangar":hangar,"pressure_habitat":habitat,
@@ -540,10 +729,11 @@ BUILDERS = {"ossuary_conduit":maintenance,"salvage_hangar":hangar,"pressure_habi
 
 def bounds_for_layer(name):
     vals=[]
+    forward = -SCENE.camera.matrix_world.to_3x3().col[2]
     for obj in GROUPS[name].objects:
         for corner in obj.bound_box:
             v=obj.matrix_world @ Vector(corner)
-            vals.append(-v.z-DEPTHS[name])
+            vals.append(v.dot(forward)-DEPTHS[name])
     # Curves and bevels may extend beyond the pre-evaluated box; conservative padding is explicit.
     return min(vals)-.3, max(vals)+.3
 
@@ -560,7 +750,7 @@ def file_node(tree, path, raw=False, depth=False):
     node.format.view_settings.view_transform="Raw" if raw else "AgX"
     if not raw:
         node.format.view_settings.look="AgX - Medium High Contrast"
-        node.format.view_settings.exposure=0.55
+        node.format.view_settings.exposure=-0.55
     return node
 
 
@@ -571,27 +761,42 @@ def compositor_outputs(target, name, dmin, dmax):
     render=tree.nodes.new("CompositorNodeRLayers")
     beauty=file_node(tree,target/f"{name}.png")
     tree.links.new(render.outputs["Image"],beauty.inputs[0])
-    # Blender Normal pass is world space. Camera is exactly aligned to canonical XY.
-    separate=tree.nodes.new("CompositorNodeSepRGBA")
-    tree.links.new(render.outputs["Normal"],separate.inputs[0])
+    # Blender Normal and Position passes are world space. Transform into authored
+    # camera axes so tilted orthographic sources remain correctly calibrated.
+    basis=SCENE.camera.matrix_world.to_3x3()
+    def dot_components(socket, coefficients):
+        split=tree.nodes.new("CompositorNodeSeparateXYZ")
+        tree.links.new(socket,split.inputs[0])
+        value=None
+        for axis,coefficient in zip(("X","Y","Z"),coefficients):
+            node=tree.nodes.new("CompositorNodeMath")
+            node.operation="MULTIPLY_ADD"
+            node.inputs[1].default_value=coefficient
+            if value is not None:
+                tree.links.new(value,node.inputs[2])
+            else:
+                node.inputs[2].default_value=0.0
+            tree.links.new(split.outputs[axis],node.inputs[0])
+            value=node.outputs[0]
+        return value
     combine=tree.nodes.new("CompositorNodeCombRGBA")
-    for channel in ("R","G","B"):
-        mul=tree.nodes.new("CompositorNodeMath");mul.operation="MULTIPLY_ADD"
-        mul.inputs[1].default_value=.5;mul.inputs[2].default_value=.5
-        tree.links.new(separate.outputs[channel],mul.inputs[0])
-        tree.links.new(mul.outputs[0],combine.inputs[channel])
+    for channel,axis in zip(("R","G","B"),(basis.col[0],basis.col[1],basis.col[2])):
+        component=dot_components(render.outputs["Normal"],axis)
+        encode=tree.nodes.new("CompositorNodeMath");encode.operation="MULTIPLY_ADD"
+        encode.inputs[1].default_value=.5;encode.inputs[2].default_value=.5
+        tree.links.new(component,encode.inputs[0])
+        tree.links.new(encode.outputs[0],combine.inputs[channel])
     normal=file_node(tree,target/f"{name}_normal.png",raw=True)
     tree.links.new(combine.outputs[0],normal.inputs[0])
-    # Use world position rather than Z-ray distance: offset = -world_z - plane_depth.
-    # This remains metric under an orthographic camera and is independent of near clipping.
-    sep=tree.nodes.new("CompositorNodeSeparateXYZ")
-    tree.links.new(render.outputs["Position"],sep.inputs[0])
-    inv=tree.nodes.new("CompositorNodeMath");inv.operation="MULTIPLY_ADD"
-    inv.inputs[1].default_value=-1.0;inv.inputs[2].default_value=-DEPTHS[name]-dmin
-    tree.links.new(sep.outputs["Z"],inv.inputs[0])
+    # Forward distance along the authored camera basis, not Euclidean ray range.
+    # target_m is the world origin in these recipes; generalized importers retain target.
+    forward_distance=dot_components(render.outputs["Position"],-basis.col[2])
+    shift=tree.nodes.new("CompositorNodeMath");shift.operation="ADD"
+    shift.inputs[1].default_value=-DEPTHS[name]-dmin
+    tree.links.new(forward_distance,shift.inputs[0])
     div=tree.nodes.new("CompositorNodeMath");div.operation="DIVIDE";div.inputs[1].default_value=dmax-dmin
     div.use_clamp=True
-    tree.links.new(inv.outputs[0],div.inputs[0])
+    tree.links.new(shift.outputs[0],div.inputs[0])
     depth=file_node(tree,target/f"{name}_depth.png",raw=True,depth=True)
     tree.links.new(div.outputs[0],depth.inputs[0])
     emission=file_node(tree,target/f"{name}_emissive.png",raw=False)
@@ -645,7 +850,7 @@ def emit_manifest(env_id, target, args, layer_records, elapsed):
         "description":DESCRIPTIONS[env_id],
         "projection":"perspective" if env_id=="orbital_approach" else ("oblique" if env_id=="biomechanical_vault" else "side"),
         "extent_m":[WIDTH_M,HEIGHT_M],
-        "camera":{"position_m":[0,0,CAMERA_Z],"target_m":[0,0,0],"up_xyz":[0,1,0],
+        "camera":{"position_m":list(SCENE.camera.location),"target_m":[0,0,0],"up_xyz":[0,1,0],
                   "vertical_size_m":HEIGHT_M,"fov_degrees":math.degrees(2*math.atan(HEIGHT_M/2/CAMERA_Z)),
                   "near_m":.1,"far_m":200},
         "layers":layer_records,
@@ -660,13 +865,15 @@ def emit_manifest(env_id, target, args, layer_records, elapsed):
         "traversal":{"mode":"visual_mock","floor_y_m":-5.5,"bounds_m":[-14,14,-5.5,6.5]},
         "provenance":{"type":"original_procedural_blender","recipe":"res://art_source/build_orbitals.py",
                       "recipe_revision":REVISION,"seed":SEEDS[env_id],"blender_version":bpy.app.version_string,
-                      "recipe_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                      "recipe_sha256":RECIPE_SHA256,
                       "rights":"Original project-authored geometry and procedural materials; no third-party art. Public project licence is not yet selected.",
-                      "auxiliary_truth":"Normal and position passes from authored 3D geometry. Roughness AOV exact assigned material value. No monocular estimates.",
+                      "auxiliary_truth":"Normal and position passes from authored 3D geometry. Roughness AOV uses the exact shader roughness signal including its procedural variation. No monocular estimates.",
                       "beauty_semantics":"AgX tone-mapped baked illumination, not pure reflectance. Runtime relighting is an artistic approximation.",
                       "emissive_semantics":"Tone-mapped sRGB emission texture with separately authored runtime gain, not a radiometric HDR measurement.",
-                      "alpha":"straight","render_engine":"Cycles CPU","samples":args.samples,
-                      "render_seconds":round(elapsed,3)}
+                      "alpha":"straight","render_engine":"Cycles CPU","samples":args.samples,"denoising":SCENE.cycles.use_denoising,
+                      "render_camera":{"projection":SCENE.camera.data.type,"position_m":list(SCENE.camera.location),"forward_xyz":list(-SCENE.camera.matrix_world.to_3x3().col[2]),"up_xyz":list(SCENE.camera.matrix_world.to_3x3().col[1]),"horizontal_extent_at_target_m":WIDTH_M,"vertical_extent_at_target_m":HEIGHT_M},
+                      "render_seconds":round(elapsed,3),
+                      "source_assets":[{"path":layer["albedo"],"role":"unlit painted astronomical radiance; no geometric auxiliary channels","source":"original ImageGen contribution coordinated by parent","sha256":hashlib.sha256((args.output_root/layer["albedo"][6:]).read_bytes()).hexdigest()} for layer in layer_records if "/shared/" in layer["albedo"]]}
     }
     (target/"environment.json").write_text(json.dumps(manifest,indent=2)+"\n")
     entries=[]
@@ -718,7 +925,26 @@ def main():
                               "depth":base+name+"_depth.png","emissive":base+name+"_emissive.png","roughness":base+name+"_roughness.png"},
                             "depth_encoding":{"mode":"linear_offset","min_m":round(dmin,6),"max_m":round(dmax,6),
                                               "reference":"authored_geometry"},
-                            "depth_subdivisions":32})
+                            "depth_subdivisions":32,"map_color_spaces":{"normal":"linear","depth":"linear","emissive":"srgb","roughness":"linear"}})
+        # Optional exact original AI radiance donor: never infer normals/depth from the painting.
+        # Keep native rendered astral fallback files for reproducibility and comparison.
+        vista=args.output_root/"content"/"architecture"/"shared"/(env_id+"_vista.png")
+        if not vista.is_file() and env_id=="orbital_approach":
+            vista=args.output_root/"content"/"architecture"/"shared"/"orbital_vista.png"
+        if vista.is_file():
+            header=vista.read_bytes()[:24]
+            if header[:8]!=b"\x89PNG\r\n\x1a\n":
+                raise RuntimeError("orbital_vista.png is not PNG")
+            import struct
+            vw,vh=struct.unpack(">II",header[16:24])
+            records[0].update(albedo="res://content/architecture/shared/"+vista.name,
+                              dimensions_px=[vw,vh],maps={},map_color_spaces={},lit=False,
+                              surface_kind="baked_lit_color",emission_strength=0)
+            records[0].pop("depth_encoding",None)
+            fallback=args.work_dir/env_id/"procedural_fallback"
+            fallback.mkdir(parents=True,exist_ok=True)
+            for native in target.glob("astral*.png"):
+                native.replace(fallback/native.name)
         manifest=emit_manifest(env_id,target,args,records,time.monotonic()-started)
         catalog.append({"id":manifest["environment_id"],"environment_id":manifest["environment_id"],"title":TITLES[env_id],
                         "subtitle":DESCRIPTIONS[env_id],"description":DESCRIPTIONS[env_id],
@@ -745,3 +971,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

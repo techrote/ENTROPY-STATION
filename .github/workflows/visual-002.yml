@@ -1,4 +1,4 @@
-name: ES-VISUAL-002 foundry and qualification
+name: ES-VISUAL-002 rendered qualification
 on:
   push:
     branches: [renaissance/layered-visual-002]
@@ -9,33 +9,48 @@ concurrency:
   group: es-visual-002-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  foundry:
+  render-probes:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Install rendering libraries
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 xvfb mesa-vulkan-drivers vulkan-tools
-      - name: Acquire versioned Blender with verified upstream checksum
-        run: python presentation/exhibition/bootstrap_tools.py --blender
-      - name: Render one original environment to qualify the recipe
-        run: '"$ES_BLENDER" -b -t 4 --python art_source/build_orbitals.py -- --output-root . --resolution 480 --samples 2 --environments ossuary_conduit --work-dir out/foundry-work'
-      - name: Publish immutable generated art checkpoint
+      - name: Install software Vulkan render surface
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers vulkan-tools
+      - name: Acquire pinned shared-baseline engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Identify actual software renderer
         run: |
-          git config user.name "Entropy Visual Foundry"
-          git config user.email "261801702+techrote@users.noreply.github.com"
-          git add content/architecture
-          git commit -m "ES-VISUAL-002 generated preview from ${{ github.sha }}"
-          git push origin HEAD:work/visual-artifacts-002-${{ github.run_id }}
+          python - <<'PY'
+          import glob, os
+          drivers = glob.glob("/usr/share/vulkan/icd.d/*lvp*.json")
+          if len(drivers) != 1: raise RuntimeError("Expected one explicit lavapipe driver")
+          with open(os.environ["GITHUB_ENV"],"a") as out:
+              out.write("VK_ICD_FILENAMES="+drivers[0]+"\n")
+              out.write("LIBGL_ALWAYS_SOFTWARE=1\n")
+              out.write("LP_NUM_THREADS=4\n")
+          PY
+      - name: Functional and actual rendered gates
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" python presentation/exhibition/run_checks.py --godot "$ES_GODOT" --render --output out/visual-evidence
+      - name: Publish immutable rendered evidence, including adverse results
+        if: always()
+        run: |
+          if [ -d out/visual-evidence ]; then
+            mkdir -p presentation/exhibition/evidence/run-${{ github.run_id }}
+            cp -a out/visual-evidence/. presentation/exhibition/evidence/run-${{ github.run_id }}/
+            git config user.name "Entropy Visual Qualification"
+            git config user.email "261801702+techrote@users.noreply.github.com"
+            git add presentation/exhibition/evidence
+            git commit -m "ES-VISUAL-002 rendered evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-rendered-002-${{ github.run_id }}
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: ES-Visual002-foundry-${{ github.sha }}
+          name: ES-Visual002-rendered-${{ github.sha }}
           path: |
-            content/architecture/
-            out/foundry-work/render_receipt.json
-            out/visual-toolchain/*-receipt.json
+            out/visual-evidence/
+            out/visual-toolchain/godot-receipt.json
           retention-days: 30
           if-no-files-found: error

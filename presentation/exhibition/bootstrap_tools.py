@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BLENDER_VERSION = "4.3.2"
 BLENDER_NAME = "blender-4.3.2-linux-x64.tar.xz"
 BLENDER_BASE = "https://download.blender.org/release/Blender4.3/"
-# Exact digest is recorded from the upstream version-specific checksum file and
-# verified against downloaded bytes. First successful acquisition pins the receipt.
+# Independently downloaded and verified by CI run 48677489923.
+BLENDER_SHA256 = "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6"
 
 def download(url: str, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -91,6 +91,8 @@ def install_blender(cache: Path) -> dict:
             expected = parts[0].lower()
     if expected is None or len(expected) != 64:
         raise RuntimeError("Official Blender checksum entry not found")
+    if expected != BLENDER_SHA256:
+        raise RuntimeError("Upstream checksum disagrees with the pinned Blender archive")
     archive = cache / BLENDER_NAME
     if not archive.exists() or sha256(archive) != expected:
         download(BLENDER_BASE + BLENDER_NAME, archive)
