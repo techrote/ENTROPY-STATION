@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94",
+  "source_tree": "739b552c625027cb26eb9074f9a9a40b674c5863",
+  "source_verification_start": {
+    "schema_version": 1,
+    "source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94",
+    "source_tree": "739b552c625027cb26eb9074f9a9a40b674c5863",
+    "canonical_source_clean": true,
+    "tracked_files": 510,
+    "hashed_working_files": 510,
+    "checked_working_bytes": 95276961,
+    "canonical_inventory_sha256": "02392ede45f330c038f8cc4f71cf7082674e320d6226bf8ea44f338f4ff2266a",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.2343
+  },
+  "donor_commit": "12ad0396b05654d37366b87aebfe781201632dbc",
+  "evidence_kind": "actual_sibling_runtime_data_boundary_headless",
+  "tests": [
+    {
+      "name": "staged-import",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 2.2314,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/tmp/es-habitat-fx-boundary-w7f1h9np",
+        "--editor",
+        "--import"
+      ],
+      "log": "staged-import.log",
+      "log_sha256": "eb25404de21ad55906dcfe3101eee66d42766766118a2510358fb618b9ba94fe"
+    },
+    {
+      "name": "actual-habitat-boundary",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.2475,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/tmp/es-habitat-fx-boundary-w7f1h9np",
+        "--script",
+        "res://tests/visual/fx_actual_habitat_boundary.gd",
+        "--",
+        "--output=/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/sibling-runtime-evidence/actual-runtime/runtime"
+      ],
+      "log": "actual-habitat-boundary.log",
+      "log_sha256": "5e32c973875385e99917dc2d20af814bc402001f58244100053f28a791742ca4"
+    },
+    {
+      "name": "authenticated-staged-bytes-unchanged",
+      "passed": true
+    },
+    {
+      "name": "runtime-receipt-scope",
+      "passed": true,
+      "check_count": 71
+    },
+    {
+      "name": "temporary-donor-retirement",
+      "passed": true
+    },
+    {
+      "name": "product-source-unchanged",
+      "passed": true
+    }
+  ],
+  "cumulative_gameplay_integration_qualified": false,
+  "physical_body_integration_qualified": false,
+  "hardware_performance_acceptance": "NOT_CLAIMED",
+  "donor_solver_imported_into_product": false,
+  "temporary_donor_project_removed": true,
+  "source_verification_end": {
+    "schema_version": 1,
+    "source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94",
+    "source_tree": "739b552c625027cb26eb9074f9a9a40b674c5863",
+    "canonical_source_clean": true,
+    "tracked_files": 510,
+    "hashed_working_files": 510,
+    "checked_working_bytes": 95276961,
+    "canonical_inventory_sha256": "02392ede45f330c038f8cc4f71cf7082674e320d6226bf8ea44f338f4ff2266a",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.235
+  },
+  "status": "PASS"
+}

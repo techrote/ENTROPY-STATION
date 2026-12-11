@@ -1,0 +1,981 @@
+{
+	"check_count": 71,
+	"checks": [
+		"temporary project identity is available",
+		"staged exact bytes authenticated: simulation/habitat/habitat_simulation.gd",
+		"staged exact bytes authenticated: simulation/habitat/gas_physics.gd",
+		"staged exact bytes authenticated: presentation/fx/shaders/distortion.gdshader",
+		"staged exact bytes authenticated: presentation/fx/shaders/glow_particle.gdshader",
+		"staged exact bytes authenticated: presentation/fx/shaders/hologram.gdshader",
+		"staged exact bytes authenticated: presentation/fx/shaders/plume.gdshader",
+		"staged exact bytes authenticated: presentation/fx/sibling_event_adapter.gd",
+		"staged exact bytes authenticated: presentation/fx/spatial_effect.gd",
+		"staged exact bytes authenticated: presentation/fx/spatial_fx.gd",
+		"staged exact bytes authenticated: tests/visual/fx_actual_habitat_boundary.gd",
+		"staged exact bytes authenticated: project.godot",
+		"exact donor exists only in this staged project",
+		"real donor accepts the authored two-compartment graph",
+		"donor graph intake preserves caller data",
+		"real donor configures a finite powered machine",
+		"infrastructure intake preserves caller data",
+		"real simulation advances exactly three 0.1s steps",
+		"actual gas transfer lowers upstream pressure",
+		"actual gas transfer raises downstream pressure",
+		"real donor emits three canonical nested pressure requests",
+		"donor request drain does not replay prior requests",
+		"presentation intake accepts separately authored visual anchors",
+		"actual nested pressure request normalizes",
+		"runtime event was consumed through its actual nested payload",
+		"authoritative ordering and generation remain exact",
+		"actual pressure remains an unchanged SI display input",
+		"presentation does not claim or apply the requested physical force",
+		"spatial effect accepts actual runtime pressure data",
+		"duplicate runtime event is fenced",
+		"adapter output mutation cannot alter source envelope or authored binding",
+		"actual nested pressure request normalizes",
+		"runtime event was consumed through its actual nested payload",
+		"authoritative ordering and generation remain exact",
+		"actual pressure remains an unchanged SI display input",
+		"presentation does not claim or apply the requested physical force",
+		"spatial effect accepts actual runtime pressure data",
+		"duplicate runtime event is fenced",
+		"adapter output mutation cannot alter source envelope or authored binding",
+		"actual nested pressure request normalizes",
+		"runtime event was consumed through its actual nested payload",
+		"authoritative ordering and generation remain exact",
+		"actual pressure remains an unchanged SI display input",
+		"presentation does not claim or apply the requested physical force",
+		"spatial effect accepts actual runtime pressure data",
+		"duplicate runtime event is fenced",
+		"adapter output mutation cannot alter source envelope or authored binding",
+		"presentation routing leaves the authoritative simulation snapshot unchanged",
+		"one bounded transient exists per accepted pressure event",
+		"bound visual position remains independent of later event mutation",
+		"real donor dispatch powers the machine",
+		"actual powered machine state reaches presentation with explicit transport ordering",
+		"actual machine power illuminates the bound region",
+		"real donor accepts machine shutdown command",
+		"actual unpowered state overrides stale visual binding power",
+		"actual machine shutdown extinguishes its visual region",
+		"retired machine generation cannot relight the region",
+		"next actual pressure step emits one newer-generation request",
+		"newer actual source generation advances the visual fence",
+		"retired pressure generation cannot replay",
+		"real donor closes the physical graph connection",
+		"closed actual graph produces no new pressure request",
+		"presentation clock retires all pressure transients",
+		"visual retirement does not advance habitat time or modify physical state",
+		"real donor reopens the same stable connection",
+		"reopened actual connection emits fresh flow",
+		"fresh flow reuses an available transient slot",
+		"retired transient pool does not grow on reuse",
+		"visual unload releases effect nodes",
+		"visual environment can be reloaded",
+		"visual unload/reload preserves authoritative replay fences"
+	],
+	"cumulative_gameplay_integration_qualified": false,
+	"display_server": "headless",
+	"donor_solver_imported_into_product": false,
+	"engine_version": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"evidence_kind": "actual_sibling_runtime_data_boundary_headless",
+	"failures": [],
+	"hardware_performance_acceptance": "NOT_CLAIMED",
+	"observations": {
+		"actual_machine_states": {
+			"command_receipt": {
+				"generation": 1,
+				"ok": true,
+				"reason": "",
+				"sequence": 1,
+				"tick": 18
+			},
+			"off_event": {
+				"entity_id": "habitat-machine:machine:lamp",
+				"event_type": "machinery.activation",
+				"generation": 1,
+				"payload": {
+					"power_fraction": 0.0,
+					"region_id": "machine_indicator"
+				},
+				"schema_version": 1,
+				"sequence": 2,
+				"tick": 18
+			},
+			"on_event": {
+				"entity_id": "habitat-machine:machine:lamp",
+				"event_type": "machinery.activation",
+				"generation": 0,
+				"payload": {
+					"power_fraction": 1.0,
+					"region_id": "machine_indicator"
+				},
+				"schema_version": 1,
+				"sequence": 1,
+				"tick": 18
+			},
+			"ordering_scope": "Completed donor tick; probe-local monotonic transport sequences 1 and 2 for state snapshots.",
+			"powered": {
+				"ambient_conductance_w_k": 2.0,
+				"circuit_id": "bus:one",
+				"compartment_id": "room:upstream",
+				"coolant_conductance_w_k": 0.0,
+				"coolant_pump_id": "",
+				"coolant_reservoir_id": "",
+				"damaged": false,
+				"delivered_w": 40.0,
+				"demand_w": 40.0,
+				"enabled": true,
+				"flow_mol_s": 0.0,
+				"gas_source_id": "",
+				"generation": 0,
+				"generation_w": 0.0,
+				"generator_efficiency": 0.9,
+				"heat_capacity_j_k": 10000.0,
+				"heat_fraction": 1.0,
+				"id": "machine:lamp",
+				"kind": "load",
+				"operating_state": "running",
+				"output_w": 0.0,
+				"power_fraction": 1.0,
+				"priority": 5,
+				"reset_temperature_k": 330.0,
+				"target_compartment_id": "",
+				"target_pressure_pa": 90000.0,
+				"temperature_k": 293.151196476548,
+				"trip_temperature_k": 390.0,
+				"tripped": false
+			},
+			"unpowered": {
+				"ambient_conductance_w_k": 2.0,
+				"circuit_id": "bus:one",
+				"compartment_id": "room:upstream",
+				"coolant_conductance_w_k": 0.0,
+				"coolant_pump_id": "",
+				"coolant_reservoir_id": "",
+				"damaged": false,
+				"delivered_w": 0.0,
+				"demand_w": 40.0,
+				"enabled": false,
+				"flow_mol_s": 0.0,
+				"gas_source_id": "",
+				"generation": 1,
+				"generation_w": 0.0,
+				"generator_efficiency": 0.9,
+				"heat_capacity_j_k": 10000.0,
+				"heat_fraction": 1.0,
+				"id": "machine:lamp",
+				"kind": "load",
+				"operating_state": "off",
+				"output_w": 0.0,
+				"power_fraction": 0.0,
+				"priority": 5,
+				"reset_temperature_k": 330.0,
+				"target_compartment_id": "",
+				"target_pressure_pa": 90000.0,
+				"temperature_k": 293.151196476548,
+				"trip_temperature_k": 390.0,
+				"tripped": false
+			}
+		},
+		"actual_pressure_requests": [
+			{
+				"event_type": "pressure_flow_request",
+				"generation": 0,
+				"graph_id": "qualification:actual_habitat",
+				"payload": {
+					"connection_id": "port:transfer",
+					"duration_s": 0.1,
+					"from_compartment_id": "room:upstream",
+					"mass_flow_kg_s": 0.320178206381081,
+					"physics_authority": "mission_001",
+					"pressure_delta_pa": 98714.0810187207,
+					"pressure_force_bound_n": 197.428162037441,
+					"to_compartment_id": "room:downstream"
+				},
+				"schema_version": 1,
+				"sequence": 1,
+				"tick": 6
+			},
+			{
+				"event_type": "pressure_flow_request",
+				"generation": 0,
+				"graph_id": "qualification:actual_habitat",
+				"payload": {
+					"connection_id": "port:transfer",
+					"duration_s": 0.1,
+					"from_compartment_id": "room:upstream",
+					"mass_flow_kg_s": 0.32008332013851,
+					"physics_authority": "mission_001",
+					"pressure_delta_pa": 98638.2366884088,
+					"pressure_force_bound_n": 197.276473376818,
+					"to_compartment_id": "room:downstream"
+				},
+				"schema_version": 1,
+				"sequence": 2,
+				"tick": 12
+			},
+			{
+				"event_type": "pressure_flow_request",
+				"generation": 0,
+				"graph_id": "qualification:actual_habitat",
+				"payload": {
+					"connection_id": "port:transfer",
+					"duration_s": 0.1,
+					"from_compartment_id": "room:upstream",
+					"mass_flow_kg_s": 0.319988466770612,
+					"physics_authority": "mission_001",
+					"pressure_delta_pa": 98562.4223734549,
+					"pressure_force_bound_n": 197.12484474691,
+					"to_compartment_id": "room:downstream"
+				},
+				"schema_version": 1,
+				"sequence": 3,
+				"tick": 18
+			}
+		],
+		"after_actual_steps": {
+			"batteries": {},
+			"circuits": {
+				"bus:one": {
+					"breaker_closed": true,
+					"capacity_w": 1000.0,
+					"generation": 0,
+					"id": "bus:one",
+					"tripped": false,
+					"voltage_v": 48.0
+				}
+			},
+			"compartments": {
+				"room:downstream": {
+					"energy_j": 2770488.21087905,
+					"fire_w": 0.0,
+					"gas_mol": {
+						"N2": 362.666390822479,
+						"O2": 90.6665977056198
+					},
+					"generation": 0,
+					"id": "room:downstream",
+					"oxygen_partial_pa": 2216.39056870143,
+					"pressure_pa": 11081.9528435072,
+					"radiation_sv_s": 0.0,
+					"temperature_k": 294.011819278497,
+					"volume_m3": 100.0
+				},
+				"room:upstream": {
+					"energy_j": 27392147.7260193,
+					"fire_w": 0.0,
+					"gas_mol": {
+						"N2": 3597.33360917752,
+						"O2": 899.33340229438
+					},
+					"generation": 0,
+					"id": "room:upstream",
+					"oxygen_partial_pa": 21913.7181807976,
+					"pressure_pa": 109568.590903988,
+					"radiation_sv_s": 0.0,
+					"temperature_k": 293.063116150601,
+					"volume_m3": 100.0
+				}
+			},
+			"connections": {
+				"port:transfer": {
+					"a": "room:upstream",
+					"area_m2": 0.002,
+					"b": "room:downstream",
+					"discharge_coefficient": 0.62,
+					"flow_model": "compressible_orifice",
+					"generation": 0,
+					"id": "port:transfer",
+					"last_flow_mol_s": 11.1066690582945,
+					"open_fraction": 1.0
+				}
+			},
+			"control_elapsed_s": 0.3,
+			"event_sequence": 3,
+			"fires": {},
+			"gas_sources": {},
+			"generation": 0,
+			"graph_id": "qualification:actual_habitat",
+			"last_sequences": {},
+			"ledger": {
+				"battery_charge_j": 0.0,
+				"battery_discharge_j": 0.0,
+				"combustion_heat_j": 0.0,
+				"electrical_consumed_j": 12.0,
+				"electrical_generated_j": 12.0,
+				"external_energy_in_j": 13.3333333333333,
+				"external_energy_out_j": 0.0,
+				"external_mass_in_kg": 0.0,
+				"external_mass_out_kg": 0.0,
+				"gas_external_in_mol": {},
+				"gas_external_out_mol": {},
+				"initial_energy_j": 36025635.8668558,
+				"initial_mass_kg": 142.611876,
+				"mechanical_work_out_j": 0.0,
+				"radiated_heat_j": 0.0
+			},
+			"machines": {
+				"generator:one": {
+					"ambient_conductance_w_k": 2.0,
+					"circuit_id": "bus:one",
+					"compartment_id": "room:upstream",
+					"coolant_conductance_w_k": 0.0,
+					"coolant_pump_id": "",
+					"coolant_reservoir_id": "",
+					"damaged": false,
+					"delivered_w": 0.0,
+					"demand_w": 0.0,
+					"enabled": true,
+					"flow_mol_s": 0.0,
+					"gas_source_id": "",
+					"generation": 0,
+					"generation_w": 200.0,
+					"generator_efficiency": 0.9,
+					"heat_capacity_j_k": 10000.0,
+					"heat_fraction": 1.0,
+					"id": "generator:one",
+					"kind": "generator",
+					"operating_state": "running",
+					"output_w": 40.0,
+					"power_fraction": 0.0,
+					"priority": 5,
+					"reset_temperature_k": 330.0,
+					"target_compartment_id": "",
+					"target_pressure_pa": 90000.0,
+					"temperature_k": 293.150129852539,
+					"trip_temperature_k": 390.0,
+					"tripped": false
+				},
+				"machine:lamp": {
+					"ambient_conductance_w_k": 2.0,
+					"circuit_id": "bus:one",
+					"compartment_id": "room:upstream",
+					"coolant_conductance_w_k": 0.0,
+					"coolant_pump_id": "",
+					"coolant_reservoir_id": "",
+					"damaged": false,
+					"delivered_w": 40.0,
+					"demand_w": 40.0,
+					"enabled": true,
+					"flow_mol_s": 0.0,
+					"gas_source_id": "",
+					"generation": 0,
+					"generation_w": 0.0,
+					"generator_efficiency": 0.9,
+					"heat_capacity_j_k": 10000.0,
+					"heat_fraction": 1.0,
+					"id": "machine:lamp",
+					"kind": "load",
+					"operating_state": "running",
+					"output_w": 0.0,
+					"power_fraction": 1.0,
+					"priority": 5,
+					"reset_temperature_k": 330.0,
+					"target_compartment_id": "",
+					"target_pressure_pa": 90000.0,
+					"temperature_k": 293.151196476548,
+					"trip_temperature_k": 390.0,
+					"tripped": false
+				}
+			},
+			"metrics": {
+				"control_steps": 0,
+				"dormant_links_skipped": 0,
+				"gas_transfers": 3,
+				"machine_updates": 6,
+				"physical_steps": 3
+			},
+			"pending_s": 0.0,
+			"pipes": {},
+			"power_links": {},
+			"radiation_sources": {},
+			"reservoirs": {},
+			"schema_version": 1,
+			"structures": {},
+			"thermal_links": {},
+			"thermal_nodes": {},
+			"tick": 3,
+			"time_s": 0.3
+		},
+		"final_authoritative_state": {
+			"batteries": {},
+			"circuits": {
+				"bus:one": {
+					"breaker_closed": true,
+					"capacity_w": 1000.0,
+					"generation": 0,
+					"id": "bus:one",
+					"tripped": false,
+					"voltage_v": 48.0
+				}
+			},
+			"compartments": {
+				"room:downstream": {
+					"energy_j": 2789423.09763519,
+					"fire_w": 0.0,
+					"gas_mol": {
+						"N2": 364.442668081074,
+						"O2": 91.1106670202684
+					},
+					"generation": 0,
+					"id": "room:downstream",
+					"oxygen_partial_pa": 2231.53847810634,
+					"pressure_pa": 11157.6923905317,
+					"radiation_sv_s": 0.0,
+					"temperature_k": 294.578447187314,
+					"volume_m3": 100.0
+				},
+				"room:upstream": {
+					"energy_j": 27373213.0372333,
+					"fire_w": 0.0,
+					"gas_mol": {
+						"N2": 3595.55733191893,
+						"O2": 898.889332979732
+					},
+					"generation": 0,
+					"id": "room:upstream",
+					"oxygen_partial_pa": 21898.5704297689,
+					"pressure_pa": 109492.852148844,
+					"radiation_sv_s": 0.0,
+					"temperature_k": 293.005216662938,
+					"volume_m3": 100.0
+				}
+			},
+			"connections": {
+				"port:transfer": {
+					"a": "room:upstream",
+					"area_m2": 0.002,
+					"b": "room:downstream",
+					"discharge_coefficient": 0.62,
+					"flow_model": "compressible_orifice",
+					"generation": 2,
+					"id": "port:transfer",
+					"last_flow_mol_s": 11.1000878552007,
+					"open_fraction": 1.0
+				}
+			},
+			"control_elapsed_s": 0.2,
+			"event_sequence": 8,
+			"fires": {},
+			"gas_sources": {},
+			"generation": 3,
+			"graph_id": "qualification:actual_habitat",
+			"last_sequences": {
+				"qualification:operator": 3
+			},
+			"ledger": {
+				"battery_charge_j": 0.0,
+				"battery_discharge_j": 0.0,
+				"combustion_heat_j": 0.0,
+				"electrical_consumed_j": 12.0,
+				"electrical_generated_j": 12.0,
+				"external_energy_in_j": 13.3333333333333,
+				"external_energy_out_j": 0.0,
+				"external_mass_in_kg": 0.0,
+				"external_mass_out_kg": 0.0,
+				"gas_external_in_mol": {},
+				"gas_external_out_mol": {},
+				"initial_energy_j": 36025635.8668558,
+				"initial_mass_kg": 142.611876,
+				"mechanical_work_out_j": 0.0,
+				"radiated_heat_j": 0.0
+			},
+			"machines": {
+				"generator:one": {
+					"ambient_conductance_w_k": 2.0,
+					"circuit_id": "bus:one",
+					"compartment_id": "room:upstream",
+					"coolant_conductance_w_k": 0.0,
+					"coolant_pump_id": "",
+					"coolant_reservoir_id": "",
+					"damaged": false,
+					"delivered_w": 0.0,
+					"demand_w": 0.0,
+					"enabled": true,
+					"flow_mol_s": 0.0,
+					"gas_source_id": "",
+					"generation": 0,
+					"generation_w": 200.0,
+					"generator_efficiency": 0.9,
+					"heat_capacity_j_k": 10000.0,
+					"heat_fraction": 1.0,
+					"id": "generator:one",
+					"kind": "generator",
+					"operating_state": "idle",
+					"output_w": 0.0,
+					"power_fraction": 0.0,
+					"priority": 5,
+					"reset_temperature_k": 330.0,
+					"target_compartment_id": "",
+					"target_pressure_pa": 90000.0,
+					"temperature_k": 293.150119996681,
+					"trip_temperature_k": 390.0,
+					"tripped": false
+				},
+				"machine:lamp": {
+					"ambient_conductance_w_k": 2.0,
+					"circuit_id": "bus:one",
+					"compartment_id": "room:upstream",
+					"coolant_conductance_w_k": 0.0,
+					"coolant_pump_id": "",
+					"coolant_reservoir_id": "",
+					"damaged": false,
+					"delivered_w": 0.0,
+					"demand_w": 40.0,
+					"enabled": false,
+					"flow_mol_s": 0.0,
+					"gas_source_id": "",
+					"generation": 1,
+					"generation_w": 0.0,
+					"generator_efficiency": 0.9,
+					"heat_capacity_j_k": 10000.0,
+					"heat_fraction": 1.0,
+					"id": "machine:lamp",
+					"kind": "load",
+					"operating_state": "off",
+					"output_w": 0.0,
+					"power_fraction": 0.0,
+					"priority": 5,
+					"reset_temperature_k": 330.0,
+					"target_compartment_id": "",
+					"target_pressure_pa": 90000.0,
+					"temperature_k": 293.151186535384,
+					"trip_temperature_k": 390.0,
+					"tripped": false
+				}
+			},
+			"metrics": {
+				"control_steps": 1,
+				"dormant_links_skipped": 2,
+				"gas_transfers": 5,
+				"machine_updates": 14,
+				"physical_steps": 7
+			},
+			"pending_s": 0.0,
+			"pipes": {},
+			"power_links": {},
+			"radiation_sources": {},
+			"reservoirs": {},
+			"schema_version": 1,
+			"structures": {},
+			"thermal_links": {},
+			"thermal_nodes": {},
+			"tick": 7,
+			"time_s": 0.7
+		},
+		"fx_after_retirement_and_reload": {
+			"accepted_events": 7,
+			"active_transients": 0,
+			"debris_capacity": 0,
+			"dropped_transients": 0,
+			"enabled": true,
+			"environment_id": "qualification:habitat_boundary",
+			"fog_capacity": 0,
+			"light_budget": 8,
+			"light_capacity": 1,
+			"node_count": 3,
+			"particle_budget": 3072,
+			"particle_capacity": 0,
+			"quality": "balanced",
+			"region_count": 1,
+			"rejected_events": 6,
+			"rejection_reasons": {
+				"duplicate or out-of-order sequence": 4,
+				"stale generation": 2
+			},
+			"retained_pool_slots": 0,
+			"retired_effects": 4,
+			"simulation_authority": false,
+			"tracked_event_sources": 2,
+			"tracked_snapshot_sources": 0
+		},
+		"fx_before_retirement": {
+			"accepted_events": 3,
+			"active_transients": 3,
+			"debris_capacity": 0,
+			"dropped_transients": 0,
+			"enabled": true,
+			"environment_id": "qualification:habitat_boundary",
+			"fog_capacity": 0,
+			"light_budget": 8,
+			"light_capacity": 1,
+			"node_count": 9,
+			"particle_budget": 3072,
+			"particle_capacity": 192,
+			"quality": "balanced",
+			"region_count": 1,
+			"rejected_events": 3,
+			"rejection_reasons": {
+				"duplicate or out-of-order sequence": 3
+			},
+			"retained_pool_slots": 3,
+			"retired_effects": 0,
+			"simulation_authority": false,
+			"tracked_event_sources": 1,
+			"tracked_snapshot_sources": 0
+		},
+		"initial_authoritative_state": {
+			"batteries": {},
+			"circuits": {
+				"bus:one": {
+					"breaker_closed": true,
+					"capacity_w": 1000.0,
+					"generation": 0,
+					"id": "bus:one",
+					"tripped": false,
+					"voltage_v": 48.0
+				}
+			},
+			"compartments": {
+				"room:downstream": {
+					"energy_j": 2742057.8060778,
+					"fire_w": 0.0,
+					"gas_mol": {
+						"N2": 360.0,
+						"O2": 90.0
+					},
+					"generation": 0,
+					"id": "room:downstream",
+					"oxygen_partial_pa": 2193.64624486046,
+					"pressure_pa": 10968.2312243023,
+					"radiation_sv_s": 0.0,
+					"temperature_k": 293.15,
+					"volume_m3": 100.0
+				},
+				"room:upstream": {
+					"energy_j": 27420578.060778,
+					"fire_w": 0.0,
+					"gas_mol": {
+						"N2": 3600.0,
+						"O2": 900.0
+					},
+					"generation": 0,
+					"id": "room:upstream",
+					"oxygen_partial_pa": 21936.4624486046,
+					"pressure_pa": 109682.312243023,
+					"radiation_sv_s": 0.0,
+					"temperature_k": 293.15,
+					"volume_m3": 100.0
+				}
+			},
+			"connections": {
+				"port:transfer": {
+					"a": "room:upstream",
+					"area_m2": 0.002,
+					"b": "room:downstream",
+					"discharge_coefficient": 0.62,
+					"flow_model": "compressible_orifice",
+					"generation": 0,
+					"id": "port:transfer",
+					"last_flow_mol_s": 0.0,
+					"open_fraction": 1.0
+				}
+			},
+			"control_elapsed_s": 0.0,
+			"event_sequence": 0,
+			"fires": {},
+			"gas_sources": {},
+			"generation": 0,
+			"graph_id": "qualification:actual_habitat",
+			"last_sequences": {},
+			"ledger": {
+				"battery_charge_j": 0.0,
+				"battery_discharge_j": 0.0,
+				"combustion_heat_j": 0.0,
+				"electrical_consumed_j": 0.0,
+				"electrical_generated_j": 0.0,
+				"external_energy_in_j": 0.0,
+				"external_energy_out_j": 0.0,
+				"external_mass_in_kg": 0.0,
+				"external_mass_out_kg": 0.0,
+				"gas_external_in_mol": {},
+				"gas_external_out_mol": {},
+				"initial_energy_j": 36025635.8668558,
+				"initial_mass_kg": 142.611876,
+				"mechanical_work_out_j": 0.0,
+				"radiated_heat_j": 0.0
+			},
+			"machines": {
+				"generator:one": {
+					"ambient_conductance_w_k": 2.0,
+					"circuit_id": "bus:one",
+					"compartment_id": "room:upstream",
+					"coolant_conductance_w_k": 0.0,
+					"coolant_pump_id": "",
+					"coolant_reservoir_id": "",
+					"damaged": false,
+					"delivered_w": 0.0,
+					"demand_w": 0.0,
+					"enabled": true,
+					"flow_mol_s": 0.0,
+					"gas_source_id": "",
+					"generation": 0,
+					"generation_w": 200.0,
+					"generator_efficiency": 0.9,
+					"heat_capacity_j_k": 10000.0,
+					"heat_fraction": 1.0,
+					"id": "generator:one",
+					"kind": "generator",
+					"operating_state": "running",
+					"output_w": 40.0,
+					"power_fraction": 0.0,
+					"priority": 5,
+					"reset_temperature_k": 330.0,
+					"target_compartment_id": "",
+					"target_pressure_pa": 90000.0,
+					"temperature_k": 293.15,
+					"trip_temperature_k": 390.0,
+					"tripped": false
+				},
+				"machine:lamp": {
+					"ambient_conductance_w_k": 2.0,
+					"circuit_id": "bus:one",
+					"compartment_id": "room:upstream",
+					"coolant_conductance_w_k": 0.0,
+					"coolant_pump_id": "",
+					"coolant_reservoir_id": "",
+					"damaged": false,
+					"delivered_w": 40.0,
+					"demand_w": 40.0,
+					"enabled": true,
+					"flow_mol_s": 0.0,
+					"gas_source_id": "",
+					"generation": 0,
+					"generation_w": 0.0,
+					"generator_efficiency": 0.9,
+					"heat_capacity_j_k": 10000.0,
+					"heat_fraction": 1.0,
+					"id": "machine:lamp",
+					"kind": "load",
+					"operating_state": "running",
+					"output_w": 0.0,
+					"power_fraction": 1.0,
+					"priority": 5,
+					"reset_temperature_k": 330.0,
+					"target_compartment_id": "",
+					"target_pressure_pa": 90000.0,
+					"temperature_k": 293.15,
+					"trip_temperature_k": 390.0,
+					"tripped": false
+				}
+			},
+			"metrics": {
+				"control_steps": 0,
+				"dormant_links_skipped": 0,
+				"gas_transfers": 0,
+				"machine_updates": 0,
+				"physical_steps": 0
+			},
+			"pending_s": 0.0,
+			"pipes": {},
+			"power_links": {},
+			"radiation_sources": {},
+			"reservoirs": {},
+			"schema_version": 1,
+			"structures": {},
+			"thermal_links": {},
+			"thermal_nodes": {},
+			"tick": 0,
+			"time_s": 0.0
+		},
+		"normalized_pressure_events": [
+			{
+				"entity_id": "habitat:qualification%3Aactual_habitat:flow%3Aport%3Atransfer",
+				"event_type": "hull.breach",
+				"generation": 0,
+				"payload": {
+					"direction_xyz": [
+						1.0,
+						0.0,
+						0.0
+					],
+					"duration_s": 0.2,
+					"environment_id": "qualification:habitat_boundary",
+					"extent_m": [
+						0.4,
+						0.2,
+						0.2
+					],
+					"position_m": [
+						0.0,
+						0.0,
+						-2.0
+					],
+					"pressure_delta_pa": 98714.0810187207
+				},
+				"schema_version": 1,
+				"sequence": 1,
+				"tick": 6
+			},
+			{
+				"entity_id": "habitat:qualification%3Aactual_habitat:flow%3Aport%3Atransfer",
+				"event_type": "hull.breach",
+				"generation": 0,
+				"payload": {
+					"direction_xyz": [
+						1.0,
+						0.0,
+						0.0
+					],
+					"duration_s": 0.2,
+					"environment_id": "qualification:habitat_boundary",
+					"extent_m": [
+						0.4,
+						0.2,
+						0.2
+					],
+					"position_m": [
+						0.0,
+						0.0,
+						-2.0
+					],
+					"pressure_delta_pa": 98638.2366884088
+				},
+				"schema_version": 1,
+				"sequence": 2,
+				"tick": 12
+			},
+			{
+				"entity_id": "habitat:qualification%3Aactual_habitat:flow%3Aport%3Atransfer",
+				"event_type": "hull.breach",
+				"generation": 0,
+				"payload": {
+					"direction_xyz": [
+						1.0,
+						0.0,
+						0.0
+					],
+					"duration_s": 0.2,
+					"environment_id": "qualification:habitat_boundary",
+					"extent_m": [
+						0.4,
+						0.2,
+						0.2
+					],
+					"position_m": [
+						0.0,
+						0.0,
+						-2.0
+					],
+					"pressure_delta_pa": 98562.4223734549
+				},
+				"schema_version": 1,
+				"sequence": 3,
+				"tick": 18
+			}
+		],
+		"staging_identity": {
+			"donor_commit": "12ad0396b05654d37366b87aebfe781201632dbc",
+			"donor_file_count": 2.0,
+			"donor_solver_imported_into_product": false,
+			"files": [
+				{
+					"bytes": 50723.0,
+					"git_blob": "a955a1bf49b18ba9a210a849320cd08f4b3f7edc",
+					"kind": "authenticated_donor",
+					"path": "simulation/habitat/habitat_simulation.gd",
+					"sha256": "3b4f2e2c57f42dc6ea6bd9fecbb9e42b48c26c24d72bb081b5e72670c59a3c36",
+					"source_commit": "12ad0396b05654d37366b87aebfe781201632dbc"
+				},
+				{
+					"bytes": 5437.0,
+					"git_blob": "6a08e7eae4d115eaa44368b7913a085ffac52469",
+					"kind": "authenticated_donor",
+					"path": "simulation/habitat/gas_physics.gd",
+					"sha256": "c2578e1c5bbc2437e3193c9a903f8a6b03311bf15311d1c46302ebb523d761db",
+					"source_commit": "12ad0396b05654d37366b87aebfe781201632dbc"
+				},
+				{
+					"bytes": 1442.0,
+					"git_blob": "6e727fb904052faa3bd4cf874ae34dfc6d10a79f",
+					"kind": "product",
+					"path": "presentation/fx/shaders/distortion.gdshader",
+					"sha256": "e1c471e3e47ced4117a7eadb4d72f6bb746b7e84f7d943374464c6bedb61b413",
+					"source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94"
+				},
+				{
+					"bytes": 495.0,
+					"git_blob": "ba78bbadd0cfd4b51a7172deaf5fb4aa46cca9d7",
+					"kind": "product",
+					"path": "presentation/fx/shaders/glow_particle.gdshader",
+					"sha256": "2d5e65f4a33c43877e9f6ffe2f0ba46607eb3e214ecc52e0aed0a9d512526e16",
+					"source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94"
+				},
+				{
+					"bytes": 912.0,
+					"git_blob": "952d0d9cb155373edfe55a6f5b2fd19453e5eebc",
+					"kind": "product",
+					"path": "presentation/fx/shaders/hologram.gdshader",
+					"sha256": "b751e7298f2bb028b12a0a6a8f29585662209a523e2fe3257dcca9e1bab05de1",
+					"source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94"
+				},
+				{
+					"bytes": 1205.0,
+					"git_blob": "919caf04334b2aa48935dafe564ef7b501517435",
+					"kind": "product",
+					"path": "presentation/fx/shaders/plume.gdshader",
+					"sha256": "64163b7fda1d3803d7a78a4b020119bb9194db3b48615e8d04953d34cd575e62",
+					"source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94"
+				},
+				{
+					"bytes": 13188.0,
+					"git_blob": "a2db5b99f1caf910d7e017e5ec3ab057f4b58cd3",
+					"kind": "product",
+					"path": "presentation/fx/sibling_event_adapter.gd",
+					"sha256": "7f262f17571e15f506075e83c87f98415789d49cdb71289454c29b4f75dadcbf",
+					"source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94"
+				},
+				{
+					"bytes": 19978.0,
+					"git_blob": "87fd44cdab627ab2fc9b4f93f7e8bdb255e21108",
+					"kind": "product",
+					"path": "presentation/fx/spatial_effect.gd",
+					"sha256": "9086199b39905d0481d4a05ee33a8bf59820e6e53b5bc749d451787f385f2d78",
+					"source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94"
+				},
+				{
+					"bytes": 22430.0,
+					"git_blob": "169e89d02dcc1fac9bb5d772653dfca2e760f382",
+					"kind": "product",
+					"path": "presentation/fx/spatial_fx.gd",
+					"sha256": "eb5ba9ced6f97c91af7a7af14fbea3f77e25f5162e26926ff057d74f307b5ab5",
+					"source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94"
+				},
+				{
+					"bytes": 12964.0,
+					"git_blob": "ac7b2e28ea14c82a3de59bc89958bbe85d20b77e",
+					"kind": "product",
+					"path": "tests/visual/fx_actual_habitat_boundary.gd",
+					"sha256": "59a7cb2525a8f2ef0257a23051781455a26dcfa0917f94da3e799bb94512d429",
+					"source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94"
+				},
+				{
+					"bytes": 204.0,
+					"git_blob": null,
+					"kind": "generated_minimal_project",
+					"path": "project.godot",
+					"sha256": "ba46c6f34410b8cc8a77aadd98a48913b38cf6d71ae65093b693688b2b36de8d",
+					"source_commit": null
+				}
+			],
+			"isolation": "Temporary project outside the product checkout; two donor dependencies only.",
+			"schema_version": 1.0,
+			"source_commit": "d4b2426662f3933f3e967a4d6cc5a6501c5bab94",
+			"source_tree": "739b552c625027cb26eb9074f9a9a40b674c5863"
+		}
+	},
+	"physical_body_integration_qualified": false,
+	"schema_version": 1,
+	"scope": "Authenticated ES-003 simulation emits real runtime data inside isolated temporary staging; presentation consumes it without physical authority.",
+	"status": "PASS"
+}

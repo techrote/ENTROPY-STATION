@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "tests": [
+    {
+      "name": "product-import",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 26.2363,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        ".",
+        "--editor",
+        "--import"
+      ],
+      "log": "product-import.log",
+      "log_sha256": "704b0f27a09b94b3d728b69e5d68e9e5fdfaf93caf0daeffeed56dc5b60f19c9"
+    },
+    {
+      "name": "reviewed-adapter-smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.2484,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        ".",
+        "--script",
+        "res://tests/visual/fx_smoke.gd"
+      ],
+      "log": "reviewed-adapter-smoke.log",
+      "log_sha256": "9ca1335abec70aed80330b792fdde46e36294eea430e82fa716258644c0e6ff8"
+    },
+    {
+      "name": "isolated-actual-donor-boundary",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 3.0211,
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/fx_actual_habitat_stage.py",
+        "--godot",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--output",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/sibling-runtime-evidence/actual-runtime"
+      ],
+      "log": "isolated-actual-donor-boundary.log",
+      "log_sha256": "c62d2c89027a0c6bfcb5cc118b5466880c105f0e3bb708a643dc9a843cf693f2"
+    }
+  ],
+  "evidence_kind": "actual_sibling_runtime_data_boundary_headless",
+  "donor_commit": "12ad0396b05654d37366b87aebfe781201632dbc",
+  "reviewed_adapter_base_commit": "3dfac64255094ea8e5cdcc1237974f82d918414f",
+  "cumulative_gameplay_integration_qualified": false,
+  "physical_body_integration_qualified": false,
+  "hardware_performance_acceptance": "NOT_CLAIMED"
+}
