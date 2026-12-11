@@ -455,6 +455,7 @@ func _run() -> void:
 	await _contact_free_exchange(true)
 	await _free_rotation_controls()
 	await _fixed_duration_sweep()
+	await _mass_publication_controls()
 	_check(get_node_count() == before, "both creation orders retire all bodies")
 	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors_support_exchange_experiment",
 		"checks": checks, "failures": failures, "retained_failures": retained_failures,
@@ -668,4 +669,82 @@ func _fixed_duration_sweep() -> void:
 	Engine.physics_ticks_per_second = saved_rate
 	await _step(2)
 	metrics.equal_duration_contact_sweep = observations
+
+
+func _mass_publication_controls() -> void:
+	var observations: Array[Dictionary] = []
+	var candidates: Array = [
+		{"domain": "2d", "candidate": false, "script": preload("res://gameplay/actors/astronaut_2d.gd")},
+		{"domain": "3d", "candidate": false, "script": preload("res://gameplay/actors/astronaut_3d.gd")},
+		{"domain": "2d", "candidate": true, "script": preload("res://gameplay/actors/experimental/mass_publication_2d.gd")},
+		{"domain": "3d", "candidate": true, "script": preload("res://gameplay/actors/experimental/mass_publication_3d.gd")}]
+	for entry: Dictionary in candidates:
+		var body: Variant = entry.script.new()
+		body.configure("probe:mass-publication:" + entry.domain, Vector3(300.0, 10.0, 0.0), "inertial")
+		body.set_gravity(Vector3.ZERO)
+		world.add_child(body)
+		await _step(3)
+		for changed_mass: float in [200.0, 60.0]:
+			var record: Dictionary = body.snapshot()
+			var planar: bool = entry.domain == "2d"
+			var point := Vector3(305.0, 12.0, 0.0 if planar else -4.0)
+			var q: Quaternion = Quaternion(Vector3.BACK if planar else Vector3(1.0, 2.0, 3.0).normalized(), 0.65)
+			record.mass_kg = changed_mass
+			record.pose_m.position_xyz = Actor3._array(point)
+			record.pose_m.quaternion_xyzw = [q.x, q.y, q.z, q.w]
+			record.linear_velocity_m_s = [2.0, -1.0, 0.0 if planar else 0.5]
+			record.angular_velocity_rad_s = [0.0, 0.0, 0.3] if planar else [0.4, -0.2, 0.3]
+			var label: String = ("candidate" if entry.candidate else "selected_baseline") + "_snapshot_mass_" + entry.domain + "_" + str(changed_mass)
+			var admitted: bool = body.import_snapshot(record)
+			_check(admitted, label + " changed-mass snapshot admitted")
+			var velocity_error: float = INF
+			var angular_error: float = INF
+			var pose_error: float = INF
+			var axes_error: float = INF
+			var native_available: bool = false
+			if planar:
+				var before: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+				if before != null:
+					native_available = true
+					pose_error = Actor2.canonical(before.transform.origin).distance_to(point)
+					axes_error = absf(wrapf(before.transform.get_rotation() + 0.65, -PI, PI))
+					var initial_velocity: Vector3 = Actor2.canonical(before.linear_velocity)
+					var initial_spin: float = -before.angular_velocity
+					body.apply_central_impulse(Actor2.canvas(Vector3(changed_mass, 0.0, 0.0)))
+					body.apply_torque_impulse(-3.0 * 64.0 * 64.0)
+					var after: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+					if after != null:
+						velocity_error = (Actor2.canonical(after.linear_velocity) - initial_velocity).distance_to(Vector3.RIGHT)
+						angular_error = absf((-after.angular_velocity - initial_spin) * body.inertia / (64.0 * 64.0) - 3.0)
+			else:
+				var before: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(body.get_rid())
+				if before != null:
+					native_available = true
+					pose_error = before.transform.origin.distance_to(point)
+					var expected_basis := Basis(q)
+					axes_error = maxf(before.transform.basis.x.distance_to(expected_basis.x), maxf(before.transform.basis.y.distance_to(expected_basis.y), before.transform.basis.z.distance_to(expected_basis.z)))
+					var initial_velocity: Vector3 = before.linear_velocity
+					var initial_spin: Vector3 = before.angular_velocity
+					body.apply_central_impulse(Vector3(changed_mass, 0.0, 0.0))
+					var impulse := Vector3(1.0, 2.0, 3.0)
+					body.apply_torque_impulse(impulse)
+					var after: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(body.get_rid())
+					if after != null:
+						velocity_error = (after.linear_velocity - initial_velocity).distance_to(Vector3.RIGHT)
+						var expected_world_delta: Vector3 = expected_basis * (body.inertia * (expected_basis.transposed() * (after.angular_velocity - initial_spin)))
+						angular_error = expected_world_delta.distance_to(impulse)
+			_check(native_available, label + " native state available without elapsed solve")
+			_check(pose_error < 0.00001 and axes_error < 0.00001, label + " native imported pose published in the same tick")
+			_check(velocity_error < 0.00001, label + " native impulse uses the newly imported mass")
+			_check(angular_error < 0.0002, label + " native angular impulse uses imported inertia and axes")
+			var publication: Dictionary = {}
+			if entry.candidate:
+				publication = body.publication_probe.duplicate(true)
+				_check(bool(publication.get("native_available", false)) and float(publication.get("zero_impulse_velocity_delta", INF)) < 0.000001 and float(publication.get("zero_impulse_spin_delta", INF)) < 0.000001, label + " zero-impulse publication adds no velocity or spin")
+			observations.append({"label": label, "candidate": entry.candidate, "domain": entry.domain, "mass_kg": changed_mass,
+				"native_available": native_available, "pose_error_m": pose_error, "axes_error": axes_error,
+				"unit_velocity_increment_error_m_s": velocity_error, "angular_impulse_error_nms": angular_error, "publication": publication})
+		body.queue_free()
+		await _step(3)
+	metrics.snapshot_mass_publication = observations
 
