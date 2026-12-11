@@ -188,3 +188,42 @@ The `all` experiment changes only the authenticated `update_ccd_active_flags` de
 The workflow now builds these two new modes on Windows and Linux. Earlier stock/original/gap controls and their exact source remain in the preceding immutable run; the fixture and its thresholds are unchanged. The native receipt includes distinct plugin versions, the true-geometry predicate policy, activation policy, all original and modified source hashes, and unified patches. Build success, numerical results, rotational/compound/multi-body suitability and native export suitability must be assessed separately. All modes remain **EXPERIMENTAL / HOLD**.
 
 Independent source review of `24ff4a9` confirmed the true-shape predicate's sign, frame and full horizon, and the placement of both activation edits. The authenticated `substep.rs` has Git blob `913cc7ac7458fb6091d8f3396143ad0746758369` and SHA256 `c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447` (30,677 UTF-8 bytes). Unsupported or failed true-shape casts currently share the conservative skip behavior with no-hit results; no general-shape success claim may be inferred from that branch without separate diagnostics.
+
+## Completed hit-confirmed qualification at 24ff4a9
+
+[Run 48698108549](https://github.com/techrote/ENTROPY-STATION/actions/runs/48698108549) built and imported both new custom backends on Linux and Windows from commit 24ff4a9c5f6c85b8b0e7007b69f96b5c2ddcb43f, tree c1d9812f51af9b89c85c06cad034fc345bd2d83e. Every profile's check/failure count matches across the two operating systems. Each mode evaluates 3,737 assertions across 23 configured processes; many assertions recur at different parameters.
+
+| Mode | Assertions per OS | Failures per OS | Interpretation |
+| --- | ---: | ---: | --- |
+| Stock-source rebuild, earlier matched run | 3,737 | 474 | Opposing-body CCD and nominal contacts remain adverse |
+| Original relative pair | 3,737 | 228 | Crossings addressed; rounded overlap remains |
+| Positive gap without hit confirmation | 3,737 | 98 | Rounded impacts improve but tight near misses regress |
+| True-hit-confirmed positive gap | 3,737 | 28 | Round impacts and tight near misses pass; nominal cases remain adverse |
+| Hit-confirmed gap plus all-enabled activation | 3,737 | 12 | Nominal 2D contacts improve; 3D capsule depth and hull angular momentum still fail |
+
+The true-shape predicate removes the introduced 0.25 mm false-impact regression on both OS without widening a gate. All fourteen round-body processes pass 223/223 in both new modes. Contact frequency 1000 Hz remains an isolated hypothesis test; no global tuning is selected.
+
+With explicit activation below the fast-motion threshold, the 2D capsule and both 2D hulls pass the existing depth and conservation checks. The 3D capsule retains peak overlap 46.505 / 46.505 / 60.910 mm at 60 / 120 / 240 Hz. The utility hull's 3D peak becomes 0.115 / 0.013 / 0.017 mm, and the cutter's 1.134 / 0.178 / 2.035 mm. Those hull depths satisfy the unchanged 5 mm bound, but angular momentum still fails: utility residual norms approximately 25.94 / 9.96 / 9.09 N m s; cutter 141.23 / 60.19 / 23.72 N m s. Linear momentum and no-energy-creation checks pass. Continued rebound/spin censors some one-second settling observations.
+
+The angular-momentum oracle uses synchronized public PhysicsDirectBodyState callbacks. The wrapper caches its public transform. These residuals remain observed boundary discrepancies; they do not yet establish a deep-native solver defect or absence of gyroscopic handling. A separate native-state probe will distinguish observation phase from integration error. Original gates and failures remain unchanged.
+
+| Hit-gated artifact | ID | Uploaded ZIP SHA256 |
+| --- | --- | --- |
+| Linux hit-gap | 16479844061 | 469c90ca68b8bd554478f19f5a30368e9ce24e593da2ff840ce80dd5b3be9aec |
+| Linux hit-gap-all | 16478664908 | 9ee023c6220212b271aa6e8c904664d8b118c43620143af776062946af505f8f |
+| Windows hit-gap | 16480745947 | 941d39920ecb5be72b0a6d4df4efb79396883029e52dda6b29d08ee788d9607e |
+| Windows hit-gap-all | 16480104495 | 01c18ec919a970c7f4e57c8dd1cdfb82f2eeb65719a3a4da0e35101ffb83a067 |
+
+Both Linux ZIPs were independently downloaded and hash-checked by [inspection run 48699511857](https://github.com/techrote/ENTROPY-STATION/actions/runs/48699511857), job 149695250681. [Controls evidence](evidence/native-ccd-controls-9490.json) and [hit-gated evidence](evidence/native-ccd-hit-gate-24ff.json) retain all 230 profile summaries across ten OS/mode lanes, 480 selected scenarios and authenticated first-contact excerpts. Original artifacts retain complete trajectories/build derivations.
+
+## Capsule first-contact mechanism and remaining scope
+
+The all-enabled 3D capsule starts at centres ±0.37 m, speed ±4.5 m/s, identity rotations and zero spin. The next completed sample already has one contact each, impulse 210.33159 N s, rotation about 0.020036 rad, angular speed 4.12694 rad/s and 46.505 mm overlap. An initially translational case therefore acquires material rotation inside its first contact step; the translation-only helper cannot qualify its continuation.
+
+Exact [Parry capsule manifold source](https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs) creates one closest-segment contact in 3D, while 2D can clip parallel segments and add another. The [parallel-segment tie rule](https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/query/closest_points/closest_points_segment_segment.rs) selects the lower endpoint in this aligned case. The 0.58 m lever arm and declared transverse inertia of 29.56 kg m² give a predicted spin of 4.126939 rad/s from the measured impulse, within 0.0000031 rad/s of observation. This supports an underconstrained single-point line-contact mechanism; it does not observe every internal CCD branch or qualify rotational contact.
+
+Manifold source Git blob 90dea435328bd8b88e020064a8ea278e7babdfb5, independently reported SHA256 0b04715a1315ec2b0aeedde5e0a5d5c6447d13f68ad5c50d9dbcf0e837a56915. Closest-segment source Git blob d38234517492dc2b008e337a9ade430e85f8e814. These source witnesses are separate from the authenticated crate archive checksums.
+
+Parameter audit: actual baseline readback is **20 mm prediction distance**, 5 mm allowed linear error, eight CCD substeps, 30 Hz contact frequency, damping ratio 10 and a 400 m/s solver speed cap. The historical helper comment saying “2 mm prediction” was incorrect and did not control a runtime value. The evidence preserves actual readback. The 0.5 mm positive-gap target did not enlarge global prediction.
+
+Current disposition remains **EXPERIMENTAL / HOLD**. No research binary replaces the selected stock backend or qualifies arbitrary rotation, compounds, mixed mass, multi-body contact, native exports or owner hardware.
