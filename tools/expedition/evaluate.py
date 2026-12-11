@@ -28,6 +28,7 @@ from run_lab import run_logged, record_import_metadata
 from stage_integrity import verify_stage
 from source_texture_imports import capture_source_import_originals, record_source_import_metadata
 import audit_licenses
+from delivery_policy import delivery_decision
 
 SCENE = 'res://scenes/expedition/anchorage.tscn'
 MARKER = 'ES_EXPEDITION_SMOKE='
@@ -94,6 +95,7 @@ def stage_project(stage, cache):
 def checked(command, log, timeout=300, cwd=None):
     result = run_logged([str(x) for x in command], log, timeout=timeout, cwd=cwd, abort_on_script_error=True)
     result['pass'] = result['returncode']==0 and not result['script_errors']
+    result['timeout_s'] = timeout
     print(json.dumps({'log':str(log),'pass':result['pass'],'seconds':result['elapsed_s']}), flush=True)
     return result
 
@@ -166,7 +168,7 @@ def verify_archive(archive, output):
             write_json(output/'fresh-extraction.json',receipt)
             return receipt
 
-def package(stage, executable, receipt, cache, output):
+def package(stage, executable, receipt, cache, output, qualification=None):
     notices=audit_licenses.build(stage,cache/'notices')
     receipt['native_notice_audit']=notices
     product=output/'EntropyStation';product.mkdir()
@@ -188,7 +190,34 @@ def package(stage, executable, receipt, cache, output):
                  'LICENSE_STATUS.md','THIRD_PARTY_NOTICES.md','presentation/exhibition/GODOT_LICENSE.txt',
                  'presentation/exhibition/GODOT_COPYRIGHT.txt']:
         source=stage/path
-        if source.exists(): shutil.copy2(source,product/source.name)
+        if source.exists():
+            if source.suffix == '.md' and path.startswith('docs/expedition/'):
+                # Root convenience copies retain working links into the full
+                # source documentation, including ../physics donor references.
+                import posixpath
+                def rebase(match):
+                    target=match.group(2)
+                    if target.startswith(('#','/')) or re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:',target):
+                        return match.group(0)
+                    rooted=posixpath.normpath('project/'+posixpath.dirname(path)+'/'+target)
+                    return match.group(1)+rooted+match.group(3)
+                text=source.read_text(encoding='utf-8')
+                text=re.sub(r'(\]\()([^\s)]+)(\))',rebase,text)
+                (product/source.name).write_text(text,encoding='utf-8')
+            else:
+                shutil.copy2(source,product/source.name)
+    if qualification is not None:
+        write_json(product/'QUALIFICATION.json',qualification)
+        evidence=product/'qualification-evidence'
+        evidence.mkdir()
+        for log in output.glob('*.log'):
+            shutil.copy2(log,evidence/log.name)
+        import_diagnostics=output/'source-import-diagnostics.json'
+        if import_diagnostics.exists(): shutil.copy2(import_diagnostics,evidence/import_diagnostics.name)
+        outcome=qualification['delivery_decision']
+        if outcome['classification']=='EARLY_EVALUATOR_WITH_RETAINED_NATIVE_STALL':
+            start=product/'README.md'
+            start.write_text('> **EARLY EVALUATOR — QUALIFICATION REMAINS FAIL.** The full ordinary expedition passed, but the unchanged five-vessel native process timed out. Intermittent native stalls remain unresolved. See [QUALIFICATION.json](QUALIFICATION.json) and the [physical owner guide](physical-owner-guide.md). No native correction or owner acceptance is claimed.\n\n'+start.read_text(encoding='utf-8'),encoding='utf-8')
     write_json(product/'DELIVERY.json',receipt)
     files={p.relative_to(product).as_posix():sha256(p) for p in sorted(product.rglob('*')) if p.is_file()}
     write_json(product/'MANIFEST.json',{'schema_version':1,'source':receipt['source'],'files':files})
@@ -196,9 +225,20 @@ def package(stage, executable, receipt, cache, output):
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as target:
         for path in sorted(product.rglob('*')):
             if path.is_file(): target.write(path,'EntropyStation/'+path.relative_to(product).as_posix())
-    fresh=verify_archive(archive,output)
+    try:
+        fresh=verify_archive(archive,output)
+    except Exception:
+        # Keep failure evidence and bytes without leaving a normal-named
+        # evaluator that could be mistaken for an admitted portable product.
+        rejected=archive.with_name('REJECTED-'+archive.name)
+        archive.rename(rejected)
+        write_json(output/'rejected-package.json',{'artifact':rejected.name,
+            'sha256':sha256(rejected),'source':receipt['source'],
+            'owner_deliverable':False,'reason':'Fresh extracted shipped-launcher verification failed'})
+        raise
     write_json(output/'delivery-receipt.json',{'source':receipt['source'],'artifact':archive.name,
-        'bytes':archive.stat().st_size,'sha256':sha256(archive),'fresh_extraction':fresh,'disposition':DISPOSITION})
+        'bytes':archive.stat().st_size,'sha256':sha256(archive),'fresh_extraction':fresh,'disposition':DISPOSITION,
+        'delivery_decision':qualification.get('delivery_decision') if qualification is not None else None})
     shutil.rmtree(product)
     return archive
 
@@ -208,6 +248,7 @@ def main():
     parser.add_argument('--cache',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--package',action='store_true')
+    parser.add_argument('--early-evaluator',action='store_true',help='Permit a labelled package only if all complete expedition gates pass and the sole failure is the retained five-vessel native timeout. Qualification still fails.')
     parser.add_argument('--donors',action='store_true')
     parser.add_argument('--suite',action='append',default=[])
     args=parser.parse_args()
@@ -219,6 +260,7 @@ def main():
         report['source']=receipt['source']
         assets=checked([sys.executable,args.stage/'tools/expedition/inventory_assets.py'],args.output/'selected-assets.log',120)
         report['results'].append(assets)
+        report['selected_assets_verified']=assets['pass']
         if not assets['pass']: raise RuntimeError('Selected artwork inventory failed')
         base=[executable,'--headless','--audio-driver','Dummy','--path',str(args.stage)]
         imported=checked(base+['--editor','--import'],args.output/'import.log',600)
@@ -242,10 +284,20 @@ def main():
         result=checked(base+[SCENE,'--','--expedition-smoke'],args.output/'application.log',180)
         report['results'].append(result)
         if result['pass']: report['application_smoke']=inspect_smoke(args.output/'application.log')
-        if any(not x['pass'] for x in report['results']): raise RuntimeError('One or more qualification gates failed')
+        # A test must not mutate source/native/config bytes and then have the
+        # product manifest bless the changed stage as the tested candidate.
+        report['stage_integrity_after_tests']=verify_stage(args.stage)
+        if report['stage_integrity_after_tests'] != report['stage_integrity']:
+            raise RuntimeError('Stage integrity changed while qualifying the application')
+        report['status']='FAIL' if any(not x['pass'] for x in report['results']) else 'PASS'
+        report['delivery_decision']=delivery_decision(report,args.early_evaluator)
         if args.package:
-            report['archive']=str(package(args.stage,executable,receipt,args.cache,args.output))
-        report['status']='PASS'
+            if not report['delivery_decision']['allowed']:
+                raise RuntimeError(report['delivery_decision']['reason'])
+            receipt['delivery_decision']=report['delivery_decision']
+            report['archive']=str(package(args.stage,executable,receipt,args.cache,args.output,report))
+        if report['status']=='FAIL':
+            report['error']='One or more qualification gates failed; any early evaluator preserves that disposition'
     except Exception as error:
         report['status']='FAIL';report['error']=str(error)
         import traceback

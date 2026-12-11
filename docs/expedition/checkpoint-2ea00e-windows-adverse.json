@@ -46,6 +46,40 @@
     "eol_only": 137,
     "canonical_authored_values_and_source_images_unchanged": true
   },
-  "interpretation": "Integrated Windows native expedition passed; its five-vessel population timed out during salvage-tug flight. The unchanged five-vessel population passed in the independent Windows job. Retry is diagnostic/delivery evidence, not proof of a native stall correction. All original deadlines and populations retained.",
-  "hardware_owner_acceptance": false
+  "interpretation": "Both integrated Windows attempts completed the full native expedition and all other cumulative populations, then the unchanged five-vessel population timed out during salvage-tug flight. The first stopped after its 300-tick heartbeat; the second after600. The same population passed in the independent Windows donor job. No native stall correction is established. All original deadlines and populations remain retained.",
+  "hardware_owner_acceptance": false,
+  "windows_retry": {
+    "job": 150084704884,
+    "attempt": 2,
+    "status": "FAIL",
+    "failed_gates": [
+      {
+        "command": [
+          "D:\\a\\_temp\\es-004-cache\\engine-4.7.2-stable-windows\\Godot_v4.7.2-stable_win64_console.exe",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "D:\\a\\_temp\\ES 004 stage",
+          "--script",
+          "res://tests/expedition/physical_vessels_test.gd"
+        ],
+        "working_directory": null,
+        "returncode": 124,
+        "process_returncode": 1,
+        "elapsed_s": 360.1410000000001,
+        "timed_out": true,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "tests_expedition_physical_vessels_test.gd.log",
+        "pass": false,
+        "suite": "tests/expedition/physical_vessels_test.gd"
+      }
+    ],
+    "evidence_artifact": 16538543629,
+    "artifact_sha256": "05312d8133880905d3a7ba530197c923a66d3e8803faf8be22634ab3daa49cfa",
+    "observed_last_progress": "salvage_tug flight 600 ticks",
+    "native_expedition_pass": true,
+    "native_expedition_seconds": 332.67199999999997
+  }
 }

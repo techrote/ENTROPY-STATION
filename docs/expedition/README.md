@@ -9,6 +9,7 @@ This cumulative application composes the selected physical, visual and habitat i
 ## Play
 
 - [Controls and accessible settings](controls.md)
+- [Physical owner guide](physical-owner-guide.md)
 - [Expedition walkthrough](walkthrough.md)
 - [Architecture and exact-source intake](integration.md)
 - [Authenticated donor identities](intake.json)
@@ -35,3 +36,5 @@ NPC decisions and locations remain compartment-level. Visible inhabitant indicat
 `tools/expedition/evaluate.py` checks out canonical committed bytes into a disposable stage, authenticates the pinned dependencies, imports the project, runs cumulative tests and starts the actual application. With `--package` it bundles the official runtime, exact source, art, licences and manifests, extracts the ZIP to a path with spaces, and executes the shipped launcher from an unrelated working directory. `--donors` independently runs the preserved foundation, physics, visual and habitat populations.
 
 The original donor qualification receipts remain historical evidence. New cumulative receipts identify their own commit/tree and never inherit old pass claims. Mainline admission and physical owner acceptance remain withheld.
+
+An explicitly labelled early package may be delivered when the complete expedition passes but the retained five-vessel native process times out. Its qualification and CI still fail, and the shipped report preserves the failed gate. See [the bounded early-delivery policy](early-evaluator-policy.md). Every portable package includes `QUALIFICATION.json` and the raw application/test logs as well as its exact source and dependency manifest.

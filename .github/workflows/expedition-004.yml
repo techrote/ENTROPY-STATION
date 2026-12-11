@@ -42,7 +42,7 @@ jobs:
           path: ${{ runner.temp }}/es-004-cache
           key: es-004-dependencies-${{ runner.os }}-${{ hashFiles('addons/rapier/*.json') }}
       - name: Qualify cumulative route and fresh native portable launcher
-        run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 stage" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/expedition --package
+        run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 stage" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/expedition --package --early-evaluator
       - name: Retain evaluator and all adverse evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
