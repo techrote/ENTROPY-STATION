@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "scope": "Fresh independently hosted Linux matched state-joints-v1/v2; Windows pending",
+  "run_id": 48828782392,
+  "source_commit": "88bfb7eac819643620a35d681a8d1d3a6651200e",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "artifacts": [
+    {
+      "artifact_id": 16546289395,
+      "artifact_sha256": "f8cda16900ca01effb310e339c9db18c7a9a6f8310dbe3060e1d4a7e111c6fea",
+      "candidate": "es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+      "native_manifest_sha256": "c08812607aad3ba0d5d71b4b071ed1777cdf470d2cdb5dd152fc9903bfcaba17",
+      "runtime_status": "RUNTIME_REQUIRED_PASS",
+      "required_failures": [],
+      "core": {
+        "checks": 1633,
+        "status": "CORE_PASS"
+      },
+      "cases": [
+        {
+          "suite": "actors_support_momentum",
+          "reciprocal": false,
+          "checks": 6,
+          "failures": 3,
+          "required": false
+        },
+        {
+          "suite": "actors_support_momentum",
+          "reciprocal": true,
+          "checks": 6,
+          "failures": 0,
+          "required": true
+        },
+        {
+          "suite": "actors_support_exchange_experiment",
+          "reciprocal": false,
+          "checks": 148,
+          "failures": 0,
+          "required": true
+        },
+        {
+          "suite": "support_exchange_005",
+          "reciprocal": true,
+          "checks": 102,
+          "failures": 0,
+          "required": true
+        },
+        {
+          "suite": "actors_soak",
+          "reciprocal": true,
+          "checks": 21,
+          "failures": 0,
+          "required": true
+        }
+      ],
+      "native_original120_historical_priorCCD": {
+        "checks": 120,
+        "failed_checks": 2,
+        "nominal_cases_pass": true,
+        "gyro_enabled_free_control_pass": true,
+        "gyro_disabled_negative_control_retained": true
+      },
+      "full_collision": {
+        "checks": 3737,
+        "failures": 473,
+        "incoming_velocity_failures": 0
+      },
+      "export_status": "PASS",
+      "export_result": {
+        "actor_authorities": 1,
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 7,
+        "engine": "4.7.2-stable (official)",
+        "failures": 0,
+        "is_exported": true,
+        "physical_dock": true,
+        "rapier_version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "rapier_version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "reciprocal_support_active": false,
+        "reciprocal_support_requested": false,
+        "scene_initialized": true,
+        "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+        "suite": "export"
+      },
+      "evidence_files": [
+        {
+          "path": "16546289395/application/momentum-runtime.json",
+          "sha256": "3e3a3881a51d79b499909b928df58645398b99e9abac389c5928410a821d3cf9",
+          "bytes": 183199
+        },
+        {
+          "path": "16546289395/application/core/qualification.json",
+          "sha256": "c283995d3ab0b38b24f7870c45c50302569dc25c4c366ebfb305755a397916f9",
+          "bytes": 307453
+        },
+        {
+          "path": "16546289395/native/native-candidate.json",
+          "sha256": "c08812607aad3ba0d5d71b4b071ed1777cdf470d2cdb5dd152fc9903bfcaba17",
+          "bytes": 14647
+        },
+        {
+          "path": "16546289395/native/native-build.json",
+          "sha256": "76459476661fa7684cb15fce06c94a53e2fe781c15288b6a2728dfe81fc2c90e",
+          "bytes": 63190
+        },
+        {
+          "path": "16546289395/native-oracle/momentum-qualification.json",
+          "sha256": "7cea7009253f76c8f8504ed0c1d9cfb61e6f3588e4bd97aeb604cca4f65fb98b",
+          "bytes": 93482
+        },
+        {
+          "path": "16546289395/portable/export-qualification.json",
+          "sha256": "89b5004fd33beb96b062d77ed82eca2d8d83698039a25a486432b9f20e3fc489",
+          "bytes": 56245
+        }
+      ]
+    },
+    {
+      "artifact_id": 16545949436,
+      "artifact_sha256": "c55aec8b6240a0587d6d96e43a4fdc6e4482226a463ea7d5f8cec9d2ac2cc159",
+      "candidate": "es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v1-cooperative-join",
+      "native_manifest_sha256": "89d614e01022e2ee70f5832fd987c6058e8b70d9438eadb4a20ed7b609c0ae46",
+      "runtime_status": "RUNTIME_REQUIRED_FAIL",
+      "required_failures": [
+        "actors_support_exchange_experiment-original"
+      ],
+      "core": {
+        "checks": 1633,
+        "status": "CORE_PASS"
+      },
+      "cases": [
+        {
+          "suite": "actors_support_momentum",
+          "reciprocal": false,
+          "checks": 6,
+          "failures": 3,
+          "required": false
+        },
+        {
+          "suite": "actors_support_momentum",
+          "reciprocal": true,
+          "checks": 6,
+          "failures": 0,
+          "required": true
+        },
+        {
+          "suite": "actors_support_exchange_experiment",
+          "reciprocal": false,
+          "checks": 148,
+          "failures": 2,
+          "required": true
+        },
+        {
+          "suite": "support_exchange_005",
+          "reciprocal": true,
+          "checks": 102,
+          "failures": 0,
+          "required": true
+        },
+        {
+          "suite": "actors_soak",
+          "reciprocal": true,
+          "checks": 21,
+          "failures": 0,
+          "required": true
+        }
+      ],
+      "native_original120_historical_priorCCD": {
+        "checks": 120,
+        "failed_checks": 2,
+        "nominal_cases_pass": true,
+        "gyro_enabled_free_control_pass": true,
+        "gyro_disabled_negative_control_retained": true
+      },
+      "full_collision": {
+        "checks": 3737,
+        "failures": 471,
+        "incoming_velocity_failures": 0
+      },
+      "export_status": "PASS",
+      "export_result": {
+        "actor_authorities": 1,
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 7,
+        "engine": "4.7.2-stable (official)",
+        "failures": 0,
+        "is_exported": true,
+        "physical_dock": true,
+        "rapier_version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v1-cooperative-join",
+        "rapier_version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v1-cooperative-join",
+        "reciprocal_support_active": false,
+        "reciprocal_support_requested": false,
+        "scene_initialized": true,
+        "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+        "suite": "export"
+      },
+      "evidence_files": [
+        {
+          "path": "16545949436/application/momentum-runtime.json",
+          "sha256": "cd95ee304499a01fafe72403563228431ef88822f740dfed5254644cdc956096",
+          "bytes": 182392
+        },
+        {
+          "path": "16545949436/application/core/qualification.json",
+          "sha256": "e23a5dd580f44a652006b6cc340b1306c047049ed4c4df670692a412322aa877",
+          "bytes": 306228
+        },
+        {
+          "path": "16545949436/native/native-candidate.json",
+          "sha256": "89d614e01022e2ee70f5832fd987c6058e8b70d9438eadb4a20ed7b609c0ae46",
+          "bytes": 14287
+        },
+        {
+          "path": "16545949436/native/native-build.json",
+          "sha256": "e39599c270c5db75df9f20ca0e5d2dc62d292b142051ac8ae844d228e0d2b958",
+          "bytes": 62294
+        },
+        {
+          "path": "16545949436/native-oracle/momentum-qualification.json",
+          "sha256": "dcefca39665d08975e60a744cf4b44297b2ce8b07c4b73626b34ac0047bead6f",
+          "bytes": 93496
+        },
+        {
+          "path": "16545949436/portable/export-qualification.json",
+          "sha256": "f294004c272879cb7326d24936b3056c909a78ac813ca8672951e7011d9c0c21",
+          "bytes": 55343
+        }
+      ]
+    }
+  ]
+}

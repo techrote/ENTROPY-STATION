@@ -17,7 +17,7 @@ This compact ledger records director decisions; workstream details remain in the
 | D011 | Preserve separate momentum/collision branches. Review shared files against recovered baseline before integration; defaults and scheduling selectors must survive. |
 | D012 | Authorize independent experimental native/application CI, with exact source/mode provenance. Do not select that staging branch into PR4 without director approval. |
 | D013 | Accept full recovered publication `96976a5798c1ade2e59720a8780e61edd1bf3663`, tree `5f82b59d72c75c48962606d8d4bdc60314a8f576`, exactly equal to local `acf0c0c78b29c0aa3888760d9a7e2785fba16c7f`. No new qualification is implied. |
-| D014 | Momentum `78ac3091d62e5d07deb665e56d330fdb6a589f30` remains unselected: original native120 has118 positive passes and2 intentional negatives; supplementary150 adversity requires matched comparison; actual148 is decisive. |
+| D014 | Momentum `78ac3091d62e5d07deb665e56d330fdb6a589f30` remains unselected: original native120 has114 positive checks passing,4 negative-control checks passing and2 intentional negative-control failures; supplementary150 adversity requires matched comparison; actual148 is decisive. |
 | D015 | Explicitly reject first adaptive-gap collision candidate for cumulative selection: original198/990 improves37to32 failures but introduces an opposed-tumble penetration regression. Preserve it and continue independent safe corrections. |
 | D017 | Capsule prototype remains unselected after reversed-order asymmetry; require no-regression and unordered world-contact/normal equivalence. This does not block early scheduling/compatibility delivery. |
 | D016 | Add separate stockCCD native120 matching wrapper source/features; retain historical priorCCD120 unchanged and labelled. Avoid repeating full cold builds merely for labelling. |
@@ -42,3 +42,21 @@ The experimental comparison at `88bfb7eac819643620a35d681a8d1d3a6651200e` holds 
 | Collision first-gap source and adverse raw evidence | `8c70eb8d3c9b3d7b9660c35102828b8326065b33` | `5baefec` after `27c856fd` / `bed85c4` |
 
 No publication identity in this table is represented as the original local commit hash.
+
+## Cumulative composition and fresh qualification
+
+| Decision | Direction and acceptance boundary |
+|---|---|
+| D019 | Accept v1 actual application positives1633/6/102/21 as scoped baseline, retaining original148 two failures. v2 stock-native120 and supplementary150 remain adverse. A mode change must pass relevant cross-populations before selection. |
+| D020 | Accept published `01431b575513b50bbbf3c113a895baabe5d65c6d` v2 actual support closure: all1910 required checks pass, original148 unchanged bounds, unpaired6 retains3 negative failures. Authorize cumulative experimental composition only. Final exact native/application identities must be newly bound. |
+| D021 | Freeze historical capsule-BVH + state-joints-v2 + cooperative join on Godot4.7.2. Empty-recycle, relative-rotation, adaptive-gap and new capsule-support flags are all disabled. Qualify exact original native120, actual1910, full collision3737 and distinct advanced198/990. |
+| D022 | Continue through GitHub Actions after local host loss; preserve local SIGKILL as infrastructure evidence. Do not repeat memory-failing local builds. Workflow-only successors must prove physical source equivalence. |
+| D023 | Collision /tmp reset lost raw720/990 receipts before publication. Preserve exact recovered source, label observed counts RAW_EVIDENCE_LOST and NOT_QUALIFIED, and requalify with retained Actions artifacts. Prior remotely preserved evidence remains valid. |
+| D024 | Accept metadata-only wrapper feature audit `e983cd6447aa5b476af8764d2199797eb7f0b10e`. Apply it to archived exact built sources afterward; do not restart native compilation solely for this proof. Audit-only path relocation must retain authenticated originals. |
+| D025 | Approve workflow-only `783194e1d51a4d90044822ea941452f90aaadaa8`, enforcing physical equivalence to `bf0f6e15d832aac19f76c39a9f5760a8ac40b807`. Strict physical gate failures stay failures; downstream diagnostics and export continue only with a complete native manifest. |
+| D026 | Accept strict native120 classification and valid-manifest downstream continuation. Fix missing-result build-error copy ordering on the next necessary workflow change; do not interrupt the current run solely for that hypothetical path. Preserve Actions raw logs if it occurs. |
+| D027 | Independently freeze collision control/empty/exact-c3/narrowed requalification at `af84b4c1ca060082642d767c7b632ebad33e8202`; distinguish original and added populations. No prototype selection yet; leave D021 unchanged. |
+
+The D021 physical tree is `269b06bde8b623a9848f52c66d568b9f3d973a42`, equal to local `86a17ede0190b64aea84bf27a0b640d068e5ca79`. Only workflow/trigger files differ in its Actions successor. Run48835327565 uses SHA-scoped concurrency with cancellation disabled; PR4 documentation publication cannot cancel qualification.
+
+Fresh matched Linux run48828782392 independently reproduces support148 closure, but stock collision failures increase471→473/3737: two additional utility-broadside angular-momentum failures. This is adverse scope, not global acceptance. Full quantities and authenticated raw reports are in [CI evidence](evidence/delegated-completion-002-ci/matched-linux-qualification.json) and [stock comparison](evidence/delegated-completion-002-ci/stock-collision-comparison.json). Windows quantities are not inferred from job conclusion.
