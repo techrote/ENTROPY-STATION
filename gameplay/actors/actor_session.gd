@@ -20,6 +20,49 @@ var rejected_commands: int = 0
 var command: Dictionary = {"move": Vector3.ZERO, "rotate": Vector3.ZERO}
 var mode: String = "drift"
 
+static func read_vector(value: Variant) -> Variant:
+	if value is Vector3:
+		return value if value.is_finite() else null
+	if value is Array and value.size() == 3:
+		for part: Variant in value:
+			if not (part is float or part is int) or not is_finite(float(part)):
+				return null
+		return Vector3(float(value[0]), float(value[1]), float(value[2]))
+	return null
+
+static func read_orientation(value: Variant) -> Variant:
+	var q: Quaternion
+	if value is Quaternion:
+		q = value
+	elif value is Array and value.size() == 4:
+		for part: Variant in value:
+			if not (part is float or part is int) or not is_finite(float(part)):
+				return null
+		q = Quaternion(float(value[0]), float(value[1]), float(value[2]), float(value[3]))
+	else:
+		return null
+	if not q.is_finite() or absf(q.length_squared() - 1.0) > 0.001:
+		return null
+	return q.normalized()
+
+static func read_record(record: Dictionary, domain: String) -> Dictionary:
+	if str(record.get("physics_domain", "")) != domain or not record.get("pose_m") is Dictionary:
+		return {}
+	var pose: Dictionary = record.pose_m
+	var p: Variant = read_vector(pose.get("position_xyz"))
+	var q: Variant = read_orientation(pose.get("quaternion_xyzw"))
+	var v: Variant = read_vector(record.get("linear_velocity_m_s"))
+	var w: Variant = read_vector(record.get("angular_velocity_rad_s"))
+	var mass_value: Variant = record.get("mass_kg", -1.0)
+	var generation_value: Variant = record.get("generation", -1)
+	if p == null or q == null or v == null or w == null or not (mass_value is int or mass_value is float) or not is_finite(float(mass_value)) or float(mass_value) <= 0.0 or not generation_value is int or generation_value < 0:
+		return {}
+	if str(record.get("entity_id", "")).is_empty() or str(record.get("sector_id", "")).is_empty() or not record.get("state", {}) is Dictionary:
+		return {}
+	if domain == "2d" and (absf(p.z) + absf(v.z) + absf(w.x) + absf(w.y) + absf(q.x) + absf(q.y) > 0.00001):
+		return {}
+	return {"position": p, "orientation": q, "velocity": v, "spin": w, "mass": float(mass_value)}
+
 func configure(profile_id: String) -> void:
 	profile = Profiles.make(profile_id)
 	propellant_ns = float(profile.propellant_ns)
@@ -73,14 +116,18 @@ func export_state() -> Dictionary:
 		"boots_armed": boots_armed, "vehicle_id": vehicle_id}
 
 func import_state(value: Dictionary) -> bool:
-	if int(value.get("schema_version", 1)) != 1:
+	var version: Variant = value.get("schema_version", 1)
+	var fuel_value: Variant = value.get("propellant_ns", propellant_ns)
+	var injury_value: Variant = value.get("damage", damage)
+	var restored_vehicle: Variant = value.get("vehicle_id", "")
+	if not version is int or version != 1 or not (fuel_value is int or fuel_value is float) or not (injury_value is int or injury_value is float) or not restored_vehicle is String:
 		return false
-	var fuel: float = float(value.get("propellant_ns", propellant_ns))
-	var injury: float = float(value.get("damage", damage))
+	var fuel: float = float(fuel_value)
+	var injury: float = float(injury_value)
 	if not is_finite(fuel) or fuel < 0.0 or not is_finite(injury) or injury < 0.0:
 		return false
 	var profile_id: String = str(value.get("profile_id", "salvager"))
-	if not profile_id in Profiles.available():
+	if not Profiles.available().has(profile_id):
 		return false
 	var equipment: Variant = value.get("equipment_ids", equipment_ids)
 	var inventory: Variant = value.get("inventory_ids", inventory_ids)
@@ -97,7 +144,7 @@ func import_state(value: Dictionary) -> bool:
 	translation_assist = bool(value.get("translation_assist", true))
 	rotation_assist = bool(value.get("rotation_assist", true))
 	boots_armed = bool(value.get("boots_armed", false))
-	vehicle_id = str(value.get("vehicle_id", ""))
+	vehicle_id = restored_vehicle
 	last_sequence = -1
 	last_tick = -1
 	command = {"move": Vector3.ZERO, "rotate": Vector3.ZERO}

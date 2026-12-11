@@ -1,0 +1,46 @@
+{
+  "status": "IN_PROGRESS_RECONSTRUCTION_NOT_EXACT_SOURCE_OR_RUNTIME_QUALIFICATION",
+  "baseline": "b1951f327371a6cc13aec510264f168b1ff89a07",
+  "intended_local_revision": "3fdd566",
+  "reason": "Executor became offline while source checkouts relocated to RAM after shared disk exhaustion; recovering preserved changes against exact GitHub checkpoint. Selected runtime needs requalification.",
+  "observed_prior_receipts": {
+    "actors": {
+      "checks": 157,
+      "failures": 0,
+      "implementation_commit": "dc745edd91b6256a6c5581d8b85958c9dc006a5a",
+      "backend_2d": "RapierPhysicsServer2D",
+      "backend_3d": "RapierPhysicsServer3D"
+    },
+    "actors_soak": {
+      "checks": 21,
+      "failures": 0,
+      "actual_ticks": 43430,
+      "simulated_seconds": 723.833333333333,
+      "support_ticks": 36000,
+      "support_seconds": 600,
+      "maximum_relative_offset_m": [
+        0.0305775068700314,
+        0.0110779516398907
+      ],
+      "tether_cycles_per_domain": 120,
+      "maximum_pair_momentum_kg_m_s": [
+        0.00000274181365966797,
+        0.00000274181365966797
+      ]
+    },
+    "retained_dynamic_support_failure": {
+      "checks": 162,
+      "failures": 3,
+      "pair_linear_momentum_kg_m_s": [
+        23.3164329528809,
+        23.3280849456787
+      ],
+      "pair_angular_momentum_kg_m2_s": [
+        384.103486185035,
+        374.838928222656
+      ],
+      "status": "OPEN_NOT_FIXED; callback-order force timing and missing support force torque couple require isolation and tests in both creation orders"
+    }
+  },
+  "raw_receipt_recovery": "Values transcribed from prior tool outputs. They are not substituted for original raw log bytes or claimed as passes for reconstructed source."
+}
