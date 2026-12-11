@@ -1,0 +1,54 @@
+name: ES-VISUAL-002 exhibition tug integration
+on:
+  push:
+    branches: [work/visual-tug-integration-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-tug-integration-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install software Vulkan display
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xauth mesa-vulkan-drivers
+      - name: Acquire pinned shared-baseline engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Select software Vulkan explicitly
+        run: |
+          python - <<'PY'
+          import glob,os
+          drivers=glob.glob("/usr/share/vulkan/icd.d/*lvp*.json")
+          if len(drivers)!=1: raise RuntimeError("Expected one lavapipe driver")
+          with open(os.environ["GITHUB_ENV"],"a") as out:
+              out.write("VK_ICD_FILENAMES="+drivers[0]+"\nLIBGL_ALWAYS_SOFTWARE=1\nLP_NUM_THREADS=4\n")
+          PY
+      - name: Actual exhibition integration
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" python tests/visual/exhibition_tug_run.py --godot "$ES_GODOT" --output out/tug-integration-evidence
+      - name: Preserve exact-source evidence including adverse captures
+        if: always()
+        run: |
+          if [ -d out/tug-integration-evidence ]; then
+            mkdir -p presentation/exhibition/evidence/tug-integration-${{ github.run_id }}
+            cp -a out/tug-integration-evidence/. presentation/exhibition/evidence/tug-integration-${{ github.run_id }}/
+            git config user.name "Entropy Visual Qualification"
+            git config user.email "261801702+techrote@users.noreply.github.com"
+            git add -f presentation/exhibition/evidence/tug-integration-${{ github.run_id }}
+            git commit -m "Actual survey tug exhibition integration for ${{ github.sha }}"
+            git push origin HEAD:work/visual-tug-integration-evidence-${{ github.run_id }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-tug-integration-${{ github.sha }}
+          path: |
+            out/tug-integration-evidence/
+            out/visual-toolchain/godot-receipt.json
+          retention-days: 30
+          if-no-files-found: error
