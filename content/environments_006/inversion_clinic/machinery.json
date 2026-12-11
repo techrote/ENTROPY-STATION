@@ -35,6 +35,105 @@
         ],
         "initial_state": {
           "insert_state": "smoked"
+        },
+        "passage_clearance": {
+          "schema_version": 1,
+          "model": "horizontal_boundary",
+          "component_id": "divider_frame",
+          "rest_boundary_px": 1373.5,
+          "open_boundary_px": 1205.5,
+          "capsule_limit_px": 1276.2,
+          "margin_px": 1,
+          "source_witness_px": [
+            1373.5,
+            402.5
+          ],
+          "source_alpha_threshold": 16,
+          "source_albedo_sha256": "07c49534df53fe43a739f3e31a9cb474bb52834934466f5eca64edc2a91340b3",
+          "binding": {
+            "albedo": "res://content/environments_006/inversion_clinic/divider_frame.png",
+            "translation_m": [
+              -1.4,
+              -0.52,
+              0
+            ],
+            "offset_m": [
+              0,
+              0
+            ],
+            "dimensions_px": [
+              1536,
+              1024
+            ],
+            "extent_m": [
+              12.8,
+              8.5333333333
+            ],
+            "depth_m": 0,
+            "parallax": 1,
+            "spatial_sidecar": "res://content/spatial_006/inversion_clinic.json",
+            "gate_id": "clinic_divider_passage",
+            "gate_points_px": [
+              [
+                1300,
+                490
+              ],
+              [
+                1300,
+                280
+              ]
+            ],
+            "standing_capsule": {
+              "height_m": 1.65,
+              "crouch_height_m": 1,
+              "radius_m": 0.19,
+              "z_m": -0.45,
+              "native_safe_margin_m": 0.005,
+              "reference_foot_px": [
+                1272.851875305175,
+                479.83735990511735
+              ]
+            },
+            "support_surface": {
+              "id": "main_route",
+              "points_px": [
+                [
+                  130,
+                  930
+                ],
+                [
+                  360,
+                  790
+                ],
+                [
+                  650,
+                  692
+                ],
+                [
+                  900,
+                  585
+                ],
+                [
+                  1080,
+                  520
+                ],
+                [
+                  1425,
+                  450
+                ],
+                [
+                  1480,
+                  425
+                ]
+              ],
+              "thickness_m": 0.08,
+              "z_m": -0.45,
+              "truth": "manually_authored_proxy",
+              "fixture_collision": true,
+              "walkable": true
+            }
+          },
+          "measurement": "Independently measured offline native source silhouette at the declared alpha-support threshold, with a one-source-pixel clearance margin. Native settled capsule foot comes from docs/evidence/es006-machinery-delegated-002/final-gates/read.json (Godot4.7.2 standalone collision fixture). Governing horizontal witnesses remain within both standing and crouched height bands. Overhead headroom is adjusted for active/saved stance. This is an authored route cross-section proxy; it is not pixel collision generation or recovered physical geometry. Recompute after changing any bound artwork, transform, floor or capsule input."
         }
       },
       "components": [
@@ -49,8 +148,8 @@
             12.8,
             8.5333333333
           ],
-          "depth_m": 0.0,
-          "parallax": 1.0,
+          "depth_m": 0,
+          "parallax": 1,
           "motion": "translation",
           "alpha_mode": "blend",
           "surface_kind": "baked_lit_color",
@@ -115,8 +214,8 @@
             12.8,
             8.5333333333
           ],
-          "depth_m": 0.0,
-          "parallax": 1.0,
+          "depth_m": 0,
+          "parallax": 1,
           "motion": "pose",
           "alpha_mode": "blend",
           "surface_kind": "baked_lit_color",
@@ -181,7 +280,7 @@
             8.5333333333
           ],
           "depth_m": 1.97,
-          "parallax": 1.0,
+          "parallax": 1,
           "motion": "translation",
           "alpha_mode": "blend",
           "surface_kind": "baked_lit_color",

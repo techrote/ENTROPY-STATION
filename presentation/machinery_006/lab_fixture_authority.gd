@@ -5,6 +5,7 @@ extends RefCounted
 signal snapshot_ready(machine_id: String, envelope: Dictionary)
 
 const Gate = preload("res://presentation/machinery_006/machinery_state_gate.gd")
+const Clearance = preload("res://presentation/machinery_006/passage_clearance.gd")
 const STEP_S: float = 1.0 / 60.0
 const FIXTURE_KINDS := ["generic", "curtain", "divider", "crane", "mirror", "membrane", "frost", "insert", "glass"]
 const COMMANDS := ["toggle", "activate", "set_position", "set_angle", "toggle_power", "set_power", "repair", "damage", "remove", "install", "cycle_insert", "set_frost", "set_pressure_boundary", "equalize"]
@@ -40,6 +41,9 @@ func configure(package: Dictionary) -> Dictionary:
 		var configuration: Variant = definition.get("fixture", {})
 		if not configuration is Dictionary or configuration.get("kind", "generic") not in FIXTURE_KINDS:
 			return _reject("Unsupported explicit fixture kind.")
+		var clearance: Dictionary = Clearance.validate_definition(definition)
+		if not clearance.ok:
+			return _reject(str(clearance.reason))
 		if configuration.has("powered") and not configuration.powered is bool:
 			return _reject("Fixture powered policy must be an explicit boolean.")
 		if configuration.has("aligned_angle_rad") and (not Gate.number(configuration.aligned_angle_rad) or absf(float(configuration.aligned_angle_rad)) > TAU * 16.0):
@@ -88,7 +92,7 @@ func configure(package: Dictionary) -> Dictionary:
 		staged[definition.id] = {"definition": definition.duplicate(true), "state": initial,
 			"generation": int(minimum_generation), "sequence": 0,
 			"targets": {"position_fraction": initial.position_fraction, "angle_rad": initial.angle_rad, "frost_fraction": initial.frost_fraction},
-			"seconds": float(seconds)}
+			"seconds": float(seconds), "clearance_fraction": float(clearance.fraction)}
 	var generation: int = _lifetime_generation
 	for machine_id: String in staged:
 		generation = maxi(generation, int(staged[machine_id].generation))
@@ -287,7 +291,7 @@ func _derive(machine_id: String) -> void:
 	state.condition = "removed" if not state.installed else ("damaged" if float(state.damage_fraction) >= 0.75 else ("operating" if state.operating else "idle"))
 	state.passable = not state.installed
 	match configuration.get("kind", "generic"):
-		"curtain", "divider": state.passable = not state.installed or float(state.position_fraction) >= 0.85
+		"curtain", "divider": state.passable = not state.installed or float(state.position_fraction) >= float(machine.clearance_fraction)
 		"mirror":
 			var target: float = float(configuration.get("aligned_angle_rad", 0.28))
 			state.sensor_accessible = working and absf(float(state.angle_rad) - target) < 0.035
@@ -305,7 +309,7 @@ func _derive(machine_id: String) -> void:
 			# Physical clearance follows the actual completed opening. Pressure
 			# interlocks actuation, but cannot create collision in an empty aperture.
 			# The habitat producer owns consequences of an open unsafe boundary.
-			state.passable = not state.installed or float(state.position_fraction) >= 0.999
+			state.passable = not state.installed or float(state.position_fraction) >= float(machine.clearance_fraction)
 		"crane": state.pose = "folded" if float(state.position_fraction) >= 0.999 else "deployed"
 		"insert", "glass": state.sensor_accessible = state.installed and state.insert_state == "clear"
 
