@@ -8,10 +8,12 @@ These are newly completed hosted CI runs. Artifact bytes and embedded native/por
 
 | Source / mode | Platforms | Actual core | Original support148 | Full application collision3737 | Historical priorCCD original native momentum120 |
 |---|---|---:|---:|---:|---|
-| d2fa5265, stock + state-v1 + cooperative | Windows/Linux | 1633/1633 | Separate support matrix remains adverse | 471 failures | 114 positive pass;4 negative-control checks pass;2 deliberate failures |
-| d2fa5265, capsule-BVH + state-joints-v1 + cooperative | Windows/Linux | 1633/1633 | Separate support matrix remains adverse | 1 failure | Same expected native120 classification |
+| d2fa5265, stock + state-v1 + cooperative | Windows/Linux | 1633/1633 | 146/148 with candidate native; production native control130/148 | 471 failures | 114 positive pass;4 negative-control checks pass;2 deliberate failures |
+| d2fa5265, capsule-BVH + state-joints-v1 + cooperative | Windows/Linux | 1633/1633 | 146/148 with candidate native; production native control130/148 | 1 failure | Same expected native120 classification |
 | 88bfb7ea, stock + state-joints-v1 + cooperative | Windows/Linux | 1633/1633 | 146/148 | 471 failures | Same expected native120 classification |
 | 88bfb7ea, stock + state-joints-v2 + cooperative | Windows/Linux | 1633/1633 | 148/148 | 473 failures | Same expected native120 classification |
+
+Here “stock” in the mode column means the stock **collision algorithm** rebuilt with the named momentum correction and cooperative scheduling. The separate production-native control uses the original installed backend, without that candidate momentum correction; it has18 failures in the148 population. The first two rows each install the named candidate and reduce that population to2 failures. The608-check diagnostic support matrix includes both production and candidate native stages plus original and reciprocal application controls; its aggregate28 failures must not be read as28 candidate support failures.
 
 All four modes retain zero incoming-velocity control failures. The capsule-v1 failure is cutter-broadside60 head-on28 angular momentum, measured0.00104397325777 against unchanged0.001. Stock-v2 introduces utility-broadside120/60 head-on12 angular failures, measured0.00170941010583 and0.00183207169175 on Linux. Director D028 rejects global stock-v2 selection.
 
