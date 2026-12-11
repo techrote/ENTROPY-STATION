@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from passage006_authoring import clearance_for
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content/environments_006"
@@ -53,6 +54,9 @@ def machine(location: str, name: str, label: str, kind: str, components: list, *
         "state_owner": "explicit ES-006 laboratory fixture; replace with the mission 004 authority binding",
     }
     value.update(extra)
+    calibration = clearance_for(name)
+    if calibration is not None:
+        value["fixture"]["passage_clearance"] = calibration
     return value
 
 

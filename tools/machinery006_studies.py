@@ -12,6 +12,7 @@ from pathlib import Path
 import shutil
 import subprocess
 from PIL import Image
+from passage006_authoring import clearance_for
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "content/environments_006/studies"
@@ -96,6 +97,7 @@ def main() -> None:
         else:
             mechanism["commands"].insert(1, "equalize")
             mechanism["fixture"]["initial_state"] = {"pressure_delta_pa": 20000.0, "pressure_boundary": "sealed"}
+            mechanism["fixture"]["passage_clearance"] = clearance_for(machine_id)
             mechanism["lights"] = [{"position_m": [3.0, 0.1, 0.3], "color_rgb": [0.45, 0.9, 0.55],
                                     "energy": 1.0, "range_m": 2.0, "field": "illumination_fraction", "show_marker": True}]
         write(folder / "machinery.json", {"schema_version": 1, "environment_id": env_id,

@@ -172,3 +172,49 @@ actual spatial floor lines. The authored SVG and generator now use height−175,
 aligning the membrane floor at y=849 and mirror floor at y=766. Their asset
 inventories carry the corrected SVG hashes. Raw donor PNGs and actor routes were
 not changed.
+
+## Retained passage authoring and stale-source rejection
+
+`art_source/006_passage_clearance.json` retains the complete three-machine records
+published by the machinery specialist at
+`b1b2508e3ea8d4609a09b4847b00ed4f3f5ff5c2`. The production and study metadata
+generators both read this file through `tools/passage006_authoring.py`; rebuilding
+a package therefore preserves its authored clearance instead of silently
+discarding it. This is authoring input, not a runtime image-processing system.
+The original PNG bytes and native frame registration remain unchanged.
+
+The exact native membrane standing capsule limit is **682.585640907288 px** and
+its resulting standing fraction is **0.7950652686032361**. The corresponding
+crouched fraction is **0.49961072314869065**. These exact retained values supersede
+the rounded proposal table; native movement and the capsule's safety margin still
+require the machinery/integration crossover qualification.
+
+The independent offline validator passed **71 / 71** checks against the actual
+three bound descriptors, spatial inputs and PNGs. It checks the native image
+SHA-256, independent alpha-support witness, registered rest/open boundary,
+component transform, source frame, actor dimensions, gate and support surface.
+The native runtime contract separately validates descriptor consistency; it does
+not need access to original PNG bytes inside an exported package.
+
+A disposable copied-source adverse control altered the membrane PNG bytes while
+keeping its decoded image and metadata unchanged. The validator rejected exactly
+the stale source hash. The shipped source file was untouched. Rebuilding all
+seven metadata packages in a temporary output tree passed **7 / 7** focused
+checks: all three retained passage records reproduced exactly, both original
+study donor PNGs remained byte-identical, and both lab floor lines retained their
+corrected registration. The receipts are
+`art_source/006_qa/passage-clearance-{source,negative-control,regeneration}.json`.
+
+Reproduce after integrating the machinery definitions:
+
+```sh
+python tools/art006_clearance_validate.py
+python tools/machinery006_packages.py
+python tools/machinery006_studies.py --atlas /path/to/pinned/entsta-maps
+```
+
+The atlas checkout must remain at the pinned original revision documented in
+`RECOVERY.md`. Do not update retained hashes or geometry merely to make a check
+pass: changed art, transforms, capsule dimensions or route inputs require fresh
+source inspection and native passage qualification. Final rendered crossover
+acceptance is recorded separately when those native probes complete.
