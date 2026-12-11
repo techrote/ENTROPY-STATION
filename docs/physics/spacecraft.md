@@ -317,3 +317,9 @@ Hosted callback timings and software-rendered images establish functional
 evidence, not owner-hardware frame pacing or subjective control acceptance.
 General opposing-body collision suitability, engine migration and physical owner
 acceptance remain explicit HOLD gates.
+
+## Native mass publication
+
+Pinned Godot Rapier v0.36.1 has an observed custom-property publication defect: assigning mass, explicit COM and inertia updates its public cache but leaves native Rapier mass stale until a later recomputation. Both Windows and Linux crew tests observed 2500 N·s producing 1.041666746 m/s after boarding, exactly the previous 2400 kg response rather than the occupied 2500 kg response. The retained receipt is `docs/physics/recovery/native-mass-publication-failure.json`.
+
+The vessel adapters publish through one synchronous PhysicsServer transaction after final shape construction: reset mass properties to mark the pending update, immediately restore the authoritative explicit mass/COM/inertia via server setters, then submit a zero central impulse to run the backend's existing forced recomputation. No simulation step occurs between these operations and the zero impulse supplies no momentum. Initial tree entry also executes this transaction. Direct-state inverse-mass getters are insufficient as a verification oracle because this backend reads an already-updated wrapper cache. The crew suite instead reads the native linear and angular velocity response to immediate same-tick impulses after boarding/rollback and departure. This correction requires fresh hosted qualification; it does not claim the stock backend is generally repaired.

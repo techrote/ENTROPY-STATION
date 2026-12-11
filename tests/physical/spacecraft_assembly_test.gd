@@ -7,6 +7,34 @@ var failures: int = 0
 var retained_failures: Array[String] = []
 var metrics: Dictionary = {}
 
+class NativePublicationProbe extends Node:
+    var ship: Variant
+    var observed: bool = false
+    var linear_error: float = INF
+    var angular_error: float = INF
+    var physics_frame: int = -1
+
+    func _physics_process(_delta: float) -> void:
+        if observed or not is_instance_valid(ship) or ship.construction_receipts.is_empty():
+            return
+        observed = true
+        physics_frame = Engine.get_physics_frames()
+        # This callback follows the vessel's commit callback in the same tick,
+        # before the next native solve. Read actual native velocities, not cache.
+        var rid: RID = ship.get_rid()
+        var before_v: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
+        var before_w: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+        var axis: Vector3 = ship.global_basis.x
+        ship.apply_central_impulse(Vector3(float(ship.mass), 0, 0))
+        ship.apply_torque_impulse(axis * float(ship.inertia.x) * 0.01)
+        var after_v: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
+        var after_w: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+        linear_error = (after_v - before_v).distance_to(Vector3.RIGHT)
+        angular_error = (after_w - before_w).distance_to(axis * 0.01)
+        ship.linear_velocity = before_v
+        ship.angular_velocity = before_w
+        set_physics_process(false)
+
 func _initialize() -> void:
     call_deferred("_run")
 
@@ -44,6 +72,10 @@ func transaction(ship: Node, id: String, module_id: String = "cargo") -> Diction
 func _run() -> void:
     var ship = ship_at("assembly:custom", Vector3(0, 0, 100))
     await ticks()
+    var native_probe := NativePublicationProbe.new()
+    native_probe.ship = ship
+    native_probe.process_physics_priority = 100
+    root.add_child(native_probe)
     var request: Dictionary = transaction(ship, "assembly:custom:1")
     check(bool(ship.queue_construction(request).accepted), "custom_tensor_attachment_staged")
     check(not bool(ship.queue_construction(request).accepted), "duplicate_pending_transaction_rejected")
@@ -52,6 +84,12 @@ func _run() -> void:
     check(not bool(ship.queue_construction(duplicate).accepted), "duplicate_pending_module_id_rejected")
     await ticks(3)
     check(absf(ship.mass - 3000.0) < 0.001, "custom_module_mass_committed")
+    metrics["same_tick_construction_linear_error_m_s"] = native_probe.linear_error
+    metrics["same_tick_construction_angular_error_rad_s"] = native_probe.angular_error
+    metrics["same_tick_construction_physics_frame"] = native_probe.physics_frame
+    check(native_probe.observed and native_probe.linear_error < 0.005, "same_tick_construction_publishes_native_mass")
+    check(native_probe.observed and native_probe.angular_error < 0.00001, "same_tick_construction_publishes_native_inertia")
+    native_probe.queue_free()
     check(ship.construction_receipts.size() == 1 and bool(ship.construction_receipts[0].accepted), "single_assembly_receipt")
     var expected_h: Vector3 = Basis.from_scale(Vector3(1100, 1300, 1700)) * Vector3(0.4, 0.2, -0.3)
     var recorded_h: Vector3 = ship.construction_receipts[0].angular_momentum_kg_m2_s
