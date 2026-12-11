@@ -24,16 +24,16 @@ func settle() -> void:
 		await process_frame
 		await RenderingServer.frame_post_draw
 
-func capture(name: String) -> Dictionary:
+func capture(name: String, expected_size: Vector2i = SIZE) -> Dictionary:
 	phase = name
 	await settle()
 	var pixels: Image = root.get_texture().get_image()
 	check(pixels != null and not pixels.is_empty(), "actual display readback: " + name)
 	if pixels == null or pixels.is_empty():
-		pixels = Image.create(SIZE.x,SIZE.y,false,Image.FORMAT_RGBA8)
+		pixels = Image.create(expected_size.x,expected_size.y,false,Image.FORMAT_RGBA8)
 		pixels.fill(Color.BLACK)
 	pixels.convert(Image.FORMAT_RGBA8)
-	check(pixels.get_size() == SIZE, "unscaled native capture: " + name, pixels.get_size())
+	check(pixels.get_size() == expected_size, "unscaled native capture: " + name, pixels.get_size())
 	var digest := HashingContext.new()
 	digest.start(HashingContext.HASH_SHA256)
 	digest.update(pixels.get_data())
@@ -56,6 +56,19 @@ func difference(first: Image, second: Image) -> Dictionary:
 				changed += 1
 			count += 1
 	return {"samples":count,"changed":changed,"mean_abs_rgb":total/float(count),"stride_px":4,"excluded_border_px":32}
+
+func exposure_control(exhibition: Node, value: float) -> bool:
+	var children: Array[Node] = exhibition._lab_content.get_children()
+	for index in range(children.size()-1):
+		var row := children[index] as HBoxContainer
+		var slider := children[index+1] as HSlider
+		if row == null or slider == null or row.get_child_count() == 0:
+			continue
+		var title := row.get_child(0) as Label
+		if title != null and title.text == "Presentation exposure":
+			slider.value = value
+			return true
+	return false
 
 func input_receipts(manifest: Dictionary) -> Array[Dictionary]:
 	var paths: Dictionary = {"res://content/architecture/ossuary_conduit/environment.json":true,
@@ -156,7 +169,7 @@ func _run() -> void:
 	observations["adverse_vs_neutral"] = adverse_difference
 
 	check(exhibition.set_debug_view("normal"), "ordinary lab API enters normal inspection")
-	check(exhibition.set_exposure(0.65), "pending exposure edit accepted during inspection")
+	check(exposure_control(exhibition,0.65), "actual exposure slider records a pending edit during inspection")
 	exhibition.set_quality("performance")
 	exhibition.set_quality("full")
 	check(not exhibition.spatial_fx.fx_enabled and not exhibition.actor.visible, "local fog/refraction and actor are actually suppressed")
@@ -170,11 +183,24 @@ func _run() -> void:
 	check(depth_actual.sha256 == depth_reference.sha256, "depth inspection is byte-identical to the independent neutral reference",depth_difference)
 	observations["depth_reference_vs_inspection"] = depth_difference
 	observations["inspection_state"] = exhibition.get_inspection_state()
+	root.size = Vector2i(1920,1080)
+	exhibition.set_presentation_visible(true)
+	exhibition._lab.visible = true
+	await capture("06-full-hd-laboratory",Vector2i(1920,1080))
+	var note_rect: Rect2 = exhibition._inspection_note.get_global_rect()
+	var panel_rect: Rect2 = exhibition._lab.get_global_rect()
+	check(panel_rect.encloses(note_rect), "full-HD inspection note is visible inside the scroll panel", {"note":note_rect,"panel":panel_rect})
+	check("Composited map data" in exhibition._inspection_note.text, "actual laboratory labels neutralized map display")
+	observations["laboratory_layout"] = {"capture_px":[1920,1080],"note_rect":str(note_rect),"panel_rect":str(panel_rect),
+		"note":exhibition._inspection_note.text,"surface_view":exhibition.telemetry.context.get("surface_view"),
+		"inspection_active":exhibition.telemetry.context.get("inspection_active")}
+	root.size = SIZE
+	exhibition.set_presentation_visible(false)
 	check(exhibition.set_debug_view("lit"), "return to Lit after calibrated inspections")
 	check(presentation.tonemap_mode == Environment.TONE_MAPPER_ACES and is_equal_approx(presentation.tonemap_exposure,0.65), "pending presentation exposure and original tone mapping restored")
 	check(presentation.glow_enabled and presentation.fog_enabled and presentation.volumetric_fog_enabled and presentation.adjustment_enabled, "requested presentation atmosphere and adjustment restored")
 	check(exhibition.spatial_fx.fx_enabled and exhibition.actor.visible, "prior actor and requested effects visibility restored")
-	await capture("06-lit-restored")
+	await capture("07-lit-restored")
 	observations["restored_state"] = exhibition.get_inspection_state()
 	await exhibition.streamer.cancel_and_drain()
 	exhibition.queue_free()

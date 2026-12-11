@@ -182,6 +182,7 @@ func _finish_loaded_manifest() -> bool:
 	_rebuild_layer_controls()
 	_telemetry_context = {"environment_id":current_manifest.environment_id,"quality":quality,
 		"projection":current_manifest.projection,"motion_source":"visual_mock",
+		"surface_view":_inspection_view,"inspection_active":_inspection_view != "lit",
 		"source_revision":_source_revision(),"target":"Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
 		"target_is_measurement":false}
 	set_quality(quality)
@@ -277,6 +278,9 @@ func set_debug_view(value: String) -> bool:
 	if is_instance_valid(_debug_selector):
 		_debug_selector.select(DEBUG_NAMES.find(value))
 	_update_inspection_note()
+	if is_instance_valid(telemetry):
+		_telemetry_context.merge({"surface_view":value,"inspection_active":inspecting},true)
+		telemetry.set_context(_telemetry_context)
 	return true
 
 func set_exposure(value: float) -> bool:
@@ -307,7 +311,7 @@ func _update_inspection_note() -> void:
 	elif _inspection_view == "emissive":
 		_inspection_note.text = "Emission response · neutral display, with the current emissive multiplier. Values above display white clip. Actor and effects are hidden."
 	else:
-		_inspection_note.text = "Encoded map data · linear display at exposure 1. Glow, fog, colour adjustment, actor and effects are hidden. Exposure edits apply when Lit returns."
+		_inspection_note.text = "Composited map data · linear display at exposure 1. Glow, fog, colour adjustment, actor and effects are hidden. Exposure edits apply when Lit returns."
 
 func set_effects_enabled(value: bool) -> void:
 	_effects_enabled = value
@@ -459,7 +463,7 @@ func _build_interface() -> void:
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_description.custom_minimum_size.x = 700
 	bottom.add_child(_description)
-	bottom.add_child(_label("A D  Move    W S  Float    Mouse  Survey lamp    Q E  Passages    F1  Visual lab",12,TEAL))
+	bottom.add_child(_label("A D  Move    W S  Float    Z X  Depth    Mouse  Survey lamp    Q E  Passages    F1  Visual lab",12,TEAL))
 	var top_right := HBoxContainer.new()
 	top_right.anchor_left = 1
 	top_right.anchor_right = 1

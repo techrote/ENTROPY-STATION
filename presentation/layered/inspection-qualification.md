@@ -14,6 +14,8 @@ Returning to Lit restores the latest requested settings. The actor returns to it
 
 Source colour uses the same neutral display, so it is not retone-mapped for inspection. Emission response uses the current emissive multiplier and labels display-white clipping explicitly; it is not an HDR luminance measurement. Missing-map fallbacks, alpha cutout and composited overlap remain renderer policies.
 
+Telemetry records the current surface_view and inspection_active state, so the reduced diagnostic workload remains distinct from ordinary Lit presentation. The full-HD lab capture includes the explanatory note and the ordinary Z/X depth-movement hint.
+
 The UI routes through the exhibition wrapper. Direct `compositor.set_debug_view()` remains available to low-level renderer users, who own their Environment policy. The integrated rendered-gallery suite now uses the wrapper too.
 
 ## Actual qualification
@@ -24,4 +26,8 @@ The UI routes through the exhibition wrapper. Direct `compositor.set_debug_view(
 
 The runner also executes the corrected original-art fractional-motion and foreground-crossing witness. Source identities, native imports, output hashes, actual adapter names, complete logs and adverse images are preserved by the branch-only CI workflow.
 
-At this source checkpoint the new rendered witness is pending. A pass must cite its exact source and evidence receipt. Software Vulkan pixel correctness does not qualify the Windows/TITAN RTX performance target.
+Actual software Vulkan run [48697065934](https://github.com/techrote/ENTROPY-STATION/actions/runs/48697065934), source `d443a6f1ed4939dd7b634c95865fffab985afe43`, passed all seven gates. The lifecycle test passed 118 checks. The rendered test passed 56 checks: both normal and depth inspection PNGs were byte-identical to independently rendered neutral references. All 26,656 interior samples were unchanged. The adverse ACES/exposure/fog image changed all samples with mean absolute RGB difference 0.2623.
+
+The same run passed the corrected motion suite with 201 checks, including the real source-mask actor crossing and all fractional camera phases. Exact receipts and untouched captures are preserved under `presentation/layered/evidence/inspection-run-48697065934/` on branch `work/visual-inspection-evidence-48697065934`.
+
+The subsequent telemetry labels and full-HD lab-layout capture are prepared for their own exact-source rerun. Software Vulkan pixel correctness does not qualify the Windows/TITAN RTX performance target.

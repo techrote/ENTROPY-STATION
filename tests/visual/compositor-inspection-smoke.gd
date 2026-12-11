@@ -49,6 +49,7 @@ func _run() -> void:
 	exhibition._debug_selector.item_selected.emit(exhibition.DEBUG_NAMES.find("normal"))
 	check(exhibition.get_inspection_state().view == "normal", "selector enters normal inspection")
 	_neutral(exhibition, "normal")
+	check(exhibition.telemetry.context.get("surface_view") == "normal" and exhibition.telemetry.context.get("inspection_active") == true, "diagnostic workload is identified in telemetry")
 	check(exhibition.set_exposure(1.8), "presentation exposure can be changed during inspection")
 	check(exhibition.set_quality("performance"), "quality can be changed during inspection")
 	exhibition.set_effects_enabled(false)
@@ -91,6 +92,7 @@ func _run() -> void:
 	check(exhibition.actor.visible and exhibition.spatial_fx.fx_enabled, "previous actor visibility and latest FX preference restored")
 	check(exhibition._debug_selector.selected == 0, "programmatic view and selector stay synchronized")
 	check(not exhibition.get_inspection_state().active, "scope retired after Lit")
+	check(exhibition.telemetry.context.get("surface_view") == "lit" and exhibition.telemetry.context.get("inspection_active") == false, "restored Lit workload is identified separately")
 	await exhibition.streamer.cancel_and_drain()
 	_finish(exhibition)
 
