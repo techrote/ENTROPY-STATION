@@ -1,0 +1,2576 @@
+{
+	"acceptance": "OBSERVATION_ONLY_OWNER_REVIEW_REQUIRED",
+	"benchmark": {
+		"actual_readback_size": [
+			0,
+			0
+		],
+		"archive_chunks": [
+			{
+				"chunk_index": 0,
+				"csv": "chunks/chunk_00000.csv",
+				"csv_sha256": "6b7c11fa45f9d69dd65af945851782c0b9b20f0047930ff43f8502823d27de86",
+				"end_serial_exclusive": 7,
+				"expected_frames": 7,
+				"export_wall_ms": 0.325,
+				"first_serial_requested": 0,
+				"frames": 7,
+				"json": "chunks/chunk_00000.json",
+				"json_sha256": "bca9226f4df32c0a16267ba24154d2ee1a2da893cfaa9b495cf36dcb41ac3b43",
+				"missing_frames": 0,
+				"raw_range_complete": true,
+				"reason": "scenario_complete",
+				"segments": [
+					{
+						"context": {
+							"authoritative_physics": false,
+							"benchmark_phase": "sustained_motion",
+							"environment_id": "es:ossuary_conduit",
+							"frame_cap": 60,
+							"headless_orchestration": true,
+							"logical_viewport": [
+								1920.0,
+								1080.0
+							],
+							"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+							"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+							"motion_source": "benchmark_visual_fixture",
+							"projection": "side",
+							"quality": "full",
+							"readback_size": [
+								0,
+								0
+							],
+							"requested_rendering_method": "forward_plus",
+							"requested_viewport": [
+								1920,
+								1080
+							],
+							"scenario_index": 0,
+							"source_identity": {
+								"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+								"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+								"evidence_kind": "headless_orchestration_fixture",
+								"fixture_repeated_manifest": true,
+								"qualification": "Source identity file not supplied",
+								"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+								"source_tree": "UNRECORDED"
+							},
+							"source_revision": "source checkout: see git HEAD",
+							"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+							"target_is_measurement": false,
+							"transition_from_environment": "",
+							"transition_to_environment": ""
+						},
+						"frames": 7,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"id": 1,
+						"render_cpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"wall_duration_s": 0.100064,
+						"wall_frame_ms": {
+							"count": 7,
+							"max": 16.743,
+							"p50": 16.634,
+							"p95": 16.743,
+							"p99": 16.743
+						}
+					}
+				],
+				"write_succeeded": true
+			},
+			{
+				"chunk_index": 1,
+				"csv": "chunks/chunk_00001.csv",
+				"csv_sha256": "c85e4069b36f08aceb6e9e4ed7d6b952a40cd67cfdf3c9f6aad07f66a8b57707",
+				"end_serial_exclusive": 23,
+				"expected_frames": 16,
+				"export_wall_ms": 0.552,
+				"first_serial_requested": 7,
+				"frames": 16,
+				"json": "chunks/chunk_00001.json",
+				"json_sha256": "dfd0245265d5b3b4a2ee1c41dcef03fcea59cccd747019c8ecf2fd939802ad28",
+				"missing_frames": 0,
+				"raw_range_complete": true,
+				"reason": "bounded_periodic_checkpoint",
+				"segments": [
+					{
+						"context": {
+							"authoritative_physics": false,
+							"benchmark_phase": "capture_export",
+							"environment_id": "es:ossuary_conduit",
+							"frame_cap": 60,
+							"headless_orchestration": true,
+							"logical_viewport": [
+								1920.0,
+								1080.0
+							],
+							"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+							"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+							"motion_source": "benchmark_visual_fixture",
+							"projection": "side",
+							"quality": "full",
+							"readback_size": [
+								0,
+								0
+							],
+							"requested_rendering_method": "forward_plus",
+							"requested_viewport": [
+								1920,
+								1080
+							],
+							"scenario_index": 0,
+							"source_identity": {
+								"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+								"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+								"evidence_kind": "headless_orchestration_fixture",
+								"fixture_repeated_manifest": true,
+								"qualification": "Source identity file not supplied",
+								"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+								"source_tree": "UNRECORDED"
+							},
+							"source_revision": "source checkout: see git HEAD",
+							"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+							"target_is_measurement": false,
+							"transition_from_environment": "",
+							"transition_to_environment": ""
+						},
+						"frames": 2,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"id": 2,
+						"render_cpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"wall_duration_s": 0.033173999999999995,
+						"wall_frame_ms": {
+							"count": 2,
+							"max": 17.355,
+							"p50": 15.819,
+							"p95": 17.355,
+							"p99": 17.355
+						}
+					},
+					{
+						"context": {
+							"authoritative_physics": false,
+							"benchmark_phase": "transition",
+							"environment_id": "es:ossuary_conduit",
+							"frame_cap": 60,
+							"headless_orchestration": true,
+							"logical_viewport": [
+								1920.0,
+								1080.0
+							],
+							"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+							"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+							"motion_source": "benchmark_visual_fixture",
+							"projection": "side",
+							"quality": "full",
+							"readback_size": [
+								0,
+								0
+							],
+							"requested_rendering_method": "forward_plus",
+							"requested_viewport": [
+								1920,
+								1080
+							],
+							"scenario_index": 1,
+							"source_identity": {
+								"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+								"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+								"evidence_kind": "headless_orchestration_fixture",
+								"fixture_cancelled_during_transition": true,
+								"fixture_repeated_manifest": true,
+								"qualification": "Source identity file not supplied",
+								"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+								"source_tree": "UNRECORDED"
+							},
+							"source_revision": "source checkout: see git HEAD",
+							"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+							"target_is_measurement": false,
+							"transition_from_environment": "es:ossuary_conduit",
+							"transition_to_environment": "es:ossuary_conduit"
+						},
+						"frames": 14,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"id": 5,
+						"render_cpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"wall_duration_s": 0.233674,
+						"wall_frame_ms": {
+							"count": 14,
+							"max": 17.308,
+							"p50": 16.667,
+							"p95": 17.308,
+							"p99": 17.308
+						}
+					}
+				],
+				"write_succeeded": true
+			},
+			{
+				"chunk_index": 2,
+				"csv": "chunks/chunk_00002.csv",
+				"csv_sha256": "96f8b75c0757e53c86b9ff707da420c5c68338aa9da55a8a4417bac0a372a1c5",
+				"end_serial_exclusive": 39,
+				"expected_frames": 16,
+				"export_wall_ms": 0.712,
+				"first_serial_requested": 23,
+				"frames": 16,
+				"json": "chunks/chunk_00002.json",
+				"json_sha256": "46e7cf56c5b00c384df6baea92bccaa543c2c2f56e402ad8a691bb92149d1753",
+				"missing_frames": 0,
+				"raw_range_complete": true,
+				"reason": "bounded_periodic_checkpoint",
+				"segments": [
+					{
+						"context": {
+							"authoritative_physics": false,
+							"benchmark_phase": "capture_export",
+							"environment_id": "es:ossuary_conduit",
+							"frame_cap": 60,
+							"headless_orchestration": true,
+							"logical_viewport": [
+								1920.0,
+								1080.0
+							],
+							"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+							"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+							"motion_source": "benchmark_visual_fixture",
+							"projection": "side",
+							"quality": "full",
+							"readback_size": [
+								0,
+								0
+							],
+							"requested_rendering_method": "forward_plus",
+							"requested_viewport": [
+								1920,
+								1080
+							],
+							"scenario_index": 1,
+							"source_identity": {
+								"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+								"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+								"evidence_kind": "headless_orchestration_fixture",
+								"fixture_cancelled_during_transition": true,
+								"fixture_repeated_manifest": true,
+								"qualification": "Source identity file not supplied",
+								"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+								"source_tree": "UNRECORDED"
+							},
+							"source_revision": "source checkout: see git HEAD",
+							"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+							"target_is_measurement": false,
+							"transition_from_environment": "",
+							"transition_to_environment": ""
+						},
+						"frames": 2,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"id": 6,
+						"render_cpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"wall_duration_s": 0.033078,
+						"wall_frame_ms": {
+							"count": 2,
+							"max": 17.359,
+							"p50": 15.719,
+							"p95": 17.359,
+							"p99": 17.359
+						}
+					},
+					{
+						"context": {
+							"authoritative_physics": false,
+							"benchmark_phase": "transition",
+							"environment_id": "es:ossuary_conduit",
+							"frame_cap": 60,
+							"headless_orchestration": true,
+							"logical_viewport": [
+								1920.0,
+								1080.0
+							],
+							"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+							"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+							"motion_source": "benchmark_visual_fixture",
+							"projection": "side",
+							"quality": "full",
+							"readback_size": [
+								0,
+								0
+							],
+							"requested_rendering_method": "forward_plus",
+							"requested_viewport": [
+								1920,
+								1080
+							],
+							"scenario_index": 1,
+							"source_identity": {
+								"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+								"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+								"evidence_kind": "headless_orchestration_fixture",
+								"fixture_cancelled_during_transition": true,
+								"fixture_repeated_manifest": true,
+								"qualification": "Source identity file not supplied",
+								"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+								"source_tree": "UNRECORDED"
+							},
+							"source_revision": "source checkout: see git HEAD",
+							"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+							"target_is_measurement": false,
+							"transition_from_environment": "es:ossuary_conduit",
+							"transition_to_environment": "es:ossuary_conduit"
+						},
+						"frames": 2,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"id": 7,
+						"render_cpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"wall_duration_s": 0.033461,
+						"wall_frame_ms": {
+							"count": 2,
+							"max": 16.758,
+							"p50": 16.703,
+							"p95": 16.758,
+							"p99": 16.758
+						}
+					},
+					{
+						"context": {
+							"authoritative_physics": false,
+							"benchmark_phase": "transition",
+							"environment_id": "es:ossuary_conduit",
+							"frame_cap": 60,
+							"headless_orchestration": true,
+							"logical_viewport": [
+								1920.0,
+								1080.0
+							],
+							"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+							"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+							"motion_source": "benchmark_visual_fixture",
+							"projection": "side",
+							"quality": "full",
+							"readback_size": [
+								0,
+								0
+							],
+							"requested_rendering_method": "forward_plus",
+							"requested_viewport": [
+								1920,
+								1080
+							],
+							"scenario_index": 1,
+							"source_identity": {
+								"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+								"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+								"evidence_kind": "headless_orchestration_fixture",
+								"fixture_cancelled_during_transition": true,
+								"fixture_repeated_manifest": true,
+								"qualification": "Source identity file not supplied",
+								"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+								"source_tree": "UNRECORDED"
+							},
+							"source_revision": "source checkout: see git HEAD",
+							"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+							"target_is_measurement": false,
+							"transition_from_environment": "es:ossuary_conduit",
+							"transition_to_environment": "es:ossuary_conduit"
+						},
+						"frames": 12,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"id": 9,
+						"render_cpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"wall_duration_s": 0.199905,
+						"wall_frame_ms": {
+							"count": 12,
+							"max": 22.358,
+							"p50": 16.673,
+							"p95": 22.358,
+							"p99": 22.358
+						}
+					}
+				],
+				"write_succeeded": true
+			},
+			{
+				"chunk_index": 3,
+				"csv": "chunks/chunk_00003.csv",
+				"csv_sha256": "6502d02486a4466f368108c1159d300f667b6b29dcaa9f51a735c57621478ef7",
+				"end_serial_exclusive": 51,
+				"expected_frames": 12,
+				"export_wall_ms": 0.569,
+				"first_serial_requested": 39,
+				"frames": 12,
+				"json": "chunks/chunk_00003.json",
+				"json_sha256": "b495ca556bd8cd3418e8954eba6ca21bf5c55d5fd51adbe621d4c0921b375a47",
+				"missing_frames": 0,
+				"raw_range_complete": true,
+				"reason": "capture_complete",
+				"segments": [
+					{
+						"context": {
+							"authoritative_physics": false,
+							"benchmark_phase": "capture_export",
+							"environment_id": "es:ossuary_conduit",
+							"frame_cap": 60,
+							"headless_orchestration": true,
+							"logical_viewport": [
+								1920.0,
+								1080.0
+							],
+							"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+							"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+							"motion_source": "benchmark_visual_fixture",
+							"projection": "side",
+							"quality": "full",
+							"readback_size": [
+								0,
+								0
+							],
+							"requested_rendering_method": "forward_plus",
+							"requested_viewport": [
+								1920,
+								1080
+							],
+							"scenario_index": 1,
+							"source_identity": {
+								"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+								"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+								"evidence_kind": "headless_orchestration_fixture",
+								"fixture_cancelled_during_transition": true,
+								"fixture_repeated_manifest": true,
+								"qualification": "Source identity file not supplied",
+								"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+								"source_tree": "UNRECORDED"
+							},
+							"source_revision": "source checkout: see git HEAD",
+							"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+							"target_is_measurement": false,
+							"transition_from_environment": "",
+							"transition_to_environment": ""
+						},
+						"frames": 2,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"id": 10,
+						"render_cpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"wall_duration_s": 0.03315,
+						"wall_frame_ms": {
+							"count": 2,
+							"max": 17.769,
+							"p50": 15.381,
+							"p95": 17.769,
+							"p99": 17.769
+						}
+					},
+					{
+						"context": {
+							"authoritative_physics": false,
+							"benchmark_phase": "transition",
+							"environment_id": "es:ossuary_conduit",
+							"frame_cap": 60,
+							"headless_orchestration": true,
+							"logical_viewport": [
+								1920.0,
+								1080.0
+							],
+							"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+							"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+							"motion_source": "benchmark_visual_fixture",
+							"projection": "side",
+							"quality": "full",
+							"readback_size": [
+								0,
+								0
+							],
+							"requested_rendering_method": "forward_plus",
+							"requested_viewport": [
+								1920,
+								1080
+							],
+							"scenario_index": 1,
+							"source_identity": {
+								"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+								"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+								"evidence_kind": "headless_orchestration_fixture",
+								"fixture_cancelled_during_transition": true,
+								"fixture_repeated_manifest": true,
+								"qualification": "Source identity file not supplied",
+								"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+								"source_tree": "UNRECORDED"
+							},
+							"source_revision": "source checkout: see git HEAD",
+							"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+							"target_is_measurement": false,
+							"transition_from_environment": "es:ossuary_conduit",
+							"transition_to_environment": "es:ossuary_conduit"
+						},
+						"frames": 9,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"id": 11,
+						"render_cpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"wall_duration_s": 0.150172,
+						"wall_frame_ms": {
+							"count": 9,
+							"max": 16.804,
+							"p50": 16.673,
+							"p95": 16.804,
+							"p99": 16.804
+						}
+					},
+					{
+						"context": {
+							"authoritative_physics": false,
+							"benchmark_phase": "transition_complete",
+							"environment_id": "es:ossuary_conduit",
+							"frame_cap": 60,
+							"headless_orchestration": true,
+							"logical_viewport": [
+								1920.0,
+								1080.0
+							],
+							"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+							"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+							"motion_source": "benchmark_visual_fixture",
+							"projection": "side",
+							"quality": "full",
+							"readback_size": [
+								0,
+								0
+							],
+							"requested_rendering_method": "forward_plus",
+							"requested_viewport": [
+								1920,
+								1080
+							],
+							"scenario_index": 1,
+							"source_identity": {
+								"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+								"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+								"evidence_kind": "headless_orchestration_fixture",
+								"fixture_cancelled_during_transition": true,
+								"fixture_repeated_manifest": true,
+								"qualification": "Source identity file not supplied",
+								"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+								"source_tree": "UNRECORDED"
+							},
+							"source_revision": "source checkout: see git HEAD",
+							"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+							"target_is_measurement": false,
+							"transition_from_environment": "",
+							"transition_to_environment": ""
+						},
+						"frames": 1,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"id": 13,
+						"render_cpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"wall_duration_s": 0.0166,
+						"wall_frame_ms": {
+							"count": 1,
+							"max": 16.6,
+							"p50": 16.6,
+							"p95": 16.6,
+							"p99": 16.6
+						}
+					}
+				],
+				"write_succeeded": true
+			}
+		],
+		"archive_missing_frames": 0,
+		"archive_write_failures": 0,
+		"archived_frame_count": 51,
+		"automatic_target_acceptance": false,
+		"cancelled": true,
+		"capture_wall_duration_s": 0.849834,
+		"checkpoint_overhead": "Trace exports are labelled capture_export and retained in raw history. Compare sustained_motion separately; transitions are preserved. Final export after capture is not timed.",
+		"cumulative_summary_scope": "Retained ring tail only; inspect archive_chunks for the entire campaign and each scene/quality.",
+		"duration_semantics": "Requested seconds are total dwell divided across scenarios; recorded transitions add to wall duration.",
+		"errors": [],
+		"frame_cap": 60,
+		"headless_orchestration": true,
+		"logical_viewport_size": [
+			1920.0,
+			1080.0
+		],
+		"maximum_sample_capacity": 36000,
+		"motion": "Read-only visual fixture: continuous actor, camera and survey-light paths; no physics simulation.",
+		"output_directory": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-evidence/benchmark-orchestration/cancel_during_handoff/run-2026-12-11T00-51-00",
+		"quantile_scope": "Exact nearest-rank quantiles per retained context segment and archived chunk. A view split across chunks has separate exact distributions; no combined quantile is invented.",
+		"raw_history_complete_on_disk": true,
+		"readback_performed": false,
+		"renderer": {
+			"adapter": "",
+			"api_version": "",
+			"classification": "headless_functional",
+			"cpu": "Intel(R) Xeon(R) 6975P-C",
+			"cpu_threads": 4,
+			"device_type": 0,
+			"display_server": "headless",
+			"engine_version": {
+				"build": "official",
+				"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+				"hex": 263938,
+				"major": 4,
+				"minor": 7,
+				"patch": 2,
+				"status": "stable",
+				"string": "4.7.2-stable (official)",
+				"timestamp": 0
+			},
+			"hardware_acceptance_claimed": false,
+			"os": "Linux",
+			"rendering_method": "forward_plus",
+			"vendor": ""
+		},
+		"renderer_classification": "headless_functional",
+		"requested_dwell_s": 0.6,
+		"requested_readback_size": [
+			1920,
+			1080
+		],
+		"requested_rendering_method": "forward_plus",
+		"sample_capacity": 48,
+		"scenario_archive_coverage": [
+			{
+				"capture_export_frames": 2,
+				"chunks": [
+					0,
+					1
+				],
+				"exact_segment_distributions": [
+					{
+						"chunk": 0,
+						"frames": 7,
+						"gpu_ms": {
+							"count": 0,
+							"max": null,
+							"p50": null,
+							"p95": null,
+							"p99": null
+						},
+						"segment": 1,
+						"wall_frame_ms": {
+							"count": 7,
+							"max": 16.743,
+							"p50": 16.634,
+							"p95": 16.743,
+							"p99": 16.743
+						}
+					}
+				],
+				"frames": 9,
+				"no_sustained_samples": false,
+				"quantiles_split_across_chunks": false,
+				"scenario": {
+					"dwell_s": 0.09999999999999999,
+					"environment_id": "es:ossuary_conduit",
+					"environment_index": 0,
+					"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+					"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+					"quality": "full",
+					"title": "The Ossuary Conduit"
+				},
+				"scenario_index": 0,
+				"sustained_motion_frames": 7,
+				"transition_frames": 0
+			},
+			{
+				"capture_export_frames": 4,
+				"chunks": [
+					1,
+					2,
+					3
+				],
+				"exact_segment_distributions": [],
+				"frames": 42,
+				"no_sustained_samples": true,
+				"quantiles_split_across_chunks": false,
+				"scenario": {
+					"dwell_s": 0.09999999999999999,
+					"environment_id": "es:ossuary_conduit",
+					"environment_index": 1,
+					"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+					"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+					"quality": "full",
+					"title": "The Ossuary Conduit"
+				},
+				"scenario_index": 1,
+				"sustained_motion_frames": 0,
+				"transition_frames": 37
+			},
+			{
+				"capture_export_frames": 0,
+				"chunks": [],
+				"exact_segment_distributions": [],
+				"frames": 0,
+				"no_sustained_samples": true,
+				"quantiles_split_across_chunks": false,
+				"scenario": {
+					"dwell_s": 0.09999999999999999,
+					"environment_id": "es:ossuary_conduit",
+					"environment_index": 0,
+					"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+					"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+					"quality": "balanced",
+					"title": "The Ossuary Conduit"
+				},
+				"scenario_index": 2,
+				"sustained_motion_frames": 0,
+				"transition_frames": 0
+			},
+			{
+				"capture_export_frames": 0,
+				"chunks": [],
+				"exact_segment_distributions": [],
+				"frames": 0,
+				"no_sustained_samples": true,
+				"quantiles_split_across_chunks": false,
+				"scenario": {
+					"dwell_s": 0.09999999999999999,
+					"environment_id": "es:ossuary_conduit",
+					"environment_index": 1,
+					"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+					"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+					"quality": "balanced",
+					"title": "The Ossuary Conduit"
+				},
+				"scenario_index": 3,
+				"sustained_motion_frames": 0,
+				"transition_frames": 0
+			},
+			{
+				"capture_export_frames": 0,
+				"chunks": [],
+				"exact_segment_distributions": [],
+				"frames": 0,
+				"no_sustained_samples": true,
+				"quantiles_split_across_chunks": false,
+				"scenario": {
+					"dwell_s": 0.09999999999999999,
+					"environment_id": "es:ossuary_conduit",
+					"environment_index": 0,
+					"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+					"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+					"quality": "performance",
+					"title": "The Ossuary Conduit"
+				},
+				"scenario_index": 4,
+				"sustained_motion_frames": 0,
+				"transition_frames": 0
+			},
+			{
+				"capture_export_frames": 0,
+				"chunks": [],
+				"exact_segment_distributions": [],
+				"frames": 0,
+				"no_sustained_samples": true,
+				"quantiles_split_across_chunks": false,
+				"scenario": {
+					"dwell_s": 0.09999999999999999,
+					"environment_id": "es:ossuary_conduit",
+					"environment_index": 1,
+					"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+					"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+					"quality": "performance",
+					"title": "The Ossuary Conduit"
+				},
+				"scenario_index": 5,
+				"sustained_motion_frames": 0,
+				"transition_frames": 0
+			}
+		],
+		"scenario_receipts": [
+			{
+				"actor": {
+					"accepted": 14,
+					"authority": "presentation_only",
+					"automatic_interpolation": true,
+					"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+					"buffered_snapshots": 2,
+					"current_tick": 12,
+					"discontinuities": 0,
+					"entity_id": "benchmark:salvager",
+					"extrapolation": false,
+					"generation": 1000000,
+					"interpolation_period_s": 0.016666666666666666,
+					"live_model_available": true,
+					"rejected": 0,
+					"representation": "live_model",
+					"sprite_available": false,
+					"sprite_texture_count": 0
+				},
+				"actual_dwell_s": 0.116539,
+				"cancelled": false,
+				"compositor": {
+					"debug_view": "lit",
+					"depth_enabled": false,
+					"environment_id": "es:ossuary_conduit",
+					"estimated_rgba8_with_mips_bytes": 17280000,
+					"full_resolution_layer_viewports": 0,
+					"generation": 2,
+					"last_sync_stage_ms": 0.683,
+					"layer_count": 5,
+					"logical_rgba8_texture_bytes": 12960000,
+					"memory_measurement": "logical estimate; not driver-reported VRAM",
+					"projection": "side",
+					"quality": "full",
+					"triangles": 10,
+					"unique_textures": 25,
+					"visible_blend_layers": 0,
+					"visible_layers": 5
+				},
+				"ended_us": 430257,
+				"orchestration_frames": 7,
+				"render_counters_after": {
+					"buffer_memory_bytes": 0,
+					"draw_calls": 0,
+					"note": "Engine estimates, not a full GPU residency or utilization measurement.",
+					"objects": 0,
+					"primitives": 0,
+					"texture_memory_bytes": 0,
+					"video_memory_bytes": 0
+				},
+				"render_counters_before": {
+					"buffer_memory_bytes": 0,
+					"draw_calls": 0,
+					"note": "Engine estimates, not a full GPU residency or utilization measurement.",
+					"objects": 0,
+					"primitives": 0,
+					"texture_memory_bytes": 0,
+					"video_memory_bytes": 0
+				},
+				"scenario": {
+					"dwell_s": 0.09999999999999999,
+					"environment_id": "es:ossuary_conduit",
+					"environment_index": 0,
+					"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+					"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+					"quality": "full",
+					"title": "The Ossuary Conduit"
+				},
+				"spatial_fx": {
+					"accepted_events": 0,
+					"active_transients": 0,
+					"debris_capacity": 0,
+					"dropped_transients": 0,
+					"enabled": true,
+					"environment_id": "es:ossuary_conduit",
+					"fog_capacity": 1,
+					"light_budget": 12,
+					"light_capacity": 1,
+					"node_count": 9,
+					"particle_budget": 6144,
+					"particle_capacity": 408,
+					"quality": "high",
+					"region_count": 3,
+					"rejected_events": 0,
+					"rejection_reasons": {},
+					"retained_pool_slots": 0,
+					"retired_effects": 0,
+					"simulation_authority": false,
+					"tracked_event_sources": 0,
+					"tracked_snapshot_sources": 0
+				},
+				"started_us": 313719
+			}
+		],
+		"scenarios": [
+			{
+				"dwell_s": 0.09999999999999999,
+				"environment_id": "es:ossuary_conduit",
+				"environment_index": 0,
+				"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"quality": "full",
+				"title": "The Ossuary Conduit"
+			},
+			{
+				"dwell_s": 0.09999999999999999,
+				"environment_id": "es:ossuary_conduit",
+				"environment_index": 1,
+				"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"quality": "full",
+				"title": "The Ossuary Conduit"
+			},
+			{
+				"dwell_s": 0.09999999999999999,
+				"environment_id": "es:ossuary_conduit",
+				"environment_index": 0,
+				"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"quality": "balanced",
+				"title": "The Ossuary Conduit"
+			},
+			{
+				"dwell_s": 0.09999999999999999,
+				"environment_id": "es:ossuary_conduit",
+				"environment_index": 1,
+				"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"quality": "balanced",
+				"title": "The Ossuary Conduit"
+			},
+			{
+				"dwell_s": 0.09999999999999999,
+				"environment_id": "es:ossuary_conduit",
+				"environment_index": 0,
+				"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"quality": "performance",
+				"title": "The Ossuary Conduit"
+			},
+			{
+				"dwell_s": 0.09999999999999999,
+				"environment_id": "es:ossuary_conduit",
+				"environment_index": 1,
+				"manifest": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"quality": "performance",
+				"title": "The Ossuary Conduit"
+			}
+		],
+		"schema_version": 1,
+		"single_initial_warmup_s": 0.02,
+		"source_identity": {
+			"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+			"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+			"evidence_kind": "headless_orchestration_fixture",
+			"fixture_cancelled_during_transition": true,
+			"fixture_repeated_manifest": true,
+			"qualification": "Source identity file not supplied",
+			"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+			"source_tree": "UNRECORDED"
+		},
+		"status": "HEADLESS_ORCHESTRATION_ONLY",
+		"transition_drained": true,
+		"transition_pending_at_shutdown": false,
+		"vsync_mode": null
+	},
+	"captured_wall_duration_s": 0.7999729999999998,
+	"context": {
+		"authoritative_physics": false,
+		"benchmark_phase": "transition_complete",
+		"environment_id": "es:ossuary_conduit",
+		"frame_cap": 60,
+		"headless_orchestration": true,
+		"logical_viewport": [
+			1920.0,
+			1080.0
+		],
+		"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+		"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+		"motion_source": "benchmark_visual_fixture",
+		"projection": "side",
+		"quality": "full",
+		"readback_size": [
+			0,
+			0
+		],
+		"requested_rendering_method": "forward_plus",
+		"requested_viewport": [
+			1920,
+			1080
+		],
+		"scenario_index": 1,
+		"source_identity": {
+			"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+			"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+			"evidence_kind": "headless_orchestration_fixture",
+			"fixture_cancelled_during_transition": true,
+			"fixture_repeated_manifest": true,
+			"qualification": "Source identity file not supplied",
+			"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+			"source_tree": "UNRECORDED"
+		},
+		"source_revision": "source checkout: see git HEAD",
+		"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+		"target_is_measurement": false,
+		"transition_from_environment": "",
+		"transition_to_environment": ""
+	},
+	"context_evicted_samples": 0,
+	"context_segments": [
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "sustained_motion",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 0,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"id": 1,
+			"retained_frames": 4
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "capture_export",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 0,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"id": 2,
+			"retained_frames": 2
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "es:ossuary_conduit",
+				"transition_to_environment": "es:ossuary_conduit"
+			},
+			"id": 5,
+			"retained_frames": 14
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "capture_export",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"id": 6,
+			"retained_frames": 2
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "es:ossuary_conduit",
+				"transition_to_environment": "es:ossuary_conduit"
+			},
+			"id": 7,
+			"retained_frames": 2
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "es:ossuary_conduit",
+				"transition_to_environment": "es:ossuary_conduit"
+			},
+			"id": 9,
+			"retained_frames": 12
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "capture_export",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"id": 10,
+			"retained_frames": 2
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "es:ossuary_conduit",
+				"transition_to_environment": "es:ossuary_conduit"
+			},
+			"id": 11,
+			"retained_frames": 9
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition_complete",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"id": 13,
+			"retained_frames": 1
+		}
+	],
+	"cpu_timestamp_samples": 0,
+	"frames_over_16_667_ms": 27,
+	"frames_over_8_333_ms": 48,
+	"frames_seen": 51,
+	"gpu_timestamp_samples": 0,
+	"hitches_over_100_ms": 0,
+	"hitches_over_50_ms": 0,
+	"mean_fps_from_wall_intervals": 60.00202506834607,
+	"measurement_notes": [
+		"Wall frame intervals include pacing, scheduling and all work, and are not GPU time.",
+		"Viewport GPU timestamps cover this viewport only; 0/unsupported values are missing.",
+		"Render CPU adds shared frame-setup work once; script and simulation CPU are not included.",
+		"Particles and translucent overdraw need external GPU capture for causal attribution.",
+		"Warmup is excluded explicitly; scene-transition hitches after warmup remain in this capture.",
+		"Ring retains the newest samples when full; export before overwriting if every frame is needed.",
+		"Raw frame segment IDs preserve the scene/quality context at sample time; summary context is the current view.",
+		"GPU timestamps can lag wall intervals; use steady segments for causal comparisons, not one-frame alignment."
+	],
+	"mission": "ES-LAYERED-VISUAL-RENAISSANCE-002",
+	"render_counters": {
+		"buffer_memory_bytes": 0,
+		"draw_calls": 0,
+		"note": "Engine estimates, not a full GPU residency or utilization measurement.",
+		"objects": 0,
+		"primitives": 0,
+		"texture_memory_bytes": 0,
+		"video_memory_bytes": 0
+	},
+	"renderer": {
+		"adapter": "",
+		"api_version": "",
+		"classification": "headless_functional",
+		"cpu": "Intel(R) Xeon(R) 6975P-C",
+		"cpu_threads": 4,
+		"device_type": 0,
+		"display_server": "headless",
+		"engine_version": {
+			"build": "official",
+			"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+			"hex": 263938,
+			"major": 4,
+			"minor": 7,
+			"patch": 2,
+			"status": "stable",
+			"string": "4.7.2-stable (official)",
+			"timestamp": 0
+		},
+		"hardware_acceptance_claimed": false,
+		"os": "Linux",
+		"rendering_method": "forward_plus",
+		"vendor": ""
+	},
+	"retained_frames": 48,
+	"ring_overwritten": 3,
+	"sample_capacity": 48,
+	"samples": [
+		{
+			"context_segment": 1,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 3,
+			"timestamp_us": 363720,
+			"wall_frame_ms": 16.743
+		},
+		{
+			"context_segment": 1,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 4,
+			"timestamp_us": 380363,
+			"wall_frame_ms": 16.643
+		},
+		{
+			"context_segment": 1,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 5,
+			"timestamp_us": 396997,
+			"wall_frame_ms": 16.634
+		},
+		{
+			"context_segment": 1,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 6,
+			"timestamp_us": 413736,
+			"wall_frame_ms": 16.739
+		},
+		{
+			"context_segment": 2,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 7,
+			"timestamp_us": 431091,
+			"wall_frame_ms": 17.355
+		},
+		{
+			"context_segment": 2,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 8,
+			"timestamp_us": 446910,
+			"wall_frame_ms": 15.819
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 9,
+			"timestamp_us": 464218,
+			"wall_frame_ms": 17.308
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 10,
+			"timestamp_us": 480368,
+			"wall_frame_ms": 16.15
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 11,
+			"timestamp_us": 497044,
+			"wall_frame_ms": 16.676
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 12,
+			"timestamp_us": 513662,
+			"wall_frame_ms": 16.618
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 13,
+			"timestamp_us": 530378,
+			"wall_frame_ms": 16.716
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 14,
+			"timestamp_us": 547026,
+			"wall_frame_ms": 16.648
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 15,
+			"timestamp_us": 563737,
+			"wall_frame_ms": 16.711
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 16,
+			"timestamp_us": 580375,
+			"wall_frame_ms": 16.638
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 17,
+			"timestamp_us": 597007,
+			"wall_frame_ms": 16.632
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 18,
+			"timestamp_us": 613734,
+			"wall_frame_ms": 16.727
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 19,
+			"timestamp_us": 630368,
+			"wall_frame_ms": 16.634
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 20,
+			"timestamp_us": 647132,
+			"wall_frame_ms": 16.764
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 21,
+			"timestamp_us": 663799,
+			"wall_frame_ms": 16.667
+		},
+		{
+			"context_segment": 5,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 22,
+			"timestamp_us": 680584,
+			"wall_frame_ms": 16.785
+		},
+		{
+			"context_segment": 6,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 23,
+			"timestamp_us": 697943,
+			"wall_frame_ms": 17.359
+		},
+		{
+			"context_segment": 6,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 24,
+			"timestamp_us": 713662,
+			"wall_frame_ms": 15.719
+		},
+		{
+			"context_segment": 7,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 25,
+			"timestamp_us": 730365,
+			"wall_frame_ms": 16.703
+		},
+		{
+			"context_segment": 7,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 26,
+			"timestamp_us": 747123,
+			"wall_frame_ms": 16.758
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 27,
+			"timestamp_us": 769481,
+			"wall_frame_ms": 22.358
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 28,
+			"timestamp_us": 780362,
+			"wall_frame_ms": 10.881
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 29,
+			"timestamp_us": 796995,
+			"wall_frame_ms": 16.633
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 30,
+			"timestamp_us": 813668,
+			"wall_frame_ms": 16.673
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 31,
+			"timestamp_us": 830301,
+			"wall_frame_ms": 16.633
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 32,
+			"timestamp_us": 847024,
+			"wall_frame_ms": 16.723
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 33,
+			"timestamp_us": 863703,
+			"wall_frame_ms": 16.679
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 34,
+			"timestamp_us": 880327,
+			"wall_frame_ms": 16.624
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 35,
+			"timestamp_us": 897008,
+			"wall_frame_ms": 16.681
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 36,
+			"timestamp_us": 913726,
+			"wall_frame_ms": 16.718
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 37,
+			"timestamp_us": 930430,
+			"wall_frame_ms": 16.704
+		},
+		{
+			"context_segment": 9,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 38,
+			"timestamp_us": 947028,
+			"wall_frame_ms": 16.598
+		},
+		{
+			"context_segment": 10,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 39,
+			"timestamp_us": 964797,
+			"wall_frame_ms": 17.769
+		},
+		{
+			"context_segment": 10,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 40,
+			"timestamp_us": 980178,
+			"wall_frame_ms": 15.381
+		},
+		{
+			"context_segment": 11,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 41,
+			"timestamp_us": 996935,
+			"wall_frame_ms": 16.757
+		},
+		{
+			"context_segment": 11,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 42,
+			"timestamp_us": 1013739,
+			"wall_frame_ms": 16.804
+		},
+		{
+			"context_segment": 11,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 43,
+			"timestamp_us": 1030329,
+			"wall_frame_ms": 16.59
+		},
+		{
+			"context_segment": 11,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 44,
+			"timestamp_us": 1047014,
+			"wall_frame_ms": 16.685
+		},
+		{
+			"context_segment": 11,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 45,
+			"timestamp_us": 1063768,
+			"wall_frame_ms": 16.754
+		},
+		{
+			"context_segment": 11,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 46,
+			"timestamp_us": 1080391,
+			"wall_frame_ms": 16.623
+		},
+		{
+			"context_segment": 11,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 47,
+			"timestamp_us": 1097064,
+			"wall_frame_ms": 16.673
+		},
+		{
+			"context_segment": 11,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 48,
+			"timestamp_us": 1113728,
+			"wall_frame_ms": 16.664
+		},
+		{
+			"context_segment": 11,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 49,
+			"timestamp_us": 1130350,
+			"wall_frame_ms": 16.622
+		},
+		{
+			"context_segment": 13,
+			"gpu_ms": null,
+			"render_cpu_plus_setup_ms": null,
+			"sample_serial": 50,
+			"timestamp_us": 1146950,
+			"wall_frame_ms": 16.6
+		}
+	],
+	"samples_recorded": 51,
+	"schema_version": 1,
+	"segments": [
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "sustained_motion",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 0,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"frames": 4,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 1,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.066759,
+			"wall_frame_ms": {
+				"count": 4,
+				"max": 16.743,
+				"p50": 16.643,
+				"p95": 16.743,
+				"p99": 16.743
+			}
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "capture_export",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 0,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"frames": 2,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 2,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.033173999999999995,
+			"wall_frame_ms": {
+				"count": 2,
+				"max": 17.355,
+				"p50": 15.819,
+				"p95": 17.355,
+				"p99": 17.355
+			}
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "es:ossuary_conduit",
+				"transition_to_environment": "es:ossuary_conduit"
+			},
+			"frames": 14,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 5,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.233674,
+			"wall_frame_ms": {
+				"count": 14,
+				"max": 17.308,
+				"p50": 16.667,
+				"p95": 17.308,
+				"p99": 17.308
+			}
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "capture_export",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"frames": 2,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 6,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.033078,
+			"wall_frame_ms": {
+				"count": 2,
+				"max": 17.359,
+				"p50": 15.719,
+				"p95": 17.359,
+				"p99": 17.359
+			}
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "es:ossuary_conduit",
+				"transition_to_environment": "es:ossuary_conduit"
+			},
+			"frames": 2,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 7,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.033461,
+			"wall_frame_ms": {
+				"count": 2,
+				"max": 16.758,
+				"p50": 16.703,
+				"p95": 16.758,
+				"p99": 16.758
+			}
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "es:ossuary_conduit",
+				"transition_to_environment": "es:ossuary_conduit"
+			},
+			"frames": 12,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 9,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.199905,
+			"wall_frame_ms": {
+				"count": 12,
+				"max": 22.358,
+				"p50": 16.673,
+				"p95": 22.358,
+				"p99": 22.358
+			}
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "capture_export",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"frames": 2,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 10,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.03315,
+			"wall_frame_ms": {
+				"count": 2,
+				"max": 17.769,
+				"p50": 15.381,
+				"p95": 17.769,
+				"p99": 17.769
+			}
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "es:ossuary_conduit",
+				"transition_to_environment": "es:ossuary_conduit"
+			},
+			"frames": 9,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 11,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.150172,
+			"wall_frame_ms": {
+				"count": 9,
+				"max": 16.804,
+				"p50": 16.673,
+				"p95": 16.804,
+				"p99": 16.804
+			}
+		},
+		{
+			"context": {
+				"authoritative_physics": false,
+				"benchmark_phase": "transition_complete",
+				"environment_id": "es:ossuary_conduit",
+				"frame_cap": 60,
+				"headless_orchestration": true,
+				"logical_viewport": [
+					1920.0,
+					1080.0
+				],
+				"manifest_path": "res://content/architecture/ossuary_conduit/environment.json",
+				"manifest_sha256": "241661a5cc3c3fb57a48c9714645b4b1bfbe1b89c76bca0cfb2ad55cbc5b3ee4",
+				"motion_source": "benchmark_visual_fixture",
+				"projection": "side",
+				"quality": "full",
+				"readback_size": [
+					0,
+					0
+				],
+				"requested_rendering_method": "forward_plus",
+				"requested_viewport": [
+					1920,
+					1080
+				],
+				"scenario_index": 1,
+				"source_identity": {
+					"benchmark_runner_sha256": "80c9aef8834a6c560c8e56b33639132fedf8a07faf47d7ab5a10ceaf49fce605",
+					"entry_script_sha256": "ef6c0b902c8481409789edabd57149be0e0e830f52670fd9ad637cb15075d29b",
+					"evidence_kind": "headless_orchestration_fixture",
+					"fixture_cancelled_during_transition": true,
+					"fixture_repeated_manifest": true,
+					"qualification": "Source identity file not supplied",
+					"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+					"source_tree": "UNRECORDED"
+				},
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false,
+				"transition_from_environment": "",
+				"transition_to_environment": ""
+			},
+			"frames": 1,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 13,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.0166,
+			"wall_frame_ms": {
+				"count": 1,
+				"max": 16.6,
+				"p50": 16.6,
+				"p95": 16.6,
+				"p99": 16.6
+			}
+		}
+	],
+	"started_at_utc": "2026-12-11 00:51:00",
+	"target_120_over_budget_fraction": 1.0,
+	"target_60_over_budget_fraction": 0.5625,
+	"viewport_gpu_ms": {
+		"available": false,
+		"count": 0,
+		"max": null,
+		"p50": null,
+		"p95": null,
+		"p99": null
+	},
+	"viewport_render_cpu_plus_setup_ms": {
+		"available": false,
+		"count": 0,
+		"max": null,
+		"p50": null,
+		"p95": null,
+		"p99": null
+	},
+	"wall_frame_ms": {
+		"available": true,
+		"count": 48,
+		"max": 22.358,
+		"p50": 16.673,
+		"p95": 17.359,
+		"p99": 22.358
+	},
+	"warmup_frames_excluded": 0
+}
