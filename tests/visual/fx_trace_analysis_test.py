@@ -175,6 +175,25 @@ class TraceAnalysisTest(unittest.TestCase):
         self.assertEqual(total["hitches_over_50_ms"], 1)
         self.assertEqual(total["hitches_over_100_ms"], 0)
 
+    def test_warmup_and_boundary_phases_remain_separate_populations(self):
+        first = self.capture.chunks[0]
+        first["context_segments"][0]["id"] = 4
+        first["context_segments"][0]["context"]["benchmark_phase"] = "initial_warmup"
+        for sample in first["samples"]:
+            sample["context_segment"] = 4
+        second = self.capture.chunks[1]
+        second["context_segments"][1]["context"]["benchmark_phase"] = "capture_boundary"
+        self.capture.index["warmup_observation"] = {"observed_rendered_frames": 8}
+        self.capture.index["boundary_observations"] = [{"phase": "capture_boundary"}]
+        self.capture.save()
+        result = self.result()
+        populations = {row["phase"]: row for row in result["summaries"]["by_phase"]}
+        self.assertEqual(populations["initial_warmup"]["frames"], 4)
+        self.assertEqual(populations["capture_boundary"]["frames"], 1)
+        self.assertEqual(populations["sustained_motion"]["frames"], 3)
+        self.assertEqual(result["integrity"]["verified_frames"], 8)
+        self.assertEqual(result["observation"]["warmup_observation"]["observed_rendered_frames"], 8)
+
     def test_missing_chunk_is_rejected(self):
         (self.capture.root / "chunks/chunk_00001.json").unlink()
         with self.assertRaisesRegex(analysis.TraceError, "Missing evidence"):

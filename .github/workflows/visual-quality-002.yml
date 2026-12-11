@@ -118,3 +118,50 @@ jobs:
             out/visual-toolchain/godot-receipt.json
           retention-days: 30
           if-no-files-found: error
+
+  boundary-orchestration:
+    if: ${{ contains(github.event.head_commit.message, '[boundary-check]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Acquire pinned shared-baseline engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Actual headless boundary orchestration
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "presentation/exhibition")
+          from run_checks import run
+          out = pathlib.Path("out/boundary-evidence").resolve()
+          out.mkdir(parents=True, exist_ok=True)
+          engine = os.environ["ES_GODOT"]
+          checks = [run([engine,"--headless","--audio-driver","Dummy","--path",".","--editor","--import"],
+                        "boundary-import",out,360)]
+          checks.append(run([sys.executable,"tests/visual/fx_benchmark_check.py","--godot",engine,
+                             "--output",str(out/"orchestration")],"boundary-orchestration",out,300))
+          receipt = {"schema_version":1,"status":"PASS" if all(c["passed"] for c in checks) else "FAIL",
+                     "tests":checks,"evidence_kind":"headless_orchestration_only",
+                     "hardware_performance_acceptance":"NOT_CLAIMED"}
+          (out/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          raise SystemExit(0 if receipt["status"] == "PASS" else 1)
+          PY
+      - name: Preserve boundary observations
+        if: always()
+        run: |
+          mkdir -p presentation/telemetry/evidence/boundary-${{ github.run_id }}
+          if [ -d out/boundary-evidence ]; then cp -a out/boundary-evidence/. presentation/telemetry/evidence/boundary-${{ github.run_id }}/; fi
+          git config user.name "Entropy Visual Qualification"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add -f presentation/telemetry/evidence
+          git commit -m "Capture-boundary headless evidence for ${{ github.sha }}"
+          git push origin HEAD:work/visual-boundary-evidence-002-${{ github.run_id }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-boundary-${{ github.sha }}
+          path: out/boundary-evidence/
+          retention-days: 30
+          if-no-files-found: error
