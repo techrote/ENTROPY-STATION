@@ -4187,5 +4187,27 @@
       "LLVM-exception"
     ],
     "scope": "Conservative Cargo.lock source and notice coverage, not an independently reproduced native binary linkage inventory"
+  },
+  "repository_mappings": {
+    "nanoserde-derive-0.2.1": {
+      "archive_sha256": "a846cbc04412cf509efcd8f3694b114fc700a035fb5a37f21517f9fb019f1ebc",
+      "repository": "not-fl3/nanoserde",
+      "path_in_vcs": "derive",
+      "license_expression": "MIT",
+      "release_metadata_witness_commit": "85623c43b0876c23797c6046c8dea18dafa4e7ae",
+      "package_manifest": {
+        "path": "derive/Cargo.toml",
+        "git_blob_sha1": "b53cc4d1ce73fd635d1c303df1729e8540dc3e54",
+        "bytes": 344
+      },
+      "notices": [
+        {
+          "path": "LICENSE-MIT",
+          "git_blob_sha1": "7a9ca30ff27a00e1c70edfae7afbede45828b5d1",
+          "bytes": 1146
+        }
+      ],
+      "reason": "The checksum-authenticated nanoserde-derive 0.2.1 crate declares MIT but omits repository metadata and its repository-root notice. The source commit is taken from that crate's .cargo_vcs_info.json, not the version witness."
+    }
   }
 }

@@ -109,6 +109,59 @@ def original_notice(name):
     return bool(NOTICE_NAME.match(path.name) or any(NOTICE_DIR.match(part) for part in path.parts[:-1]))
 
 
+def mapped_repository_notices(package, declaration, vcs, mapping, cache, staging):
+    """Recover a missing repository declaration without accepting unpinned notices."""
+    prefix = package["name"] + "-" + package["version"]
+    if package.get("checksum") != mapping["archive_sha256"]:
+        raise RuntimeError("Repository mapping crate checksum mismatch: " + prefix)
+    if declaration.get("license") != mapping["license_expression"]:
+        raise RuntimeError("Repository mapping licence mismatch: " + prefix)
+    inner = str(vcs.get("path_in_vcs", "")).strip("/")
+    if inner != mapping["path_in_vcs"]:
+        raise RuntimeError("Repository mapping VCS path mismatch: " + prefix)
+    commit = str(vcs.get("git", {}).get("sha1", ""))
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise RuntimeError("Repository mapping requires authenticated crate VCS commit: " + prefix)
+    repository = mapping["repository"]
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+        raise RuntimeError("Invalid pinned repository mapping: " + prefix)
+
+    def acquire(entry):
+        relative = safe_relative(entry["path"]).as_posix()
+        link = source_url(repository, commit, relative)
+        content = download(link, cache, expected_git_blob=entry["git_blob_sha1"])
+        if len(content) != entry["bytes"]:
+            raise RuntimeError("Mapped upstream source length mismatch: " + link)
+        return relative, link, content
+
+    relative, link, content = acquire(mapping["package_manifest"])
+    upstream = tomllib.loads(content.decode("utf-8")).get("package", {})
+    for key in ("name", "version", "license"):
+        if upstream.get(key) != declaration.get(key):
+            raise RuntimeError("Mapped source manifest differs from crate: " + prefix + " " + key)
+    manifest_path = write_bytes(staging, f"provenance/{prefix}/{relative}", content)
+    proof = {
+        "repository": repository, "commit_from_authenticated_crate": commit,
+        "path_in_vcs": inner, "manifest_url": link, "manifest_path": manifest_path,
+        "manifest_sha256": digest(content), "manifest_git_blob_sha1": git_blob(content),
+        "release_metadata_witness_commit": mapping["release_metadata_witness_commit"],
+    }
+    notices = []
+    for entry in mapping["notices"]:
+        relative, link, content = acquire(entry)
+        if not original_notice(relative):
+            raise RuntimeError("Mapped source is not an original notice: " + relative)
+        path = write_bytes(staging, f"original-notices/{prefix}/upstream/{relative}", content)
+        notices.append({
+            "path": path, "sha256": digest(content),
+            "origin": "pinned_repository_mapping_at_authenticated_crate_vcs",
+            "url": link, "commit": commit, "git_blob_sha1_observed": git_blob(content),
+        })
+    if not notices:
+        raise RuntimeError("Pinned repository mapping has no original notices: " + prefix)
+    return notices, proof
+
+
 def inspect_crate(package, source_lock, cache, staging):
     name, version = package["name"], package["version"]
     if not re.fullmatch(r"[A-Za-z0-9_.+-]+", name) or not re.fullmatch(r"[A-Za-z0-9_.+-]+", version):
@@ -138,6 +191,8 @@ def inspect_crate(package, source_lock, cache, staging):
         raise RuntimeError("Crate has no package metadata: " + prefix)
     metadata = tomllib.loads(files["Cargo.toml"].decode("utf-8"))
     declaration = metadata.get("package", {})
+    if declaration.get("name") != name or declaration.get("version") != version:
+        raise RuntimeError("Crate package metadata identity mismatch: " + prefix)
     expression = declaration.get("license", "")
     if not isinstance(expression, str) or not expression.strip():
         raise RuntimeError("Unresolved license expression: " + prefix)
@@ -173,6 +228,10 @@ def inspect_crate(package, source_lock, cache, staging):
                 path = write_bytes(staging, f"original-notices/{prefix}/upstream/{relative}", content)
                 notices.append({"path": path, "sha256": digest(content), "origin": "upstream_crate_vcs_commit",
                                 "url": link, "commit": commit, "git_blob_sha1_observed": git_blob(content)})
+    mapping_proof = None
+    mapping = source_lock.get("repository_mappings", {}).get(prefix)
+    if not notices and mapping:
+        notices, mapping_proof = mapped_repository_notices(package, declaration, vcs, mapping, cache, staging)
     if not notices and set(identifiers) & PERMISSIVE_NOTICE_REQUIRED:
         raise RuntimeError("Original permissive copyright/licence notice missing: " + prefix)
     for identifier in identifiers:
@@ -183,6 +242,7 @@ def inspect_crate(package, source_lock, cache, staging):
         "archive_bytes": len(raw), "archive_path": archive_path, "license_expression": expression,
         "license_identifiers": identifiers, "authors_as_declared": declaration.get("authors", []),
         "repository": repository, "vcs": vcs, "notices": notices,
+        "repository_mapping_proof": mapping_proof,
         "standard_text_only": not bool(notices),
         "covered_source": "Complete original checksum-authenticated crate archive is included.",
     }
