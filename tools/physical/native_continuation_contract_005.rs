@@ -36,7 +36,7 @@ fn main() {
         let endpoint_separated=prefix.is_none_or(|t| {
             let p=a.transform_at(t);let q=b.transform_at(t);let inv=p.rotation.inverse();
             let relative=Pose::from_parts(inv*(q.translation-p.translation),inv*q.rotation);
-            matches!(dispatcher.intersection_test(&relative,&shape,&shape),Ok(false))
+            matches!(dispatcher.intersection_test(&relative,&shape,&shape),Ok(result) if !result.intersecting)
         });
         let expected_policy=match policy {
             "positive"=>prefix.is_some_and(|t| t>0.0&&t<1.0),

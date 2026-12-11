@@ -1,0 +1,13 @@
+ES_COLLISION005_COMMAND {"label": "rustc", "code": 0, "elapsed_s": 0.01597314400000016}
+ES_COLLISION005_COMMAND {"label": "cargo", "code": 0, "elapsed_s": 0.015799192000002904}
+ES_COLLISION005_COMMAND {"label": "seed-fetch", "code": 0, "elapsed_s": 1.7342649149999971}
+ES_COLLISION005_COMMAND {"label": "wrapper-features", "code": 0, "elapsed_s": 0.10340586499999915}
+ES_COLLISION005_COMMAND {"label": "resolved-features", "code": 0, "elapsed_s": 0.06511703900000043}
+ES_COLLISION005_COMMAND {"label": "build", "code": 101, "elapsed_s": 39.533958969}
+Traceback (most recent call last):
+  File "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/tools/physical/native_collision_operational_005.py", line 200, in build_run
+    command(["cargo", "+" + RUST_TOOLCHAIN, "build", "--offline", "--locked", "-j", str(args.jobs)],
+  File "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/tools/physical/native_collision_probe_005.py", line 43, in command
+    raise RuntimeError(label + " failed; inspect " + str(output / row["log"]))
+RuntimeError: build failed; inspect /home/runner/work/_temp/contract-collision-empty-capsule-scoped-normal-rotation-continuation-v3/evidence/operational/build.log
+

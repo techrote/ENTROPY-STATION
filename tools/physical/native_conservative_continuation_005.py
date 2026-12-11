@@ -81,7 +81,7 @@ def apply_conservative_continuation(source: Path, reports: Path):
     // Only an explicitly separated start can admit the new continuation.
     // Initial contact/overlap and unsupported intersection queries retain
     // their existing contact-solver path.
-    if !matches!(dispatcher.intersection_test(&initial,shape1,shape2),Ok(false)) {
+    if !matches!(dispatcher.intersection_test(&initial,shape1,shape2),Ok(result) if !result.intersecting) {
         return None;
     }
     let radius = |shape: &dyn Shape, sweep: &Sweep| {

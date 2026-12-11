@@ -15,7 +15,7 @@ fn entropy_zero_gap_safe_fraction(
         Pose::from_parts(inverse*(b.translation-a.translation), inverse*b.rotation)
     };
     let initial = relative_pose(&sweep1.transform_at(0.0), &sweep2.transform_at(0.0));
-    if matches!(dispatcher.intersection_test(&initial,shape1,shape2), Ok(true)) {
+    if matches!(dispatcher.intersection_test(&initial,shape1,shape2), Ok(result) if result.intersecting) {
         #[cfg(debug_assertions)]
         ENTROPY_ZERO_GAP_CONTINUATION[3].fetch_add(1, core::sync::atomic::Ordering::Relaxed);
         return None;

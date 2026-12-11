@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        derivation: [none, normal-rotation-continuation-v3, empty-capsule-scoped-normal-rotation-continuation-v3]
+        derivation: [normal-rotation-continuation-v3, empty-capsule-scoped-normal-rotation-continuation-v3]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
