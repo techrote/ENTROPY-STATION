@@ -134,7 +134,7 @@ func load_package(index: int) -> Dictionary:
 
 func _refresh() -> void:
 	_refreshing = true
-	_json.text = JSON.stringify(document.machinery, "\t")
+	_json.text = JSON.stringify(document.machinery, "\t", true, true)
 	_components.clear()
 	for machine in document.machinery.get("mechanisms", []):
 		for component in machine.components:

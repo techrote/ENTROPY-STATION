@@ -52,7 +52,7 @@ func run() -> void:
 	if FileAccess.file_exists(destination): DirAccess.remove_absolute(destination)
 	dock.find_child("MachinerySavePath", true, false).text = destination
 	check("invalid_pending_json_cannot_save_or_replace_working_copy", not dock.save_metadata().ok and not FileAccess.file_exists(destination) and dock.get_package_state().machinery == state.machinery)
-	editor.text = JSON.stringify(state.machinery)
+	editor.text = JSON.stringify(state.machinery, "", true, true)
 	var saved: Dictionary = dock.save_metadata()
 	check("explicit_validated_save_writes_exact_machine_state", saved.ok and JSON.parse_string(FileAccess.get_file_as_string(destination)) == state.machinery, saved)
 	var reloaded = Document.new()
@@ -61,6 +61,10 @@ func run() -> void:
 	var invalid: Dictionary = state.machinery.duplicate(true)
 	invalid.mechanisms[0].components[0].pivot_px = [-1, 600]
 	check("out_of_frame_pivot_is_rejected", not reloaded.apply_machinery(invalid).ok and reloaded.machinery == state.machinery)
+	var stale_clearance: Dictionary = state.machinery.duplicate(true)
+	stale_clearance.mechanisms[0].components[0].translation_m[0] -= 0.01
+	var stale_rejected: Dictionary = reloaded.apply_machinery(stale_clearance)
+	check("changed_motion_explicitly_invalidates_clearance_metadata", not stale_rejected.ok and str(stale_rejected).contains("Registered carrier changed") and reloaded.machinery == state.machinery, stale_rejected)
 	var stale := FileAccess.open(destination, FileAccess.WRITE)
 	stale.store_string("{\"external_edit\":true}\n")
 	stale.close()

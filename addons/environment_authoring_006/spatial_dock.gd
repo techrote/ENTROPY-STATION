@@ -154,7 +154,7 @@ func save_to_path(path: String) -> Dictionary:
 	var file := FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null:
 		return _save_rejection("Cannot write the selected directory.")
-	file.store_string(JSON.stringify(checked.layout, "\t") + "\n")
+	file.store_string(JSON.stringify(checked.layout, "\t", true, true) + "\n")
 	file.close()
 	var result := DirAccess.rename_absolute(temporary, path)
 	if result != OK:
@@ -189,7 +189,7 @@ func _refresh() -> void:
 	if not is_instance_valid(_json):
 		return
 	_refreshing = true
-	_json.text = JSON.stringify(_document, "\t")
+	_json.text = JSON.stringify(_document, "\t", true, true)
 	_canvas.call("set_document", _document, _texture)
 	_records.clear()
 	for section in ["surfaces", "obstacles", "ladders", "anchors", "volumes", "fx_regions"]:
@@ -249,7 +249,7 @@ func _edit_point(section: String, id: String, index: int, point: Vector2) -> boo
 				record.rect_px[2] = maxf(1.0, value[0] - float(record.rect_px[0]))
 				record.rect_px[3] = maxf(1.0, value[1] - float(record.rect_px[1]))
 		_canvas.call("set_document", _document, _texture)
-		_json.text = JSON.stringify(_document, "\t")
+		_json.text = JSON.stringify(_document, "\t", true, true)
 		_status.text = "Unsaved source-pixel edit: %s [%0.2f, %0.2f]." % [id, point.x, point.y]
 		return true
 	return false

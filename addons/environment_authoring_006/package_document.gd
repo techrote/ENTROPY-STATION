@@ -90,7 +90,7 @@ func save_machinery(path: String = "") -> Dictionary:
 	var temporary := target + ".workbench006-%s.tmp" % Time.get_ticks_usec()
 	var file := FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null: return rejected("The selected output directory is not writable.")
-	file.store_string(JSON.stringify(machinery, "\t") + "\n")
+	file.store_string(JSON.stringify(machinery, "\t", true, true) + "\n")
 	file.close()
 	# Recheck the optimistic version fence after preparation, before replacement.
 	if FileAccess.file_exists(target) and (expected.is_empty() or FileAccess.get_sha256(target) != expected):

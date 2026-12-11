@@ -10,6 +10,7 @@ signal interaction_focus_changed(anchor: Dictionary)
 const Guard = preload("res://presentation/spatial_006/layout_guard.gd")
 const SavedPose = preload("res://presentation/spatial_006/saved_pose_guard.gd")
 const Actor = preload("res://presentation/spatial_006/traversal_fixture.gd")
+const PassageClearance = preload("res://presentation/machinery_006/passage_clearance.gd")
 const COLLISION_BIT := 1 << 19
 var _layout: Dictionary = {}
 var _frame: Node3D
@@ -24,6 +25,8 @@ var _camera_pan := Vector2.ZERO
 var _camera_policy: Dictionary = {}
 var _obstacles: Dictionary = {}
 var _gate_passability: Dictionary = {}
+var _gate_geometry: Dictionary = {}
+var _gate_states: Dictionary = {}
 var _anchor_positions: Dictionary = {}
 var _anchor_records: Dictionary = {}
 var _light_nodes: Array[OmniLight3D] = []
@@ -126,6 +129,8 @@ func clear_layout() -> void:
 	_layout.clear()
 	_obstacles.clear()
 	_gate_passability.clear()
+	_gate_geometry.clear()
+	_gate_states.clear()
 	_anchor_positions.clear()
 	_anchor_records.clear()
 	_light_nodes.clear()
@@ -325,26 +330,91 @@ func get_passage_admission(anchor_id: String) -> Dictionary:
 	return _passage_admission(anchor_id)
 
 func _passage_admission(anchor_id: String) -> Dictionary:
+	var admitted := get_gate_passability()
 	var anchor_required := str(_anchor_records.get(anchor_id, {}).get("required_machine_id", ""))
-	if not anchor_required.is_empty() and not _gate_passability.get(anchor_required, false):
+	if not anchor_required.is_empty() and not admitted.get(anchor_required, false):
 		return {"ok": false, "kind": "blocked_passage", "reason": "The destination passage requires an accepted open state.", "anchor_id": anchor_id, "required_machine_id": anchor_required}
 	for connection in _layout.get("connections", []):
 		if connection.anchor_id != anchor_id:
 			continue
 		var required := str(connection.get("required_machine_id", ""))
-		if not required.is_empty() and not _gate_passability.get(required, false):
+		if not required.is_empty() and not admitted.get(required, false):
 			return {"ok": false, "kind": "blocked_passage", "reason": "The connected passage requires an accepted open state.", "anchor_id": anchor_id, "required_machine_id": required}
 	return {"ok": true}
 
-func apply_gate_state(machinery_id: String, passable: bool) -> int:
+func configure_gate_clearance(package: Dictionary) -> Dictionary:
+	## Bind measured art/capsule metadata before applying completed snapshots.
+	var geometry: Dictionary = {}
+	for definition: Dictionary in package.get("mechanisms", []):
+		var checked: Dictionary = PassageClearance.validate_definition(definition)
+		if not checked.ok:
+			return checked
+		var value: Dictionary = checked.geometry
+		if value.is_empty():
+			continue
+		var binding: Dictionary = value.binding
+		if _layout.image_size_px != binding.dimensions_px or _layout.extent_m != binding.extent_m:
+			return {"ok": false, "reason": "Active spatial frame differs from measured gate clearance."}
+		for field: String in ["height_m", "crouch_height_m", "radius_m", "z_m"]:
+			if _layout.actor.get(field) != binding.standing_capsule[field]:
+				return {"ok": false, "reason": "Active capsule differs from measured gate clearance."}
+		if not _obstacles.has(binding.gate_id):
+			return {"ok": false, "reason": "Measured passage proxy is absent from the active layout."}
+		var record: Dictionary = _obstacles[binding.gate_id].get_meta("spatial_record", {})
+		if record.get("points_px") != binding.gate_points_px or record.get("machinery_id") != definition.id:
+			return {"ok": false, "reason": "Active passage proxy differs from measured gate clearance."}
+		var supporting_floor: Dictionary = {}
+		for surface: Dictionary in _layout.get("surfaces", []):
+			if surface.id == binding.support_surface.id:
+				supporting_floor = surface
+		if supporting_floor != binding.support_surface:
+			return {"ok": false, "reason": "Active supporting floor differs from measured gate clearance."}
+		geometry[str(definition.id)] = value.duplicate(true)
+	_gate_geometry = geometry
+	for machine_id: String in geometry:
+		var value: Dictionary = geometry[machine_id]
+		if value.model != "overhead_boundary":
+			continue
+		var body: StaticBody3D = _obstacles[value.binding.gate_id]
+		var record: Dictionary = body.get_meta("spatial_record", {})
+		var gate_x := float(value.binding.gate_points_px[0][0])
+		var top_px := float(value.binding.gate_points_px[1][1])
+		# The actual collision edge follows the registered hem. The route's
+		# one-pixel admission allowance covers native contact margin; it is not
+		# an extra invisible strip on the collider. It remains overhead when
+		# a crouched actor can pass, so native can_stand still sees the membrane.
+		var bottom := pixel_to_art(Vector2(gate_x, float(value.rest_boundary_px)), float(record.z_m))
+		var top := pixel_to_art(Vector2(gate_x, top_px), float(record.z_m))
+		var collision := body.get_child(0) as CollisionShape3D
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(float(record.get("thickness_m", 0.06)), absf(top.y - bottom.y), float(record.get("depth_m", 0.6)))
+		collision.shape = shape
+		collision.rotation = Vector3.ZERO
+		collision.position = (top + bottom) * 0.5
+		collision.force_update_transform()
+		body.set_meta("overhead_gate", true)
+		body.force_update_transform()
+	return {"ok": true}
+
+func apply_gate_state(machinery_id: String, passable: bool, accepted_state: Dictionary = {}) -> int:
 	## Read-only projection of an accepted external/fixture-authority state; never command acceptance.
 	_gate_passability[machinery_id] = passable
+	if not accepted_state.is_empty():
+		_gate_states[machinery_id] = accepted_state.duplicate(true)
 	var changed := 0
 	for body in _obstacles.values():
 		var record: Dictionary = body.get_meta("spatial_record", {})
 		if str(record.get("machinery_id", "")) == machinery_id:
-			body.collision_layer = 0 if passable or not _fixture_authority or not record.get("fixture_collision", true) else COLLISION_BIT
-			body.set_meta("passable", passable)
+			var physically_disabled := passable
+			if body.get_meta("overhead_gate", false) and _gate_states.has(machinery_id):
+				var state: Dictionary = _gate_states[machinery_id]
+				var binding: Dictionary = _gate_geometry[machinery_id].binding
+				var travel: Array = binding.translation_m
+				body.position = Vector3(float(travel[0]), float(travel[1]), float(travel[2])) * float(state.get("position_fraction", 0.0))
+				body.force_update_transform()
+				physically_disabled = not bool(state.get("installed", true))
+			body.collision_layer = 0 if physically_disabled or not _fixture_authority or not record.get("fixture_collision", true) else COLLISION_BIT
+			body.set_meta("passable", physically_disabled)
 			changed += 1
 	return changed
 
@@ -409,8 +479,44 @@ func get_actor_pose() -> Dictionary:
 static func inspect_saved_pose(layout_source: Variant, saved: Dictionary, accepted_gate_passability: Dictionary = {}) -> Dictionary:
 	return SavedPose.inspect(layout_source,saved,accepted_gate_passability)
 
-func get_gate_passability() -> Dictionary:
-	return _gate_passability.duplicate()
+static func project_gate_passability(package: Dictionary, snapshots: Dictionary, saved_pose: Dictionary) -> Dictionary:
+	## Dormant admission derives from the saved stance, never the outgoing actor.
+	var result: Dictionary = {}
+	for definition: Dictionary in package.get("mechanisms", []):
+		var machine_id := str(definition.id)
+		var state: Dictionary = snapshots.get(machine_id, {}).get("state", {})
+		var checked: Dictionary = PassageClearance.validate_definition(definition)
+		result[machine_id] = _clearance_admits(checked.get("geometry", {}), state, bool(saved_pose.get("crouching", false))) if checked.ok else false
+	return result
+
+static func _clearance_admits(geometry: Dictionary, state: Dictionary, crouching: bool) -> bool:
+	if geometry.is_empty():
+		return bool(state.get("passable", false))
+	if not state.get("installed", true):
+		return true
+	var capsule: Dictionary = geometry.binding.standing_capsule
+	var height := float(capsule.crouch_height_m if crouching else capsule.height_m)
+	var threshold := PassageClearance.threshold_for_height(geometry, height)
+	return is_finite(threshold) and float(state.get("position_fraction", 0.0)) >= threshold
+
+func get_gate_passability(saved_pose: Dictionary = {}) -> Dictionary:
+	var result := _gate_passability.duplicate()
+	var pose: Dictionary = get_actor_pose() if saved_pose.is_empty() else saved_pose
+	for machine_id: String in _gate_geometry:
+		if _gate_states.has(machine_id):
+			result[machine_id] = _clearance_admits(_gate_geometry[machine_id], _gate_states[machine_id], bool(pose.get("crouching", false)))
+	return result
+
+func get_passage_clearance_label(machine_id: String) -> String:
+	if not _gate_geometry.has(machine_id) or not _gate_states.has(machine_id):
+		return ""
+	var geometry: Dictionary = _gate_geometry[machine_id]
+	var state: Dictionary = _gate_states[machine_id]
+	if _clearance_admits(geometry, state, false):
+		return "Passage clear"
+	if _clearance_admits(geometry, state, true):
+		return "Crouched passage clear" if get_actor_pose().get("crouching", false) else "Crouch to pass"
+	return "Passage obstructed"
 
 func get_gate_occupancy(machinery_id: String) -> Dictionary:
 	## An input to the owning laboratory/physical authority, never automatic command acceptance.
@@ -429,7 +535,7 @@ func get_gate_occupancy(machinery_id: String) -> Dictionary:
 	return {"ok": true, "occupied": occupied, "machine_id": machinery_id, "proxy_ids": proxy_ids, "authority": "builtin_godot_collision_fixture_observation"}
 
 func restore_actor_pose(saved: Dictionary, retiring_bodies: Array[RID] = []) -> Dictionary:
-	var admission := SavedPose.inspect(_layout,saved,get_gate_passability())
+	var admission := SavedPose.inspect(_layout,saved,get_gate_passability(saved))
 	if not admission.ok:return admission
 	if not is_instance_valid(_actor) or not _fixture_authority or saved.get("environment_id") != _layout.get("environment_id"):
 		return {"ok": false, "reason": "Fixture authority and matching environment required for local restoration."}
@@ -466,7 +572,7 @@ func teleport_to_anchor(anchor_id: String, facing: float = 1.0, retiring_bodies:
 	pose.facing = facing
 	pose.crouching = crouch
 	pose.erase("lane")
-	if not SavedPose.inspect(_layout, pose, get_gate_passability()).ok or not _actor.call("can_place_at", target, crouch, retiring_bodies):
+	if not SavedPose.inspect(_layout, pose, get_gate_passability(pose)).ok or not _actor.call("can_place_at", target, crouch, retiring_bodies):
 		return false
 	_actor.call("restore_fixture_pose", target, facing, crouch)
 	_initialize_actor_framing()

@@ -2,6 +2,7 @@ extends CharacterBody3D
 ## Built-in Godot collision laboratory fixture, never Rapier or expedition authority.
 ## Foot-origin actor. The independent capsule resolves authored proxy geometry only.
 const Model = preload("res://presentation/exhibition/preview_actor.gd")
+const PassageClearance = preload("res://presentation/machinery_006/passage_clearance.gd")
 const COLLISION_BIT := 1 << 19
 var standing_height_m: float = 1.65
 var crouch_height_m: float = 1.0
@@ -37,7 +38,7 @@ func configure(settings: Dictionary, frame: Node3D) -> void:
 	floor_snap_length = 0.20
 	floor_stop_on_slope = true
 	floor_constant_speed = true
-	safe_margin = 0.005
+	safe_margin = PassageClearance.NATIVE_SAFE_MARGIN_M
 	collision_layer = COLLISION_BIT
 	collision_mask = COLLISION_BIT
 	_shape = CapsuleShape3D.new()

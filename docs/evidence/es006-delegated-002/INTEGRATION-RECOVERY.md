@@ -51,3 +51,21 @@ fixture while allowing arbitrary evidence destinations; fresh focused result is2
 The adverse qualification and diagnostic receipt are retained separately. Final
 geometric partial-motion acceptance remains pending and is not claimed by an early
 recovery evaluator built from this checkpoint.
+
+
+## Geometric passage checkpoint
+
+The inherited completed-travel cutoffs are replaced by independently measured,
+source-bound aperture clearances from specialist `b1b2508`. Horizontal gates use
+the unchanged native capsule radius. The membrane retains an actual overhead
+collision shape at its registered moving hem, while route admission derives from
+the active or saved stance. Crouching never disables that overhead collision; the
+native standing query therefore still sees the membrane. Dormant save preflight,
+staged collision and restored actor stance use the same accepted snapshot.
+
+Full-precision authoring JSON is now required: the measured capsule-foot values
+exposed rounding in the default serializer. A preserved adverse receipt records
+that failure. Corrected package round-trip is24/24 and explicitly rejects stale
+motion/clearance metadata; restored open-passage regression remains29/29. These
+focused receipts are development evidence, pending cumulative exact-source and
+cross-process crossover/stance qualification. No final acceptance is claimed here.

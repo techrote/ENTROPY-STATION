@@ -179,6 +179,9 @@ func load_environment_index(index: int, restore: Dictionary = {}, arrival_anchor
 	var layout_result: Dictionary = next_spatial.load_layout(str(entry.spatial), next_renderer)
 	if not layout_result.ok:
 		return _discard(next_stage, "Spatial sidecar rejected: " + str(layout_result.get("errors", [])))
+	var clearance_result: Dictionary = next_spatial.configure_gate_clearance(next_machinery.get_package())
+	if not clearance_result.ok:
+		return _discard(next_stage, "Passage clearance rejected: " + str(clearance_result.get("reason", "unknown")))
 	var saved: Dictionary = restore if not restore.is_empty() else _locations.get(str(entry.id), {})
 	if not saved.is_empty():
 		var state_result: Dictionary = next_fixture.restore_state(saved.get("machinery", {}))
@@ -189,7 +192,7 @@ func load_environment_index(index: int, restore: Dictionary = {}, arrival_anchor
 		var snapshot_result: Dictionary = next_machinery.apply_snapshot(id, snapshots[id])
 		if not snapshot_result.ok:
 			return _discard(next_stage, "Initial presentation snapshot rejected: " + str(snapshot_result.get("reason", "unknown")))
-		next_spatial.apply_gate_state(id, bool(snapshots[id].state.get("passable", false)))
+		next_spatial.apply_gate_state(id, bool(snapshots[id].state.get("passable", false)), snapshots[id].state)
 	# Restore collision gates before the actor: a valid saved pose can occupy the
 	# doorway opened by that same saved authoritative fixture state.
 	# Both staged locations briefly share one World3D. Ignore only bodies which
@@ -301,7 +304,7 @@ func _accept_fixture_snapshot(machine_id: String, snapshot: Dictionary) -> void:
 	if not result.ok:
 		_reject("Fixture snapshot rejected: " + str(result.get("reason", "unknown")))
 		return
-	spatial.apply_gate_state(machine_id, bool(snapshot.state.get("passable", false)))
+	spatial.apply_gate_state(machine_id, bool(snapshot.state.get("passable", false)), snapshot.state)
 
 func _route_command(request: Dictionary) -> void:
 	var result: Dictionary = fixture.command(request)
@@ -462,10 +465,8 @@ func restore_session(path: String = "") -> Dictionary:
 			var restored: Dictionary = probe.restore_state(saved.locations[id].machinery) if configured.ok else configured
 			if not restored.ok:
 				return {"ok": false, "reason": "Dormant machinery save rejected: " + str(restored.get("reason", "unknown"))}
-			var passability: Dictionary = {}
 			var states: Dictionary = probe.snapshots()
-			for machine_id: String in states:
-				passability[machine_id] = bool(states[machine_id].state.get("passable", false))
+			var passability: Dictionary = Spatial.project_gate_passability(package, states, saved.locations[id].actor)
 			var pose_check: Dictionary = Spatial.inspect_saved_pose(str(entry.spatial), saved.locations[id].actor, passability)
 			if not pose_check.ok:
 				return {"ok": false, "reason": "Dormant actor save rejected: " + str(pose_check.get("reason", "unknown"))}
@@ -686,11 +687,14 @@ func _refresh_context() -> void:
 		_context.text = ("F · " if nearest.get("in_reach", false) else "Nearby · ") + title
 		if not nearest.get("in_reach", false):
 			_context.text += " · %.1f m from fixture hand" % float(nearest.get("distance_m", 0))
-		var machine_id: String = str(nearest.get("machinery_id", ""))
+		var machine_id: String = str(nearest.get("machinery_id", nearest.get("required_machine_id", "")))
 		if not machine_id.is_empty():
 			var state: Dictionary = fixture.get_state(machine_id)
 			if not state.is_empty():
 				_context.text += "  |  power %d%% · damage %d%%" % [roundi(float(state.get("power_fraction", 0)) * 100), roundi(float(state.get("damage_fraction", 0)) * 100)]
+			var clearance_label: String = spatial.get_passage_clearance_label(machine_id)
+			if not clearance_label.is_empty():
+				_context.text += "  |  " + clearance_label
 
 func _focus_changed(_anchor: Dictionary) -> void:
 	_refresh_context()
