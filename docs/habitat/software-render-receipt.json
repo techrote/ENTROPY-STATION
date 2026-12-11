@@ -1,0 +1,74 @@
+{
+  "source_commit": "4583fbb7a1a11723a253fafdb9e437919e7cbbfe",
+  "source_tree": "4b66ce6447e724f75efcacc7a4d6d7055f73eade",
+  "renderer": "Compatibility / Mesa llvmpipe software",
+  "hardware_gameplay_qualified": false,
+  "results": [
+    {
+      "name": "arrival",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--rendering-method",
+        "gl_compatibility",
+        "--display-driver",
+        "x11",
+        "--audio-driver",
+        "Dummy",
+        "--resolution",
+        "1920x1080",
+        "--scene",
+        "res://scenes/laboratories/habitat/habitat_lab.tscn",
+        "--",
+        "--habitat-screenshot=/workspace/scratch/51090efcdb13/habitat-reference-images/arrival.png"
+      ],
+      "returncode": 0,
+      "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\nOpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)\n\nHABITAT_SCREENSHOT /workspace/scratch/51090efcdb13/habitat-reference-images/arrival.png\n",
+      "stderr": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.\n     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)\n"
+    },
+    {
+      "name": "campaign",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--rendering-method",
+        "gl_compatibility",
+        "--display-driver",
+        "x11",
+        "--audio-driver",
+        "Dummy",
+        "--resolution",
+        "1920x1080",
+        "--script",
+        "tests/habitat/test_expedition.gd",
+        "--",
+        "--habitat-capture-dir=/workspace/scratch/51090efcdb13/habitat-reference-images"
+      ],
+      "returncode": 0,
+      "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\nOpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)\n\n{\"checks\":149,\"evidence\":\"actual graph plus generated world plus gameplay plus filesystem; headless functionality only\",\"failures\":[],\"findings\":{\"campaign_ledger\":{\"energy_residual_j\":-0.0000057220458984375,\"ledger\":{\"battery_charge_j\":0.0,\"battery_discharge_j\":1910.40000000005,\"combustion_heat_j\":0.0,\"electrical_consumed_j\":279590.400000007,\"electrical_generated_j\":277680.0,\"external_energy_in_j\":617066.666666685,\"external_energy_out_j\":6556553.55469488,\"external_mass_in_kg\":0.0,\"external_mass_out_kg\":6.52061943226517,\"gas_external_in_mol\":{},\"gas_external_out_mol\":{\"N2\":51.8797928470956,\"O2\":13.7908310099874},\"initial_energy_j\":4510669957.47747,\"initial_mass_kg\":4359.72178352298,\"mechanical_work_out_j\":155127.0,\"radiated_heat_j\":317363.85446745},\"mass_residual_kg\":0.000000000000909494701772928,\"totals\":{\"energy_j\":4504730470.58944,\"gas_mol\":{\"N2\":118083.154934416,\"O2\":31389.1930838322},\"mass_kg\":4353.20116409071}},\"remaining_air_mol\":{\"N2\":30996.9734689801,\"O2\":8239.70180820988},\"restored_refuge\":{\"elapsed_s\":159.199999999995,\"oxygen_partial_pa\":18479.5088161766,\"pressure_pa\":87997.6610294123,\"temperature_k\":300.003306818628},\"survivor\":{\"attack_cooldown_s\":0.0,\"authorized_player\":false,\"energy_j\":0.0,\"goal\":\"seek_breathable_shelter\",\"health\":93.9869034820849,\"id\":\"anchorage:survivor\",\"kind\":\"survivor\",\"label\":\"Stranded salvager\",\"last_seen_player_sector\":\"\",\"memory_remaining_s\":0.0,\"move_cooldown_s\":0.0,\"observations\":{\"anchorage:coolant_gallery\":{\"environment\":{\"energy_j\":48696570.2374091,\"fire_w\":0.0,\"gas_mol\":{\"N2\":6574.3270710124,\"O2\":1747.60593026912},\"generation\":0,\"id\":\"anchorage:coolant_gallery\",\"oxygen_partial_pa\":7423.79655161349,\"pressure_pa\":35351.4121505405,\"radiation_sv_s\":0.0,\"temperature_k\":281.513979218532,\"volume_m3\":551.0},\"observed_s\":159.199999999995}},\"repair_parts\":0,\"repairs\":0,\"sector_id\":\"anchorage:coolant_gallery\"}},\"suite\":\"habitat_integrated_expedition\"}\n",
+      "stderr": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.\n     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)\n"
+    }
+  ],
+  "images": {
+    "arrival.png": {
+      "sha256": "894b3ce2ec6096d21673253d195435479e30e77c068774dbf0bf7aa3f1494b65",
+      "bytes": 218467,
+      "width": 1920,
+      "height": 1080
+    },
+    "district-chart.png": {
+      "sha256": "17ea17fc48fb85e9a1dfecf4b14262b7162d24bd24598e20e337246255cc19a3",
+      "bytes": 203810,
+      "width": 1920,
+      "height": 1080
+    },
+    "restored-refuge.png": {
+      "sha256": "648d09e8700f371ec1771614e894797d18c7241970531687bd24ae2133fa92dc",
+      "bytes": 246271,
+      "width": 1920,
+      "height": 1080
+    }
+  }
+}

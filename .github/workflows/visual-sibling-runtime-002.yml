@@ -1,0 +1,66 @@
+name: ES-VISUAL-002 actual sibling runtime boundary
+on:
+  push:
+    branches: [work/visual-sibling-runtime-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-sibling-runtime-002-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  habitat-fx-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Acquire pinned shared-baseline engine
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Fetch exactly the authenticated habitat revision
+        run: git fetch --depth=1 origin 12ad0396b05654d37366b87aebfe781201632dbc
+      - name: Qualify reviewed product adapter and isolated actual runtime data
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "presentation/exhibition")
+          from run_checks import run
+          out = pathlib.Path("out/sibling-runtime-evidence").resolve()
+          out.mkdir(parents=True, exist_ok=True)
+          engine = os.environ["ES_GODOT"]
+          headless = [engine,"--headless","--audio-driver","Dummy","--path","."]
+          checks = [run(headless+["--editor","--import"],"product-import",out,360)]
+          checks.append(run(headless+["--script","res://tests/visual/fx_smoke.gd"],"reviewed-adapter-smoke",out,240))
+          checks.append(run([sys.executable,"tests/visual/fx_actual_habitat_stage.py","--godot",engine,
+                             "--output",str(out/"actual-runtime")],"isolated-actual-donor-boundary",out,300))
+          receipt = {"schema_version":1,"status":"PASS" if all(c["passed"] for c in checks) else "FAIL",
+              "tests":checks,"evidence_kind":"actual_sibling_runtime_data_boundary_headless",
+              "donor_commit":"12ad0396b05654d37366b87aebfe781201632dbc",
+              "reviewed_adapter_base_commit":"3dfac64255094ea8e5cdcc1237974f82d918414f",
+              "cumulative_gameplay_integration_qualified":False,"physical_body_integration_qualified":False,
+              "hardware_performance_acceptance":"NOT_CLAIMED"}
+          (out/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          raise SystemExit(0 if receipt["status"] == "PASS" else 1)
+          PY
+      - name: Preserve source identities, actual emitted data and adverse logs
+        if: always()
+        run: |
+          if [ -d out/sibling-runtime-evidence ]; then
+            mkdir -p presentation/fx/evidence/runtime-boundary-${{ github.run_id }}
+            cp -a out/sibling-runtime-evidence/. presentation/fx/evidence/runtime-boundary-${{ github.run_id }}/
+            git config user.name "Entropy Visual Qualification"
+            git config user.email "261801702+techrote@users.noreply.github.com"
+            git add -f presentation/fx/evidence
+            git commit -m "Actual staged habitat-to-FX runtime boundary evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-sibling-runtime-evidence-002-${{ github.run_id }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-sibling-runtime-${{ github.sha }}
+          path: |
+            out/sibling-runtime-evidence/
+            out/visual-toolchain/godot-receipt.json
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,1405 @@
+{
+  "schema_version": 1,
+  "mission": "ES-HABITAT-SIMULATION-RENAISSANCE-003",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "tracked_source_dirty": false,
+  "qualification_scope": "complete-headless",
+  "started_utc": "2026-12-11T00:39:55Z",
+  "source_commit": "e85567d93cdefe1429dbc4ec52303868e61dc7d9",
+  "source_tree": "2577b9bdd1e8e892158df1b80087cb0de5a665b0",
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "engine_executable_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "upstream_archive": null,
+  "checks": [
+    {
+      "name": "foundation-static",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_foundation.py"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 0.023707
+    },
+    {
+      "name": "import",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--editor",
+        "--import"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 5.343431
+    },
+    {
+      "name": "foundation-smoke",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--script",
+        "tests/foundation/smoke.gd"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 0.153587
+    },
+    {
+      "name": "test_cascade_recovery",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--script",
+        "tests/habitat/test_cascade_recovery.gd"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 7.719604,
+      "suite_receipts": [
+        {
+          "checks": 163,
+          "evidence": "Actual generated world, graph, player resource actions, autonomous responses and filesystem; headless only",
+          "failures": [],
+          "findings": {
+            "cooling": {
+              "battery_after_j": 333723.599999955,
+              "battery_before_j": 355323.599999955,
+              "cooled_generator_k": 332.589488127924,
+              "duration_s": 27.0
+            },
+            "fault": {
+              "breaker": {
+                "breaker_closed": false,
+                "capacity_w": 4000.0,
+                "generation": 1,
+                "id": "anchorage:service_bus",
+                "tripped": true,
+                "voltage_v": 48.0
+              },
+              "coolant_kg": 0.0,
+              "elapsed_s": 383.500000000019,
+              "generator": {
+                "ambient_conductance_w_k": 8.0,
+                "circuit_id": "anchorage:service_bus",
+                "compartment_id": "anchorage:switchroom",
+                "coolant_conductance_w_k": 120.0,
+                "coolant_pump_id": "anchorage:coolant_pump",
+                "coolant_reservoir_id": "anchorage:coolant_reservoir",
+                "damaged": false,
+                "delivered_w": 0.0,
+                "demand_w": 0.0,
+                "enabled": false,
+                "flow_mol_s": 0.0,
+                "gas_source_id": "",
+                "generation": 3,
+                "generation_w": 3000.0,
+                "generator_efficiency": 0.45,
+                "heat_capacity_j_k": 6000.0,
+                "heat_fraction": 1.0,
+                "id": "anchorage:generator",
+                "kind": "generator",
+                "operating_state": "tripped",
+                "output_w": 0.0,
+                "power_fraction": 0.0,
+                "priority": 5,
+                "reset_temperature_k": 335.0,
+                "target_compartment_id": "",
+                "target_pressure_pa": 90000.0,
+                "temperature_k": 364.806262639823,
+                "trip_temperature_k": 365.0,
+                "tripped": true
+              },
+              "robot": {
+                "attack_cooldown_s": 0.0,
+                "authorized_player": false,
+                "energy_j": 356932.000000045,
+                "goal": "inspect_local_infrastructure",
+                "health": 100.0,
+                "id": "anchorage:maintenance_robot",
+                "kind": "maintenance_robot",
+                "label": "Inherited maintenance unit",
+                "last_seen_player_sector": "",
+                "memory_remaining_s": 0.0,
+                "move_cooldown_s": 0.0,
+                "observations": {
+                  "anchorage:switchroom": {
+                    "environment": {
+                      "energy_j": 73460035.6558523,
+                      "fire_w": 0.0,
+                      "gas_mol": {
+                        "N2": 9806.11145188627,
+                        "O2": 2606.68785429888
+                      },
+                      "generation": 0,
+                      "id": "anchorage:switchroom",
+                      "oxygen_partial_pa": 14218.0714172502,
+                      "pressure_pa": 67705.1019869057,
+                      "radiation_sv_s": 0.0,
+                      "temperature_k": 284.712940954175,
+                      "volume_m3": 434.0
+                    },
+                    "observed_s": 383.500000000019
+                  }
+                },
+                "repair_parts": 1,
+                "repairs": 0,
+                "sector_id": "anchorage:switchroom"
+              },
+              "since_energised_s": 364.000000000019
+            },
+            "physical_request_counts": {
+              "construction_attachment_request": 1,
+              "inventory_mass_update_request": 7,
+              "pressure_flow_request": 5901
+            },
+            "recovered": {
+              "balance": {
+                "energy_residual_j": 9.5367431640625e-07,
+                "ledger": {
+                  "battery_charge_j": 26276.4000000519,
+                  "battery_discharge_j": 26276.3999999997,
+                  "combustion_heat_j": 0.0,
+                  "electrical_consumed_j": 1116886.39999989,
+                  "electrical_generated_j": 1116886.39999997,
+                  "external_energy_in_j": 26989309.7777761,
+                  "external_energy_out_j": 57621637.5765106,
+                  "external_mass_in_kg": 20.0,
+                  "external_mass_out_kg": 51.0512078332874,
+                  "gas_external_in_mol": {},
+                  "gas_external_out_mol": {
+                    "N2": 165.698400174395,
+                    "O2": 44.0464101729405
+                  },
+                  "initial_energy_j": 4510669957.47747,
+                  "initial_mass_kg": 4359.72178352298,
+                  "mechanical_work_out_j": 621625.999999999,
+                  "radiated_heat_j": 972271.059836458
+                },
+                "mass_residual_kg": -2.72848410531878e-12,
+                "totals": {
+                  "energy_j": 4480037629.67874,
+                  "gas_mol": {
+                    "N2": 117969.336327089,
+                    "O2": 31358.9375046693
+                  },
+                  "mass_kg": 4328.67057568969
+                }
+              },
+              "elapsed_s": 578.200000000063,
+              "inhabitants": {
+                "actors": {
+                  "anchorage:maintenance_robot": {
+                    "attack_cooldown_s": 0.0,
+                    "authorized_player": false,
+                    "energy_j": 355374.400000067,
+                    "goal": "inspect_local_infrastructure",
+                    "health": 100.0,
+                    "id": "anchorage:maintenance_robot",
+                    "kind": "maintenance_robot",
+                    "label": "Inherited maintenance unit",
+                    "last_seen_player_sector": "",
+                    "memory_remaining_s": 0.0,
+                    "move_cooldown_s": 0.0,
+                    "observations": {
+                      "anchorage:switchroom": {
+                        "environment": {
+                          "energy_j": 58545710.5715349,
+                          "fire_w": 0.0,
+                          "gas_mol": {
+                            "N2": 8333.59406355194,
+                            "O2": 2215.25918145052
+                          },
+                          "generation": 0.0,
+                          "id": "anchorage:switchroom",
+                          "oxygen_partial_pa": 11331.4278525459,
+                          "pressure_pa": 53959.1802502187,
+                          "radiation_sv_s": 0.0,
+                          "temperature_k": 267.002690227717,
+                          "volume_m3": 434.0
+                        },
+                        "observed_s": 578.200000000063
+                      }
+                    },
+                    "repair_parts": 1.0,
+                    "repairs": 0.0,
+                    "sector_id": "anchorage:switchroom"
+                  },
+                  "anchorage:security": {
+                    "attack_cooldown_s": 0.0,
+                    "authorized_player": true,
+                    "energy_j": 0.0,
+                    "goal": "recognized_service_access",
+                    "health": 100.0,
+                    "id": "anchorage:security",
+                    "kind": "security",
+                    "label": "Obsolete access sentinel",
+                    "last_seen_player_sector": "",
+                    "memory_remaining_s": 0.0,
+                    "move_cooldown_s": 0.0,
+                    "observations": {
+                      "anchorage:machine_vault": {
+                        "environment": {
+                          "energy_j": 106398165.841296,
+                          "fire_w": 0.0,
+                          "gas_mol": {
+                            "N2": 11067.5868298591,
+                            "O2": 2942.01675224103
+                          },
+                          "generation": 0.0,
+                          "id": "anchorage:machine_vault",
+                          "oxygen_partial_pa": 12841.1579463529,
+                          "pressure_pa": 61148.3711731091,
+                          "radiation_sv_s": 2.94303552937154e-06,
+                          "temperature_k": 365.371022897439,
+                          "volume_m3": 696.0
+                        },
+                        "observed_s": 578.200000000063
+                      }
+                    },
+                    "repair_parts": 0.0,
+                    "repairs": 0.0,
+                    "sector_id": "anchorage:machine_vault"
+                  },
+                  "anchorage:survivor": {
+                    "attack_cooldown_s": 0.0,
+                    "authorized_player": false,
+                    "energy_j": 0.0,
+                    "goal": "seek_breathable_shelter",
+                    "health": 80.9433271144949,
+                    "id": "anchorage:survivor",
+                    "kind": "survivor",
+                    "label": "Stranded salvager",
+                    "last_seen_player_sector": "",
+                    "memory_remaining_s": 0.0,
+                    "move_cooldown_s": 0.0,
+                    "observations": {
+                      "anchorage:coolant_gallery": {
+                        "environment": {
+                          "energy_j": 48740615.1622134,
+                          "fire_w": 0.0,
+                          "gas_mol": {
+                            "N2": 6577.15457830425,
+                            "O2": 1748.35754613151
+                          },
+                          "generation": 0.0,
+                          "id": "anchorage:coolant_gallery",
+                          "oxygen_partial_pa": 7430.51120439672,
+                          "pressure_pa": 35383.3866876035,
+                          "radiation_sv_s": 0.0,
+                          "temperature_k": 281.647470289794,
+                          "volume_m3": 551.0
+                        },
+                        "observed_s": 578.200000000063
+                      }
+                    },
+                    "repair_parts": 0.0,
+                    "repairs": 0.0,
+                    "sector_id": "anchorage:coolant_gallery"
+                  }
+                },
+                "elapsed_s": 578.200000000063,
+                "schema_version": 1
+              },
+              "inventory": {
+                "items": {
+                  "ancient_coupler": 1,
+                  "battery": 1.0,
+                  "coolant_canister": 0,
+                  "coolant_patch": 0,
+                  "data_core": 1,
+                  "fuse": 0.0,
+                  "medkit": 1.0,
+                  "metal": 4,
+                  "oxygen_cartridge": 1.0,
+                  "sealant": 2,
+                  "sensor": 1.0
+                },
+                "ledger": [
+                  {
+                    "credit": {
+                      "battery": 1.0,
+                      "medkit": 1.0,
+                      "oxygen_cartridge": 1.0,
+                      "sealant": 1.0,
+                      "sensor": 1.0
+                    },
+                    "debit": {},
+                    "id": "initial",
+                    "reason": "expedition provisioning"
+                  },
+                  {
+                    "credit": {
+                      "fuse": 1.0,
+                      "metal": 4.0,
+                      "sealant": 2.0
+                    },
+                    "debit": {},
+                    "id": "salvage:anchorage:workshop_salvage",
+                    "reason": "recover Workshop spares"
+                  },
+                  {
+                    "credit": {
+                      "coolant_canister": 1.0,
+                      "coolant_patch": 1.0,
+                      "metal": 2.0
+                    },
+                    "debit": {},
+                    "id": "salvage:anchorage:bypass_salvage",
+                    "reason": "recover Abandoned maintenance satchel"
+                  },
+                  {
+                    "credit": {},
+                    "debit": {
+                      "fuse": 1.0
+                    },
+                    "id": "action:6:repair_machine:anchorage:generator",
+                    "reason": "infrastructure repair_machine"
+                  },
+                  {
+                    "credit": {},
+                    "debit": {
+                      "coolant_patch": 1
+                    },
+                    "id": "action:11:repair_pipe:anchorage:coolant_return",
+                    "reason": "infrastructure repair_pipe"
+                  },
+                  {
+                    "credit": {},
+                    "debit": {
+                      "coolant_canister": 1
+                    },
+                    "id": "coolant:12",
+                    "reason": "finite coolant resupply"
+                  },
+                  {
+                    "credit": {
+                      "ancient_coupler": 1.0,
+                      "data_core": 1.0
+                    },
+                    "debit": {},
+                    "id": "salvage:anchorage:vault_salvage",
+                    "reason": "recover Recoverable coupler assembly"
+                  },
+                  {
+                    "credit": {},
+                    "debit": {
+                      "metal": 2,
+                      "sealant": 1
+                    },
+                    "id": "construct:anchorage:refuge_slot",
+                    "reason": "construct shelter"
+                  }
+                ],
+                "schema_version": 1,
+                "transactions": {
+                  "action:11:repair_pipe:anchorage:coolant_return": true,
+                  "action:6:repair_machine:anchorage:generator": true,
+                  "construct:anchorage:refuge_slot": true,
+                  "coolant:12": true,
+                  "salvage:anchorage:bypass_salvage": true,
+                  "salvage:anchorage:vault_salvage": true,
+                  "salvage:anchorage:workshop_salvage": true
+                }
+              },
+              "refuge": {
+                "energy_j": 110715494.958992,
+                "fire_w": 0.0,
+                "gas_mol": {
+                  "N2": 14330.4647144027,
+                  "O2": 3809.3640380058
+                },
+                "generation": 35,
+                "id": "anchorage:refuge",
+                "oxygen_partial_pa": 18750.2047914269,
+                "pressure_pa": 89286.6894829851,
+                "radiation_sv_s": 0.0,
+                "temperature_k": 293.630408537569,
+                "volume_m3": 496.0
+              },
+              "robot_isolated": true,
+              "survival": {
+                "difficulty": "standard",
+                "ledger": {
+                  "battery_added_j": 0.0,
+                  "battery_consumed_j": 20311.2706066106,
+                  "control_heat_j": 74.7842094833454,
+                  "environment_heat_j": -47846.8705564409,
+                  "initial_battery_j": 1800000.0,
+                  "initial_oxygen_mol": 8.0,
+                  "metabolic_heat_j": 49147.0,
+                  "oxygen_added_mol": 0.0,
+                  "oxygen_leaked_mol": 0.0,
+                  "oxygen_metabolized_mol": 0.34692000000002
+                },
+                "schema_version": 1,
+                "state": {
+                  "battery_j": 1779688.72939339,
+                  "co2_waste_mol": 0.34692000000002,
+                  "core_temperature_k": 310.155611892458,
+                  "elapsed_s": 578.200000000063,
+                  "health": 99.9996044560248,
+                  "helmet_sealed": true,
+                  "hypoxia_s": 0.0,
+                  "oxygen_mol": 7.65307999999773,
+                  "radiation_dose_sv": 1.97771987573767e-05,
+                  "suit_integrity": 1.0,
+                  "suit_pressure_pa": 89286.6894829851
+                }
+              }
+            },
+            "witnessed_actions": [
+              {
+                "action_id": "observe",
+                "enabled": true,
+                "label": "Observe A return line, not a supply",
+                "params": {},
+                "sector_id": "anchorage:workshop",
+                "target_id": "anchorage:coolant_observation",
+                "time_s": 8.29999999999999
+              },
+              {
+                "action_id": "decipher",
+                "enabled": true,
+                "label": "Interpret operating relationship",
+                "params": {},
+                "sector_id": "anchorage:workshop",
+                "target_id": "anchorage:coolant_observation",
+                "time_s": 8.29999999999999
+              },
+              {
+                "action_id": "salvage",
+                "enabled": true,
+                "label": "Recover Workshop spares",
+                "params": {},
+                "sector_id": "anchorage:workshop",
+                "target_id": "anchorage:workshop_salvage",
+                "time_s": 8.29999999999999
+              },
+              {
+                "action_id": "salvage",
+                "enabled": true,
+                "label": "Recover Abandoned maintenance satchel",
+                "params": {},
+                "sector_id": "anchorage:service_bypass",
+                "target_id": "anchorage:bypass_salvage",
+                "time_s": 13.9
+              },
+              {
+                "action_id": "diagnose",
+                "enabled": true,
+                "label": "Diagnose Generator",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:generator",
+                "time_s": 19.5
+              },
+              {
+                "action_id": "replace_fuse",
+                "enabled": true,
+                "label": "Replace generator fuse",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:generator",
+                "time_s": 19.5
+              },
+              {
+                "action_id": "reset_breaker",
+                "enabled": true,
+                "label": "Close service breaker",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:service_bus",
+                "time_s": 19.5
+              },
+              {
+                "action_id": "restore_ventilation",
+                "enabled": true,
+                "label": "Enable atmosphere plant",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:ventilator",
+                "time_s": 19.5
+              },
+              {
+                "action_id": "isolate_generator",
+                "enabled": true,
+                "label": "Isolate overheated generator",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:generator",
+                "time_s": 383.500000000019
+              },
+              {
+                "action_id": "repair_coolant",
+                "enabled": true,
+                "label": "Sleeve the coolant return",
+                "params": {},
+                "sector_id": "anchorage:coolant_gallery",
+                "target_id": "anchorage:coolant_return",
+                "time_s": 389.70000000002
+              },
+              {
+                "action_id": "refill_coolant",
+                "enabled": true,
+                "label": "Transfer reserve coolant",
+                "params": {},
+                "sector_id": "anchorage:coolant_gallery",
+                "target_id": "anchorage:coolant_reservoir",
+                "time_s": 389.70000000002
+              },
+              {
+                "action_id": "reroute_power",
+                "enabled": true,
+                "label": "Tie reserve battery to service bus",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:bus_tie",
+                "time_s": 389.70000000002
+              },
+              {
+                "action_id": "reset_breaker",
+                "enabled": true,
+                "label": "Close service breaker",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:service_bus",
+                "time_s": 389.70000000002
+              },
+              {
+                "action_id": "reset_thermal_trip",
+                "enabled": true,
+                "label": "Reset generator thermal latch",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:generator",
+                "time_s": 416.700000000026
+              },
+              {
+                "action_id": "restart_generator",
+                "enabled": true,
+                "label": "Enable generator",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:generator",
+                "time_s": 416.700000000026
+              },
+              {
+                "action_id": "supply_refuge",
+                "enabled": true,
+                "label": "Route atmosphere supply to refuge",
+                "params": {},
+                "sector_id": "anchorage:switchroom",
+                "target_id": "anchorage:ventilator",
+                "time_s": 416.700000000026
+              },
+              {
+                "action_id": "observe",
+                "enabled": true,
+                "label": "Observe An inherited access sequence",
+                "params": {},
+                "sector_id": "anchorage:archive",
+                "target_id": "anchorage:service_record",
+                "time_s": 440.700000000032
+              },
+              {
+                "action_id": "decipher",
+                "enabled": true,
+                "label": "Interpret operating relationship",
+                "params": {},
+                "sector_id": "anchorage:archive",
+                "target_id": "anchorage:service_record",
+                "time_s": 440.700000000032
+              },
+              {
+                "action_id": "authenticate_security",
+                "enabled": true,
+                "label": "Present recovered service cadence",
+                "params": {},
+                "sector_id": "anchorage:machine_vault",
+                "target_id": "",
+                "time_s": 448.600000000034
+              },
+              {
+                "action_id": "salvage",
+                "enabled": true,
+                "label": "Recover Recoverable coupler assembly",
+                "params": {},
+                "sector_id": "anchorage:machine_vault",
+                "target_id": "anchorage:vault_salvage",
+                "time_s": 448.600000000034
+              },
+              {
+                "action_id": "establish_refuge",
+                "enabled": true,
+                "label": "Establish survey shelter \u00b7 Primary refuge berth",
+                "params": {},
+                "sector_id": "anchorage:refuge",
+                "target_id": "anchorage:refuge_slot",
+                "time_s": 578.200000000063
+              }
+            ],
+            "witnessed_events": [
+              {
+                "entity_id": "player:explorer",
+                "event_type": "robot_isolation",
+                "generation": 5,
+                "message": "robot_isolation",
+                "payload": {
+                  "entity_id": "anchorage:maintenance_robot",
+                  "event_type": "robot_isolation",
+                  "generation": 13,
+                  "payload": {
+                    "machine_id": "anchorage:generator"
+                  },
+                  "schema_version": 1,
+                  "sequence": 17,
+                  "tick": 22884,
+                  "time_s": 381.400000000018
+                },
+                "schema_version": 1,
+                "sequence": 53,
+                "tick": 22884,
+                "time_s": 381.400000000018
+              },
+              {
+                "entity_id": "player:explorer",
+                "event_type": "thermal_trip",
+                "generation": 5,
+                "message": "thermal trip",
+                "payload": {
+                  "entity_id": "anchorage:generator",
+                  "event_type": "thermal_trip",
+                  "generation": 15,
+                  "graph_id": "anchorage:habitat",
+                  "payload": {
+                    "circuit_id": "anchorage:service_bus",
+                    "temperature_k": 365.030845514529
+                  },
+                  "schema_version": 1,
+                  "sequence": 3861,
+                  "tick": 22890
+                },
+                "schema_version": 1,
+                "sequence": 54,
+                "tick": 22890,
+                "time_s": 381.500000000018
+              },
+              {
+                "entity_id": "player:explorer",
+                "event_type": "inhabitant_moved",
+                "generation": 5,
+                "message": "inhabitant_moved",
+                "payload": {
+                  "entity_id": "anchorage:survivor",
+                  "event_type": "inhabitant_moved",
+                  "generation": 14,
+                  "payload": {
+                    "from": "anchorage:coolant_gallery",
+                    "reason": "hazard_evacuation",
+                    "to": "anchorage:switchroom"
+                  },
+                  "schema_version": 1,
+                  "sequence": 19,
+                  "tick": 23016,
+                  "time_s": 383.600000000019
+                },
+                "schema_version": 1,
+                "sequence": 62,
+                "tick": 23016,
+                "time_s": 383.600000000019
+              },
+              {
+                "entity_id": "player:explorer",
+                "event_type": "inhabitant_moved",
+                "generation": 5,
+                "message": "inhabitant_moved",
+                "payload": {
+                  "entity_id": "anchorage:survivor",
+                  "event_type": "inhabitant_moved",
+                  "generation": 14,
+                  "payload": {
+                    "from": "anchorage:switchroom",
+                    "reason": "hazard_evacuation",
+                    "to": "anchorage:coolant_gallery"
+                  },
+                  "schema_version": 1,
+                  "sequence": 20,
+                  "tick": 23196,
+                  "time_s": 386.600000000019
+                },
+                "schema_version": 1,
+                "sequence": 63,
+                "tick": 23196,
+                "time_s": 386.600000000019
+              }
+            ]
+          },
+          "suite": "habitat_actual_world_cascade_recovery"
+        }
+      ]
+    },
+    {
+      "name": "test_expedition",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--script",
+        "tests/habitat/test_expedition.gd"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 3.533565,
+      "suite_receipts": [
+        {
+          "checks": 145,
+          "evidence": "actual graph plus generated world plus gameplay plus filesystem; headless functionality only",
+          "failures": [],
+          "findings": {
+            "campaign_ledger": {
+              "energy_residual_j": -5.7220458984375e-06,
+              "ledger": {
+                "battery_charge_j": 0.0,
+                "battery_discharge_j": 1910.40000000005,
+                "combustion_heat_j": 0.0,
+                "electrical_consumed_j": 279590.400000007,
+                "electrical_generated_j": 277680.0,
+                "external_energy_in_j": 617066.666666685,
+                "external_energy_out_j": 6556553.55469488,
+                "external_mass_in_kg": 0.0,
+                "external_mass_out_kg": 6.52061943226517,
+                "gas_external_in_mol": {},
+                "gas_external_out_mol": {
+                  "N2": 51.8797928470956,
+                  "O2": 13.7908310099874
+                },
+                "initial_energy_j": 4510669957.47747,
+                "initial_mass_kg": 4359.72178352298,
+                "mechanical_work_out_j": 155127.0,
+                "radiated_heat_j": 317363.85446745
+              },
+              "mass_residual_kg": 9.09494701772928e-13,
+              "totals": {
+                "energy_j": 4504730470.58944,
+                "gas_mol": {
+                  "N2": 118083.154934416,
+                  "O2": 31389.1930838322
+                },
+                "mass_kg": 4353.20116409071
+              }
+            },
+            "remaining_air_mol": {
+              "N2": 30996.9734689801,
+              "O2": 8239.70180820988
+            },
+            "restored_refuge": {
+              "elapsed_s": 159.199999999995,
+              "oxygen_partial_pa": 18479.5088161766,
+              "pressure_pa": 87997.6610294123,
+              "temperature_k": 300.003306818628
+            },
+            "survivor": {
+              "attack_cooldown_s": 0.0,
+              "authorized_player": false,
+              "energy_j": 0.0,
+              "goal": "seek_breathable_shelter",
+              "health": 93.9869034820849,
+              "id": "anchorage:survivor",
+              "kind": "survivor",
+              "label": "Stranded salvager",
+              "last_seen_player_sector": "",
+              "memory_remaining_s": 0.0,
+              "move_cooldown_s": 0.0,
+              "observations": {
+                "anchorage:coolant_gallery": {
+                  "environment": {
+                    "energy_j": 48696570.2374091,
+                    "fire_w": 0.0,
+                    "gas_mol": {
+                      "N2": 6574.3270710124,
+                      "O2": 1747.60593026912
+                    },
+                    "generation": 0,
+                    "id": "anchorage:coolant_gallery",
+                    "oxygen_partial_pa": 7423.79655161349,
+                    "pressure_pa": 35351.4121505405,
+                    "radiation_sv_s": 0.0,
+                    "temperature_k": 281.513979218532,
+                    "volume_m3": 551.0
+                  },
+                  "observed_s": 159.199999999995
+                }
+              },
+              "repair_parts": 0,
+              "repairs": 0,
+              "sector_id": "anchorage:coolant_gallery"
+            }
+          },
+          "suite": "habitat_integrated_expedition"
+        }
+      ]
+    },
+    {
+      "name": "test_gameplay",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--script",
+        "tests/habitat/test_gameplay.gd"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 0.448709,
+      "suite_receipts": [
+        {
+          "checks": 253,
+          "failures": [],
+          "status": "PASS",
+          "suite": "ES-HABITAT-003-gameplay"
+        }
+      ]
+    },
+    {
+      "name": "test_infrastructure",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--script",
+        "tests/habitat/test_infrastructure.gd"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 2.197322,
+      "suite_receipts": [
+        {
+          "checks": 251,
+          "failed": 0,
+          "failures": [],
+          "findings": {
+            "adiabatic_tank_relative_error": 2.27811162156755e-08,
+            "cascade": {
+              "archive_pressure_pa": 88000.0,
+              "failed_temperature_k": 346.965492263194,
+              "failure_mass_residual_kg": 5.34328137291595e-12,
+              "repaired_temperature_k": 311.189931869397,
+              "restored_energy_residual_j": 1.33514404296875e-05
+            },
+            "full_scale_refuge": {
+              "after_s": 30.0,
+              "hull_temperature_k": 294.755527630747,
+              "oxygen_partial_pa": 18475.9044031762,
+              "pressure_pa": 87980.4971579821,
+              "settled_energy_residual_j": 1.43051147460938e-05,
+              "settled_temperature_k": 308.152698347613,
+              "tank_remaining_mol": 49289.6204848497,
+              "volume_m3": 480.0
+            },
+            "reserve_recovery": {
+              "battery_j": 334799.99999993,
+              "energy_residual_j": 1.50501728057861e-05,
+              "temperature_k": 319.17856431558
+            }
+          },
+          "scope": "headless scientific/functional; no hardware or rigid-body qualification",
+          "suite": "ES-HABITAT-003 infrastructure"
+        }
+      ]
+    },
+    {
+      "name": "test_persistence",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--script",
+        "tests/habitat/test_persistence.gd"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 0.64072,
+      "suite_receipts": [
+        {
+          "checks": 102,
+          "evidence": "headless filesystem functional only",
+          "failures": [],
+          "publication": "staging-and-backup fault injection",
+          "suite": "habitat_persistence_streaming"
+        }
+      ]
+    },
+    {
+      "name": "test_player_construction",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--script",
+        "tests/habitat/test_player_construction.gd"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 3.61246,
+      "suite_receipts": [
+        {
+          "checks": 248,
+          "evidence": "actual generated world, finite inventory, real infrastructure and UI signal bindings; headless functional qualification, not visual polish or rigid-body combat",
+          "failures": [],
+          "findings": {
+            "construction": {
+              "placements": {
+                "anchorage:refuge_aux_slot": {
+                  "angular_velocity_rad_s": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "entity_id": "construction:anchorage:refuge_aux_slot",
+                  "generation": 0,
+                  "kind": "beacon",
+                  "linear_velocity_m_s": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mass_kg": 3.7,
+                  "physics_domain": "none",
+                  "pose_m": {
+                    "position_xyz": [
+                      9.0,
+                      1.0,
+                      0.0
+                    ],
+                    "quaternion_xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  "schema_version": 1,
+                  "sector_id": "anchorage:refuge",
+                  "state": {
+                    "battery_j": 1799978.00000001,
+                    "discharged_j": 22.0,
+                    "enabled": true,
+                    "last_report": {
+                      "environment": {
+                        "energy_j": 109117964.882579,
+                        "fire_w": 0.0,
+                        "gas_mol": {
+                          "N2": 13900.0985470567,
+                          "O2": 3694.96290491381
+                        },
+                        "generation": 0,
+                        "id": "anchorage:refuge",
+                        "oxygen_partial_pa": 18479.6553430023,
+                        "pressure_pa": 87998.3587762016,
+                        "radiation_sv_s": 0.0,
+                        "temperature_k": 298.353595404278,
+                        "volume_m3": 496.0
+                      },
+                      "sector_id": "anchorage:refuge",
+                      "source_id": "construction:anchorage:refuge_aux_slot"
+                    },
+                    "physical_attachment": "pending_mission_001",
+                    "slot_id": "anchorage:refuge_aux_slot",
+                    "transaction_id": "construct:anchorage:refuge_aux_slot"
+                  }
+                },
+                "anchorage:refuge_slot": {
+                  "angular_velocity_rad_s": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "entity_id": "construction:anchorage:refuge_slot",
+                  "generation": 0,
+                  "kind": "shelter",
+                  "linear_velocity_m_s": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mass_kg": 1.75,
+                  "physics_domain": "none",
+                  "pose_m": {
+                    "position_xyz": [
+                      4.0,
+                      1.0,
+                      0.0
+                    ],
+                    "quaternion_xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  "schema_version": 1,
+                  "sector_id": "anchorage:refuge",
+                  "state": {
+                    "physical_attachment": "pending_mission_001",
+                    "slot_id": "anchorage:refuge_slot",
+                    "transaction_id": "construct:anchorage:refuge_slot"
+                  }
+                },
+                "anchorage:workshop_slot": {
+                  "angular_velocity_rad_s": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "entity_id": "construction:anchorage:workshop_slot",
+                  "generation": 0,
+                  "kind": "storage",
+                  "linear_velocity_m_s": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "mass_kg": 1.6,
+                  "physics_domain": "none",
+                  "pose_m": {
+                    "position_xyz": [
+                      6.0,
+                      1.0,
+                      0.0
+                    ],
+                    "quaternion_xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  "schema_version": 1,
+                  "sector_id": "anchorage:workshop",
+                  "state": {
+                    "physical_attachment": "pending_mission_001",
+                    "slot_id": "anchorage:workshop_slot",
+                    "stored_items": {},
+                    "transaction_id": "construct:anchorage:workshop_slot"
+                  }
+                }
+              },
+              "schema_version": 1
+            },
+            "elapsed_s": 184.699999999994,
+            "fresh_security_intent": {
+              "entity_id": "anchorage:security",
+              "event_type": "physical_attack_request",
+              "generation": 25,
+              "payload": {
+                "energy_j": 35.0,
+                "expires_tick": 2982,
+                "kind": "defence_pulse",
+                "request_sequence": 39,
+                "requires_line_of_sight": true,
+                "requires_physics_owner": true
+              },
+              "schema_version": 1,
+              "sector_id": "anchorage:machine_vault",
+              "sequence": 39,
+              "target_entity_id": "player:explorer",
+              "tick": 2862,
+              "time_s": 47.7000000000004
+            },
+            "resources_remaining": {
+              "ancient_coupler": 0,
+              "battery": 0,
+              "coolant_canister": 1,
+              "coolant_patch": 0,
+              "data_core": 1,
+              "fuse": 0,
+              "medkit": 1,
+              "metal": 1,
+              "oxygen_cartridge": 0,
+              "sealant": 2,
+              "sensor": 0
+            },
+            "survival": {
+              "battery_j": 1793383.78583878,
+              "co2_waste_mol": 0.110820000000003,
+              "core_temperature_k": 310.191066008233,
+              "elapsed_s": 184.699999999994,
+              "health": 99.9990482223097,
+              "helmet_sealed": true,
+              "hypoxia_s": 0.0,
+              "oxygen_mol": 8.0,
+              "radiation_dose_sv": 4.75888845099379e-05,
+              "suit_integrity": 1.0,
+              "suit_pressure_pa": 87998.3587762016
+            },
+            "vault_warnings": [
+              "Ambient atmosphere cannot support an unsealed suit",
+              "Elevated radiation"
+            ]
+          },
+          "suite": "habitat_player_construction"
+        }
+      ]
+    },
+    {
+      "name": "test_world",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--script",
+        "tests/habitat/test_world.gd"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 0.637324,
+      "suite_receipts": [
+        {
+          "checks": 361,
+          "evidence": "headless functional only",
+          "failures": [],
+          "seed_range": [
+            0,
+            99
+          ],
+          "suite": "habitat_world"
+        }
+      ]
+    },
+    {
+      "name": "test_world_integration_edges",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--script",
+        "tests/habitat/test_world_integration_edges.gd"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 1.098297,
+      "suite_receipts": [
+        {
+          "checks": 88,
+          "evidence": "Independent cumulative boundary review using actual graph, gameplay, save and residency models",
+          "failures": [],
+          "restore_cases": [
+            {
+              "accepted": false,
+              "case": "Foreign valid physical graph identity",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Physical graph identity does not match the authored world"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Individually valid graph rewired against authored traversal",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Physical pressure boundary has different endpoints"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Physical volume disagrees with authored compartment",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Compartment volume differs from authored geometry"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Machine ownership disagrees with its authored compartment",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Physical infrastructure topology differs from authored content: anchorage:generator.compartment_id"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Structural repair points at another authored pressure boundary",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Physical infrastructure topology differs from authored content: anchorage:scar_structure.connection_id"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Thermal coupling disagrees with the authored infrastructure",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Physical infrastructure topology differs from authored content: anchorage:refuge_hull_contact.a"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Residency focus disagrees with the explorer",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Streaming focus or time is ahead of the authoritative expedition"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Residency clock advances beyond completed physical time",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Streaming focus or time is ahead of the authoritative expedition"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Persisted event watermark precedes its actual log",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Saved event producer fence predates its own journal"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Non-event value inside persisted event log",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Saved event journal contains an invalid envelope"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Duplicated persisted event sequence",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Saved event sequence is duplicated or unordered"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "UI mutation sequence precedes physical replay fence",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Hatch command replay fence predates acknowledged commands"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Gameplay mutation sequence precedes physical replay fence",
+              "preserved": true,
+              "receipt": {
+                "detail": {
+                  "ok": false,
+                  "reason": "Gameplay replay fence predates acknowledged infrastructure work"
+                },
+                "ok": false,
+                "reason": "Saved authorities are inconsistent"
+              }
+            },
+            {
+              "accepted": false,
+              "case": "Explorer identity generation disagrees across authorities",
+              "preserved": true,
+              "receipt": {
+                "ok": false,
+                "reason": "Saved player generation fences disagree"
+              }
+            }
+          ],
+          "suite": "world_integration_edges"
+        }
+      ]
+    },
+    {
+      "name": "habitat-boot",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/entropy-station",
+        "--scene",
+        "res://scenes/laboratories/habitat/habitat_lab.tscn",
+        "--quit-after",
+        "10"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "elapsed_s": 0.546541
+    }
+  ],
+  "ok": true,
+  "hardware_gameplay_qualified": false,
+  "disposition": "Experimental / Draft / HOLD"
+}

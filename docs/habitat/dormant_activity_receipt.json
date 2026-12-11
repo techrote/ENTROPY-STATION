@@ -1,0 +1,117 @@
+{
+  "before_source_commit": "e917172650cd04c96583b80ce57a83c29707cf99",
+  "after_parent_commit": "059999d2d0dd6a96cdbd8de790dea14176669a03",
+  "after_model_sha256": "3b4f2e2c57f42dc6ea6bd9fecbb9e42b48c26c24d72bb081b5e72670c59a3c36",
+  "profile_source_sha256": "a1104943f5feebb8702ce9439f2474abf6261a23cd0ad999d3074b81bd2b9be0",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "model-only shared Linux executor headless; no rendered frame or owner hardware qualification",
+  "workload": "Sealed compartments; no links, machines, fires or radiation sources; 10 warm-up steps then three 50-step trials. Timings exclude graph construction, snapshots, presentation and engine startup.",
+  "before": [
+    {
+      "compartments": 10,
+      "energy_residual_j": 0.0,
+      "fires": 0,
+      "links": 0,
+      "machines": 0,
+      "mass_residual_kg": 0.0,
+      "ms_per_0_1s_step": [
+        0.01228,
+        0.0102,
+        0.00982
+      ],
+      "steps_per_trial": 50
+    },
+    {
+      "compartments": 1000,
+      "energy_residual_j": 0.0,
+      "fires": 0,
+      "links": 0,
+      "machines": 0,
+      "mass_residual_kg": 0.0,
+      "ms_per_0_1s_step": [
+        0.77092,
+        0.82386,
+        0.72042
+      ],
+      "steps_per_trial": 50
+    },
+    {
+      "compartments": 10000,
+      "energy_residual_j": 0.0,
+      "fires": 0,
+      "links": 0,
+      "machines": 0,
+      "mass_residual_kg": 0.0,
+      "ms_per_0_1s_step": [
+        11.86898,
+        10.32768,
+        10.36264
+      ],
+      "steps_per_trial": 50
+    }
+  ],
+  "after": [
+    {
+      "compartments": 10,
+      "energy_residual_j": 0.0,
+      "fires": 0,
+      "links": 0,
+      "machines": 0,
+      "mass_residual_kg": 0.0,
+      "ms_per_0_1s_step": [
+        0.01168,
+        0.01112,
+        0.01174
+      ],
+      "steps_per_trial": 50
+    },
+    {
+      "compartments": 1000,
+      "energy_residual_j": 0.0,
+      "fires": 0,
+      "links": 0,
+      "machines": 0,
+      "mass_residual_kg": 0.0,
+      "ms_per_0_1s_step": [
+        0.01154,
+        0.01102,
+        0.0116
+      ],
+      "steps_per_trial": 50
+    },
+    {
+      "compartments": 10000,
+      "energy_residual_j": 0.0,
+      "fires": 0,
+      "links": 0,
+      "machines": 0,
+      "mass_residual_kg": 0.0,
+      "ms_per_0_1s_step": [
+        0.00614,
+        0.0065,
+        0.00616
+      ],
+      "steps_per_trial": 50
+    }
+  ],
+  "comparison": [
+    {
+      "compartments": 10,
+      "before_median_ms_per_step": 0.0102,
+      "after_median_ms_per_step": 0.01168,
+      "ratio_before_over_after": 0.8732876712328769
+    },
+    {
+      "compartments": 1000,
+      "before_median_ms_per_step": 0.77092,
+      "after_median_ms_per_step": 0.01154,
+      "ratio_before_over_after": 66.80415944540728
+    },
+    {
+      "compartments": 10000,
+      "before_median_ms_per_step": 10.36264,
+      "after_median_ms_per_step": 0.00616,
+      "ratio_before_over_after": 1682.2467532467535
+    }
+  ]
+}

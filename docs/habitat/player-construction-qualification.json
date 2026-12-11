@@ -1,0 +1,256 @@
+{
+  "suite": "habitat_player_construction",
+  "evidence_kind": "Linux headless actual-world UI signal integration",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "os": "Linux",
+  "architecture": "x86_64",
+  "command": [
+    "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    ".",
+    "--script",
+    "tests/habitat/test_player_construction.gd"
+  ],
+  "exit_code": 0,
+  "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n{\"checks\":248,\"evidence\":\"actual generated world, finite inventory, real infrastructure and UI signal bindings; headless functional qualification, not visual polish or rigid-body combat\",\"failures\":[],\"findings\":{\"construction\":{\"placements\":{\"anchorage:refuge_aux_slot\":{\"angular_velocity_rad_s\":[0.0,0.0,0.0],\"entity_id\":\"construction:anchorage:refuge_aux_slot\",\"generation\":0,\"kind\":\"beacon\",\"linear_velocity_m_s\":[0.0,0.0,0.0],\"mass_kg\":3.7,\"physics_domain\":\"none\",\"pose_m\":{\"position_xyz\":[9.0,1.0,0.0],\"quaternion_xyzw\":[0.0,0.0,0.0,1.0]},\"schema_version\":1,\"sector_id\":\"anchorage:refuge\",\"state\":{\"battery_j\":1799978.00000001,\"discharged_j\":22.0,\"enabled\":true,\"last_report\":{\"environment\":{\"energy_j\":109117964.882579,\"fire_w\":0.0,\"gas_mol\":{\"N2\":13900.0985470567,\"O2\":3694.96290491381},\"generation\":0,\"id\":\"anchorage:refuge\",\"oxygen_partial_pa\":18479.6553430023,\"pressure_pa\":87998.3587762016,\"radiation_sv_s\":0.0,\"temperature_k\":298.353595404278,\"volume_m3\":496.0},\"sector_id\":\"anchorage:refuge\",\"source_id\":\"construction:anchorage:refuge_aux_slot\"},\"physical_attachment\":\"pending_mission_001\",\"slot_id\":\"anchorage:refuge_aux_slot\",\"transaction_id\":\"construct:anchorage:refuge_aux_slot\"}},\"anchorage:refuge_slot\":{\"angular_velocity_rad_s\":[0.0,0.0,0.0],\"entity_id\":\"construction:anchorage:refuge_slot\",\"generation\":0,\"kind\":\"shelter\",\"linear_velocity_m_s\":[0.0,0.0,0.0],\"mass_kg\":1.75,\"physics_domain\":\"none\",\"pose_m\":{\"position_xyz\":[4.0,1.0,0.0],\"quaternion_xyzw\":[0.0,0.0,0.0,1.0]},\"schema_version\":1,\"sector_id\":\"anchorage:refuge\",\"state\":{\"physical_attachment\":\"pending_mission_001\",\"slot_id\":\"anchorage:refuge_slot\",\"transaction_id\":\"construct:anchorage:refuge_slot\"}},\"anchorage:workshop_slot\":{\"angular_velocity_rad_s\":[0.0,0.0,0.0],\"entity_id\":\"construction:anchorage:workshop_slot\",\"generation\":0,\"kind\":\"storage\",\"linear_velocity_m_s\":[0.0,0.0,0.0],\"mass_kg\":1.6,\"physics_domain\":\"none\",\"pose_m\":{\"position_xyz\":[6.0,1.0,0.0],\"quaternion_xyzw\":[0.0,0.0,0.0,1.0]},\"schema_version\":1,\"sector_id\":\"anchorage:workshop\",\"state\":{\"physical_attachment\":\"pending_mission_001\",\"slot_id\":\"anchorage:workshop_slot\",\"stored_items\":{},\"transaction_id\":\"construct:anchorage:workshop_slot\"}}},\"schema_version\":1},\"elapsed_s\":184.699999999994,\"fresh_security_intent\":{\"entity_id\":\"anchorage:security\",\"event_type\":\"physical_attack_request\",\"generation\":25,\"payload\":{\"energy_j\":35.0,\"expires_tick\":2982,\"kind\":\"defence_pulse\",\"request_sequence\":39,\"requires_line_of_sight\":true,\"requires_physics_owner\":true},\"schema_version\":1,\"sector_id\":\"anchorage:machine_vault\",\"sequence\":39,\"target_entity_id\":\"player:explorer\",\"tick\":2862,\"time_s\":47.7000000000004},\"resources_remaining\":{\"ancient_coupler\":0,\"battery\":0,\"coolant_canister\":1,\"coolant_patch\":0,\"data_core\":1,\"fuse\":0,\"medkit\":1,\"metal\":1,\"oxygen_cartridge\":0,\"sealant\":2,\"sensor\":0},\"survival\":{\"battery_j\":1793383.78583878,\"co2_waste_mol\":0.110820000000003,\"core_temperature_k\":310.191066008233,\"elapsed_s\":184.699999999994,\"health\":99.9990482223097,\"helmet_sealed\":true,\"hypoxia_s\":0.0,\"oxygen_mol\":8.0,\"radiation_dose_sv\":0.0000475888845099379,\"suit_integrity\":1.0,\"suit_pressure_pa\":87998.3587762016},\"vault_warnings\":[\"Ambient atmosphere cannot support an unsealed suit\",\"Elevated radiation\"]},\"suite\":\"habitat_player_construction\"}\n",
+  "stderr": "",
+  "result": {
+    "checks": 248,
+    "evidence": "actual generated world, finite inventory, real infrastructure and UI signal bindings; headless functional qualification, not visual polish or rigid-body combat",
+    "failures": [],
+    "findings": {
+      "construction": {
+        "placements": {
+          "anchorage:refuge_aux_slot": {
+            "angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "entity_id": "construction:anchorage:refuge_aux_slot",
+            "generation": 0,
+            "kind": "beacon",
+            "linear_velocity_m_s": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_kg": 3.7,
+            "physics_domain": "none",
+            "pose_m": {
+              "position_xyz": [
+                9.0,
+                1.0,
+                0.0
+              ],
+              "quaternion_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "schema_version": 1,
+            "sector_id": "anchorage:refuge",
+            "state": {
+              "battery_j": 1799978.00000001,
+              "discharged_j": 22.0,
+              "enabled": true,
+              "last_report": {
+                "environment": {
+                  "energy_j": 109117964.882579,
+                  "fire_w": 0.0,
+                  "gas_mol": {
+                    "N2": 13900.0985470567,
+                    "O2": 3694.96290491381
+                  },
+                  "generation": 0,
+                  "id": "anchorage:refuge",
+                  "oxygen_partial_pa": 18479.6553430023,
+                  "pressure_pa": 87998.3587762016,
+                  "radiation_sv_s": 0.0,
+                  "temperature_k": 298.353595404278,
+                  "volume_m3": 496.0
+                },
+                "sector_id": "anchorage:refuge",
+                "source_id": "construction:anchorage:refuge_aux_slot"
+              },
+              "physical_attachment": "pending_mission_001",
+              "slot_id": "anchorage:refuge_aux_slot",
+              "transaction_id": "construct:anchorage:refuge_aux_slot"
+            }
+          },
+          "anchorage:refuge_slot": {
+            "angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "entity_id": "construction:anchorage:refuge_slot",
+            "generation": 0,
+            "kind": "shelter",
+            "linear_velocity_m_s": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_kg": 1.75,
+            "physics_domain": "none",
+            "pose_m": {
+              "position_xyz": [
+                4.0,
+                1.0,
+                0.0
+              ],
+              "quaternion_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "schema_version": 1,
+            "sector_id": "anchorage:refuge",
+            "state": {
+              "physical_attachment": "pending_mission_001",
+              "slot_id": "anchorage:refuge_slot",
+              "transaction_id": "construct:anchorage:refuge_slot"
+            }
+          },
+          "anchorage:workshop_slot": {
+            "angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "entity_id": "construction:anchorage:workshop_slot",
+            "generation": 0,
+            "kind": "storage",
+            "linear_velocity_m_s": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_kg": 1.6,
+            "physics_domain": "none",
+            "pose_m": {
+              "position_xyz": [
+                6.0,
+                1.0,
+                0.0
+              ],
+              "quaternion_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "schema_version": 1,
+            "sector_id": "anchorage:workshop",
+            "state": {
+              "physical_attachment": "pending_mission_001",
+              "slot_id": "anchorage:workshop_slot",
+              "stored_items": {},
+              "transaction_id": "construct:anchorage:workshop_slot"
+            }
+          }
+        },
+        "schema_version": 1
+      },
+      "elapsed_s": 184.699999999994,
+      "fresh_security_intent": {
+        "entity_id": "anchorage:security",
+        "event_type": "physical_attack_request",
+        "generation": 25,
+        "payload": {
+          "energy_j": 35.0,
+          "expires_tick": 2982,
+          "kind": "defence_pulse",
+          "request_sequence": 39,
+          "requires_line_of_sight": true,
+          "requires_physics_owner": true
+        },
+        "schema_version": 1,
+        "sector_id": "anchorage:machine_vault",
+        "sequence": 39,
+        "target_entity_id": "player:explorer",
+        "tick": 2862,
+        "time_s": 47.7000000000004
+      },
+      "resources_remaining": {
+        "ancient_coupler": 0,
+        "battery": 0,
+        "coolant_canister": 1,
+        "coolant_patch": 0,
+        "data_core": 1,
+        "fuse": 0,
+        "medkit": 1,
+        "metal": 1,
+        "oxygen_cartridge": 0,
+        "sealant": 2,
+        "sensor": 0
+      },
+      "survival": {
+        "battery_j": 1793383.78583878,
+        "co2_waste_mol": 0.110820000000003,
+        "core_temperature_k": 310.191066008233,
+        "elapsed_s": 184.699999999994,
+        "health": 99.9990482223097,
+        "helmet_sealed": true,
+        "hypoxia_s": 0.0,
+        "oxygen_mol": 8.0,
+        "radiation_dose_sv": 4.75888845099379e-05,
+        "suit_integrity": 1.0,
+        "suit_pressure_pa": 87998.3587762016
+      },
+      "vault_warnings": [
+        "Ambient atmosphere cannot support an unsealed suit",
+        "Elevated radiation"
+      ]
+    },
+    "suite": "habitat_player_construction"
+  },
+  "sources": {
+    "content/orbitals/anchorage_definition.gd": "efa6767f18298d200472fd29a00dd868b9ff87295c6c35ce1f2b95d8e75bf595",
+    "core/persistence/habitat_save_store.gd": "970c4bd36d734de388eb5238de2a264e374a4171fafb840b61bee138972d1ba1",
+    "core/persistence/json_contract.gd": "f20daa99f03e043c10dab4cf83a93cea0182938652fe272068ac348954e0cfde",
+    "core/world/orbital_generator.gd": "f1cb9c33cfe6453a933e0902aa7ca01945a01054b40a5478f549fbad45ee7d6f",
+    "gameplay/autonomy/habitat_inhabitants.gd": "b2c891c9938606f80980e493d0593e442420dac9483c8e225be0c5a3f5c0b316",
+    "gameplay/combat/habitat_damage_adapter.gd": "be1bef822a7ddab20c03159624ffc0bce286996d46b43e92863b518479feae58",
+    "gameplay/construction/habitat_construction.gd": "ae8476416eac0563814eb93bd520346bce1dfb3ca7a18c9d00d46de8372b6ad6",
+    "gameplay/construction/resource_account.gd": "fef6d47a3b980438e8f460fd9d5532904a10cb80056d12d89f973a847fdd3ff5",
+    "gameplay/habitat/expedition_gameplay.gd": "41a92d10f2ce34238fc622486d48b8aba349d1300e031c921fff0c6f3f014552",
+    "gameplay/habitat/habitat_values.gd": "3f94c5bdd6c89332bd9f60f6987ed4be282398efc5627e6f1c06f868f3820bd0",
+    "gameplay/habitat/survival_model.gd": "5a79369a04d6f59a12b43c5cb76b139f336e357da2400683ceb1c55d803276cf",
+    "scenes/laboratories/habitat/habitat_expedition.gd": "08de4fa4aa62585e866b5dcd3f26b6571b59ee3638add9651157befbbef00f41",
+    "scenes/laboratories/habitat/habitat_lab.gd": "d03e4c6061eeb3a6258afc12d932c922c2973ce85ef23a38a2246e21209aace8",
+    "scenes/laboratories/habitat/habitat_lab.tscn": "12f1d00aa5139a029dd057396c9d97ae5c1328e6861f133f46ea0b6fbb579d6b",
+    "scenes/laboratories/habitat/habitat_view.gd": "b0d3076f67184e37d46012f4fc23f4ae0547b079244eb58a4940c36776aeb240",
+    "simulation/habitat/gas_physics.gd": "c2578e1c5bbc2437e3193c9a903f8a6b03311bf15311d1c46302ebb523d761db",
+    "simulation/habitat/habitat_scenarios.gd": "04ef4265d042deff2aa3e88bae3b9a26b7f2f96675b323291f9dde1700e1a8f2",
+    "simulation/habitat/habitat_simulation.gd": "3b4f2e2c57f42dc6ea6bd9fecbb9e42b48c26c24d72bb081b5e72670c59a3c36",
+    "tests/habitat/test_gameplay.gd": "bf905bd85f4790530985d4c1247d075d4b2e4dcd59f16f793e921caaa11474a5",
+    "tests/habitat/test_player_construction.gd": "710fcc6c9b03e563550fee143d7d1bf53756c171898d076f5ca3b97da1d3d25d"
+  },
+  "adverse_results": [
+    {
+      "content_version": 2,
+      "checks": 193,
+      "failures": [
+        "Utility construction never offers the sole shelter mount",
+        "Utility construction never offers the sole shelter mount",
+        "The first offered cache occupies a separate utility mount",
+        "The first offered beacon uses a separate utility mount"
+      ],
+      "resolution": "Content version3 reserves the original refuge berth for shelter; authored mount labels disambiguate actions. Existing saved placements retain their original definitions."
+    }
+  ],
+  "limits": [
+    "Uses actual UI signal callbacks, not operating-system mouse or keyboard event automation",
+    "No rendered frame-rate or visual-polish claim",
+    "No rigid-body attack or construction attachment claim; authority remains mission001",
+    "The cache and beacon alternatives resume independent copies of the same actual on-disk checkpoint; neither branch receives invented resources"
+  ]
+}

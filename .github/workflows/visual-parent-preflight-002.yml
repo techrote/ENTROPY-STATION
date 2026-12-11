@@ -1,0 +1,59 @@
+name: ES-VISUAL-002 parent asset and gallery preflight
+on:
+  push:
+    branches: [work/visual-parent-preflight-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  asset-gallery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Compile new Python tooling and verify trace analyzer integrity
+        run: |
+          python -m py_compile presentation/exhibition/evidence_gallery.py presentation/exhibition/run_checks.py presentation/telemetry/analyze_benchmark.py tests/visual/fx_actual_habitat_stage.py
+          python tests/visual/fx_trace_analysis_test.py
+      - name: Verify selected art inventories and authenticated before-after pixels
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
+          sys.path.insert(0, "presentation/exhibition")
+          from source_identity import snapshot_source
+          root = pathlib.Path.cwd()
+          out = root / "out/parent-preflight"
+          out.mkdir(parents=True, exist_ok=True)
+          before = snapshot_source(root)
+          subprocess.run([sys.executable, "addons/entropy_authoring/validate_environment.py",
+                          "--project", str(root), "--verify-index",
+                          "--output", str(out / "asset-validation.json")], check=True)
+          subprocess.run([sys.executable, "presentation/exhibition/evidence_gallery.py",
+                          "--evidence", str(out)], check=True)
+          inventory = json.loads((out / "gallery/gallery-manifest.json").read_text())
+          assert inventory["qualification_status"] == "INCOMPLETE", "No new renderer receipt exists in this preflight"
+          assert inventory["comparison_count"] == 2 and len(inventory["images"]) == 4
+          assert all(image["historical_source"] and image["width"] == 1920 and image["height"] == 1080
+                     for image in inventory["images"])
+          after = snapshot_source(root)
+          assert before["canonical_source_clean"] and after["canonical_source_clean"]
+          assert before["canonical_inventory_sha256"] == after["canonical_inventory_sha256"]
+          receipt = {"schema_version":1, "status":"PASS",
+              "classification":"asset_inventory_and_preserved_art_gallery_preflight",
+              "new_rendered_qualification":False, "hardware_acceptance":False,
+              "source_commit":before["source_commit"], "source_tree":before["source_tree"],
+              "comparison_count":inventory["comparison_count"], "authenticated_images":len(inventory["images"]),
+              "source_verification_start":before, "source_verification_end":after}
+          (out / "preflight.json").write_text(json.dumps(receipt, indent=2)+"\n")
+          print(json.dumps({k:v for k,v in receipt.items() if not k.startswith("source_verification")}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-parent-preflight
+          path: |
+            out/parent-preflight/preflight.json
+            out/parent-preflight/asset-validation.json
+            out/parent-preflight/gallery/gallery-manifest.json
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,97 @@
+name: ES-VISUAL-002 selected refinement metadata
+on:
+  push:
+    branches: [work/visual-foundry-selection-002]
+    paths:
+      - '.github/workflows/visual-foundry-selection-002.yml'
+      - 'art_source/finalize_refinement_selection.py'
+      - 'art_source/QUALIFICATION-002.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-selection-002-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Authenticate selected source bytes before metadata calibration
+        run: |
+          mkdir -p out
+          touch out/.gdignore
+          python -m py_compile art_source/finalize_refinement_selection.py
+          python addons/entropy_authoring/validate_environment.py --project . --verify-index --output out/selection-before.json
+      - name: Align authoring metadata while preserving all rendered source bytes
+        run: |
+          python art_source/finalize_refinement_selection.py --project . --phase calibrate --output out/metadata-calibration.json
+          python addons/entropy_authoring/validate_environment.py --project . --verify-index --output out/selection-after.json
+          python art_source/finalize_refinement_selection.py --project . --phase calibrate --output out/metadata-repeat.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          first=json.loads(Path("out/metadata-calibration.json").read_text())
+          again=json.loads(Path("out/metadata-repeat.json").read_text())
+          assert first["ok"] and again["ok"]
+          assert len(first["packs"])==2
+          for pack in first["packs"]:
+              assert pack["indexed_non_manifest_files_verified_unchanged"]==25
+              assert pack["pixels_modified"] is False
+          for pack in again["packs"]:
+              assert pack["manifest_before"]==pack["manifest_after"], "calibration must be idempotent"
+          print("PASS: both manifests reindexed; 50 non-manifest indexed assets unchanged; repeated calibration is byte-identical.")
+          PY
+      - name: Commit metadata before creating source-bound selection report
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          out=Path("art_source/evidence/refinement-selection")
+          out.mkdir(parents=True,exist_ok=True)
+          for name in ["metadata-calibration.json","metadata-repeat.json","selection-before.json","selection-after.json"]:
+              shutil.copy2(Path("out")/name,out/name)
+          PY
+          git config user.name "Entropy Foundry Selection"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add content/architecture/pressure_habitat/environment.json content/architecture/pressure_habitat/asset_index.json
+          git add content/architecture/biomechanical_vault/environment.json content/architecture/biomechanical_vault/asset_index.json
+          git add -f art_source/evidence/refinement-selection
+          git commit -m "Calibrate selected service anchors and record nominal catwalk dimensions"
+      - name: Bind report to exact calibrated commit and preserve original selection
+        run: |
+          python art_source/finalize_refinement_selection.py --project . --phase report --output out/selection-report.json
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          doc=Path("art_source/QUALIFICATION-002.md").read_text()
+          assert "<!-- SELECTED-" not in doc, "unfilled report values"
+          selected=json.loads(Path("art_source/evidence/selected_collection.json").read_text())
+          assert selected["selection_revision"]=="ES-FOUNDRY-002.4-HV1-selected"
+          assert len(selected["superseded_packs"])==2
+          for pack in selected["packs"]:
+              index=json.loads(Path(pack["asset_index"]).read_text())
+              assert pack["indexed_bytes"]==index["total_bytes"]
+              assert pack["manifest_git_blob"]==subprocess.check_output(["git","rev-parse","HEAD:"+pack["manifest"]],text=True).strip()
+              assert pack["asset_index_git_blob"]==subprocess.check_output(["git","rev-parse","HEAD:"+pack["asset_index"]],text=True).strip()
+          assert selected["totals"]["indexed_pack_bytes"]==sum(p["indexed_bytes"] for p in selected["packs"])
+          print("PASS: all five selected manifest/index blobs match committed source; original two selections preserved.")
+          PY
+          cp out/selection-report.json art_source/evidence/refinement-selection/selection-report.json
+          git add art_source/QUALIFICATION-002.md art_source/evidence/selected_collection.json
+          git add -f art_source/evidence/refinement-selection/selection-report.json
+          git commit -m "Select reviewed Habitat and Vault art with exact-source provenance and storage review"
+          git push origin HEAD:work/visual-selected-art-002-${{ github.run_id }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-selected-metadata-${{ github.sha }}
+          path: |
+            art_source/evidence/refinement-selection/
+            out/metadata-*.json
+            out/selection-*.json
+          retention-days: 90
+          if-no-files-found: error

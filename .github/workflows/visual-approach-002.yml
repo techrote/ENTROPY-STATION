@@ -1,0 +1,214 @@
+name: ES-VISUAL-002 single exterior refinement
+on:
+  push:
+    branches: [work/visual-foundry-approach-002]
+    paths:
+      - '.github/workflows/visual-approach-002.yml'
+      - 'art_source/refine_orbital_approach.py'
+      - 'tests/visual/foundry_approach_render.gd'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-approach-002-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  approach:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      PYTHONUTF8: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      ES_VISUAL_EXPECTED_ENVIRONMENTS: '5'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Authenticate source and isolate offline intermediates
+        run: |
+          mkdir -p out
+          touch out/.gdignore
+          python - <<'PY'
+          from pathlib import Path
+          import ast,hashlib,json,shutil,subprocess
+          base=Path("art_source/build_orbitals.py")
+          wrapper=Path("art_source/refine_orbital_approach.py")
+          assert hashlib.sha256(base.read_bytes()).hexdigest()=="8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6"
+          ast.parse(wrapper.read_text())
+          painting=Path("content/architecture/shared/orbital_vista.png")
+          assert hashlib.sha256(painting.read_bytes()).hexdigest()=="fa98dff76fcf2f4433bd47fb1b007e6c036478034e80c0e576e34028640e136c"
+          shared=Path("out/approach-foundry/content/architecture/shared")
+          shared.mkdir(parents=True,exist_ok=True)
+          shutil.copy2(painting,shared/painting.name)
+          receipt={"source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                   "source_tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+                   "base_recipe_sha256":hashlib.sha256(base.read_bytes()).hexdigest(),
+                   "wrapper_recipe_sha256":hashlib.sha256(wrapper.read_bytes()).hexdigest(),
+                   "painting_sha256":hashlib.sha256(painting.read_bytes()).hexdigest(),
+                   "environment":"orbital_approach","candidate_count":1,"resolution_px":[1920,1080],
+                   "samples":32,"threads":2,"denoiser":"OpenImageDenoise",
+                   "classification":"original offline Blender geometry; no inferred AI auxiliary channels"}
+          Path("out/approach-intake.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+      - name: Acquire authenticated Blender and Godot
+        run: |
+          python art_source/prefetch_blender.py
+          python presentation/exhibition/bootstrap_tools.py --blender
+          python presentation/exhibition/bootstrap_tools.py
+      - name: Render exactly one exterior candidate
+        run: |
+          "$ES_BLENDER" -b -t 2 --python-exit-code 1 --python art_source/refine_orbital_approach.py -- \
+            --output-root out/approach-foundry --work-dir out/approach-internal \
+            --resolution 1920 --samples 32 --environments orbital_approach
+          python art_source/convert_depth.py --project out/approach-foundry --output out/depth-conversion.json
+          python addons/entropy_authoring/apply_import_presets.py --project out/approach-foundry --output out/candidate-import-presets.json
+          python addons/entropy_authoring/validate_environment.py --project out/approach-foundry --verify-index --output out/candidate-validation.json
+      - name: Prepare software Vulkan and original selected runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-vulkan-drivers
+          python addons/entropy_authoring/apply_import_presets.py --project . --output out/before-import-presets.json
+          python - <<'PY'
+          from pathlib import Path
+          import os,sys
+          sys.path.insert(0,"presentation/exhibition")
+          from run_checks import run
+          result=run([os.environ["ES_GODOT"],"--headless","--audio-driver","Dummy","--path",".","--editor","--import"],
+                     "approach-before-import",Path("out"),360)
+          if not result["passed"]: raise SystemExit(1)
+          PY
+      - name: Capture matched original exterior from exact current source
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,subprocess
+          out=Path("out/approach-before");out.mkdir(parents=True,exist_ok=True)
+          (out/"source-intake.json").write_text(json.dumps({
+            "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+            "source_tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+            "stage":"before","effects_for_matched_frame":False,"hardware_acceptance":False},indent=2)+"\n")
+          PY
+          xvfb-run -a -s "-screen 0 1920x1080x24" python - <<'PY'
+          from pathlib import Path
+          import os,sys
+          sys.path.insert(0,"presentation/exhibition")
+          from run_checks import run
+          out=Path("out/approach-before")
+          cmd=[os.environ["ES_GODOT"],"--audio-driver","Dummy","--path",".","--rendering-method","forward_plus",
+               "--rendering-driver","vulkan","--resolution","1920x1080","--script","tests/visual/foundry_approach_render.gd",
+               "--","--stage=before","--output="+str(out.resolve())]
+          if not run(cmd,"approach-before-render",out,300)["passed"]: raise SystemExit(1)
+          PY
+      - name: Stage only the new exterior and validate native imports
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          target=Path("content/architecture/orbital_approach")
+          shutil.rmtree(target)
+          shutil.copytree("out/approach-foundry/content/architecture/orbital_approach",target)
+          PY
+          python addons/entropy_authoring/apply_import_presets.py --project . --output out/after-import-presets.json
+          python - <<'PY'
+          from pathlib import Path
+          import os,sys
+          sys.path.insert(0,"presentation/exhibition")
+          from run_checks import run
+          result=run([os.environ["ES_GODOT"],"--headless","--audio-driver","Dummy","--path",".","--editor","--import"],
+                     "approach-after-import",Path("out"),360)
+          if not result["passed"]: raise SystemExit(1)
+          PY
+          python addons/entropy_authoring/apply_import_presets.py --project . --check --output out/after-import-check.json
+          python addons/entropy_authoring/validate_environment.py --project . --verify-index --output out/selected-asset-validation.json
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json,subprocess
+          changed=subprocess.check_output(["git","diff","--name-only","HEAD","--","content/architecture"],text=True).splitlines()
+          assert all(path.startswith("content/architecture/orbital_approach/") for path in changed), changed
+          assert hashlib.sha256(Path("content/architecture/shared/orbital_vista.png").read_bytes()).hexdigest()=="fa98dff76fcf2f4433bd47fb1b007e6c036478034e80c0e576e34028640e136c"
+          Path("out/art-scope-check.json").write_text(json.dumps({"ok":True,"only_changed_pack":"orbital_approach",
+            "changed_content_paths":changed,"original_painting_unchanged":True},indent=2)+"\n")
+          PY
+      - name: Commit candidate assets before actual after capture
+        run: |
+          git config user.name "Entropy Exterior Refinement"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add content/architecture/orbital_approach
+          if test -f tests/visual/foundry_approach_render.gd.uid; then git add tests/visual/foundry_approach_render.gd.uid; fi
+          git commit -m "One original full-HD exterior refinement from ${{ github.sha }}"
+      - name: Capture matched candidate and ordinary presentation
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,subprocess
+          out=Path("out/approach-after");out.mkdir(parents=True,exist_ok=True)
+          (out/"source-intake.json").write_text(json.dumps({
+            "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+            "source_tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+            "stage":"after","effects_for_matched_frame":False,"hardware_acceptance":False},indent=2)+"\n")
+          PY
+          xvfb-run -a -s "-screen 0 1920x1080x24" python - <<'PY'
+          from pathlib import Path
+          import os,sys
+          sys.path.insert(0,"presentation/exhibition")
+          from run_checks import run
+          out=Path("out/approach-after")
+          cmd=[os.environ["ES_GODOT"],"--audio-driver","Dummy","--path",".","--rendering-method","forward_plus",
+               "--rendering-driver","vulkan","--resolution","1920x1080","--script","tests/visual/foundry_approach_render.gd",
+               "--","--stage=after","--output="+str(out.resolve())]
+          if not run(cmd,"approach-after-render",out,300)["passed"]: raise SystemExit(1)
+          PY
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          before=json.loads(Path("out/approach-before/exhibition-render.json").read_text())
+          after=json.loads(Path("out/approach-after/exhibition-render.json").read_text())
+          a,b=before["images"][0],after["images"][0]
+          assert not before["failures"] and not after["failures"]
+          assert a["camera"]==b["camera"], (a["camera"],b["camera"])
+          assert (a["width"],a["height"])==(b["width"],b["height"])==(1920,1080)
+          assert a["environment_id"]==b["environment_id"]=="es:orbital_approach"
+          Path("out/matched-comparison.json").write_text(json.dumps({"ok":True,
+            "camera":a["camera"],"resolution_px":[1920,1080],"effects_for_matched_frames":False,
+            "before_pixels_sha256":a["decoded_pixel_sha256"],"after_pixels_sha256":b["decoded_pixel_sha256"],
+            "classification":"actual matched Godot Forward+ software Vulkan comparison",
+            "candidate_count":1,"hardware_acceptance":False},indent=2)+"\n")
+          PY
+      - name: Preserve isolated candidate and complete comparison receipts
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os,shutil
+          destination=Path("art_source/evidence")/("approach-"+os.environ["GITHUB_RUN_ID"])
+          destination.mkdir(parents=True,exist_ok=True)
+          for folder in ["approach-before","approach-after"]:
+              path=Path("out")/folder
+              if path.exists(): shutil.copytree(path,destination/folder,dirs_exist_ok=True)
+          names=["approach-intake.json","blender-prefetch.json","depth-conversion.json","candidate-import-presets.json",
+                 "candidate-validation.json","before-import-presets.json","after-import-presets.json","after-import-check.json",
+                 "selected-asset-validation.json","art-scope-check.json","matched-comparison.json",
+                 "approach-before-import.log","approach-after-import.log"]
+          for name in names:
+              path=Path("out")/name
+              if path.exists(): shutil.copy2(path,destination/name)
+          for path in [Path("out/approach-internal/render_receipt.json"),Path("out/visual-toolchain/blender-receipt.json")]:
+              if path.exists(): shutil.copy2(path,destination/path.name)
+          PY
+          git config user.name "Entropy Exterior Refinement"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add -f art_source/evidence/approach-${{ github.run_id }}
+          if ! git diff --cached --quiet; then
+            git commit -m "Preserve one exterior candidate comparison and adverse results"
+          fi
+          git push origin HEAD:work/visual-approach-art-002-${{ github.run_id }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-exterior-candidate-${{ github.sha }}
+          path: |
+            content/architecture/orbital_approach/
+            out/approach-foundry/content/architecture/orbital_approach/
+            art_source/evidence/approach-${{ github.run_id }}/
+          retention-days: 90
+          if-no-files-found: error

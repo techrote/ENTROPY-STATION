@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "mission": "ES-LAYERED-VISUAL-RENAISSANCE-002",
+  "disposition": "Experimental / Draft / HOLD",
+  "evidence_class": "Exact-source offline Blender CPU renders, manifest/index validation, native import and actual Godot Forward+ software-Vulkan artistic comparisons. No hardware gameplay-performance acceptance.",
+  "baseline": {
+    "commit": "fec78b6c98a73dccdd9aba3788146ea461a96e4c",
+    "tree": "cb54ad3a2e657c4a6f86ae836f1ad038da82a2b5"
+  },
+  "recipe": {
+    "path": "art_source/build_orbitals.py",
+    "revision": "ES-FOUNDRY-002.3",
+    "sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+    "frozen_source_commit": "bb5c5f6c333699015a2ab8d150c62fc48eb3079a",
+    "selected_environments": [
+      "ossuary_conduit",
+      "salvage_hangar"
+    ]
+  },
+  "render": {
+    "blender": "4.3.2",
+    "archive_sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "engine": "Cycles CPU",
+    "threads": 2,
+    "samples": 32,
+    "denoiser": "OpenImageDenoise",
+    "blender_layer_dimensions_px": [
+      1920,
+      1080
+    ]
+  },
+  "totals": {
+    "environment_count": 5,
+    "blender_rgba_layers": 20,
+    "painted_radiance_layers": 5,
+    "indexed_pack_files": 130,
+    "indexed_pack_bytes": 67728636,
+    "shared_painting_bytes": 12329085,
+    "combined_bytes_excluding_import_metadata_and_evidence": 80057721,
+    "retained_png16_depth_bytes": 3184988,
+    "selected_exr_depth_bytes": 3066700,
+    "offline_render_seconds_sum": 1008.699
+  },
+  "packs": [
+    {
+      "id": "ossuary_conduit",
+      "title": "The Ossuary Conduit",
+      "asset_commit": "a6b02901901a040fff07a7f11016947f89b95792",
+      "asset_tree": "4894dec3c6092e569f79b1d2bfd21488457c5a75",
+      "workflow_run": 48685014961,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014961",
+      "source_head": "6d9340c8f93c60e07857b0e63bd4e10a71578b00",
+      "manifest": "content/architecture/ossuary_conduit/environment.json",
+      "manifest_git_blob": "1e5b57c1cfb39e656db3ef011de3b994ee0ced93",
+      "asset_index": "content/architecture/ossuary_conduit/asset_index.json",
+      "asset_index_git_blob": "e789f713bee4a4e78582ae8fb4fa012e6ce9469a",
+      "indexed_files": 26,
+      "indexed_bytes": 15488505,
+      "source_objects": 506,
+      "offline_render_seconds": 311.735,
+      "render_camera": {
+        "projection": "ORTHO",
+        "position_m": [
+          0,
+          0,
+          32
+        ],
+        "forward_xyz": [
+          0,
+          0,
+          -1
+        ],
+        "up_xyz": [
+          0,
+          1,
+          0
+        ],
+        "horizontal_extent_at_target_m": 32,
+        "vertical_extent_at_target_m": 18
+      },
+      "projection": "side",
+      "shared_source": {
+        "path": "res://content/architecture/shared/ossuary_conduit_vista.png",
+        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "eea7105e9c604fb6bf3849ce334b4f0838690d6a44770416654d03cad3f7c48c",
+        "bytes": 2256015,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success"
+      },
+      "receipt_directory": "art_source/evidence/foundry-48685014961/ossuary_conduit",
+      "tracked_receipt_names": [
+        "blender-receipt.json",
+        "depth-conversion.json",
+        "foundry-intake.json",
+        "foundry-validation.json",
+        "import-presets.json",
+        "render_receipt.json"
+      ]
+    },
+    {
+      "id": "salvage_hangar",
+      "title": "The Weight of Lost Suns",
+      "asset_commit": "e1d99d37f69e09f6bdd3a78062f2281b1d6a9485",
+      "asset_tree": "082c1cc5eb194abee447a7c0b5112981a88ad1e7",
+      "workflow_run": 48686497702,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48686497702",
+      "source_head": "8afdbd0d5f94038a211beab005796b6ef2c400fd",
+      "manifest": "content/architecture/salvage_hangar/environment.json",
+      "manifest_git_blob": "6ce174b193d455664350205d6848f9ea6ab6fbc5",
+      "asset_index": "content/architecture/salvage_hangar/asset_index.json",
+      "asset_index_git_blob": "9acf31e5000c61484965d22f89faa809f6b33a44",
+      "indexed_files": 26,
+      "indexed_bytes": 13781706,
+      "source_objects": 556,
+      "offline_render_seconds": 286.777,
+      "render_camera": {
+        "projection": "ORTHO",
+        "position_m": [
+          0,
+          0,
+          32
+        ],
+        "forward_xyz": [
+          0,
+          0,
+          -1
+        ],
+        "up_xyz": [
+          0,
+          1,
+          0
+        ],
+        "horizontal_extent_at_target_m": 32,
+        "vertical_extent_at_target_m": 18
+      },
+      "projection": "side",
+      "shared_source": {
+        "path": "res://content/architecture/shared/salvage_hangar_vista.png",
+        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "c5076cc43b34ca2ade8b75da04299c72f36c6b850ad61c88c91ecf64e42be444",
+        "bytes": 2274160,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success"
+      },
+      "receipt_directory": "art_source/evidence/foundry-48686497702/salvage_hangar",
+      "tracked_receipt_names": [
+        "blender-receipt.json",
+        "depth-conversion.json",
+        "foundry-intake.json",
+        "foundry-validation.json",
+        "import-presets.json",
+        "render_receipt.json"
+      ]
+    },
+    {
+      "id": "pressure_habitat",
+      "title": "A House Without Breath",
+      "asset_commit": "fb215057c7260e44eb1716f6933f0d48859183aa",
+      "asset_tree": "4baa1d039f8f6588c410484d3a49bcb210a5d730",
+      "workflow_run": 48693282954,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48693282954",
+      "source_head": "9b63e55a6ebc0fb0d877ee2c2350e1e1cbae7cae",
+      "manifest": "content/architecture/pressure_habitat/environment.json",
+      "manifest_git_blob": "cdcd12946cd65daa6ee4501504c049e404c9c397",
+      "asset_index": "content/architecture/pressure_habitat/asset_index.json",
+      "asset_index_git_blob": "2123093c4d6bb73daa07d001ccf34c952c5e968a",
+      "indexed_files": 26,
+      "indexed_bytes": 12829462,
+      "source_objects": 205,
+      "offline_render_seconds": 136.934,
+      "render_camera": {
+        "projection": "ORTHO",
+        "position_m": [
+          0,
+          0,
+          32
+        ],
+        "forward_xyz": [
+          0,
+          0,
+          -1
+        ],
+        "up_xyz": [
+          0,
+          1,
+          0
+        ],
+        "horizontal_extent_at_target_m": 32,
+        "vertical_extent_at_target_m": 18
+      },
+      "projection": "side",
+      "shared_source": {
+        "path": "res://content/architecture/shared/pressure_habitat_vista.png",
+        "role": "unlit painted remote radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "bfa51ba2733c1aebfe010e1af780d75f1b52e7da6576acf9d5f8a07e45cc830a",
+        "bytes": 3059968,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success",
+        "actual_godot_comparison": "PASS",
+        "metadata_only_reindex": "PASS"
+      },
+      "receipt_directory": "art_source/evidence/refinement-48693282954/pressure_habitat",
+      "tracked_receipt_names": [
+        "blender-prefetch.json",
+        "blender-receipt.json",
+        "refinement-intake.json",
+        "render_receipt.json",
+        "depth-conversion.json",
+        "foundry-validation.json",
+        "root-import-check.json",
+        "root-asset-validation.json",
+        "refinement-native-import.log"
+      ],
+      "asset_pack_tree": "4939ad135c24f06aec572ef5b0ea551dab930382",
+      "source_recipe": "art_source/refine_habitat_vault.py",
+      "source_recipe_revision": "ES-FOUNDRY-002.4-HV1",
+      "source_recipe_sha256": "cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675",
+      "source_object_count_semantics": "mesh construction counter; excludes authored curve primitives, cameras and lights",
+      "rendered_artifact": {
+        "commit": "144ae94d1191ff6546381ea8b5af8c3ce3fb02e6",
+        "pack_tree": "38d4b4d2b7b04783479d64622b64b3625841fb10",
+        "metadata_superseded_only": true,
+        "pixels_modified": false
+      },
+      "metadata_revision": "ES-HV-METADATA-1",
+      "metadata_receipt": "art_source/evidence/refinement-selection/metadata-calibration.json",
+      "comparison": {
+        "image": "art_source/evidence/refinement-48693282954/pressure_habitat/godot-comparison/03-pressure_habitat.png",
+        "source_commit": "aaed3eba361d833589998d0e393383569ee6abae",
+        "source_tree": "6153e79db624a4a07841e411a3e2c8894760993b",
+        "decoded_pixel_sha256": "0c37ca773f3cecc58f247e40c34ac5f71136af77c7b15b9071158bbc69b97543",
+        "classification": "software_rendered",
+        "hardware_acceptance": false,
+        "prior_evidence_commit": "6967b6148d8f93e7a39e0bd6e6fc142c4469b4ce",
+        "selection_review": "Selected after exact Godot before/after review: broken asymmetric pressure fragments preserve the green refuge vista and remove the regular foreground hex grid."
+      }
+    },
+    {
+      "id": "biomechanical_vault",
+      "title": "The Unwritten Organ",
+      "asset_commit": "fb215057c7260e44eb1716f6933f0d48859183aa",
+      "asset_tree": "4baa1d039f8f6588c410484d3a49bcb210a5d730",
+      "workflow_run": 48693282954,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48693282954",
+      "source_head": "9b63e55a6ebc0fb0d877ee2c2350e1e1cbae7cae",
+      "manifest": "content/architecture/biomechanical_vault/environment.json",
+      "manifest_git_blob": "9f36f7cf518d914dea2840856147d445c87a712e",
+      "asset_index": "content/architecture/biomechanical_vault/asset_index.json",
+      "asset_index_git_blob": "19777f34f84bab0c079c0dcedcf78e9ffbf181a6",
+      "indexed_files": 26,
+      "indexed_bytes": 14463871,
+      "source_objects": 194,
+      "offline_render_seconds": 166.131,
+      "render_camera": {
+        "projection": "ORTHO",
+        "position_m": [
+          7.5,
+          3,
+          32
+        ],
+        "forward_xyz": [
+          -0.22724664211273193,
+          -0.09089864790439606,
+          -0.969585657119751
+        ],
+        "up_xyz": [
+          -0.020742284134030342,
+          0.9958601593971252,
+          -0.08850041031837463
+        ],
+        "horizontal_extent_at_target_m": 32,
+        "vertical_extent_at_target_m": 18
+      },
+      "projection": "oblique",
+      "shared_source": {
+        "path": "res://content/architecture/shared/biomechanical_vault_vista.png",
+        "role": "unlit painted remote radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "706b30e3daa74926b818a5e2f670c5ac46824b8bca28ab892633eb2452792623",
+        "bytes": 2490528,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success",
+        "actual_godot_comparison": "PASS",
+        "metadata_only_reindex": "PASS"
+      },
+      "receipt_directory": "art_source/evidence/refinement-48693282954/biomechanical_vault",
+      "tracked_receipt_names": [
+        "blender-prefetch.json",
+        "blender-receipt.json",
+        "refinement-intake.json",
+        "render_receipt.json",
+        "depth-conversion.json",
+        "foundry-validation.json",
+        "root-import-check.json",
+        "root-asset-validation.json",
+        "refinement-native-import.log"
+      ],
+      "asset_pack_tree": "3b6d7c6d0e3bb2975cf1b93a5e02afc68dc9ab67",
+      "source_recipe": "art_source/refine_habitat_vault.py",
+      "source_recipe_revision": "ES-FOUNDRY-002.4-HV1",
+      "source_recipe_sha256": "cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675",
+      "source_object_count_semantics": "mesh construction counter; excludes authored curve primitives, cameras and lights",
+      "rendered_artifact": {
+        "commit": "82c22ad7631a4548726c3e9c4f5b4f5f08a567f6",
+        "pack_tree": "84d2fa85133222c5a9623deab08dd024ad6032bb",
+        "metadata_superseded_only": true,
+        "pixels_modified": false
+      },
+      "metadata_revision": "ES-HV-METADATA-1",
+      "metadata_receipt": "art_source/evidence/refinement-selection/metadata-calibration.json",
+      "comparison": {
+        "image": "art_source/evidence/refinement-48693282954/biomechanical_vault/godot-comparison/04-biomechanical_vault.png",
+        "source_commit": "971746791ba8124a138cccc84501075bbd2c91f9",
+        "source_tree": "384a590eecbc72bfa1e8ee0c9ff2b16894a9a74d",
+        "decoded_pixel_sha256": "6e84608370a71001f849f1e82ac8a32b1f7ba4d2df5c484d77db21b27cb8fe20",
+        "classification": "software_rendered",
+        "hardware_acceptance": false,
+        "prior_evidence_commit": "6967b6148d8f93e7a39e0bd6e6fc142c4469b4ce",
+        "selection_review": "Selected after exact Godot before/after review: asymmetric shadowed cradle and service harnesses reveal the distant cold aperture; the luminous radial wheel and repeated bright lamps are removed."
+      }
+    },
+    {
+      "id": "orbital_approach",
+      "title": "The Broken Meridian",
+      "asset_commit": "b8248b26d8aedca0d6ef383037e4124ca4be5306",
+      "asset_tree": "9cc1431d4d4f8d810b7849b235ddae0eea618e63",
+      "workflow_run": 48698480829,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48698480829",
+      "source_head": "88050f1a467768d04a7b7db55324e7ac41ff3630",
+      "manifest": "content/architecture/orbital_approach/environment.json",
+      "manifest_git_blob": "36e399ba7471ce7d24b888a236dbab2e013efc66",
+      "asset_index": "content/architecture/orbital_approach/asset_index.json",
+      "asset_index_git_blob": "3f287b81325d3d9791b69472d4acff98e3129f92",
+      "indexed_files": 26,
+      "indexed_bytes": 11165092,
+      "source_objects": 405,
+      "offline_render_seconds": 107.122,
+      "render_camera": {
+        "projection": "PERSP",
+        "position_m": [
+          0,
+          0,
+          32
+        ],
+        "forward_xyz": [
+          0,
+          0,
+          -1
+        ],
+        "up_xyz": [
+          0,
+          1,
+          0
+        ],
+        "horizontal_extent_at_target_m": 32,
+        "vertical_extent_at_target_m": 18
+      },
+      "projection": "perspective",
+      "shared_source": {
+        "path": "res://content/architecture/shared/orbital_vista.png",
+        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "fa98dff76fcf2f4433bd47fb1b007e6c036478034e80c0e576e34028640e136c",
+        "bytes": 2248414,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels.",
+        "prompt_record": "Exact original prompt is unavailable; retained summary is explicitly not verbatim. Reproduction uses the authenticated original PNG."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success",
+        "actual_godot_matched_comparison": "PASS",
+        "scope_only_orbital_approach": "PASS",
+        "original_painting_bytes_unchanged": "PASS",
+        "parent_artistic_selection": "SELECTED"
+      },
+      "receipt_directory": "art_source/evidence/approach-48698480829",
+      "tracked_receipt_names": [
+        "after-import-check.json",
+        "after-import-presets.json",
+        "approach-after-import.log",
+        "approach-before-import.log",
+        "approach-intake.json",
+        "art-scope-check.json",
+        "before-import-presets.json",
+        "blender-prefetch.json",
+        "blender-receipt.json",
+        "candidate-import-presets.json",
+        "candidate-validation.json",
+        "depth-conversion.json",
+        "matched-comparison.json",
+        "render_receipt.json",
+        "selected-asset-validation.json"
+      ],
+      "asset_pack_tree": "eca045bd695c965b425ec247cbc74977ce17eafa",
+      "source_object_count_semantics": "mesh construction counter; excludes authored curve primitives, cameras and lights",
+      "source_recipe": "art_source/refine_orbital_approach.py",
+      "source_recipe_revision": "ES-FOUNDRY-002.5-APPROACH1",
+      "source_recipe_sha256": "0b9c8df6ee4748be72d3578865fd642fdc2cfef3d2dacd745861036706480ff7",
+      "comparison": {
+        "before_image": "art_source/evidence/approach-48698480829/approach-before/orbital-approach-before.png",
+        "image": "art_source/evidence/approach-48698480829/approach-after/orbital-approach-after.png",
+        "presentation_image": "art_source/evidence/approach-48698480829/approach-after/orbital-approach-after-presentation.png",
+        "source_commit": "3c4aeae8739bcacd217e95b7656ef9c612c17d50",
+        "source_tree": "53bd01c66b34a718adcf44a214c8304faeb7cf6a",
+        "before_source_commit": "88050f1a467768d04a7b7db55324e7ac41ff3630",
+        "before_decoded_pixel_sha256": "7a699fb8e004f07ce3a9d070f70c2a1420de3310abfeec20a756008ad4e97918",
+        "decoded_pixel_sha256": "460d2d70da61d7bc631e4b0021b2974cca33bc830ff0664b320447d0f39f2605",
+        "presentation_decoded_pixel_sha256": "34668268e5b1bb7256297549dac523bd9d8fcdf8786fcc09a0f6bedbf9c35e8a",
+        "comparison_receipt": "art_source/evidence/approach-48698480829/matched-comparison.json",
+        "classification": "software_rendered",
+        "hardware_acceptance": false,
+        "candidate_count": 1,
+        "selection_review": "Selected after parent and foundry independently inspected matched actual Godot frames. Sparse dark docking trusses, fractured couplings and harnesses reveal the enormous orbital vista; the broad brown fence and tall repetitive lamps are removed."
+      }
+    }
+  ],
+  "calibration": {
+    "source_import_commit": "aaac09fb5c0f3c726dcab099451840bb1565b116",
+    "godot_float_precision": "art_source/evidence/texture_precision_godot_4_7_2.json",
+    "optional_ao_and_material": "art_source/evidence/optional_auxiliary_qualification.json",
+    "independent_compositor_commit": "6d9340c8f93c60e07857b0e63bd4e10a71578b00",
+    "independent_receipts": [
+      "tests/visual/compositor-evidence/alpha-probe/alpha-file-witness.json",
+      "tests/visual/compositor-evidence/data-output-before-neutralization/verified-pixels.json",
+      "tests/visual/compositor-evidence/data-output-neutral/verified-pixels.json",
+      "tests/visual/compositor-evidence/oblique-normal-basis/verified-pixels.json"
+    ]
+  },
+  "recovery": {
+    "first_adverse_render_commit": "51662f2d5c06bfd2548f2cffc678f043186e3d04",
+    "first_render_run": 48677489923,
+    "first_full_hd_run": 48685014961,
+    "recovery_run": 48686497702,
+    "reason": "Two first-run jobs failed while fetching checksum text with HTTP 403. Recovery authenticated the archive using the previously verified hard pin and reran only Hangar and Vault."
+  },
+  "limitations": [
+    "Baked-lit plate RGB is not pure reflectance; runtime relighting is approximate.",
+    "Shared paintings remain native 1672x941 radiance layers without inferred metric geometry.",
+    "Each Blender collection is rendered independently, so cross-collection shadows are not baked.",
+    "Optional AO and material extraction was qualified on a 640x360 pilot, not added to the selected full-HD packs.",
+    "PNG8 normals include quantization, antialiased boundary coverage and approximately one output-dither code of variation.",
+    "PNG16 depth is retained for source provenance; selected linear EXR avoids Godot PNG8 import quantization.",
+    "Tessellated runtime depth reconstruction is an optional diagnostic approximation; hidden surfaces are not recovered.",
+    "Storage exceeds the initial soft 60 MB budget; full-HD layers and exact depth witnesses are retained deliberately.",
+    "TITAN RTX 60/120 FPS acceptance is not established by offline CPU rendering or headless importer tests.",
+    "Original ES-FOUNDRY-002.3 import logs remain in Actions; selected refinement logs are force-committed with their receipts.",
+    "Artistic selection reviewed actual Godot frames. Procedural foreground microdetail remains lower than the painted radiance.",
+    "Metadata floor height and catwalk dimensions are explicit visual references, not authoritative contact simulation.",
+    "Parent integration owns the final combined exhibition, streaming, package source gate and hardware acceptance.",
+    "The original exterior AI prompt survives as a summary only; exact original PNG bytes, generation provenance and digest remain available. The summary is not an exact regeneration prompt."
+  ],
+  "superseded_packs": [
+    {
+      "id": "pressure_habitat",
+      "title": "A House Without Breath",
+      "asset_commit": "d5c75023f8bdc723a411d5cd62f324de3999128e",
+      "asset_tree": "505a437670e607d2fd4e1425573c7c557e383faa",
+      "workflow_run": 48685014961,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014961",
+      "source_head": "6d9340c8f93c60e07857b0e63bd4e10a71578b00",
+      "manifest": "content/architecture/pressure_habitat/environment.json",
+      "manifest_git_blob": "20b2ac92b918549edbf196f5d0c57a4f0f783b45",
+      "asset_index": "content/architecture/pressure_habitat/asset_index.json",
+      "asset_index_git_blob": "18537088398c64e904e55358501e3f223e626976",
+      "indexed_files": 26,
+      "indexed_bytes": 16422164,
+      "source_objects": 408,
+      "offline_render_seconds": 198.594,
+      "render_camera": {
+        "projection": "ORTHO",
+        "position_m": [
+          0,
+          0,
+          32
+        ],
+        "forward_xyz": [
+          0,
+          0,
+          -1
+        ],
+        "up_xyz": [
+          0,
+          1,
+          0
+        ],
+        "horizontal_extent_at_target_m": 32,
+        "vertical_extent_at_target_m": 18
+      },
+      "projection": "side",
+      "shared_source": {
+        "path": "res://content/architecture/shared/pressure_habitat_vista.png",
+        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "bfa51ba2733c1aebfe010e1af780d75f1b52e7da6576acf9d5f8a07e45cc830a",
+        "bytes": 3059968,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success"
+      },
+      "receipt_directory": "art_source/evidence/foundry-48685014961/pressure_habitat",
+      "tracked_receipt_names": [
+        "blender-receipt.json",
+        "depth-conversion.json",
+        "foundry-intake.json",
+        "foundry-validation.json",
+        "import-presets.json",
+        "render_receipt.json"
+      ]
+    },
+    {
+      "id": "biomechanical_vault",
+      "title": "The Unwritten Organ",
+      "asset_commit": "b3e955de21f9b53e527c548f75eda136bb61e138",
+      "asset_tree": "e606a01ac802ed0a282a2b5448f42974dcf7f4a1",
+      "workflow_run": 48686497702,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48686497702",
+      "source_head": "8afdbd0d5f94038a211beab005796b6ef2c400fd",
+      "manifest": "content/architecture/biomechanical_vault/environment.json",
+      "manifest_git_blob": "e65b5790ef3c2438cf6e24045f285bec79f4ca04",
+      "asset_index": "content/architecture/biomechanical_vault/asset_index.json",
+      "asset_index_git_blob": "82c55c3f33e68a57641c511cd8269698404940b6",
+      "indexed_files": 26,
+      "indexed_bytes": 18181730,
+      "source_objects": 265,
+      "offline_render_seconds": 174.124,
+      "render_camera": {
+        "projection": "ORTHO",
+        "position_m": [
+          7.5,
+          3,
+          32
+        ],
+        "forward_xyz": [
+          -0.22724664211273193,
+          -0.09089864790439606,
+          -0.969585657119751
+        ],
+        "up_xyz": [
+          -0.020742284134030342,
+          0.9958601593971252,
+          -0.08850041031837463
+        ],
+        "horizontal_extent_at_target_m": 32,
+        "vertical_extent_at_target_m": 18
+      },
+      "projection": "oblique",
+      "shared_source": {
+        "path": "res://content/architecture/shared/biomechanical_vault_vista.png",
+        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "706b30e3daa74926b818a5e2f670c5ac46824b8bca28ab892633eb2452792623",
+        "bytes": 2490528,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success"
+      },
+      "receipt_directory": "art_source/evidence/foundry-48686497702/biomechanical_vault",
+      "tracked_receipt_names": [
+        "blender-receipt.json",
+        "depth-conversion.json",
+        "foundry-intake.json",
+        "foundry-validation.json",
+        "import-presets.json",
+        "render_receipt.json"
+      ]
+    },
+    {
+      "id": "orbital_approach",
+      "title": "The Broken Meridian",
+      "asset_commit": "0cf920767e069a24bf7db906e2914214dbf31766",
+      "asset_tree": "a46271a0d5bb63eb1909cf42bbb20ae3edafba2c",
+      "workflow_run": 48685014961,
+      "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48685014961",
+      "source_head": "6d9340c8f93c60e07857b0e63bd4e10a71578b00",
+      "manifest": "content/architecture/orbital_approach/environment.json",
+      "manifest_git_blob": "7987c3ceeb2271187e0e0be224584aa5d42b0d3a",
+      "asset_index": "content/architecture/orbital_approach/asset_index.json",
+      "asset_index_git_blob": "af713703d8c8d502d93133c4e2086bd114a1527b",
+      "indexed_files": 26,
+      "indexed_bytes": 13200361,
+      "source_objects": 540,
+      "offline_render_seconds": 196.421,
+      "render_camera": {
+        "projection": "PERSP",
+        "position_m": [
+          0,
+          0,
+          32
+        ],
+        "forward_xyz": [
+          0,
+          0,
+          -1
+        ],
+        "up_xyz": [
+          0,
+          1,
+          0
+        ],
+        "horizontal_extent_at_target_m": 32,
+        "vertical_extent_at_target_m": 18
+      },
+      "projection": "perspective",
+      "shared_source": {
+        "path": "res://content/architecture/shared/orbital_vista.png",
+        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "fa98dff76fcf2f4433bd47fb1b007e6c036478034e80c0e576e34028640e136c",
+        "bytes": 2248414,
+        "semantics": "Original AI-assisted remote radiance, unlit; no geometric auxiliary channels."
+      },
+      "depth_conversion": {
+        "tool": "res://art_source/convert_depth.py",
+        "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+        "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+        "source_png_retained": true,
+        "source_quantization": "declared metre range / 65535"
+      },
+      "checks": {
+        "manifest_and_index": "PASS",
+        "depth_conversion": "PASS",
+        "import_presets": "PASS",
+        "native_engine_import_job_step": "success"
+      },
+      "receipt_directory": "art_source/evidence/foundry-48685014961/orbital_approach",
+      "tracked_receipt_names": [
+        "blender-receipt.json",
+        "depth-conversion.json",
+        "foundry-intake.json",
+        "foundry-validation.json",
+        "import-presets.json",
+        "render_receipt.json"
+      ]
+    }
+  ],
+  "selection_revision": "ES-FOUNDRY-002.5-APPROACH1-selected",
+  "refinement_recipe": {
+    "path": "art_source/refine_habitat_vault.py",
+    "revision": "ES-FOUNDRY-002.4-HV1",
+    "sha256": "cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675",
+    "source_commit": "9b63e55a6ebc0fb0d877ee2c2350e1e1cbae7cae",
+    "base_recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+    "selected_environments": [
+      "pressure_habitat",
+      "biomechanical_vault"
+    ],
+    "metadata_postprocess": "art_source/finalize_refinement_selection.py",
+    "metadata_revision": "ES-HV-METADATA-1"
+  },
+  "refinement_recovery": {
+    "archive_fetch_failure_run": 48692037393,
+    "render_success_native_import_failure_run": 48692405087,
+    "selected_success_run": 48693282954,
+    "failure_reason": "Godot scanned Blender startup .blend files inside the temporary out tool cache; no environment asset failed.",
+    "correction": "Place out/.gdignore before acquiring authoring tools. Keep exact frozen render settings and archive pin.",
+    "earlier_rendered_results_preserved": true
+  },
+  "approach_refinement_recipe": {
+    "path": "art_source/refine_orbital_approach.py",
+    "revision": "ES-FOUNDRY-002.5-APPROACH1",
+    "sha256": "0b9c8df6ee4748be72d3578865fd642fdc2cfef3d2dacd745861036706480ff7",
+    "source_commit": "88050f1a467768d04a7b7db55324e7ac41ff3630",
+    "base_recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+    "selected_environments": [
+      "orbital_approach"
+    ],
+    "candidate_count": 1
+  }
+}

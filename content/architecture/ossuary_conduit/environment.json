@@ -1,0 +1,679 @@
+{
+  "schema_version": 2,
+  "environment_id": "es:ossuary_conduit",
+  "title": "The Ossuary Conduit",
+  "description": "An arterial service way whose pressure ribs have outlived every machine they once supplied.",
+  "projection": "side",
+  "extent_m": [
+    32.0,
+    18.0
+  ],
+  "camera": {
+    "position_m": [
+      0.0,
+      0.0,
+      32.0
+    ],
+    "target_m": [
+      0,
+      0,
+      0
+    ],
+    "up_xyz": [
+      0,
+      1,
+      0
+    ],
+    "vertical_size_m": 18.0,
+    "fov_degrees": 31.41727565803149,
+    "near_m": 0.1,
+    "far_m": 200
+  },
+  "layers": [
+    {
+      "id": "astral",
+      "depth_m": 22.0,
+      "order": 0,
+      "alpha_mode": "opaque",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/shared/ossuary_conduit_vista.png",
+      "parallax": 0.06,
+      "dimensions_px": [
+        1672,
+        941
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 0,
+      "roughness": 0.8,
+      "lit": false,
+      "maps": {},
+      "depth_subdivisions": 32,
+      "map_color_spaces": {}
+    },
+    {
+      "id": "remote",
+      "depth_m": 10.0,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/ossuary_conduit/remote.png",
+      "parallax": 0.25,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/ossuary_conduit/remote_normal.png",
+        "depth": "res://content/architecture/ossuary_conduit/remote_depth.exr",
+        "emissive": "res://content/architecture/ossuary_conduit/remote_emissive.png",
+        "roughness": "res://content/architecture/ossuary_conduit/remote_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.75,
+        "max_m": 0.875,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    },
+    {
+      "id": "architecture",
+      "depth_m": 4.5,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/ossuary_conduit/architecture.png",
+      "parallax": 0.55,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/ossuary_conduit/architecture_normal.png",
+        "depth": "res://content/architecture/ossuary_conduit/architecture_depth.exr",
+        "emissive": "res://content/architecture/ossuary_conduit/architecture_emissive.png",
+        "roughness": "res://content/architecture/ossuary_conduit/architecture_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.15,
+        "max_m": 1.15,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    },
+    {
+      "id": "infrastructure",
+      "depth_m": 0.8,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/ossuary_conduit/infrastructure.png",
+      "parallax": 0.92,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/ossuary_conduit/infrastructure_normal.png",
+        "depth": "res://content/architecture/ossuary_conduit/infrastructure_depth.exr",
+        "emissive": "res://content/architecture/ossuary_conduit/infrastructure_emissive.png",
+        "roughness": "res://content/architecture/ossuary_conduit/infrastructure_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.535,
+        "max_m": 1.25,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    },
+    {
+      "id": "foreground",
+      "depth_m": -2.8,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/ossuary_conduit/foreground.png",
+      "parallax": 1.28,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 1.6,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/ossuary_conduit/foreground_normal.png",
+        "depth": "res://content/architecture/ossuary_conduit/foreground_depth.exr",
+        "emissive": "res://content/architecture/ossuary_conduit/foreground_emissive.png",
+        "roughness": "res://content/architecture/ossuary_conduit/foreground_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -0.905,
+        "max_m": 0.8,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    }
+  ],
+  "colliders": [
+    {
+      "id": "walkway",
+      "geometry_ref": "res://content/architecture/ossuary_conduit/proxies.json"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "entry",
+      "position_m": [
+        -12,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "exit",
+      "position_m": [
+        12,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "inspection",
+      "position_m": [
+        0,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "machinery",
+      "position_m": [
+        8,
+        -2,
+        0
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "moving_worklight",
+      "position_m": [
+        -5,
+        4,
+        5
+      ],
+      "color": [
+        1,
+        0.62,
+        0.3
+      ],
+      "energy": 1.8,
+      "range_m": 14
+    },
+    {
+      "id": "cold_fill",
+      "position_m": [
+        8,
+        3,
+        4
+      ],
+      "color": [
+        0.25,
+        0.6,
+        0.8
+      ],
+      "energy": 1.1,
+      "range_m": 12
+    }
+  ],
+  "fx_regions": [
+    {
+      "id": "suspended_dust",
+      "kind": "dust",
+      "position_m": [
+        0,
+        1,
+        -3
+      ],
+      "direction_xyz": [
+        0,
+        1,
+        0
+      ],
+      "extent_m": [
+        28,
+        12,
+        5
+      ],
+      "intensity": 0.25,
+      "colour": [
+        0.7,
+        0.8,
+        0.85
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:ossuary_conduit:suspended_dust"
+    },
+    {
+      "id": "pump_leak",
+      "kind": "steam",
+      "position_m": [
+        -9,
+        -2,
+        -0.1
+      ],
+      "direction_xyz": [
+        0,
+        1,
+        0
+      ],
+      "extent_m": [
+        1.2,
+        3,
+        1
+      ],
+      "intensity": 0.55,
+      "colour": [
+        0.7,
+        0.8,
+        0.85
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:ossuary_conduit:pump_leak"
+    },
+    {
+      "id": "failing_bus",
+      "kind": "sparks",
+      "position_m": [
+        8,
+        4,
+        -0.5
+      ],
+      "direction_xyz": [
+        0.2,
+        -1,
+        0
+      ],
+      "extent_m": [
+        1,
+        1,
+        1
+      ],
+      "intensity": 0.5,
+      "colour": [
+        1,
+        0.48,
+        0.12
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:ossuary_conduit:failing_bus"
+    }
+  ],
+  "connections": [
+    {
+      "anchor_id": "exit",
+      "target_environment_id": "es:salvage_hangar",
+      "target_anchor_id": "entry"
+    },
+    {
+      "anchor_id": "entry",
+      "target_environment_id": "es:orbital_approach",
+      "target_anchor_id": "exit"
+    }
+  ],
+  "traversal": {
+    "mode": "visual_mock",
+    "floor_y_m": -5.5,
+    "bounds_m": [
+      -14,
+      14,
+      -5.5,
+      6.5
+    ]
+  },
+  "provenance": {
+    "type": "original_procedural_blender",
+    "recipe": "res://art_source/build_orbitals.py",
+    "recipe_revision": "ES-FOUNDRY-002.3",
+    "seed": 22107,
+    "blender_version": "4.3.2",
+    "recipe_sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+    "rights": "Original project-authored geometry and procedural materials; no third-party art. Public project licence is not yet selected.",
+    "auxiliary_truth": "Normal and position passes from authored 3D geometry. Roughness AOV uses the exact shader roughness signal including its procedural variation. No monocular estimates.",
+    "beauty_semantics": "AgX tone-mapped baked illumination, not pure reflectance. Runtime relighting is an artistic approximation.",
+    "emissive_semantics": "Tone-mapped sRGB emission texture with separately authored runtime gain, not a radiometric HDR measurement.",
+    "alpha": "straight",
+    "render_engine": "Cycles CPU",
+    "samples": 32,
+    "denoising": true,
+    "data_output_colour_management": {
+      "view_transform": "Raw",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "render_camera": {
+      "projection": "ORTHO",
+      "position_m": [
+        0.0,
+        0.0,
+        32.0
+      ],
+      "forward_xyz": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "up_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "horizontal_extent_at_target_m": 32.0,
+      "vertical_extent_at_target_m": 18.0
+    },
+    "render_seconds": 311.721,
+    "source_assets": [
+      {
+        "path": "res://content/architecture/shared/ossuary_conduit_vista.png",
+        "role": "unlit painted astronomical radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "eea7105e9c604fb6bf3849ce334b4f0838690d6a44770416654d03cad3f7c48c"
+      }
+    ],
+    "depth_conversion": {
+      "tool": "res://art_source/convert_depth.py",
+      "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+      "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+      "source_png_retained": true,
+      "source_quantization": "declared metre range / 65535",
+      "runtime_requirement": "Uncompressed float import; verify Image FORMAT_RF and numeric values",
+      "files": [
+        {
+          "source": "remote_depth.png",
+          "source_sha256": "2ce6130f9e44aea2bb96adec262cf32286d9d6a8d21b7e3a8cb1c94c2d684541",
+          "destination": "remote_depth.exr",
+          "destination_sha256": "78072da9b710fbc1d6f0f15f29126e7c5df1953cb33190b5c8cfc7a1aa923991",
+          "source_bytes": 137118,
+          "destination_bytes": 113074,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 44314,
+              "linear_value": 0.6761882963302053
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 29335,
+              "linear_value": 0.44762340733958955
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 38173,
+              "linear_value": 0.5824826428625925
+            }
+          ],
+          "layer_id": "remote"
+        },
+        {
+          "source": "architecture_depth.png",
+          "source_sha256": "795a36caee35515b22816a3e14858958686aed4d53da01ba301dfb1315a14484",
+          "destination": "architecture_depth.exr",
+          "destination_sha256": "4b313ca955ffecc97100d8f657e97b3a7822dd90c41a83b54b5cfbe98e8bc797",
+          "source_bytes": 262407,
+          "destination_bytes": 298743,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            }
+          ],
+          "layer_id": "architecture"
+        },
+        {
+          "source": "infrastructure_depth.png",
+          "source_sha256": "1c73e6592d361ef48470870332f2a0a46c6b89b3a078fe052a886266a4224871",
+          "destination": "infrastructure_depth.exr",
+          "destination_sha256": "7cfd208847ea00361ad98c8d5a9c4cee1f36d1535369ec9e46942d459a0835da",
+          "source_bytes": 118146,
+          "destination_bytes": 91283,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 17296,
+              "linear_value": 0.2639200427252613
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 17296,
+              "linear_value": 0.2639200427252613
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 17296,
+              "linear_value": 0.2639200427252613
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 18943,
+              "linear_value": 0.2890516517891203
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 17296,
+              "linear_value": 0.2639200427252613
+            }
+          ],
+          "layer_id": "infrastructure"
+        },
+        {
+          "source": "foreground_depth.png",
+          "source_sha256": "44f92addf67c4eea607d3898f55a5c4dee32d4cc8dea2807e55dcc6fd21ec7f4",
+          "destination": "foreground_depth.exr",
+          "destination_sha256": "9cf763c00a0c96974cfd534abfbb450c161f2b453288e87e0fa3bb11fd29e2b6",
+          "source_bytes": 126795,
+          "destination_bytes": 102993,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 15482,
+              "linear_value": 0.236240177004654
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 15721,
+              "linear_value": 0.23988708323796445
+            }
+          ],
+          "layer_id": "foreground"
+        }
+      ]
+    }
+  }
+}

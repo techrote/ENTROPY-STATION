@@ -1,0 +1,164 @@
+{
+  "selected_product_commit": "994747b154869bc77e4c38d114300eb36de4412d",
+  "selected_product_tree": "63f158e12e792036a86030160d8b87db495d6a6d",
+  "audit_execution_commit": "7d265bedff0ad8f53dce86635f844b51eda5bdfc",
+  "additional_audit_files_only": [
+    "docs/habitat/world-integration-adverse-e917.json",
+    "tests/habitat/test_world_integration_edges.gd"
+  ],
+  "test_path": "tests/habitat/test_world_integration_edges.gd",
+  "test_sha256": "b0f207be0df576ceee65aab2eaf0c49e8f35d5d6601944605a279db66b36f60f",
+  "recorded_at_utc": "2026-12-11T00:21:48.940087+00:00",
+  "exit_code": 0,
+  "receipt": {
+    "checks": 77,
+    "evidence": "Independent cumulative boundary review using actual graph, gameplay, save and residency models",
+    "failures": [],
+    "restore_cases": [
+      {
+        "accepted": false,
+        "case": "Foreign valid physical graph identity",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Physical graph identity does not match the authored world"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Individually valid graph rewired against authored traversal",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Physical pressure boundary has different endpoints"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Physical volume disagrees with authored compartment",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Compartment volume differs from authored geometry"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Residency focus disagrees with the explorer",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Streaming focus or time is ahead of the authoritative expedition"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Residency clock advances beyond completed physical time",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Streaming focus or time is ahead of the authoritative expedition"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Persisted event watermark precedes its actual log",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Saved event producer fence predates its own journal"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Non-event value inside persisted event log",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Saved event journal contains an invalid envelope"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Duplicated persisted event sequence",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Saved event sequence is duplicated or unordered"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "UI mutation sequence precedes physical replay fence",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Hatch command replay fence predates acknowledged commands"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Gameplay mutation sequence precedes physical replay fence",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Gameplay replay fence predates acknowledged infrastructure work"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Explorer identity generation disagrees across authorities",
+        "preserved": true,
+        "receipt": {
+          "ok": false,
+          "reason": "Saved player generation fences disagree"
+        }
+      }
+    ],
+    "suite": "world_integration_edges"
+  },
+  "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n{\"checks\":77,\"evidence\":\"Independent cumulative boundary review using actual graph, gameplay, save and residency models\",\"failures\":[],\"restore_cases\":[{\"accepted\":false,\"case\":\"Foreign valid physical graph identity\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Physical graph identity does not match the authored world\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Individually valid graph rewired against authored traversal\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Physical pressure boundary has different endpoints\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Physical volume disagrees with authored compartment\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Compartment volume differs from authored geometry\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Residency focus disagrees with the explorer\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Streaming focus or time is ahead of the authoritative expedition\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Residency clock advances beyond completed physical time\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Streaming focus or time is ahead of the authoritative expedition\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Persisted event watermark precedes its actual log\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Saved event producer fence predates its own journal\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Non-event value inside persisted event log\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Saved event journal contains an invalid envelope\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Duplicated persisted event sequence\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Saved event sequence is duplicated or unordered\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"UI mutation sequence precedes physical replay fence\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Hatch command replay fence predates acknowledged commands\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Gameplay mutation sequence precedes physical replay fence\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Gameplay replay fence predates acknowledged infrastructure work\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Explorer identity generation disagrees across authorities\",\"preserved\":true,\"receipt\":{\"ok\":false,\"reason\":\"Saved player generation fences disagree\"}}],\"suite\":\"world_integration_edges\"}\n",
+  "stderr": "",
+  "adverse_predecessor": "world-integration-adverse-e917.json",
+  "qualification": "Independent Linux headless cumulative boundary qualification; hardware and platform delivery remain parent gates."
+}

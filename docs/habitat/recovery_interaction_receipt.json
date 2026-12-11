@@ -1,0 +1,203 @@
+{
+  "source_commit": "51244bcf018e43e5ec609af154920778a5141319",
+  "test_sha256": "d142b07a32cd7ddbeab93b67d3754e61284af7c1a211a6f3276345621b1e8d8e",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "checks": 163,
+  "failures": [],
+  "returncode": 0,
+  "host_elapsed_s": 10.124986996997904,
+  "scope": "Public available_actions/current-room availability plus exact action id/target/params, actual generated-world gameplay; button-construction binding inspected separately; no interactive hardware/UI acceptance claim",
+  "binding_source": "scenes/laboratories/habitat/habitat_lab.gd::_refresh_actions binds row.id/target_id/params and row.enabled to Button pressed/disabled",
+  "interactions": [
+    {
+      "action_id": "observe",
+      "enabled": true,
+      "label": "Observe A return line, not a supply",
+      "params": {},
+      "sector_id": "anchorage:workshop",
+      "target_id": "anchorage:coolant_observation",
+      "time_s": 8.29999999999999
+    },
+    {
+      "action_id": "decipher",
+      "enabled": true,
+      "label": "Interpret operating relationship",
+      "params": {},
+      "sector_id": "anchorage:workshop",
+      "target_id": "anchorage:coolant_observation",
+      "time_s": 8.29999999999999
+    },
+    {
+      "action_id": "salvage",
+      "enabled": true,
+      "label": "Recover Workshop spares",
+      "params": {},
+      "sector_id": "anchorage:workshop",
+      "target_id": "anchorage:workshop_salvage",
+      "time_s": 8.29999999999999
+    },
+    {
+      "action_id": "salvage",
+      "enabled": true,
+      "label": "Recover Abandoned maintenance satchel",
+      "params": {},
+      "sector_id": "anchorage:service_bypass",
+      "target_id": "anchorage:bypass_salvage",
+      "time_s": 13.9
+    },
+    {
+      "action_id": "diagnose",
+      "enabled": true,
+      "label": "Diagnose anchorage:generator",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:generator",
+      "time_s": 19.5
+    },
+    {
+      "action_id": "replace_fuse",
+      "enabled": true,
+      "label": "Replace generator fuse",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:generator",
+      "time_s": 19.5
+    },
+    {
+      "action_id": "reset_breaker",
+      "enabled": true,
+      "label": "Close service breaker",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:service_bus",
+      "time_s": 19.5
+    },
+    {
+      "action_id": "restore_ventilation",
+      "enabled": true,
+      "label": "Enable atmosphere plant",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:ventilator",
+      "time_s": 19.5
+    },
+    {
+      "action_id": "isolate_generator",
+      "enabled": true,
+      "label": "Isolate overheated generator",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:generator",
+      "time_s": 383.500000000019
+    },
+    {
+      "action_id": "repair_coolant",
+      "enabled": true,
+      "label": "Sleeve the coolant return",
+      "params": {},
+      "sector_id": "anchorage:coolant_gallery",
+      "target_id": "anchorage:coolant_return",
+      "time_s": 389.70000000002
+    },
+    {
+      "action_id": "refill_coolant",
+      "enabled": true,
+      "label": "Transfer reserve coolant",
+      "params": {},
+      "sector_id": "anchorage:coolant_gallery",
+      "target_id": "anchorage:coolant_reservoir",
+      "time_s": 389.70000000002
+    },
+    {
+      "action_id": "reroute_power",
+      "enabled": true,
+      "label": "Tie reserve battery to service bus",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:bus_tie",
+      "time_s": 389.70000000002
+    },
+    {
+      "action_id": "reset_breaker",
+      "enabled": true,
+      "label": "Close service breaker",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:service_bus",
+      "time_s": 389.70000000002
+    },
+    {
+      "action_id": "reset_thermal_trip",
+      "enabled": true,
+      "label": "Reset generator thermal latch",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:generator",
+      "time_s": 416.700000000026
+    },
+    {
+      "action_id": "restart_generator",
+      "enabled": true,
+      "label": "Enable generator",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:generator",
+      "time_s": 416.700000000026
+    },
+    {
+      "action_id": "supply_refuge",
+      "enabled": true,
+      "label": "Route atmosphere supply to refuge",
+      "params": {},
+      "sector_id": "anchorage:switchroom",
+      "target_id": "anchorage:ventilator",
+      "time_s": 416.700000000026
+    },
+    {
+      "action_id": "observe",
+      "enabled": true,
+      "label": "Observe An inherited access sequence",
+      "params": {},
+      "sector_id": "anchorage:archive",
+      "target_id": "anchorage:service_record",
+      "time_s": 440.700000000032
+    },
+    {
+      "action_id": "decipher",
+      "enabled": true,
+      "label": "Interpret operating relationship",
+      "params": {},
+      "sector_id": "anchorage:archive",
+      "target_id": "anchorage:service_record",
+      "time_s": 440.700000000032
+    },
+    {
+      "action_id": "authenticate_security",
+      "enabled": true,
+      "label": "Present recovered service cadence",
+      "params": {},
+      "sector_id": "anchorage:machine_vault",
+      "target_id": "",
+      "time_s": 448.600000000034
+    },
+    {
+      "action_id": "salvage",
+      "enabled": true,
+      "label": "Recover Recoverable coupler assembly",
+      "params": {},
+      "sector_id": "anchorage:machine_vault",
+      "target_id": "anchorage:vault_salvage",
+      "time_s": 448.600000000034
+    },
+    {
+      "action_id": "establish_refuge",
+      "enabled": true,
+      "label": "Establish survey shelter",
+      "params": {},
+      "sector_id": "anchorage:refuge",
+      "target_id": "anchorage:refuge_slot",
+      "time_s": 578.200000000063
+    }
+  ],
+  "physical_traversal": "All room changes still require public local hatch opening, continuous sector-coordinate walking, adjacency and crossing; no authoritative state is written by the test."
+}

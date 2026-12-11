@@ -1,0 +1,76 @@
+{
+  "probe": "blender-file-output-straight-alpha",
+  "blender_version": "4.3.2",
+  "samples": 16,
+  "source_linear_rgba": [
+    0.7,
+    0.12,
+    0.04,
+    1.0
+  ],
+  "coverage": [
+    1.0,
+    0.25
+  ],
+  "opaque_pixel_xy_top_left": [
+    16,
+    32
+  ],
+  "partial_pixel_xy_top_left": [
+    48,
+    32
+  ],
+  "files": [
+    "raw_0001.png",
+    "agx_0001.png"
+  ],
+  "interpretation": "PNG RGB should match between opaque and partial-alpha surfaces; alpha should differ. Verify file bytes independently.",
+  "observations": [
+    {
+      "file": "raw_0001.png",
+      "sha256": "e62a3d395db70fd8b66b5aff65494efa6a1fa29532e4371c00c15fb29b713c25",
+      "size": [
+        64,
+        64
+      ],
+      "opaque_rgba": [
+        179,
+        31,
+        11,
+        255
+      ],
+      "partial_rgba": [
+        179,
+        31,
+        11,
+        64
+      ],
+      "pass": true
+    },
+    {
+      "file": "agx_0001.png",
+      "sha256": "3f2378ad001b12f439a4379e24c09e3cc534fc395840fdf5e8f26d18017602f0",
+      "size": [
+        64,
+        64
+      ],
+      "opaque_rgba": [
+        186,
+        72,
+        5,
+        255
+      ],
+      "partial_rgba": [
+        185,
+        71,
+        4,
+        64
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "measurement_kind": "Blender CPU file-output alpha convention, not Godot or hardware performance",
+  "recipe_sha256": "9852affc52706e55f9269af6f5c1a0a975a5d30f78d5facce3ea54e0e3277a97",
+  "checker_sha256": "95d61d72c9d6506c5f98f490e0646e10c305c20504de293d47a4817f2b89251f"
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-FOUNDATION-RENAISSANCE-001",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "merge_authorized": false,
+  "owner_hardware_acceptance": "NOT_RUN",
+  "branch": "renaissance/physical-foundation-001",
+  "draft_pr": "https://github.com/techrote/ENTROPY-STATION/pull/1",
+  "reference_semantics": "This committed index records the frozen runtime and historical evidence. The publication commit containing it also adds phase diagnostics, evidence/docs and packaging-summary visibility and must pass its own CI. The PR and each evaluator PROVENANCE.json identify the current selected publication; never infer qualification from branch recency.",
+  "baseline": {
+    "baseline_commit": "fec78b6c98a73dccdd9aba3788146ea461a96e4c",
+    "baseline_tree": "cb54ad3a2e657c4a6f86ae836f1ad038da82a2b5",
+    "current_commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+    "files": 38,
+    "changed": []
+  },
+  "qualified_runtime_reference": {
+    "source": {
+      "commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+      "tree": "a5ef07f429e257d15d3a4267df9df58e0e1cd81c",
+      "dirty": false
+    },
+    "run_id": 48701863491,
+    "status": "CORE_PASS_AFTER_UNCHANGED_SINGLE_JOB_RETRY",
+    "evidence": "evidence/a93d8aa-qualified-runtime.json",
+    "windows_retry_cause_resolved": false
+  },
+  "products_at_runtime_reference": [
+    {
+      "platform": "Windows",
+      "download_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/artifacts/16481729125",
+      "inner_archive": {
+        "file": "ENTROPY-STATION-Physical-windows-4.7.2-stable.zip",
+        "sha256": "5a9f8c4000b0436b915837ed8405f23a8ccc4c20f5c3f94ce243244bc45da8a8",
+        "bytes": 75113658
+      },
+      "actions_artifact_id": 16481729125,
+      "actions_outer_digest": "sha256:5840f707332d5aa3b5a078f2a231a40437b81fa63a9d94323d0d44311a4a30ad",
+      "expires_at": "2027-01-10T02:56:23Z"
+    },
+    {
+      "platform": "Linux",
+      "download_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/artifacts/16481213384",
+      "inner_archive": {
+        "file": "ENTROPY-STATION-Physical-linux-4.7.2-stable.zip",
+        "sha256": "eaf52bacdd0f586b55c6996cfa2b893fd2f954ddc12a4132843493c4dc410f5b",
+        "bytes": 64973892
+      },
+      "actions_artifact_id": 16481213384,
+      "actions_outer_digest": "sha256:95612aba6578cfdf6218421c98eb2536d73229285b0fb66b9636e6917c1adda7",
+      "expires_at": "2027-01-10T02:55:58Z"
+    }
+  ],
+  "earlier_first_attempt_reference": {
+    "commit": "518fdd23f47491b00ef84a9880378b100000aaaf",
+    "tree": "234ed0b0a15be9ddced333b7a536573684848a44",
+    "run_id": 48700523348,
+    "status": "10_OF_10_SUCCESS_FIRST_ATTEMPT",
+    "receipt": "evidence/518fdd-selected-evaluator.json"
+  },
+  "publication_overlay": {
+    "runtime_source_frozen": true,
+    "actor_phase_ledger": {
+      "source": "50c959875a90019906a7d4f508718ced3dc84845",
+      "sites": 37,
+      "claim": "Diagnostics only; no controller/assertion/deadline changes; not a process-stall fix."
+    },
+    "actor_docs": "bac2afadc057f7c6fcd1a8d868deef7eaa2e4a00",
+    "domain_docs": "b8160f55882d937d12fc4231d5aa40b7483093a9",
+    "native_docs_only": "117959308538c42655174e1b36933e6f851061e1",
+    "native_experiment_merged": false,
+    "parent_changes": [
+      "human and machine delivery reports",
+      "current donor observations",
+      "owner launch/contact-boundary corrections",
+      "successful license/extracted-program facts in packaging stdout"
+    ],
+    "qualification": "Use exact publication source CI; no future pass asserted by this index."
+  },
+  "selected_dependencies": {
+    "engine": "4.7.2-stable",
+    "rapier": "0.36.1",
+    "native_variant": "authenticated stock release",
+    "lock": "../../addons/rapier/dependencies.physical.lock.json",
+    "root_lock_changed": false,
+    "engine_4_8": "STOCK_EDITOR_IMPORT_FAIL_BOTH_OS"
+  },
+  "entry_points": {
+    "owner_guide": "owner-evaluation.md",
+    "mission_report": "mission-report.md",
+    "integration": "integration.md",
+    "physical_scene": "../../scenes/laboratories/physical/expedition.tscn",
+    "run": "python tools/physical/run_lab.py --engine 4.7.2-stable",
+    "qualify": "python tools/physical/qualify.py --engine 4.7.2-stable --output artifacts/physical",
+    "package": "python tools/physical/package_evaluator.py --engine 4.7.2-stable --output artifacts/portable"
+  },
+  "evidence": {
+    "domain_contract": "transfer-contract.md",
+    "domain_observations": "physical-observation-boundary.md",
+    "domain_source_receipt": "evidence/domains-a93d8aa-both-platforms.json",
+    "actors": "evidence/actors-evidence-index.json",
+    "actor_stall": "evidence/actors-a93d8aa-process-stall.json",
+    "actor_current": "evidence/actors-a93d8aa-both-platforms.json",
+    "actor_support": "actors-support-angular-investigation.md",
+    "ships": "spacecraft.md",
+    "ship_scaling": "evidence/spacecraft/518fdd-functional-scaling.json",
+    "rendered_review": "evidence/57654-rendered-review.json",
+    "capture_precision": "recovery/capture-precision-and-input-fixtures.md",
+    "engine": "engine-qualification.md",
+    "engine_4_8": "evidence/godot-48-editor-incompatibility.json",
+    "native_ccd": "native-ccd-experiment-001.md",
+    "native_ccd_controls": "evidence/native-ccd-controls-9490.json",
+    "native_ccd_hit": "evidence/native-ccd-hit-gate-24ff.json",
+    "native_momentum": "native-momentum-probe-001.md",
+    "native_momentum_receipt": "evidence/native-momentum-c139cd8.json",
+    "donor_live": "donor-intake-closure.md",
+    "donor_source_receipt": "evidence/donor-intake-live.json",
+    "reconstruction": "recovery/cumulative-reconstruction.json",
+    "outage": "recovery/executor-interruption-001.json",
+    "stage_integrity": "recovery/stage-configuration-v2.md",
+    "native_source_identity": "recovery/native-rapier-source-identity.json"
+  },
+  "native_research": {
+    "branch": "experiment/physical-native-ccd-001",
+    "retained_head": "117959308538c42655174e1b36933e6f851061e1",
+    "retained_tree": "12933a2ccfba9a1139ced4fd38d3ab45b1e95da0",
+    "selected": false,
+    "ccd_source": "24ff4a9c5f6c85b8b0e7007b69f96b5c2ddcb43f",
+    "ccd_run": 48698108549,
+    "native_probe_source": "c139cd8dafd453d363ff29e7ba10b030de8a3fa1",
+    "native_probe_run": 48702188715,
+    "inspection_run": 48702594147,
+    "probe_checks": 120,
+    "probe_failures": 16,
+    "probe_artifact": 16481612344,
+    "probe_artifact_sha256": "4a4aade4e206355023a9de2eb2d650f0d96683da3bac379924987f09f362d75c"
+  },
+  "limits": {
+    "stock_opposing_dynamic_ccd": "FAIL_HOLD",
+    "selected_dynamic_support": {
+      "checks": 6,
+      "failures": 3
+    },
+    "isolated_support_experiment": {
+      "checks": 148,
+      "failures": 18,
+      "selected": false
+    },
+    "native_collision_patch": {
+      "selected": false,
+      "report": "../native-ccd-experiment-001.md"
+    },
+    "native_momentum_probe": {
+      "checks": 120,
+      "failures": 16,
+      "scenarios": 20,
+      "failed_scenarios": 8,
+      "selected": false,
+      "run_id": 48702188715
+    },
+    "windows_actor_process_timeout": {
+      "elapsed_s": 300.156,
+      "result": null,
+      "explained": false
+    },
+    "godot_4_8_stock_editor": "FAIL_BOTH_OS"
+  },
+  "storage": {
+    "source": "Committed Git source and JSON/Markdown evidence are recoverable by exact IDs.",
+    "actions_artifacts": "30-day retention; download before the recorded expiry or rebuild the same source with authenticated dependencies.",
+    "historical_evidence": "Previous local/reconstruction observations do not qualify different source bytes.",
+    "public_project_license": "NOT_SELECTED",
+    "donor_implementation_copied": false
+  }
+}

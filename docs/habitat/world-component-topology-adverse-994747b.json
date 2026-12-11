@@ -1,0 +1,188 @@
+{
+  "selected_product_commit": "994747b154869bc77e4c38d114300eb36de4412d",
+  "test_path": "tests/habitat/test_world_integration_edges.gd",
+  "test_sha256": "047b757edc249dba42c869830aa1f8475f8094ae3df7b9629d15a75f88bb476b",
+  "recorded_at_utc": "2026-12-11T00:24:42.929162+00:00",
+  "exit_code": 1,
+  "receipt": {
+    "checks": 88,
+    "evidence": "Independent cumulative boundary review using actual graph, gameplay, save and residency models",
+    "failures": [
+      "Machine ownership disagrees with its authored compartment rejected",
+      "Machine ownership disagrees with its authored compartment leaves all live authorities unchanged",
+      "Structural repair points at another authored pressure boundary rejected",
+      "Structural repair points at another authored pressure boundary leaves all live authorities unchanged",
+      "Thermal coupling disagrees with the authored infrastructure rejected",
+      "Thermal coupling disagrees with the authored infrastructure leaves all live authorities unchanged"
+    ],
+    "restore_cases": [
+      {
+        "accepted": false,
+        "case": "Foreign valid physical graph identity",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Physical graph identity does not match the authored world"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Individually valid graph rewired against authored traversal",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Physical pressure boundary has different endpoints"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Physical volume disagrees with authored compartment",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Compartment volume differs from authored geometry"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Machine ownership disagrees with its authored compartment",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Structural repair points at another authored pressure boundary",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": true,
+        "case": "Thermal coupling disagrees with the authored infrastructure",
+        "preserved": false,
+        "receipt": {
+          "ok": true
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Residency focus disagrees with the explorer",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Streaming focus or time is ahead of the authoritative expedition"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Residency clock advances beyond completed physical time",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Streaming focus or time is ahead of the authoritative expedition"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Persisted event watermark precedes its actual log",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Saved event producer fence predates its own journal"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Non-event value inside persisted event log",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Saved event journal contains an invalid envelope"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Duplicated persisted event sequence",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Saved event sequence is duplicated or unordered"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "UI mutation sequence precedes physical replay fence",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Hatch command replay fence predates acknowledged commands"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Gameplay mutation sequence precedes physical replay fence",
+        "preserved": true,
+        "receipt": {
+          "detail": {
+            "ok": false,
+            "reason": "Gameplay replay fence predates acknowledged infrastructure work"
+          },
+          "ok": false,
+          "reason": "Saved authorities are inconsistent"
+        }
+      },
+      {
+        "accepted": false,
+        "case": "Explorer identity generation disagrees across authorities",
+        "preserved": true,
+        "receipt": {
+          "ok": false,
+          "reason": "Saved player generation fences disagree"
+        }
+      }
+    ],
+    "suite": "world_integration_edges"
+  },
+  "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n{\"checks\":88,\"evidence\":\"Independent cumulative boundary review using actual graph, gameplay, save and residency models\",\"failures\":[\"Machine ownership disagrees with its authored compartment rejected\",\"Machine ownership disagrees with its authored compartment leaves all live authorities unchanged\",\"Structural repair points at another authored pressure boundary rejected\",\"Structural repair points at another authored pressure boundary leaves all live authorities unchanged\",\"Thermal coupling disagrees with the authored infrastructure rejected\",\"Thermal coupling disagrees with the authored infrastructure leaves all live authorities unchanged\"],\"restore_cases\":[{\"accepted\":false,\"case\":\"Foreign valid physical graph identity\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Physical graph identity does not match the authored world\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Individually valid graph rewired against authored traversal\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Physical pressure boundary has different endpoints\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Physical volume disagrees with authored compartment\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Compartment volume differs from authored geometry\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":true,\"case\":\"Machine ownership disagrees with its authored compartment\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Structural repair points at another authored pressure boundary\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":true,\"case\":\"Thermal coupling disagrees with the authored infrastructure\",\"preserved\":false,\"receipt\":{\"ok\":true}},{\"accepted\":false,\"case\":\"Residency focus disagrees with the explorer\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Streaming focus or time is ahead of the authoritative expedition\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Residency clock advances beyond completed physical time\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Streaming focus or time is ahead of the authoritative expedition\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Persisted event watermark precedes its actual log\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Saved event producer fence predates its own journal\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Non-event value inside persisted event log\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Saved event journal contains an invalid envelope\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Duplicated persisted event sequence\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Saved event sequence is duplicated or unordered\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"UI mutation sequence precedes physical replay fence\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Hatch command replay fence predates acknowledged commands\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Gameplay mutation sequence precedes physical replay fence\",\"preserved\":true,\"receipt\":{\"detail\":{\"ok\":false,\"reason\":\"Gameplay replay fence predates acknowledged infrastructure work\"},\"ok\":false,\"reason\":\"Saved authorities are inconsistent\"}},{\"accepted\":false,\"case\":\"Explorer identity generation disagrees across authorities\",\"preserved\":true,\"receipt\":{\"ok\":false,\"reason\":\"Saved player generation fences disagree\"}}],\"suite\":\"world_integration_edges\"}\n",
+  "stderr": "ERROR: Machine ownership disagrees with its authored compartment rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:52)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:177)\nERROR: Machine ownership disagrees with its authored compartment leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:52)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:177)\nERROR: Structural repair points at another authored pressure boundary rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:55)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:177)\nERROR: Structural repair points at another authored pressure boundary leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:55)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:177)\nERROR: Thermal coupling disagrees with the authored infrastructure rejected\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:33)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:58)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:177)\nERROR: Thermal coupling disagrees with the authored infrastructure leaves all live authorities unchanged\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] _check (res://tests/habitat/test_world_integration_edges.gd:19)\n       [1] _reject_restore (res://tests/habitat/test_world_integration_edges.gd:34)\n       [2] _restore_boundaries (res://tests/habitat/test_world_integration_edges.gd:58)\n       [3] _run (res://tests/habitat/test_world_integration_edges.gd:177)\n",
+  "classification": "New immutable-component topology regression coverage; previous77-check pass remains valid for its earlier test hash."
+}

@@ -1,0 +1,85 @@
+{
+  "mission": "ES-HABITAT-SIMULATION-RENAISSANCE-003",
+  "specialist": "world_persistence",
+  "disposition": "Experimental / Draft / HOLD",
+  "recorded_at_utc": "2026-12-11T00:13:51.291207+00:00",
+  "source_commit": "20c8e8fa090758d9d2745e4c7bd0560321fee629",
+  "source_tree": "f44ad2ade444b720f174e69bc049c83e6b0bde50",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "engine_executable_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "results": [
+    {
+      "test": "tests/habitat/test_world.gd",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/es-world",
+        "--script",
+        "tests/habitat/test_world.gd"
+      ],
+      "exit_code": 0,
+      "receipt": {
+        "checks": 350,
+        "evidence": "headless functional only",
+        "failures": [],
+        "seed_range": [
+          0,
+          99
+        ],
+        "suite": "habitat_world"
+      },
+      "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n{\"checks\":350,\"evidence\":\"headless functional only\",\"failures\":[],\"seed_range\":[0,99],\"suite\":\"habitat_world\"}\n",
+      "stderr": ""
+    },
+    {
+      "test": "tests/habitat/test_persistence.gd",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/51090efcdb13/es-world",
+        "--script",
+        "tests/habitat/test_persistence.gd"
+      ],
+      "exit_code": 0,
+      "receipt": {
+        "checks": 102,
+        "evidence": "headless filesystem functional only",
+        "failures": [],
+        "publication": "staging-and-backup fault injection",
+        "suite": "habitat_persistence_streaming"
+      },
+      "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n{\"checks\":102,\"evidence\":\"headless filesystem functional only\",\"failures\":[],\"publication\":\"staging-and-backup fault injection\",\"suite\":\"habitat_persistence_streaming\"}\n",
+      "stderr": ""
+    }
+  ],
+  "adverse_results_retained": [
+    {
+      "stage": "First local hostile-input regression pass",
+      "failed_checks": 1,
+      "cause": "A new Dictionary field assigned with GDScript dot syntax has an interned StringName key; the initial JSON contract rejected valid integration state.",
+      "correction": "Accept textual String/StringName keys, normalize through JSON, preserve rejection of engine values and nontextual keys. Explicit validate and full envelope round-trip regressions retained."
+    }
+  ],
+  "additional_evidence": [
+    {
+      "suite": "generated_foundation_schema_compatibility",
+      "source_commit": "b3ee5fd416259f5827489ada9c6d0fb8d85024f5",
+      "checks": 33,
+      "seeds": [
+        0,
+        31003,
+        2147483647
+      ],
+      "method": "Godot-generated full worlds checked by existing tools/validate_foundation.py shape against strict habitat and environment v1 schemas.",
+      "result": "PASS"
+    }
+  ],
+  "limits": [
+    "Headless Linux evidence only for this exact specialist source; parent owns assembled Windows/Linux CI.",
+    "No physical actor, GPU rendering, power-loss durability or independent concurrent save-writer qualification.",
+    "Dormant reconciliation is an explicit scheduling contract; callers must advance the real physical model before committing elapsed time."
+  ]
+}
