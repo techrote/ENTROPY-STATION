@@ -1,0 +1,37 @@
+{
+  "test_name": "additional54 actual-native prefix query contracts /216",
+  "status": "INSTRUMENT_API_INCOMPATIBLE_ZERO_SCIENTIFIC_CHECKS",
+  "declared_scenarios": 54,
+  "declared_checks": 216,
+  "actual_scenarios_executed": 0,
+  "actual_checks_executed": 0,
+  "physical_failure_count": null,
+  "instrument_sha256": "a2e3273aed8cea0ee4f0f2ca2b5ebaaeb8f01b9f41217dd08e0f324526e5263c",
+  "missing_selected_native_apis": [
+    "entropy_continuation_contract_probe",
+    "entropy_zero_gap_continuation_counts"
+  ],
+  "compile": {
+    "command": [
+      "cargo",
+      "+1.94.0",
+      "build",
+      "--offline",
+      "--locked",
+      "--bin",
+      "entropy-d047-query216005-native",
+      "-j",
+      "2"
+    ],
+    "working_directory": "/home/runner/work/_temp/d047-diagnostics013/native-work/probe",
+    "returncode": 101,
+    "process_returncode": 101,
+    "elapsed_s": 46.53439962,
+    "timed_out": false,
+    "aborted_script_error": false,
+    "script_errors": [],
+    "log": "query-build.log"
+  },
+  "compile_log_sha256": "230d7f2e34a07283bf6751a04d6ee8b4ad54c9121212b3cf4b1a1a9bd6637c4b",
+  "limitation": "These APIs belong to rejected continuation variants. No API adapter, native patch or216-check physics claim is made."
+}

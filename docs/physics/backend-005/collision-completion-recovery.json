@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
   "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
-  "recorded_utc": "2026-12-11T21:39:51.984872+00:00",
+  "recorded_utc": "2026-12-11T21:47:35.419353+00:00",
   "disposition": "DRAFT_HOLD_NO_MERGE_NO_PHYSICAL_OWNER_ACCEPTANCE",
   "historical_populations_and_tolerances_unchanged": true,
   "mission004_dependencies_unchanged": true,
-  "status": "D063_BOUNDED_SELECTED_BASELINE_DIAGNOSTIC_BACKFILL_PENDING; D061_D062_REJECTIONS_FINAL",
+  "status": "D063_DIAGNOSTICS_COMPLETE_FOR_PARENT_REVIEW; ALL_PHYSICAL_VARIANTS_CLOSED",
   "recovered_original_programme_index": "docs/physics/backend-005/recovery-index.json",
   "selected_scoped_candidate": {
     "parent_decision": "D055 selected comparable Windows/Linux evaluator pair; no global physical qualification",
@@ -22,7 +22,25 @@
     "original120_positive_pass": 114,
     "gyro_disabled_control": "four passing checks plus two deliberate failures",
     "other_collision_populations": "191/42/298/1080/720 PASS on both OS; all750 collision records byte-identical across OS",
-    "limitation": "No worsened adverse-depth cases versus D021; largest retained within-bound depth increase2.9206276um plus smaller increases. No matched D047 progress504 run exists. Actual application gates are separate delivery/momentum receipts."
+    "limitation": "No worsened adverse-depth cases versus D021 in original990/frame960; largest retained within-bound depth increase2.9206276um plus smaller increases. Additional Linux-only504 backfill now has18 depth/near-miss failures, all144 motion checks pass, zero stalls; immutable216 is API-incompatible with zero scientific checks. Application gates remain separate.",
+    "additional_linux_diagnostics": {
+      "source": "dbf87575a4bbe18a1dbacfd55751e16096fca32a",
+      "run": 48881497307,
+      "artifact": 16571687924,
+      "artifact_sha256": "c93ce6609be19a57f3449659b6f2d466e93fdc0b0b580d0d029643a7864ee0f1",
+      "receipt": "docs/physics/evidence/collision-completion-002/d047-diagnostics-013/director-receipt.json",
+      "cases": 72,
+      "checks": 504,
+      "failures": 18,
+      "failure_kinds": {
+        "depth": 9,
+        "near_miss_reaction": 9
+      },
+      "added_motion_checks_passed": 144,
+      "maximum_stalled_ticks": 0,
+      "maximum_depth_m": 0.23661276337260095,
+      "query216": "Compiler101:3E0599 missing API plus2dependentE0282;zero scientific checks;no physical failure count"
+    }
   },
   "completed_causal_experiments": [
     {
@@ -126,16 +144,18 @@
     }
   ],
   "next": [
-    "Run frozenD063 diagnostic workflow and preserve source-bound504 plus exact216 compile evidence",
-    "Publish compact result and comparison, then release final delivery pointer hold",
-    "No native physical edits, broader campaigns or wrappers authorised"
+    "Publish smallD063 raw/source archive; final compact receipt ready for parent review",
+    "Release final delivery pointer hold after parent accepts diagnostic classification",
+    "No further native physical edits, broad campaigns or wrappers authorised"
   ],
   "current_task": {
-    "decision": "D063",
-    "source_status": "SOURCE_IN_THIS_COMMIT_PENDING_BUILD",
-    "workflow": ".github/workflows/physical-d047-diagnostics-013.yml",
-    "recipe": "docs/physics/evidence/collision-completion-002/d063-source/recipe.json",
-    "scope": "Only selected D047504 execution and unchanged216 compilation; no API adaptation, native variant or wrapper",
-    "query_boundary": "If immutable216 fails on missing continuation APIs, preserve actual compiler result and zero executed scientific checks, not216 physical failures"
+    "decision": "D063 bounded diagnostic backfill COMPLETE_FOR_REVIEW",
+    "source": "dbf87575a4bbe18a1dbacfd55751e16096fca32a",
+    "run": 48881497307,
+    "artifact": 16571687924,
+    "receipt": "docs/physics/evidence/collision-completion-002/d047-diagnostics-013/director-receipt.json",
+    "scope": "Only selected D047504 execution and unchanged216 compilation; no API adaptation, native variant, wrapper or broad historical replay",
+    "comparisons": "A-only504 raw byte-identical; B/AB51 new and9 closed checks; B+C/ABC41 new and9 closed checks vs selected D047. All prior rejections stand.",
+    "raw_retention": "Full artifact remote; compact receipts/compile log in this commit; single-artifact raw/source archive being preserved through delivery"
   }
 }

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_DIAGNOSTIC_BACKFILL_FOR_REVIEW",
+  "source": {
+    "commit": "dbf87575a4bbe18a1dbacfd55751e16096fca32a",
+    "tree": "1a3a89ce0d37966d1a0b2bb7ca4cbfa10aa3fc36",
+    "dirty": false
+  },
+  "decision": "D063 bounded diagnostic backfill; D055 existing scope unchanged",
+  "upstream_source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+  "upstream_run": 48858806038,
+  "upstream_artifact": 16563596592,
+  "native_source_mutations": 0,
+  "wrapper_builds": 0,
+  "historical_cohorts_executed": 0,
+  "scope": "Only additional72/504 progress execution and immutable54/216 query compile attempt",
+  "selected_existing_probe": {
+    "binary": {
+      "path": "entropy-operational005-native",
+      "sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+      "bytes": 6092304
+    },
+    "progress_entry_present": false,
+    "evidence": "Authenticated original build has no generated-progress instrument or dispatch"
+  },
+  "query216": {
+    "test_name": "additional54 actual-native prefix query contracts /216",
+    "status": "INSTRUMENT_API_INCOMPATIBLE_ZERO_SCIENTIFIC_CHECKS",
+    "declared_scenarios": 54,
+    "declared_checks": 216,
+    "actual_scenarios_executed": 0,
+    "actual_checks_executed": 0,
+    "physical_failure_count": null,
+    "instrument_sha256": "a2e3273aed8cea0ee4f0f2ca2b5ebaaeb8f01b9f41217dd08e0f324526e5263c",
+    "missing_selected_native_apis": [
+      "entropy_continuation_contract_probe",
+      "entropy_zero_gap_continuation_counts"
+    ],
+    "compile": {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--offline",
+        "--locked",
+        "--bin",
+        "entropy-d047-query216005-native",
+        "-j",
+        "2"
+      ],
+      "working_directory": "/home/runner/work/_temp/d047-diagnostics013/native-work/probe",
+      "returncode": 101,
+      "process_returncode": 101,
+      "elapsed_s": 46.53439962,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "query-build.log"
+    },
+    "compile_log_sha256": "230d7f2e34a07283bf6751a04d6ee8b4ad54c9121212b3cf4b1a1a9bd6637c4b",
+    "limitation": "These APIs belong to rejected continuation variants. No API adapter, native patch or216-check physics claim is made."
+  },
+  "progress504": {
+    "test_name": "additional72 common-velocity contact progress / 504",
+    "checks": 504,
+    "scenario_count": 72,
+    "failures": 18,
+    "status": "COMPLETE_ADVERSE",
+    "raw_sha256": "051399478633a7dbcb74072865366aa3604f122628b826c364722081f5eed6dc",
+    "native_inventory_sha256": "dac80eaa039c6a7a28a4ed9d4aa2896288eeb2daf4bd36d0cc569dc14325fa36",
+    "binary_sha256": "273129cf0408f86e92faf92bc49ca5935358884ea2e6635a51c46631baf3690b",
+    "incoming_control_failures": 0
+  },
+  "native_sources_identical_before_after_build_and_run": true,
+  "build_receipt_sha256": "6dc24d59c01245003af76a0b8a951477245aeea990f19e4f2ae5f4b2a6a5c10f",
+  "native_inventory_sha256": "dac80eaa039c6a7a28a4ed9d4aa2896288eeb2daf4bd36d0cc569dc14325fa36"
+}
