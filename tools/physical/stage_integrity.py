@@ -12,6 +12,11 @@ from typing import Any
 
 EXECUTABLE_SOURCE_SUFFIXES = {".gd", ".gdshader", ".tscn", ".tres", ".gdextension", ".scn", ".res"}
 GENERATED_DIRECTORIES = {".godot", "__pycache__", ".pytest_cache", ".mypy_cache", "artifacts"}
+REQUIRED_GENERATED_CONFIGURATION = {"override.cfg", ".godot/extension_list.cfg"}
+REGISTERED_EXTENSION_PATHS = {
+    "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+    "res://addons/godot-rapier3d/godot-rapier3d.gdextension",
+}
 
 class StageIntegrityError(ValueError):
     """The stage no longer matches its recorded source or dependencies."""
@@ -107,6 +112,107 @@ def _texture_importer(path: Path, relative: str) -> None:
     if not remap_seen or importer != "texture":
         raise StageIntegrityError("Only the texture importer may regenerate authenticated metadata: " + relative)
 
+def _registered_extensions(path: Path) -> list[str]:
+    """Godot's registry is one res:// descriptor path per line, not ConfigFile."""
+    if path.stat().st_size > 65536:
+        raise StageIntegrityError("Extension registry exceeds size bound")
+    result = []
+    try:
+        with path.open("r", encoding="utf-8") as stream:
+            for index, raw in enumerate(stream):
+                if index >= 256 or len(raw) > 4096:
+                    raise StageIntegrityError("Extension registry exceeds line bound")
+                value = raw.strip()
+                if not value:
+                    continue
+                if value not in REGISTERED_EXTENSION_PATHS:
+                    raise StageIntegrityError("Unexpected registered extension path: " + value)
+                if value in result:
+                    raise StageIntegrityError("Duplicate registered extension path: " + value)
+                result.append(value)
+    except (OSError, UnicodeError) as exc:
+        raise StageIntegrityError("Cannot read generated extension registry") from exc
+    if set(result) != REGISTERED_EXTENSION_PATHS:
+        raise StageIntegrityError("Extension registry does not register both authenticated backends")
+    return result
+
+def _verify_generated_configuration(root: Path, receipt: dict, manifest: dict,
+                                    project_layout: dict | None,
+                                    dependencies: dict[str, str],
+                                    engine_actual: str) -> dict:
+    if receipt["schema_version"] == 1:
+        # Historical receipts did not bind these files. This result must not
+        # retroactively attribute schema-2 guarantees to already recorded runs.
+        return {"status": "legacy_unbound_configuration", "files_verified": 0,
+                "stage_schema_version": 1, "override_removed_for_export": False,
+                "extension_registry_regenerated": False, "registered_extension_paths": []}
+    configured = receipt.get("generated_configuration")
+    if not isinstance(configured, dict) or not REQUIRED_GENERATED_CONFIGURATION.issubset(configured):
+        raise StageIntegrityError("Schema-2 stage requires both generated configuration hashes")
+    if len(configured) > 1024:
+        raise StageIntegrityError("Generated configuration inventory exceeds bound")
+    expected = {_relative(path): _digest(value, "generated configuration " + path)
+                for path, value in configured.items()}
+    for extension in REGISTERED_EXTENSION_PATHS:
+        if extension.removeprefix("res://") not in dependencies:
+            raise StageIntegrityError("Missing authenticated registered extension descriptor: " + extension)
+    generator_evidence = None
+    if project_layout is not None:
+        generator = _relative(project_layout.get("generator_source_path"))
+        if generator not in manifest:
+            raise StageIntegrityError("Unrecorded project generator source: " + generator)
+        generator_sha = _digest(project_layout.get("generator_source_sha256"), "project generator source")
+        if generator_sha != manifest[generator]:
+            raise StageIntegrityError("Project generator source hash differs from authenticated source")
+        # The normal source loop already checked this file; keep the binding
+        # explicit here so this helper is safe if its calling order changes.
+        _expect_file(root, generator, generator_sha, "Project generator source")
+        generator_evidence = {"path": generator, "sha256": generator_sha}
+
+    registry_layout = None
+    if (root / "extension-list-layout.json").exists():
+        registry_layout = _json(_file(root, "extension-list-layout.json"))
+        if not isinstance(registry_layout, dict):
+            raise StageIntegrityError("Invalid extension registry regeneration ledger")
+        upstream = _digest(registry_layout.get("upstream_sha256"), "extension registry upstream")
+        generated = _digest(registry_layout.get("generated_sha256"), "extension registry generated")
+        generator = _digest(registry_layout.get("generator_engine_sha256"), "extension registry engine")
+        if upstream != expected[".godot/extension_list.cfg"]:
+            raise StageIntegrityError("Extension registry ledger names different source configuration")
+        if generator != engine_actual:
+            raise StageIntegrityError("Extension registry ledger names a different generator engine")
+        paths = registry_layout.get("registered_extension_paths")
+        if (not isinstance(paths, list) or len(paths) != 2
+                or any(not isinstance(value, str) for value in paths)
+                or set(paths) != REGISTERED_EXTENSION_PATHS):
+            raise StageIntegrityError("Extension registry ledger has unexpected registered paths")
+        _expect_file(root, ".godot/extension_list.cfg", generated, "Generated extension registry")
+
+    verified = {}
+    removed_override = False
+    for relative, original in expected.items():
+        if relative == "override.cfg" and not (root / relative).exists():
+            if project_layout is None:
+                raise StageIntegrityError("Missing override has no authenticated export project ledger")
+            removed = _digest(project_layout.get("removed_override_sha256"), "removed override")
+            if removed != original:
+                raise StageIntegrityError("Export ledger names a different removed override")
+            removed_override = True
+            continue
+        actual_expected = original
+        if relative == ".godot/extension_list.cfg" and registry_layout is not None:
+            actual_expected = registry_layout["generated_sha256"]
+        verified[relative] = _expect_file(root, relative, actual_expected, "Generated configuration")
+    registered = _registered_extensions(_file(root, ".godot/extension_list.cfg"))
+    return {"status": "generated_configuration_verified", "files_verified": len(verified),
+            "stage_schema_version": 2, "sha256": verified,
+            "override_removed_for_export": removed_override,
+            "removed_override_sha256": expected["override.cfg"] if removed_override else None,
+            "project_generator_source": generator_evidence,
+            "extension_registry_regenerated": registry_layout is not None,
+            "registered_extension_paths": registered,
+            "extension_registry_layout": registry_layout}
+
 def verify_stage(stage: Path | str) -> dict:
     """Return concrete byte-verification evidence or raise StageIntegrityError."""
     try:
@@ -118,6 +224,9 @@ def verify_stage(stage: Path | str) -> dict:
     receipt = _json(_file(root, "physical-stage.json"))
     if not isinstance(receipt, dict) or not isinstance(receipt.get("source"), dict) or not isinstance(receipt.get("dependencies"), dict):
         raise StageIntegrityError("Stage receipt lacks source/dependencies")
+    stage_schema = receipt.get("schema_version")
+    if type(stage_schema) is not int or stage_schema not in (1, 2):
+        raise StageIntegrityError("Unsupported stage receipt schema_version")
     source = receipt["source"]
     dependencies = receipt["dependencies"]
     manifest_path = _file(root, "physical-source-files.json")
@@ -235,6 +344,7 @@ def verify_stage(stage: Path | str) -> dict:
         if relative in import_transformations:
             digest = import_transformations[relative]
         _expect_file(root, exported, digest, "Dependency")
+    configuration_evidence = _verify_generated_configuration(root, receipt, manifest, project_layout, expected_files, engine_actual)
     known_paths = set(manifest) | set(expected_files) | export_paths
     executable_count = 0
     for path in root.rglob("*"):
@@ -249,7 +359,8 @@ def verify_stage(stage: Path | str) -> dict:
             raise StageIntegrityError("Unrecorded executable source: " + relative.as_posix())
         executable_count += 1
     return {
-        "schema_version": 1, "accepted": True, "evidence_class": "stage_byte_integrity",
+        "schema_version": 2, "accepted": True, "evidence_class": "stage_byte_integrity",
+        "stage_schema_version": stage_schema, "generated_configuration": configuration_evidence,
         "source": source.copy(), "source_manifest_sha256": manifest_digest,
         "source_files_verified": len(manifest), "generated_project_verified": project_layout is not None,
         "engine_binary": {"path": str(engine), "sha256": engine_actual},
