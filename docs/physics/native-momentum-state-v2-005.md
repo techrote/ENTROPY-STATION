@@ -101,6 +101,26 @@ zero pose/COM disagreement and exactly balanced pair linear momentum in those
 fixtures. Angular errors begin during contact. Existing traces do not fully
 separate private angular accumulation from output projection and rounding.
 
+The independently executed **actual Linux collision population** provides a
+separate adverse result. In run `48828782392` at source
+`88bfb7eac819643620a35d681a8d1d3a6651200e`, stock CCD with v2 has **473 failures
+among 3,737 checks**, compared with **471** for the matched v1 control. There are
+two newly failed checks and no improved failure IDs in that population:
+
+| Actual application check | v1 result | v2 angular error, kg·m²/s | Unchanged limit |
+|---|---|---:|---:|
+| `utility-broadside-120`, `3d_head_on_12.0_angular_momentum` | Pass | 0.00170941010583 | 0.001 |
+| `utility-broadside-60`, `3d_head_on_12.0_angular_momentum` | Pass | 0.00183207169175 | 0.001 |
+
+The aggregate report supplies v2 failure values; no v1 numerical value is
+inferred from its pass status. The authenticated
+[matched CI comparison](https://github.com/techrote/ENTROPY-STATION/blob/6c0028cfa9ab5429f62d31e01f04720186ad68fa/docs/physics/backend-005/evidence/delegated-completion-002-ci/stock-collision-comparison.json)
+retains the exact population and case identities. The scoped 1,910-check support
+result remains valid, but **global stock-v2 selection is rejected**. The separate
+native 120/150 improvements do not erase these contact-conservation regressions.
+The combined capsule/BVH candidate requires independent qualification of the
+same unchanged collision and momentum populations.
+
 The wider cohort retains off-centre impact, shifted-frame readout, high-spin,
 dock, tether and large-assembly adverse evidence. It remains visible in the
 [workstream recovery index](evidence/momentum-completion-002/recovery-index.json)
