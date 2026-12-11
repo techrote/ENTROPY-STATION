@@ -56,8 +56,15 @@ image generation. The atlas was read at commit
 Strict cumulative validation caught the isolated studies' prose-valued
 `provenance.alpha`. Both study manifests and their generator now declare the
 required literal `straight`, with the original semantic caveat in `alpha_notes`.
-The importer remains strict. All **7 / 7 manifests** pass source validation in
-`art_source/006_qa/delegated-strict-manifests.json`. The updated study generator was
+The importer remains strict. All **7 / 7 manifests** passed source validation in
+`art_source/006_qa/delegated-strict-manifests.json`; that earlier command did **not**
+request inventory verification. Cumulative `--verify-index` subsequently found
+that both isolated studies lacked an `asset_index.json`. Their generator now
+emits exact inventories for each retained donor PNG and authored SVG stage,
+including SHA-256, byte count, native dimensions and alpha classification. All
+**7 / 7 manifests now also pass `--verify-index`**, recorded separately in
+`art_source/006_qa/delegated-indexed-manifests.json`. No importer rule was relaxed.
+The updated study generator was
 executed in the disposable root and reproduced the selected manifest, component
 and SVG-stage data without semantic differences.
 
@@ -102,3 +109,25 @@ machinery workstream retains the full-resolution captures and numeric receipt.
 This review supports selected software-rendered presentation. It does not claim
 hardware frame pacing, real crane dynamics or arbitrary off-axis camera freedom.
 No speculative repainting was added after the actual rendered review passed.
+
+## Actual stationary-occlusion gate
+
+Initial cumulative CI exposed an unexecuted test defect: the preload alias
+`Compositor` collided with Godot 4.7.2's native class name. Renaming that local
+alias to `LayeredRenderer` lets the original gate execute without changing any
+acceptance predicate.
+
+The corrected focused script was run against integration source
+`259df6a212008dc0366fe3ab3ee750a565da50e3` under Godot 4.7.2, Forward+ / Vulkan and
+llvmpipe. It passed **31 / 31** checks across all five production locations.
+Independent opaque witnesses hide a live magenta quad behind the stationary
+foreground, reveal the same quad in front, and reveal it through separately
+selected true-alpha openings. This is actual graphical interleaving evidence,
+not merely a transparent-PNG metadata check.
+
+All 25 native 512 × 512 captures, the full receipt and source/command identities
+are retained in `docs/evidence/es006-layer-foundry-002/occlusion/`. The test reads
+source PNG alpha to select independent witnesses and is explicitly a source-tree
+gate; exported-package acceptance is a separate integration responsibility.
+Audio fell back to the dummy driver in this software-rendering environment.
+Neither this gate nor its frame dimensions establish owner-GPU performance.

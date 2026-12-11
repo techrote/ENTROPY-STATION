@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real rendered evidence that source-locked plates occlude live geometry.
-const Compositor = preload("res://presentation/layered/layered_environment.gd")
+const LayeredRenderer = preload("res://presentation/layered/layered_environment.gd")
 const Telemetry = preload("res://presentation/telemetry/frame_telemetry.gd")
 var output: String = "out/es006-assets/occlusion"
 var checks: Array[Dictionary] = []
@@ -43,7 +43,7 @@ func _run() -> void:
 	camera.set_orthogonal(2.0, 0.05, 100.0)
 	camera.current = true
 	stage.add_child(camera)
-	compositor = Compositor.new()
+	compositor = LayeredRenderer.new()
 	stage.add_child(compositor)
 	marker = MeshInstance3D.new()
 	var mesh := QuadMesh.new()

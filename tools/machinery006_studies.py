@@ -98,6 +98,18 @@ def main() -> None:
                                     "energy": 1.0, "range_m": 2.0, "field": "illumination_fraction", "show_marker": True}]
         write(folder / "machinery.json", {"schema_version": 1, "environment_id": env_id,
                                          "classification": "unqualified_donor_contract_laboratory", "mechanisms": [mechanism], "limits": limits})
+        # Study packages use the same authenticated inventory contract as the
+        # production locations. Retained donor PNGs and authored diagnostic SVG
+        # geometry must both be represented; an informal donor note is not an
+        # inventory and cannot satisfy strict --verify-index admission.
+        inventory = []
+        for asset_name in [filename, "neutral_stage.svg"]:
+            asset = folder / asset_name
+            inventory.append({"path": asset_name, "sha256": hashlib.sha256(asset.read_bytes()).hexdigest(),
+                              "bytes": asset.stat().st_size, "dimensions_px": [width, height],
+                              "alpha": "straight" if asset.suffix == ".png" else "opaque",
+                              "classification": "unchanged_original_donor" if asset.suffix == ".png" else "authored_diagnostic_geometry"})
+        write(folder / "asset_index.json", {"schema_version": 1, "files": inventory})
         catalogue["environments"].append({"id": slug + "_study", "environment_id": env_id, "title": title,
                                           "manifest": prefix + "environment.json", "machinery": prefix + "machinery.json",
                                           "spatial": f"res://content/spatial_006/{slug}_study.json", "classification": "isolated_contract_laboratory",
