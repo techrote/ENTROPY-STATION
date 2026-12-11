@@ -1,0 +1,296 @@
+{
+	"captures": [
+		{
+			"height": 1080,
+			"name": "cartographers_wake-before",
+			"path": "res://out/es006-machinery-delegated-002/insert-walk-render/cartographers_wake-before.png",
+			"sha256": "9c7197367af1d1e54fd83a5732c86986579ff9319c4010f1ce606b1d1f6eefb9",
+			"width": 1920
+		},
+		{
+			"height": 1080,
+			"name": "cartographers_wake-after",
+			"path": "res://out/es006-machinery-delegated-002/insert-walk-render/cartographers_wake-after.png",
+			"sha256": "8f37757461dde0fb64e4493d2bd4137550a3b75cbc155abbef801da9b04377a4",
+			"width": 1920
+		},
+		{
+			"height": 1080,
+			"name": "cartographers_wake-opaque",
+			"path": "res://out/es006-machinery-delegated-002/insert-walk-render/cartographers_wake-opaque.png",
+			"sha256": "79406066b37449423c326a8cfca7d7804bef6f8e57df2f5bc5c374984fe1d1c8",
+			"width": 1920
+		},
+		{
+			"height": 1080,
+			"name": "cartographers_wake-clear",
+			"path": "res://out/es006-machinery-delegated-002/insert-walk-render/cartographers_wake-clear.png",
+			"sha256": "8e09f708a502102c2f1178865d144792dc95bdbafd13473dcbad96e54fe1a32c",
+			"width": 1920
+		},
+		{
+			"height": 1080,
+			"name": "cartographers_wake-geometry",
+			"path": "res://out/es006-machinery-delegated-002/insert-walk-render/cartographers_wake-geometry.png",
+			"sha256": "e85d77ccddd650821fe7a4b7e62affd2c279c7dbae75c74dd3d033207ba4d41c",
+			"width": 1920
+		},
+		{
+			"height": 1080,
+			"name": "laboratory-controls",
+			"path": "res://out/es006-machinery-delegated-002/insert-walk-render/laboratory-controls.png",
+			"sha256": "4be9f29f1e2dafd0990cde17725d5f8902785eaa47b69f45b07bd99e6c38f64e",
+			"width": 1920
+		},
+		{
+			"height": 1080,
+			"name": "neutral-alpha-inspection",
+			"path": "res://out/es006-machinery-delegated-002/insert-walk-render/neutral-alpha-inspection.png",
+			"sha256": "1c9ff9dba31737c6835729a53352ad5532e1023043ce61d73686e11f74580397",
+			"width": 1920
+		},
+		{
+			"height": 1080,
+			"name": "ordinary-exploration",
+			"path": "res://out/es006-machinery-delegated-002/insert-walk-render/ordinary-exploration.png",
+			"sha256": "e79f44832fdb9e5c86176c45ea3c94b5ee067b13e55598e2d6114256ec9b2850",
+			"width": 1920
+		}
+	],
+	"checks": [
+		{
+			"detail": null,
+			"name": "Actual rendered display surface exists",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "Integrated atlas is ready on the real rendering path",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "Rendered location 4 opens",
+			"passed": true
+		},
+		{
+			"detail": {
+				"active": true,
+				"adapter": "builtin_godot_collision_fixture",
+				"authority": "laboratory_fixture",
+				"contacts": 0,
+				"crouching": false,
+				"current_height_m": 1.65,
+				"environment_id": "es:cartographers_wake",
+				"facing": 1.0,
+				"fixture_tick": 373,
+				"generation": 1,
+				"lane": "default",
+				"on_floor": true,
+				"physics_claim": "laboratory proxy only; not Rapier",
+				"position_art_m": [
+					5.15323448181152,
+					-2.99237823486328,
+					-0.449999988079071
+				],
+				"schema_version": 1,
+				"standing_height_m": 1.65,
+				"tether_fixture": false,
+				"velocity_m_s": [
+					1.49999976158142,
+					0.0,
+					0.0
+				]
+			},
+			"name": "Cartographer native actor walks from entrance to reachable instrument control",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "PNG capture written: cartographers_wake-before",
+			"passed": true
+		},
+		{
+			"detail": [
+				0.00392156885936856,
+				0.977765500545502
+			],
+			"name": "cartographers_wake contains visible art, not a black/blank capture",
+			"passed": true
+		},
+		{
+			"detail": {
+				"accepted": true,
+				"machine_id": "cartographers_wake_insert",
+				"ok": true,
+				"receipt": {
+					"accepted": true,
+					"classification": "laboratory_fixture_only",
+					"command_id": "cartographers_wake_insert/4/1/1",
+					"entity_id": "es006-fixture:cartographers_wake_insert",
+					"generation": 2,
+					"reason": "Accepted by explicit laboratory fixture; no physical or habitat mutation.",
+					"schema_version": 1,
+					"sector_id": "es:cartographers_wake"
+				},
+				"snapshot": {
+					"entity_id": "es006-fixture:cartographers_wake_insert",
+					"generation": 2,
+					"schema_version": 1,
+					"sector_id": "es:cartographers_wake",
+					"sequence": 1,
+					"state": {
+						"angle_rad": 0.0,
+						"condition": "idle",
+						"damage_fraction": 0.0,
+						"frost_fraction": 0.0,
+						"illumination_fraction": 0.0,
+						"insert_state": "smoked",
+						"installed": true,
+						"operating": false,
+						"passable": false,
+						"pose": "deployed",
+						"position_fraction": 0.0,
+						"power_fraction": 1.0,
+						"pressure_boundary": "unknown",
+						"pressure_delta_pa": 0.0,
+						"sensor_accessible": false
+					},
+					"tick": 373
+				}
+			},
+			"name": "cartographers_wake accepts its normal fixture interaction",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "PNG capture written: cartographers_wake-after",
+			"passed": true
+		},
+		{
+			"detail": {
+				"changed_samples": 456,
+				"maximum_rgb_difference": 0.647058840841055,
+				"samples": 129600,
+				"static_scene": "fixture actor, camera, particles held fixed",
+				"stride_px": 4,
+				"threshold": 0.025
+			},
+			"name": "cartographers_wake machinery causes an actual rendered pixel change",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "Cartographer normal interaction reaches smoked endpoint",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "Cartographer reachable control accepts opaque",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "PNG capture written: cartographers_wake-opaque",
+			"passed": true
+		},
+		{
+			"detail": {
+				"changed_samples": 349,
+				"maximum_rgb_difference": 0.623529426753521,
+				"samples": 129600,
+				"static_scene": "fixture actor, camera, particles held fixed",
+				"stride_px": 4,
+				"threshold": 0.025
+			},
+			"name": "Cartographer opaque endpoint visibly changes the insert",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "Cartographer reachable control accepts clear",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "PNG capture written: cartographers_wake-clear",
+			"passed": true
+		},
+		{
+			"detail": {
+				"changed_samples": 442,
+				"maximum_rgb_difference": 0.572549041360617,
+				"samples": 129600,
+				"static_scene": "fixture actor, camera, particles held fixed",
+				"stride_px": 4,
+				"threshold": 0.025
+			},
+			"name": "Cartographer clear endpoint visibly changes the insert",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "PNG capture written: cartographers_wake-geometry",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "PNG capture written: laboratory-controls",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "PNG capture written: neutral-alpha-inspection",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "Rendered map inspection uses neutral output",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "PNG capture written: ordinary-exploration",
+			"passed": true
+		},
+		{
+			"detail": null,
+			"name": "Ordinary exploration restores the requested display",
+			"passed": true
+		}
+	],
+	"classification": "actual_forward_plus_rendered_pixels",
+	"failed": 0,
+	"limits": [
+		"Screenshots validate presentation; collision and machinery authority have separate native gates.",
+		"A software adapter is not physical GPU acceptance or a target FPS measurement."
+	],
+	"owner_hardware_acceptance": false,
+	"passed": 22,
+	"renderer": {
+		"adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+		"api_version": "1.4.305",
+		"classification": "software_rendered",
+		"cpu": "AMD EPYC 9V45 96-Core Processor",
+		"cpu_threads": 9,
+		"device_type": 4,
+		"display_server": "X11",
+		"engine_version": {
+			"build": "official",
+			"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+			"hex": 263938,
+			"major": 4,
+			"minor": 7,
+			"patch": 2,
+			"status": "stable",
+			"string": "4.7.2-stable (official)",
+			"timestamp": 0
+		},
+		"hardware_acceptance_claimed": false,
+		"os": "Linux",
+		"rendering_method": "forward_plus",
+		"vendor": "Unknown"
+	},
+	"schema_version": 1,
+	"status": "PASS"
+}

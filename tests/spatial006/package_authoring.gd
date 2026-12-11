@@ -44,7 +44,11 @@ func run() -> void:
 	check("redo_restores_pivot_edit", dock.get_package_state().machinery == state.machinery)
 	var editor := dock.find_child("MachineryPackageDocument", true, false) as TextEdit
 	editor.text = "{broken"
-	var destination := ProjectSettings.localize_path(output.get_base_dir()).path_join("roundtrip-machinery.json")
+	# Evidence may be stored outside the project; editable metadata remains an
+	# explicitly project-relative temporary fixture under the ignored out tree.
+	var metadata_directory := "res://out/spatial006/package-roundtrip-" + str(OS.get_process_id())
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(metadata_directory))
+	var destination := metadata_directory.path_join("roundtrip-machinery.json")
 	if FileAccess.file_exists(destination): DirAccess.remove_absolute(destination)
 	dock.find_child("MachinerySavePath", true, false).text = destination
 	check("invalid_pending_json_cannot_save_or_replace_working_copy", not dock.save_metadata().ok and not FileAccess.file_exists(destination) and dock.get_package_state().machinery == state.machinery)

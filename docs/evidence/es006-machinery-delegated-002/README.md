@@ -20,6 +20,39 @@ Saved-open actor restoration previously queried the retiring closed world. The s
 
 The fresh-process test writes real session files in one Godot process, loads them in another, resumes interrupted curtain travel, admits and walks the actual capsule through the restored doorway, and preserves a powered-off clinic divider at an intermediate position until power is restored.
 
-## Explicit remaining scope
+## Earlier checkpoint scope (superseded below)
 
 At this checkpoint only the Low-Bell curtain is wired to spatial collision/admission. Clinic divider and membrane passability exist in authority state but require the additional spatial bindings approved during acceptance review. The two study donors remain isolated diagnostic artwork and are not admitted as production locations. Follow-up evidence will qualify new registered collision gates separately. No physical solver integration or owner-hardware acceptance is implied.
+
+## Completed-endpoint acceptance and subsequent geometric blocker
+
+The final physical-clearance source is `a3637a58866333330b1403cd16e7093d68adb226`, integrated with the three registered spatial gates published in `259df6a212008dc0366fe3ab3ee750a565da50e3`. `final-gates/source-identity.json` records exact tested runtime hashes and the executed runner. The final policy follows visible aperture clearance: unsafe pressure refuses membrane actuation but never creates solid collision in an already open aperture.
+
+| Completed-endpoint test | Result | Receipt |
+|---|---|---|
+| Seven-package persistence with physical open-membrane policy | 199/199 PASS | `final-gates/persistence-physical-clearance.json` |
+| Three real gates, independent writer process | 45/45 PASS | `final-gates/write.json` |
+| Fresh reader process, native stops/walks and actual rendered captures | 64/64 PASS | `final-gates/read.json` |
+| Observatory insert after actual approach and reachable control | 22/22 PASS | `observatory-control/rendered.json` |
+
+The same three-gate behavior passed 102/102 headless checks (45 writer +57 reader); the rendered reader additionally checks its real display and six PNG captures. These are the same behavioral cases, not independent duplicated coverage. All images are actual 1920×1080 Forward+ captures on the declared software device.
+
+The matrix saves actual machine state one fixed step below/above admission: curtain71/72 ticks around0.85, clinic divider112/113 around0.85, membrane89/90 around0.999. It restores an actor saved inside each newly open gate in another OS process, compares completed carrier poses, checks graph admission and native collider overlap, and then drives the collision actor through or into the gate. Power loss holds the divider below its threshold until supply resumes. An already open unsafe membrane remains physically clear while an unsafe actuator command is refused; equalization preserves the existing opening.
+
+The observatory's earlier zero-pixel comparison was a camera precondition error: the changing square insert at source x1546..1583,y605..633 was outside the entrance-side viewport. The corrected test walks the actual actor from the entrance to the reachable control under normal camera follow, freezes the scene there, and cycles clear→smoked→opaque→clear through ordinary anchor interaction. It observes456,349 and442 changed sampled pixels at the unchanged0.025 threshold. No image opacity, artistic ownership, runtime implementation or threshold was weakened.
+
+### Reproduce focused acceptance
+
+```sh
+godot --headless --path . --script tests/machinery006_gate_matrix.gd -- --phase=write --output=res://out/three-gate-acceptance
+godot --headless --path . --script tests/machinery006_gate_matrix.gd -- --phase=read --output=res://out/three-gate-acceptance
+godot --headless --path . --script tests/machinery006_persistence.gd -- --output=res://out/machinery-persistence.json
+```
+
+For actual rendered evidence, run the reader with an actual display and `--rendering-method forward_plus --audio-driver Dummy`, adding `--capture` after `--`. The targeted observatory command is `godot --path . --rendering-method forward_plus --audio-driver Dummy --script tests/environmental006_render.gd -- --only-location=cartographers_wake --output=res://out/observatory-control`. The complete five-location rendered suite remains available by omitting `--only-location`.
+
+The initial new matrix harness used the wrong non-bunk lane identity and a noncanonical study catalogue ID. Those setup errors were corrected to use the actual retained actor lane and canonical environment ID before qualification; they did not require weakening a product admission check. The discarded pressure-to-solid-collision policy is preserved in earlier receipts and explicitly superseded.
+
+## Current acceptance hold: partial-pose geometry
+
+Independent art review of `final-gates/divider-blocked.png` and `membrane-blocked.png` found that the earlier fixed0.85/0.999 policies can retain collision after the moving artwork has visibly cleared the actor. The numeric102-case pass proves the previous policy's consistency across save/load, not geometric correctness of that policy. The parent rejected this remaining mismatch. These captures and receipts are retained as adverse evidence, not final product acceptance. The follow-up replaces arbitrary threshold defaults for all three authored gates with clearance crossover derived from the registered moving boundary and actual standing capsule geometry. Pressure remains an actuation interlock only.

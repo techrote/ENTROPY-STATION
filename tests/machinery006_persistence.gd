@@ -118,10 +118,10 @@ func _membrane_admission() -> void:
 	unsafe.mechanisms[id].state.pressure_delta_pa = 20000.0
 	unsafe.mechanisms[id].state.passable = true
 	check("Structurally valid unsafe membrane restores", fixture.restore_state(unsafe).ok)
-	check("Restored unsafe open membrane refuses admission", not fixture.get_state(id).passable, fixture.get_state(id))
+	check("Restored unsafe open membrane retains physical clearance", fixture.get_state(id).passable, fixture.get_state(id))
 	check("Unsafe restoration retains actual open pose for diagnosis", fixture.get_state(id).position_fraction == 1.0)
 	check("Unsafe restored membrane refuses actuation", not accepted(command(fixture, id, "toggle")))
-	check("Equalizing restored membrane restores admission", accepted(command(fixture, id, "equalize")) and fixture.get_state(id).passable)
+	check("Equalizing restored membrane preserves existing physical clearance", accepted(command(fixture, id, "equalize")) and fixture.get_state(id).passable)
 	var closed: Dictionary = opened.duplicate(true)
 	closed.mechanisms[id].state.position_fraction = 0.0
 	closed.mechanisms[id].targets.position_fraction = 0.0

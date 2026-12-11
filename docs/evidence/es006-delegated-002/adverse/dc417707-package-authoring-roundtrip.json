@@ -1,0 +1,133 @@
+{
+	"checks": [
+		{
+			"detail": null,
+			"name": "seven_authored_packages_are_discoverable",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "complete_package_validation_0",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "complete_package_validation_1",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "complete_package_validation_2",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "complete_package_validation_3",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "complete_package_validation_4",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "complete_package_validation_5",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "complete_package_validation_6",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "clinic_working_copy_loads",
+			"ok": true
+		},
+		{
+			"detail": [
+				1234.25,
+				800.75
+			],
+			"name": "source_mouse_edit_preserves_fractional_pixel_pivot",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "pivot_edit_marks_metadata_dirty",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "dirty_package_cannot_be_silently_replaced",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "undo_restores_exact_package_and_clean_state",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "redo_restores_pivot_edit",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "invalid_pending_json_cannot_save_or_replace_working_copy",
+			"ok": true
+		},
+		{
+			"detail": {
+				"errors": [
+					"Metadata must use a project-relative JSON path without traversal."
+				],
+				"ok": false,
+				"reason": "Metadata must use a project-relative JSON path without traversal."
+			},
+			"name": "explicit_validated_save_writes_exact_machine_state",
+			"ok": false
+		},
+		{
+			"detail": null,
+			"name": "saved_metadata_roundtrips_complete_package",
+			"ok": false
+		},
+		{
+			"detail": null,
+			"name": "out_of_frame_pivot_is_rejected",
+			"ok": false
+		},
+		{
+			"detail": null,
+			"name": "external_file_version_fence_prevents_overwrite",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "authoring_rejects_path_escape",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "all_edits_preserve_native_image_bytes",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "native_one_to_one_canvas_uses_actual_dimensions",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "alpha_inspection_is_independent_of_pixels",
+			"ok": true
+		}
+	],
+	"claim": "Actual package workbench controls, source-pixel click, full package validation, persistence conflict and metadata/image round-trip; headless functional evidence.",
+	"engine": "4.7.2-stable (official)",
+	"failed": 3,
+	"passed": 20,
+	"suite": "ES006-package-authoring-roundtrip"
+}

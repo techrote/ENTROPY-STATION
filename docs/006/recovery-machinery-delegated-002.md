@@ -36,3 +36,13 @@ Acceptance review identified missing physical gate bindings for the clinic divid
 ## Physical clearance correction after parent visual review
 
 The recovered unsafe-open membrane rule was rejected during acceptance: it could assign solid collision to a visibly empty aperture. The corrected authority derives membrane passability from the completed opening (position at least 0.999) or removal. Pressure above 3,000 Pa continues to refuse actuator motion. An already open unsafe boundary stays geometrically clear; no force-field asset, invented physical obstacle or implicit pressure-flow simulation is introduced. Earlier receipts preserve the rejected behavior for custody and are superseded by the new three-gate matrix.
+
+## Final focused delivery
+
+Three registered machinery gates now pass actual saved-open admission, native collision movement and fresh-process restoration, including saves around each passage threshold. `tests/machinery006_gate_matrix.gd` runs explicit writer/read phases and reports actual runtime source hashes for later integration; its UID is retained. `tests/machinery006_persistence.gd` now qualifies the selected open-membrane clearance policy.
+
+The observatory rendered test now approaches its actual control under normal actor/camera operation before cycling all three visible insert states. It fixes an offscreen test viewpoint rather than changing art or reducing the image-difference threshold. Final full-resolution evidence, source identities, results and exact commands are linked from `docs/evidence/es006-machinery-delegated-002/README.md`. Source integration007 should bind the existing snapshot/request contracts to authoritative simulation; these standalone collision and machinery fixtures do not claim production physics or owner hardware acceptance.
+
+## Partial-pose acceptance correction in progress
+
+The art reviewer rejected the fixed0.85/0.999 admission policy at intermediate poses: the curtain/divider/membrane could visually clear while the old gate remained solid. Existing numeric gate tests are retained as previous-policy evidence. A geometry-derived crossover is now being authored from registered motion, source boundaries and the actual actor capsule. This correction takes precedence over the completed-endpoint test counts.

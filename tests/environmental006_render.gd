@@ -5,6 +5,7 @@ const Telemetry = preload("res://presentation/telemetry/frame_telemetry.gd")
 var checks: Array[Dictionary] = []
 var captures: Array[Dictionary] = []
 var output: String = "res://out/environmental006/rendered"
+var only_location: String = ""
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -31,6 +32,7 @@ func capture(name_value: String) -> Image:
 func _run() -> void:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--output="): output = argument.trim_prefix("--output=")
+		if argument.begins_with("--only-location="): only_location = argument.trim_prefix("--only-location=")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
 	check(DisplayServer.get_name() != "headless", "Actual rendered display surface exists")
 	if DisplayServer.get_name() == "headless":
@@ -50,6 +52,7 @@ func _run() -> void:
 	stage.set_presentation_visible(false)
 	stage.set_effects_enabled(false)
 	for index in stage.catalogue.size():
+		if not only_location.is_empty() and str(stage.catalogue[index].id).trim_prefix("es:") != only_location: continue
 		check(stage.load_environment_index(index), "Rendered location %d opens" % index, stage.last_error)
 		await physics_frame
 		await physics_frame
@@ -59,17 +62,49 @@ func _run() -> void:
 		stage.set_quality("balanced")
 		stage.set_debug_view("lit")
 		var id: String = str(stage.current_entry.id).trim_prefix("es:")
+		if id == "cartographers_wake":
+			# The square insert is at the far-right source edge. Entrance-side
+			# framing clips it even though the neighbouring ring remains visible.
+			# Inspect the actual interaction where a player can reach its control.
+			stage.set_paused(false)
+			stage.spatial.set_camera_follow(true)
+			stage.spatial.set_fixture_controls(Vector2.RIGHT)
+			var approached: bool = false
+			for frame in 900:
+				await physics_frame
+				var pose: Dictionary = stage.spatial.get_actor_pose()
+				var position: Array = pose.position_art_m
+				var pixel: Vector2 = stage.spatial.art_to_pixel(Vector3(position[0], position[1], position[2]))
+				if pixel.x >= 1380.0:
+					approached = true
+					break
+			stage.spatial.clear_fixture_controls()
+			for frame in 3: await physics_frame
+			stage.set_paused(true)
+			stage.spatial.set_camera_follow(false)
+			check(approached, "Cartographer native actor walks from entrance to reachable instrument control", stage.spatial.get_actor_pose())
+			stage.machinery.set_camera_pan(stage.compositor.get_camera_pan())
 		var before := await capture(id + "-before")
 		var range_value: Vector2 = luminance_range(before)
 		check(range_value.y - range_value.x > 0.18, id + " contains visible art, not a black/blank capture", [range_value.x, range_value.y])
 		var machine: Dictionary = stage.machinery.get_package().mechanisms[0]
-		var requested: Dictionary = stage.request_machine_command(str(machine.id), str(machine.get("default_command", "toggle")))
+		var requested: Dictionary = stage.spatial.request_anchor("machine_control") if id == "cartographers_wake" else stage.request_machine_command(str(machine.id), str(machine.get("default_command", "toggle")))
 		check(requested.ok and stage.last_command.get("accepted", false), id + " accepts its normal fixture interaction", stage.last_command)
 		for tick in 240: stage.fixture.advance(1.0 / 60.0)
 		stage.machinery.apply_interpolation(1.0)
 		var after := await capture(id + "-after")
 		var changed: Dictionary = compare_pixels(before, after)
 		check(int(changed.changed_samples) >= 8, id + " machinery causes an actual rendered pixel change", changed)
+		if id == "cartographers_wake":
+			check(stage.fixture.get_state(str(machine.id)).insert_state == "smoked", "Cartographer normal interaction reaches smoked endpoint")
+			for endpoint: String in ["opaque", "clear"]:
+				var interaction: Dictionary = stage.spatial.request_anchor("machine_control")
+				check(interaction.ok and stage.last_command.get("accepted", false), "Cartographer reachable control accepts " + endpoint)
+				stage.machinery.apply_interpolation(1.0)
+				var next_image: Image = await capture(id + "-" + endpoint)
+				var difference: Dictionary = compare_pixels(after, next_image)
+				check(stage.fixture.get_state(str(machine.id)).insert_state == endpoint and int(difference.changed_samples) >= 8, "Cartographer " + endpoint + " endpoint visibly changes the insert", difference)
+				after = next_image
 		stage.set_diagnostics_visible(true)
 		await capture(id + "-geometry")
 		stage.set_diagnostics_visible(false)

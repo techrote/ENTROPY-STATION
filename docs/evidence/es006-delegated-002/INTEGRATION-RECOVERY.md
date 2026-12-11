@@ -36,3 +36,18 @@ partial-travel gate thresholds that can outlast visible aperture obstruction.
 Geometrically derived clearance admission and its three-gate fresh-process test
 are pending as a separate corrective checkpoint. No final package acceptance is
 claimed by this checkpoint.
+
+
+## Runnable recovery candidate
+
+The policy-matching persistence test and the actual walk-to-control observatory
+render harness are integrated from specialist checkpoint `49302b2dc8ee227ad9c828a3882e4ee9eefe95dd`.
+The preceding exact native run on `dc417707` passed canonical import, all retained
+ES002 checks and source identity. Two active test expectations required correction:
+the superseded pressure-versus-clearance assertion and a metadata-save fixture
+that incorrectly derived its project-relative destination from an external evidence
+folder. The latter now keeps editable metadata under an explicit ignored `res://out`
+fixture while allowing arbitrary evidence destinations; fresh focused result is23/23.
+The adverse qualification and diagnostic receipt are retained separately. Final
+geometric partial-motion acceptance remains pending and is not claimed by an early
+recovery evaluator built from this checkpoint.
