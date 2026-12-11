@@ -7,7 +7,7 @@
   "merge_authorized": false,
   "owner_hardware_acceptance": "NOT_RUN",
   "default_engine": "4.7.2-stable",
-  "preservation_receipt": "evidence/delegated-completion-002-preservation.json",
+  "preservation_receipt": "evidence/scoped-wrapper-003/preservation.json",
   "donors": [
     {
       "id": "cooperative-stock",
@@ -143,10 +143,159 @@
         "--relative-rotation",
         "--gap-continuation"
       ],
-      "acceptance": "D033_GEOMETRY_INDEX_PHASE_BODY_ORDER_SCOPE_ONLY_NOT_WRAPPER_COMPOSITION",
+      "acceptance": "HISTORICAL_SCOPED_NATIVE_EVIDENCE_ONLY_LATER_BROAD_EMPTY_COMPOSITION_REJECTED_D043",
       "adverse": "Original198/990 retains45 failures in its legacy standalone configuration; do not transfer to actual D021 source",
       "composition_note": "Native momentum module at this donor has v1 modes. v2 is a separate authenticated module/source union and requires new complete qualification; no qualified v2 composition inferred.",
-      "receipt": "docs/physics/evidence/collision-completion-002/ci-narrowed/receipt.json"
+      "receipt": "docs/physics/evidence/collision-completion-002/ci-narrowed/receipt.json",
+      "later_adversity": "Broad empty recycling inside this route worsened common-frame Wren penetration70.287→82.837mm. Current D047 uses capsule-empty-scope and restores original noncapsule/2D caching policy."
+    },
+    {
+      "id": "d047-scoped-selected",
+      "decision": "D055",
+      "physical_source": "acad51dde37f5440f823df06dad2811389b353e2",
+      "source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--momentum-mode",
+        "state-joints-v2",
+        "--cooperative-bvh-join",
+        "--empty-contact-recycle",
+        "--capsule-support",
+        "--capsule-empty-scope",
+        "--ccd-spin-transport"
+      ],
+      "required_absent_flags": [
+        "--relative-rotation",
+        "--gap-continuation"
+      ],
+      "excluded_research": "No normal refresh, conservative/safe/plane continuation or harder rotational experiment included",
+      "acceptance": "D055_COMPARABLE_SCOPED_PAIR_GLOBAL_HOLD",
+      "adverse": "Same2/3737 application angular failures asD021;44/990 operational;57/960 common-frame; all retained",
+      "run": 48858806038,
+      "windows_artifact": 16562913011,
+      "linux_artifact": 16563596592,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48858806038/artifacts/16562913011",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48858806038/artifacts/16563596592",
+      "windows_downstream_replay": {
+        "source": "aaa60e693c9ba8240266d3fe72b3e1142b064b88",
+        "run": 48866772943,
+        "artifact": 16564439948,
+        "scope": "Canonical inventory order only; same completed source/libraries, no wrapper rebuild"
+      },
+      "product_only": {
+        "source": "afeb3bf614a47ba572b374756bf3ef78eb1f9960",
+        "run": 48866232841,
+        "windows_artifact": 16564623837,
+        "linux_artifact": 16565243888,
+        "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48866232841/artifacts/16564623837",
+        "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48866232841/artifacts/16565243888",
+        "payload_bytes_unchanged": true,
+        "linux_permission_restore_required": true
+      },
+      "reciprocal_windows_launcher": "PLAY-RECIPROCAL-SUPPORT.bat",
+      "reciprocal_linux_launcher": "play-reciprocal-support.sh",
+      "receipt": "evidence/scoped-wrapper-003/director-pair-review.json"
+    }
+  ],
+  "current_selected_pair": {
+    "decision": "D055",
+    "source": "acad51dde37f5440f823df06dad2811389b353e2",
+    "actual_checkout": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+    "receipt": "evidence/scoped-wrapper-003/director-pair-review.json",
+    "global_physics_qualified": false,
+    "product_guide": "delegated-completion-002-products.md"
+  },
+  "selectable_source_configurations": [
+    {
+      "id": "cooperative-join",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "source": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "selector": [
+        "--cooperative-bvh-join"
+      ],
+      "applicable_modes": [
+        "stock-rebuild",
+        "capsule-bvh"
+      ],
+      "separate_packages": [
+        "cooperative-stock",
+        "cooperative-historical-capsule"
+      ],
+      "scope": "Historical scheduling qualification; D047 also composes it. Do not transfer physical qualification across other combinations."
+    },
+    {
+      "id": "isolated-godot48",
+      "builder": "tools/physical/native_compatibility_005.py",
+      "source": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+      "selector": [
+        "--engine",
+        "4.8-stable"
+      ],
+      "separate_packages": [
+        "isolated-godot48"
+      ],
+      "scope": "Isolated4.8 source/runtime/editor/export only; no cooperative or momentum correction; D047/4.8 unqualified."
+    },
+    {
+      "id": "state-joints-v2",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "module": "tools/physical/native_momentum_005.py",
+      "source": "ef99e48adfb7f1d4c89473465620fe3ad585b609",
+      "selector": [
+        "--momentum-mode",
+        "state-joints-v2"
+      ],
+      "packaged_compositions": [
+        "d021-scoped-support",
+        "d047-scoped-selected"
+      ],
+      "scope": "Actual support1910 scoped acceptance. Stock-v2 and D021 global rejections remain; not an all-modes physical claim."
+    },
+    {
+      "id": "capsule-geometry-and-empty-scope",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "source": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+      "selector": [
+        "--mode",
+        "capsule-bvh",
+        "--empty-contact-recycle",
+        "--capsule-support",
+        "--capsule-empty-scope"
+      ],
+      "qualified_native_baseline_selectors": [
+        "--momentum-mode",
+        "state-joints-v2",
+        "--cooperative-bvh-join"
+      ],
+      "native_control_run": 48855591582,
+      "native_geometry_artifact": 16560665861,
+      "native_spin_artifact": 16559434314,
+      "packaged_compositions": [
+        "d047-scoped-selected"
+      ],
+      "scope": "Independent native geometry/index/phase/support and no-regression qualification; exported D047 composition only. Restores original2D/noncapsule caching relative to D021."
+    },
+    {
+      "id": "internal-ccd-spin-transport",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "source": "d52c057d542b1ec92da293e3707c9649973f94bb",
+      "selector": [
+        "--ccd-spin-transport"
+      ],
+      "required_native_angular_modes": [
+        "state-v1",
+        "state-joints-v1",
+        "state-v2",
+        "state-joints-v2"
+      ],
+      "packaged_compositions": [
+        "d047-scoped-selected"
+      ],
+      "separate_standalone_export_package": false,
+      "scope": "Validated per-body world-spin transport on internal dynamic CCD clamps; reviewed source-hash guards. No pair/orbital repair or authored transform change. D021 original20 records unchanged; lifecycle41/42 unchanged adversity retained."
     }
   ]
 }

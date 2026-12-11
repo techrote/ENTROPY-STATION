@@ -1,3 +1,5 @@
+> Historical D021 reference. D031 rejected global D021 selection; D055 now selects the separately qualified [D047 scoped pair](delegated-completion-002-products.md). The D021 measurements and adverse evidence below remain unchanged.
+
 # D021 exact-source cumulative evaluation
 
 **Experimental / Draft / HOLD. Not globally qualified or selected.** No owner hardware acceptance.

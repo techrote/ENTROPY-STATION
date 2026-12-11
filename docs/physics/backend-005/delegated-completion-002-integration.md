@@ -1,53 +1,82 @@
-# Preservation and independent donor index
+# Integration and independently selectable corrections
 
-**Draft / HOLD. No merge or owner hardware acceptance.** The production predecessor remains `d8ffd76e46248f51ccffbf2d2e2f374ec29ae956` on `renaissance/physical-foundation-001`. PR4 stays stacked on that exact base.
+**D055 selects D047 as the comparable Windows/Linux scoped evaluator pair. Global Draft/HOLD remains: no merge, GUI/rendering acceptance, or owner-hardware acceptance.** PR4 stays stacked on `renaissance/physical-foundation-001` at `d8ffd76e46248f51ccffbf2d2e2f374ec29ae956`.
 
-## Verified preservation
+For the ready application, use the [one-ZIP D047 owner products](delegated-completion-002-products.md). Launch **`PLAY-RECIPROCAL-SUPPORT.bat`** on Windows or **`play-reciprocal-support.sh`** on Linux. Ordinary `000PLAY.bat` / `play.sh` remains the unpaired control.
 
-The [read-only preservation receipt](evidence/delegated-completion-002-preservation.json) compares the selected predecessor, published PR tree and frozen D021 tree. These six files are byte-identical: root `dependencies.lock.json`, Rapier physical and license locks, `project.godot`, and the original foundation/physical-foundation workflows. Staging, installation, qualification and packaging retain default engine `4.7.2-stable`. Root main scene remains `res://scenes/foundation/bootstrap.tscn`. The separate compatibility builder explicitly targets4.8 and does not change these defaults.
+## Selection boundary and exact source identity
 
-Both actor adapters enable reciprocal support only through the explicit `--es-reciprocal-support` argument or their exported property. No scene sets that property. The ordinary branch retains the predecessor force/torque/reaction/jump operations; its added clear operations do not publish an exchange. Authenticated ordinary exported runs report reciprocal support false. Reciprocal launchers report it true. Source staging rejects the original checkout, its ancestors/descendants and nonempty destinations; installing research native libraries requires an explicit candidate manifest.
+The selected physical freeze is `acad51dde37f5440f823df06dad2811389b353e2`. The **actual checkout compiled and recorded in the build, application and artifact receipts** is `66acdfbf22240e1f3ab88556cea5fd73db5d6397`. Its only changes from the physical freeze are the workflow and CI marker. The [source-equality receipt](evidence/scoped-wrapper-003/checkout-physical-source-equality.json) and all 1039 generated native file identities establish that distinction. The selected source union is integrated in PR4 at `8ffec3f032b5386f5229565cc020b6dac3714f0c`; later evidence, tooling and documentation do not alter its physical source.
 
-## Exact independently selectable donors
+Both OS pass actual 1910 required application checks, the separate historical 207 collision probe, and all 114 positive original native momentum checks. The deliberate gyro-disabled control retains4 passing and2 failing checks. The ordinary unpaired support control retains3 failures among6 on **each** OS. Full3737 retains the same two cutter angular failures and all 362 physical records match D021. Original operational990 retains44 failures; additional common-frame960 retains57. Original phase1080, added support720, native geometry191, index42 and added capsule geometry298 pass. See the [pair director receipt](evidence/scoped-wrapper-003/director-pair-review.json).
 
-Use the [machine-readable index](delegated-completion-002-integration-index.json) for complete40-character source identities, builder arguments, artifact links and rejection boundaries.
+These are distinct populations. Historical207 overlaps the223-check baseline inside3737 and must not be added to3737 again. Native191 is a separate instrument. The scoped capsule correction improves native990 from54 to44 failures and common-frame960 from84 to57 without new failures or worse retained adverse depths. Its retained peak phase depth is2.994537 micrometres, an increase of2.9206276 micrometres, below the unchanged5mm bound.
 
-| Donor | Exact source | Builder selection | Accepted scope / retained limit |
-|---|---|---|---|
-| Stock collision + cooperative scheduling | `53cca18143443ed4c56d27b8d4ab36be4105208c` | `--mode stock-rebuild --cooperative-bvh-join` | D018 scheduling;32/207 and474/3737 collision failures retained |
-| Historical capsule/BVH + cooperative scheduling | Same53cca181 source | `--mode capsule-bvh --cooperative-bvh-join` | D018 scheduling/original207;6/3737 retained |
-| Isolated Godot4.8 compatibility | `e0f607c06aef6bd5f31b8c08a3217dd31730e281` | `native_compatibility_005.py --engine 4.8-stable` | D018 core1633+compatibility43/editor/export;32/207 retained; no cooperative/momentum correction |
-| Capsule + state-joints-v1 reference | `d2fa5265c9804dd8f65190442d517483e330e48f` | `--mode capsule-bvh --momentum-mode state-joints-v1 --cooperative-bvh-join` | Reference with1/3737 collision and2/148 support failures |
-| D021 scoped support | `783194e1d51a4d90044822ea941452f90aaadaa8` | `--mode capsule-bvh --momentum-mode state-joints-v2 --cooperative-bvh-join` |1910 and exact native120 positive/control classification pass; GLOBAL selection rejected D031,2/3737 |
-| Narrowed capsule source | `940f0587c22e2feaee2da6a50d8003c2095ab6be` | `--mode capsule-bvh --empty-contact-recycle --capsule-support --cooperative-bvh-join` | Scoped geometry/index/phase/body-order evidence; legacy198/990 remains45 adverse; no qualified v2 wrapper composition |
+## Source selectors versus separately packaged evaluators
 
-The common native builder is `tools/physical/native_collision_build_005.py`; compatibility uses its named separate builder. All rows use4.7.2 except isolated4.8. For D021 omit every new collision flag. For narrowed capsule omit relative-rotation/adaptive-gap; its original momentum module has v1 modes. Combining it with v2 requires the reviewed source union and new actual-native/application qualification. First adaptive-gap and C3 experiments remain rejected and retained in their evidence branches.
+The [machine-readable index](delegated-completion-002-integration-index.json) records full donor identities, argument arrays, artifacts and rejection boundaries. A source selector does not establish qualification for every combination in which the builder permits it.
 
-## Isolated source recipe
+| Correction | Exact source and selector | Separately packaged evidence / limit |
+|---|---|---|
+| Cooperative BVH scheduling | `53cca18143443ed4c56d27b8d4ab36be4105208c`; native builder `--cooperative-bvh-join`, with `--mode stock-rebuild` or `--mode capsule-bvh` | Separate historical stock/capsule evaluators exist; D047 also composes it. Original completion/publication barriers remain. Historical stock retains32/207 and474/3737; historical capsule retains6/3737. |
+| Isolated Godot 4.8 compatibility | `e0f607c06aef6bd5f31b8c08a3217dd31730e281`; `native_compatibility_005.py --engine 4.8-stable` | Separate Windows/Linux4.8 evaluators pass1633core+43compatibility/editor/export checks, retaining32/207 collision failures. They contain no cooperative or momentum correction. D047/4.8 is not qualified. |
+| Native momentum/support state | `ef99e48adfb7f1d4c89473465620fe3ad585b609` momentum module; native builder `--momentum-mode state-joints-v2` | Packaged within scoped D021 and D047 compositions. Actual1910 support scope is qualified; global stock-v2 and D021 rejections remain. This flag alone does not enable the application’s reciprocal motor. |
+| Capsule geometry and capsule-only empty-manifold policy | `2b251ecf34d1bd82ad293e1ae860efee67709a25`; `--mode capsule-bvh --empty-contact-recycle --capsule-support --capsule-empty-scope` | Independent native geometry-control and spin-composed artifacts exist from run48855591582. Actual exported application qualification is the D047 composition. Native comparisons used state-joints-v2+cooperative baseline. Original2D and noncapsule caching policy is restored relative to D021. |
+| Internal CCD spin transport | `d52c057d542b1ec92da293e3707c9649973f94bb`; native builder `--ccd-spin-transport` | Separately selectable source correction, packaged within D047. Requires an authenticated state-v1/state-joints-v1/state-v2/state-joints-v2 angular-state mode and reviewed CCD source hashes. No standalone transport-only exported application is claimed. Original D02120-scenario raw output is unchanged; matched lifecycle remains41/42 with the same adverse check. |
+| Full selected D047 configuration | Physical `acad51dd...`, actual checkout `66acdfbf...`; complete recipe below | Comparable Windows/Linux owner products and full science artifacts. D055 scoped selection;2/3737,44/990,57/960 adverse remain. |
 
-Fetch the exact donor commit into a separate detached worktree. Use its pinned compiler/workflow and explicit selection arguments; source identities and new build hashes must be recorded again. A concrete scheduling-only reproduction is:
+The capsule support patch and internal spin transport touch different native sites. The builder applies the selected union in a guarded order: capsule/BVH and state-v2 source, broad empty handling, narrowed capsule feature support, capsule-only scope restoration, then guarded internal CCD spin transport. The generated source differs from D021 in exactly the three approved native paths: Parry capsule manifold, Rapier3D pair update, and Rapier3D CCD solver. All2D native source identities match D021.
 
-```sh
-git fetch origin 53cca18143443ed4c56d27b8d4ab36be4105208c
-git worktree add --detach ../entropy-cooperative 53cca18143443ed4c56d27b8d4ab36be4105208c
-cd ../entropy-cooperative
-python tools/physical/native_collision_build_005.py --mode stock-rebuild --cooperative-bvh-join --engine 4.7.2-stable --work ../es-native-work --cache ../es-cache --output ../es-native-package --profile release --jobs 1
-```
+Do not enable `--relative-rotation`, `--gap-continuation`, normal-cache refresh, or any safe/plane/harder continuation derivative for the selected D047 evaluator. Those are separate rejected or pending research paths. The former narrowed donor without `--capsule-empty-scope` carries a later-observed Wren frame regression and is a historical reference, not the selected route.
 
-The mode table supplies alternative selections; those are separate candidates. Rebuilding does not inherit old numerical acceptance merely because flags match.
+## Build the exact selected configuration
 
-For integration from an authenticated binary artifact, preserve the complete outer `native/` directory, including lowercase `native-candidate.json`, all four library roles and relative receipt/source paths. Prepare an empty stage outside the source checkout:
+Use an isolated checkout of actual source `66acdfbf22240e1f3ab88556cea5fd73db5d6397`. Keep work, output and stage directories outside the checkout; use new empty work/output directories. The native builder records all four library roles and before/after native source inventories.
 
 ```sh
-python tools/physical/run_lab.py --prepare-only --engine 4.7.2-stable --native-candidate /absolute/artifact/native/native-candidate.json --stage /absolute/empty-es-stage --cache /absolute/es-cache
+python tools/physical/native_collision_build_005.py \
+  --mode capsule-bvh \
+  --momentum-mode state-joints-v2 \
+  --cooperative-bvh-join \
+  --empty-contact-recycle \
+  --capsule-support \
+  --capsule-empty-scope \
+  --ccd-spin-transport \
+  --engine 4.7.2-stable \
+  --work ../d047-native-work \
+  --cache ../physical-cache \
+  --output ../d047-native-package \
+  --profile release --jobs 2
 ```
 
-Select4.8 only for its matching compatibility artifact. Portable uppercase metadata files are provenance copies, not the installable native package. The staged `artifacts/physical/dependency-install.json` records the exact installed `engine_path`; launch that engine with `--path /absolute/empty-es-stage`. Append `-- --es-reciprocal-support` when evaluating the scoped reciprocal support mode.
+A new local build produces new library identities and does not inherit byte identity from the published artifacts. The existing qualified artifacts are the appropriate choice for reproducing the delivered evaluator without compiling.
 
-## Portable support launch and current gates
+For source-stage installation, download and extract the **full science artifact**, preserve the entire outer `native/` directory and its original relative paths, and pass the lowercase `native-candidate.json`:
 
-For scoped support use **`PLAY-RECIPROCAL-SUPPORT.bat`** on Windows or **`./play-reciprocal-support.sh`** on Linux. Ordinary `000PLAY.bat` / `play.sh` is the unpaired control. The [direct owner product downloads](delegated-completion-002-products.md) extract once to the ready product directory; restore the documented Linux executable permissions. Full science artifacts retain the original inner portable ZIP. Keep the executable, PCK, native libraries and notices together.
+```sh
+python tools/physical/run_lab.py --prepare-only \
+  --engine 4.7.2-stable \
+  --native-candidate /absolute/artifact/native/native-candidate.json \
+  --stage /absolute/new-empty-es-stage \
+  --cache /absolute/es-cache
+```
 
-[Early independent packages](delegated-completion-002-early-evaluators.md), [matched stock/v1-v2 evidence](delegated-completion-002-ci-comparison.md) and [comparable D021 evaluators](delegated-completion-002-cumulative.md) contain direct links and full numerical boundaries. Original momentum120, legacy collision120, original application3737, advanced rotational198/990, phase216/1080 and added geometry/runtime cohorts are separate populations. The [actual D021198/990 authenticated receipt](evidence/delegated-completion-002-cumulative-ci/advanced990-receipt.json) records54 failures on each OS with identical original raw logs. Legacy45 counts belong to a different standalone source. Native derivatives in that receipt remain separate from the compiled wrapper packages; all rotation-containing derivatives are rejected for worse Wren penetration even though their failure counts decrease.
+Portable uppercase `NATIVE-CANDIDATE.json` and related files are provenance copies, not the complete installer input. Keep the engine selector matched to the artifact. Reciprocal behavior is enabled through `--es-reciprocal-support` or the actor’s explicitly selected exported property; the ordinary default remains false.
 
-Publication uses observed-head leases and fast-forward updates on the assigned or explicit experimental branches. Base/ref protection, original tolerances and negative controls remain in force while D032 causal correction continues.
+## Campaigns, retention and evidence limits
+
+[Main D047 wrapper/science run48858806038](https://github.com/techrote/ENTROPY-STATION/actions/runs/48858806038) binds the actual checkout and four libraries on both OS. Its failure conclusion preserves the two application collision failures. Windows also retained an initial advanced-native metadata guard failure after a successful standalone compile: host inventory row ordering differed, while all path/size/SHA mappings matched.
+
+[D048 downstream run48866772943](https://github.com/techrote/ENTROPY-STATION/actions/runs/48866772943), source `aaa60e693c9ba8240266d3fe72b3e1142b064b88`, fixes only canonical row comparison and rebuilds only standalone native oracles against the archived source. No wrapper or product payload is rebuilt. Duplicate rejection and all byte/source checks remain. Its44/990 and57/960 adversities retain a failed job conclusion; all 750 operational/phase/support/frame raw records equal Linux, and geometry191/42 differ only in timing values.
+
+Original120 execution is attested by immutable probe source, build and pre-execution executable hashes, source/feature binding and full raw output. Its standalone executable bytes are not archived in the primary science artifact, so independent rehash of those bytes is not claimed. The four actual wrapper libraries and the four distinct downstream geometry/operational executables are independently byte-verified.
+
+Both OS completed 12 repeated application launches,3618 checks, zero failures/timeouts with1- and2-worker configurations. Product launch receipts cover actual headless launcher completion; they do not establish visual or owner-hardware acceptance.
+
+The [durable collision archive](https://github.com/techrote/ENTROPY-STATION/blob/e3c38c1c164b568df4b785d38e37a4eafa0591c8/docs/physics/evidence/collision-completion-002/ci-completion004007-raw-archive.json) preserves the original selected native campaign raw evidence beyond Actions retention. Compact current scientific, source and negative-control receipts remain in the repository. Download product/science artifacts before their stated10January2027 expiration.
+
+## Mission004 and default behavior preservation
+
+The [current preservation receipt](evidence/scoped-wrapper-003/preservation.json) verifies six files directly against `d8ffd76e...`: root dependency lock, Rapier physical/license locks, project file, and original foundation/physical-foundation workflows. All remain byte-identical. Normal staging, installation, qualification, packaging and native-builder engine defaults remain 4.7.2-stable; only the explicitly isolated compatibility builder defaults to4.8. The main scene remains `res://scenes/foundation/bootstrap.tscn`.
+
+Both actor opt-in guards are unchanged from the prior reviewed source, and no scene enables reciprocal support. Actual ordinary exported smokes report reciprocal support false; the selected reciprocal launchers report true. Publication uses observed-head leases and fast-forward updates on the assigned or explicit experimental branches. No dependency retarget, forced overwrite, merge or owner acceptance is authorized.

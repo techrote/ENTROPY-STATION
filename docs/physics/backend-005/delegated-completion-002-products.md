@@ -7,6 +7,8 @@ Use the reciprocal-support launcher first. The ordinary launcher remains the pre
 | Windows | [D047 Windows product](https://github.com/techrote/ENTROPY-STATION/actions/runs/48866232841/artifacts/16564623837) | `PLAY-RECIPROCAL-SUPPORT.bat` |
 | Linux | [D047 Linux product](https://github.com/techrote/ENTROPY-STATION/actions/runs/48866232841/artifacts/16565243888) | `play-reciprocal-support.sh` |
 
+**D055 selects this comparable pair within the measured scoped boundary; global Draft/HOLD remains.**
+
 These product artifacts contain the ready evaluator, notices, original provenance, `000-START-HERE.md`, and a product manifest at the ZIP root. They contain no nested science archive. GitHub may require repository access. Artifacts expire **10 January 2027**.
 
 After extracting Linux, restore the executable bits that GitHub artifact transport normalizes:
@@ -29,7 +31,7 @@ These are **headless launch and extraction checks**. GUI/rendering observation a
 | Actual core | 1633/1633 |
 | Original support population | 148/148 |
 | Reciprocal support / actuators / soak | 6/6, 102/102, 21/21 |
-| Preserved unpaired support control | 3 failures among 6, as intended |
+| Preserved unpaired support control | 3 failures among 6 on both Windows and Linux, as intended |
 | Historical application collision probe | 207/207, separately executed |
 | Original source-bound native momentum | 114/114 positive checks; gyro-disabled control has 4 passing and 2 intended failing checks; 118/120 total |
 | Full application collision | 3735/3737; the same two cutter angular checks and all 362 physical records equal D021 |
@@ -40,7 +42,7 @@ These are **headless launch and extraction checks**. GUI/rendering observation a
 
 The two retained application angular values are **0.00124637316912413** (cutter 60 Hz) and **0.00147118780296296** (cutter 120 Hz), against the unchanged 0.001 bound. The separate 207-check run overlaps the 223-check baseline profile inside 3737; do not add it again to the 3737 total. Native191 is a different instrument. Original120 source/build/pre-execution hash receipts and complete raw output attest execution; its standalone executable bytes were not retained in the science artifact. All four actual wrapper libraries were independently byte-verified.
 
-D047 improves the advanced native geometry population from D021’s 54 to 44 failures and the additional common-frame population from 84 to 57, with no newly failed checks or worsened retained adverse depths. A 2.994537 micrometre phase difference remains below the unchanged 5 mm bound and is retained. These scoped improvements do not resolve the full physical programme.
+D047 improves the advanced native geometry population from D021’s 54 to 44 failures and the additional common-frame population from 84 to 57, with no newly failed checks or worsened retained adverse depths. The retained peak phase depth is 2.994537 micrometres, an increase of 2.9206276 micrometres; both remain below the unchanged 5 mm bound. These scoped improvements do not resolve the full physical programme.
 
 ## Exact provenance and hashes
 

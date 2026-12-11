@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "COMPLETE_COMPARABLE_SCOPED_PAIR_PENDING_DIRECTOR_SELECTION",
+  "status": "D055_SELECTED_COMPARABLE_SCOPED_PAIR_GLOBAL_HOLD",
   "disposition": "EXPERIMENTAL_DRAFT_HOLD",
   "physical_source": "acad51dde37f5440f823df06dad2811389b353e2",
   "actual_compilation_checkout": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
@@ -76,7 +76,15 @@
         "reciprocal": true
       },
       "actual_reciprocal_product_launcher_checks": 7,
-      "actual_reciprocal_product_launcher_failures": 0
+      "actual_reciprocal_product_launcher_failures": 0,
+      "unpaired_support_negative_control": {
+        "checks": 6,
+        "failures": 3,
+        "retained": true
+      },
+      "repeated_launches": 12,
+      "repeated_launch_checks": 3618,
+      "repeated_launch_failures": 0
     },
     "linux": {
       "science_artifact": 16563596592,
@@ -134,7 +142,15 @@
         "reciprocal": true
       },
       "actual_reciprocal_product_launcher_checks": 7,
-      "actual_reciprocal_product_launcher_failures": 0
+      "actual_reciprocal_product_launcher_failures": 0,
+      "unpaired_support_negative_control": {
+        "checks": 6,
+        "failures": 3,
+        "retained": true
+      },
+      "repeated_launches": 12,
+      "repeated_launch_checks": 3618,
+      "repeated_launch_failures": 0
     }
   },
   "full3737": {
@@ -192,8 +208,9 @@
     "all_750_raw_records_equal_between_OS": true,
     "no_new_failed_checks": true,
     "no_worsened_retained_adverse_depths": true,
-    "retained_small_phase_delta_m": 2.994537e-06,
-    "unchanged_phase_bound_m": 0.005
+    "unchanged_phase_bound_m": 0.005,
+    "retained_phase_peak_depth_m": 0.000002994537,
+    "retained_phase_depth_increase_m": 0.0000029206276
   },
   "independent_linux_science": "19843e8514070e5147ec21ca5485c9772c03a6ea",
   "independent_linux_collision": "d198cfc6c6f5b913d0349b71e1bf303005cd1e26",
@@ -228,5 +245,10 @@
   "owner_hardware_acceptance": "NOT_RUN",
   "gui_rendering_observation": "NOT_RUN",
   "global_physics_qualified": false,
-  "mainline_merge": false
+  "mainline_merge": false,
+  "selection": {
+    "decision": "D055",
+    "scope": "Comparable Windows/Linux scoped support, capsule geometry and scheduling evaluator pair; no global physical acceptance",
+    "basis_commit": "0bd5fb32a20c668c1671dbb899722137e7ba0a30"
+  }
 }
