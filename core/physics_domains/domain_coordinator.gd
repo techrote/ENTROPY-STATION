@@ -41,9 +41,9 @@ func _host_axes_valid(host: Node) -> bool:
 		return false
 	if host is Node2D:
 		var axes: Transform2D = host.global_transform
-		return axes.x.is_equal_approx(Vector2.RIGHT) and axes.y.is_equal_approx(Vector2.DOWN)
+		return axes.is_equal_approx(Transform2D.IDENTITY)
 	if host is Node3D:
-		return host.global_transform.basis.is_equal_approx(Basis.IDENTITY)
+		return host.global_transform.is_equal_approx(Transform3D.IDENTITY)
 	return true
 
 func register_domain(domain: String, host: Node, factory: Callable) -> Dictionary:

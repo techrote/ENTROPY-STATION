@@ -378,6 +378,15 @@ func adversarial(generation: int) -> int:
 	var ray := PhysicsRayQueryParameters3D.create(ready_body.global_position - Vector3(1, 0, 0), ready_body.global_position + Vector3(1, 0, 0), 32)
 	var hit: Dictionary = ready_body.get_world_3d().direct_space_state.intersect_ray(ray)
 	check(hit.get("collider") == ready_body, "ready_channel_actual_server_query")
+	host3.position = Vector3(1, 0, 0)
+	check(coordinator.request_transfer(request("2d", generation)).get("reason") == "source_host_axes_changed", "translated_source_host_rejected")
+	check(not coordinator.register_domain("3d", host3, Callable(self, "make3"))["accepted"], "translated_host_registration_rejected")
+	host3.position = Vector3.ZERO
+	host2.position = Vector2(64, 0)
+	coordinator.request_transfer(request("2d", generation))
+	result = await advance()
+	check(result.size() == 1 and result[0]["reason"] == "destination_host_axes_changed", "translated_destination_host_rejected")
+	host2.position = Vector2.ZERO
 	host3.rotation.z = 0.2
 	check(coordinator.request_transfer(request("2d", generation)).get("reason") == "source_host_axes_changed", "changed_source_axes_rejected")
 	host3.rotation = Vector3.ZERO
