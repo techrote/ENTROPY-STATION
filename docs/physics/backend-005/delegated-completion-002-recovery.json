@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
-  "recorded_utc": "2026-12-11T18:30:03.744Z",
+  "recorded_utc": "2026-12-11T18:46:37.433Z",
   "repository": "techrote/ENTROPY-STATION",
   "pr": {
     "number": 4,
@@ -42,7 +42,7 @@
     "D034 mission004 preservation"
   ],
   "latest_evidence_sources": {
-    "momentum": "9241b916219e01e5bff47feefa80afbca15ec617",
+    "momentum": "d52c057d542b1ec92da293e3707c9649973f94bb",
     "collision": "997ae691a459da0f9094530bc3bcf9fd7016afef",
     "boundary_review": "8a9df8728481bd02d7fe26e853318931bce6dfc0"
   },
@@ -52,12 +52,16 @@
     "global stock-v2:471to473 of3737",
     "global D021:1to2 of3737",
     "rotation derivatives:Wren48.84to138.33mm",
-    "score-only native-axis boundary substitution:rigidity/scale worsens"
+    "score-only native-axis boundary substitution:rigidity/scale worsens",
+    "first bounded continuation:6 new native120 failures and Wren137.27mm",
+    "broad unrotated normal+narrowed:common-frame Wren70.29to82.84mm",
+    "unit-frame inertia:gyro-on originalH0.00117815 exceeds0.001"
   ],
   "active_next": [
-    "Momentum general rigid-inertia precision probe remains unselected",
-    "Collision bounded continuation/unrotated normal+narrowed source experiments remain unselected",
-    "Freeze and qualify any causally warranted correction before product selection; no full wrapper build for metadata-only changes"
+    "Momentum internal CCD state-transport donor d52c057 closes six continuation native failures; actual application scope remains unqualified and parent selection pending",
+    "Collision support-plane lower-bound/canonical-order experiments remain unselected",
+    "Authenticate product-only repackaging of unchanged D021 payload, preserving global rejection and first Windows harness failure",
+    "Freeze and qualify any selected causal correction before product selection"
   ],
   "records": {
     "ledger": "delegated-completion-002-decisions.md",
@@ -65,5 +69,13 @@
     "guide": "delegated-completion-002-integration.md",
     "d021": "delegated-completion-002-cumulative.md"
   },
-  "specialists": 3
+  "specialists": 3,
+  "product_only": {
+    "source": "42a4263d320c0e1f2e2beeb52414b7b27ef1f699",
+    "run": 48850854296,
+    "scope": "Unchanged D021 payload packaging only; no native rebuild",
+    "initial_run": 48849687395,
+    "initial_windows_status": "LAUNCH_EVIDENCE_HARNESS_FAILURE",
+    "initial_linux_status": "PRODUCT_REPACK_AND_LAUNCH_PASS"
+  }
 }
