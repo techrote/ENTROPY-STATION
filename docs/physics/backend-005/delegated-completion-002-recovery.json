@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
-  "recorded_utc": "2026-12-11 20:48:19 UTC",
+  "recorded_utc": "2026-12-11 20:51:42 UTC",
   "repository": "techrote/ENTROPY-STATION",
   "pr": {
     "number": 4,
@@ -62,7 +62,9 @@
     "d047_pair": "0bd5fb32a20c668c1671dbb899722137e7ba0a30",
     "momentum_source_only_A": "5486680c22e7d97ffacbd3134e0476aa23f8a691",
     "wrapper_preparation_A": "b18c96f8b651e07d5ecaeb31c46cbd315a59bca4",
-    "native_A_campaign": "d0421a51afb7d7bedddfdbc183b3591332073d36"
+    "native_A_campaign": "d0421a51afb7d7bedddfdbc183b3591332073d36",
+    "collision_A_rejection": "140645c4885c17835adb7709aa9fda68307cbdb2",
+    "momentum_A_rejection": "817650844bcdeb854dd18e8dfaec854e97ec3d40"
   },
   "rejected": [
     "first adaptive gap: tumble regression",
@@ -76,7 +78,8 @@
     "unit-frame inertia:gyro-on originalH0.00117815 exceeds0.001",
     "coherent inverse precision:f5d29e gyro-on effective-H failure",
     "D043 both7b8b8f59 compositions:depth regressions; narrowed geometry-only Wren70.287to82.837mm implicates broad empty recycling",
-    "D050 harder continuation79eff58:Wren134.61mm,new240Hz no-response,239 frozen ticks,query-contract identity failure"
+    "D050 harder continuation79eff58:Wren134.61mm,new240Hz no-response,239 frozen ticks,query-contract identity failure",
+    "D057 A-only d0421a51:frame2 Wren70.286762→82.837263mm and peakH0.00827712→0.01317425 despite99044→43"
   ],
   "active_next": [
     "D055 selected pair remains delivered and unchanged",
@@ -186,6 +189,20 @@
     "reason": "frame2_wren_yaw15_240hz depth70.2868→82.8373mm and peakH0.008277→0.013174 despite99044→43",
     "PR_integrated": false,
     "wrapper_built": false,
-    "products_replaced": false
+    "products_replaced": false,
+    "collision_rejecting_receipt": {
+      "source": "140645c4885c17835adb7709aa9fda68307cbdb2",
+      "path": "docs/physics/evidence/collision-completion-002/ci-causal-010/director-receipt.json"
+    },
+    "momentum_rejecting_receipt": {
+      "source": "817650844bcdeb854dd18e8dfaec854e97ec3d40",
+      "path": "docs/physics/evidence/momentum-completion-002/ccd-empty-cache-native-review/director-review.json"
+    }
+  },
+  "active_B_retry": {
+    "source": "9ece5bffa933b27673b71e36f056230c7ea3df0e",
+    "run": 48872064148,
+    "scope": "B-only/A+B independent native research; no wrapper selection",
+    "D055_unchanged": true
   }
 }
