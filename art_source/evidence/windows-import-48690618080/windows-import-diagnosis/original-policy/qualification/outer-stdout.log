@@ -1,0 +1,23 @@
+import-presets-apply: PASS; exit=0; engine_errors=0
+import: PASS; exit=0; engine_errors=0
+import-presets-check: PASS; exit=0; engine_errors=0
+smoke: PASS; exit=0; engine_errors=0
+compositor-smoke: PASS; exit=0; engine_errors=0
+compositor-streaming: PASS; exit=0; engine_errors=0
+compositor-snapshots: PASS; exit=0; engine_errors=0
+foundry_import_smoke: PASS; exit=0; engine_errors=0
+fx_smoke: PASS; exit=0; engine_errors=0
+exhibition_smoke: PASS; exit=0; engine_errors=0
+python-importer: PASS; exit=0; engine_errors=0
+data-pipeline: PASS; exit=0; engine_errors=0
+benchmark-orchestration: FAIL; exit=1; engine_errors=0
+complete exits cleanly
+{
+  "status": "FAILED",
+  "check_count": 2,
+  "evidence_kind": "headless_orchestration_only"
+}
+
+actual-assets: PASS; exit=0; engine_errors=0
+donor-assets: PASS; exit=0; engine_errors=0
+{"status": "FAIL", "tests": 16, "receipt": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\windows-import-diagnosis\\original-policy\\qualification\\qualification.json"}

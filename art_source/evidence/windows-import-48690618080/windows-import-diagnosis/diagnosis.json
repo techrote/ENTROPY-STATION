@@ -1,0 +1,293 @@
+{
+  "diagnostic": true,
+  "acceptance": "NO_PRODUCTION_ACCEPTANCE",
+  "original_policy": {
+    "qualification": {
+      "exit_code": 1,
+      "status": "FAIL",
+      "failed_tests": [
+        {
+          "name": "benchmark-orchestration",
+          "passed": false,
+          "returncode": 1,
+          "engine_error_count": 0,
+          "elapsed_s": 0.313,
+          "command": [
+            "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+            "tests/visual/fx_benchmark_check.py",
+            "--godot",
+            "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+            "--output",
+            "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\windows-import-diagnosis\\original-policy\\qualification\\benchmark-orchestration"
+          ],
+          "log": "benchmark-orchestration.log",
+          "log_sha256": "b309621ad2865ad7ebe661d78cb4c778976260f5b94c85f67e8820cc418f143d"
+        },
+        {
+          "name": "source-identity",
+          "passed": false,
+          "scope": "Committed source remains clean and identical through native import and qualification."
+        }
+      ]
+    },
+    "comparison": {
+      "phase": "original-policy",
+      "source_commit": "f98e174cf49a1ceb336bab3789a5b69ec0979c52",
+      "source_tree": "a38e4ca35214b3ba2996e9dda13689c4da52cc6d",
+      "tracked_import_changes": 0,
+      "changed_import_paths": [],
+      "samples": [
+        {
+          "path": "content/architecture/ossuary_conduit/architecture.png.import",
+          "source": {
+            "bytes": 975,
+            "sha256": "270767a6b47c24be52fcdfeb9208fa63b575190979d1ce79b74dc21e707f7123",
+            "crlf": 0,
+            "bare_lf": 40,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "native": {
+            "bytes": 975,
+            "sha256": "270767a6b47c24be52fcdfeb9208fa63b575190979d1ce79b74dc21e707f7123",
+            "crlf": 0,
+            "bare_lf": 40,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "identical_bytes": true,
+          "identical_after_crlf_normalization": true,
+          "changed_fields": {}
+        },
+        {
+          "path": "content/architecture/biomechanical_vault/architecture_depth.exr.import",
+          "source": {
+            "bytes": 999,
+            "sha256": "ce2e38fdb6361981de7640db05e11a3b6e25ac40dc09ac9dad3dd086298c4242",
+            "crlf": 0,
+            "bare_lf": 40,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "native": {
+            "bytes": 999,
+            "sha256": "ce2e38fdb6361981de7640db05e11a3b6e25ac40dc09ac9dad3dd086298c4242",
+            "crlf": 0,
+            "bare_lf": 40,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "identical_bytes": true,
+          "identical_after_crlf_normalization": true,
+          "changed_fields": {}
+        },
+        {
+          "path": "tests/visual/compositor-fixture.svg.import",
+          "source": {
+            "bytes": 1068,
+            "sha256": "f94a51446cea9ad5ee967ed8cb801950898829f3a4fe766558622bf78cbaec17",
+            "crlf": 0,
+            "bare_lf": 43,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "native": {
+            "bytes": 1068,
+            "sha256": "f94a51446cea9ad5ee967ed8cb801950898829f3a4fe766558622bf78cbaec17",
+            "crlf": 0,
+            "bare_lf": 43,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "identical_bytes": true,
+          "identical_after_crlf_normalization": true,
+          "changed_fields": {}
+        }
+      ],
+      "tracked_clean": false
+    }
+  },
+  "lf_policy_before_import": {
+    "phase": "lf-policy-before-import",
+    "source_commit": "83768ace2b536aba9992cdc05a3ceb63ae1e74f7",
+    "source_tree": "ff2214d7f7871efced1fc5666c4f5263916a3a10",
+    "tracked_import_changes": 0,
+    "changed_import_paths": [],
+    "samples": [
+      {
+        "path": "content/architecture/ossuary_conduit/architecture.png.import",
+        "source": {
+          "bytes": 975,
+          "sha256": "270767a6b47c24be52fcdfeb9208fa63b575190979d1ce79b74dc21e707f7123",
+          "crlf": 0,
+          "bare_lf": 40,
+          "bare_cr": 0,
+          "utf8_bom": false
+        },
+        "native": {
+          "bytes": 975,
+          "sha256": "270767a6b47c24be52fcdfeb9208fa63b575190979d1ce79b74dc21e707f7123",
+          "crlf": 0,
+          "bare_lf": 40,
+          "bare_cr": 0,
+          "utf8_bom": false
+        },
+        "identical_bytes": true,
+        "identical_after_crlf_normalization": true,
+        "changed_fields": {}
+      },
+      {
+        "path": "content/architecture/biomechanical_vault/architecture_depth.exr.import",
+        "source": {
+          "bytes": 999,
+          "sha256": "ce2e38fdb6361981de7640db05e11a3b6e25ac40dc09ac9dad3dd086298c4242",
+          "crlf": 0,
+          "bare_lf": 40,
+          "bare_cr": 0,
+          "utf8_bom": false
+        },
+        "native": {
+          "bytes": 999,
+          "sha256": "ce2e38fdb6361981de7640db05e11a3b6e25ac40dc09ac9dad3dd086298c4242",
+          "crlf": 0,
+          "bare_lf": 40,
+          "bare_cr": 0,
+          "utf8_bom": false
+        },
+        "identical_bytes": true,
+        "identical_after_crlf_normalization": true,
+        "changed_fields": {}
+      },
+      {
+        "path": "tests/visual/compositor-fixture.svg.import",
+        "source": {
+          "bytes": 1068,
+          "sha256": "f94a51446cea9ad5ee967ed8cb801950898829f3a4fe766558622bf78cbaec17",
+          "crlf": 0,
+          "bare_lf": 43,
+          "bare_cr": 0,
+          "utf8_bom": false
+        },
+        "native": {
+          "bytes": 1068,
+          "sha256": "f94a51446cea9ad5ee967ed8cb801950898829f3a4fe766558622bf78cbaec17",
+          "crlf": 0,
+          "bare_lf": 43,
+          "bare_cr": 0,
+          "utf8_bom": false
+        },
+        "identical_bytes": true,
+        "identical_after_crlf_normalization": true,
+        "changed_fields": {}
+      }
+    ],
+    "tracked_clean": false
+  },
+  "lf_policy": {
+    "qualification": {
+      "exit_code": 1,
+      "status": "FAIL",
+      "failed_tests": [
+        {
+          "name": "benchmark-orchestration",
+          "passed": false,
+          "returncode": 1,
+          "engine_error_count": 0,
+          "elapsed_s": 0.297,
+          "command": [
+            "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+            "tests/visual/fx_benchmark_check.py",
+            "--godot",
+            "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+            "--output",
+            "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\windows-import-diagnosis\\lf-policy\\qualification\\benchmark-orchestration"
+          ],
+          "log": "benchmark-orchestration.log",
+          "log_sha256": "b309621ad2865ad7ebe661d78cb4c778976260f5b94c85f67e8820cc418f143d"
+        },
+        {
+          "name": "source-identity",
+          "passed": false,
+          "scope": "Committed source remains clean and identical through native import and qualification."
+        }
+      ]
+    },
+    "comparison": {
+      "phase": "lf-policy",
+      "source_commit": "83768ace2b536aba9992cdc05a3ceb63ae1e74f7",
+      "source_tree": "ff2214d7f7871efced1fc5666c4f5263916a3a10",
+      "tracked_import_changes": 0,
+      "changed_import_paths": [],
+      "samples": [
+        {
+          "path": "content/architecture/ossuary_conduit/architecture.png.import",
+          "source": {
+            "bytes": 975,
+            "sha256": "270767a6b47c24be52fcdfeb9208fa63b575190979d1ce79b74dc21e707f7123",
+            "crlf": 0,
+            "bare_lf": 40,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "native": {
+            "bytes": 975,
+            "sha256": "270767a6b47c24be52fcdfeb9208fa63b575190979d1ce79b74dc21e707f7123",
+            "crlf": 0,
+            "bare_lf": 40,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "identical_bytes": true,
+          "identical_after_crlf_normalization": true,
+          "changed_fields": {}
+        },
+        {
+          "path": "content/architecture/biomechanical_vault/architecture_depth.exr.import",
+          "source": {
+            "bytes": 999,
+            "sha256": "ce2e38fdb6361981de7640db05e11a3b6e25ac40dc09ac9dad3dd086298c4242",
+            "crlf": 0,
+            "bare_lf": 40,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "native": {
+            "bytes": 999,
+            "sha256": "ce2e38fdb6361981de7640db05e11a3b6e25ac40dc09ac9dad3dd086298c4242",
+            "crlf": 0,
+            "bare_lf": 40,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "identical_bytes": true,
+          "identical_after_crlf_normalization": true,
+          "changed_fields": {}
+        },
+        {
+          "path": "tests/visual/compositor-fixture.svg.import",
+          "source": {
+            "bytes": 1068,
+            "sha256": "f94a51446cea9ad5ee967ed8cb801950898829f3a4fe766558622bf78cbaec17",
+            "crlf": 0,
+            "bare_lf": 43,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "native": {
+            "bytes": 1068,
+            "sha256": "f94a51446cea9ad5ee967ed8cb801950898829f3a4fe766558622bf78cbaec17",
+            "crlf": 0,
+            "bare_lf": 43,
+            "bare_cr": 0,
+            "utf8_bom": false
+          },
+          "identical_bytes": true,
+          "identical_after_crlf_normalization": true,
+          "changed_fields": {}
+        }
+      ],
+      "tracked_clean": false
+    }
+  },
+  "source_gate_waived": false
+}
