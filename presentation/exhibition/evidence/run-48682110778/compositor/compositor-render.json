@@ -1,0 +1,414 @@
+{
+	"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+	"checks": 53,
+	"depth_reconstruction_limit": "Tessellated camera-depth approximation; not exact per-pixel geometry or collision.",
+	"display_driver": "X11",
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": 0,
+	"measurement_kind": "rendered pixel correctness; not hardware performance acceptance",
+	"receipts": [
+		{
+			"check": "occlusion manifest loads",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 01-cutout-actor-effects",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 01-cutout-actor-effects",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "foreground cutout occludes a live actor",
+			"observed": [
+				1.0,
+				0.0,
+				0.0,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "actor visible through transparent foreground area",
+			"observed": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "actor in front of bulkhead remains visible",
+			"observed": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "cutout bulkhead occludes transparent spatial effect",
+			"observed": [
+				1.0,
+				0.0,
+				0.0,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "effect at same depth visible through aperture",
+			"observed": [
+				0.854901969432831,
+				1.0,
+				0.0,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "zero cutoff comparison loads",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "fully transparent coverage stays empty at zero cutoff",
+			"observed": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "straight-alpha comparison loads",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 02-straight-alpha-blend",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 02-straight-alpha-blend",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "zero-alpha texels preserve background",
+			"observed": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "straight-alpha edge mixes red/blue without white or green halo",
+			"observed": [
+				0.537254929542542,
+				0.0,
+				0.878431379795074,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "opaque core of blended source remains opaque",
+			"observed": [
+				1.0,
+				0.0,
+				0.0,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "cutout comparison loads",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 03-alpha-cutout-comparison",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 03-alpha-cutout-comparison",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "coverage mode intentionally discards subthreshold edge",
+			"observed": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "normal/emissive surface loads",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 04-normal-light-right",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 04-normal-light-right",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 05-normal-light-left",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 05-normal-light-left",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "authored +X normals respond to right-side light",
+			"observed": [
+				0.341176480054855,
+				0.0
+			],
+			"pass": true
+		},
+		{
+			"check": "authored -X normals respond to left-side light",
+			"observed": [
+				0.341176480054855,
+				0.0
+			],
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 06-srgb-colour-space",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 06-srgb-colour-space",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "sRGB colour artwork round-trips through linear shading",
+			"observed": [
+				0.501960813999176,
+				0.501960813999176,
+				0.501960813999176,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 07-linear-normal-data",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 07-linear-normal-data",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "normal data sampled without sRGB decoding",
+			"observed": [
+				0.854901969432831,
+				0.501960813999176,
+				0.854901969432831,
+				1.0
+			],
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 08-emission-off",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 08-emission-off",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "emissive calibration reloads",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 09-hdr-emission-on",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 09-hdr-emission-on",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "emissive channel illuminates pixels with all lights off",
+			"observed": [
+				[
+					0.0,
+					0.0,
+					0.0,
+					1.0
+				],
+				[
+					0.0,
+					1.0,
+					1.0,
+					1.0
+				]
+			],
+			"pass": true
+		},
+		{
+			"check": "calibrated perspective ramp loads",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 10-plane-depth-disabled",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 10-plane-depth-disabled",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 11-reconstructed-depth-enabled",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 11-reconstructed-depth-enabled",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "optional reconstruction uses bounded tessellated carriers",
+			"observed": 8450,
+			"pass": true
+		},
+		{
+			"check": "rendered camera coordinate samples remain subpixel-continuous",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "shadow receiving artwork loads",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 12-shadow-proxy-absent",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 12-shadow-proxy-absent",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "independently authored bulkhead shadow proxy stages",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "nonempty rendered capture 13-shadow-proxy-present",
+			"observed": null,
+			"pass": true
+		},
+		{
+			"check": "saved rendered capture 13-shadow-proxy-present",
+			"observed": 0,
+			"pass": true
+		},
+		{
+			"check": "proxy occludes light reaching pre-rendered architecture",
+			"observed": [
+				0.34901961684227,
+				0.0
+			],
+			"pass": true
+		}
+	],
+	"rendering_method": "forward_plus",
+	"samples": {
+		"camera_positions_m": [
+			0.0,
+			0.00100000004749745,
+			0.0020000000949949,
+			0.00300000002607703,
+			0.00400000018998981,
+			0.00499999988824129,
+			0.00600000005215406,
+			0.00700000021606684,
+			0.00800000037997961,
+			0.00899999961256981,
+			0.00999999977648258,
+			0.0109999999403954,
+			0.0120000001043081,
+			0.0130000002682209,
+			0.0140000004321337,
+			0.0149999996647239,
+			0.0160000007599592,
+			0.017000000923872,
+			0.0179999992251396,
+			0.0189999993890524,
+			0.0199999995529652,
+			0.0209999997168779,
+			0.0219999998807907,
+			0.0230000000447035
+		],
+		"pixel_sampling": {
+			"capture_px": [
+				640,
+				360
+			],
+			"logical_viewport_px": [
+				1920.0,
+				1080.0
+			],
+			"policy": "Camera logical coordinates normalized into actual captured image dimensions."
+		}
+	},
+	"suite": "compositor-render",
+	"transparent_limit": "Intersecting blended surfaces remain subject to object sorting.",
+	"viewport_px": [
+		640,
+		360
+	]
+}
