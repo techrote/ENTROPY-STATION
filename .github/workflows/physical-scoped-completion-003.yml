@@ -1,0 +1,182 @@
+name: ES-PHYSICAL-005 D047 scoped capsule wrapper qualification
+on:
+  push:
+    branches: [experimental/physical-backend-005-scoped-wrapper-003]
+    paths:
+      - .github/workflows/physical-scoped-completion-003.yml
+      - tools/physical/scoped_completion_003_ci.json
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  CARGO_INCREMENTAL: "0"
+concurrency:
+  group: es-scoped-wrapper-003-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    name: D047 ${{ matrix.momentum }} / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        momentum: [state-joints-v2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Prove physical source equality to frozen D047
+        shell: python
+        run: |
+          import subprocess
+          base='acad51dde37f5440f823df06dad2811389b353e2'
+          paths=subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines()
+          allowed={'.github/workflows/physical-scoped-completion-003.yml','tools/physical/scoped_completion_003_ci.json'}
+          if set(paths)-allowed:raise RuntimeError('Physical source changed from frozen D047: '+str(paths))
+          print('D047_PHYSICAL_SOURCE_EQUAL',base,paths)
+      - name: Validate source and preserved helper requirements
+        run: |
+          python tools/validate_foundation.py
+          python -m unittest discover -s tests/physical -p "test_*.py" -q
+      - name: Install exact compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Build explicit scoped capsule and CCD spin candidate
+        run: python tools/physical/native_collision_build_005.py --mode capsule-bvh --momentum-mode ${{ matrix.momentum }} --cooperative-bvh-join --empty-contact-recycle --capsule-support --capsule-empty-scope --ccd-spin-transport --engine 4.7.2-stable --work "${{ runner.temp }}/es-scoped-build" --cache "${{ runner.temp }}/es-scoped-cache" --output artifacts/scoped/native --jobs 2 --profile release
+      - name: Authenticate and archive exact compiled source inventory
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/scoped/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          ES_NATIVE_WORK: ${{ runner.temp }}/es-scoped-build
+        run: |
+          import hashlib, json, os, sys, zipfile
+          from pathlib import Path
+          sys.path.insert(0,str(Path('tools/physical').resolve()))
+          from native_momentum_binding_005 import authenticate_binding
+          binding=authenticate_binding(Path('artifacts/scoped/native/native-candidate.json'),Path(os.environ['ES_NATIVE_WORK']))
+          expected=json.loads(Path('docs/physics/backend-005/evidence/scoped-wrapper-003/source-preparation-inventories.json').read_text())['scoped-spin']
+          actual={name:{row['path']:row['sha256'] for row in binding['inventory'][name]} for name in expected}
+          if actual!=expected:raise RuntimeError('Compiled native source differs from the frozen D047 three-file source union')
+          for key in ('empty_contact_recycle','capsule_support_3d','capsule_empty_scope','ccd_spin_transport_3d'):
+              if binding['build'].get(key) is not True:raise RuntimeError('Missing explicit D047 selector '+key)
+          if binding['build'].get('relative_rotation_3d') or binding['build'].get('gap_continuation_3d'):
+              raise RuntimeError('Unselected rotational/continuation source enabled')
+          archive=Path('artifacts/scoped/native-source-work.zip')
+          with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for name,rows in binding['inventory'].items():
+                  prefix='wrapper' if name=='godot-rapier-wrapper' else 'sources/'+name
+                  for row in rows:z.write(binding['roots'][name]/row['path'],prefix+'/'+row['path'])
+          record={'schema_version':1,'source_commit':os.environ['GITHUB_SHA'],'physical_source_equal_to':'acad51dde37f5440f823df06dad2811389b353e2','archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'archive_bytes':archive.stat().st_size,'binding':binding['receipt']}
+          Path('artifacts/scoped/native-source-work.json').write_text(json.dumps(record,indent=2)+'\n')
+      - name: Qualify actual application original1633 original148 and reciprocal controls
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/scoped/native/native-candidate.json') != '' }}
+        run: python tools/physical/qualify_momentum_runtime_005.py --native-candidate artifacts/scoped/native/native-candidate.json --stage "${{ runner.temp }}/es-scoped-runtime" --cache "${{ runner.temp }}/es-scoped-cache" --output artifacts/scoped/application
+      - name: Retain complete original collision population
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/scoped/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          ES_STAGE: ${{ runner.temp }}/es-scoped-collision
+          ES_CACHE: ${{ runner.temp }}/es-scoped-cache
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          code=subprocess.call([sys.executable,'tools/physical/native_collision_qualify_005.py','--engine','4.7.2-stable','--native-candidate','artifacts/scoped/native/native-candidate.json','--stage',os.environ['ES_STAGE'],'--cache',os.environ['ES_CACHE'],'--output','artifacts/scoped/collision'])
+          p=Path('artifacts/scoped/collision/collision005-qualification.json')
+          r=json.loads(p.read_text()) if p.is_file() else {}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+              f.write('Original collision population: '+str(r.get('checks'))+' checks, '+str(r.get('failures'))+' failures; actual exit '+str(code)+'. Draft/HOLD.\n')
+          if code not in (0,1) or r.get('status') not in ('COMPLETE_BOUNDED_PASS','COMPLETE_ADVERSE') or r.get('checks')!=3737:raise SystemExit(2)
+          if r.get('failures')!=0:raise SystemExit(1)
+      - name: Build immutable original120 against exact compiled Rapier and Parry source
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/scoped/native/native-candidate.json') != '' }}
+        run: python tools/physical/native_momentum_005.py build --precision f32 --native-candidate artifacts/scoped/native/native-candidate.json --native-source-work "${{ runner.temp }}/es-scoped-build" --work "${{ runner.temp }}/es-scoped-oracle" --cache "${{ runner.temp }}/es-scoped-cache" --reports "${{ runner.temp }}/es-scoped-oracle-reports"
+      - name: Preserve original120 and deliberate gyro-disabled negative control
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/scoped/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          ES_WORK: ${{ runner.temp }}/es-scoped-oracle
+          ES_REPORTS: ${{ runner.temp }}/es-scoped-oracle-reports
+        run: |
+          import json, os, shutil, subprocess, sys
+          from pathlib import Path
+          code=subprocess.call([sys.executable,'tools/physical/native_momentum_005.py','probe','--work',os.environ['ES_WORK'],'--reports',os.environ['ES_REPORTS']])
+          reports=Path(os.environ['ES_REPORTS'])
+          if reports.exists():
+              shutil.copytree(reports,'artifacts/scoped/native-oracle',dirs_exist_ok=True)
+          result_path=reports/'momentum-qualification.json'
+          if not result_path.is_file():raise RuntimeError('Original120 result missing; available build/probe evidence was retained')
+          result=json.loads(result_path.read_text())
+          if code not in (0,1) or result.get('checks')!=120:raise SystemExit(2)
+          positive=result.get('nominal_cases_pass') and result.get('gyro_enabled_free_control_pass') and result.get('gyro_disabled_negative_control_retained') and result.get('failed_checks')==2
+          if not positive:raise SystemExit(1)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+              f.write('Original120 retained with actual probe exit '+str(code)+'. 114/114 positive checks are required; gyro-off4passing+2expected failing checks remain, total118/120. Native original angular bound remains0.001.\n')
+      - name: Audit actual wrapper resolved features against exact original120 receipt
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/scoped/native-oracle/momentum-build.json') != '' }}
+        run: python tools/physical/audit_native_wrapper_features_005.py --native-candidate artifacts/scoped/native/native-candidate.json --native-source-work "${{ runner.temp }}/es-scoped-build" --oracle-build artifacts/scoped/native-oracle/momentum-build.json --work "${{ runner.temp }}/es-scoped-feature-audit-work" --output artifacts/scoped/feature-audit
+      - name: Bind unchanged advanced198/990 and separate geometry cohorts to actual compiled source
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/scoped/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          ES_NATIVE_WORK: ${{ runner.temp }}/es-scoped-build
+          ES_ADVANCED_WORK: ${{ runner.temp }}/es-scoped-advanced-work
+          ES_ADVANCED_REPORTS: ${{ runner.temp }}/es-scoped-advanced-reports
+          ES_ADVANCED_TARGET: ${{ runner.temp }}/es-scoped-advanced-target
+          ES_CACHE: ${{ runner.temp }}/es-scoped-cache
+        run: |
+          import json, os, shutil, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0,str(Path('tools/physical').resolve()))
+          from native_collision_extra_cohorts_005 import run_additional_cohorts
+          from native_collision_derived_geometry_005 import run_derived_geometry
+          work=Path(os.environ['ES_ADVANCED_WORK'])
+          reports=Path(os.environ['ES_ADVANCED_REPORTS'])
+          target=Path(os.environ['ES_ADVANCED_TARGET'])
+          try:
+              code=subprocess.call([sys.executable,'tools/physical/native_collision_operational_005.py','--mode','capsule-bvh','--cohort','operational','--native-candidate','artifacts/scoped/native/native-candidate.json','--native-source-work',os.environ['ES_NATIVE_WORK'],'--work',str(work),'--output',str(reports/'operational'),'--target',str(target),'--cache',os.environ['ES_CACHE'],'--jobs','2'])
+              result_path=reports/'operational/operational-observations.json'
+              result=json.loads(result_path.read_text()) if result_path.is_file() else {}
+              if code not in (0,1) or result.get('checks')!=990 or result.get('scenario_count')!=198 or result.get('status') not in ('COMPLETE_ADVERSE','COMPLETE_BOUNDED_PASS'):
+                  raise RuntimeError('Incomplete exact-source original198/990; retain evidence')
+              additional=run_additional_cohorts(work,reports/'operational',reports/'additional')
+              geometry=run_derived_geometry(work,reports/'operational',reports/'geometry',target,2)
+              summary={'original990':{k:result[k] for k in ('status','checks','failures','scenario_count','incoming_control_failures','raw_sha256')},'additional':additional,'geometry':geometry,'native_selectors_reapplied':False,'scope':'Distinct populations; retained adversity is not global qualification'}
+              (reports/'population-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+                  f.write('Exact-source original198/990: '+str(result['failures'])+' failures; separate cohorts: '+json.dumps(additional)+'; geometry: '+json.dumps(geometry)+'\n')
+              if result['failures'] or result['incoming_control_failures'] or any(x['failures'] or x.get('incoming_control_failures',0) for x in additional+geometry):
+                  raise SystemExit(1)
+          finally:
+              if reports.exists():shutil.copytree(reports,'artifacts/scoped/advanced',dirs_exist_ok=True)
+      - name: Repeat actual scaling and actors with one and two native workers
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/scoped/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          ES_REPEAT_STAGE: ${{ runner.temp }}/es-scoped-repeat
+          ES_REPEAT_CACHE: ${{ runner.temp }}/es-scoped-cache
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          output=Path('artifacts/scoped/repeated-launches')
+          subprocess.run([sys.executable,'tools/physical/native_startup_diagnostic_005.py','--native-candidate','artifacts/scoped/native/native-candidate.json','--stage',os.environ['ES_REPEAT_STAGE'],'--cache',os.environ['ES_REPEAT_CACHE'],'--output',str(output),'--attempts','3','--diagnostic-deadline','90'],check=True)
+          r=json.loads((output/'startup-diagnostic.json').read_text())
+          rows=r.get('launches',[])
+          if len(rows)!=12:raise RuntimeError('Incomplete repeated-launch ledger')
+          for row in rows:
+              result=row.get('result') or {}
+              expected={'spacecraft_scaling':130,'actors':473}[row['suite']]
+              if row.get('timed_out') or row.get('returncode')!=0 or not row.get('stage_restored') or result.get('checks')!=expected or result.get('failures')!=0:raise RuntimeError('Original repeated workload failed: '+row['label'])
+      - name: Export exact native candidate and execute from fresh extraction
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/scoped/native/native-candidate.json') != '' }}
+        run: python tools/physical/package_evaluator.py --include-reciprocal-support --engine 4.7.2-stable --native-candidate artifacts/scoped/native/native-candidate.json --stage "${{ runner.temp }}/es-scoped-export" --cache "${{ runner.temp }}/es-scoped-cache" --output artifacts/scoped/portable
+      - name: Retain source identity native binaries actual failures and portable evaluators
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scoped003-${{ matrix.momentum }}-${{ matrix.os }}
+          path: artifacts/scoped
+          if-no-files-found: error
+          retention-days: 30
