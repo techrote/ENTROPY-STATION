@@ -1,0 +1,51 @@
+name: ES native momentum oracle (unqualified)
+on:
+  push:
+    branches: [experiment/physical-native-ccd-001]
+    paths:
+      - "tools/physical/native_momentum_probe.py"
+      - "tools/physical/native_momentum_probe.rs"
+      - ".github/workflows/physical-native-momentum.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-native-momentum-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-momentum:
+    name: Linux / native state momentum / isolated source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check orchestration syntax
+        run: python -m py_compile tools/physical/native_momentum_probe.py
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Build pinned native oracle without replacing Godot
+        run: python tools/physical/native_momentum_probe.py build --work "${{ runner.temp }}/es-native-momentum-work" --reports "${{ runner.temp }}/es-native-momentum-reports" --cache "${{ runner.temp }}/es-native-momentum-cache"
+      - name: Sample completed native steps and retain adverse exit
+        continue-on-error: true
+        run: python tools/physical/native_momentum_probe.py probe --work "${{ runner.temp }}/es-native-momentum-work" --reports "${{ runner.temp }}/es-native-momentum-reports"
+      - name: Summarize actual diagnostic disposition
+        if: always()
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          directory=Path(os.environ["RUNNER_TEMP"])/"es-native-momentum-reports"
+          path=directory/"native-momentum-qualification.json"
+          result=json.loads(path.read_text()) if path.is_file() else {"status":"BUILD_OR_PROBE_INCOMPLETE"}
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as output:
+              output.write("## Native momentum diagnostic — HOLD\n\n")
+              output.write("Status: **"+result["status"]+"**. Failed scenarios: "+str(result.get("failed_scenarios"))+".\n\n")
+              output.write("Original final conservation bounds retained; gyro-on/off controls are separately labelled. Selected Godot/Rapier dependencies remain unchanged.\n")
+      - name: Preserve exact derivation and full trajectories
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-momentum-linux-${{ github.sha }}
+          path: ${{ runner.temp }}/es-native-momentum-reports
+          retention-days: 30
+          if-no-files-found: error
