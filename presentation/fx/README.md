@@ -132,6 +132,46 @@ The first completed pose initializes the representation; later poses interpolate
 continuously over their tick interval at the foundation's 60 Hz convention.
 No extrapolated physical state is created.
 
+## Observed sibling adapters
+
+`sibling_event_adapter.gd` is a pure, optional normalization layer for actual
+sibling data shapes observed during this mission. It imports no solver code.
+Observed physical source: 353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1;
+observed habitat source: 31360c36b4ec26457dde48f972b82f4c4121316d.
+These are interface observations, not qualification or cumulative admission of
+either sibling. The primary exhibition can continue to use labelled mock data.
+
+- `physical_snapshot(record, completed_tick, sequence)` accepts the astronaut
+  contract arrays or spacecraft Vector3/Quaternion snapshots. It copies and
+  validates the pose, requires explicit presentation ordering and does not
+  multiply planar spacecraft positions by pixels-per-metre again.
+- `spacecraft_exhaust(record, bindings, completed_tick, sequence)` uses the
+  force/fraction actually applied by the ship model. Bindings declare
+  thruster_id, region_id, local_position_m and local_exhaust_direction. Each
+  linked region should emit along local +Y and use `nozzle_source_id(ship_id,
+  thruster_id)` as source_entity_id. The adapter outputs one completed nozzle
+  snapshot and one throttle event per binding. Apply snapshots with
+  update_snapshot and events with apply_event. A nozzle absent from the active
+  actuation list receives throttle zero, preventing stale exhaust. Nozzle
+  positions follow the rotated hull mount; exhaust opposes applied force.
+- `habitat_event(event, binding)` normalizes the habitat's simultaneous graph
+  and target identities into an unambiguous visual source. It maps breaker
+  trip to arc, thermal trip to illumination off, structural breach to debris,
+  and fire extinguished to smoke off. Other events request a state-based mapping.
+- `pressure_flow(request, binding, sequence)` requires an authored aperture
+  location or linked steam region. Its supplied pressure difference only
+  controls the display mapping; no force is applied. The integration owner
+  supplies sequence because the observed force request has no sequence field.
+- `machine_state(machine, binding, completed_tick, sequence)` maps the completed
+  power_fraction to illumination. It does not infer electrical state from art.
+
+Habitat event ticks already express the 60 Hz contract and are retained without
+another conversion. The adapter never fabricates a smoke-density field from
+pressure, a missing aperture position, or physical solver outcomes. Bindings
+remain authoring/integration metadata. Input records are not mutated. Pure
+contract-shape tests pass; live joint sibling simulation remains a convergence
+gate.
+
 ## Bounded quality
 
 | Profile | Total particle allocation bound | Transient slots | Local light bound | Local fog bound |

@@ -27,6 +27,19 @@ budget saturation, resource retirement, continuous pose interpolation and
 telemetry tail/availability semantics. Exact source digests, binary digest,
 commands and raw log are produced by fx_check.py.
 
+The subsequent optional sibling adapter adds 22 passing boundary checks
+(402 total): real astronaut and spacecraft snapshot forms, canonical SI
+positions, rotated nozzle mounts, actual throttle, stopping absent actuations,
+immutable input records, dual-identity habitat events, canonical ticks and
+explicitly bound pressure-flow locations. These are shape/behavior tests, not
+an execution of the sibling solvers inside the visual exhibition.
+
+Telemetry context retention adds ten further passing checks (412 total).
+Earlier scene/quality samples retain their original metadata; transition
+hitches remain in the trace. Context saturation is bounded and explicitly
+reports discarded oldest frames. A real JSON export was read back to verify
+raw samples and context segments before its temporary test file was retired.
+
 This is headless functional evidence. It establishes neither rendered visual
 correctness nor NVIDIA TITAN RTX performance. The separate rendered probe
 exercises foreground cutout ordering and all material families. The parent

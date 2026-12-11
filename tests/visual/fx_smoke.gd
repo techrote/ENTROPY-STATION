@@ -3,6 +3,7 @@ extends SceneTree
 
 const FX = preload("res://presentation/fx/spatial_fx.gd")
 const TELEMETRY = preload("res://presentation/telemetry/frame_telemetry.gd")
+const SIBLING_ADAPTER = preload("res://presentation/fx/sibling_event_adapter.gd")
 var checks: int = 0
 var failures: Array[String] = []
 
@@ -176,6 +177,7 @@ func _run() -> void:
 	fx.free()
 
 	_test_telemetry()
+	_test_sibling_adapters()
 	var report: Dictionary = {
 		"schema_version": 1, "mission": "ES-LAYERED-VISUAL-RENAISSANCE-002",
 		"test": "fx_smoke", "classification": "headless_functional",
@@ -208,4 +210,93 @@ func _test_telemetry() -> void:
 	_check(TELEMETRY.classify_renderer("windows", "NVIDIA TITAN RTX") == "hardware_adapter_reported", "adapter reporting is not hardware acceptance")
 	_check(not telemetry.write_capture("user://../escape.json")["ok"], "capture traversal blocked")
 	_check(not telemetry.write_capture("res://overwrite.json")["ok"], "capture cannot overwrite source")
+	telemetry.start_capture(0, 8)
+	telemetry.set_context({"environment_id": "a", "quality": "high", "evidence_kind": "synthetic_unit_test"})
+	for value: float in [10.0, 11.0, 12.0, 13.0]:
+		telemetry.record_sample(value)
+	telemetry.set_context({"environment_id": "b", "quality": "balanced", "evidence_kind": "synthetic_unit_test"})
+	telemetry.record_sample(35.0)
+	telemetry.record_sample(15.0)
+	var segments: Array[Dictionary] = telemetry.get_context_segments()
+	_check(segments.size() == 2, "scene/quality transitions retain separate context metadata")
+	_check(segments[0]["retained_frames"] == 4 and segments[1]["retained_frames"] == 2, "context counts match captured frames")
+	_check(telemetry.get_raw_samples()[0]["context_segment"] == segments[0]["id"], "old frames retain original scene label")
+	_check(telemetry.get_raw_samples()[-1]["context_segment"] == segments[1]["id"], "new frames receive new scene label")
+	_check(telemetry.get_summary()["wall_frame_ms"]["max"] == 35.0, "transition hitch remains in trace")
+	var export_path: String = "user://visual_benchmarks/test_context_%d.json" % OS.get_process_id()
+	_check(telemetry.write_capture(export_path)["ok"], "real evidence export succeeds")
+	var exported: Variant = JSON.parse_string(FileAccess.get_file_as_string(export_path))
+	_check(exported is Dictionary and exported["samples"].size() == 6 and exported["context_segments"].size() == 2, "export retains raw trace and context segments")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(export_path))
+	telemetry.start_capture(0, 1024)
+	for index: int in 300:
+		telemetry.set_context({"segment": index})
+		telemetry.record_sample(12.0)
+	segments = telemetry.get_context_segments()
+	_check(segments.size() <= TELEMETRY.MAX_CONTEXT_SEGMENTS, "context metadata remains bounded")
+	_check(telemetry.get_summary()["context_evicted_samples"] > 0, "context limit reports discarded oldest frames")
+	var present: Dictionary = {}
+	for segment: Dictionary in segments:
+		present[segment["id"]] = true
+	var complete: bool = true
+	for sample: Dictionary in telemetry.get_raw_samples():
+		complete = complete and present.has(sample["context_segment"])
+	_check(complete, "no retained frame loses its context metadata under saturation")
 	telemetry.free()
+
+func _test_sibling_adapters() -> void:
+	var actor: Dictionary = {
+		"schema_version": 1, "entity_id": "actor:one", "generation": 2, "physics_domain": "2d",
+		"pose_m": {"position_xyz": [1, 2, 0], "quaternion_xyzw": [0, 0, 0, 1]}
+	}
+	var adapted: Dictionary = SIBLING_ADAPTER.physical_snapshot(actor, 30, 7)
+	_check(adapted["accepted"], "actual astronaut snapshot shape normalizes")
+	_check(adapted["snapshot"]["tick"] == 30 and adapted["snapshot"]["sequence"] == 7, "snapshot requires explicit completed ordering")
+	_check(not actor.has("tick"), "adapter never mutates authoritative actor record")
+	var craft: Dictionary = {
+		"entity_id": "ship:one", "generation": 3, "physics_domain": "2d",
+		"position_m": Vector3(10, 5, 0), "orientation": Quaternion(Vector3.BACK, PI * 0.5),
+		"thrusters": {"actuations": [{"id": "main", "force_n": Vector3(100, 0, 0), "position_m": Vector3(2, 0, 0), "fraction": 0.65}]}
+	}
+	adapted = SIBLING_ADAPTER.physical_snapshot(craft, 31, 8)
+	_check(adapted["accepted"], "actual Vector3/Quaternion craft snapshot normalizes")
+	_check(adapted["snapshot"]["pose_m"]["position_xyz"] == [10.0, 5.0, 0.0], "planar spacecraft SI coordinates are not scaled twice")
+	var bindings: Array = [
+		{"thruster_id": "main", "region_id": "main_exhaust", "local_position_m": [2, 0, 0], "local_exhaust_direction": [-1, 0, 0]},
+		{"thruster_id": "side", "region_id": "side_exhaust", "local_position_m": [0, 1, 0], "local_exhaust_direction": [0, -1, 0]}
+	]
+	var exhaust: Dictionary = SIBLING_ADAPTER.spacecraft_exhaust(craft, bindings, 31, 8)
+	_check(exhaust["accepted"], "actual actuation records bind exhaust")
+	_check(exhaust["events"].size() == 2, "all mounted nozzles receive explicit state")
+	_check(is_equal_approx(exhaust["events"][0]["payload"]["throttle"], 0.65), "actual supplied throttle preserved")
+	_check(exhaust["events"][1]["payload"]["throttle"] == 0.0, "absent actual actuation explicitly stops exhaust")
+	var nozzle_pose: Dictionary = exhaust["snapshots"][0]["pose_m"]
+	_check(is_equal_approx(float(nozzle_pose["position_xyz"][0]), 10.0) and is_equal_approx(float(nozzle_pose["position_xyz"][1]), 7.0), "nozzle mount transforms into sector space")
+	var q: Array = nozzle_pose["quaternion_xyzw"]
+	var direction: Vector3 = Quaternion(float(q[0]), float(q[1]), float(q[2]), float(q[3])) * Vector3.UP
+	_check(direction.is_equal_approx(Vector3.DOWN), "exhaust opposes rotated applied force")
+	_check(SIBLING_ADAPTER.nozzle_source_id("a:b", "c") != SIBLING_ADAPTER.nozzle_source_id("a", "b:c"), "composite source ids cannot collide through delimiter insertion")
+	var broken: Dictionary = craft.duplicate(true)
+	broken["thrusters"]["actuations"][0]["fraction"] = NAN
+	_check(not SIBLING_ADAPTER.spacecraft_exhaust(broken, bindings, 31, 8)["accepted"], "malformed sibling actuation rejected atomically")
+	var graph_event: Dictionary = {
+		"schema_version": 1, "graph_id": "graph:one", "entity_id": "breaker:one", "generation": 4,
+		"tick": 60, "sequence": 3, "event_type": "breaker_trip", "payload": {"cause": "overload"}
+	}
+	var trip: Dictionary = SIBLING_ADAPTER.habitat_event(graph_event, {"region_id": "breaker_arc"})
+	_check(trip["accepted"], "actual dual-identity habitat envelope normalizes")
+	_check(not trip["event"].has("graph_id"), "graph context becomes unambiguous composite visual source")
+	_check(trip["event"]["event_type"] == "electrical.failure", "breaker trip maps to local discharge")
+	_check(trip["event"]["tick"] == 60, "already-canonical habitat event tick is not rescaled")
+	_check(graph_event.has("graph_id") and graph_event.has("entity_id"), "habitat authority record stays immutable")
+	var flow: Dictionary = {
+		"schema_version": 1, "graph_id": "graph:one", "connection_id": "leak:one", "generation": 4,
+		"tick": 66, "event_type": "pressure_flow_request", "pressure_delta_pa": 85000.0
+	}
+	var gas: Dictionary = SIBLING_ADAPTER.pressure_flow(flow, {"position_m": [1, 2, -1], "direction_xyz": [0, 1, 0]}, 9)
+	_check(gas["accepted"] and gas["event"]["sequence"] == 9, "unsequenced flow requires explicit visual ordering")
+	_check(gas["event"]["payload"]["pressure_delta_pa"] == 85000.0, "supplied pressure remains an SI presentation input")
+	_check(not SIBLING_ADAPTER.pressure_flow(flow, {}, 10)["accepted"], "flow cannot invent an aperture position")
+	var machine: Dictionary = {"id": "fan:one", "generation": 4, "power_fraction": 0.4}
+	var light: Dictionary = SIBLING_ADAPTER.machine_state(machine, {"region_id": "fan_light"}, 66, 3)
+	_check(light["accepted"] and light["event"]["payload"]["power_fraction"] == 0.4, "completed machine power drives illumination input")

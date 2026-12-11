@@ -19,6 +19,19 @@ The JSON preserves p50/p95/p99, maximum frame interval, 60/120 Hz budget misses,
 engine/adapter/OS/CPU identity, texture/buffer estimates and rendering counters.
 Zero GPU timestamps are unavailable, not proof of zero GPU cost.
 
+Every raw sample has a serial and context-segment ID. Changing environment,
+quality or diagnostic settings starts a new metadata segment without deleting
+transition hitches or relabelling earlier samples as the latest view. The
+export includes context and retained-frame count for every segment. Unreferenced
+metadata is retired as the frame ring advances. A separate 256-segment cap
+discards oldest frames if settings change excessively; the report records those
+discards. No retained sample is left with missing context metadata. Set context
+before a transition and include transition_from/to when attributing loading work.
+
+GPU timestamp retrieval can lag the corresponding wall interval; segment-level
+steady-state comparisons are appropriate, while exact same-index wall/GPU
+causality is not assumed.
+
 Wall time includes pacing and work across the application. Viewport GPU time
 covers this viewport. Render CPU plus shared frame setup excludes script and
 simulation CPU; shared frame setup must not be added twice across viewports.

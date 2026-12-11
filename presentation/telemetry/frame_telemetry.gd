@@ -6,6 +6,7 @@ extends Node
 signal capture_written(path: String, frames: int)
 
 const MAX_SAMPLES: int = 36000
+const MAX_CONTEXT_SEGMENTS: int = 256
 var enabled: bool = true
 var warmup_frames: int = 120
 var sample_capacity: int = 7200
@@ -14,6 +15,13 @@ var _frame_ms := PackedFloat64Array()
 var _gpu_ms := PackedFloat64Array()
 var _render_cpu_ms := PackedFloat64Array()
 var _time_us := PackedInt64Array()
+var _sample_segments := PackedInt64Array()
+var _sample_serials := PackedInt64Array()
+var _segment_contexts: Dictionary = {}
+var _segment_refcounts: Dictionary = {}
+var _context_segment: int = 0
+var _total_recorded: int = 0
+var _context_evicted_samples: int = 0
 var _cursor: int = 0
 var _count: int = 0
 var _seen: int = 0
@@ -40,6 +48,13 @@ func start_capture(warmup: int = 120, capacity: int = 7200) -> void:
 	_gpu_ms.resize(sample_capacity)
 	_render_cpu_ms.resize(sample_capacity)
 	_time_us.resize(sample_capacity)
+	_sample_segments.resize(sample_capacity)
+	_sample_serials.resize(sample_capacity)
+	_context_segment = 0
+	_segment_contexts = {0: context.duplicate(true)}
+	_segment_refcounts = {0: 0}
+	_total_recorded = 0
+	_context_evicted_samples = 0
 	_cursor = 0
 	_count = 0
 	_seen = 0
@@ -47,7 +62,21 @@ func start_capture(warmup: int = 120, capacity: int = 7200) -> void:
 	_started_at = Time.get_datetime_string_from_system(true, true)
 
 func set_context(value: Dictionary) -> void:
+	if context == value:
+		return
+	if int(_segment_refcounts.get(_context_segment, 0)) == 0:
+		_segment_refcounts.erase(_context_segment)
+		_segment_contexts.erase(_context_segment)
 	context = value.duplicate(true)
+	_context_segment += 1
+	_segment_contexts[_context_segment] = context.duplicate(true)
+	_segment_refcounts[_context_segment] = 0
+	# Retain complete metadata for every retained frame. If context is changed
+	# excessively, discard oldest frames instead of mislabelling them as the new scene.
+	while _segment_contexts.size() > MAX_CONTEXT_SEGMENTS and _count > 0:
+		_release_segment(_sample_segments[_physical_index(0)])
+		_count -= 1
+		_context_evicted_samples += 1
 
 func _process(_delta: float) -> void:
 	var now: int = Time.get_ticks_usec()
@@ -77,10 +106,16 @@ func record_sample(frame_ms: float, gpu_ms: float = -1.0,
 		return false
 	if _frame_ms.size() != sample_capacity:
 		start_capture(warmup_frames, sample_capacity)
+	if _count == sample_capacity:
+		_release_segment(_sample_segments[_cursor])
 	_frame_ms[_cursor] = frame_ms
 	_gpu_ms[_cursor] = gpu_ms if is_finite(gpu_ms) and gpu_ms > 0.0 else -1.0
 	_render_cpu_ms[_cursor] = render_cpu_ms if is_finite(render_cpu_ms) and render_cpu_ms > 0.0 else -1.0
 	_time_us[_cursor] = timestamp_us
+	_sample_segments[_cursor] = _context_segment
+	_sample_serials[_cursor] = _total_recorded
+	_segment_refcounts[_context_segment] = int(_segment_refcounts.get(_context_segment, 0)) + 1
+	_total_recorded += 1
 	_cursor = (_cursor + 1) % sample_capacity
 	_count = mini(_count + 1, sample_capacity)
 	return true
@@ -115,7 +150,10 @@ func get_summary() -> Dictionary:
 		"started_at_utc": _started_at, "context": context.duplicate(true),
 		"renderer": identity, "warmup_frames_excluded": warmup_frames,
 		"frames_seen": _seen, "retained_frames": _count,
-		"sample_capacity": sample_capacity, "ring_overwritten": maxi(0, _seen - warmup_frames - _count),
+		"sample_capacity": sample_capacity, "samples_recorded": _total_recorded,
+		"ring_overwritten": maxi(0, _total_recorded - _count - _context_evicted_samples),
+		"context_evicted_samples": _context_evicted_samples,
+		"context_segments": get_context_segments(),
 		"captured_wall_duration_s": total_ms / 1000.0,
 		"wall_frame_ms": _distribution(frames),
 		"viewport_gpu_ms": _distribution(gpu),
@@ -134,7 +172,9 @@ func get_summary() -> Dictionary:
 			"Render CPU adds shared frame-setup work once; script and simulation CPU are not included.",
 			"Particles and translucent overdraw need external GPU capture for causal attribution.",
 			"Warmup is excluded explicitly; scene-transition hitches after warmup remain in this capture.",
-			"Ring retains the newest samples when full; export before overwriting if every frame is needed."
+			"Ring retains the newest samples when full; export before overwriting if every frame is needed.",
+			"Raw frame segment IDs preserve the scene/quality context at sample time; summary context is the current view.",
+			"GPU timestamps can lag wall intervals; use steady segments for causal comparisons, not one-frame alignment."
 		]
 	}
 	return summary
@@ -144,12 +184,21 @@ func get_raw_samples() -> Array[Dictionary]:
 	for logical: int in _count:
 		var index: int = _physical_index(logical)
 		samples.append({
+			"sample_serial": _sample_serials[index], "context_segment": _sample_segments[index],
 			"timestamp_us": _time_us[index],
 			"wall_frame_ms": _frame_ms[index],
 			"gpu_ms": _gpu_ms[index] if _gpu_ms[index] > 0.0 else null,
 			"render_cpu_plus_setup_ms": _render_cpu_ms[index] if _render_cpu_ms[index] > 0.0 else null
 		})
 	return samples
+
+func get_context_segments() -> Array[Dictionary]:
+	var segments: Array[Dictionary] = []
+	var ids: Array = _segment_contexts.keys()
+	ids.sort()
+	for id: int in ids:
+		segments.append({"id": id, "retained_frames": int(_segment_refcounts.get(id, 0)), "context": _segment_contexts[id].duplicate(true)})
+	return segments
 
 func write_capture(path: String = "user://visual_benchmarks/capture.json") -> Dictionary:
 	# Evidence export is deliberately restricted to the application's writable data folder.
@@ -210,7 +259,14 @@ static func get_render_counters() -> Dictionary:
 	}
 
 func _physical_index(logical: int) -> int:
-	return (_cursor + logical) % sample_capacity if _count == sample_capacity else logical
+	return (_cursor - _count + logical + sample_capacity) % sample_capacity
+
+func _release_segment(id: int) -> void:
+	var remaining: int = maxi(0, int(_segment_refcounts.get(id, 0)) - 1)
+	_segment_refcounts[id] = remaining
+	if remaining == 0 and id != _context_segment:
+		_segment_refcounts.erase(id)
+		_segment_contexts.erase(id)
 
 static func _distribution(sorted_values: Array[float]) -> Dictionary:
 	if sorted_values.is_empty():
