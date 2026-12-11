@@ -3,12 +3,15 @@ extends RefCounted
 var _entries: Dictionary={}
 var _retired: Dictionary={}
 
-func observe(record: Dictionary,tick: int) -> Dictionary:
-    var id: String=str(record.get("entity_id",""))
+func observe(record: Dictionary,tick: Variant) -> Dictionary:
+    for field in ["entity_id","physics_domain","sector_id"]:
+        if not record.get(field) is String:
+            return {"accepted":false,"reason":"invalid_identity_or_tick"}
+    var id: String=record["entity_id"]
     var generation: Variant=record.get("generation")
-    var domain: String=str(record.get("physics_domain",""))
-    var sector: String=str(record.get("sector_id",""))
-    if id.is_empty() or sector.is_empty() or not generation is int or generation<0 or tick<0 or domain not in ["2d","3d"]:
+    var domain: String=record["physics_domain"]
+    var sector: String=record["sector_id"]
+    if id.is_empty() or sector.is_empty() or not generation is int or generation<0 or not tick is int or tick<0 or domain not in ["2d","3d"]:
         return {"accepted":false,"reason":"invalid_identity_or_tick"}
     var pose: Variant=record.get("pose_m")
     if not pose is Dictionary: return {"accepted":false,"reason":"missing_pose"}
@@ -17,6 +20,8 @@ func observe(record: Dictionary,tick: int) -> Dictionary:
     var v: Variant=_vector(record.get("linear_velocity_m_s"))
     var w: Variant=_vector(record.get("angular_velocity_rad_s"))
     if p==null or q==null or v==null or w==null: return {"accepted":false,"reason":"invalid_pose_or_velocity"}
+    if domain=="2d" and (absf(p.z)>0.000001 or absf(v.z)>0.000001 or absf(q.x)+absf(q.y)>0.000001 or Vector2(w.x,w.y).length()>0.000001):
+        return {"accepted":false,"reason":"nonplanar_physical_state"}
     if _retired.has(id) and generation<=int(_retired[id]):
         return {"accepted":false,"reason":"retired_generation"}
     var sample: Dictionary={"entity_id":id,"generation":generation,"physics_domain":domain,
@@ -52,7 +57,8 @@ func sample(entity_id: String,fraction: float) -> Dictionary:
         "pose_m":{"position_xyz":[p.x,p.y,p.z],"quaternion_xyzw":[q.x,q.y,q.z,q.w]},
         "linear_velocity_m_s":[v.x,v.y,v.z],"angular_velocity_rad_s":[w.x,w.y,w.z]}
 
-func retire(entity_id: String,generation: int) -> bool:
+func retire(entity_id: Variant,generation: Variant) -> bool:
+    if not entity_id is String or not generation is int or generation<0: return false
     if not _entries.has(entity_id) or int(_entries[entity_id].current.generation)!=generation: return false
     _retired[entity_id]=generation
     _entries.erase(entity_id)
@@ -62,7 +68,8 @@ static func _vector(value: Variant) -> Variant:
     if not value is Array or value.size()!=3: return null
     for number in value:
         if not (number is float or number is int) or not is_finite(float(number)): return null
-    return Vector3(value[0],value[1],value[2])
+    var result:=Vector3(value[0],value[1],value[2])
+    return result if result.is_finite() else null
 
 static func _quaternion(value: Variant) -> Variant:
     if not value is Array or value.size()!=4: return null
