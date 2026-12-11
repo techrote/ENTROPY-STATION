@@ -16,7 +16,7 @@ Full decoded-image hashes inspect all pixel bytes. A grid of interior samples ad
 
 ## Foreground motion control
 
-After the camera sequence, a cyan sphere moves from an eroded opaque region into an eroded aperture in the **actual source foreground alpha**, then returns. The mask chooses the endpoints; they are not arbitrary screenshot coordinates.
+After the camera sequence, a cyan sphere moves from an eroded opaque region into an eroded aperture in the **actual source foreground alpha**, then returns. The mask chooses the endpoints; they are not arbitrary screenshot coordinates. It searches the complete safe image width in both horizontal directions, visiting rows from the vertical centre outward. Each endpoint must pass an 18-pixel-radius square clearance check at every source pixel: 1,369 alpha samples per accepted endpoint. The 0.23-unit marker radius projects to 13.8 source pixels at this calibration.
 
 The marker is a live3D mesh positioned behind the foreground plane and in front of the other authored planes. A final depth control moves the same marker in front of the opaque region. It has no collision body or simulation authority. This short control complements the hybrid actor and effects occlusion tests without pretending to be an integrated physical simulation.
 
@@ -45,4 +45,17 @@ Cutout silhouettes retain their threshold-based coverage. This test does not ass
 
 ## Qualification status
 
-The source is prepared for actual rendered CI qualification. Its results must cite the eventual exact-source JSON receipt and renderer; this document does not predeclare a pass. Existing functional and static rendered suites remain separate gates.
+The first actual run at game commit `6ec2fd6cc1343fe866edc85b5ae132d78b790e9e` completed 173 checks with one failure in the foreground route search. Its Vulkan renderer was llvmpipe software rendering. The source-matched receipt is preserved at [run 48693827043](https://github.com/techrote/ENTROPY-STATION/blob/work/visual-rendered-002-48693827043/presentation/exhibition/evidence/run-48693827043/motion/compositor-motion-render.json).
+
+The actual camera proof passed: all 16 continuous images were distinct, the rounded comparison had three unique images and 13 identical held intervals, and each adjacent continuous phase changed between 2,969 and 4,000 interior sample points. The static repeat was byte-identical. These are measured spatial image differences, not a frame-rate result.
+
+The failed actor search inspected only a central band and only rightward openings. It excluded the artwork's useful framing margins. The revised search retains the 18-pixel clearance radius, strengthens the footprint from three-pixel sampling to every pixel, adds bounds checks and searches both horizontal directions.
+
+An independent PNG alpha decode of the unchanged foreground (Git blob `a5a32b1aa420ff2d70dec16c10f81afec0a1a394`, SHA-256 `4bb2c77278cf105df65c41286b7f8ba773b367ab81bd6ab1eb03ab61adb92ffd`) verified every PNG chunk CRC and the decompressed stream's Adler-32. The revised deterministic search found:
+
+| Endpoint | Native source centre | Full 37-by-37 alpha range |
+|---|---|---|
+| Opaque framing structure | (24, 492) | 255 to 255 |
+| Adjacent clear opening | (88, 492) | 0 to 0 |
+
+This independent source-mask result demonstrates a qualifying route without altering the artwork or weakening clearance. The revised Godot actor readbacks remain a separate rendered gate until their own actual CI receipt is published. The earlier successful camera images and failed route receipt remain adverse-test history; they are not overwritten.

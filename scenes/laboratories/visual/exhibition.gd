@@ -5,6 +5,7 @@ signal environment_changed(environment_id: String)
 signal exhibition_ready
 const LayeredRenderer = preload("res://presentation/layered/layered_environment.gd")
 const EnvironmentStreamer = preload("res://presentation/layered/environment_streamer.gd")
+const InspectionEnvironment = preload("res://presentation/layered/inspection_environment.gd")
 const SpatialFX = preload("res://presentation/fx/spatial_fx.gd")
 const Telemetry = preload("res://presentation/telemetry/frame_telemetry.gd")
 const PreviewActor = preload("res://presentation/exhibition/exhibition_actor.gd")
@@ -13,7 +14,8 @@ const MockAdapter = preload("res://presentation/exhibition/mock_snapshot_adapter
 const ManifestPreflight = preload("res://presentation/exhibition/manifest_preflight.gd")
 const CATALOGUE: String = "res://content/architecture/catalogue.json"
 const QUALITY_NAMES := ["performance","balanced","full"]
-const DEBUG_NAMES := ["lit","albedo","normal","emissive","depth","alpha","roughness","ao"]
+const DEBUG_NAMES := ["lit","albedo","normal","emissive","depth","alpha","roughness","ao","material"]
+const DEBUG_LABELS := ["Lit","Source colour","Normal data","Emission response","Depth data","Alpha coverage","Roughness data","AO data","Material data"]
 const FX_KINDS := ["dust","steam","smoke","sparks","arc","thruster","plasma","debris","hologram","distortion"]
 const CREAM := Color("#e8dfce")
 const MUTED := Color("#aba99d")
@@ -63,6 +65,11 @@ var _fade: ColorRect
 var _file_dialog: FileDialog
 var _quality_selector: OptionButton
 var _environment_selector: OptionButton
+var _debug_selector: OptionButton
+var _inspection_note: Label
+var _inspection_view: String = "lit"
+var _inspection_actor_visible: bool = true
+var _inspection_environment = InspectionEnvironment.new()
 
 func _ready() -> void:
 	name = "EntropyVisualExhibition"
@@ -101,6 +108,7 @@ func _build_world() -> void:
 	env.volumetric_fog_enabled = true
 	env.volumetric_fog_density = 0.0
 	world_environment.environment = env
+	_inspection_environment.bind(env)
 	add_child(world_environment)
 	compositor = LayeredRenderer.new()
 	add_child(compositor)
@@ -241,8 +249,9 @@ func set_quality(value: String) -> bool:
 	quality = value
 	compositor.set_quality(value)
 	spatial_fx.set_quality(value)
-	world_environment.environment.glow_enabled = true
-	world_environment.environment.volumetric_fog_enabled = bool(spatial_fx.get_quality_profile().get("volumetric",false))
+	_inspection_environment.set_requested("glow_enabled", true)
+	_inspection_environment.set_requested("volumetric_fog_enabled", bool(spatial_fx.get_quality_profile().get("volumetric",false)))
+	_apply_inspection_visibility()
 	_survey_light.shadow_enabled = value != "performance"
 	for light in _lights:
 		light.shadow_enabled = value == "full"
@@ -253,9 +262,59 @@ func set_quality(value: String) -> bool:
 		telemetry.set_context(_telemetry_context)
 	return true
 
+func set_debug_view(value: String) -> bool:
+	if not value in DEBUG_NAMES or not compositor.set_debug_view(value):
+		return false
+	var was_inspecting: bool = _inspection_view != "lit"
+	var inspecting: bool = value != "lit"
+	if inspecting and not was_inspecting:
+		_inspection_actor_visible = actor.visible
+	_inspection_view = value
+	_inspection_environment.set_active(inspecting)
+	if was_inspecting and not inspecting:
+		actor.visible = _inspection_actor_visible
+	_apply_inspection_visibility()
+	if is_instance_valid(_debug_selector):
+		_debug_selector.select(DEBUG_NAMES.find(value))
+	_update_inspection_note()
+	return true
+
+func set_exposure(value: float) -> bool:
+	if not is_finite(value) or value <= 0.0:
+		return false
+	return _inspection_environment.set_requested("tonemap_exposure", value)
+
+func get_inspection_state() -> Dictionary:
+	var state: Dictionary = _inspection_environment.get_state()
+	state.merge({"view": _inspection_view, "effects_requested": _effects_enabled,
+		"effects_effective": spatial_fx.fx_enabled, "actor_visible": actor.visible}, true)
+	return state
+
+func _apply_inspection_visibility() -> void:
+	# Suppress FogVolumes, local lights, particles and screen-refraction meshes
+	# through the FX component's visibility policy, preserving every kind toggle.
+	spatial_fx.set_enabled(_effects_enabled and _inspection_view == "lit")
+	if _inspection_view != "lit":
+		actor.visible = false
+
+func _update_inspection_note() -> void:
+	if not is_instance_valid(_inspection_note):
+		return
+	if _inspection_view == "lit":
+		_inspection_note.text = "Lit uses the presentation exposure, atmosphere and effects."
+	elif _inspection_view == "albedo":
+		_inspection_note.text = "Source colour · neutral display. Actor and effects are hidden. Exposure edits apply when Lit returns."
+	elif _inspection_view == "emissive":
+		_inspection_note.text = "Emission response · neutral display, with the current emissive multiplier. Values above display white clip. Actor and effects are hidden."
+	else:
+		_inspection_note.text = "Encoded map data · linear display at exposure 1. Glow, fog, colour adjustment, actor and effects are hidden. Exposure edits apply when Lit returns."
+
 func set_effects_enabled(value: bool) -> void:
 	_effects_enabled = value
-	spatial_fx.set_enabled(value)
+	_apply_inspection_visibility()
+
+func _exit_tree() -> void:
+	_inspection_environment.set_active(false)
 
 func set_presentation_visible(value: bool) -> void:
 	_chrome.visible = value
@@ -480,15 +539,20 @@ func _build_lab() -> void:
 	_lab_content.add_child(_environment_selector)
 	_lab_content.add_child(_button("Open project environment manifest…",func(): _file_dialog.popup_centered_ratio(.7)))
 	_lab_content.add_child(_label("SURFACE / CAMERA",13,AMBER))
-	var debug := OptionButton.new()
-	for view_name in DEBUG_NAMES:
-		debug.add_item(view_name.capitalize())
-	debug.item_selected.connect(func(index: int): compositor.set_debug_view(DEBUG_NAMES[index]))
-	_style_button(debug)
-	_lab_content.add_child(debug)
+	_debug_selector = OptionButton.new()
+	for label in DEBUG_LABELS:
+		_debug_selector.add_item(label)
+	_debug_selector.item_selected.connect(func(index: int): set_debug_view(DEBUG_NAMES[index]))
+	_style_button(_debug_selector)
+	_lab_content.add_child(_debug_selector)
+	_inspection_note = _label("",12,MUTED)
+	_inspection_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_inspection_note.custom_minimum_size.x = 350
+	_lab_content.add_child(_inspection_note)
+	_update_inspection_note()
 	_slider("Normal response",0,2,1,.05,func(value: float): compositor.set_normal_strength(value))
 	_slider("Emissive response",0,4,1,.05,func(value: float): compositor.set_emission_strength(value))
-	_slider("Exposure",.35,2,1,.05,func(value: float): world_environment.environment.tonemap_exposure = value)
+	_slider("Presentation exposure",.35,2,1,.05,func(value: float): set_exposure(value))
 	_slider("Ambient fill",0,1.5,_ambient,.05,func(value: float): world_environment.environment.ambient_light_energy = value)
 	_slider("Camera zoom",.8,1.8,_zoom,.01,func(value: float): _zoom=value; compositor.set_camera_zoom(value))
 	_check("Calibrated depth reconstruction (experimental)",false,func(value: bool): compositor.set_depth_enabled(value))

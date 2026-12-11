@@ -167,23 +167,57 @@ func _pixel(image: Image, point: Vector3) -> Color:
 	return image.get_pixel(clampi(int(target.x), 0, image.get_width() - 1), clampi(int(target.y), 0, image.get_height() - 1))
 
 func _eroded(image: Image, point: Vector2i, opaque: bool) -> bool:
-	for dy in range(-18, 19, 3):
-		for dx in range(-18, 19, 3):
+	# The 0.23m marker projects to a 13.8px radius at the source calibration.
+	# Keep a full 18px margin and inspect every pixel, including image bounds.
+	if point.x < 18 or point.y < 18 or point.x >= image.get_width() - 18 or point.y >= image.get_height() - 18:
+		return false
+	for dy in range(-18, 19):
+		for dx in range(-18, 19):
 			var alpha: float = image.get_pixel(point.x + dx, point.y + dy).a
 			if (opaque and alpha < 0.95) or (not opaque and alpha > 0.04):
 				return false
 	return true
 
+func _alpha_range(image: Image, point: Vector2i) -> Array[float]:
+	var minimum: float = 1.0
+	var maximum: float = 0.0
+	for dy in range(-18, 19):
+		for dx in range(-18, 19):
+			var alpha: float = image.get_pixel(point.x + dx, point.y + dy).a
+			minimum = minf(minimum, alpha)
+			maximum = maxf(maximum, alpha)
+	return [minimum, maximum]
+
 func _find_crossing(mask: Image) -> Dictionary:
-	for y in range(280, 840, 16):
-		for x in range(96, SIZE.x - 192, 8):
+	# Framing architecture can live at either image margin. Search the complete
+	# safe canvas in both horizontal directions; do not assume a central column.
+	# Rows nearest the vertical centre are considered first for a readable route.
+	var rows: Array[int] = []
+	var centre_y: int = mask.get_height() >> 1
+	for offset in range(0, mask.get_height(), 8):
+		var below: int = centre_y + offset
+		var above: int = centre_y - offset
+		if below >= 24 and below < mask.get_height() - 24:
+			rows.append(below)
+		if offset > 0 and above >= 24 and above < mask.get_height() - 24:
+			rows.append(above)
+	var examined: int = 0
+	for y: int in rows:
+		for x in range(24, mask.get_width() - 24, 8):
 			var opaque := Vector2i(x, y)
+			examined += 1
 			if not _eroded(mask, opaque, true):
 				continue
-			for distance: int in [32, 64, 96, 128]:
-				var clear := Vector2i(x + distance, y)
-				if _eroded(mask, clear, false):
-					return {"opaque": opaque, "clear": clear, "erosion_radius_px": 18}
+			for distance: int in [32, 64, 96, 128, 192, 256]:
+				for direction: int in [1, -1]:
+					var clear := Vector2i(x + direction * distance, y)
+					if _eroded(mask, clear, false):
+						return {"opaque": opaque, "clear": clear,
+							"erosion_radius_px": 18, "erosion_sample_step_px": 1,
+							"search_margin_px": 24, "search_grid_px": 8,
+							"candidate_centres_tested": examined,
+							"opaque_alpha_range": _alpha_range(mask, opaque),
+							"aperture_alpha_range": _alpha_range(mask, clear)}
 	return {}
 
 func _actor() -> MeshInstance3D:
@@ -402,7 +436,11 @@ func _run() -> void:
 	_check(_difference(_pixel(front.pixels, marker.position), Color.CYAN) < 0.06, "same marker in front remains visible across opaque architecture")
 	observations["foreground_crossing"] = {"source_layer_id": foreground.id, "source_alpha_path": foreground.albedo,
 		"opaque_source_pixel": [opaque.x, opaque.y], "aperture_source_pixel": [clear.x, clear.y],
-		"erosion_radius_px": 18, "foreground_z_m": plane_z, "rear_marker_z_m": plane_z - 0.75,
+		"erosion_radius_px": route.erosion_radius_px, "erosion_sample_step_px": route.erosion_sample_step_px,
+		"search_margin_px": route.search_margin_px, "search_grid_px": route.search_grid_px,
+		"candidate_centres_tested": route.candidate_centres_tested,
+		"opaque_alpha_range": route.opaque_alpha_range, "aperture_alpha_range": route.aperture_alpha_range,
+		"foreground_z_m": plane_z, "rear_marker_z_m": plane_z - 0.75,
 		"front_marker_z_m": plane_z + 0.75, "front_control_file": front.file}
 	_write_viewer()
 	_finish()
