@@ -85,11 +85,14 @@ func set_authority_active(active: bool) -> void:
 func has_active_constraints() -> bool:
 	return magnetic or session.tether.active or _valid(_grabbed) != null or not session.vehicle_id.is_empty()
 
+func can_transfer_domain(_destination_domain: String) -> bool:
+	return not has_active_constraints()
+
 func export_physical_state() -> Dictionary:
 	return session.export_state()
 
-func import_physical_state(value: Dictionary) -> void:
-	session.import_state(value)
+func import_physical_state(value: Dictionary) -> bool:
+	return session.import_state(value)
 
 func snapshot() -> Dictionary:
 	var q: Quaternion = global_transform.basis.orthonormalized().get_rotation_quaternion()
@@ -211,6 +214,9 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		"translation_assist": session.translation_assist, "rotation_assist": session.rotation_assist,
 		"can_thrust": session.propellant_ns > 0.0}
 	var plan: Dictionary = session.motor.plan(view, command, session.profile, dt)
+	var step_accel: Vector3 = _step_acceleration(p, up, right, forward, command.get("move", Vector3.ZERO))
+	plan.acceleration_m_s2 += step_accel
+	plan.support_accel_m_s2 += step_accel
 	var alpha: Vector3 = plan.angular_accel_rad_s2
 	var torque: Vector3 = basis * ((basis.inverse() * alpha) * inertia)
 	var propulsion: Vector3 = plan.propulsion_accel_m_s2
@@ -285,6 +291,21 @@ func _sense(p: Vector3, velocity: Vector3, desired_up: Vector3, basis: Basis, co
 		support_normal = _support.normal
 		support_distance_m = p.distance_to(_support.position)
 		support_velocity_m_s = _point_velocity(_support.collider, _support.position)
+
+func _step_acceleration(p: Vector3, up: Vector3, right: Vector3, forward: Vector3, move: Vector3) -> Vector3:
+	if not grounded or magnetic:
+		return Vector3.ZERO
+	var movement: Vector3 = right * move.x - forward * move.z
+	if movement.length() < 0.1:
+		return Vector3.ZERO
+	var direction: Vector3 = movement.normalized()
+	var feet: Vector3 = p - up * (float(session.profile.height_m) * 0.5 - 0.04)
+	var reach: float = float(session.profile.radius_m) + 0.22
+	var low: Dictionary = _ray(feet, feet + direction * reach)
+	var high: Dictionary = _ray(feet + up * float(session.profile.step_height_m), feet + up * float(session.profile.step_height_m) + direction * reach)
+	if not low.is_empty() and high.is_empty():
+		return up * float(session.profile.step_speed_m_s) * 7.0
+	return Vector3.ZERO
 
 func _ray(a: Vector3, b: Vector3) -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(a, b, collision_mask, [get_rid()])

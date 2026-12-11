@@ -79,11 +79,21 @@ func import_state(value: Dictionary) -> bool:
 	var injury: float = float(value.get("damage", damage))
 	if not is_finite(fuel) or fuel < 0.0 or not is_finite(injury) or injury < 0.0:
 		return false
-	configure(str(value.get("profile_id", "salvager")))
+	var profile_id: String = str(value.get("profile_id", "salvager"))
+	if not profile_id in Profiles.available():
+		return false
+	var equipment: Variant = value.get("equipment_ids", equipment_ids)
+	var inventory: Variant = value.get("inventory_ids", inventory_ids)
+	if not equipment is Array or not inventory is Array:
+		return false
+	for reference: Variant in equipment + inventory:
+		if not reference is String or reference.is_empty():
+			return false
+	configure(profile_id)
 	propellant_ns = minf(fuel, float(profile.propellant_ns))
 	damage = injury
-	equipment_ids = value.get("equipment_ids", equipment_ids).duplicate()
-	inventory_ids = value.get("inventory_ids", inventory_ids).duplicate()
+	equipment_ids = equipment.duplicate()
+	inventory_ids = inventory.duplicate()
 	translation_assist = bool(value.get("translation_assist", true))
 	rotation_assist = bool(value.get("rotation_assist", true))
 	boots_armed = bool(value.get("boots_armed", false))

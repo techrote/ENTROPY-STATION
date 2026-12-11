@@ -90,11 +90,14 @@ func set_authority_active(active: bool) -> void:
 func has_active_constraints() -> bool:
 	return magnetic or session.tether.active or _valid(_grabbed) != null or not session.vehicle_id.is_empty()
 
+func can_transfer_domain(_destination_domain: String) -> bool:
+	return not has_active_constraints()
+
 func export_physical_state() -> Dictionary:
 	return session.export_state()
 
-func import_physical_state(value: Dictionary) -> void:
-	session.import_state(value)
+func import_physical_state(value: Dictionary) -> bool:
+	return session.import_state(value)
 
 func snapshot() -> Dictionary:
 	var q := Quaternion(Vector3.BACK, -global_rotation)
@@ -217,7 +220,9 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		"standing_distance_m": float(session.profile.height_m) * 0.5, "translation_assist": session.translation_assist,
 		"rotation_assist": session.rotation_assist, "can_thrust": session.propellant_ns > 0.0}
 	var plan: Dictionary = session.motor.plan(view, command, session.profile, dt)
-	plan.acceleration_m_s2 += _step_acceleration(p, up, right, move)
+	var step_accel: Vector3 = _step_acceleration(p, up, right, move)
+	plan.acceleration_m_s2 += step_accel
+	plan.support_accel_m_s2 += step_accel
 	var angular_accel: Vector3 = plan.angular_accel_rad_s2
 	var propulsion: Vector3 = plan.propulsion_accel_m_s2
 	var thrust_cost: float = (propulsion.length() * mass + (absf(angular_accel.z) * inertia / (PPM * PPM) / 0.35 if not grounded and not magnetic and not climbing else 0.0)) * dt
