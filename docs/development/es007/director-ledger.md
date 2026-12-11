@@ -34,3 +34,7 @@ Status: Experimental / Draft / HOLD. No merge or production admission.
 Working integration branch: `integration/2d-gameplay-reclamation-007`. Specialist branches: `specialist/es007-physical`, `specialist/es007-environment`. All originate from exact311f. Prior001–006 products unchanged.
 
 The initial workspace disk was nearly full. Fresh worktrees reside in the task-owned `/home/agent/es007-workspaces/` filesystem; `/workspace/scratch/928474c42f7a/` contains symlinks. Nothing from other sessions was deleted or mutated.
+
+After the executor disconnected, those local worktrees were unavailable. Source was recovered through immutable GitHub trees into published `a84cc445f2415954938030e1c5113027fb87684f`; both native platform jobs and independently extracted launchers passed. The replacement executor checkout is `/home/agent/es007-recovery/product`. Heavy local imports/rendering are serialized; previous workspace names are historical, not a current recovery dependency.
+
+Final review preserves the distinction between native headless launcher proof, Linux software-rendered gameplay, a bounded Windows default-renderer probe and untested owner GPU/control feel. A hosted graphical limitation is retained without weakening the native gates or changing the shipped renderer.

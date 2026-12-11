@@ -14,9 +14,9 @@ Run Godot4.7.2 on the cumulative application checkout:
 
 1. Run the source-only numerical data bake: godot --headless --path . --script art_source/reclamation/bake_material_channels.gd.
 2. Configure generated PNGs for lossless mipmapped imports, then use the ordinary Godot editor import on a runner with sufficient memory. The configure/serial helper preserves exact res paths; the data bake itself never edits the native albedo sources.
-3. Run python art_source/reclamation/update_manifest.py, then python tests/reclamation/validate_environment_007.py.
+3. Run python tools/reclamation/manifest_material_channels.py --project . --output <evidence>/derived-material-channels.json. This records generated-map identity without changing canonical tracked assets.json.
 4. Run the focused camera and presentation FX probes, followed by the inherited actual rendered route using the integration agent's isolated save-slot fix.
-5. Include the generated channel PNGs, material_channels.json, updated assets.json, import products and exact source revision in both evaluators and their dependency/source manifests.
+5. Include the generated channel PNGs, material_channels.json, separate derived-material-channels.json, import products and exact source revision in both evaluators. Preserve canonical tracked assets.json bytes unchanged.
 
 The shader has an explicit source-aligned normal channel and emissive channel. Until maps are generated/imported, the binder returns false and preserves the prior estimated shader fallback; that fallback is not D015 acceptance.
 
@@ -47,3 +47,11 @@ The numerical maps are derived build outputs. Keep tracked canonical source byte
 The bake writes20 PNGs below art_source/reclamation/channels and material_channels.json beside generation.json. The configure helper creates their ordinary lossless mipmapped Godot import descriptors. The manifest helper checks50 input/output identity and exact-UV registration conditions, records source Git-blob identities, output SHA256/Git-blob identities and generator SHA256, and never rewrites tracked assets.json. Include those derived files and the generated manifest in staging.
 
 Run tests/reclamation/visual_route_007.gd under the existing render helper/Xvfb after integration's isolated-slot fix. Publish02-physical-berth.png and03-powered-interior.png plus rendered-frames.json to an isolated evidence branch keyed by exact product source SHA. Frame metadata includes actual selected-camera agreement, native worker key, adapter, physical tick, and cumulative causal-FX counts. They remain software-rendered evidence, separate from owner hardware.
+
+## Adversarial source review follow-up
+
+The restoration serial is monotonic in presentation: a power dip cannot replay the same paid transaction's sparks. Gas origin is the midpoint of the actual exposed gap derived from the completed leaf position, rather than a fixed point behind a partly closed gate. Registered console sprites now carry the same explicit channels as gallery/pressure leaves/actors, with independent live screen traces above. Binding requires successfully loaded Texture2D resources whose native dimensions exactly match albedo. The focused test covers these conditions; runtime results remain to be supplied by the restored executor or CI.
+
+## Restore hook
+
+After accepting a coherent world restore, integration calls district.reset_transients(restoration_serial) before its first restored _update_presentation. Pass the restored paid-fuse/delivered-power serial, or0 for a new expedition. The hook clears only ephemeral particle/credit state and sets the observation baseline, so loading an already repaired world never replays the old electrical-restoration spark event. Actor skins reconstruct on restore and therefore start with empty pools. The focused probe covers this without altering any world authority.

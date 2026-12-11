@@ -422,6 +422,9 @@ func restore_snapshot(data: Dictionary) -> Dictionary:
 	settings=data.settings.duplicate(true);settings.family_cameras=settings.get("family_cameras",{});settings.camera_handoff=settings.get("camera_handoff","smooth");tick=int(data.tick);sequence=0;_camera_actor_id=str(fleet.selected_id)
 	route_receipts=data.get("route_receipts",[]).duplicate(true)
 	_last_cargo_mass=habitat.inventory.mass_kg()
+	# Restoring completed authority establishes a fresh presentation baseline;
+	# an old paid repair must not emit new restoration sparks after F9/resume.
+	district.reset_transients(1 if habitat.inventory.transactions.has("mooring_loom:generator_fuse") else 0)
 	camera.set_target(fleet.selected_actor());_apply_settings();_update_presentation()
 	return {"ok":true,"reason":"Completed planar world restored. Control lease renewed."}
 

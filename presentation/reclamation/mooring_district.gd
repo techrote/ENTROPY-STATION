@@ -10,6 +10,7 @@ const SPINDLE_SCRIPT := preload("res://presentation/reclamation/gravity_spindle.
 const CHANNELS := preload("res://presentation/reclamation/material_channels.gd")
 const FX_SCRIPT := preload("res://presentation/reclamation/spatial_fx.gd")
 const ART_ROOT := "res://art_source/reclamation/mooring_loom/"
+const CONTROL_IDS := ["gate_control","service_control","gate_control_inside","service_control_inside","power","gravity","charge","lift_lower","lift_upper"]
 
 var _layout: Dictionary = {}
 var _machines: Dictionary = {}
@@ -95,8 +96,15 @@ func apply_environment_state(state: Dictionary) -> void:
 	var serial := int(_environment.get("restoration_serial",0))
 	if _last_restoration_serial>=0 and serial>_last_restoration_serial and is_instance_valid(_fx):
 		_fx.emit_particles("spark",Vector2(4352,1720),Vector2.UP,1.0,int(24.0*_fx.emission_scale()))
-	_last_restoration_serial=serial
+	_last_restoration_serial=maxi(_last_restoration_serial,serial)
 	queue_redraw()
+
+func reset_transients(restoration_serial: int=-1) -> void:
+	# Called only after the app has accepted a coherent world restore. This
+	# resets presentation, not the saved transaction or environmental authority.
+	_fx_credit.clear()
+	_last_restoration_serial=restoration_serial
+	if is_instance_valid(_fx):_fx.clear_ephemeral()
 
 func set_camera(camera: Camera2D) -> void:
 	_camera = camera
@@ -166,6 +174,13 @@ func _build_presentation() -> void:
 			var size := Vector2(float(item.size[0]),float(item.size[1]))
 			var leaf := _picture(atlas,Rect2(-size/2.0,size),marker,0,true)
 			leaf.name = "RegisteredMovingPressureLeaf"
+		if String(item.id)=="salvage_lift":
+			_console_picture(Vector2(0,-76),Vector2(38,62),marker,-6)
+	for id in CONTROL_IDS:
+		if not _layout.anchors.has(id):continue
+		var at: Array = _layout.anchors[id]
+		var size := Vector2(22,36) if String(id).begins_with("service") else Vector2(38,62)
+		_console_picture(Vector2(float(at[0]),float(at[1])),size,self,-1)
 	_spindle = SPINDLE_SCRIPT.new()
 	_spindle.position = Vector2(5664,1608)
 	_spindle.z_index = -3
@@ -175,6 +190,14 @@ func _build_presentation() -> void:
 	_fx.z_index = 24
 	add_child(_fx)
 	_fx.set_quality(_quality)
+
+func _console_picture(at: Vector2, size: Vector2, parent: Node, depth: int) -> void:
+	if not _textures.has("console"):return
+	var atlas := AtlasTexture.new()
+	atlas.atlas = _textures.console
+	atlas.region = Rect2(54,13,932,1509)
+	var picture := _picture(atlas,Rect2(at-size/2.0,size),parent,depth,true)
+	picture.name = "RegisteredControlMaterial"
 
 func _picture(texture: Texture2D, rect: Rect2, parent: Node, depth: int, relight: bool) -> Sprite2D:
 	var sprite := Sprite2D.new()
@@ -227,7 +250,7 @@ func _emit_environment_fx(delta: float) -> void:
 		var opening := float(link.get("open_fraction",0.0))
 		var strength := clampf(absf(flow)/75.0,0.0,1.0)
 		if opening<=0.001 or pressure<=30.0 or absf(flow)<=0.001:strength=0.0
-		var origin := Vector2(3712,1712) if id=="main_gate" else Vector2(3712,1184)
+		var origin := _pressure_jet_origin(String(id),link)
 		# Connection A is berth, B gallery. Negative flow is outward to the left.
 		var direction := Vector2.LEFT if flow<0.0 else Vector2.RIGHT
 		_emit_rate(id,"steam",strength*28.0,delta,origin,direction,strength,1.0)
@@ -236,6 +259,17 @@ func _emit_environment_fx(delta: float) -> void:
 	var angle := _visual_time*2.5
 	var radial := Vector2(cos(angle)*41.0,sin(angle)*28.0)
 	_emit_rate("spindle","plasma",active*16.0,delta,Vector2(5664,1608)+radial,radial.orthogonal(),active,1.0)
+
+func _pressure_jet_origin(id: String, link: Dictionary) -> Vector2:
+	var floor_y := 1792.0 if id=="main_gate" else 1216.0
+	var aperture_height := 160.0 if id=="main_gate" else 64.0
+	var leaf_bottom := floor_y-aperture_height*float(link.get("open_fraction",0.0))
+	var actual: Dictionary = link.get("physical_aperture",{})
+	var actual_position = actual.get("position_px",[])
+	if actual_position is Array and actual_position.size()==2:
+		leaf_bottom=float(actual_position[1])+aperture_height*0.5
+	var opening_top := clampf(leaf_bottom,floor_y-aperture_height,floor_y)
+	return Vector2(3712,(opening_top+floor_y)*0.5)
 
 func _emit_rate(key: String, kind: String, rate: float, delta: float, at: Vector2, direction: Vector2, strength: float, spatial_scale: float) -> void:
 	if rate<=0.0:
@@ -349,9 +383,9 @@ func _draw_machine_observations() -> void:
 
 func _draw_control(pos: Vector2, colour: Color, compact: bool) -> void:
 	var size := Vector2(22,36) if compact else Vector2(38,62)
-	if _textures.has("console"):
-		draw_texture_rect_region(_textures.console,Rect2(pos-size/2.0,size),Rect2(54,13,932,1509))
-	else:draw_rect(Rect2(pos-size/2.0,size),Color("253338"))
+	# Native console sprites carry registered material channels behind these
+	# accepted-state screen traces; the moving car sprite inherits its body.
+	if not _textures.has("console"):draw_rect(Rect2(pos-size/2.0,size),Color("253338"))
 	var at := pos+Vector2(0,-size.y*0.24)
 	var width := size.x*0.48
 	var power := clampf(float(_environment.get("power_fraction",0.0)),0.0,1.0)
@@ -361,7 +395,7 @@ func _draw_control(pos: Vector2, colour: Color, compact: bool) -> void:
 	draw_circle(pos+Vector2(size.x*0.2,size.y*0.03),1.6,colour,true,-1.0,true)
 
 func _draw_anchors() -> void:
-	for id in ["gate_control","service_control","gate_control_inside","service_control_inside","power","gravity","charge","lift_lower","lift_upper"]:
+	for id in CONTROL_IDS:
 		if not _layout.anchors.has(id):continue
 		var a: Array = _layout.anchors[id]
 		var pos := Vector2(float(a[0]),float(a[1]))

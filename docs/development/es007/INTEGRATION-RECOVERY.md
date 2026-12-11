@@ -28,3 +28,9 @@ Draft PR7 is https://github.com/techrote/ENTROPY-STATION/pull/7. Branch: `integr
 ## Workspace recovery
 
 The task-owned isolated worktrees are `/home/agent/es007-workspaces/integration`, `physics` and `environment`. The original task scratch directory contains symlinks; unrelated caches are read-only sources. Live native inputs are excluded from Git and reconstructed by `install_runtime.py` or independently hash-verified donor custody. Do not remove or overwrite historical001–006 branches, products or evidence.
+
+Those worktrees became unavailable during the executor interruption. The replacement checkout is `/home/agent/es007-recovery/product`, rehydrated from exact published `a84cc445f2415954938030e1c5113027fb87684f` (tree `06315e0a13c2bc9f5ba2f07f4bde02f3defea1f7`). Native files and imported resources were recovered from its independently verified Windows product, with manifest hashes checked. No previous local fixture or uncommitted source is required.
+
+CI run `48899478691` qualified both platforms at that preview source. The Windows inner ZIP SHA256 is `198a5070640066cd84c9e8b1e177ad1e26203081c3c97573e2d3d2313952887d` (215,813,036 bytes); the Linux inner ZIP is `25d4f5227444b7486f9332fb34a88417a183a4189aa63a7211b3467f547efd54` (207,601,738 bytes). These identities apply only to that preview, not later source. The extracted-launch receipts are explicitly headless.
+
+The following candidate adds the environmental specialist's `93947ea6` presentation-only corrections, a completed-restore FX baseline and `windows_graphics_probe.py`. The probe invokes the extracted `000PLAY.bat` with the ordinary OpenGL compatibility renderer and default quality, attempts a 1920×1080 capture within45 seconds, and preserves actual renderer/error evidence. It does not equate hosted graphics support with owner hardware acceptance. Final packaging reruns exact-source gates; do not relabel the preview archive.

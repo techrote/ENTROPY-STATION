@@ -179,7 +179,11 @@ def main():
   smoke_args=['--headless','--','--es007-smoke','--es007-seconds=5','--es007-report='+str(output/'extracted-launch.json')]
   command=['cmd','/d','/c',str(extracted/'000PLAY.bat'),*smoke_args] if host=='windows' else [str(extracted/'000PLAY.sh'),*smoke_args]
   if not step('extracted-launcher',command,120):raise RuntimeError('Actual extracted launcher failed')
-  delivered={'schema_version':1,'status':'PASS','source':source,'archive':archive.name,'sha256':sha256(archive),'bytes':archive.stat().st_size,'extracted_source_files_verified':len(sources),'extracted_launch':results[-1],'qualification_results':results,'hardware_acceptance':False,'disposition':'EXPERIMENTAL_DRAFT_HOLD'}
+  graphical_probe=None
+  if host=='windows':
+   if not step('windows-graphical-capability',[sys.executable,ROOT/'tools/reclamation/windows_graphics_probe.py','--product',extracted,'--output',output/'windows-graphics'],75):raise RuntimeError('Windows graphical capability probe itself failed')
+   graphical_probe=json.loads((output/'windows-graphics/graphical-startup.json').read_text(encoding='utf-8'))
+  delivered={'schema_version':1,'status':'PASS','source':source,'archive':archive.name,'sha256':sha256(archive),'bytes':archive.stat().st_size,'extracted_source_files_verified':len(sources),'extracted_launch':next(row for row in results if row['name']=='extracted-launcher'),'windows_graphical_probe':graphical_probe,'qualification_results':results,'hardware_acceptance':False,'disposition':'EXPERIMENTAL_DRAFT_HOLD'}
   write_json(output/'PACKAGE-RECEIPT.json',delivered)
   print(json.dumps({'status':'PASS','archive':archive.name,'sha256':delivered['sha256'],'bytes':delivered['bytes']}),flush=True)
   return 0
