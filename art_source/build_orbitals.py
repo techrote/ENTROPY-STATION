@@ -24,7 +24,7 @@ import bpy
 from mathutils import Matrix, Vector
 from bpy_extras.object_utils import world_to_camera_view
 
-REVISION = "ES-FOUNDRY-002.2"
+REVISION = "ES-FOUNDRY-002.3"
 RECIPE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 WIDTH_M, HEIGHT_M, CAMERA_Z = 32.0, 18.0, 32.0
 PI = math.pi
@@ -748,7 +748,13 @@ def file_node(tree, path, raw=False, depth=False):
     node.format.compression=40
     node.format.color_management="OVERRIDE"
     node.format.view_settings.view_transform="Raw" if raw else "AgX"
-    if not raw:
+    if raw:
+        # Raw alone retains the scene's look/exposure: colour AOVs and encoded normals
+        # would be biased. Independent constant-output probe requires all four settings.
+        node.format.view_settings.look="None"
+        node.format.view_settings.exposure=0.0
+        node.format.view_settings.gamma=1.0
+    else:
         node.format.view_settings.look="AgX - Medium High Contrast"
         node.format.view_settings.exposure=-0.55
     return node
@@ -871,6 +877,7 @@ def emit_manifest(env_id, target, args, layer_records, elapsed):
                       "beauty_semantics":"AgX tone-mapped baked illumination, not pure reflectance. Runtime relighting is an artistic approximation.",
                       "emissive_semantics":"Tone-mapped sRGB emission texture with separately authored runtime gain, not a radiometric HDR measurement.",
                       "alpha":"straight","render_engine":"Cycles CPU","samples":args.samples,"denoising":SCENE.cycles.use_denoising,
+                      "data_output_colour_management":{"view_transform":"Raw","look":"None","exposure":0.0,"gamma":1.0},
                       "render_camera":{"projection":SCENE.camera.data.type,"position_m":list(SCENE.camera.location),"forward_xyz":list(-SCENE.camera.matrix_world.to_3x3().col[2]),"up_xyz":list(SCENE.camera.matrix_world.to_3x3().col[1]),"horizontal_extent_at_target_m":WIDTH_M,"vertical_extent_at_target_m":HEIGHT_M},
                       "render_seconds":round(elapsed,3),
                       "source_assets":[{"path":layer["albedo"],"role":"unlit painted astronomical radiance; no geometric auxiliary channels","source":"original ImageGen contribution coordinated by parent","sha256":hashlib.sha256((args.output_root/layer["albedo"][6:]).read_bytes()).hexdigest()} for layer in layer_records if "/shared/" in layer["albedo"]]}
