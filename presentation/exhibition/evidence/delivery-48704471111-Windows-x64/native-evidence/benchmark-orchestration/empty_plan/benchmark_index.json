@@ -1,0 +1,125 @@
+{
+	"actual_readback_size": [
+		0,
+		0
+	],
+	"archive_chunks": [],
+	"archive_missing_frames": 0,
+	"archive_phase_totals": {},
+	"archive_write_failures": 0,
+	"archived_frame_count": 0,
+	"automatic_target_acceptance": false,
+	"boundary_observations": [],
+	"cancelled": false,
+	"capture_wall_duration_s": 0.0,
+	"checkpoint_overhead": "Trace exports are labelled capture_export and retained in raw history. Compare sustained_motion separately; transitions are preserved. Final export after capture is not timed.",
+	"cumulative_summary_scope": "Retained ring tail only; inspect archive_chunks for the entire campaign and each scene/quality.",
+	"duration_semantics": "Requested seconds are sustained dwell divided across scenarios. Initial warmup, conservative capture/transition boundaries, scene transitions and checkpoint work are retained as separate raw phases and add to captured wall duration.",
+	"errors": [
+		"Benchmark plan is empty; refusing to start an observation."
+	],
+	"frame_cap": 60,
+	"headless_orchestration": true,
+	"logical_viewport_size": [
+		1920.0,
+		1080.0
+	],
+	"maximum_sample_capacity": 36000,
+	"motion": "Read-only visual fixture: continuous actor, camera and survey-light paths; no physics simulation.",
+	"output_directory": "D:/a/ENTROPY-STATION/ENTROPY-STATION/out/native-evidence/benchmark-orchestration/empty_plan",
+	"quantile_scope": "Exact nearest-rank quantiles per retained context segment and archived chunk. A view split across chunks has separate exact distributions; no combined quantile is invented.",
+	"raw_history_complete_on_disk": true,
+	"readback_performed": false,
+	"render_timestamp_alignment": "Viewport GPU and render-CPU results may describe earlier frames. No API frame identifier is available; retained boundary phases reduce contamination but do not prove exact wall/GPU alignment.",
+	"renderer": {
+		"adapter": "",
+		"api_version": "",
+		"classification": "headless_functional",
+		"cpu": "AMD EPYC 7763 64-Core Processor",
+		"cpu_threads": 4,
+		"device_type": 0,
+		"display_server": "headless",
+		"engine_version": {
+			"build": "official",
+			"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+			"hex": 263938,
+			"major": 4,
+			"minor": 7,
+			"patch": 2,
+			"status": "stable",
+			"string": "4.7.2-stable (official)",
+			"timestamp": 0
+		},
+		"hardware_acceptance_claimed": false,
+		"os": "Windows",
+		"rendering_method": "forward_plus",
+		"vendor": ""
+	},
+	"renderer_classification": "headless_functional",
+	"requested_dwell_s": 1.5,
+	"requested_readback_size": [
+		1920,
+		1080
+	],
+	"requested_rendering_method": "forward_plus",
+	"sample_capacity": 36000,
+	"scenario_archive_coverage": [],
+	"scenario_receipts": [],
+	"scenarios": [],
+	"schema_version": 1,
+	"single_initial_warmup_s": 0.1,
+	"source_identity": {
+		"benchmark_runner_sha256": "aaa2c7e5a746b4aa7f5fd11feee96e6042fa3b7500879d77987e08ce490f2d51",
+		"entry_script_sha256": "9a61d633e9685c1dc23f79acc9239c95df47dfa8b0f732e276bdcf1ec7d0c66c",
+		"qualification": "Source identity file not supplied",
+		"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+		"source_tree": "UNRECORDED"
+	},
+	"status": "FAILED",
+	"streamer_shutdown_observation": {
+		"after_transition_drain": {
+			"available": true,
+			"observed_us": 916897,
+			"scope": "Controller references and request counts before stage retirement; not driver residency.",
+			"status": {
+				"active_environment_id": "",
+				"active_ticket": -1,
+				"high_water_requests": 0,
+				"idle": true,
+				"inflight_texture_requests": 0,
+				"last_result": {},
+				"max_concurrent_requests": 4,
+				"prepared_rgba8_estimate_bytes": 0,
+				"prepared_textures": 0,
+				"queued_latest": false,
+				"requested_ticket": 0,
+				"submitted_textures": 0,
+				"total_textures": 0
+			}
+		},
+		"before_transition_drain": {
+			"available": true,
+			"observed_us": 916876,
+			"scope": "Controller references and request counts before stage retirement; not driver residency.",
+			"status": {
+				"active_environment_id": "",
+				"active_ticket": -1,
+				"high_water_requests": 0,
+				"idle": true,
+				"inflight_texture_requests": 0,
+				"last_result": {},
+				"max_concurrent_requests": 4,
+				"prepared_rgba8_estimate_bytes": 0,
+				"prepared_textures": 0,
+				"queued_latest": false,
+				"requested_ticket": 0,
+				"submitted_textures": 0,
+				"total_textures": 0
+			}
+		}
+	},
+	"transition_drained": true,
+	"transition_pending_at_shutdown": false,
+	"vsync_mode": null,
+	"warmup_observation": {}
+}
