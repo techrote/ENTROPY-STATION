@@ -1,0 +1,36 @@
+name: ES-PHYSICAL-005 D048 Windows exact-source downstream replay
+on:
+  push:
+    branches: ["experimental/physical-backend-005-scoped-replay-003"]
+    paths:
+      - ".github/workflows/physical-scoped-replay-003.yml"
+      - "tools/physical/scoped_replay_003.py"
+      - "tools/physical/scoped_replay_003.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: scoped-replay-003-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install original pinned native compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Authenticate completed D047 artifact and replay unchanged native populations
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/physical/scoped_replay_003.py --config tools/physical/scoped_replay_003.json --work "${{ runner.temp }}/d047-source-replay" --reports artifacts/scoped-replay-003
+      - name: Retain actual adverse evidence and original metadata failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: D047-Windows-D048-exact-source-replay
+          path: artifacts/scoped-replay-003
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
