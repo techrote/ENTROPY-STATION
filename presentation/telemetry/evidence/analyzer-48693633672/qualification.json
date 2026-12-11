@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "Synthetic integrity regressions and exact previously acquired software-rendered raw trace",
+  "tests": [
+    {
+      "name": "synthetic-integrity",
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/fx_trace_analysis_test.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.233843757999999,
+      "log_sha256": "eed1ce155eb7546243383bcdad6dcfb43fc1c86f43ec50533a5eda3d39508268"
+    },
+    {
+      "name": "actual-6b-campaign",
+      "command": [
+        "/usr/bin/python",
+        "presentation/telemetry/analyze_benchmark.py",
+        "out/reference-evidence/benchmark/benchmark_index.json",
+        "--qualification",
+        "out/reference-evidence/qualification.json",
+        "--output",
+        "out/analyzer-evidence/actual-6b-analysis"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.0502596870000005,
+      "log_sha256": "8f43ba747e5123732b8e0ac2850a925025159ea929e3df4b75308bc24b23cbd1"
+    }
+  ],
+  "source_commit": "2c087298e909baf4342de5d4d5eb32564df965ba",
+  "source_tree": "45e423b2ffda3555385d6161f013aab12e617b20",
+  "reference_evidence_commit": "8114ac5a46b67eae9973222d8b16d1764fbe0212",
+  "reference_acquisition_source": "6b306695b6d14f1b36398491d625c2edb09b3386",
+  "hardware_performance_acceptance": "NOT_CLAIMED"
+}
