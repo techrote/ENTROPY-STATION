@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--baseline", choices=("d021","d047"), default="d021")
     parser.add_argument("--experimental-derivation", choices=DERIVATIONS, default="none")
     parser.add_argument("--extra-cohorts", action="store_true", help="Run original phase1080, additional capsule720 and rigid-frame960 on the same native binary")
     parser.add_argument("--ccd-momentum-transport", action="store_true", help="Compose independently qualified spin donor after collision patches, before actual source inventory")
@@ -39,6 +40,10 @@ def main():
               "experimental_derivation":args.experimental_derivation,
               "ccd_momentum_transport":args.ccd_momentum_transport,
               "disposition":"EXPERIMENTAL_DRAFT_HOLD", "commands":[]}
+    if args.baseline == "d047":
+        report.update(upstream_workflow_run=48858806038,
+            upstream_workflow_source="66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+            physical_source_equal_to="acad51dde37f5440f823df06dad2811389b353e2")
     try:
         for name, expected in ORIGINAL_INSTRUMENTS.items():
             if sha256(ROOT / "tools/physical" / name) != expected:
@@ -46,7 +51,7 @@ def main():
         archive, record = upstream / "native-source-work.zip", upstream / "native-source-work.json"
         archive_record = json.loads(record.read_text())
         if archive_record["source_commit"] != report["upstream_workflow_source"] or archive_record["physical_source_equal_to"] != report["physical_source_equal_to"]:
-            raise RuntimeError("Upstream source differs from frozen D021")
+            raise RuntimeError("Upstream source differs from selected frozen baseline")
         if archive.stat().st_size != archive_record["archive_bytes"] or sha256(archive) != archive_record["archive_sha256"]:
             raise RuntimeError("Upstream source archive identity mismatch")
         source = root / "upstream-source"
@@ -70,7 +75,7 @@ def main():
         report["native_binding"] = binding["receipt"]
         if args.experimental_derivation != "none" or args.ccd_momentum_transport:
             report["baseline_native_binding"] = report.pop("native_binding")
-            report["scope"] = "Explicit standalone collision derivative of authenticated D021 native source; original input libraries unchanged and not claimed to contain the derivative"
+            report["scope"] = "Explicit standalone collision derivative of authenticated selected baseline native source; original input libraries unchanged and not claimed to contain the derivative"
         (evidence / "upstream-native-source-work.json").write_bytes(record.read_bytes())
         command = [sys.executable, str(ROOT / "tools/physical/native_collision_operational_005.py"),
             "--mode", binding["build"]["mode"], "--cohort", "operational", "--native-candidate", str(manifest),
@@ -95,6 +100,8 @@ def main():
             report["normal_cache_observations"] = result["normal_cache_observations"]
         if "safe_continuation_observations" in result:
             report["safe_continuation_observations"] = result["safe_continuation_observations"]
+        if "interval_admission_observations" in result:
+            report["interval_admission_observations"] = result["interval_admission_observations"]
         if args.extra_cohorts:
             from native_collision_extra_cohorts_005 import run_additional_cohorts
             report["additional_cohorts"] = run_additional_cohorts(root / "operational-work", evidence / "operational", evidence / "additional")
@@ -108,7 +115,7 @@ def main():
             from native_collision_derived_momentum_005 import run_original_momentum
             report["original_synchronized_momentum120"] = run_original_momentum(root / "operational-work",
                 evidence / "operational", evidence / "original120", root / "target", args.jobs)
-        if args.experimental_derivation.endswith("continuation-v3"):
+        if "continuation-v3" in args.experimental_derivation or "continuation-v4" in args.experimental_derivation:
             from native_continuation_contract_005 import run_contracts
             report["additional_prefix_query_contracts"] = run_contracts(root / "operational-work",evidence / "operational",evidence / "query-contract",root / "target",args.jobs)
         command = [sys.executable, str(ROOT / "tools/physical/audit_native_wrapper_features_005.py"),

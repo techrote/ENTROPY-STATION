@@ -153,7 +153,7 @@ def main():
             timing_fields_retained_separately=True))
     assert len({r["sha256"] for r in gb["executables"]} | {build["binary"]["sha256"]}) == 4
     receipt["all_750_collision_records_byte_identical_to_scoped"] = total_records == 750
-    receipt["limits"] = ["Actual application3737, support1910 and original momentum120 are independently audited by momentum.",
+    receipt["limits"] = ["Actual application3737, support1910 and original momentum120 are separate audits: Linux by momentum; Windows application/source by delivery.",
         "Remaining44 original990 and57 common-frame960 adverse checks remain unqualified.",
         "Only measured timing fields differ in191/42; no performance improvement is inferred.",
         "The largest retained within-bound increase is2.9206276um, resulting in2.994537um phase depth; smaller increases remain in per-case receipts. No tolerance is relaxed."]

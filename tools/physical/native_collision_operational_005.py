@@ -136,6 +136,7 @@ def build_run(args):
         combined += b"\n" + runtime_extra.read_bytes()
         normal_observer = None
         continuation_observer = None
+        interval_observer = None
         if args.cohort != "support" and "normal" in args.experimental_derivation:
             normal_observer = ROOT / "tools/physical/native_contact_normal_observer_005.rs"
             observed = normal_observer.read_bytes()
@@ -146,6 +147,11 @@ def build_run(args):
                 if observed.count(marker) != 1:
                     raise RuntimeError("Unexpected normal-count observer injection point")
                 observed = observed.replace(marker, b"    emit_safe_continuation_counts();\n" + marker)
+            if "continuation-v4" in args.experimental_derivation:
+                interval_observer = ROOT / "tools/physical/native_interval_admission_observer_005.rs"
+                combined += b"\n" + interval_observer.read_bytes()
+                marker = b"    let counts = NarrowPhase::entropy_normal_refresh_counts();"
+                observed = observed.replace(marker, b"    emit_interval_admission_counts();\n" + marker)
             combined += b"\n" + observed
         from native_collision_frame_probe_005 import frame_probe_source
         frame_extra = frame_probe_source(fragment)
@@ -172,6 +178,9 @@ def build_run(args):
         if continuation_observer is not None:
             shutil.copy2(continuation_observer, output / continuation_observer.name)
             receipt["instruments"]["safe_continuation_observer_sha256"] = sha256(continuation_observer)
+        if interval_observer is not None:
+            shutil.copy2(interval_observer, output / interval_observer.name)
+            receipt["instruments"]["interval_admission_observer_sha256"] = sha256(interval_observer)
         (output / "generated-frame-probe.rs").write_bytes(frame_extra)
         receipt["instruments"]["additional_frame_probe_sha256"] = sha256(output / "generated-frame-probe.rs")
         manifest = '[package]\nname="entropy-operational005-native"\nversion="0.0.1"\nedition="2024"\nrust-version="1.94"\npublish=false\n[dependencies]\n'
@@ -261,6 +270,11 @@ def build_run(args):
             if len(counts) != 1:
                 raise RuntimeError("Missing or duplicate finite continuation observations")
             report["safe_continuation_observations"] = counts[0]
+        if interval_observer is not None:
+            prefix = "ES_NATIVE_INTERVAL_ADMISSION005 "
+            counts = [json.loads(line[len(prefix):]) for line in (output / "raw.log").read_text().splitlines() if line.startswith(prefix)]
+            if len(counts) != 1: raise RuntimeError("Missing or duplicate interval-admission observations")
+            report["interval_admission_observations"] = counts[0]
         write_json(output / "operational-observations.json", report)
         print(json.dumps({k: report[k] for k in ("status", "mode", "checks", "failures", "scenario_count")}), flush=True)
         return int(failures > 0 or incoming_failures > 0)

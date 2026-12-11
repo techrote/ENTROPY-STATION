@@ -9,13 +9,16 @@ DERIVATIONS = ("none", "normal", "rotation", "normal-rotation", "empty-capsule",
                "empty-capsule-normal-rotation", "normal-rotation-continuation",
                "empty-capsule-normal-rotation-continuation", "normal-rotation-continuation-v2",
                "empty-capsule-normal-rotation-continuation-v2", "normal-rotation-continuation-v3",
-               "empty-capsule-scoped-normal-rotation-continuation-v3")
+               "empty-capsule-scoped-normal-rotation-continuation-v3", "d047-cache",
+               "d047-normal-rotation-continuation-v3-cache", "d047-normal-rotation-continuation-v4",
+               "d047-normal-rotation-continuation-v4-cache")
 
 
 def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict:
     if name not in DERIVATIONS or name == "none":
         raise ValueError("Expected an explicit nonempty collision derivation")
     rows = []
+    base_name=name.removesuffix("-cache")
     if name.startswith("empty-capsule"):
         from native_contact_recycle_005 import apply_empty_contact_recycle
         from native_capsule_support_005 import apply_capsule_feature_refresh, apply_capsule_speculative_support
@@ -38,12 +41,18 @@ def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict
         from native_safe_continuation_005 import apply_safe_continuation, expose_safe_continuation_counts
         rows += [apply_safe_continuation(sources["rapier3d"], reports),
                  expose_safe_continuation_counts(sources["rapier3d"], reports)]
-    if name.endswith(("continuation-v2", "continuation-v3")):
+    if base_name.endswith(("continuation-v2", "continuation-v3", "continuation-v4")):
         from native_plane_continuation_005 import apply_plane_continuation
         rows.append(apply_plane_continuation(sources["rapier3d"],reports))
-    if name.endswith("continuation-v3"):
+    if base_name.endswith(("continuation-v3", "continuation-v4")):
         from native_conservative_continuation_005 import apply_conservative_continuation
         rows.append(apply_conservative_continuation(sources["rapier3d"],reports))
+    if base_name.endswith("continuation-v4"):
+        from native_interval_admission_005 import apply_interval_admission
+        rows.append(apply_interval_admission(sources["rapier3d"],reports))
+    if name.endswith("-cache"):
+        from native_ccd_empty_cache_005 import apply_ccd_empty_cache_invalidation
+        rows.append(apply_ccd_empty_cache_invalidation(sources["rapier3d"],reports))
     return {"name":name, "patches":rows, "status":"STANDALONE_DERIVED_SOURCE_NOT_A_NEW_WRAPPER_PACKAGE",
             "input_native_libraries_modified":False, "solver_parameters_changed":False,
             "historical_instruments_changed":False, "adaptive_gap_selected":False}

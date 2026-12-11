@@ -12,9 +12,12 @@ from native_collision_campaign_005 import write_json
 
 
 def load_executable(directory: Path):
-    replay=json.loads((directory / "bound-replay.json").read_text())
+    replay_path=directory / "bound-replay.json"
+    replay=json.loads(replay_path.read_text()) if replay_path.exists() else None
     observations=json.loads((directory / "operational/operational-observations.json").read_text())
     build=json.loads((directory / "operational/operational-build.json").read_text())
+    if replay is None:
+        replay={"source":build["source"],"experimental_derivation":build["experimental_derivation"],"native_binding":build["native_source_binding"]}
     if sha256(directory / "operational/operational-build.json")!=observations["build_receipt_sha256"]:
         raise RuntimeError("Cost input build receipt identity differs")
     binary=directory / "operational" / build["binary"]["path"]
@@ -33,9 +36,13 @@ def main():
     parser.add_argument("--baseline",type=Path,required=True)
     parser.add_argument("--candidate",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--baseline-kind",choices=("d021-control","d047-application"),default="d021-control")
     args=parser.parse_args()
     base=load_executable(args.baseline.resolve());candidate=load_executable(args.candidate.resolve())
-    if base[0]["source"]["commit"]!="7a283673f2c8570d5b9ddad6577d542ad00a1ea2" or base[0].get("experimental_derivation")!="none":
+    expected_source={"d021-control":"7a283673f2c8570d5b9ddad6577d542ad00a1ea2","d047-application":"66acdfbf22240e1f3ab88556cea5fd73db5d6397"}[args.baseline_kind]
+    if args.baseline_kind=="d047-application" and base[2]["binary"]["sha256"]!="ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4":
+        raise RuntimeError("D047 original990 timing binary differs from frozen authenticated Linux application artifact")
+    if base[0]["source"]["commit"]!=expected_source or base[0].get("experimental_derivation")!="none":
         raise RuntimeError("Matched baseline differs from authenticated frozen original990 binary")
     binding=candidate[0].get("baseline_native_binding",candidate[0].get("native_binding"))
     for key in ("manifest_sha256","build_receipt_sha256","source_inventory_sha256"):

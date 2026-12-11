@@ -7,7 +7,7 @@ import shutil
 
 from install_dependencies import sha256
 from native_momentum_binding_005 import source_rows
-from native_momentum_probe import EXPECTED_CASES, PROBE_SOURCE_SHA256, RUST_TOOLCHAIN
+from native_momentum_probe import EXPECTED_CASES, PROBE_SOURCE_SHA256, RUST_TOOLCHAIN, metadata, resolved_features
 from run_lab import ROOT, run_logged
 from native_collision_campaign_005 import write_json
 
@@ -21,9 +21,12 @@ def run_original_momentum(work: Path, operational_output: Path, output: Path, ta
         raise RuntimeError("Original120 source changed")
     shutil.copy2(original, project / "src/main.rs")
     shutil.copy2(original, output / original.name)
-    for name in ("Cargo.toml", "Cargo.lock"):
-        shutil.copy2(work / "probe" / name, project / name)
-        shutil.copy2(project / name, output / name)
+    target_name="entropy-original-momentum120005-native"
+    manifest=(work / "probe/Cargo.toml").read_text()
+    if "[[bin]]" in manifest:raise RuntimeError("Unexpected original operational targets")
+    (project / "Cargo.toml").write_text(manifest+'\n[[bin]]\nname='+json.dumps(target_name)+'\npath="src/main.rs"\n')
+    shutil.copy2(work / "probe/Cargo.lock",project / "Cargo.lock")
+    for name in ("Cargo.toml", "Cargo.lock"):shutil.copy2(project / name, output / name)
     inventory_path = operational_output / "native-source-inventory.json"
     inventory = json.loads(inventory_path.read_text())
     roots = {name:work / "sources" / name for name in inventory}
@@ -34,12 +37,20 @@ def run_original_momentum(work: Path, operational_output: Path, output: Path, ta
         "status":"INCOMPLETE", "original_probe_sha256":PROBE_SOURCE_SHA256,
         "operational_build_sha256":sha256(operational_output / "operational-build.json"),
         "actual_derived_source_inventory_sha256":sha256(inventory_path),
-        "manifest_byte_identical_to_operational_probe":True, "source_verified_before_and_after":False,
+        "manifest_byte_identical_to_operational_probe":False, "explicit_cargo_target":target_name,
+        "manifest_change":"Unique explicit binary target only; dependency/feature selections unchanged",
+        "source_verified_before_and_after":False,
         "scope":"Same derived native crates and exact feature/lock manifest; original120 program bytes unchanged; no wrapper rebuild"}
     previous = {key:os.environ.get(key) for key in ("CARGO_TARGET_DIR", "CARGO_INCREMENTAL", "CARGO_PROFILE_DEV_OPT_LEVEL", "CARGO_PROFILE_DEV_DEBUG")}
     os.environ.update(CARGO_TARGET_DIR=str(target), CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_PROFILE_DEV_DEBUG="0")
     try:
-        row = run_logged(["cargo", "+" + RUST_TOOLCHAIN, "build", "--offline", "--locked", "-j", str(jobs)], output / "build.log", cwd=project, timeout=900)
+        locked_hash=sha256(project / "Cargo.lock")
+        meta=run_logged(["cargo","+"+RUST_TOOLCHAIN,"metadata","--offline","--locked","--format-version=1"],output / "resolved-features.log",cwd=project,timeout=240)
+        receipt["metadata"]=meta
+        if meta["returncode"]!=0 or resolved_features(metadata((output / "resolved-features.log").read_text()))!=json.loads((operational_output / "operational-build.json").read_text())["wrapper_3d_feature_union"]:
+            raise RuntimeError("Original120 target changed native feature union")
+        receipt["original_native_feature_union_verified"]=True
+        row = run_logged(["cargo", "+" + RUST_TOOLCHAIN, "build", "--offline", "--locked", "--bin", target_name, "-j", str(jobs)], output / "build.log", cwd=project, timeout=900)
         receipt["build"] = row
         if row["returncode"] != 0:
             raise RuntimeError("Derived original120 compilation failed")
@@ -47,7 +58,8 @@ def run_original_momentum(work: Path, operational_output: Path, output: Path, ta
             if source_rows(root) != inventory[name]:
                 raise RuntimeError("Derived source changed during original120 build: " + name)
         receipt["source_verified_before_and_after"] = True
-        built = target / "debug" / ("entropy-operational005-native" + (".exe" if os.name == "nt" else ""))
+        if sha256(project / "Cargo.lock")!=locked_hash:raise RuntimeError("Original120 lock changed during build")
+        built = target / "debug" / (target_name + (".exe" if os.name == "nt" else ""))
         binary = output / ("original-momentum120" + (".exe" if os.name == "nt" else ""))
         shutil.copy2(built,binary)
         receipt["binary"] = {"path":binary.name, "bytes":binary.stat().st_size, "sha256":sha256(binary)}
