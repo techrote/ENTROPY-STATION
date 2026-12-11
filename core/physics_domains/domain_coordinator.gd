@@ -101,6 +101,7 @@ func register_entity(record: Dictionary, body: Node) -> Dictionary:
 	var reason: String = U.record_error(record)
 	if not reason.is_empty():
 		return {"accepted": false, "reason": reason}
+	record = U.normalized_record(record)
 	var id: String = record["entity_id"]
 	if _entities.has(id):
 		return {"accepted": false, "reason": "duplicate_entity"}

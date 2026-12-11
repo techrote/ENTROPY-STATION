@@ -175,7 +175,9 @@ func _run() -> void:
 	check(coordinator.register_domain("3d", host3, Callable(self, "make3"))["accepted"], "register_3d_factory")
 	var source: Node = make2(record())
 	host2.add_child(source)
-	check(coordinator.register_entity(record(), source)["accepted"], "register_real_body")
+	var persisted: Dictionary = JSON.parse_string(JSON.stringify(record()))
+	check(coordinator.register_entity(persisted, source)["accepted"], "register_real_body_through_json_roundtrip")
+	check(coordinator.snapshot("test:astronaut")["generation"] is int, "persisted_generation_normalized_to_runtime_integer")
 	check(not coordinator.register_entity(record(), source)["accepted"], "duplicate_entity_rejected")
 	var first: Dictionary = request("3d", 0)
 	first["requested_tick"] = Engine.get_physics_frames() + 3
@@ -297,6 +299,12 @@ func adversarial(generation: int) -> int:
 	# Recovered hardening checks need a fresh run; they do not inherit the lost
 	# checkpoint's 181-check observation.
 	var invalid: Dictionary = record()
+	invalid["generation"] = 1.5
+	check(U.record_error(invalid) == "invalid_generation", "fractional_persisted_generation_rejected")
+	invalid = record()
+	invalid["generation"] = INF
+	check(U.record_error(invalid) == "invalid_generation", "nonfinite_persisted_generation_rejected")
+	invalid = record()
 	invalid["state"]["adapter"] = [1, 2]
 	check(U.record_error(invalid) == "invalid_adapter_state", "malformed_adapter_payload_rejected")
 	invalid = record()

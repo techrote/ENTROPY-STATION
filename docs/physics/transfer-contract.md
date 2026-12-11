@@ -141,3 +141,14 @@ The reconstructed commit requires its own fresh report. Dynamic collision
 suitability remains separatelyHOLD: backend co-loading and transactional authority
 do not qualify general opposing-body CCD. Raw callbacks and headless engine
 monitors do not establish owner-hardware performance.
+
+## JSON persistence boundary
+
+Godot's JSON decoder may return whole numeric values as floats. Persistent entity
+schema_version/generation fields therefore accept finite, nonnegative whole
+numbers and normalize them to runtime int at admission. Fractional or nonfinite
+values are rejected. Float-decoded generations beyond the exact53-bit integer
+range are rejected to avoid silent identity aliasing. Runtime command sequences,
+ticks and expected_generation transfer tokens remain strict int values. The test
+performs a real JSON.stringify/JSON.parse_string round trip before real-body
+registration and checks that the published runtime generation is an int.

@@ -111,7 +111,8 @@ func capture(record: Dictionary) -> Dictionary:
 	return result
 
 func apply_record(record: Dictionary) -> bool:
-	if not valid():
+	record = U.normalized_record(record)
+	if record.is_empty() or not valid():
 		return false
 	if body.has_method("import_physical_state") and record["state"].has("adapter"):
 		var imported: Variant = body.call("import_physical_state", record["state"].get("adapter", {}).duplicate(true))

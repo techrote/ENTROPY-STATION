@@ -54,6 +54,21 @@ static func json_safe(value: Variant, depth: int = 0) -> bool:
 		_:
 			return false
 
+static func persisted_integer(value: Variant) -> bool:
+	# Godot's JSON decoder represents numeric literals as floating-point values.
+	# A finite, exactly integral decoder value is a schema integer semantically.
+	if value is int:
+		return int(value) >= 0
+	return value is float and is_finite(value) and value >= 0.0 and value <= 9007199254740991.0 and floor(value) == value
+
+static func normalized_record(record: Dictionary) -> Dictionary:
+	if not record_error(record).is_empty():
+		return {}
+	var result: Dictionary = record.duplicate(true)
+	result["schema_version"] = int(result["schema_version"])
+	result["generation"] = int(result["generation"])
+	return result
+
 static func record_error(record: Dictionary) -> String:
 	var allowed: Array[String] = ["schema_version", "entity_id", "sector_id", "kind", "physics_domain",
 		"generation", "pose_m", "linear_velocity_m_s", "angular_velocity_rad_s", "mass_kg", "state"]
@@ -64,14 +79,14 @@ static func record_error(record: Dictionary) -> String:
 		"generation", "pose_m", "linear_velocity_m_s", "angular_velocity_rad_s", "mass_kg", "state"]:
 		if not record.has(key):
 			return "missing_" + key
-	if record["schema_version"] != 1:
+	if not persisted_integer(record["schema_version"]) or int(record["schema_version"]) != 1:
 		return "unsupported_schema"
 	for key in ["entity_id", "sector_id", "kind"]:
 		if not record[key] is String or String(record[key]).is_empty():
 			return "invalid_" + key
 	if record["physics_domain"] not in ["2d", "3d"]:
 		return "nonphysical_domain"
-	if not record["generation"] is int or int(record["generation"]) < 0:
+	if not persisted_integer(record["generation"]):
 		return "invalid_generation"
 	if not (record["mass_kg"] is int or record["mass_kg"] is float):
 		return "invalid_mass"
