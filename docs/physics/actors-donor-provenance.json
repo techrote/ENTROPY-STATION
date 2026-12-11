@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "behavioral_reference_only_no_donor_implementation_copied",
+  "repository": "https://github.com/techrote/cybersand",
+  "reference_commit": "05e8049054bc3b7ef8c87a809ffd1c57fcba972e",
+  "rights": "Public project licence and redistribution permission not established; all ES actor implementation is original.",
+  "recovery_caveat": "File basenames, byte lengths and hashes recovered from intake records; full original path index awaits parent intake reconciliation.",
+  "inspected": [
+    {
+      "name": "player_acrobat_controller.gd",
+      "bytes": 12551,
+      "sha256": "9cf4d6a65a9c8d7ee1c94179c53aaaf4e118662b52e4ad9469c78deef3fb04a7"
+    },
+    {
+      "name": "physical_actor_rig.gd",
+      "bytes": 101471,
+      "sha256": "694af757cc295e724d3d480f22444647f59a863ed06a1e568de1f4de2f912a16"
+    },
+    {
+      "name": "actor_rig_motor.gd",
+      "bytes": 57408,
+      "sha256": "2a876dcd7e7dd9b9506dd278f81090f1fab011b7bc8006886d2d4d796f6b5c90"
+    },
+    {
+      "name": "actor_rig_actuation.gd",
+      "bytes": 12268,
+      "sha256": "78ba62edbffcf9af9e0f4f1b35831dd29d5ad67bc60e7b2ecbfd78fee59ae251"
+    },
+    {
+      "name": "physical_flight_controller.gd",
+      "bytes": 7407,
+      "sha256": "47ce24b4253d8e4f7aee2d79bc329d258125c540a999e0151e7b4d034b73268"
+    },
+    {
+      "name": "physical_flight_profile.gd",
+      "bytes": 9567,
+      "sha256": "82e9e7f156c29d9baf0fd4c6ac36ff6a130467e4209b7b28d22030554f57a440"
+    },
+    {
+      "name": "player_vehicle_controller.gd",
+      "bytes": 6328,
+      "sha256": "c20ab7420bde632b2d77efe1e17f3bc82910d2b8f07e1612890f05fac624f6d2"
+    }
+  ],
+  "lessons": [
+    "Separate actuation, profile and state from body adapters.",
+    "Bound translation and rotational assistance while retaining inertial flight.",
+    "Preserve contact-scoped jumps, finite recovery authority and object reaction.",
+    "Reject pixel terrain/cell collision, material rendering and Workbench dependencies."
+  ]
+}
