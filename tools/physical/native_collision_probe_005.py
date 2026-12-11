@@ -134,7 +134,18 @@ def run_instruments(output, build_receipt):
     if failures2d != diagnostic2d["failed_scenarios"] or (row["returncode"] == 0) != (failures2d == 0):
         raise RuntimeError("New native 2D checks and process exit disagree")
     result["index_2d"] = {**witness, **diagnostic2d}
-    result["status"] = "COMPLETE_ADVERSE" if failures or failures3d or failures2d else "COMPLETE_BOUNDED_PASS"
+    support_failures = 0
+    if "capsule_support_3d" in paths:
+        row, values, witness = authenticated_run(paths["capsule_support_3d"], "native-capsule-support",
+            "ES_NATIVE_CAPSULE_SUPPORT005 ", output, build_receipt)
+        if len(values) != 1 or values[0]["checks"] != 298 or len(values[0]["rows"]) != 298:
+            raise RuntimeError("Additional capsule support instrument is incomplete")
+        diagnostic_support = values[0]
+        support_failures = sum(not c["pass"] for c in diagnostic_support["rows"])
+        if support_failures != diagnostic_support["failures"] or (row["returncode"] == 0) != (support_failures == 0):
+            raise RuntimeError("Capsule support checks and process exit disagree")
+        result["capsule_support_3d"] = {**witness, **diagnostic_support}
+    result["status"] = "COMPLETE_ADVERSE" if failures or failures3d or failures2d or support_failures else "COMPLETE_BOUNDED_PASS"
     write_json(output / "native-collision-observations.json", result)
     print("ES_COLLISION005_NATIVE " + json.dumps({"status": result["status"],
         "mode": build["mode"], "historical_failed_checks": failures, "geometry_failed_checks": failures3d,
@@ -157,6 +168,7 @@ def build_run(args):
         "cooperative_bvh_join": args.cooperative_bvh_join, "empty_contact_recycle": args.empty_contact_recycle,
         "relative_rotation": args.relative_rotation,
         "gap_continuation": args.gap_continuation,
+        "capsule_support": args.capsule_support,
         "incremental_compilation": False}
     build_receipt = output / "native-collision-build.json"
     started = time.monotonic()
@@ -194,11 +206,17 @@ def build_run(args):
         if args.gap_continuation:
             from native_gap_continuation_005 import apply_gap_continuation
             derivations.append(apply_gap_continuation(sources["rapier3d"], native_output, "3d"))
+        if args.capsule_support:
+            from native_capsule_support_005 import apply_capsule_speculative_support, apply_capsule_feature_refresh
+            derivations.extend([apply_capsule_speculative_support(sources["parry3d"], native_output),
+                apply_capsule_feature_refresh(sources["rapier3d"], native_output)])
         receipt["native_derivations"] = derivations
         project = work / "probe"; (project / "src").mkdir(parents=True)
         instruments = [("historical_momentum", "native_momentum_probe.rs", "momentum.rs"),
             ("collision_3d", "native_collision_005.rs", "collision.rs"),
             ("index_2d", "native_collision_index_005_2d.rs", "index2d.rs")]
+        if args.capsule_support:
+            instruments.append(("capsule_support_3d", "native_capsule_support_oracle_005.rs", "capsule_support.rs"))
         if sha256(ROOT / "tools/physical/native_momentum_probe.rs") != PROBE_SOURCE_SHA256:
             raise RuntimeError("Original synchronized native instrument bytes changed")
         receipt["instruments"] = []
@@ -320,6 +338,7 @@ def main():
     build.add_argument("--empty-contact-recycle", action="store_true")
     build.add_argument("--relative-rotation", action="store_true")
     build.add_argument("--gap-continuation", action="store_true")
+    build.add_argument("--capsule-support", action="store_true")
     comparison = sub.add_parser("compare")
     for name in ("reference", "candidate", "output"): comparison.add_argument("--" + name, type=Path, required=True)
     comparison.add_argument("--require-discovery-equivalence", action="store_true")

@@ -41,6 +41,7 @@ def build_run(args):
         "cohort": args.cohort,
         "relative_rotation": args.relative_rotation,
         "gap_continuation": args.gap_continuation,
+        "capsule_support": args.capsule_support,
         "operational_probe_workers": 1, "worker_scope": "geometry causality only; two-worker application gates are separate"}
     build = output / "operational-build.json"
     started = time.monotonic()
@@ -68,6 +69,10 @@ def build_run(args):
         if args.contact_mechanism == "empty-recycle":
             from native_contact_recycle_005 import apply_empty_contact_recycle
             receipt["contact_mechanism_derivation"] = apply_empty_contact_recycle(sources["rapier3d"], native, "3d")
+        if args.capsule_support:
+            from native_capsule_support_005 import apply_capsule_speculative_support, apply_capsule_feature_refresh
+            receipt["capsule_support_derivation"] = [apply_capsule_speculative_support(sources["parry3d"], native),
+                apply_capsule_feature_refresh(sources["rapier3d"], native)]
         project = work / "probe"; (project / "src").mkdir(parents=True)
         historical = ROOT / "tools/physical/native_momentum_probe.rs"
         fragment = ROOT / "tools/physical/native_collision_operational_005.rs"
@@ -139,6 +144,7 @@ def build_run(args):
             "cohort": args.cohort,
             "relative_rotation": args.relative_rotation,
             "gap_continuation": args.gap_continuation,
+            "capsule_support": args.capsule_support,
             "scenarios": [{k: v for k, v in s.items() if k not in ("trajectory", "first_contact_incoming_witness")} for s in scenarios]}
         write_json(output / "operational-observations.json", report)
         print(json.dumps({k: report[k] for k in ("status", "mode", "checks", "failures", "scenario_count")}), flush=True)
@@ -158,6 +164,7 @@ def main():
     parser.add_argument("--cohort", choices=("operational", "phase"), default="operational")
     parser.add_argument("--relative-rotation", action="store_true", help="Separate actual-Sweep rotational admission experiment")
     parser.add_argument("--gap-continuation", action="store_true", help="Query-only shell continuation after an earlier CCD substep")
+    parser.add_argument("--capsule-support", action="store_true", help="Geometrically certified speculative capsule support plus incomplete-feature refresh; requires empty-recycle")
     parser.add_argument("--disable-contact-recycling", action="store_true", help="Separate diagnostic parameter control; never selected implicitly")
     for name in ("work", "output", "target", "cache"): parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--seed-root", type=Path, help="Recovered exact wrapper Cargo.toml/Cargo.lock directory")
