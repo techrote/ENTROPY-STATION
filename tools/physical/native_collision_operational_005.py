@@ -67,6 +67,8 @@ def build_run(args):
         (seed / "src/lib.rs").write_text("// Authenticated original wrapper lock metadata only.\n")
         for name in SEED_BLOBS: shutil.copy2(seed / name, output / ("wrapper-original-" + name))
         original_lock = (seed / "Cargo.lock").read_bytes()
+        command(["cargo", "+" + RUST_TOOLCHAIN, "fetch", "--locked",
+            *(["--offline"] if args.seed_root else [])], seed, output, "seed-fetch", receipt)
         data = metadata(command(["cargo", "+" + RUST_TOOLCHAIN, "metadata", "--locked", "--offline", "--format-version=1",
             "--features", "serde-serialize,parallel,single-dim3,api-custom"], seed, output, "wrapper-features", receipt))
         features = resolved_features(data); receipt["wrapper_3d_feature_union"] = features
