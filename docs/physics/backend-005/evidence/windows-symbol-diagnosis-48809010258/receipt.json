@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+  "source_commit": "47d4d22291403cefd49f3c0f4adf93c343c97f83",
+  "run_id": 48809010258,
+  "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48809010258",
+  "artifact_id": 16538710201,
+  "artifact_sha256": "a552c4454c3cf3399d800028307db93a8a32dc56a42b91aaae0348fd8e6e8141",
+  "artifact_bytes": 62105104,
+  "instrumentation": "Matching release-profile PDBs for accompanying rebuilt stock-native libraries; not symbol substitution for upstream release DLLs",
+  "findings": [
+    {
+      "case": "attempt-2-spacecraft_scaling-2threads",
+      "dimension": "2d",
+      "stack": "observations/attempt-2-spacecraft_scaling-2threads/native-dump/stacks-7700.txt"
+    },
+    {
+      "case": "attempt-3-spacecraft_scaling-2threads",
+      "dimension": "3d",
+      "stack": "observations/attempt-3-spacecraft_scaling-2threads/native-dump/stacks-1760.txt"
+    },
+    {
+      "case": "attempt-3-actors-2threads",
+      "dimension": "3d",
+      "stack": "observations/attempt-3-actors-2threads/native-dump/stacks-5440.txt"
+    }
+  ],
+  "causal_observation": "Each reproduced stall has the owning Rapier worker blocked in PhysicsPipeline::join_deferred_bvh_optimize -> std::sync::mpsc::Receiver::recv. The peer Rapier worker is sleeping and the application thread waits in ThreadPool::install. The separately deterministic native owner-queue regression exercises this same deferred optimizer and join, and the cooperative correction preserves the optimized tree and pipeline trajectories.",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "complete_artifact_file_inventory": [
+    {
+      "path": "native/b73d84c8e78f4fbd-rapier2d-0.36.1.crate",
+      "bytes": 796697,
+      "sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d"
+    },
+    {
+      "path": "native/033e2edc815d61ab-rapier3d-0.36.1.crate",
+      "bytes": 872641,
+      "sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317"
+    },
+    {
+      "path": "native/binaries/2d/editor/godot_rapier.dll",
+      "bytes": 11461632,
+      "sha256": "dce86b91ecf7b4fea07410d406091db6445be850cda179460c36c9a04c2de35e"
+    },
+    {
+      "path": "native/binaries/2d/runtime/godot_rapier.dll",
+      "bytes": 11386368,
+      "sha256": "b02bed552a5046ac02e4b07de6d1b190e7a5fd8bf12e6db2445d54d8ab139a65"
+    },
+    {
+      "path": "native/binaries/3d/editor/godot_rapier.dll",
+      "bytes": 12710912,
+      "sha256": "a1f48341115eab3a54eeda86b1eb2439bef6b07473a3cbe5f69f24560a85c707"
+    },
+    {
+      "path": "native/binaries/3d/runtime/godot_rapier.dll",
+      "bytes": 12635136,
+      "sha256": "98f1dbe1ab07204402739cd33d37346487ea1acf759809dd9a370dd43529799f"
+    },
+    {
+      "path": "native/build-2d-editor.log",
+      "bytes": 372,
+      "sha256": "21b36dafda55b72a0b1124678dd6175bc6b3c9f5b2a288dee7a41c937fb0f7a8"
+    },
+    {
+      "path": "native/build-2d-runtime.log",
+      "bytes": 2837,
+      "sha256": "726a215d78a6433918dc95786c80f6c718de73d9bdce6c20b82330d52a2973f3"
+    },
+    {
+      "path": "native/build-3d-editor.log",
+      "bytes": 253,
+      "sha256": "6ee1afce3161fe684bd32a42328bab5b6d9d074c6b18e4938a994a260ce63c0d"
+    },
+    {
+      "path": "native/build-3d-runtime.log",
+      "bytes": 1014,
+      "sha256": "c14e7615d33f0ed8600bc5539663dcf7ed9c0f70ab6dfd83edf999cc21e473e2"
+    },
+    {
+      "path": "native/Cargo.candidate.toml",
+      "bytes": 3642,
+      "sha256": "16777997c3fc3d3c8b7807b6f63f527371ea2f8cba59e177b67d790254e07999"
+    },
+    {
+      "path": "native/cargo.log",
+      "bytes": 325,
+      "sha256": "7d47df4d36ec90efc37e030da10e14e59bc227c03728b6bfe0c0e4c5b5b30d2c"
+    },
+    {
+      "path": "native/Cargo.original.lock",
+      "bytes": 30467,
+      "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee"
+    },
+    {
+      "path": "native/Cargo.original.toml",
+      "bytes": 3344,
+      "sha256": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb"
+    },
+    {
+      "path": "native/Cargo.resolved.lock",
+      "bytes": 30231,
+      "sha256": "67221c98128c67af813d011e9618c9551ec5ad0fc8b2139d78fec9703af56948"
+    },
+    {
+      "path": "native/dump-api.log",
+      "bytes": 141,
+      "sha256": "9d88765c64630aa0556d1044013a1fdacc7928cc0617afa9dca64709bbb97097"
+    },
+    {
+      "path": "native/features-2d-editor.log",
+      "bytes": 40920,
+      "sha256": "06b86d998b30c50922da385bf95adeb50967ef1843b3ac91101f619ec8cc65ff"
+    },
+    {
+      "path": "native/features-2d-runtime.log",
+      "bytes": 40260,
+      "sha256": "c48843d71b39dc19d5d4652a92ca1cdb4f4aae5188a9666f3b5a3620fa60e34f"
+    },
+    {
+      "path": "native/features-3d-editor.log",
+      "bytes": 41236,
+      "sha256": "96d5edf90f76e101b222f28c4f2bf90b8b4435e6d1ebcf6e74024b340ec63795"
+    },
+    {
+      "path": "native/features-3d-runtime.log",
+      "bytes": 40576,
+      "sha256": "408269e65e8325ce0a3f36f0485e2738a1becffafc5ebe0086650a34b965746f"
+    },
+    {
+      "path": "native/fetch-original-locked.log",
+      "bytes": 3807,
+      "sha256": "2fe6f83b26689593606a0c6414666a10fdfcb625e2b1d36acf26cd8966579c21"
+    },
+    {
+      "path": "native/generated-api/extension_api.json",
+      "bytes": 6965057,
+      "sha256": "d0e4c08c03b165156dabe6bfb6a906baf0069189f62035341230a246c86d6986"
+    },
+    {
+      "path": "native/generated-api/gdextension_interface.h",
+      "bytes": 142425,
+      "sha256": "640b48188708ba0016f8d7ace9e0e1d3279a41fa1226c59ff3193b15538bd254"
+    },
+    {
+      "path": "native/native-build-progress.json",
+      "bytes": 42187,
+      "sha256": "017ea898c36a5b5ad8fa1dddab58fa98327d48d8701f20217ce6c5713ed9de18"
+    },
+    {
+      "path": "native/native-build.json",
+      "bytes": 42224,
+      "sha256": "7c8995321f2d6149def9c1d9a061e5dd3691557904c30dbf60156a0c2a412da6"
+    },
+    {
+      "path": "native/native-candidate.json",
+      "bytes": 6077,
+      "sha256": "8ad2f9f682a0b11bc84f9864bf9da26ff5bb57422d6986d4749a6cdd100b272c"
+    },
+    {
+      "path": "native/rapier2d-source-Cargo.toml",
+      "bytes": 8097,
+      "sha256": "e9a9a737865ac4d3fd7f1aebc7207e1b9390f58206d1df7fa99dd9963754c807"
+    },
+    {
+      "path": "native/rapier3d-source-Cargo.toml",
+      "bytes": 11236,
+      "sha256": "7eb35b3528eb76b1407bd57412d39eaa1955a1bad26421a01d3b255a159ae62d"
+    },
+    {
+      "path": "native/resolve-native-sources.log",
+      "bytes": 491827,
+      "sha256": "4c3178b05b777f40fc7776522bef2ba7041e5be377ce83ef17f9033d890f533c"
+    },
+    {
+      "path": "native/rustc.log",
+      "bytes": 194,
+      "sha256": "e8b20add2bc8286eed0085fbff1207c7d4bed09b98c2dae58cff89dff7d43a99"
+    },
+    {
+      "path": "native/source-checkout.log",
+      "bytes": 85,
+      "sha256": "76d7957edf423003053e38fa84eb3e81756ff0ed84307a87c10b5e47f3f97c60"
+    },
+    {
+      "path": "native/source-eol.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/source-fetch.log",
+      "bytes": 132,
+      "sha256": "bf92101acea5a2706f8d544f25a0c36594283a562699da277c07f635d5bb1eeb"
+    },
+    {
+      "path": "native/source-identity.log",
+      "bytes": 41,
+      "sha256": "1f431eb78a90169514f9c07b1aaaa6ece1bf64c3faefc1704f81430400f52eee"
+    },
+    {
+      "path": "native/source-init.log",
+      "bytes": 77,
+      "sha256": "4cc8612e5d1250fd5311f84efbc2a59acac32b23c0f0fae1530abc8c67442571"
+    },
+    {
+      "path": "native/source-tree.log",
+      "bytes": 41,
+      "sha256": "148b365ae9be76aa1be55473fdd29978dd6f7a095ce6bd6d737560e1b84a52cd"
+    },
+    {
+      "path": "native/symbols/2d/editor/godot_rapier.pdb",
+      "bytes": 37949440,
+      "sha256": "99a076ea30d3ec3d8138574699f8d2cb087752e9ffa579b402bb8a72b07759df"
+    },
+    {
+      "path": "native/symbols/2d/runtime/godot_rapier.pdb",
+      "bytes": 37818368,
+      "sha256": "4d57c59cc4df0f0fd891da1a8d42a5024ec0cf4078a0366ffd637edf5c8bd515"
+    },
+    {
+      "path": "native/symbols/3d/editor/godot_rapier.pdb",
+      "bytes": 40390656,
+      "sha256": "14d659c8a5d5c1cb3c03f246f5ff4cac7591b28d0154754dca9308dd31cbf950"
+    },
+    {
+      "path": "native/symbols/3d/runtime/godot_rapier.pdb",
+      "bytes": 40251392,
+      "sha256": "d03707d714df4843c6e3bfa68b4c85be6a78ca4b6f507a8b456b3bec039b7f0f"
+    },
+    {
+      "path": "native/toolchain-notices/COPYRIGHT-library.html",
+      "bytes": 425661,
+      "sha256": "af70aaabed1b73e872f14f9130db37e09f3f4d73a5f7c598b9173697a5d2729f"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/Apache-2.0.txt",
+      "bytes": 10280,
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/BSD-2-Clause.txt",
+      "bytes": 1267,
+      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/CC-BY-SA-4.0.txt",
+      "bytes": 20137,
+      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/GCC-exception-3.1.txt",
+      "bytes": 3320,
+      "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/GPL-2.0-only.txt",
+      "bytes": 17642,
+      "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/GPL-3.0-or-later.txt",
+      "bytes": 34795,
+      "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/ISC.txt",
+      "bytes": 730,
+      "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/LLVM-exception.txt",
+      "bytes": 919,
+      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/MIT.txt",
+      "bytes": 1078,
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/NCSA.txt",
+      "bytes": 1676,
+      "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/OFL-1.1.txt",
+      "bytes": 4016,
+      "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd"
+    },
+    {
+      "path": "native/toolchain-notices/licenses/Unicode-3.0.txt",
+      "bytes": 1995,
+      "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443"
+    },
+    {
+      "path": "native/toolchain-notices/notice-manifest.json",
+      "bytes": 2323,
+      "sha256": "3efedebf40e83006a3ee2ad50e2d6006aff0e05459d97ebdc0394aeecaaee782"
+    },
+    {
+      "path": "native/wrapper-delta.log",
+      "bytes": 1420,
+      "sha256": "bc2569bdecd00345a60f7ca57d8ca3c51edecc397aaf2004227d229667a353d9"
+    },
+    {
+      "path": "native/wrapper-LICENSE",
+      "bytes": 1102,
+      "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8"
+    },
+    {
+      "path": "native/wrapper.patch",
+      "bytes": 1469,
+      "sha256": "d0a060ab104e1599cdca35cc27d44314de4f2ab83860adc158e4584e90521343"
+    },
+    {
+      "path": "observations/attempt-1-actors-1threads/process.log",
+      "bytes": 11403,
+      "sha256": "f28432a8973c268d3ed416fe0224f97f5106d4ac0ccc9e77b70672f9fac37451"
+    },
+    {
+      "path": "observations/attempt-1-spacecraft_scaling-1threads/process.log",
+      "bytes": 12486,
+      "sha256": "b9accc2fce82b1cc235828e87f9c0ce663a1431894ff591b542dc00259193726"
+    },
+    {
+      "path": "observations/attempt-1-actors-2threads/process.log",
+      "bytes": 11403,
+      "sha256": "a4a220e98f1227b4b345f9fec7bc1d91728f5b76ec509d7f3fae7bf67ccc06d2"
+    },
+    {
+      "path": "observations/attempt-1-spacecraft_scaling-2threads/process.log",
+      "bytes": 12402,
+      "sha256": "133abb5a8f69165a91feed8441a3ed866bb056ddfe891bc794d532764189a6fe"
+    },
+    {
+      "path": "observations/attempt-2-actors-1threads/process.log",
+      "bytes": 11416,
+      "sha256": "41b68175c800abf1280d0d976831ccdd936e03bdbb596fda1dc5943ddcd00fea"
+    },
+    {
+      "path": "observations/attempt-2-actors-2threads/process.log",
+      "bytes": 11403,
+      "sha256": "d96b15a00e6095d6617a0190b22e3d570a85903af80a3f3c9ab7c9c946a7d1a0"
+    },
+    {
+      "path": "observations/attempt-2-spacecraft_scaling-1threads/process.log",
+      "bytes": 12423,
+      "sha256": "36bab4e5e29dc6ccbdb8921c36538b46eb85d0e88dab972f8234f913f6c74efd"
+    },
+    {
+      "path": "observations/attempt-2-spacecraft_scaling-2threads/dump-command.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "observations/attempt-2-spacecraft_scaling-2threads/native-dump/process-4124.dmp",
+      "bytes": 169403,
+      "sha256": "428e3d3410ee7a43dd9f3892cc5d2140d0d91eaf9f3a94a427e1c85b6ecada76"
+    },
+    {
+      "path": "observations/attempt-2-spacecraft_scaling-2threads/native-dump/process-7700.dmp",
+      "bytes": 170171,
+      "sha256": "04f60b76e0e2a7b4ab7a0fef563a8cec14ff531c43bd20a9377c36259366f98f"
+    },
+    {
+      "path": "observations/attempt-2-spacecraft_scaling-2threads/native-dump/processes.json",
+      "bytes": 24427,
+      "sha256": "06a519e61a3a1fac92ed3c0ee3b58a52876d1ff26c6d55997c6882f97c5a7066"
+    },
+    {
+      "path": "observations/attempt-2-spacecraft_scaling-2threads/native-dump/stacks-4124.txt",
+      "bytes": 6149,
+      "sha256": "78cebf109618e223ac11fba74cdd912661574619b44ed0a75f5270798c4020e9"
+    },
+    {
+      "path": "observations/attempt-2-spacecraft_scaling-2threads/native-dump/stacks-7700.txt",
+      "bytes": 41877,
+      "sha256": "074500cfd31d1895ec617999290f48d18fd706180d8fb3f70c31667453104bc6"
+    },
+    {
+      "path": "observations/attempt-2-spacecraft_scaling-2threads/process.log",
+      "bytes": 2402,
+      "sha256": "d5fbc177425c6373da8352ed11128a45031a946667f7d896d830b26fb818c744"
+    },
+    {
+      "path": "observations/attempt-3-actors-1threads/process.log",
+      "bytes": 11416,
+      "sha256": "eb90cd512fd4b6242eeb8db0729dc128ceb5f1796a576dc549fef815b540fe23"
+    },
+    {
+      "path": "observations/attempt-3-actors-2threads/dump-command.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "observations/attempt-3-actors-2threads/native-dump/process-5440.dmp",
+      "bytes": 181977,
+      "sha256": "965b4a21a744431e3d005e96e5878254f5f9cc56d2819b91784495c702a106f6"
+    },
+    {
+      "path": "observations/attempt-3-actors-2threads/native-dump/process-7696.dmp",
+      "bytes": 168235,
+      "sha256": "ce2b91f143d45b4b4c5144c59cb06d915c87798c1573e739795318d9120b7daf"
+    },
+    {
+      "path": "observations/attempt-3-actors-2threads/native-dump/processes.json",
+      "bytes": 25009,
+      "sha256": "fbb72946719959dcb84e90d664d028ad97ee67d959ba91e1acd325fbb97bfb8b"
+    },
+    {
+      "path": "observations/attempt-3-actors-2threads/native-dump/stacks-5440.txt",
+      "bytes": 52500,
+      "sha256": "bef1e475fe74a9e2c29487d4d877533678369532fa1a681e7f017a51a05a370c"
+    },
+    {
+      "path": "observations/attempt-3-actors-2threads/native-dump/stacks-7696.txt",
+      "bytes": 6135,
+      "sha256": "b4c94030445146527a6db3c643c3aed2b3b04b0f0914a721207457e80d41b061"
+    },
+    {
+      "path": "observations/attempt-3-actors-2threads/process.log",
+      "bytes": 1598,
+      "sha256": "6b64f2b3a59752e051b0a8905b3e5b5586d0fe3334e3e3bc2c31327516655510"
+    },
+    {
+      "path": "observations/attempt-3-spacecraft_scaling-1threads/process.log",
+      "bytes": 12376,
+      "sha256": "d5905c15d9bdc097f23b7b5c82e23be54d2bef88885f8d1f271c59254ddba9ea"
+    },
+    {
+      "path": "observations/attempt-3-spacecraft_scaling-2threads/dump-command.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "observations/attempt-3-spacecraft_scaling-2threads/native-dump/process-1760.dmp",
+      "bytes": 183785,
+      "sha256": "4ca8851725e58136554c70931653d134f2698f4a6860481e8ead573ea76d5db4"
+    },
+    {
+      "path": "observations/attempt-3-spacecraft_scaling-2threads/native-dump/process-7252.dmp",
+      "bytes": 167947,
+      "sha256": "0bfba3da264ff0db6e8371616b8af05075371ea9ec06053f1af3dd166a4bc979"
+    },
+    {
+      "path": "observations/attempt-3-spacecraft_scaling-2threads/native-dump/processes.json",
+      "bytes": 25034,
+      "sha256": "c6077ebdfdae6b350d8d530e233a14d03431458c99a6baca51eae01eba517f60"
+    },
+    {
+      "path": "observations/attempt-3-spacecraft_scaling-2threads/native-dump/stacks-1760.txt",
+      "bytes": 52496,
+      "sha256": "7613f38cecf46d484c1c7b8336eee10972b3716f78cbfc32c77590edf93b43ee"
+    },
+    {
+      "path": "observations/attempt-3-spacecraft_scaling-2threads/native-dump/stacks-7252.txt",
+      "bytes": 6147,
+      "sha256": "ca52d66900aa65482b5be978a963f60e5adf193e4167b7d9d181bcdc3eadf6d3"
+    },
+    {
+      "path": "observations/attempt-3-spacecraft_scaling-2threads/process.log",
+      "bytes": 3123,
+      "sha256": "48e8ff9acc91b7513f45254cea86853be066c5a266e144c9cee20d456fed8f95"
+    },
+    {
+      "path": "observations/import.log",
+      "bytes": 10479,
+      "sha256": "89d624ae06dd853e48e0a8c59b9d82699bc1c8fe5ad0d8051c63ed6ddbcc05f5"
+    },
+    {
+      "path": "observations/startup-diagnostic.json",
+      "bytes": 204973,
+      "sha256": "8ff7368335ba97fd03f898cf52c7ec01fabc5efd3b97f4f2f2ed90c724d6e5e2"
+    }
+  ],
+  "retained_evidence": {
+    "path": "observations-and-provenance.zip",
+    "sha256": "44671cfeaa414ae639c81d067908b3ad9079f879ffaf6d63381ea2c3aee5df33",
+    "bytes": 746016,
+    "scope": "Complete nonbinary logs, receipts and source/API provenance; exact DLL/PDB/minidumps retained in authenticated Actions artifact with every payload hash listed here"
+  }
+}

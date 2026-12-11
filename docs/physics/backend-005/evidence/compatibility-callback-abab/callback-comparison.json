@@ -1,0 +1,4207 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_CALLBACK_COMPARISON",
+  "scope": "Existing script/control callback fixture only",
+  "native_solver_cost_measured": false,
+  "renderer_cost_measured": false,
+  "hardware_owner_acceptance": false,
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "available_cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "applied_cpu_affinity": [
+    0,
+    1
+  ],
+  "order": [
+    "A",
+    "B",
+    "A",
+    "B"
+  ],
+  "runs": [
+    {
+      "command": [
+        "/workspace/scratch/9e5d3d50aae9/compatibility-stage-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/9e5d3d50aae9/compatibility-perf-a-stage",
+        "--script",
+        "res://tests/physical/spacecraft_scaling_test.gd"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 29.681567472000097,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "1-A.log",
+      "label": "A",
+      "order": 1,
+      "result": {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 130,
+        "evidence_class": "hosted_headless_callback_cost_and_functional_equivalence",
+        "failures": 0,
+        "metrics": {
+          "active_body_scaling": [
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 45762.0,
+                "mean": 991.591666666667,
+                "p50": 397.0,
+                "p95": 791.0,
+                "p99": 6795.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.10422,
+              "host_tick_interval_us": {
+                "max": 89460.0,
+                "mean": 16596.6833333333,
+                "p50": 13954.0,
+                "p95": 21088.0,
+                "p99": 42164.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 45762.0,
+                "mean": 991.591666666667,
+                "p50": 397.0,
+                "p95": 791.0,
+                "p99": 6795.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 169670.0,
+                "mean": 2762.3,
+                "p50": 741.0,
+                "p95": 1402.0,
+                "p99": 16204.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.386466,
+              "host_tick_interval_us": {
+                "max": 234778.0,
+                "mean": 17696.6583333333,
+                "p50": 13999.0,
+                "p95": 21759.0,
+                "p99": 45940.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 169670.0,
+                "mean": 2762.3,
+                "p50": 741.0,
+                "p95": 1402.0,
+                "p99": 16204.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 24890.0,
+                "mean": 4721.525,
+                "p50": 3877.0,
+                "p95": 6715.0,
+                "p99": 12002.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.248402,
+              "host_tick_interval_us": {
+                "max": 40608.0,
+                "mean": 16567.9,
+                "p50": 14153.0,
+                "p95": 22253.0,
+                "p99": 30123.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 13996.0,
+                "mean": 590.190625,
+                "p50": 475.0,
+                "p95": 863.0,
+                "p99": 1235.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 47493.0,
+                "mean": 3083.025,
+                "p50": 1932.0,
+                "p95": 3780.0,
+                "p99": 28520.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.261588,
+              "host_tick_interval_us": {
+                "max": 90313.0,
+                "mean": 16655.3,
+                "p50": 14123.0,
+                "p95": 21869.0,
+                "p99": 40542.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 27733.0,
+                "mean": 385.378125,
+                "p50": 235.0,
+                "p95": 505.0,
+                "p99": 2114.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 28469.0,
+                "mean": 8690.16666666667,
+                "p50": 8247.0,
+                "p95": 11233.0,
+                "p99": 13320.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.265675,
+              "host_tick_interval_us": {
+                "max": 33534.0,
+                "mean": 16665.3583333333,
+                "p50": 14196.0,
+                "p95": 24932.0,
+                "p99": 26100.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 13912.0,
+                "mean": 271.567708333333,
+                "p50": 246.0,
+                "p95": 376.0,
+                "p99": 611.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 92296.0,
+                "mean": 19188.0333333333,
+                "p50": 16172.0,
+                "p95": 26168.0,
+                "p99": 52224.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.81379,
+              "host_tick_interval_us": {
+                "max": 97035.0,
+                "mean": 20497.0666666667,
+                "p50": 17145.0,
+                "p95": 27398.0,
+                "p99": 71170.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 27317.0,
+                "mean": 599.626041666667,
+                "p50": 484.0,
+                "p95": 773.0,
+                "p99": 1228.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 12354.0,
+                "mean": 894.683333333333,
+                "p50": 426.0,
+                "p95": 1660.0,
+                "p99": 10104.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.262289,
+              "host_tick_interval_us": {
+                "max": 45632.0,
+                "mean": 16563.9666666667,
+                "p50": 13937.0,
+                "p95": 22006.0,
+                "p99": 37048.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 12354.0,
+                "mean": 894.683333333333,
+                "p50": 426.0,
+                "p95": 1660.0,
+                "p99": 10104.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 23651.0,
+                "mean": 1325.11666666667,
+                "p50": 928.0,
+                "p95": 1556.0,
+                "p99": 9109.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.26494,
+              "host_tick_interval_us": {
+                "max": 62108.0,
+                "mean": 16691.1083333333,
+                "p50": 13956.0,
+                "p95": 21357.0,
+                "p99": 46317.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 23651.0,
+                "mean": 1325.11666666667,
+                "p50": 928.0,
+                "p95": 1556.0,
+                "p99": 9109.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 34881.0,
+                "mean": 6865.55833333333,
+                "p50": 6016.0,
+                "p95": 10344.0,
+                "p99": 26561.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.257893,
+              "host_tick_interval_us": {
+                "max": 48135.0,
+                "mean": 16597.775,
+                "p50": 14271.0,
+                "p95": 26807.0,
+                "p99": 44770.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 30248.0,
+                "mean": 858.194791666667,
+                "p50": 743.0,
+                "p95": 1204.0,
+                "p99": 3201.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 41161.0,
+                "mean": 3726.66666666667,
+                "p50": 2891.0,
+                "p95": 5317.0,
+                "p99": 27635.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.264277,
+              "host_tick_interval_us": {
+                "max": 63063.0,
+                "mean": 16708.1166666667,
+                "p50": 14003.0,
+                "p95": 22997.0,
+                "p99": 41423.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 30710.0,
+                "mean": 465.833333333333,
+                "p50": 347.0,
+                "p95": 700.0,
+                "p99": 2123.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 115101.0,
+                "mean": 11487.275,
+                "p50": 8374.0,
+                "p95": 16796.0,
+                "p99": 56215.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.466922,
+              "host_tick_interval_us": {
+                "max": 133108.0,
+                "mean": 18346.4333333333,
+                "p50": 14231.0,
+                "p95": 25085.0,
+                "p99": 81625.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 26534.0,
+                "mean": 358.97734375,
+                "p50": 262.0,
+                "p95": 480.0,
+                "p99": 1358.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 115127.0,
+                "mean": 19404.6833333333,
+                "p50": 16286.0,
+                "p95": 25953.0,
+                "p99": 63561.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.906016,
+              "host_tick_interval_us": {
+                "max": 121332.0,
+                "mean": 20408.675,
+                "p50": 16735.0,
+                "p95": 27251.0,
+                "p99": 90876.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 42149.0,
+                "mean": 606.396354166667,
+                "p50": 500.0,
+                "p95": 848.0,
+                "p99": 1360.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            }
+          ],
+          "equivalence_requirement": "exact Variant/PackedFloat64Array equality; no numerical tolerance",
+          "exact_allocation_comparisons": 552,
+          "exact_step_comparisons": 414,
+          "sample_scope": "actual callback sums and wall tick intervals; no renderer or owner hardware acceptance"
+        },
+        "retained_failures": [],
+        "suite": "spacecraft_scaling"
+      },
+      "pass": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/9e5d3d50aae9/compatibility-stage-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/9e5d3d50aae9/compatibility-qualified-stage",
+        "--script",
+        "res://tests/physical/spacecraft_scaling_test.gd"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 28.09881218300052,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "2-B.log",
+      "label": "B",
+      "order": 2,
+      "result": {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 130,
+        "evidence_class": "hosted_headless_callback_cost_and_functional_equivalence",
+        "failures": 0,
+        "metrics": {
+          "active_body_scaling": [
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 29615.0,
+                "mean": 849.9,
+                "p50": 370.0,
+                "p95": 1811.0,
+                "p99": 3467.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.091777,
+              "host_tick_interval_us": {
+                "max": 69781.0,
+                "mean": 16725.5916666667,
+                "p50": 13967.0,
+                "p95": 21817.0,
+                "p99": 29257.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 29615.0,
+                "mean": 849.9,
+                "p50": 370.0,
+                "p95": 1811.0,
+                "p99": 3467.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 30147.0,
+                "mean": 1356.71666666667,
+                "p50": 487.0,
+                "p95": 2028.0,
+                "p99": 19949.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.257482,
+              "host_tick_interval_us": {
+                "max": 64099.0,
+                "mean": 16633.4166666667,
+                "p50": 13894.0,
+                "p95": 21033.0,
+                "p99": 42786.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 30147.0,
+                "mean": 1356.71666666667,
+                "p50": 487.0,
+                "p95": 2028.0,
+                "p99": 19949.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 43670.0,
+                "mean": 4961.325,
+                "p50": 3843.0,
+                "p95": 7069.0,
+                "p99": 19180.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.266028,
+              "host_tick_interval_us": {
+                "max": 58174.0,
+                "mean": 16693.0166666667,
+                "p50": 14039.0,
+                "p95": 22392.0,
+                "p99": 44059.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 22181.0,
+                "mean": 620.165625,
+                "p50": 471.0,
+                "p95": 739.0,
+                "p99": 1972.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 34695.0,
+                "mean": 2749.0,
+                "p50": 2034.0,
+                "p95": 4344.0,
+                "p99": 14854.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.258226,
+              "host_tick_interval_us": {
+                "max": 77799.0,
+                "mean": 16694.75,
+                "p50": 13922.0,
+                "p95": 22524.0,
+                "p99": 47114.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 15007.0,
+                "mean": 343.625,
+                "p50": 234.0,
+                "p95": 549.0,
+                "p99": 2129.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 64241.0,
+                "mean": 7666.39166666667,
+                "p50": 6458.0,
+                "p95": 11695.0,
+                "p99": 13773.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.260235,
+              "host_tick_interval_us": {
+                "max": 113748.0,
+                "mean": 16686.0916666667,
+                "p50": 14063.0,
+                "p95": 22432.0,
+                "p99": 28050.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 14944.0,
+                "mean": 239.574739583333,
+                "p50": 196.0,
+                "p95": 380.0,
+                "p99": 707.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 55423.0,
+                "mean": 14419.9583333333,
+                "p50": 13305.0,
+                "p95": 19959.0,
+                "p99": 22160.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.271622,
+              "host_tick_interval_us": {
+                "max": 65681.0,
+                "mean": 16640.8,
+                "p50": 14128.0,
+                "p95": 21968.0,
+                "p99": 25936.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 25934.0,
+                "mean": 450.623697916667,
+                "p50": 404.0,
+                "p95": 629.0,
+                "p99": 893.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 22533.0,
+                "mean": 642.233333333333,
+                "p50": 311.0,
+                "p95": 684.0,
+                "p99": 4245.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.244691,
+              "host_tick_interval_us": {
+                "max": 130476.0,
+                "mean": 16678.7666666667,
+                "p50": 13852.0,
+                "p95": 20873.0,
+                "p99": 21606.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 22533.0,
+                "mean": 642.233333333333,
+                "p50": 311.0,
+                "p95": 684.0,
+                "p99": 4245.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 2500.0,
+                "mean": 663.908333333333,
+                "p50": 552.0,
+                "p95": 1198.0,
+                "p99": 2359.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.251878,
+              "host_tick_interval_us": {
+                "max": 21920.0,
+                "mean": 16671.6916666667,
+                "p50": 13847.0,
+                "p95": 20942.0,
+                "p99": 21028.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 2500.0,
+                "mean": 663.908333333333,
+                "p50": 552.0,
+                "p95": 1198.0,
+                "p99": 2359.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 95381.0,
+                "mean": 6132.425,
+                "p50": 4365.0,
+                "p95": 8387.0,
+                "p99": 9811.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.262278,
+              "host_tick_interval_us": {
+                "max": 134354.0,
+                "mean": 16663.4,
+                "p50": 14041.0,
+                "p95": 23953.0,
+                "p99": 28285.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 39930.0,
+                "mean": 766.553125,
+                "p50": 525.0,
+                "p95": 919.0,
+                "p99": 4578.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 10874.0,
+                "mean": 2259.73333333333,
+                "p50": 2010.0,
+                "p95": 2802.0,
+                "p99": 2920.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.252085,
+              "host_tick_interval_us": {
+                "max": 48001.0,
+                "mean": 16653.3333333333,
+                "p50": 13886.0,
+                "p95": 21268.0,
+                "p99": 21858.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 7040.0,
+                "mean": 282.466666666667,
+                "p50": 258.0,
+                "p95": 388.0,
+                "p99": 464.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 23519.0,
+                "mean": 8492.60833333333,
+                "p50": 7481.0,
+                "p95": 12002.0,
+                "p99": 18482.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.249565,
+              "host_tick_interval_us": {
+                "max": 37356.0,
+                "mean": 16562.5916666667,
+                "p50": 14345.0,
+                "p95": 24321.0,
+                "p99": 28297.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 9472.0,
+                "mean": 265.394010416667,
+                "p50": 220.0,
+                "p95": 360.0,
+                "p99": 641.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 27134.0,
+                "mean": 16804.1833333333,
+                "p50": 16430.0,
+                "p95": 19797.0,
+                "p99": 26206.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.496047,
+              "host_tick_interval_us": {
+                "max": 27586.0,
+                "mean": 17130.4916666667,
+                "p50": 16817.0,
+                "p95": 20255.0,
+                "p99": 26716.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 2341.0,
+                "mean": 525.130729166667,
+                "p50": 494.0,
+                "p95": 752.0,
+                "p99": 882.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            }
+          ],
+          "equivalence_requirement": "exact Variant/PackedFloat64Array equality; no numerical tolerance",
+          "exact_allocation_comparisons": 552,
+          "exact_step_comparisons": 414,
+          "sample_scope": "actual callback sums and wall tick intervals; no renderer or owner hardware acceptance"
+        },
+        "retained_failures": [],
+        "suite": "spacecraft_scaling"
+      },
+      "pass": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/9e5d3d50aae9/compatibility-stage-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/9e5d3d50aae9/compatibility-perf-a-stage",
+        "--script",
+        "res://tests/physical/spacecraft_scaling_test.gd"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 29.010052192999865,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "3-A.log",
+      "label": "A",
+      "order": 3,
+      "result": {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 130,
+        "evidence_class": "hosted_headless_callback_cost_and_functional_equivalence",
+        "failures": 0,
+        "metrics": {
+          "active_body_scaling": [
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 5058.0,
+                "mean": 484.033333333333,
+                "p50": 387.0,
+                "p95": 516.0,
+                "p99": 2396.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.073037,
+              "host_tick_interval_us": {
+                "max": 24629.0,
+                "mean": 16617.225,
+                "p50": 14084.0,
+                "p95": 20897.0,
+                "p99": 22127.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 5058.0,
+                "mean": 484.033333333333,
+                "p50": 387.0,
+                "p95": 516.0,
+                "p99": 2396.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 5651.0,
+                "mean": 670.166666666667,
+                "p50": 572.0,
+                "p95": 905.0,
+                "p99": 943.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.266944,
+              "host_tick_interval_us": {
+                "max": 34991.0,
+                "mean": 16700.1916666667,
+                "p50": 14047.0,
+                "p95": 20894.0,
+                "p99": 21693.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 5651.0,
+                "mean": 670.166666666667,
+                "p50": 572.0,
+                "p95": 905.0,
+                "p99": 943.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 9463.0,
+                "mean": 4265.85833333333,
+                "p50": 3914.0,
+                "p95": 5968.0,
+                "p99": 8322.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.251951,
+              "host_tick_interval_us": {
+                "max": 25757.0,
+                "mean": 16615.725,
+                "p50": 14087.0,
+                "p95": 21305.0,
+                "p99": 22763.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 2663.0,
+                "mean": 533.232291666667,
+                "p50": 467.0,
+                "p95": 792.0,
+                "p99": 1079.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 7133.0,
+                "mean": 2042.66666666667,
+                "p50": 1744.0,
+                "p95": 3315.0,
+                "p99": 4431.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.266807,
+              "host_tick_interval_us": {
+                "max": 22671.0,
+                "mean": 16680.1666666667,
+                "p50": 14077.0,
+                "p95": 21484.0,
+                "p99": 21912.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 4482.0,
+                "mean": 255.333333333333,
+                "p50": 207.0,
+                "p95": 434.0,
+                "p99": 696.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 39467.0,
+                "mean": 10091.9,
+                "p50": 9727.0,
+                "p95": 13832.0,
+                "p99": 16151.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.263087,
+              "host_tick_interval_us": {
+                "max": 52655.0,
+                "mean": 16853.175,
+                "p50": 15228.0,
+                "p95": 23696.0,
+                "p99": 28853.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 18677.0,
+                "mean": 315.371875,
+                "p50": 283.0,
+                "p95": 426.0,
+                "p99": 1646.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 44946.0,
+                "mean": 15408.4166666667,
+                "p50": 14259.0,
+                "p95": 22557.0,
+                "p99": 25675.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.336329,
+              "host_tick_interval_us": {
+                "max": 46384.0,
+                "mean": 16450.6083333333,
+                "p50": 15231.0,
+                "p95": 23588.0,
+                "p99": 26618.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 14567.0,
+                "mean": 481.513020833333,
+                "p50": 436.0,
+                "p95": 729.0,
+                "p99": 871.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 1206.0,
+                "mean": 465.458333333333,
+                "p50": 463.0,
+                "p95": 594.0,
+                "p99": 624.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.249647,
+              "host_tick_interval_us": {
+                "max": 21987.0,
+                "mean": 16617.125,
+                "p50": 14038.0,
+                "p95": 21135.0,
+                "p99": 21432.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 1206.0,
+                "mean": 465.458333333333,
+                "p50": 463.0,
+                "p95": 594.0,
+                "p99": 624.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 5991.0,
+                "mean": 874.516666666667,
+                "p50": 669.0,
+                "p95": 1153.0,
+                "p99": 4198.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.26406,
+              "host_tick_interval_us": {
+                "max": 44485.0,
+                "mean": 16682.65,
+                "p50": 14120.0,
+                "p95": 21933.0,
+                "p99": 24666.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 5991.0,
+                "mean": 874.516666666667,
+                "p50": 669.0,
+                "p95": 1153.0,
+                "p99": 4198.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 42847.0,
+                "mean": 6576.88333333333,
+                "p50": 4978.0,
+                "p95": 10407.0,
+                "p99": 22130.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.264916,
+              "host_tick_interval_us": {
+                "max": 57244.0,
+                "mean": 16633.2333333333,
+                "p50": 14782.0,
+                "p95": 26180.0,
+                "p99": 28579.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 34489.0,
+                "mean": 822.110416666667,
+                "p50": 570.0,
+                "p95": 1270.0,
+                "p99": 4511.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 10259.0,
+                "mean": 3092.725,
+                "p50": 2742.0,
+                "p95": 4589.0,
+                "p99": 8438.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.255949,
+              "host_tick_interval_us": {
+                "max": 28188.0,
+                "mean": 16737.825,
+                "p50": 14953.0,
+                "p95": 22502.0,
+                "p99": 24061.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 8408.0,
+                "mean": 386.590625,
+                "p50": 354.0,
+                "p95": 567.0,
+                "p99": 1502.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 42018.0,
+                "mean": 10154.35,
+                "p50": 9367.0,
+                "p95": 17799.0,
+                "p99": 20485.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.260249,
+              "host_tick_interval_us": {
+                "max": 71288.0,
+                "mean": 16745.4333333333,
+                "p50": 14532.0,
+                "p95": 27718.0,
+                "p99": 30359.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 19822.0,
+                "mean": 317.3234375,
+                "p50": 248.0,
+                "p95": 419.0,
+                "p99": 1375.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 29037.0,
+                "mean": 20403.7166666667,
+                "p50": 17803.0,
+                "p95": 28412.0,
+                "p99": 28714.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.977768,
+              "host_tick_interval_us": {
+                "max": 33555.0,
+                "mean": 21099.5833333333,
+                "p50": 18574.0,
+                "p95": 29681.0,
+                "p99": 30527.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 3113.0,
+                "mean": 637.616145833333,
+                "p50": 538.0,
+                "p95": 926.0,
+                "p99": 1005.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            }
+          ],
+          "equivalence_requirement": "exact Variant/PackedFloat64Array equality; no numerical tolerance",
+          "exact_allocation_comparisons": 552,
+          "exact_step_comparisons": 414,
+          "sample_scope": "actual callback sums and wall tick intervals; no renderer or owner hardware acceptance"
+        },
+        "retained_failures": [],
+        "suite": "spacecraft_scaling"
+      },
+      "pass": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/9e5d3d50aae9/compatibility-stage-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/9e5d3d50aae9/compatibility-qualified-stage",
+        "--script",
+        "res://tests/physical/spacecraft_scaling_test.gd"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 29.99823498099977,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "4-B.log",
+      "label": "B",
+      "order": 4,
+      "result": {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 130,
+        "evidence_class": "hosted_headless_callback_cost_and_functional_equivalence",
+        "failures": 0,
+        "metrics": {
+          "active_body_scaling": [
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 2520.0,
+                "mean": 438.541666666667,
+                "p50": 401.0,
+                "p95": 530.0,
+                "p99": 561.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.100072,
+              "host_tick_interval_us": {
+                "max": 23030.0,
+                "mean": 16672.7666666667,
+                "p50": 13899.0,
+                "p95": 20977.0,
+                "p99": 21218.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 2520.0,
+                "mean": 438.541666666667,
+                "p50": 401.0,
+                "p95": 530.0,
+                "p99": 561.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 1426.0,
+                "mean": 667.316666666667,
+                "p50": 600.0,
+                "p95": 918.0,
+                "p99": 989.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.256433,
+              "host_tick_interval_us": {
+                "max": 22888.0,
+                "mean": 16672.9833333333,
+                "p50": 14085.0,
+                "p95": 21443.0,
+                "p99": 22047.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 1426.0,
+                "mean": 667.316666666667,
+                "p50": 600.0,
+                "p95": 918.0,
+                "p99": 989.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 32977.0,
+                "mean": 5926.34166666667,
+                "p50": 5312.0,
+                "p95": 10125.0,
+                "p99": 13866.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.271323,
+              "host_tick_interval_us": {
+                "max": 46439.0,
+                "mean": 16682.5916666667,
+                "p50": 15540.0,
+                "p95": 22899.0,
+                "p99": 24781.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 20891.0,
+                "mean": 740.792708333333,
+                "p50": 635.0,
+                "p95": 1072.0,
+                "p99": 4483.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 9281.0,
+                "mean": 2814.11666666667,
+                "p50": 2687.0,
+                "p95": 5136.0,
+                "p99": 7273.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.257325,
+              "host_tick_interval_us": {
+                "max": 26522.0,
+                "mean": 16653.5416666667,
+                "p50": 14677.0,
+                "p95": 22323.0,
+                "p99": 23941.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 5177.0,
+                "mean": 351.764583333333,
+                "p50": 313.0,
+                "p95": 501.0,
+                "p99": 1307.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 46105.0,
+                "mean": 10107.9583333333,
+                "p50": 9549.0,
+                "p95": 16537.0,
+                "p99": 19834.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.265621,
+              "host_tick_interval_us": {
+                "max": 50395.0,
+                "mean": 16685.7416666667,
+                "p50": 15788.0,
+                "p95": 24739.0,
+                "p99": 28994.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 27711.0,
+                "mean": 315.873697916667,
+                "p50": 265.0,
+                "p95": 425.0,
+                "p99": 1936.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 72206.0,
+                "mean": 18575.1333333333,
+                "p50": 16590.0,
+                "p95": 24362.0,
+                "p99": 35316.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 2,
+              "elapsed_wall_s": 2.854147,
+              "host_tick_interval_us": {
+                "max": 74949.0,
+                "mean": 20221.1083333333,
+                "p50": 18921.0,
+                "p95": 26716.0,
+                "p99": 38487.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 43979.0,
+                "mean": 580.472916666667,
+                "p50": 467.0,
+                "p95": 793.0,
+                "p99": 1212.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 22220.0,
+                "mean": 771.308333333333,
+                "p50": 459.0,
+                "p95": 985.0,
+                "p99": 1265.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.261624,
+              "host_tick_interval_us": {
+                "max": 46130.0,
+                "mean": 16629.4,
+                "p50": 15228.0,
+                "p95": 22632.0,
+                "p99": 25240.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 22220.0,
+                "mean": 771.308333333333,
+                "p50": 459.0,
+                "p95": 985.0,
+                "p99": 1265.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 1,
+              "aggregate_control_callback_us": {
+                "max": 69843.0,
+                "mean": 1932.525,
+                "p50": 803.0,
+                "p95": 1148.0,
+                "p99": 11708.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.258062,
+              "host_tick_interval_us": {
+                "max": 120276.0,
+                "mean": 16492.1833333333,
+                "p50": 14619.0,
+                "p95": 24380.0,
+                "p99": 34038.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 69843.0,
+                "mean": 1932.525,
+                "p50": 803.0,
+                "p95": 1148.0,
+                "p99": 11708.0,
+                "samples": 120
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 41314.0,
+                "mean": 6620.45,
+                "p50": 5177.0,
+                "p95": 12518.0,
+                "p99": 15295.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.24975,
+              "host_tick_interval_us": {
+                "max": 52413.0,
+                "mean": 16598.3416666667,
+                "p50": 15331.0,
+                "p95": 26446.0,
+                "p99": 31250.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 18636.0,
+                "mean": 827.55625,
+                "p50": 585.0,
+                "p95": 1251.0,
+                "p99": 4860.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 8,
+              "aggregate_control_callback_us": {
+                "max": 18735.0,
+                "mean": 2745.21666666667,
+                "p50": 2227.0,
+                "p95": 4742.0,
+                "p99": 6129.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.2661,
+              "host_tick_interval_us": {
+                "max": 55755.0,
+                "mean": 16682.6166666667,
+                "p50": 14454.0,
+                "p95": 23447.0,
+                "p99": 25992.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 11123.0,
+                "mean": 343.152083333333,
+                "p50": 265.0,
+                "p95": 661.0,
+                "p99": 1411.0,
+                "samples": 960
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 74508.0,
+                "mean": 11340.9583333333,
+                "p50": 9779.0,
+                "p95": 21344.0,
+                "p99": 41730.0,
+                "samples": 120
+              },
+              "cached": true,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 2.3026,
+              "host_tick_interval_us": {
+                "max": 79285.0,
+                "mean": 16969.7916666667,
+                "p50": 14410.0,
+                "p95": 27647.0,
+                "p99": 50847.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 34328.0,
+                "mean": 354.404947916667,
+                "p50": 290.0,
+                "p95": 530.0,
+                "p99": 1381.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            },
+            {
+              "active_bodies": 32,
+              "aggregate_control_callback_us": {
+                "max": 78398.0,
+                "mean": 22437.725,
+                "p50": 20552.0,
+                "p95": 31740.0,
+                "p99": 58877.0,
+                "samples": 120
+              },
+              "cached": false,
+              "callback_discontinuities": 0,
+              "catalogue": "utility at1; repeated five-vessel mix at8/32",
+              "collision_pairs": 0,
+              "dimensions": 3,
+              "elapsed_wall_s": 3.513056,
+              "host_tick_interval_us": {
+                "max": 90715.0,
+                "mean": 24526.7666666667,
+                "p50": 22044.0,
+                "p95": 34699.0,
+                "p99": 75546.0,
+                "samples": 120
+              },
+              "individual_control_callback_us": {
+                "max": 22697.0,
+                "mean": 701.17890625,
+                "p50": 585.0,
+                "p95": 1003.0,
+                "p99": 1572.0,
+                "samples": 3840
+              },
+              "observed_ticks": 136,
+              "physics_ticks_per_second": 60,
+              "warmup_ticks": 16
+            }
+          ],
+          "equivalence_requirement": "exact Variant/PackedFloat64Array equality; no numerical tolerance",
+          "exact_allocation_comparisons": 552,
+          "exact_step_comparisons": 414,
+          "sample_scope": "actual callback sums and wall tick intervals; no renderer or owner hardware acceptance"
+        },
+        "retained_failures": [],
+        "suite": "spacecraft_scaling"
+      },
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "reference": {
+    "schema_version": 2,
+    "source": {
+      "commit": "9688c12f2c215bffc46575afae78e337f90235de",
+      "tree": "3e1d916016f67d9e62f9b220ccd1bcbb75e4131f",
+      "dirty": false,
+      "content_sha256": "063d4017051d213d5fd8e4c7489e51d27f84b46e36c984e09395a73b3ba75c93",
+      "file_count": 209
+    },
+    "engine_version": "4.7.2-stable",
+    "dependencies": {
+      "schema_version": 1,
+      "mission": "ES-PHYSICAL-FOUNDATION-RENAISSANCE-001",
+      "engine_version": "4.7.2.stable.official.ed1daf0bf",
+      "engine_path": "/workspace/scratch/9e5d3d50aae9/compatibility-stage-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "rapier_tag": "v0.36.1",
+      "rapier_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "host": "linux",
+      "archives": [
+        {
+          "name": "Godot_v4.7.2-stable_linux.x86_64.zip",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip",
+          "expected_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+          "actual_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+          "bytes": 77860424,
+          "reused_verified_cache": true
+        },
+        {
+          "name": "godot-rapier-2d-single.zip",
+          "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-2d-single.zip",
+          "expected_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+          "actual_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+          "bytes": 111471098,
+          "reused_verified_cache": true
+        },
+        {
+          "name": "godot-rapier-3d-single.zip",
+          "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-3d-single.zip",
+          "expected_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+          "actual_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+          "bytes": 125956303,
+          "reused_verified_cache": true
+        }
+      ],
+      "installed_files": [
+        {
+          "path": "addons/godot-rapier2d/Radial2D.svg",
+          "sha256": "12a17b6dccb88c9521d62261c26b8abeb9dbb3ae7d798d40b7c7dc8a156d1e44",
+          "bytes": 979
+        },
+        {
+          "path": "addons/godot-rapier2d/icons/Fluid2D.svg.import",
+          "sha256": "f4624fa6418203f7d3f58a65703d450cd80f6900750736b72cd2b1215bdf5e2e",
+          "bytes": 1077
+        },
+        {
+          "path": "addons/godot-rapier2d/icons/StateManager2D.svg.import",
+          "sha256": "3b4d1ae5b01aad5f1b62aef26fe06c09d6766d579e9d43bae3859b6686e644a0",
+          "bytes": 1070
+        },
+        {
+          "path": "addons/godot-rapier2d/icons/StateManager2D.svg",
+          "sha256": "48cbde17a3b8d7b99c564ef01db483320d5ffe7fd736c1dcd8ac5daef3c8f091",
+          "bytes": 3381
+        },
+        {
+          "path": "addons/godot-rapier2d/icons/Fluid2D.svg",
+          "sha256": "1eafee1284c6a2f1c50ec8d5b4c181c64da1b07cf3a5edf48d3c6cd23ec30bc5",
+          "bytes": 555
+        },
+        {
+          "path": "addons/godot-rapier2d/faucet_2d.gd.uid",
+          "sha256": "87867e90c85298bae03b41a3b8d90f55136bfcb602183c54c46b03c31e9af99c",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/godot-rapier2d.gdextension.uid",
+          "sha256": "83a0d4f06d78f6dfa55192684f49409bb5ebb2dc39f9f5b38f33540a86320877",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/water_shader.tres",
+          "sha256": "c9c96beff528fe906be8b44a69eaa60ec675fdbb75670cc2de5d2869a5c0f477",
+          "bytes": 432
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "8f5888da4b02af0f2266f5340d7de231a2ef5c5b3f8a04192e8490018fe43188",
+          "bytes": 11460096
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "a58cf939f87e6f10ca5a7a56f5e0d4d2d6b10603afed209acf3a98b710201fb7",
+          "bytes": 11535872
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+          "bytes": 9941680
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "f07d1c47f36004d717d62fc59052f520e4fee5a17f9ae410615e364f0d402b3a",
+          "bytes": 9874744
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_circle.gd.uid",
+          "sha256": "cc3b5bc443e9e23d46ae678a1c6869f04e000533b354110e0be2926fedf7fd03",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/logo_square_2d.png",
+          "sha256": "d3387239654b30b3e24ca3c42e9c320a11b130031df7ac65caee8d39341212f2",
+          "bytes": 31025
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_shader_renderer.gd",
+          "sha256": "72dfc01f7760de1dd8a31c91cdbed6bb25f3d061e209d8a6eb4336ee8b17851e",
+          "bytes": 2577
+        },
+        {
+          "path": "addons/godot-rapier2d/Radial2D.svg.import",
+          "sha256": "144414e0a3068759478e69d7af908620b3a396fb075944cf258cb5051d313d82",
+          "bytes": 1074
+        },
+        {
+          "path": "addons/godot-rapier2d/plugin.info.cfg",
+          "sha256": "ea32890a58da8b6b3ef247b9a2a8e9aca20bf588224cfbc5994f20e131d64d48",
+          "bytes": 212
+        },
+        {
+          "path": "addons/godot-rapier2d/water_shader.gdshader.uid",
+          "sha256": "f5486a2df2e18beb3f7a74a4c06e4ff9f200dc6a738149e4aa16f130943fa270",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_rectangle.gd",
+          "sha256": "c0583cab00432f4a981e93cab0c0abda078fdafe16dfe0e8282871a6672bcf9d",
+          "bytes": 323
+        },
+        {
+          "path": "addons/godot-rapier2d/logo_square_2d.png.import",
+          "sha256": "2f5527b8bea78ee1ca403de3de46844b375a8f1fff140994171a75ebd79dfd07",
+          "bytes": 968
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_renderer.gd",
+          "sha256": "8c63894fa87a5b21182a07bd158137a4af429773f44c1c3f871af6e3dbe58467",
+          "bytes": 845
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_renderer.gd.uid",
+          "sha256": "d8e00c503838cee859017af2d5a0b4b517ad3c684d015d1643c62f05897ea5c7",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/water_shader.gdshader",
+          "sha256": "ae74c3093dfc12580810a7f06c3ee7e4ac0f354cd4f2a8d73bef2c8431026fdc",
+          "bytes": 631
+        },
+        {
+          "path": "addons/godot-rapier2d/THIRDPARTY.txt",
+          "sha256": "63405a03af6a0a85dace7cc08001b34f28e8792dd2b7fb4de09137a6b58392df",
+          "bytes": 15824
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_rectangle.gd.uid",
+          "sha256": "471f01cbe5d05892d9044ea570878d310f2a02f920275e46386eba3cb1d301ac",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_circle.gd",
+          "sha256": "97b3a9a7fd1ca93ba9a70ba9b8b52552d64ee3855d6d79405d84533e7256bffb",
+          "bytes": 200
+        },
+        {
+          "path": "addons/godot-rapier2d/faucet_2d.gd",
+          "sha256": "0b04dd8506fa599aee6b29cf1e0641904f4c3ae36a0a7d5cdaec4f69e291cf15",
+          "bytes": 853
+        },
+        {
+          "path": "addons/godot-rapier2d/circle_mesh.tres",
+          "sha256": "b2170cd7d0a0d2606725b8a6d76b62244d90636280b5aecc81db76eddc0e824b",
+          "bytes": 620
+        },
+        {
+          "path": "addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "sha256": "fb9afa837b79fa97cd83a0e58236cd5001a2cc456b54a009a91b75c3082b62fa",
+          "bytes": 3849
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_shader_renderer.gd.uid",
+          "sha256": "a962c2d69893f274c791bede48f72e38ac17acb9a92fa1d4b88362773987c5f0",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_groove_joint_2d.gd.uid",
+          "sha256": "b3c0c6cfdde2f6360a5ee4b0152cfd724b8c3a1beb7ab0ea5f7543e6ff26e4f5",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd",
+          "sha256": "ffaa295c883a1a2ef023a8d59e2ba8a7245d70932c2c9a5cfb94654e2b30c816",
+          "bytes": 469
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_rope_joint_2d.gd",
+          "sha256": "d411c2c2a711658fa18481454036dcaa982e84bd06cc3f8376f37056f7d6c189",
+          "bytes": 1423
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_rope_joint_2d.gd.uid",
+          "sha256": "fc9f81c40271ed65146b7cdf491efc15626d8ded411dfff22c65083e1d5d1205",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_physical_bone_2d.gd",
+          "sha256": "fa8d994cb7f2ef19b8201918de38da142abf075e8416d4dfaec67730f894dde2",
+          "bytes": 1619
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_damped_spring_joint_2d.gd",
+          "sha256": "80509cdaf3e4a5d5d28d54a7d660f66949141644fbb2352930480bcc1abc70db",
+          "bytes": 2957
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_pin_joint_2d.gd.uid",
+          "sha256": "1e905419af7cb7e35d3d4ce3a2e6ab82ec9bdc93e942f721e69455ab61717601",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_animatable_body_2d.gd.uid",
+          "sha256": "5466e0863e90b8934d093dc265b8d2848f713083c3bc99e7bebf475dd2526dd4",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_character_body_2d.gd",
+          "sha256": "7bf6ad292a12b4bb8571fcf10ae37e287e655c079ec3b2ea802c5da3588a9e91",
+          "bytes": 487
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_fixed_joint_2d.gd.uid",
+          "sha256": "57bc76134facdb154f6549f1c00f9bb1b40250a8049bf5a5fd013b8e59cfa04d",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd.uid",
+          "sha256": "034d00c2ef24bec4cf355290a4f3b8f0f25367d2a3b1515ff78cf1a5b4c69400",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_rigid_body_2d.gd.uid",
+          "sha256": "9cd91a4b665b2b38844311349f675a3be21da47918286c8376bd71ade4f49e82",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_damped_spring_joint_2d.gd.uid",
+          "sha256": "302d004271f86d6893342037a85b02f0d6f9c64f60e2e34416db299a17373a31",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_pin_joint_2d.gd",
+          "sha256": "2e26d2f0fc5e6a566fe9eadf8aeaa9c549320b794259d159113d810edfc8d50b",
+          "bytes": 4482
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd.uid",
+          "sha256": "c76fff9cc16f8e5b3019f9bb2b47ef21339a9331e8d232d36ac0e6c088c1d088",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_rigid_body_2d.gd",
+          "sha256": "ca4fd7aece6633f81b11394d33aff9c68d948e52bbbe2f90323a3d51381be51e",
+          "bytes": 2191
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd",
+          "sha256": "4ba255cec5693dca071c96bad04ca2200059ceac06cfba373c1158410a771919",
+          "bytes": 481
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_fixed_joint_2d.gd",
+          "sha256": "9a627006e5efa1a99cb2036fc0b60fdfa815e664d3e71135790be356e0873133",
+          "bytes": 1146
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_physical_bone_2d.gd.uid",
+          "sha256": "19c1f3f67cd3f5ba5bd380bf781b413e4f3ff604f03d48c87e37a7b689934d97",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_character_body_2d.gd.uid",
+          "sha256": "4ff139b36e1e159a359bc2ed97a6f11254f92844f66f64db3f46eb39a697ce4f",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_groove_joint_2d.gd",
+          "sha256": "311a0802ff85b46f5a660ad85fc951dc61bf23481d7982f89a45364aedb2140f",
+          "bytes": 2741
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_animatable_body_2d.gd",
+          "sha256": "af2773eb9e2c7a4f54e3c9016e5371b67e55a58e657032e4b92ba623bebd9658",
+          "bytes": 489
+        },
+        {
+          "path": "addons/godot-rapier2d/LICENSE",
+          "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+          "bytes": 1102
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/Fluid3D.svg.import",
+          "sha256": "c7c5259a3b74f72a920c2daf18c37ede2e9643fc21126a3e30d5ed49be852d15",
+          "bytes": 1077
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/StateManager3D.svg.import",
+          "sha256": "a7bb62d10838735ae12b6a9186ec071bcec6076a3dac8440da8c810b3721b9d9",
+          "bytes": 1070
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/Fluid3D.svg",
+          "sha256": "a0a3aef0abdadc649d066f8152274801b4e9a610e1e5716922110c4eb78aa71d",
+          "bytes": 555
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/StateManager3D.svg",
+          "sha256": "556beb8fe516803d408fdda9fc8e4f7785c474ed65284ad36a9e79955eca9b49",
+          "bytes": 3381
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_sphere.gd",
+          "sha256": "b0d64e0c06f327d4d7123ee4e343ac0f87d928356be319a01fc2dd9e620fff0d",
+          "bytes": 200
+        },
+        {
+          "path": "addons/godot-rapier3d/logo_square_3d.png.import",
+          "sha256": "c59966fb066ceb0842fe5802e7da628c81d1d8708cde969da6d59dcd86b5f4e1",
+          "bytes": 798
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "3285559bedaed8932e4b8f8df3f317a9fae467a35d4b06a600c2bf0d95c83ffd",
+          "bytes": 12738048
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "5e865d9cb5f7c49550a78554d840b4edc1bb8fd729b95737896e594c9a17bc87",
+          "bytes": 12814336
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "6a15133604f0aec2b3771c1e2ba951d95289ab901a11ecabe41cec9c65f63914",
+          "bytes": 11108112
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "d6e52548e65b27a2d34752de885a46e7ba1525f84172ae053f6c25e0a8475809",
+          "bytes": 11041256
+        },
+        {
+          "path": "addons/godot-rapier3d/faucet_3d.gd",
+          "sha256": "5991af620292360be053a3522700ce2622b1f09163270ce8ba45d09679b469b1",
+          "bytes": 876
+        },
+        {
+          "path": "addons/godot-rapier3d/faucet_3d.gd.uid",
+          "sha256": "3576747e3c2b797ac514baf4bd39f1cb07a7bbe8b42713c63cfed3730ab53d3f",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/logo_square_3d.png",
+          "sha256": "55924380ad6c5d6bc62913833b53f71c1efecb909e6b94a959d1ce003f6ee830",
+          "bytes": 38023
+        },
+        {
+          "path": "addons/godot-rapier3d/plugin.info.cfg",
+          "sha256": "73da2ad9d21a4a57f4dc2bdd9c2e3290e6d68394c86a3610044605b56913bb7d",
+          "bytes": 212
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_box.gd",
+          "sha256": "5c3ff3a1a011bb69538da6f330121b2d67b4d443cf54823bf35ec8b45501162d",
+          "bytes": 475
+        },
+        {
+          "path": "addons/godot-rapier3d/THIRDPARTY.txt",
+          "sha256": "63405a03af6a0a85dace7cc08001b34f28e8792dd2b7fb4de09137a6b58392df",
+          "bytes": 15824
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_renderer.gd",
+          "sha256": "a0bb527a0e4971845825c95b46d6391f97a13697000497d00f675fa98e711138",
+          "bytes": 987
+        },
+        {
+          "path": "addons/godot-rapier3d/godot-rapier3d.gdextension.uid",
+          "sha256": "547d3f4842ca6c2d001179c1ec573957783d583f5eb82b6d40d93b34939397f3",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/godot-rapier3d.gdextension",
+          "sha256": "f3b4df61f4f43fe96f2c93ecbbface6c584f65993761446b92baf8243f6b7c58",
+          "bytes": 3849
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_sphere.gd.uid",
+          "sha256": "c77a4cb6dd17ebadf18cd5bd08d13e618dea0f41698ab53c41fe959bc1ac376c",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_animatable_body_3d.gd.uid",
+          "sha256": "a7850823f2b6a1d958b5007217bad027d316a24e25eae267f8d11d112a723e8e",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_character_body_3d.gd",
+          "sha256": "fb2bef1259f41b53566440a9f9d583bedf8414bb843556c8241d09269d0ae066",
+          "bytes": 487
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_area_3d.gd.uid",
+          "sha256": "490e7a4443e30f447ddeb253dd38529147e65523c980bce922a778cd20fb6409",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_fixed_joint_3d.gd",
+          "sha256": "a416ef17367b8fa4af9ce0b86e55e9ab7e2a964ba4146cbd9270c9c86b6c4186",
+          "bytes": 1146
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_character_body_3d.gd.uid",
+          "sha256": "62ed400f90241ac56d1d3dc06059b6456bd830c28cc4a24c965fa61eaf54cc65",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_rope_joint_3d.gd.uid",
+          "sha256": "6ed3fd0d18f1b4301dd231e785a794dfeb540d2bf7aba19c9ef55884f6323e5b",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_rigid_body_3d.gd.uid",
+          "sha256": "584079e8ad633375d29b630efbb7442b954cbc56ec185a970d0905c9cf307cda",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_cone_twist_joint_3d.gd",
+          "sha256": "e38daddd7ad20f988cd7c279cec099f38a6cef122185e7017088fbeb96ad1b56",
+          "bytes": 3437
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_static_body_3d.gd",
+          "sha256": "bd79a53c8da10914f3e3e84674a00c544e8023ffbbfbb562d0a7d0a16f4b93c6",
+          "bytes": 481
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_static_body_3d.gd.uid",
+          "sha256": "2d8a35a6a8aece6a9be704ddeb063e37861553f157906341334a44cf43bc470c",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_area_3d.gd",
+          "sha256": "7c099dc64ff761401340e40856ab296ea7cfe30eef93f623ec78362d7d3e4d32",
+          "bytes": 469
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_hinge_joint_3d.gd",
+          "sha256": "9bd88222a4747fab97dc6ba9d6abc9343d081b2e23e004b50bc4b6b41a57b323",
+          "bytes": 4864
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_pin_joint_3d.gd.uid",
+          "sha256": "680d86c805769c61bb4eb5a076240a585d72e108aaf34ff63acf3fbe3d260260",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_generic_6dof_joint_3d.gd",
+          "sha256": "76b3622ef763eefdc953cc381d1590bb325ef956d832cbad33f74a94abeb0c99",
+          "bytes": 3441
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_physical_bone_3d.gd.uid",
+          "sha256": "8b4254a01e808b97aac6557a4c97fadf4870a7e7e4da791cdd391a879e9c0a42",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_generic_6dof_joint_3d.gd.uid",
+          "sha256": "bfaf36eaddf4cf1774e5cc0a525b63d8d99f4451d5427287fea8bc7ca539643a",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_slider_joint_3d.gd.uid",
+          "sha256": "7175cdc99451e257a13d4376f7559ca19be97a29ea187beba8d62b99190a75b2",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_hinge_joint_3d.gd.uid",
+          "sha256": "5237559eb712610f0becc75fea215a0fa2962fe02fb2447e826e3096598d7dcf",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_vehicle_body_3d.gd",
+          "sha256": "ec43f547c4cac96ddb3904f38c7f7081b244a94c4c9fa71381aa04721373f6df",
+          "bytes": 1617
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_physical_bone_3d.gd",
+          "sha256": "477a1efd0b46e2326d0a2bba9e5d13648d8c8fc0e6a86ad91fe619f902cc2277",
+          "bytes": 1619
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_slider_joint_3d.gd",
+          "sha256": "a2e6fa3e65b96ee50b0fe0b361e1423d75992e030bd428be4e38cb4c20a25247",
+          "bytes": 3431
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_animatable_body_3d.gd",
+          "sha256": "ed2995ae03d6e42b0c91b83ef8f325ef8c106b4fd95ff80d16a139499e4f3bcb",
+          "bytes": 489
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_cone_twist_joint_3d.gd.uid",
+          "sha256": "1f0ecb4adbca12244e8ea444633d90a53691664eb9987427ed4783f6d046c8e5",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_rope_joint_3d.gd",
+          "sha256": "6dce15175360b8b8bbebd4b46b8a6e88db67bfe22ce8c601457d0f1d35e288f0",
+          "bytes": 1420
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_rigid_body_3d.gd",
+          "sha256": "510f6c9268eefdefdfb2a493306efc22ca3e4d41651b85538ea5a18c3c67d675",
+          "bytes": 2192
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_pin_joint_3d.gd",
+          "sha256": "cee546440831596c853adfe546f1ff7c9ce833627d64fd670ef3d437c3edd26e",
+          "bytes": 3425
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_fixed_joint_3d.gd.uid",
+          "sha256": "30aaab007e9e67592289e65b638af0b6b750ffc48134f3a0a39acc2b65d21c1f",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_vehicle_body_3d.gd.uid",
+          "sha256": "f567d51ce89477e88a4c08458a3a2cf66fc79d506433fd212162ab29a542dcf8",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_renderer.gd.uid",
+          "sha256": "e5e65081f032268866e966e8ac4787f40a055fe85261f3a35cea3973cd23dd93",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/LICENSE",
+          "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+          "bytes": 1102
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_box.gd.uid",
+          "sha256": "a325d48ff7361cb3acb77bbf6890ed171bff77fa6a92dbab322db143195abe2c",
+          "bytes": 20
+        }
+      ],
+      "extensions": [
+        "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+        "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+      ],
+      "backend_qualification": "NOT_RUN",
+      "isolation": "Only destination project override.cfg and addons were changed",
+      "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+    },
+    "generated_configuration": {
+      "override.cfg": "4148207844392208135313c1662940bb674d92e2999f161bf08ab105cb396fbc",
+      ".godot/extension_list.cfg": "226859dd94bdde44d3a5f21e9935af46feb31a2bca6e91e150b2cbdc922034d6"
+    },
+    "scene": "res://scenes/laboratories/physical/expedition.tscn",
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "created_unix": 1797002699.8354769
+  },
+  "candidate": {
+    "schema_version": 2,
+    "source": {
+      "commit": "ebf588c0e56534d6f4fd99a85b9d7ad5a4f6a33f",
+      "tree": "7465ecc8dff21f21b653e6c89da482ee58950911",
+      "dirty": false,
+      "content_sha256": "cb0a3b985828e0d431449517d197b87a076efa43a43f8fb7a51b45bff8328ac6",
+      "file_count": 195
+    },
+    "engine_version": "4.8-stable",
+    "dependencies": {
+      "schema_version": 1,
+      "mission": "ES-PHYSICAL-FOUNDATION-RENAISSANCE-001",
+      "engine_version": "4.8.stable.official.6b1d9928d",
+      "engine_path": "/workspace/scratch/9e5d3d50aae9/compatibility-stage-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+      "rapier_tag": "v0.36.1",
+      "rapier_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "host": "linux",
+      "archives": [
+        {
+          "name": "Godot_v4.8-stable_linux.x86_64.zip",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip",
+          "expected_sha256": "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893",
+          "actual_sha256": "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893",
+          "bytes": 66987858,
+          "reused_verified_cache": true
+        },
+        {
+          "name": "godot-rapier-2d-single.zip",
+          "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-2d-single.zip",
+          "expected_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+          "actual_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+          "bytes": 111471098,
+          "reused_verified_cache": true
+        },
+        {
+          "name": "godot-rapier-3d-single.zip",
+          "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-3d-single.zip",
+          "expected_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+          "actual_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+          "bytes": 125956303,
+          "reused_verified_cache": true
+        }
+      ],
+      "installed_files": [
+        {
+          "path": "addons/godot-rapier2d/Radial2D.svg",
+          "sha256": "12a17b6dccb88c9521d62261c26b8abeb9dbb3ae7d798d40b7c7dc8a156d1e44",
+          "bytes": 979
+        },
+        {
+          "path": "addons/godot-rapier2d/icons/Fluid2D.svg.import",
+          "sha256": "f4624fa6418203f7d3f58a65703d450cd80f6900750736b72cd2b1215bdf5e2e",
+          "bytes": 1077
+        },
+        {
+          "path": "addons/godot-rapier2d/icons/StateManager2D.svg.import",
+          "sha256": "3b4d1ae5b01aad5f1b62aef26fe06c09d6766d579e9d43bae3859b6686e644a0",
+          "bytes": 1070
+        },
+        {
+          "path": "addons/godot-rapier2d/icons/StateManager2D.svg",
+          "sha256": "48cbde17a3b8d7b99c564ef01db483320d5ffe7fd736c1dcd8ac5daef3c8f091",
+          "bytes": 3381
+        },
+        {
+          "path": "addons/godot-rapier2d/icons/Fluid2D.svg",
+          "sha256": "1eafee1284c6a2f1c50ec8d5b4c181c64da1b07cf3a5edf48d3c6cd23ec30bc5",
+          "bytes": 555
+        },
+        {
+          "path": "addons/godot-rapier2d/faucet_2d.gd.uid",
+          "sha256": "87867e90c85298bae03b41a3b8d90f55136bfcb602183c54c46b03c31e9af99c",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/godot-rapier2d.gdextension.uid",
+          "sha256": "83a0d4f06d78f6dfa55192684f49409bb5ebb2dc39f9f5b38f33540a86320877",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/water_shader.tres",
+          "sha256": "c9c96beff528fe906be8b44a69eaa60ec675fdbb75670cc2de5d2869a5c0f477",
+          "bytes": 432
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "8f5888da4b02af0f2266f5340d7de231a2ef5c5b3f8a04192e8490018fe43188",
+          "bytes": 11460096
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "a58cf939f87e6f10ca5a7a56f5e0d4d2d6b10603afed209acf3a98b710201fb7",
+          "bytes": 11535872
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+          "bytes": 9941680
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "f07d1c47f36004d717d62fc59052f520e4fee5a17f9ae410615e364f0d402b3a",
+          "bytes": 9874744
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_circle.gd.uid",
+          "sha256": "cc3b5bc443e9e23d46ae678a1c6869f04e000533b354110e0be2926fedf7fd03",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/logo_square_2d.png",
+          "sha256": "d3387239654b30b3e24ca3c42e9c320a11b130031df7ac65caee8d39341212f2",
+          "bytes": 31025
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_shader_renderer.gd",
+          "sha256": "72dfc01f7760de1dd8a31c91cdbed6bb25f3d061e209d8a6eb4336ee8b17851e",
+          "bytes": 2577
+        },
+        {
+          "path": "addons/godot-rapier2d/Radial2D.svg.import",
+          "sha256": "144414e0a3068759478e69d7af908620b3a396fb075944cf258cb5051d313d82",
+          "bytes": 1074
+        },
+        {
+          "path": "addons/godot-rapier2d/plugin.info.cfg",
+          "sha256": "ea32890a58da8b6b3ef247b9a2a8e9aca20bf588224cfbc5994f20e131d64d48",
+          "bytes": 212
+        },
+        {
+          "path": "addons/godot-rapier2d/water_shader.gdshader.uid",
+          "sha256": "f5486a2df2e18beb3f7a74a4c06e4ff9f200dc6a738149e4aa16f130943fa270",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_rectangle.gd",
+          "sha256": "c0583cab00432f4a981e93cab0c0abda078fdafe16dfe0e8282871a6672bcf9d",
+          "bytes": 323
+        },
+        {
+          "path": "addons/godot-rapier2d/logo_square_2d.png.import",
+          "sha256": "2f5527b8bea78ee1ca403de3de46844b375a8f1fff140994171a75ebd79dfd07",
+          "bytes": 968
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_renderer.gd",
+          "sha256": "8c63894fa87a5b21182a07bd158137a4af429773f44c1c3f871af6e3dbe58467",
+          "bytes": 845
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_renderer.gd.uid",
+          "sha256": "d8e00c503838cee859017af2d5a0b4b517ad3c684d015d1643c62f05897ea5c7",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/water_shader.gdshader",
+          "sha256": "ae74c3093dfc12580810a7f06c3ee7e4ac0f354cd4f2a8d73bef2c8431026fdc",
+          "bytes": 631
+        },
+        {
+          "path": "addons/godot-rapier2d/THIRDPARTY.txt",
+          "sha256": "63405a03af6a0a85dace7cc08001b34f28e8792dd2b7fb4de09137a6b58392df",
+          "bytes": 15824
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_rectangle.gd.uid",
+          "sha256": "471f01cbe5d05892d9044ea570878d310f2a02f920275e46386eba3cb1d301ac",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_circle.gd",
+          "sha256": "97b3a9a7fd1ca93ba9a70ba9b8b52552d64ee3855d6d79405d84533e7256bffb",
+          "bytes": 200
+        },
+        {
+          "path": "addons/godot-rapier2d/faucet_2d.gd",
+          "sha256": "0b04dd8506fa599aee6b29cf1e0641904f4c3ae36a0a7d5cdaec4f69e291cf15",
+          "bytes": 853
+        },
+        {
+          "path": "addons/godot-rapier2d/circle_mesh.tres",
+          "sha256": "b2170cd7d0a0d2606725b8a6d76b62244d90636280b5aecc81db76eddc0e824b",
+          "bytes": 620
+        },
+        {
+          "path": "addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "sha256": "fb9afa837b79fa97cd83a0e58236cd5001a2cc456b54a009a91b75c3082b62fa",
+          "bytes": 3849
+        },
+        {
+          "path": "addons/godot-rapier2d/fluid_2d_shader_renderer.gd.uid",
+          "sha256": "a962c2d69893f274c791bede48f72e38ac17acb9a92fa1d4b88362773987c5f0",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_groove_joint_2d.gd.uid",
+          "sha256": "b3c0c6cfdde2f6360a5ee4b0152cfd724b8c3a1beb7ab0ea5f7543e6ff26e4f5",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd",
+          "sha256": "ffaa295c883a1a2ef023a8d59e2ba8a7245d70932c2c9a5cfb94654e2b30c816",
+          "bytes": 469
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_rope_joint_2d.gd",
+          "sha256": "d411c2c2a711658fa18481454036dcaa982e84bd06cc3f8376f37056f7d6c189",
+          "bytes": 1423
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_rope_joint_2d.gd.uid",
+          "sha256": "fc9f81c40271ed65146b7cdf491efc15626d8ded411dfff22c65083e1d5d1205",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_physical_bone_2d.gd",
+          "sha256": "fa8d994cb7f2ef19b8201918de38da142abf075e8416d4dfaec67730f894dde2",
+          "bytes": 1619
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_damped_spring_joint_2d.gd",
+          "sha256": "80509cdaf3e4a5d5d28d54a7d660f66949141644fbb2352930480bcc1abc70db",
+          "bytes": 2957
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_pin_joint_2d.gd.uid",
+          "sha256": "1e905419af7cb7e35d3d4ce3a2e6ab82ec9bdc93e942f721e69455ab61717601",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_animatable_body_2d.gd.uid",
+          "sha256": "5466e0863e90b8934d093dc265b8d2848f713083c3bc99e7bebf475dd2526dd4",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_character_body_2d.gd",
+          "sha256": "7bf6ad292a12b4bb8571fcf10ae37e287e655c079ec3b2ea802c5da3588a9e91",
+          "bytes": 487
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_fixed_joint_2d.gd.uid",
+          "sha256": "57bc76134facdb154f6549f1c00f9bb1b40250a8049bf5a5fd013b8e59cfa04d",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd.uid",
+          "sha256": "034d00c2ef24bec4cf355290a4f3b8f0f25367d2a3b1515ff78cf1a5b4c69400",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_rigid_body_2d.gd.uid",
+          "sha256": "9cd91a4b665b2b38844311349f675a3be21da47918286c8376bd71ade4f49e82",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_damped_spring_joint_2d.gd.uid",
+          "sha256": "302d004271f86d6893342037a85b02f0d6f9c64f60e2e34416db299a17373a31",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_pin_joint_2d.gd",
+          "sha256": "2e26d2f0fc5e6a566fe9eadf8aeaa9c549320b794259d159113d810edfc8d50b",
+          "bytes": 4482
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd.uid",
+          "sha256": "c76fff9cc16f8e5b3019f9bb2b47ef21339a9331e8d232d36ac0e6c088c1d088",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_rigid_body_2d.gd",
+          "sha256": "ca4fd7aece6633f81b11394d33aff9c68d948e52bbbe2f90323a3d51381be51e",
+          "bytes": 2191
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_static_body_2d.gd",
+          "sha256": "4ba255cec5693dca071c96bad04ca2200059ceac06cfba373c1158410a771919",
+          "bytes": 481
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_fixed_joint_2d.gd",
+          "sha256": "9a627006e5efa1a99cb2036fc0b60fdfa815e664d3e71135790be356e0873133",
+          "bytes": 1146
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_physical_bone_2d.gd.uid",
+          "sha256": "19c1f3f67cd3f5ba5bd380bf781b413e4f3ff604f03d48c87e37a7b689934d97",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_character_body_2d.gd.uid",
+          "sha256": "4ff139b36e1e159a359bc2ed97a6f11254f92844f66f64db3f46eb39a697ce4f",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_groove_joint_2d.gd",
+          "sha256": "311a0802ff85b46f5a660ad85fc951dc61bf23481d7982f89a45364aedb2140f",
+          "bytes": 2741
+        },
+        {
+          "path": "addons/godot-rapier2d/custom_nodes/rapier_animatable_body_2d.gd",
+          "sha256": "af2773eb9e2c7a4f54e3c9016e5371b67e55a58e657032e4b92ba623bebd9658",
+          "bytes": 489
+        },
+        {
+          "path": "addons/godot-rapier2d/LICENSE",
+          "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+          "bytes": 1102
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/Fluid3D.svg.import",
+          "sha256": "c7c5259a3b74f72a920c2daf18c37ede2e9643fc21126a3e30d5ed49be852d15",
+          "bytes": 1077
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/StateManager3D.svg.import",
+          "sha256": "a7bb62d10838735ae12b6a9186ec071bcec6076a3dac8440da8c810b3721b9d9",
+          "bytes": 1070
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/Fluid3D.svg",
+          "sha256": "a0a3aef0abdadc649d066f8152274801b4e9a610e1e5716922110c4eb78aa71d",
+          "bytes": 555
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/StateManager3D.svg",
+          "sha256": "556beb8fe516803d408fdda9fc8e4f7785c474ed65284ad36a9e79955eca9b49",
+          "bytes": 3381
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_sphere.gd",
+          "sha256": "b0d64e0c06f327d4d7123ee4e343ac0f87d928356be319a01fc2dd9e620fff0d",
+          "bytes": 200
+        },
+        {
+          "path": "addons/godot-rapier3d/logo_square_3d.png.import",
+          "sha256": "c59966fb066ceb0842fe5802e7da628c81d1d8708cde969da6d59dcd86b5f4e1",
+          "bytes": 798
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "3285559bedaed8932e4b8f8df3f317a9fae467a35d4b06a600c2bf0d95c83ffd",
+          "bytes": 12738048
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "5e865d9cb5f7c49550a78554d840b4edc1bb8fd729b95737896e594c9a17bc87",
+          "bytes": 12814336
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "6a15133604f0aec2b3771c1e2ba951d95289ab901a11ecabe41cec9c65f63914",
+          "bytes": 11108112
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "sha256": "d6e52548e65b27a2d34752de885a46e7ba1525f84172ae053f6c25e0a8475809",
+          "bytes": 11041256
+        },
+        {
+          "path": "addons/godot-rapier3d/faucet_3d.gd",
+          "sha256": "5991af620292360be053a3522700ce2622b1f09163270ce8ba45d09679b469b1",
+          "bytes": 876
+        },
+        {
+          "path": "addons/godot-rapier3d/faucet_3d.gd.uid",
+          "sha256": "3576747e3c2b797ac514baf4bd39f1cb07a7bbe8b42713c63cfed3730ab53d3f",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/logo_square_3d.png",
+          "sha256": "55924380ad6c5d6bc62913833b53f71c1efecb909e6b94a959d1ce003f6ee830",
+          "bytes": 38023
+        },
+        {
+          "path": "addons/godot-rapier3d/plugin.info.cfg",
+          "sha256": "73da2ad9d21a4a57f4dc2bdd9c2e3290e6d68394c86a3610044605b56913bb7d",
+          "bytes": 212
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_box.gd",
+          "sha256": "5c3ff3a1a011bb69538da6f330121b2d67b4d443cf54823bf35ec8b45501162d",
+          "bytes": 475
+        },
+        {
+          "path": "addons/godot-rapier3d/THIRDPARTY.txt",
+          "sha256": "63405a03af6a0a85dace7cc08001b34f28e8792dd2b7fb4de09137a6b58392df",
+          "bytes": 15824
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_renderer.gd",
+          "sha256": "a0bb527a0e4971845825c95b46d6391f97a13697000497d00f675fa98e711138",
+          "bytes": 987
+        },
+        {
+          "path": "addons/godot-rapier3d/godot-rapier3d.gdextension.uid",
+          "sha256": "547d3f4842ca6c2d001179c1ec573957783d583f5eb82b6d40d93b34939397f3",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/godot-rapier3d.gdextension",
+          "sha256": "f3b4df61f4f43fe96f2c93ecbbface6c584f65993761446b92baf8243f6b7c58",
+          "bytes": 3849
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_sphere.gd.uid",
+          "sha256": "c77a4cb6dd17ebadf18cd5bd08d13e618dea0f41698ab53c41fe959bc1ac376c",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_animatable_body_3d.gd.uid",
+          "sha256": "a7850823f2b6a1d958b5007217bad027d316a24e25eae267f8d11d112a723e8e",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_character_body_3d.gd",
+          "sha256": "fb2bef1259f41b53566440a9f9d583bedf8414bb843556c8241d09269d0ae066",
+          "bytes": 487
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_area_3d.gd.uid",
+          "sha256": "490e7a4443e30f447ddeb253dd38529147e65523c980bce922a778cd20fb6409",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_fixed_joint_3d.gd",
+          "sha256": "a416ef17367b8fa4af9ce0b86e55e9ab7e2a964ba4146cbd9270c9c86b6c4186",
+          "bytes": 1146
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_character_body_3d.gd.uid",
+          "sha256": "62ed400f90241ac56d1d3dc06059b6456bd830c28cc4a24c965fa61eaf54cc65",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_rope_joint_3d.gd.uid",
+          "sha256": "6ed3fd0d18f1b4301dd231e785a794dfeb540d2bf7aba19c9ef55884f6323e5b",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_rigid_body_3d.gd.uid",
+          "sha256": "584079e8ad633375d29b630efbb7442b954cbc56ec185a970d0905c9cf307cda",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_cone_twist_joint_3d.gd",
+          "sha256": "e38daddd7ad20f988cd7c279cec099f38a6cef122185e7017088fbeb96ad1b56",
+          "bytes": 3437
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_static_body_3d.gd",
+          "sha256": "bd79a53c8da10914f3e3e84674a00c544e8023ffbbfbb562d0a7d0a16f4b93c6",
+          "bytes": 481
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_static_body_3d.gd.uid",
+          "sha256": "2d8a35a6a8aece6a9be704ddeb063e37861553f157906341334a44cf43bc470c",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_area_3d.gd",
+          "sha256": "7c099dc64ff761401340e40856ab296ea7cfe30eef93f623ec78362d7d3e4d32",
+          "bytes": 469
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_hinge_joint_3d.gd",
+          "sha256": "9bd88222a4747fab97dc6ba9d6abc9343d081b2e23e004b50bc4b6b41a57b323",
+          "bytes": 4864
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_pin_joint_3d.gd.uid",
+          "sha256": "680d86c805769c61bb4eb5a076240a585d72e108aaf34ff63acf3fbe3d260260",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_generic_6dof_joint_3d.gd",
+          "sha256": "76b3622ef763eefdc953cc381d1590bb325ef956d832cbad33f74a94abeb0c99",
+          "bytes": 3441
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_physical_bone_3d.gd.uid",
+          "sha256": "8b4254a01e808b97aac6557a4c97fadf4870a7e7e4da791cdd391a879e9c0a42",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_generic_6dof_joint_3d.gd.uid",
+          "sha256": "bfaf36eaddf4cf1774e5cc0a525b63d8d99f4451d5427287fea8bc7ca539643a",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_slider_joint_3d.gd.uid",
+          "sha256": "7175cdc99451e257a13d4376f7559ca19be97a29ea187beba8d62b99190a75b2",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_hinge_joint_3d.gd.uid",
+          "sha256": "5237559eb712610f0becc75fea215a0fa2962fe02fb2447e826e3096598d7dcf",
+          "bytes": 19
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_vehicle_body_3d.gd",
+          "sha256": "ec43f547c4cac96ddb3904f38c7f7081b244a94c4c9fa71381aa04721373f6df",
+          "bytes": 1617
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_physical_bone_3d.gd",
+          "sha256": "477a1efd0b46e2326d0a2bba9e5d13648d8c8fc0e6a86ad91fe619f902cc2277",
+          "bytes": 1619
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_slider_joint_3d.gd",
+          "sha256": "a2e6fa3e65b96ee50b0fe0b361e1423d75992e030bd428be4e38cb4c20a25247",
+          "bytes": 3431
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_animatable_body_3d.gd",
+          "sha256": "ed2995ae03d6e42b0c91b83ef8f325ef8c106b4fd95ff80d16a139499e4f3bcb",
+          "bytes": 489
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_cone_twist_joint_3d.gd.uid",
+          "sha256": "1f0ecb4adbca12244e8ea444633d90a53691664eb9987427ed4783f6d046c8e5",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_rope_joint_3d.gd",
+          "sha256": "6dce15175360b8b8bbebd4b46b8a6e88db67bfe22ce8c601457d0f1d35e288f0",
+          "bytes": 1420
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_rigid_body_3d.gd",
+          "sha256": "510f6c9268eefdefdfb2a493306efc22ca3e4d41651b85538ea5a18c3c67d675",
+          "bytes": 2192
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_pin_joint_3d.gd",
+          "sha256": "cee546440831596c853adfe546f1ff7c9ce833627d64fd670ef3d437c3edd26e",
+          "bytes": 3425
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_fixed_joint_3d.gd.uid",
+          "sha256": "30aaab007e9e67592289e65b638af0b6b750ffc48134f3a0a39acc2b65d21c1f",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/custom_nodes/rapier_vehicle_body_3d.gd.uid",
+          "sha256": "f567d51ce89477e88a4c08458a3a2cf66fc79d506433fd212162ab29a542dcf8",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_renderer.gd.uid",
+          "sha256": "e5e65081f032268866e966e8ac4787f40a055fe85261f3a35cea3973cd23dd93",
+          "bytes": 20
+        },
+        {
+          "path": "addons/godot-rapier3d/LICENSE",
+          "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+          "bytes": 1102
+        },
+        {
+          "path": "addons/godot-rapier3d/fluid_3d_box.gd.uid",
+          "sha256": "a325d48ff7361cb3acb77bbf6890ed171bff77fa6a92dbab322db143195abe2c",
+          "bytes": 20
+        }
+      ],
+      "extensions": [
+        "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+        "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+      ],
+      "backend_qualification": "NOT_RUN",
+      "isolation": "Only destination project override.cfg and addons were changed",
+      "engine_binary_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+    },
+    "generated_configuration": {
+      "override.cfg": "4148207844392208135313c1662940bb674d92e2999f161bf08ab105cb396fbc",
+      ".godot/extension_list.cfg": "226859dd94bdde44d3a5f21e9935af46feb31a2bca6e91e150b2cbdc922034d6"
+    },
+    "scene": "res://scenes/laboratories/physical/expedition.tscn",
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "created_unix": 1797001460.8967068,
+    "native_candidate": {
+      "schema_version": 1,
+      "candidate_id": "es-api-custom-4-8-005",
+      "manifest_path": "native-candidate.json",
+      "manifest_sha256": "24836fc025ad6279e68ad1708d72a95a5e38a687db5b491658b184cddffaf79c",
+      "build_receipt_path": "native-candidate-build.json",
+      "build_receipt_sha256": "118659a3bb5ee13f21d1a417ef45a1929710df510565863fbd638d52c72331c1",
+      "files": [
+        {
+          "path": "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "2d",
+          "role": "runtime",
+          "stock_sha256": "f07d1c47f36004d717d62fc59052f520e4fee5a17f9ae410615e364f0d402b3a",
+          "sha256": "b76c6e01c2f67e81a2423423f82f6393744814f86317ea751af161ebab54f216",
+          "bytes": 11682664
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "2d",
+          "role": "editor",
+          "stock_sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+          "sha256": "95cbb9c0c7354f3461d22d3bbce036574dcf1334773dc288c0b5db49e8b4e25e",
+          "bytes": 11759704
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "3d",
+          "role": "runtime",
+          "stock_sha256": "d6e52548e65b27a2d34752de885a46e7ba1525f84172ae053f6c25e0a8475809",
+          "sha256": "3c05c9d5376e74cf89ce710c878389d7227a00cbeba818c8b3f3680727cf7f1c",
+          "bytes": 12961520
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "3d",
+          "role": "editor",
+          "stock_sha256": "6a15133604f0aec2b3771c1e2ba951d95289ab901a11ecabe41cec9c65f63914",
+          "sha256": "9fba3f37f2d3903e6306a71451d48ae91c8193347771ce3d2fe317587327bade",
+          "bytes": 13039608
+        }
+      ],
+      "source_files": [
+        {
+          "path": "native-candidate-sources/Cargo.candidate.toml",
+          "sha256": "33c499ea36d30b3f6fa9843d1c58f16be41c49de5822279f63ad4f3f65d12a80",
+          "bytes": 3366
+        },
+        {
+          "path": "native-candidate-sources/Cargo.original.lock",
+          "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+          "bytes": 30467
+        },
+        {
+          "path": "native-candidate-sources/Cargo.original.toml",
+          "sha256": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb",
+          "bytes": 3344
+        },
+        {
+          "path": "native-candidate-sources/Cargo.resolved.lock",
+          "sha256": "5e3ec5b9f8c96725267850c6901f8cc340e67cd206c52d56c5225bdad5d6da1f",
+          "bytes": 30489
+        },
+        {
+          "path": "native-candidate-sources/generated-api/extension_api.json",
+          "sha256": "c0be5e2f1eaf3243e32acaf7bce04c591bcae6a6cab1246c446db9c6e3e81af5",
+          "bytes": 7116095
+        },
+        {
+          "path": "native-candidate-sources/generated-api/gdextension_interface.h",
+          "sha256": "c312ed1dfe6bba973018f0937b38220069467c000ee2aa3f23c34997b56f299a",
+          "bytes": 142494
+        },
+        {
+          "path": "native-candidate-sources/godot-48-required-6dof-contract.json",
+          "sha256": "3f35d23e8e0bd6963f2739a4ea921d56f53db2b136331a79bd0f6e9b29247c67",
+          "bytes": 2952
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/COPYRIGHT-library.html",
+          "sha256": "af70aaabed1b73e872f14f9130db37e09f3f4d73a5f7c598b9173697a5d2729f",
+          "bytes": 425661
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/Apache-2.0.txt",
+          "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+          "bytes": 10280
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/BSD-2-Clause.txt",
+          "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+          "bytes": 1267
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/CC-BY-SA-4.0.txt",
+          "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+          "bytes": 20137
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/GCC-exception-3.1.txt",
+          "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54",
+          "bytes": 3320
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/GPL-2.0-only.txt",
+          "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af",
+          "bytes": 17642
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/GPL-3.0-or-later.txt",
+          "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2",
+          "bytes": 34795
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/ISC.txt",
+          "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381",
+          "bytes": 730
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/LLVM-exception.txt",
+          "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+          "bytes": 919
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/MIT.txt",
+          "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+          "bytes": 1078
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/NCSA.txt",
+          "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630",
+          "bytes": 1676
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/OFL-1.1.txt",
+          "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+          "bytes": 4016
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/Unicode-3.0.txt",
+          "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+          "bytes": 1995
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/notice-manifest.json",
+          "sha256": "12ff2404b151001e07d91ee3df0ad9557794e41a75b3f57b351d01a7c4c6e5b1",
+          "bytes": 2266
+        },
+        {
+          "path": "native-candidate-sources/wrapper-LICENSE",
+          "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+          "bytes": 1102
+        },
+        {
+          "path": "native-candidate-sources/wrapper-candidate/src/servers/rapier_physics_server_3d.rs",
+          "sha256": "b1dc3f7fa14e49b0de6c56924699dea733abadbc7c394bb92081ef11ab2370d4",
+          "bytes": 30965
+        },
+        {
+          "path": "native-candidate-sources/wrapper-compatibility.patch",
+          "sha256": "b7663c9bc59f9c9986125c5dfb122fbfd360a09e662e707d3a195a559d062dd2",
+          "bytes": 1217
+        },
+        {
+          "path": "native-candidate-sources/wrapper-original/src/servers/rapier_physics_server_3d.rs",
+          "sha256": "1783ae75113ad64fbaad550cc5b27e39124cf5586403fde48ea4611041d2c6f5",
+          "bytes": 29997
+        },
+        {
+          "path": "native-candidate-sources/wrapper.patch",
+          "sha256": "dd1e0c6ce88fee5ac1296edd365ffd4a043af05c06d78c45b4eb23536f4c83d5",
+          "bytes": 551
+        }
+      ],
+      "qualification": "IDENTITY_ONLY_NOT_PHYSICAL_ADMISSION"
+    }
+  },
+  "reference_import": {
+    "command": [
+      "/workspace/scratch/9e5d3d50aae9/compatibility-stage-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/9e5d3d50aae9/compatibility-perf-a-stage",
+      "--editor",
+      "--import"
+    ],
+    "working_directory": null,
+    "returncode": 0,
+    "process_returncode": 0,
+    "elapsed_s": 4.320548233000409,
+    "timed_out": false,
+    "aborted_script_error": false,
+    "script_errors": [],
+    "log": "reference-import.log"
+  },
+  "stage_integrity": {
+    "A": {
+      "schema_version": 2,
+      "accepted": true,
+      "evidence_class": "stage_byte_integrity",
+      "stage_schema_version": 2,
+      "generated_configuration": {
+        "status": "generated_configuration_verified",
+        "files_verified": 2,
+        "stage_schema_version": 2,
+        "sha256": {
+          "override.cfg": "4148207844392208135313c1662940bb674d92e2999f161bf08ab105cb396fbc",
+          ".godot/extension_list.cfg": "226859dd94bdde44d3a5f21e9935af46feb31a2bca6e91e150b2cbdc922034d6"
+        },
+        "override_removed_for_export": false,
+        "removed_override_sha256": null,
+        "project_generator_source": null,
+        "extension_registry_regenerated": false,
+        "registered_extension_paths": [
+          "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+        ],
+        "extension_registry_layout": null
+      },
+      "source": {
+        "commit": "9688c12f2c215bffc46575afae78e337f90235de",
+        "tree": "3e1d916016f67d9e62f9b220ccd1bcbb75e4131f",
+        "dirty": false,
+        "content_sha256": "063d4017051d213d5fd8e4c7489e51d27f84b46e36c984e09395a73b3ba75c93",
+        "file_count": 209
+      },
+      "source_manifest_sha256": "063d4017051d213d5fd8e4c7489e51d27f84b46e36c984e09395a73b3ba75c93",
+      "source_files_verified": 209,
+      "generated_project_verified": false,
+      "engine_binary": {
+        "path": "/workspace/scratch/9e5d3d50aae9/compatibility-stage-cache/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+        "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+      },
+      "dependency_files_verified": 104,
+      "native_libraries_renamed": 0,
+      "native_candidate_libraries_verified": 0,
+      "native_candidate": null,
+      "extension_descriptors_transformed": 0,
+      "texture_import_metadata_transformed": 1,
+      "texture_import_metadata": [
+        {
+          "path": "addons/godot-rapier3d/logo_square_3d.png.import",
+          "upstream_sha256": "c59966fb066ceb0842fe5802e7da628c81d1d8708cde969da6d59dcd86b5f4e1",
+          "generated_sha256": "dc96644ec466631a172c778b430a9095da839f449626fbcf74cd171d03055bdb",
+          "generator_engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+        }
+      ],
+      "executable_source_files_inventoried": 104
+    },
+    "B": {
+      "schema_version": 2,
+      "accepted": true,
+      "evidence_class": "stage_byte_integrity",
+      "stage_schema_version": 2,
+      "generated_configuration": {
+        "status": "generated_configuration_verified",
+        "files_verified": 2,
+        "stage_schema_version": 2,
+        "sha256": {
+          "override.cfg": "4148207844392208135313c1662940bb674d92e2999f161bf08ab105cb396fbc",
+          ".godot/extension_list.cfg": "226859dd94bdde44d3a5f21e9935af46feb31a2bca6e91e150b2cbdc922034d6"
+        },
+        "override_removed_for_export": false,
+        "removed_override_sha256": null,
+        "project_generator_source": null,
+        "extension_registry_regenerated": false,
+        "registered_extension_paths": [
+          "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+        ],
+        "extension_registry_layout": null
+      },
+      "source": {
+        "commit": "ebf588c0e56534d6f4fd99a85b9d7ad5a4f6a33f",
+        "tree": "7465ecc8dff21f21b653e6c89da482ee58950911",
+        "dirty": false,
+        "content_sha256": "cb0a3b985828e0d431449517d197b87a076efa43a43f8fb7a51b45bff8328ac6",
+        "file_count": 195
+      },
+      "source_manifest_sha256": "cb0a3b985828e0d431449517d197b87a076efa43a43f8fb7a51b45bff8328ac6",
+      "source_files_verified": 195,
+      "generated_project_verified": false,
+      "engine_binary": {
+        "path": "/workspace/scratch/9e5d3d50aae9/compatibility-stage-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+        "sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+      },
+      "dependency_files_verified": 104,
+      "native_libraries_renamed": 0,
+      "native_candidate_libraries_verified": 4,
+      "native_candidate": {
+        "schema_version": 1,
+        "candidate_id": "es-api-custom-4-8-005",
+        "manifest_path": "native-candidate.json",
+        "manifest_sha256": "24836fc025ad6279e68ad1708d72a95a5e38a687db5b491658b184cddffaf79c",
+        "build_receipt_path": "native-candidate-build.json",
+        "build_receipt_sha256": "118659a3bb5ee13f21d1a417ef45a1929710df510565863fbd638d52c72331c1",
+        "files": [
+          {
+            "path": "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+            "dimension": "2d",
+            "role": "runtime",
+            "stock_sha256": "f07d1c47f36004d717d62fc59052f520e4fee5a17f9ae410615e364f0d402b3a",
+            "sha256": "b76c6e01c2f67e81a2423423f82f6393744814f86317ea751af161ebab54f216",
+            "bytes": 11682664
+          },
+          {
+            "path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+            "dimension": "2d",
+            "role": "editor",
+            "stock_sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+            "sha256": "95cbb9c0c7354f3461d22d3bbce036574dcf1334773dc288c0b5db49e8b4e25e",
+            "bytes": 11759704
+          },
+          {
+            "path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+            "dimension": "3d",
+            "role": "runtime",
+            "stock_sha256": "d6e52548e65b27a2d34752de885a46e7ba1525f84172ae053f6c25e0a8475809",
+            "sha256": "3c05c9d5376e74cf89ce710c878389d7227a00cbeba818c8b3f3680727cf7f1c",
+            "bytes": 12961520
+          },
+          {
+            "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+            "dimension": "3d",
+            "role": "editor",
+            "stock_sha256": "6a15133604f0aec2b3771c1e2ba951d95289ab901a11ecabe41cec9c65f63914",
+            "sha256": "9fba3f37f2d3903e6306a71451d48ae91c8193347771ce3d2fe317587327bade",
+            "bytes": 13039608
+          }
+        ],
+        "source_files": [
+          {
+            "path": "native-candidate-sources/Cargo.candidate.toml",
+            "sha256": "33c499ea36d30b3f6fa9843d1c58f16be41c49de5822279f63ad4f3f65d12a80",
+            "bytes": 3366
+          },
+          {
+            "path": "native-candidate-sources/Cargo.original.lock",
+            "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+            "bytes": 30467
+          },
+          {
+            "path": "native-candidate-sources/Cargo.original.toml",
+            "sha256": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb",
+            "bytes": 3344
+          },
+          {
+            "path": "native-candidate-sources/Cargo.resolved.lock",
+            "sha256": "5e3ec5b9f8c96725267850c6901f8cc340e67cd206c52d56c5225bdad5d6da1f",
+            "bytes": 30489
+          },
+          {
+            "path": "native-candidate-sources/generated-api/extension_api.json",
+            "sha256": "c0be5e2f1eaf3243e32acaf7bce04c591bcae6a6cab1246c446db9c6e3e81af5",
+            "bytes": 7116095
+          },
+          {
+            "path": "native-candidate-sources/generated-api/gdextension_interface.h",
+            "sha256": "c312ed1dfe6bba973018f0937b38220069467c000ee2aa3f23c34997b56f299a",
+            "bytes": 142494
+          },
+          {
+            "path": "native-candidate-sources/godot-48-required-6dof-contract.json",
+            "sha256": "3f35d23e8e0bd6963f2739a4ea921d56f53db2b136331a79bd0f6e9b29247c67",
+            "bytes": 2952
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/COPYRIGHT-library.html",
+            "sha256": "af70aaabed1b73e872f14f9130db37e09f3f4d73a5f7c598b9173697a5d2729f",
+            "bytes": 425661
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/Apache-2.0.txt",
+            "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+            "bytes": 10280
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/BSD-2-Clause.txt",
+            "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+            "bytes": 1267
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/CC-BY-SA-4.0.txt",
+            "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+            "bytes": 20137
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/GCC-exception-3.1.txt",
+            "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54",
+            "bytes": 3320
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/GPL-2.0-only.txt",
+            "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af",
+            "bytes": 17642
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/GPL-3.0-or-later.txt",
+            "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2",
+            "bytes": 34795
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/ISC.txt",
+            "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381",
+            "bytes": 730
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/LLVM-exception.txt",
+            "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+            "bytes": 919
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/MIT.txt",
+            "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+            "bytes": 1078
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/NCSA.txt",
+            "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630",
+            "bytes": 1676
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/OFL-1.1.txt",
+            "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+            "bytes": 4016
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/licenses/Unicode-3.0.txt",
+            "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+            "bytes": 1995
+          },
+          {
+            "path": "native-candidate-sources/toolchain-notices/notice-manifest.json",
+            "sha256": "12ff2404b151001e07d91ee3df0ad9557794e41a75b3f57b351d01a7c4c6e5b1",
+            "bytes": 2266
+          },
+          {
+            "path": "native-candidate-sources/wrapper-LICENSE",
+            "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+            "bytes": 1102
+          },
+          {
+            "path": "native-candidate-sources/wrapper-candidate/src/servers/rapier_physics_server_3d.rs",
+            "sha256": "b1dc3f7fa14e49b0de6c56924699dea733abadbc7c394bb92081ef11ab2370d4",
+            "bytes": 30965
+          },
+          {
+            "path": "native-candidate-sources/wrapper-compatibility.patch",
+            "sha256": "b7663c9bc59f9c9986125c5dfb122fbfd360a09e662e707d3a195a559d062dd2",
+            "bytes": 1217
+          },
+          {
+            "path": "native-candidate-sources/wrapper-original/src/servers/rapier_physics_server_3d.rs",
+            "sha256": "1783ae75113ad64fbaad550cc5b27e39124cf5586403fde48ea4611041d2c6f5",
+            "bytes": 29997
+          },
+          {
+            "path": "native-candidate-sources/wrapper.patch",
+            "sha256": "dd1e0c6ce88fee5ac1296edd365ffd4a043af05c06d78c45b4eb23536f4c83d5",
+            "bytes": 551
+          }
+        ],
+        "qualification": "IDENTITY_ONLY_NOT_PHYSICAL_ADMISSION"
+      },
+      "extension_descriptors_transformed": 0,
+      "texture_import_metadata_transformed": 7,
+      "texture_import_metadata": [
+        {
+          "path": "addons/godot-rapier2d/icons/Fluid2D.svg.import",
+          "upstream_sha256": "f4624fa6418203f7d3f58a65703d450cd80f6900750736b72cd2b1215bdf5e2e",
+          "generated_sha256": "d4cfa5d9cb07d88c1d951bc21407c6003cacd64b9e9aa1b370117eb37038a531",
+          "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+        },
+        {
+          "path": "addons/godot-rapier2d/icons/StateManager2D.svg.import",
+          "upstream_sha256": "3b4d1ae5b01aad5f1b62aef26fe06c09d6766d579e9d43bae3859b6686e644a0",
+          "generated_sha256": "ffebc258fa2d34816ece8b37a71198898a59b1a20ec33d18dc47a84273f753af",
+          "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+        },
+        {
+          "path": "addons/godot-rapier2d/Radial2D.svg.import",
+          "upstream_sha256": "144414e0a3068759478e69d7af908620b3a396fb075944cf258cb5051d313d82",
+          "generated_sha256": "2d7c79eefdb4b9b8a07928f821113016d6f3245e6c0cb5135301eaa19e86f0e8",
+          "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+        },
+        {
+          "path": "addons/godot-rapier2d/logo_square_2d.png.import",
+          "upstream_sha256": "2f5527b8bea78ee1ca403de3de46844b375a8f1fff140994171a75ebd79dfd07",
+          "generated_sha256": "c44a16fc5e1507ef07e7d2d675bef8a45c58827a611738d21f4ffa9f0d03b2f8",
+          "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/Fluid3D.svg.import",
+          "upstream_sha256": "c7c5259a3b74f72a920c2daf18c37ede2e9643fc21126a3e30d5ed49be852d15",
+          "generated_sha256": "95d878e2665b5fe2619bec53fc8accf05430cf337cde55f2e7cccd5c1410df1b",
+          "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+        },
+        {
+          "path": "addons/godot-rapier3d/icons/StateManager3D.svg.import",
+          "upstream_sha256": "a7bb62d10838735ae12b6a9186ec071bcec6076a3dac8440da8c810b3721b9d9",
+          "generated_sha256": "95b237e04f62f1a5b3df6c36779c6e6b544f0a513f4f289d2e0a83889879cb98",
+          "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+        },
+        {
+          "path": "addons/godot-rapier3d/logo_square_3d.png.import",
+          "upstream_sha256": "c59966fb066ceb0842fe5802e7da628c81d1d8708cde969da6d59dcd86b5f4e1",
+          "generated_sha256": "87a1bae9164e720dfe72aadbe2b30a2edc8165b1d9bd00a42defa7a954421263",
+          "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+        }
+      ],
+      "executable_source_files_inventoried": 104
+    }
+  },
+  "matched_application_files": [
+    {
+      "path": "core/README.md",
+      "sha256": "bbdd340e78a6aa579af38950ca76d27827c7bcc64afd4ae362ce68312d1d3c88"
+    },
+    {
+      "path": "core/contracts/foundation_contracts.gd",
+      "sha256": "35bbb978f9c622a5dbde7c7920e48da14244d794ce00b376e3138d772da724f5"
+    },
+    {
+      "path": "core/physics_domains/backend_identity.gd",
+      "sha256": "37e58cd04bbc8b634cb74e22629d0ebf7ca303a635e437cecda2c5a4e403d352"
+    },
+    {
+      "path": "core/physics_domains/body_adapter.gd",
+      "sha256": "1547c9a3b1e8f0db137526eab1d57e49ef2bbf901265c71721709c5a67cd51c8"
+    },
+    {
+      "path": "core/physics_domains/domain_coordinator.gd",
+      "sha256": "2b5df5be0acc1be92580ffb50b6a83d2d35e2db96f71b676d514199d824023d8"
+    },
+    {
+      "path": "core/physics_domains/physical_units.gd",
+      "sha256": "01beac85dc61381167c42b08a27ad8f02e7a773532e7769a0ad19f8f4a6cde45"
+    },
+    {
+      "path": "core/physics_domains/pose_history.gd",
+      "sha256": "02db62e0427ee3b78f5beeea5248a3a5cdae15336ef5d2d77d4cbd542abb9bcf"
+    },
+    {
+      "path": "core/physics_domains/reference_frame.gd",
+      "sha256": "c0275eca9b27756a4384166da1ce35e26b145e98ac96bdcc8042335d9a072777"
+    },
+    {
+      "path": "gameplay/README.md",
+      "sha256": "608cf900aa09492cb9561da51d951a24e8a173a08c3fc335c8317f6590b4ad20"
+    },
+    {
+      "path": "gameplay/actors/actor_input.gd",
+      "sha256": "ac54c1fbf075966902487000e6a1687291ea3e469d9d11a32af194816ae25aa5"
+    },
+    {
+      "path": "gameplay/actors/actor_session.gd",
+      "sha256": "da45e7235e4c5cc07330a6378ee2c77bdad0b67509973a7d655613b9134e6fa1"
+    },
+    {
+      "path": "gameplay/actors/astronaut_2d.gd",
+      "sha256": "386b39b895976b138b20c6da0aa474186cc0c3453fd2c1a205d634d32d5de1c1"
+    },
+    {
+      "path": "gameplay/actors/astronaut_3d.gd",
+      "sha256": "7d2ff2d084239b6586366023fae67eab124a46531b32c7311bbbb805f15dd6cc"
+    },
+    {
+      "path": "gameplay/actors/astronaut_motor.gd",
+      "sha256": "e192ca066f6ea58a828032d86cf9756772ef65b30af459e904b5f5504316e27a"
+    },
+    {
+      "path": "gameplay/actors/control_profile.gd",
+      "sha256": "6e96fb3fb8a6ded93895f9b657396d34eee60799be4e1e467f8884c79f935317"
+    },
+    {
+      "path": "gameplay/actors/experimental/mass_publication_2d.gd",
+      "sha256": "610e7d41c31e8a7d99d73d229129cc59f435ff6f864514f45694ac0ba616c9e0"
+    },
+    {
+      "path": "gameplay/actors/experimental/mass_publication_3d.gd",
+      "sha256": "0777f6c668a8251102bfcde55c3182d0087d3ce9eee1e5dde064cca84e6873b2"
+    },
+    {
+      "path": "gameplay/actors/experimental/support_exchange_2d.gd",
+      "sha256": "f7eec205c6c4f143a2c2a9746ded9582f7d6b8bc8a96bb88479cc0a19ecfa0b3"
+    },
+    {
+      "path": "gameplay/actors/experimental/support_exchange_3d.gd",
+      "sha256": "a96d7dc29c4f49722643929f89d982dc4469afac5ebcc4f6250b98b56f5e9909"
+    },
+    {
+      "path": "gameplay/equipment/physical_tether.gd",
+      "sha256": "8351d05188503d0faba7dd1c455ac99cff6f79bf883ba236430a911c492c486b"
+    },
+    {
+      "path": "gameplay/spacecraft/crew_payload.gd",
+      "sha256": "6864bbc6fc3636f4bc31ed1a1f09cebf95be79f9bf201fe4612ec54c9122c599"
+    },
+    {
+      "path": "gameplay/spacecraft/mechanical_hatch.gd",
+      "sha256": "b48c274f6bdaebd2ae721f819be5e04ae6c1754bcdd8cafbd2985e3be494914c"
+    },
+    {
+      "path": "gameplay/spacecraft/mechanical_links.gd",
+      "sha256": "392c1e5145c538a58f8d7c4cb7df9091d8db7501f6ba93b1fe321da38e715af3"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_body_2d.gd",
+      "sha256": "7639bd37107b05c0e9cb2bfa06b320ca0b4779b8f4e22c45569667822e481170"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_body_3d.gd",
+      "sha256": "bb55fcecbe0ac4d1b3e07e082ca437c3ba997ba9a035d0bf0d2321390db36ac9"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_definition.gd",
+      "sha256": "2ef32e3530057fb540d142da6df96c6037c285cfb4506871e504de80b47a6e2c"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_input.gd",
+      "sha256": "85b590bc6f99f80f47122384deab4b058d5c5fa8d63be250cc1096866ae49c4c"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_model.gd",
+      "sha256": "8901b7da09517772a12b6cac7abba8977d470541b69c877aa1e1e8661d0489ac"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_state_codec.gd",
+      "sha256": "87f682f27e5ee097e69cee7aad681d3c8268ed81ec8cc3c75650e2dcf75257e4"
+    },
+    {
+      "path": "scenes/laboratories/physical/actors_lab.gd",
+      "sha256": "884686ab11d7d03205f3efafd579f26b27ea0ca29fa4b2833ffe24fbfc59487e"
+    },
+    {
+      "path": "scenes/laboratories/physical/actors_lab.tscn",
+      "sha256": "ebb0bab65d5079c9972f3ce3eef62e721c13187e606d7dfff0daef8d9fe656e9"
+    },
+    {
+      "path": "scenes/laboratories/physical/expedition.gd",
+      "sha256": "5a70c38f7345c351a08cbad39e8d6d3fa0890d03a110f031c38c94a09659fd71"
+    },
+    {
+      "path": "scenes/laboratories/physical/expedition.tscn",
+      "sha256": "7c46b39a605828b51c6c2f993d216c09f1d3a72a0a7890dc6ffe762b4e43b47c"
+    },
+    {
+      "path": "scenes/laboratories/physical/input_bridge.gd",
+      "sha256": "4dd6091edd1adbe004cf76c6ab033eab66799e09da63beb67e79395f93933bad"
+    },
+    {
+      "path": "scenes/laboratories/physical/lab_geometry.gd",
+      "sha256": "e2f7c87385744ad59d4555ae5bbfeb4105f8bae37548337fc374a39cb94be704"
+    },
+    {
+      "path": "scenes/laboratories/physical/performance_capture.gd",
+      "sha256": "43494d9350697170efeb75638ed7f3c2fc1c8e17eb79c54bc3abbc814dc16251"
+    },
+    {
+      "path": "scenes/laboratories/physical/spacecraft_lab.gd",
+      "sha256": "609dca9c1bbf05e389831a47d60073ab3c18f05a43cfe219ed1bb078a498dfb6"
+    },
+    {
+      "path": "scenes/laboratories/physical/spacecraft_lab.tscn",
+      "sha256": "5c154c41b301af065e97cb62107ff4086390aaecb62d106fe2584b9f58e3db13"
+    },
+    {
+      "path": "tests/physical/spacecraft_scaling_test.gd",
+      "sha256": "7a7c1632d0aa70664a4101ddc7728eab364a376b47651dbe9e1611fa1822400e"
+    }
+  ],
+  "cohorts": {
+    "2d/1/cached=True": {
+      "A": [
+        {
+          "max": 45762.0,
+          "mean": 991.591666666667,
+          "p50": 397.0,
+          "p95": 791.0,
+          "p99": 6795.0,
+          "samples": 120
+        },
+        {
+          "max": 5058.0,
+          "mean": 484.033333333333,
+          "p50": 387.0,
+          "p95": 516.0,
+          "p99": 2396.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 29615.0,
+          "mean": 849.9,
+          "p50": 370.0,
+          "p95": 1811.0,
+          "p99": 3467.0,
+          "samples": 120
+        },
+        {
+          "max": 2520.0,
+          "mean": 438.541666666667,
+          "p50": 401.0,
+          "p95": 530.0,
+          "p99": 561.0,
+          "samples": 120
+        }
+      ]
+    },
+    "2d/1/cached=False": {
+      "A": [
+        {
+          "max": 169670.0,
+          "mean": 2762.3,
+          "p50": 741.0,
+          "p95": 1402.0,
+          "p99": 16204.0,
+          "samples": 120
+        },
+        {
+          "max": 5651.0,
+          "mean": 670.166666666667,
+          "p50": 572.0,
+          "p95": 905.0,
+          "p99": 943.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 30147.0,
+          "mean": 1356.71666666667,
+          "p50": 487.0,
+          "p95": 2028.0,
+          "p99": 19949.0,
+          "samples": 120
+        },
+        {
+          "max": 1426.0,
+          "mean": 667.316666666667,
+          "p50": 600.0,
+          "p95": 918.0,
+          "p99": 989.0,
+          "samples": 120
+        }
+      ]
+    },
+    "2d/8/cached=False": {
+      "A": [
+        {
+          "max": 24890.0,
+          "mean": 4721.525,
+          "p50": 3877.0,
+          "p95": 6715.0,
+          "p99": 12002.0,
+          "samples": 120
+        },
+        {
+          "max": 9463.0,
+          "mean": 4265.85833333333,
+          "p50": 3914.0,
+          "p95": 5968.0,
+          "p99": 8322.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 43670.0,
+          "mean": 4961.325,
+          "p50": 3843.0,
+          "p95": 7069.0,
+          "p99": 19180.0,
+          "samples": 120
+        },
+        {
+          "max": 32977.0,
+          "mean": 5926.34166666667,
+          "p50": 5312.0,
+          "p95": 10125.0,
+          "p99": 13866.0,
+          "samples": 120
+        }
+      ]
+    },
+    "2d/8/cached=True": {
+      "A": [
+        {
+          "max": 47493.0,
+          "mean": 3083.025,
+          "p50": 1932.0,
+          "p95": 3780.0,
+          "p99": 28520.0,
+          "samples": 120
+        },
+        {
+          "max": 7133.0,
+          "mean": 2042.66666666667,
+          "p50": 1744.0,
+          "p95": 3315.0,
+          "p99": 4431.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 34695.0,
+          "mean": 2749.0,
+          "p50": 2034.0,
+          "p95": 4344.0,
+          "p99": 14854.0,
+          "samples": 120
+        },
+        {
+          "max": 9281.0,
+          "mean": 2814.11666666667,
+          "p50": 2687.0,
+          "p95": 5136.0,
+          "p99": 7273.0,
+          "samples": 120
+        }
+      ]
+    },
+    "2d/32/cached=True": {
+      "A": [
+        {
+          "max": 28469.0,
+          "mean": 8690.16666666667,
+          "p50": 8247.0,
+          "p95": 11233.0,
+          "p99": 13320.0,
+          "samples": 120
+        },
+        {
+          "max": 39467.0,
+          "mean": 10091.9,
+          "p50": 9727.0,
+          "p95": 13832.0,
+          "p99": 16151.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 64241.0,
+          "mean": 7666.39166666667,
+          "p50": 6458.0,
+          "p95": 11695.0,
+          "p99": 13773.0,
+          "samples": 120
+        },
+        {
+          "max": 46105.0,
+          "mean": 10107.9583333333,
+          "p50": 9549.0,
+          "p95": 16537.0,
+          "p99": 19834.0,
+          "samples": 120
+        }
+      ]
+    },
+    "2d/32/cached=False": {
+      "A": [
+        {
+          "max": 92296.0,
+          "mean": 19188.0333333333,
+          "p50": 16172.0,
+          "p95": 26168.0,
+          "p99": 52224.0,
+          "samples": 120
+        },
+        {
+          "max": 44946.0,
+          "mean": 15408.4166666667,
+          "p50": 14259.0,
+          "p95": 22557.0,
+          "p99": 25675.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 55423.0,
+          "mean": 14419.9583333333,
+          "p50": 13305.0,
+          "p95": 19959.0,
+          "p99": 22160.0,
+          "samples": 120
+        },
+        {
+          "max": 72206.0,
+          "mean": 18575.1333333333,
+          "p50": 16590.0,
+          "p95": 24362.0,
+          "p99": 35316.0,
+          "samples": 120
+        }
+      ]
+    },
+    "3d/1/cached=True": {
+      "A": [
+        {
+          "max": 12354.0,
+          "mean": 894.683333333333,
+          "p50": 426.0,
+          "p95": 1660.0,
+          "p99": 10104.0,
+          "samples": 120
+        },
+        {
+          "max": 1206.0,
+          "mean": 465.458333333333,
+          "p50": 463.0,
+          "p95": 594.0,
+          "p99": 624.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 22533.0,
+          "mean": 642.233333333333,
+          "p50": 311.0,
+          "p95": 684.0,
+          "p99": 4245.0,
+          "samples": 120
+        },
+        {
+          "max": 22220.0,
+          "mean": 771.308333333333,
+          "p50": 459.0,
+          "p95": 985.0,
+          "p99": 1265.0,
+          "samples": 120
+        }
+      ]
+    },
+    "3d/1/cached=False": {
+      "A": [
+        {
+          "max": 23651.0,
+          "mean": 1325.11666666667,
+          "p50": 928.0,
+          "p95": 1556.0,
+          "p99": 9109.0,
+          "samples": 120
+        },
+        {
+          "max": 5991.0,
+          "mean": 874.516666666667,
+          "p50": 669.0,
+          "p95": 1153.0,
+          "p99": 4198.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 2500.0,
+          "mean": 663.908333333333,
+          "p50": 552.0,
+          "p95": 1198.0,
+          "p99": 2359.0,
+          "samples": 120
+        },
+        {
+          "max": 69843.0,
+          "mean": 1932.525,
+          "p50": 803.0,
+          "p95": 1148.0,
+          "p99": 11708.0,
+          "samples": 120
+        }
+      ]
+    },
+    "3d/8/cached=False": {
+      "A": [
+        {
+          "max": 34881.0,
+          "mean": 6865.55833333333,
+          "p50": 6016.0,
+          "p95": 10344.0,
+          "p99": 26561.0,
+          "samples": 120
+        },
+        {
+          "max": 42847.0,
+          "mean": 6576.88333333333,
+          "p50": 4978.0,
+          "p95": 10407.0,
+          "p99": 22130.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 95381.0,
+          "mean": 6132.425,
+          "p50": 4365.0,
+          "p95": 8387.0,
+          "p99": 9811.0,
+          "samples": 120
+        },
+        {
+          "max": 41314.0,
+          "mean": 6620.45,
+          "p50": 5177.0,
+          "p95": 12518.0,
+          "p99": 15295.0,
+          "samples": 120
+        }
+      ]
+    },
+    "3d/8/cached=True": {
+      "A": [
+        {
+          "max": 41161.0,
+          "mean": 3726.66666666667,
+          "p50": 2891.0,
+          "p95": 5317.0,
+          "p99": 27635.0,
+          "samples": 120
+        },
+        {
+          "max": 10259.0,
+          "mean": 3092.725,
+          "p50": 2742.0,
+          "p95": 4589.0,
+          "p99": 8438.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 10874.0,
+          "mean": 2259.73333333333,
+          "p50": 2010.0,
+          "p95": 2802.0,
+          "p99": 2920.0,
+          "samples": 120
+        },
+        {
+          "max": 18735.0,
+          "mean": 2745.21666666667,
+          "p50": 2227.0,
+          "p95": 4742.0,
+          "p99": 6129.0,
+          "samples": 120
+        }
+      ]
+    },
+    "3d/32/cached=True": {
+      "A": [
+        {
+          "max": 115101.0,
+          "mean": 11487.275,
+          "p50": 8374.0,
+          "p95": 16796.0,
+          "p99": 56215.0,
+          "samples": 120
+        },
+        {
+          "max": 42018.0,
+          "mean": 10154.35,
+          "p50": 9367.0,
+          "p95": 17799.0,
+          "p99": 20485.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 23519.0,
+          "mean": 8492.60833333333,
+          "p50": 7481.0,
+          "p95": 12002.0,
+          "p99": 18482.0,
+          "samples": 120
+        },
+        {
+          "max": 74508.0,
+          "mean": 11340.9583333333,
+          "p50": 9779.0,
+          "p95": 21344.0,
+          "p99": 41730.0,
+          "samples": 120
+        }
+      ]
+    },
+    "3d/32/cached=False": {
+      "A": [
+        {
+          "max": 115127.0,
+          "mean": 19404.6833333333,
+          "p50": 16286.0,
+          "p95": 25953.0,
+          "p99": 63561.0,
+          "samples": 120
+        },
+        {
+          "max": 29037.0,
+          "mean": 20403.7166666667,
+          "p50": 17803.0,
+          "p95": 28412.0,
+          "p99": 28714.0,
+          "samples": 120
+        }
+      ],
+      "B": [
+        {
+          "max": 27134.0,
+          "mean": 16804.1833333333,
+          "p50": 16430.0,
+          "p95": 19797.0,
+          "p99": 26206.0,
+          "samples": 120
+        },
+        {
+          "max": 78398.0,
+          "mean": 22437.725,
+          "p50": 20552.0,
+          "p95": 31740.0,
+          "p99": 58877.0,
+          "samples": 120
+        }
+      ]
+    }
+  }
+}

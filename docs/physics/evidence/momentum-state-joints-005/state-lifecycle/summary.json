@@ -1,0 +1,2029 @@
+{
+  "returncode": 1,
+  "binary_sha256": "80b49e7f7ce8aac59965b0b5993a8fbcd46203727144c3a3cc09fb460e6803af",
+  "scenarios": [
+    {
+      "actions": [
+        {
+          "action": "authored angular velocity",
+          "external_H_delta": [
+            209.11356514018917,
+            -9545.434806713001,
+            -1964.1052130955793
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 30
+        }
+      ],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "angular_setter",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": true,
+        "finite": true,
+        "physical_H_external_ledger": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 0.0001875050140474144,
+      "final_P_error": 0.0,
+      "final_effective_H_error": 0.0002823336206649943,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.00033869685168734954,
+      "peak_P_error": 0.0,
+      "peak_effective_H_error": 0.0010066175843793117
+    },
+    {
+      "actions": [
+        {
+          "action": "authored orientation",
+          "external_H_delta": [
+            -372.5869667227903,
+            -638.0937754036131,
+            -526.3082184900101
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 30
+        }
+      ],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "orientation_setter",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": true,
+        "finite": true,
+        "physical_H_external_ledger": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 0.00018117628111608176,
+      "final_P_error": 0.0,
+      "final_effective_H_error": 0.0006649132529507317,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.0004949947801392871,
+      "peak_P_error": 0.0,
+      "peak_effective_H_error": 0.0017289602746892892
+    },
+    {
+      "actions": [
+        {
+          "action": "authored COM inertia and frame",
+          "external_H_delta": [
+            -2461.552322497208,
+            -1811.0886444519938,
+            -329.4694610380566
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 30
+        }
+      ],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "mass_frame_setter",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": true,
+        "finite": true,
+        "physical_H_external_ledger": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 0.00015575843465088962,
+      "final_P_error": 0.0,
+      "final_effective_H_error": 0.0003687634367620165,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.0005164569791611671,
+      "peak_P_error": 0.0,
+      "peak_effective_H_error": 0.0010066175843793117
+    },
+    {
+      "actions": [
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            13.0,
+            -7.0,
+            2.5
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 30
+        }
+      ],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "torque_impulse",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": true,
+        "finite": true,
+        "physical_H_external_ledger": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 0.00023809964232775248,
+      "final_P_error": 0.0,
+      "final_effective_H_error": 0.0007349606066157407,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.00044232546860113856,
+      "peak_P_error": 0.0,
+      "peak_effective_H_error": 0.0020215448195409175
+    },
+    {
+      "actions": [
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 1
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 2
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 3
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 4
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 5
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 6
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 7
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 8
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 9
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 10
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 11
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 12
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 13
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 14
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 15
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 16
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 17
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 18
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 19
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 20
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 21
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 22
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 23
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 24
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 25
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 26
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 27
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 28
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 29
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 30
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 31
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 32
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 33
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 34
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 35
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 36
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 37
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 38
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 39
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 40
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 41
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 42
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 43
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 44
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 45
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 46
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 47
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 48
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 49
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 50
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 51
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 52
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 53
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 54
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 55
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 56
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 57
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 58
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 59
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 60
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 61
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 62
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 63
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 64
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 65
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 66
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 67
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 68
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 69
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 70
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 71
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 72
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 73
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 74
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 75
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 76
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 77
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 78
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 79
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 80
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 81
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 82
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 83
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 84
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 85
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 86
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 87
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 88
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 89
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 90
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 91
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 92
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 93
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 94
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 95
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 96
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 97
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 98
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 99
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 100
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 101
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 102
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 103
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 104
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 105
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 106
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 107
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 108
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 109
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 110
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 111
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 112
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 113
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 114
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 115
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 116
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 117
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 118
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 119
+        },
+        {
+          "action": "native applied torque impulse",
+          "external_H_delta": [
+            0.013000000268220901,
+            -0.007000000216066837,
+            0.0024999999441206455
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 120
+        }
+      ],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "repeated_torque_impulse",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": true,
+        "finite": true,
+        "physical_H_external_ledger": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 0.000167185848937058,
+      "final_P_error": 0.0,
+      "final_effective_H_error": 0.0009913892184153356,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.00037836526052912787,
+      "peak_P_error": 0.0,
+      "peak_effective_H_error": 0.0015844550049845944
+    },
+    {
+      "actions": [
+        {
+          "action": "native applied impulse at world point",
+          "external_H_delta": [
+            -0.6499999910593033,
+            -0.34999994933605194,
+            2.4000000953674316
+          ],
+          "external_P_delta": [
+            13.0,
+            -7.0,
+            2.5
+          ],
+          "tick": 30
+        }
+      ],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "point_impulse",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": false,
+        "finite": true,
+        "physical_H_external_ledger": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 0.00018999551675422078,
+      "final_P_error": 2.4352773430138597e-07,
+      "final_effective_H_error": 0.0013031302226833986,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": false,
+      "peak_H_error": 0.00041525373411876836,
+      "peak_P_error": 2.4352773430138597e-07,
+      "peak_effective_H_error": 0.0014174163471406657
+    },
+    {
+      "actions": [
+        {
+          "action": "serde state roundtrip",
+          "external_H_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 30
+        }
+      ],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "serde_roundtrip",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": true,
+        "finite": true,
+        "native_cache_omitted_from_serialized_state": true,
+        "physical_H_external_ledger": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 9.656878117157342e-05,
+      "final_P_error": 0.0,
+      "final_effective_H_error": 0.0009784679896167846,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.000457774428756638,
+      "peak_P_error": 0.0,
+      "peak_effective_H_error": 0.0014456444436434339
+    },
+    {
+      "actions": [
+        {
+          "action": "authored sleep and wake state",
+          "external_H_delta": [
+            -2187.6562479981294,
+            -7081.260364721841,
+            -927.7052599588947
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 30
+        }
+      ],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "sleep_wake",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": true,
+        "finite": true,
+        "physical_H_external_ledger": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 0.00014161669568559846,
+      "final_P_error": 0.0,
+      "final_effective_H_error": 7.232876876511726e-05,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.00033869685168734954,
+      "peak_P_error": 0.0,
+      "peak_effective_H_error": 0.0010066175843793117
+    },
+    {
+      "actions": [
+        {
+          "action": "native body retirement and generation replacement",
+          "external_H_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "external_P_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 30
+        }
+      ],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "retire_reinsert",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": true,
+        "finite": true,
+        "physical_H_external_ledger": true,
+        "retirement_generation_changed": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 9.656878117157342e-05,
+      "final_P_error": 0.0,
+      "final_effective_H_error": 0.0009784679896167846,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.000457774428756638,
+      "peak_P_error": 0.0,
+      "peak_effective_H_error": 0.0014456444436434339
+    },
+    {
+      "actions": [],
+      "angular_bound_kg_m2_s": 0.001,
+      "case": "gyro_reenabled",
+      "checks": {
+        "P_external_ledger": true,
+        "effective_H_external_ledger": true,
+        "finite": true,
+        "physical_H_external_ledger": true
+      },
+      "cohort": "native-momentum-lifecycle-005-not-historical",
+      "external_edit_ledger": "Only an explicitly authored state edit adds its immediate pre/post H/P delta; future step state is never fitted. Native impulses use requested physical impulse.",
+      "final_H_error": 0.00014591075188671865,
+      "final_P_error": 0.0,
+      "final_effective_H_error": 0.0009841623227903502,
+      "gyro_reenabled_scope": "gyro-off preconditioning precedes tick0; closed ledger starts after explicit enable",
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.0003469874093833603,
+      "peak_P_error": 0.0,
+      "peak_effective_H_error": 0.001490058058561243
+    }
+  ]
+}

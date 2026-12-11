@@ -29288,5 +29288,54 @@
     "Application runner/fixture source and native build source are distinct, explicitly recorded identities",
     "Linux headless results do not provide Windows or owner-hardware acceptance",
     "Binary hashes belong only to this local package; independently built CI binaries require their own receipts"
-  ]
+  ],
+  "actual_generated_api_supplement": {
+    "path": "collision-005-api-inputs.zip",
+    "sha256": "3bf38ccf8bd9462e50f570a59018679a473576c977105f82f1fdc687aa68daa0",
+    "bytes": 1846128,
+    "receipt": {
+      "schema_version": 1,
+      "scope": "Separate derivation supplement; original manifest/build/native bytes remain unchanged",
+      "candidate_id": "es-collision-capsule-bvh-005-godot4-7-2",
+      "original_manifest_sha256": "8c0cda5931c089246be88ac8417c5cff6165f6e64933b838ffc35608ccfcfd3d",
+      "original_build_sha256": "aa1c9f80de5ca3be81a9afdd2b3e1ceff9ea65e8dc2760e07b4af15e890f99e1",
+      "native_files": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/libgodot_rapier.so",
+          "sha256": "beaab3c81b0b4032e47e6381452e676cccb4a10bd7b6ba0f51e0afb40d7d9a9b",
+          "bytes": 11624232
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/libgodot_rapier.so",
+          "sha256": "9bb819bf7edad1801ed7dd130bc1299c3cf826ad11eb3d85355f32213ff729e6",
+          "bytes": 11702048
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "path": "binaries/3d/runtime/libgodot_rapier.so",
+          "sha256": "00f6a356872ebd7b1073227c8ef5f43d34b9912f498f65693317ed615dc62506",
+          "bytes": 12907344
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "path": "binaries/3d/editor/libgodot_rapier.so",
+          "sha256": "6ba7af39241122717ad6a23d879a9c5bb6ef206ae34560b5bf7bab333d8349ba",
+          "bytes": 12983960
+        }
+      ],
+      "api_input_provenance_sha256": "07f7c2ff69bdc0d2f0c59c6a44726af83ab8050e7ec1ce79af21d2c19d47b058",
+      "source": {
+        "commit": "c7102e86ebede395893c63e62bbecb9dc7aa347f",
+        "tree": "9885abb35c2f6226aa1a7e0e1590a029952c884a",
+        "dirty": false
+      },
+      "status": "GENERATED_INPUTS_MATCH"
+    }
+  }
 }

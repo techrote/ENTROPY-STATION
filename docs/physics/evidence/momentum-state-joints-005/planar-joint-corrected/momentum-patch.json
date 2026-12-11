@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "experiment": "native-momentum-005",
+  "mode": "coupled-joints-v1",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "native_real_changed": false,
+  "source_index_sha256": "7b493083c8ad78c16ad59f658d0767cb3fc8b6c53bf8803981f3b35dd6842885",
+  "additional_source_indices": [
+    {
+      "path": "joint-v1-source-index.json",
+      "sha256": "053432aaf7710345e70e418ad21fc2446aed842af38578fe519546853f2464c0"
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+      "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+      "modified_sha256": "c30fe15bbd4d1e79dba925aab73e92d6666b4519997f5842d1754d5a1f1aa4fc",
+      "patch": "worker.patch",
+      "patch_sha256": "ae42fb9497ae0e7d27793e6a79a686fff1669ba006c3f81bf0d5af501271db55"
+    },
+    {
+      "path": "src/dynamics/solver/velocity_solver.rs",
+      "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+      "modified_sha256": "af08d4095bfc2a8b228089d1602fea76e509d147260a73691e3b0e4bb79c116e",
+      "patch": "velocity_solver.patch",
+      "patch_sha256": "cf15f59b4015f8ed7a5e462cfef9f79a9a4ca7f93707f3c73ac65c98f4712fe8"
+    },
+    {
+      "path": "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+      "original_sha256": "f1d273d32942f6c71706119eeef839b3f3e06ad94eb05073dfca55338c976d01",
+      "modified_sha256": "86aec6a8a649f5c842261d85289c70cb9dbd1949e5fc04de76d4e0487afe7cc4",
+      "patch": "contact_with_coulomb_friction.patch",
+      "patch_sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b"
+    },
+    {
+      "path": "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+      "original_sha256": "1ae23e76b0e5d67e30eb96bafc679abdfc209dea9746f1be8cab2af96d7cb219",
+      "modified_sha256": "8750be637fb75aaaf159cc008a5751791d177e52d5a1b107ea70c19d64ef2ab0",
+      "patch": "contact_with_twist_friction.patch",
+      "patch_sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46"
+    },
+    {
+      "path": "src/dynamics/solver/staged_island_solver/solve.rs",
+      "original_sha256": "c9d1b21bd474d174d6dada560d0fd651b280de8e0161cc5867f174fe5b5db63f",
+      "modified_sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+      "patch": "joint-v1/solve.rs.patch",
+      "patch_sha256": "076c4a94a8204e7c392f2df4c29ecfc847da9103380b958615cc269a9911cd3b"
+    },
+    {
+      "path": "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+      "original_sha256": "5d9a6bdf472458f4315e5d6c099d3a4e6015c08edebfebdaf958b7cca0a22219",
+      "modified_sha256": "e18119de20ee44990a5d6e99ef2e8b332238230f621fe1484a5d19da14ceeb6e",
+      "patch": "joint-v1/joint_constraint_builder.rs.patch",
+      "patch_sha256": "bbf9cd8819bf2455b02e5af70a8614620e591ae3f4d096a6af73dd721788b892"
+    },
+    {
+      "path": "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+      "original_sha256": "a7ee6680a61bdabaf915b1ae557da190485c7c19ce5de3a6585f8a0033cb22b7",
+      "modified_sha256": "24ae5229f1184722b10570d394d4b9aca3dd2c19327e4873632b47793f2ddfe1",
+      "patch": "joint-v1/joint_constraint_helper.rs.patch",
+      "patch_sha256": "a0d62c979bf13fce959987931827f2751e1c235a99e276b0e66b952e8d500d66"
+    },
+    {
+      "path": "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+      "original_sha256": "2402babd0039143d5886a8944476ff08aa6e58a7d5b085029d2e717a54c5a741",
+      "modified_sha256": "4319d48d1f4f2ddf297196fc792056c931ae68be87e79c826443c654cacd8dd0",
+      "patch": "joint-v1/joint_velocity_constraint.rs.patch",
+      "patch_sha256": "df7b81f2f0fcce6e782ec778e74743a7737343d7915e3d003a1c9c7fdccbd460"
+    }
+  ],
+  "scope": "Native integration and finite-pair contact Jacobians; no script state projection",
+  "limitations": [
+    "Original f32 0.001 kg m2/s gates retain failures; no global selection",
+    "f64 is a separately labelled precision control, not a Godot migration",
+    "Multibody and locked/static/kinematic conservation require separate external reaction ledgers",
+    "Gyro-disabled bodies deliberately retain the original negative-control behavior"
+  ]
+}

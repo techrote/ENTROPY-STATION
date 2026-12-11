@@ -1,0 +1,2619 @@
+{
+  "schema_version": 1,
+  "experiment": "native-momentum-005",
+  "mode": "coupled",
+  "precision": "f64",
+  "ccd_mode": "prior",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "build_receipt_sha256": "521e11c4c97ba6edc9d5ac0c2047462dffc9891bd5ffc5359fe7c215fccfdeaf",
+  "executable_sha256": "b987852d693790e5deffa29ed28fc5c76bfb5529344d0530ba85127ee8c22305",
+  "original_requirements_unchanged": true,
+  "run": {
+    "command": [
+      "/workspace/scratch/9e5d3d50aae9/momentum-native-005-f64/entropy-native-momentum"
+    ],
+    "working_directory": "/workspace/scratch/9e5d3d50aae9/momentum-native-005-f64",
+    "returncode": 1,
+    "process_returncode": 1,
+    "elapsed_s": 0.3977461489998859,
+    "timed_out": false,
+    "aborted_script_error": false,
+    "script_errors": [],
+    "log": "native-momentum-raw.log"
+  },
+  "scenario_count": 20,
+  "failed_scenarios": 1,
+  "checks": 120,
+  "failed_checks": 2,
+  "scenarios": [
+    {
+      "active_contact_samples": 59,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "capsule_60hz_head_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": true,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9833333333333333,
+      "final_energy_j": 2.961535068362761e-05,
+      "final_energy_upper_bound_j": 2045.2501,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 2.1364854330130356e-14,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        2.1364854330130356e-14
+      ],
+      "final_physical_angular_error_kg_m2_s": 2.1364854330130356e-14,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        2.1364854330130356e-14
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 0.74,
+      "initial_energy_j": 2025.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 0.045000000000000005,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 59,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 2025.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 2.4868995751603507e-14,
+      "peak_physical_angular_error_kg_m2_s": 2.4868995751603507e-14,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 1.1102230246251565e-16,
+      "peak_reported_contact_impulse_ns": 224.06707715835807,
+      "physics_hz": 60,
+      "profile": "capsule",
+      "requested_inertia_kg_m2": [
+        29.560000000000002,
+        5.12,
+        29.560000000000002
+      ],
+      "requested_mass_kg_each": 100.0,
+      "samples": 60,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.016666666666666666,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "capsule_y",
+      "size_m": [
+        0.64,
+        1.8,
+        0.64
+      ],
+      "speed_m_s_each": 4.5,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "capsule_60hz_free",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9833333333333333,
+      "final_energy_j": 2025.0,
+      "final_energy_upper_bound_j": 2045.2501,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 0.0,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 0.0,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 0.74,
+      "initial_energy_j": 2025.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 0.045000000000000005,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 59,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 2025.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 0.0,
+      "peak_physical_angular_error_kg_m2_s": 0.0,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 0.0,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 60,
+      "profile": "capsule",
+      "requested_inertia_kg_m2": [
+        29.560000000000002,
+        5.12,
+        29.560000000000002
+      ],
+      "requested_mass_kg_each": 100.0,
+      "samples": 60,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.016666666666666666,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "capsule_y",
+      "size_m": [
+        0.64,
+        1.8,
+        0.64
+      ],
+      "speed_m_s_each": 4.5,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 118,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "capsule_120hz_head_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": true,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9916666666666667,
+      "final_energy_j": 2.9795841744927038e-05,
+      "final_energy_upper_bound_j": 2045.2501,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 2.2773449792623524e-14,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        -2.2773449792623524e-14
+      ],
+      "final_physical_angular_error_kg_m2_s": 2.2773449792623524e-14,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        -2.2773449792623524e-14
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 0.74,
+      "initial_energy_j": 2025.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 0.045000000000000005,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 119,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 2025.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 3.5436931167254215e-14,
+      "peak_physical_angular_error_kg_m2_s": 3.544387006115812e-14,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 1.7763568394002505e-15,
+      "peak_reported_contact_impulse_ns": 224.07196448380904,
+      "physics_hz": 120,
+      "profile": "capsule",
+      "requested_inertia_kg_m2": [
+        29.560000000000002,
+        5.12,
+        29.560000000000002
+      ],
+      "requested_mass_kg_each": 100.0,
+      "samples": 120,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.008333333333333333,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "capsule_y",
+      "size_m": [
+        0.64,
+        1.8,
+        0.64
+      ],
+      "speed_m_s_each": 4.5,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "capsule_120hz_free",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9916666666666667,
+      "final_energy_j": 2025.0,
+      "final_energy_upper_bound_j": 2045.2501,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 0.0,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 0.0,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 0.74,
+      "initial_energy_j": 2025.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 0.045000000000000005,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 119,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 2025.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 0.0,
+      "peak_physical_angular_error_kg_m2_s": 0.0,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 0.0,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 120,
+      "profile": "capsule",
+      "requested_inertia_kg_m2": [
+        29.560000000000002,
+        5.12,
+        29.560000000000002
+      ],
+      "requested_mass_kg_each": 100.0,
+      "samples": 120,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.008333333333333333,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "capsule_y",
+      "size_m": [
+        0.64,
+        1.8,
+        0.64
+      ],
+      "speed_m_s_each": 4.5,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 237,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "capsule_240hz_head_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": true,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9958333333333333,
+      "final_energy_j": 4.770003073860909e-05,
+      "final_energy_upper_bound_j": 2045.2501,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 1.6747020437080096e-14,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        1.6747020437080096e-14
+      ],
+      "final_physical_angular_error_kg_m2_s": 1.673314264927228e-14,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        1.673314264927228e-14
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 0.74,
+      "initial_energy_j": 2025.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 0.045000000000000005,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 239,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 2025.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 2.042810365310288e-14,
+      "peak_physical_angular_error_kg_m2_s": 1.9539925233402755e-14,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 8.881784197001252e-16,
+      "peak_reported_contact_impulse_ns": 224.1047397247717,
+      "physics_hz": 240,
+      "profile": "capsule",
+      "requested_inertia_kg_m2": [
+        29.560000000000002,
+        5.12,
+        29.560000000000002
+      ],
+      "requested_mass_kg_each": 100.0,
+      "samples": 240,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.004166666666666667,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "capsule_y",
+      "size_m": [
+        0.64,
+        1.8,
+        0.64
+      ],
+      "speed_m_s_each": 4.5,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "capsule_240hz_free",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9958333333333333,
+      "final_energy_j": 2025.0,
+      "final_energy_upper_bound_j": 2045.2501,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 0.0,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 0.0,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 0.74,
+      "initial_energy_j": 2025.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 0.045000000000000005,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 239,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 2025.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 0.0,
+      "peak_physical_angular_error_kg_m2_s": 0.0,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 0.0,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 240,
+      "profile": "capsule",
+      "requested_inertia_kg_m2": [
+        29.560000000000002,
+        5.12,
+        29.560000000000002
+      ],
+      "requested_mass_kg_each": 100.0,
+      "samples": 240,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.004166666666666667,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "capsule_y",
+      "size_m": [
+        0.64,
+        1.8,
+        0.64
+      ],
+      "speed_m_s_each": 4.5,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 15,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "utility_60hz_head_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": true,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9833333333333333,
+      "final_energy_j": 3976.7793052753796,
+      "final_energy_upper_bound_j": 349056.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 1.5916157281026244e-12,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        1.5916157281026244e-12,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 2.2737367544323206e-12,
+      "final_physical_angular_momentum_kg_m2_s": [
+        2.2737367544323206e-12,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 3.7,
+      "initial_energy_j": 345600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 2.8800000000000003,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 59,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 345600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 2.0463630789890885e-12,
+      "peak_physical_angular_error_kg_m2_s": 2.2737367544323206e-12,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 7.958078640513122e-13,
+      "peak_reported_contact_impulse_ns": 30976.05996434817,
+      "physics_hz": 60,
+      "profile": "utility",
+      "requested_inertia_kg_m2": [
+        6632.000000000001,
+        8424.000000000002,
+        3392.0
+      ],
+      "requested_mass_kg_each": 2400.0,
+      "samples": 60,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.016666666666666666,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        3.6,
+        2.0,
+        5.4
+      ],
+      "speed_m_s_each": 12.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "utility_60hz_free",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9833333333333333,
+      "final_energy_j": 345600.0,
+      "final_energy_upper_bound_j": 349056.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 0.0,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 0.0,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 3.7,
+      "initial_energy_j": 345600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 2.8800000000000003,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 59,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 345600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 0.0,
+      "peak_physical_angular_error_kg_m2_s": 0.0,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 0.0,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 60,
+      "profile": "utility",
+      "requested_inertia_kg_m2": [
+        6632.000000000001,
+        8424.000000000002,
+        3392.0
+      ],
+      "requested_mass_kg_each": 2400.0,
+      "samples": 60,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.016666666666666666,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        3.6,
+        2.0,
+        5.4
+      ],
+      "speed_m_s_each": 12.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 31,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "utility_120hz_head_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": true,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9916666666666667,
+      "final_energy_j": 3591.1014049976625,
+      "final_energy_upper_bound_j": 349056.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 3.410605131648481e-13,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        -3.410605131648481e-13,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 3.410605131648481e-13,
+      "final_physical_angular_momentum_kg_m2_s": [
+        -3.410605131648481e-13,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 3.7,
+      "initial_energy_j": 345600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 2.8800000000000003,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 119,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 345600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 1.4779288903810084e-12,
+      "peak_physical_angular_error_kg_m2_s": 1.3073986337985843e-12,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 7.958078640513122e-13,
+      "peak_reported_contact_impulse_ns": 30629.135561787563,
+      "physics_hz": 120,
+      "profile": "utility",
+      "requested_inertia_kg_m2": [
+        6632.000000000001,
+        8424.000000000002,
+        3392.0
+      ],
+      "requested_mass_kg_each": 2400.0,
+      "samples": 120,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.008333333333333333,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        3.6,
+        2.0,
+        5.4
+      ],
+      "speed_m_s_each": 12.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "utility_120hz_free",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9916666666666667,
+      "final_energy_j": 345600.0,
+      "final_energy_upper_bound_j": 349056.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 0.0,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 0.0,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 3.7,
+      "initial_energy_j": 345600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 2.8800000000000003,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 119,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 345600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 0.0,
+      "peak_physical_angular_error_kg_m2_s": 0.0,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 0.0,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 120,
+      "profile": "utility",
+      "requested_inertia_kg_m2": [
+        6632.000000000001,
+        8424.000000000002,
+        3392.0
+      ],
+      "requested_mass_kg_each": 2400.0,
+      "samples": 120,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.008333333333333333,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        3.6,
+        2.0,
+        5.4
+      ],
+      "speed_m_s_each": 12.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 55,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "utility_240hz_head_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": true,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9958333333333333,
+      "final_energy_j": 4238.141535603803,
+      "final_energy_upper_bound_j": 349056.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 4.433786671143025e-12,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        4.433786671143025e-12,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 5.002220859751105e-12,
+      "final_physical_angular_momentum_kg_m2_s": [
+        5.002220859751105e-12,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 3.7,
+      "initial_energy_j": 345600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 2.8800000000000003,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 239,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 345600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 6.252776074688882e-12,
+      "peak_physical_angular_error_kg_m2_s": 6.139089236967266e-12,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 1.0231815394945443e-12,
+      "peak_reported_contact_impulse_ns": 31002.53669486968,
+      "physics_hz": 240,
+      "profile": "utility",
+      "requested_inertia_kg_m2": [
+        6632.000000000001,
+        8424.000000000002,
+        3392.0
+      ],
+      "requested_mass_kg_each": 2400.0,
+      "samples": 240,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.004166666666666667,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        3.6,
+        2.0,
+        5.4
+      ],
+      "speed_m_s_each": 12.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "utility_240hz_free",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9958333333333333,
+      "final_energy_j": 345600.0,
+      "final_energy_upper_bound_j": 349056.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 0.0,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 0.0,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 3.7,
+      "initial_energy_j": 345600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 2.8800000000000003,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 239,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 345600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 0.0,
+      "peak_physical_angular_error_kg_m2_s": 0.0,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 0.0,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 240,
+      "profile": "utility",
+      "requested_inertia_kg_m2": [
+        6632.000000000001,
+        8424.000000000002,
+        3392.0
+      ],
+      "requested_mass_kg_each": 2400.0,
+      "samples": 240,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.004166666666666667,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        3.6,
+        2.0,
+        5.4
+      ],
+      "speed_m_s_each": 12.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 15,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "cutter_60hz_head_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": true,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9833333333333333,
+      "final_energy_j": 6222.988611912586,
+      "final_energy_upper_bound_j": 1504496.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 3.296089503975919e-11,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        -3.787192781601334e-12,
+        -3.2741809263825417e-11,
+        -2.2737367544323206e-13
+      ],
+      "final_physical_angular_error_kg_m2_s": 3.4244539884589925e-11,
+      "final_physical_angular_momentum_kg_m2_s": [
+        -3.076650045841234e-12,
+        -3.410605131648481e-11,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 2.5,
+      "initial_energy_j": 1489600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 5.32,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 59,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 1489600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 3.918589590654483e-11,
+      "peak_physical_angular_error_kg_m2_s": 4.144455932527952e-11,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 4.639294531080063e-12,
+      "peak_reported_contact_impulse_ns": 55701.394130911474,
+      "physics_hz": 60,
+      "profile": "cutter",
+      "requested_inertia_kg_m2": [
+        11577.333333333334,
+        12084.0,
+        1317.3333333333333
+      ],
+      "requested_mass_kg_each": 1900.0,
+      "samples": 60,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.016666666666666666,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        2.4,
+        1.6,
+        8.4
+      ],
+      "speed_m_s_each": 28.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "cutter_60hz_free",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9833333333333333,
+      "final_energy_j": 1489600.0,
+      "final_energy_upper_bound_j": 1504496.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 0.0,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 0.0,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 2.5,
+      "initial_energy_j": 1489600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 5.32,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 59,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 1489600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 0.0,
+      "peak_physical_angular_error_kg_m2_s": 0.0,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 0.0,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 60,
+      "profile": "cutter",
+      "requested_inertia_kg_m2": [
+        11577.333333333334,
+        12084.0,
+        1317.3333333333333
+      ],
+      "requested_mass_kg_each": 1900.0,
+      "samples": 60,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.016666666666666666,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        2.4,
+        1.6,
+        8.4
+      ],
+      "speed_m_s_each": 28.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 26,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "cutter_120hz_head_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": true,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9916666666666667,
+      "final_energy_j": 6357.2070462152715,
+      "final_energy_upper_bound_j": 1504496.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 1.865469025849727e-11,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        -3.865352482534945e-12,
+        1.8189894035458565e-11,
+        -1.4779288903810084e-12
+      ],
+      "final_physical_angular_error_kg_m2_s": 1.5311152361942725e-11,
+      "final_physical_angular_momentum_kg_m2_s": [
+        -2.8990143619012088e-12,
+        1.5006662579253316e-11,
+        -9.094947017729282e-13
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 2.5,
+      "initial_energy_j": 1489600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 5.32,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 119,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 1489600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 2.2376677350158038e-11,
+      "peak_physical_angular_error_kg_m2_s": 2.0167020426421405e-11,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 6.9676677140542225e-12,
+      "peak_reported_contact_impulse_ns": 55666.284486720106,
+      "physics_hz": 120,
+      "profile": "cutter",
+      "requested_inertia_kg_m2": [
+        11577.333333333334,
+        12084.0,
+        1317.3333333333333
+      ],
+      "requested_mass_kg_each": 1900.0,
+      "samples": 120,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.008333333333333333,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        2.4,
+        1.6,
+        8.4
+      ],
+      "speed_m_s_each": 28.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "cutter_120hz_free",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9916666666666667,
+      "final_energy_j": 1489600.0,
+      "final_energy_upper_bound_j": 1504496.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 0.0,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 0.0,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 2.5,
+      "initial_energy_j": 1489600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 5.32,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 119,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 1489600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 0.0,
+      "peak_physical_angular_error_kg_m2_s": 0.0,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 0.0,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 120,
+      "profile": "cutter",
+      "requested_inertia_kg_m2": [
+        11577.333333333334,
+        12084.0,
+        1317.3333333333333
+      ],
+      "requested_mass_kg_each": 1900.0,
+      "samples": 120,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.008333333333333333,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        2.4,
+        1.6,
+        8.4
+      ],
+      "speed_m_s_each": 28.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 53,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "cutter_240hz_head_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": true,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9958333333333333,
+      "final_energy_j": 5599.395169858901,
+      "final_energy_upper_bound_j": 1504496.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 7.73070496506989e-12,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        -7.73070496506989e-12,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 7.048583938740194e-12,
+      "final_physical_angular_momentum_kg_m2_s": [
+        -7.048583938740194e-12,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 2.5,
+      "initial_energy_j": 1489600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 5.32,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 239,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 1489600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 1.2278178473934531e-11,
+      "peak_physical_angular_error_kg_m2_s": 1.0459189070388675e-11,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 2.6147972675971687e-12,
+      "peak_reported_contact_impulse_ns": 55512.7544912679,
+      "physics_hz": 240,
+      "profile": "cutter",
+      "requested_inertia_kg_m2": [
+        11577.333333333334,
+        12084.0,
+        1317.3333333333333
+      ],
+      "requested_mass_kg_each": 1900.0,
+      "samples": 240,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.004166666666666667,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        2.4,
+        1.6,
+        8.4
+      ],
+      "speed_m_s_each": 28.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "none",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "cutter_240hz_free",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9958333333333333,
+      "final_energy_j": 1489600.0,
+      "final_energy_upper_bound_j": 1504496.0001,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 0.0,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_physical_angular_error_kg_m2_s": 0.0,
+      "final_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "initial_center_separation_m": 2.5,
+      "initial_energy_j": 1489600.0,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 5.32,
+      "matches_public_nominal_setup": true,
+      "motion_pipeline_steps": 239,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 1489600.0,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 0.0,
+      "peak_physical_angular_error_kg_m2_s": 0.0,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 0.0,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 240,
+      "profile": "cutter",
+      "requested_inertia_kg_m2": [
+        11577.333333333334,
+        12084.0,
+        1317.3333333333333
+      ],
+      "requested_mass_kg_each": 1900.0,
+      "samples": 240,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.004166666666666667,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        2.4,
+        1.6,
+        8.4
+      ],
+      "speed_m_s_each": 28.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "anisotropic opposite-spin cutter pair; no collisions",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "cutter_60hz_free_rotor_gyro_on",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": true,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": true,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9833333333333333,
+      "final_energy_j": 5171.044819333283,
+      "final_energy_upper_bound_j": 5222.755617333334,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 4.207580428246877e-11,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        4.547473508864641e-12,
+        4.092726157978177e-11,
+        -8.640199666842818e-12
+      ],
+      "final_physical_angular_error_kg_m2_s": 4.147077061945419e-11,
+      "final_physical_angular_momentum_kg_m2_s": [
+        5.002220859751105e-12,
+        4.001776687800884e-11,
+        -9.663381206337363e-12
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.31,
+        0.53,
+        0.71
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.31,
+        -0.53,
+        -0.71
+      ],
+      "initial_center_separation_m": 2.5,
+      "initial_energy_j": 5171.0450666666675,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 0.001,
+      "matches_public_nominal_setup": false,
+      "motion_pipeline_steps": 59,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": true,
+      "peak_energy_j": 5171.0450666666675,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 5.6849330268992295e-11,
+      "peak_physical_angular_error_kg_m2_s": 5.040841565535861e-11,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 9.309140339580277e-12,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 60,
+      "profile": "cutter",
+      "requested_inertia_kg_m2": [
+        11577.333333333334,
+        12084.0,
+        1317.3333333333333
+      ],
+      "requested_mass_kg_each": 1900.0,
+      "samples": 60,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.016666666666666666,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        2.4,
+        1.6,
+        8.4
+      ],
+      "speed_m_s_each": 0.0,
+      "warmup_zero_velocity_steps": 2
+    },
+    {
+      "active_contact_samples": 0,
+      "additional_control": "anisotropic opposite-spin cutter pair; no collisions",
+      "angular_momentum_limit_kg_m2_s": 0.001,
+      "backend_scope": "isolated experimental native Rapier; exact patched crate receipt supplied by harness",
+      "case": "cutter_60hz_free_rotor_gyro_off",
+      "checks": {
+        "final_linear_momentum": true,
+        "final_native_effective_angular_momentum": false,
+        "final_no_energy_creation": true,
+        "final_physical_angular_momentum": false,
+        "finite_native_states": true,
+        "free_control_has_no_contacts": true
+      },
+      "collisions": false,
+      "dimension": "3d",
+      "elapsed_motion_s": 0.9833333333333333,
+      "final_energy_j": 5171.045066666669,
+      "final_energy_upper_bound_j": 5222.755617333334,
+      "final_linear_momentum_error_kg_m_s": 0.0,
+      "final_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_native_effective_angular_error_kg_m2_s": 7882.109393655167,
+      "final_native_effective_angular_momentum_kg_m2_s": [
+        -6883.753506501824,
+        3836.8712663321026,
+        141.43917726698328
+      ],
+      "final_physical_angular_error_kg_m2_s": 7882.109393655175,
+      "final_physical_angular_momentum_kg_m2_s": [
+        -6883.753506501834,
+        3836.8712663321016,
+        141.439177266981
+      ],
+      "fresh_world_per_scenario": true,
+      "gate_semantics": "original final H bound1e-3 and original final P/E bounds retained; peak errors are diagnostics, not relaxed admission",
+      "initial_angular_velocity_a_rad_s": [
+        0.31,
+        0.53,
+        0.71
+      ],
+      "initial_angular_velocity_b_rad_s": [
+        -0.31,
+        -0.53,
+        -0.71
+      ],
+      "initial_center_separation_m": 2.5,
+      "initial_energy_j": 5171.0450666666675,
+      "initial_linear_momentum_kg_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_native_effective_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_physical_angular_momentum_kg_m2_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "linear_momentum_limit_kg_m_s": 0.001,
+      "matches_public_nominal_setup": false,
+      "motion_pipeline_steps": 59,
+      "observation_scope": "actual native states after full pipeline return; no Godot Node/direct-state getters",
+      "orientation_representation": "right-handed basis columns; no quaternion normalization or conversion",
+      "pass": false,
+      "peak_energy_j": 5171.045066666671,
+      "peak_linear_momentum_error_kg_m_s": 0.0,
+      "peak_native_effective_angular_error_kg_m2_s": 7882.109393655167,
+      "peak_physical_angular_error_kg_m2_s": 7882.109393655175,
+      "peak_physical_native_angular_disagreement_kg_m2_s": 1.0299801627212332e-11,
+      "peak_reported_contact_impulse_ns": 0.0,
+      "physics_hz": 60,
+      "profile": "cutter",
+      "requested_inertia_kg_m2": [
+        11577.333333333334,
+        12084.0,
+        1317.3333333333333
+      ],
+      "requested_mass_kg_each": 1900.0,
+      "samples": 60,
+      "schema_version": 1,
+      "settings": {
+        "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+        "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+        "allowed_linear_error_m": 0.005,
+        "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+        "contact_clustering": true,
+        "contact_damping_ratio": 10.0,
+        "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+        "contact_natural_frequency_hz": 30.0,
+        "contact_recycling": true,
+        "contact_skin_m": 0.0,
+        "density": 0.0,
+        "dt_s": 0.016666666666666666,
+        "friction": 0.0,
+        "friction_combine_rule": "Min",
+        "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+        "internal_pgs_iterations": 1,
+        "internal_stabilization_iterations": 1,
+        "length_unit_m": 1.0,
+        "max_ccd_substeps": 8,
+        "max_corrective_velocity_m_s": 3.0,
+        "max_linear_velocity_m_s": 400.0,
+        "min_ccd_dt_s": 0.00016666666666666666,
+        "normalized_contact_recycle_distance": 0.05,
+        "prediction_distance_m": 0.02,
+        "restitution": 0.0,
+        "restitution_combine_rule": "ClampedSum",
+        "solver_groups": "Or, membership1, mask1",
+        "solver_iterations": 4,
+        "thread_count": 2,
+        "warmstart_joints": true
+      },
+      "shape": "cuboid",
+      "size_m": [
+        2.4,
+        1.6,
+        8.4
+      ],
+      "speed_m_s_each": 0.0,
+      "warmup_zero_velocity_steps": 2
+    }
+  ],
+  "nominal_cases_pass": true,
+  "gyro_enabled_free_control_pass": true,
+  "gyro_disabled_negative_control_retained": true,
+  "raw_trajectories": {
+    "path": "native-momentum-raw.log",
+    "sha256": "0bf25ff8bcc504bd7d5afb9372a5689b630af372abc9d41b0e6f0dbccf75fe74",
+    "bytes": 12791750
+  },
+  "status": "ADVERSE_FAIL"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-10",
+  "status": "CANDIDATES_NOT_QUALIFIED",
+  "production": {
+    "godot": {
+      "version": "4.7.2-stable",
+      "url": "https://godotengine.org/download/archive/4.7.2-stable/",
+      "qualification": "pending",
+      "assets": {
+        "linux-x86_64": {
+          "name": "Godot_v4.7.2-stable_linux.x86_64.zip",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip",
+          "sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4"
+        },
+        "windows-x86_64": {
+          "name": "Godot_v4.7.2-stable_win64.exe.zip",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip",
+          "sha256": "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953"
+        }
+      }
+    },
+    "rapier": {
+      "version": "v0.36.1",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/releases/tag/v0.36.1",
+      "packages": [
+        "godot-rapier-2d-single.zip",
+        "godot-rapier-3d-single.zip"
+      ],
+      "sha256": {
+        "two_d": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+        "three_d": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6"
+      },
+      "qualification": "pending simultaneous 2D/3D loading and export"
+    }
+  },
+  "experimental": {
+    "godot": {
+      "version": "4.8-rc3",
+      "url": "https://godotengine.org/download/archive/4.8-rc3/",
+      "qualification": "isolated branch only"
+    }
+  },
+  "targets": [
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "renderer": "forward_plus",
+  "policy": "No downloaded binary is accepted as pinned until exact origin, SHA-256, licence, ABI and runtime/export evidence are recorded. No floating latest tags in build scripts.",
+  "digest_provenance": "SHA-256 values reported by upstream GitHub release asset metadata on 2026-12-10; bytes not yet independently downloaded and verified. Qualification pending."
+}
