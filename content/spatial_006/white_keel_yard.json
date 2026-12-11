@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:white_keel_yard",
+  "title": "White Keel Yard",
+  "environment_manifest": "res://content/environments_006/white_keel_yard/environment.json",
+  "preview_image": "res://content/environments_006/white_keel_yard/source.png",
+  "image_size_px": [
+    1672,
+    941
+  ],
+  "extent_m": [
+    41.8,
+    23.525
+  ],
+  "calibration": {
+    "truth": "estimated_art_plane",
+    "source": "Owner-authored original atlas concept; source landmarks selected manually in ES-006.",
+    "note": "Monumental exterior: 40 source pixels per authored metre, with the main walkway sampled manually. The source camera and implied hull curvature remain estimates; this is a planar collision fixture.",
+    "source_landmarks_fitted": false,
+    "holdout_registration_claim": false
+  },
+  "actor": {
+    "height_m": 1.65,
+    "crouch_height_m": 1.0,
+    "radius_m": 0.19,
+    "speed_m_s": 3.4,
+    "spawn_px": [
+      250,
+      576
+    ],
+    "z_m": -0.45
+  },
+  "camera": {
+    "pan_limit_px": [
+      6,
+      4
+    ],
+    "overscan_fraction": 0.04,
+    "follow": "continuous_fractional_pixel",
+    "constraint": "Crop-safe bounds derived from actual viewport aspect; no missing backing exposure.",
+    "follow_uses_full_inset": true,
+    "edge_guard_px": 8
+  },
+  "surfaces": [
+    {
+      "id": "main_route",
+      "points_px": [
+        [
+          220,
+          580
+        ],
+        [
+          440,
+          600
+        ],
+        [
+          900,
+          612
+        ],
+        [
+          1200,
+          550
+        ],
+        [
+          1450,
+          470
+        ],
+        [
+          1530,
+          412
+        ],
+        [
+          1575,
+          400
+        ]
+      ],
+      "thickness_m": 0.15,
+      "z_m": -0.45,
+      "truth": "manually_authored_proxy",
+      "fixture_collision": true,
+      "walkable": true
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "left_boundary",
+      "points_px": [
+        [
+          220,
+          610
+        ],
+        [
+          220,
+          80
+        ]
+      ],
+      "thickness_m": 0.06,
+      "z_m": -0.45,
+      "truth": "fixture_boundary"
+    },
+    {
+      "id": "right_boundary",
+      "points_px": [
+        [
+          1575,
+          430
+        ],
+        [
+          1575,
+          -100
+        ]
+      ],
+      "thickness_m": 0.06,
+      "z_m": -0.45,
+      "truth": "fixture_boundary"
+    }
+  ],
+  "ladders": [],
+  "anchors": [
+    {
+      "id": "entry",
+      "kind": "entry",
+      "title": "Previous location",
+      "position_px": [
+        240,
+        541
+      ],
+      "arrival_foot_px": [
+        250,
+        576
+      ],
+      "reach_m": 2.0,
+      "z_m": -0.45
+    },
+    {
+      "id": "exit",
+      "kind": "exit",
+      "title": "Continue through the pressure passage",
+      "position_px": [
+        1530,
+        372
+      ],
+      "arrival_foot_px": [
+        1520,
+        415
+      ],
+      "reach_m": 2.1,
+      "z_m": -0.45
+    },
+    {
+      "id": "machine_control",
+      "kind": "interaction",
+      "title": "Operate the yard crane",
+      "position_px": [
+        674,
+        563
+      ],
+      "machinery_id": "white_keel_crane",
+      "command": "toggle",
+      "reach_m": 2.2,
+      "z_m": -0.45
+    },
+    {
+      "id": "worklight",
+      "kind": "light",
+      "title": "Layer-aware maintenance light",
+      "position_px": [
+        674,
+        563
+      ],
+      "z_m": 1.2,
+      "colour": "#f4c893",
+      "energy": 0.9,
+      "range_m": 9.0,
+      "reach_m": 0
+    },
+    {
+      "id": "service_tether",
+      "kind": "tether",
+      "title": "Kinematic tether fixture; no rope solver",
+      "position_px": [
+        520,
+        558
+      ],
+      "reach_m": 2.5,
+      "length_m": 5.0,
+      "z_m": -0.45
+    },
+    {
+      "id": "yard_docking",
+      "kind": "docking",
+      "title": "External docking metadata; no capture solver",
+      "position_px": [
+        1530,
+        372
+      ],
+      "reach_m": 2.1,
+      "z_m": -0.45
+    },
+    {
+      "id": "local_fill",
+      "kind": "light",
+      "title": "Source-registered local fill",
+      "position_px": [
+        370,
+        710
+      ],
+      "z_m": 1.2,
+      "colour": "#f3c58d",
+      "energy": 0.65,
+      "range_m": 8.0,
+      "reach_m": 0
+    }
+  ],
+  "volumes": [
+    {
+      "id": "exterior_volume",
+      "kind": "atmosphere",
+      "rect_px": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "z_m": -0.8,
+      "authority": "external_infrastructure_snapshot",
+      "note": "Presentation metadata only; this record does not simulate air or assert a pressure boundary."
+    }
+  ],
+  "navigation": [
+    {
+      "from": "entry",
+      "to": "machine_control",
+      "mode": "walk"
+    },
+    {
+      "from": "machine_control",
+      "to": "exit",
+      "mode": "walk"
+    }
+  ],
+  "connections": [
+    {
+      "anchor_id": "entry",
+      "target_environment_id": "es:inversion_clinic",
+      "target_anchor_id": "exit"
+    },
+    {
+      "anchor_id": "exit",
+      "target_environment_id": "es:brine_conservatory",
+      "target_anchor_id": "entry"
+    }
+  ],
+  "qualification": {
+    "status": "DRAFT_HOLD",
+    "physical_authority": "builtin_godot_collision_fixture_only",
+    "geometry_reconstructed": false,
+    "metric_depth_claim": false,
+    "owner_acceptance": "pending",
+    "fx_truth": "Two bounded decorative effects at authored depths; accepted external event/snapshot interface supplied by the retained ES002 spatial FX adapter."
+  },
+  "fx_regions": [
+    {
+      "id": "winch_service_sparks",
+      "kind": "sparks",
+      "position_px": [
+        1072,
+        551
+      ],
+      "z_m": -0.85,
+      "extent_m": [
+        0.4,
+        0.6,
+        0.25
+      ],
+      "intensity": 0.075,
+      "colour": [
+        1,
+        0.61,
+        0.22
+      ],
+      "direction_xyz": [
+        0.08,
+        1,
+        0
+      ],
+      "enabled": true,
+      "source_entity_id": "es006_fixture:white_keel_yard:winch_service_sparks",
+      "authority": "decorative_presentation_fixture",
+      "note": "Authored laboratory visual. A production infrastructure adapter must supply accepted conditions; no pressure, mass, power or particulate simulation is inferred.",
+      "light_energy": 0.35,
+      "light_range_m": 1.8
+    },
+    {
+      "id": "yard_control_signal",
+      "kind": "light_pulse",
+      "position_px": [
+        674,
+        563
+      ],
+      "z_m": 0.75,
+      "extent_m": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "intensity": 0.22,
+      "colour": [
+        0.8,
+        0.91,
+        1
+      ],
+      "direction_xyz": [
+        0.08,
+        1,
+        0
+      ],
+      "enabled": true,
+      "source_entity_id": "es006_fixture:white_keel_yard:yard_control_signal",
+      "authority": "decorative_presentation_fixture",
+      "note": "Authored laboratory visual. A production infrastructure adapter must supply accepted conditions; no pressure, mass, power or particulate simulation is inferred.",
+      "light_energy": 0.6,
+      "light_range_m": 2.5
+    }
+  ]
+}

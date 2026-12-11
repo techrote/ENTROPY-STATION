@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:white_keel_yard",
+  "authority": "presentation_only",
+  "disposition": "Experimental / Draft / HOLD",
+  "units": "art-frame metres for placement; image pixels for source pivots; radians for rotation",
+  "mechanisms": [
+    {
+      "id": "white_keel_crane",
+      "label": "Keel service crane",
+      "title": "Keel service crane",
+      "description": "Registered layers follow completed laboratory state. Commands can be refused by power, damage or pressure interlocks; source bindings can be replaced by mission 004.",
+      "default_command": "toggle",
+      "binding": {
+        "entity_id": "es006-fixture:white_keel_crane",
+        "sector_id": "es:white_keel_yard",
+        "source_kind": "laboratory_fixture"
+      },
+      "commands": [
+        "toggle",
+        "set_position",
+        "toggle_power",
+        "damage",
+        "repair",
+        "remove",
+        "install"
+      ],
+      "fixture": {
+        "kind": "crane",
+        "actuation_seconds": 3.5
+      },
+      "components": [
+        {
+          "id": "crane_base",
+          "albedo": "res://content/environments_006/white_keel_yard/crane_base.png",
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "extent_m": [
+            41.8,
+            23.525
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "motion": "static",
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.85,
+          "relight_strength": 0.2,
+          "registration": {
+            "method": "independent interior texture witnesses; not contour fitting landmarks",
+            "fit": "none: exact source coordinates and pixels",
+            "witnesses": [
+              {
+                "box_px": [
+                  191,
+                  766,
+                  197,
+                  778
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  243,
+                  735,
+                  250,
+                  743
+                ],
+                "opaque_samples": 56,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  409,
+                  661,
+                  420,
+                  672
+                ],
+                "opaque_samples": 121,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  557,
+                  653,
+                  565,
+                  662
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              }
+            ]
+          },
+          "pivot_px": [
+            237,
+            803
+          ],
+          "show_damage": true
+        },
+        {
+          "id": "crane_inner_boom",
+          "albedo": "res://content/environments_006/white_keel_yard/crane_inner_boom.png",
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "extent_m": [
+            41.8,
+            23.525
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "motion": "rotation",
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.85,
+          "relight_strength": 0.2,
+          "registration": {
+            "method": "independent interior texture witnesses; not contour fitting landmarks",
+            "fit": "none: exact source coordinates and pixels",
+            "witnesses": [
+              {
+                "box_px": [
+                  191,
+                  766,
+                  197,
+                  778
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  243,
+                  735,
+                  250,
+                  743
+                ],
+                "opaque_samples": 56,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  409,
+                  661,
+                  420,
+                  672
+                ],
+                "opaque_samples": 121,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  557,
+                  653,
+                  565,
+                  662
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              }
+            ]
+          },
+          "field": "position_fraction",
+          "pivot_px": [
+            237,
+            803
+          ],
+          "parent_component": "crane_base",
+          "rotation_rad": [
+            0,
+            0.3
+          ],
+          "show_damage": true
+        },
+        {
+          "id": "crane_outer_boom",
+          "albedo": "res://content/environments_006/white_keel_yard/crane_outer_boom.png",
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "extent_m": [
+            41.8,
+            23.525
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "motion": "rotation",
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.85,
+          "relight_strength": 0.2,
+          "registration": {
+            "method": "independent interior texture witnesses; not contour fitting landmarks",
+            "fit": "none: exact source coordinates and pixels",
+            "witnesses": [
+              {
+                "box_px": [
+                  191,
+                  766,
+                  197,
+                  778
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  243,
+                  735,
+                  250,
+                  743
+                ],
+                "opaque_samples": 56,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  409,
+                  661,
+                  420,
+                  672
+                ],
+                "opaque_samples": 121,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  557,
+                  653,
+                  565,
+                  662
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              }
+            ]
+          },
+          "field": "position_fraction",
+          "pivot_px": [
+            371,
+            671
+          ],
+          "parent_component": "crane_inner_boom",
+          "rotation_rad": [
+            0,
+            1.1
+          ],
+          "show_damage": true
+        },
+        {
+          "id": "crane_hook",
+          "albedo": "res://content/environments_006/white_keel_yard/crane_hook.png",
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "extent_m": [
+            41.8,
+            23.525
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "motion": "rotation",
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.85,
+          "relight_strength": 0.2,
+          "registration": {
+            "method": "independent interior texture witnesses; not contour fitting landmarks",
+            "fit": "none: exact source coordinates and pixels",
+            "witnesses": [
+              {
+                "box_px": [
+                  191,
+                  766,
+                  197,
+                  778
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  243,
+                  735,
+                  250,
+                  743
+                ],
+                "opaque_samples": 56,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  409,
+                  661,
+                  420,
+                  672
+                ],
+                "opaque_samples": 121,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  557,
+                  653,
+                  565,
+                  662
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              }
+            ]
+          },
+          "field": "position_fraction",
+          "pivot_px": [
+            569,
+            707
+          ],
+          "parent_component": "crane_outer_boom",
+          "rotation_rad": [
+            0,
+            -1.4
+          ]
+        },
+        {
+          "id": "crane_cylinder",
+          "albedo": "res://content/environments_006/white_keel_yard/crane_cylinder.png",
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "extent_m": [
+            41.8,
+            23.525
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "motion": "link",
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.85,
+          "relight_strength": 0.2,
+          "registration": {
+            "method": "independent interior texture witnesses; not contour fitting landmarks",
+            "fit": "none: exact source coordinates and pixels",
+            "witnesses": [
+              {
+                "box_px": [
+                  191,
+                  766,
+                  197,
+                  778
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  243,
+                  735,
+                  250,
+                  743
+                ],
+                "opaque_samples": 56,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  409,
+                  661,
+                  420,
+                  672
+                ],
+                "opaque_samples": 121,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  557,
+                  653,
+                  565,
+                  662
+                ],
+                "opaque_samples": 72,
+                "max_rgb_delta": 0
+              }
+            ]
+          },
+          "pivot_px": [
+            280,
+            790
+          ],
+          "rest_to_px": [
+            371,
+            704
+          ],
+          "link_from": {
+            "component": "crane_base",
+            "position_px": [
+              280,
+              790
+            ]
+          },
+          "link_to": {
+            "component": "crane_outer_boom",
+            "position_px": [
+              371,
+              704
+            ]
+          }
+        }
+      ],
+      "state_owner": "explicit ES-006 laboratory fixture; replace with the mission 004 authority binding",
+      "cast_shadow_proxy": {
+        "origin_px": [
+          237,
+          838
+        ],
+        "height_shear": 0.2,
+        "height_scale": -0.055,
+        "opacity": 0.3,
+        "depth_m": 1.97,
+        "classification": "authored planar alpha projection; not measured sun geometry"
+      }
+    }
+  ],
+  "limits": [
+    "Exact original source pixels and independently held-out texture witnesses replace the earlier affine-fit crane donor.",
+    "Inner, outer and hook components articulate about fixed source pivots with a counter-rotated hanging hook.",
+    "The hydraulic rod is an explicitly stretched image-plane display link between moving attachments.",
+    "The bounded service pose is an authored 2.5D rig, not recovered 3D kinematics or a collision-qualified physical crane.",
+    "Moving projected alpha shadows are artistic and pose-coupled; they are not physically calibrated cast shadows."
+  ]
+}

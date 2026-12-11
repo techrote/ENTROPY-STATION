@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "mission": "ES-006",
+  "generated_at_date_utc": "2026-12-11",
+  "rights": "Original project-only editing of owner-owned original source art. No third-party visual inputs.",
+  "edits": [
+    {
+      "tool": "built-in image_gen.imagegen",
+      "model_identifier": "not exposed by the tool",
+      "transparent_background": false,
+      "input": "low_bell_input_crop.png",
+      "input_sha256": "1ad5ee769b03f79a39d13a182e8771e10d83abcd9aba565247cd60f81d18ed53",
+      "input_dimensions_px": [
+        434,
+        647
+      ],
+      "input_crop_xyxy": [
+        1340,
+        240,
+        1774,
+        887
+      ],
+      "output": "low_bell_backing_crop.png",
+      "output_sha256": "6690d12d74f8e8e0208c6cd01ef02edd43fb9c3fd32b3c6220656b8955957362",
+      "output_dimensions_px": [
+        1026,
+        1532
+      ],
+      "exact_prompt": "Use case: precise-object-edit. Production local backing repair for ENTROPY STATION. Input image is the exact 434\u00d7647 crop from the Low-Bell Bunks; output this same crop framing. Remove only the foreground tan privacy curtain, all its torn cloth, hanging rings/rod, and its floor tie/eyelet. Reveal the already implied rear bunk at left and plain warm terracotta wall and small dark wooden bedside table at right. Continue the rear bunk quilt and wall quietly behind the former cloth; continue the visible ceramic floor tile seams at exactly their original angles. Preserve the visible bed edge, basket, left fabric bag, upper architectural beam, lighting, palette, scale and camera. No new objects, lamps, curtains, signs, words or people. Do not crop or zoom. The image is a reconstruction of the concealed local surface, not a new room.",
+      "selection": "output is used only within the published local repair coverage mask; no whole-frame replacement",
+      "reproducibility": "stochastic generation is not promised byte reproducible; retained output bytes plus deterministic compositing are reproducible"
+    },
+    {
+      "tool": "built-in image_gen.imagegen",
+      "model_identifier": "not exposed by the tool",
+      "transparent_background": false,
+      "input": "clinic_input_crop.png",
+      "input_sha256": "6f7fd0f97ca3cd7254b77dfc5ce590c40a7b3eef30053da06e1e47d8a7504726",
+      "input_dimensions_px": [
+        420,
+        650
+      ],
+      "input_crop_xyxy": [
+        1020,
+        280,
+        1440,
+        930
+      ],
+      "output": "clinic_backing_crop.png",
+      "output_sha256": "229267873c466a9e6dd9b8886a32354d11674a42ca4ae9f770c83e112f2db050",
+      "output_dimensions_px": [
+        1008,
+        1561
+      ],
+      "exact_prompt": "Use case: precise-object-edit. Production local backing repair for ENTROPY STATION. The input is a 420\u00d7650 crop of a clinic room, output exactly this crop view. Remove ONLY the large foreground turquoise rolling privacy partition including its blue metal frame, wired glass, lower solid panel and little rollers, and remove its cast shadow. Reveal the continuous floor tile grid, warm russet rubber ramp and metal handrail already visible behind and through the divider, preserving their direction, angle and tone. Keep the floor track across the bottom as a separate fixed installation. Preserve the visible medicine boxes upper left, small plant, rear jade tile wall, door at upper right, and all visible architecture. Do not alter camera, crop, zoom or lighting. No new props, words, signs, people or partitions. This is the backing surface beneath a single removed prop, not a redesign.",
+      "selection": "output is used only within the published local repair coverage mask; no whole-frame replacement",
+      "reproducibility": "stochastic generation is not promised byte reproducible; retained output bytes plus deterministic compositing are reproducible"
+    },
+    {
+      "tool": "built-in image_gen.imagegen",
+      "model_identifier": "not exposed by the tool",
+      "transparent_background": false,
+      "input": "clinic_shadow_input_crop.png",
+      "input_sha256": "f0f3432be8f3621814cc14e2daa9f3f5f04387eec217a3ab7e4156a2e89a6ba9",
+      "input_dimensions_px": [
+        400,
+        260
+      ],
+      "input_crop_xyxy": [
+        760,
+        680,
+        1160,
+        940
+      ],
+      "output": "clinic_shadow_crop.png",
+      "output_sha256": "1e14fd48de9166467592c3e56f9de7dcfc8cb91a86718f5cebcc25ecdc6c4712",
+      "output_dimensions_px": [
+        1555,
+        1011
+      ],
+      "exact_prompt": "Use case: precise-object-edit. Remove ONLY the cast rectangular diagonal shadow and its wire-mesh patterned darkening from this exact clinic floor crop, continuing the same sunlit muted jade ceramic tiles and original tile seams under the removed shadow. Keep the bright irregular daylight patches, tile cracks, track at lower right, warm ramp edge upper left, camera, perspective and color unchanged. The floor becomes evenly lit where that one partition shadow had been. No new object, grid lines, partition, text or crop/zoom. Match the input framing precisely.",
+      "selection": "output is used only within the published local repair coverage mask; no whole-frame replacement",
+      "reproducibility": "stochastic generation is not promised byte reproducible; retained output bytes plus deterministic compositing are reproducible"
+    }
+  ]
+}

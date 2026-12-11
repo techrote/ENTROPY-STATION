@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:brine_conservatory",
+  "authority": "presentation_only",
+  "disposition": "Experimental / Draft / HOLD",
+  "units": "art-frame metres for placement; image pixels for source pivots; radians for rotation",
+  "mechanisms": [
+    {
+      "id": "brine_conservatory_frond",
+      "label": "Frond frost state",
+      "title": "Frond frost state",
+      "description": "Registered layers follow completed laboratory state. Commands can be refused by power, damage or pressure interlocks; source bindings can be replaced by mission 004.",
+      "default_command": "toggle",
+      "binding": {
+        "entity_id": "es006-fixture:brine_conservatory_frond",
+        "sector_id": "es:brine_conservatory",
+        "source_kind": "laboratory_fixture"
+      },
+      "commands": [
+        "toggle",
+        "set_frost",
+        "toggle_power",
+        "remove",
+        "install"
+      ],
+      "fixture": {
+        "kind": "frost",
+        "actuation_seconds": 2.0
+      },
+      "components": [
+        {
+          "id": "frond_contact_shadow",
+          "albedo": "res://content/environments_006/brine_conservatory/frond_contact_shadow.png",
+          "dimensions_px": [
+            1536,
+            1024
+          ],
+          "extent_m": [
+            15.36,
+            10.24
+          ],
+          "depth_m": 1.97,
+          "parallax": 1.0,
+          "motion": "static",
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.85,
+          "relight_strength": 0.2,
+          "registration": {
+            "method": "native-frame donor, manually authored placement",
+            "status": "approximate; original twig shape was redrawn",
+            "fit_rms_px": null,
+            "independent_alignment_qualification": "not claimed"
+          },
+          "lit": false
+        },
+        {
+          "id": "frond_dry",
+          "albedo": "res://content/environments_006/brine_conservatory/frond_dry.png",
+          "dimensions_px": [
+            1536,
+            1024
+          ],
+          "extent_m": [
+            15.36,
+            10.24
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "motion": "colour",
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.85,
+          "relight_strength": 0.2,
+          "registration": {
+            "method": "native-frame donor, manually authored placement",
+            "status": "approximate; original twig shape was redrawn",
+            "fit_rms_px": null,
+            "independent_alignment_qualification": "not claimed"
+          },
+          "field": "frost_fraction",
+          "alternate_albedo": "res://content/environments_006/brine_conservatory/frond_frost.png"
+        }
+      ],
+      "state_owner": "explicit ES-006 laboratory fixture; replace with the mission 004 authority binding"
+    }
+  ],
+  "limits": [
+    "Dry/frost RGB is interpolated in linear light and composited once using an identical source coverage mask.",
+    "The redraw remains an approximately placed botanical donor, not exact source geometry.",
+    "Frost is a laboratory material condition; no physical growth, mass or thermal claim is made."
+  ]
+}

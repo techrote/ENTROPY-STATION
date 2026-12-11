@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:breath_cistern_study",
+  "title": "Breath Cistern \u00b7 Contract laboratory",
+  "environment_manifest": "res://content/environments_006/studies/breath_cistern/environment.json",
+  "image_size_px": [
+    1536,
+    1024
+  ],
+  "extent_m": [
+    15.36,
+    10.24
+  ],
+  "calibration": {
+    "truth": "estimated_art_plane",
+    "note": "Neutral laboratory stage around an isolated art donor. This is not a production location or recovered architecture."
+  },
+  "actor": {
+    "height_m": 1.65,
+    "crouch_height_m": 1.0,
+    "radius_m": 0.19,
+    "speed_m_s": 2.1,
+    "spawn_px": [
+      537.5999999999999,
+      846
+    ],
+    "z_m": -0.45
+  },
+  "camera": {
+    "pan_limit_px": [
+      6,
+      4
+    ],
+    "overscan_fraction": 0.04,
+    "follow_uses_full_inset": true,
+    "edge_guard_px": 8
+  },
+  "surfaces": [
+    {
+      "id": "laboratory_floor",
+      "points_px": [
+        [
+          153.60000000000002,
+          849
+        ],
+        [
+          1382.4,
+          849
+        ]
+      ],
+      "thickness_m": 0.1,
+      "z_m": -0.45,
+      "truth": "explicit_laboratory_fixture"
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "membrane_passage",
+      "points_px": [
+        [
+          850,
+          854
+        ],
+        [
+          850,
+          670
+        ]
+      ],
+      "thickness_m": 0.06,
+      "depth_m": 0.6,
+      "z_m": -0.45,
+      "machinery_id": "breath_cistern_membrane",
+      "truth": "explicit_laboratory_fixture",
+      "note": "Registered cross-section for the detached donor at explicit offset[0,\u22122.7]m. Native overhead collision follows measured hem857.5\u2192637.5px under2.2m retraction; it remains above crouched actors and prevents standing through the visible membrane. Passage admission derives from active/saved standing1.65m or crouched1.0m capsule and the declared one-pixel allowance. Pressure interlocks actuation, never an empty aperture. Geometry is bound by machinery.fixture.passage_clearance."
+    }
+  ],
+  "ladders": [],
+  "anchors": [
+    {
+      "id": "entry",
+      "kind": "entry",
+      "title": "Laboratory fixture start",
+      "position_px": [
+        537.5999999999999,
+        759
+      ],
+      "arrival_foot_px": [
+        537.5999999999999,
+        846
+      ],
+      "reach_m": 1.3,
+      "z_m": -0.45
+    },
+    {
+      "id": "machine_control",
+      "kind": "interaction",
+      "title": "Request the fixture mechanism state",
+      "position_px": [
+        768.0,
+        759
+      ],
+      "machinery_id": "breath_cistern_membrane",
+      "command": "toggle",
+      "reach_m": 1.5,
+      "z_m": -0.45
+    },
+    {
+      "id": "exit",
+      "kind": "inspection",
+      "title": "Inspect the admitted side of the membrane",
+      "position_px": [
+        1100,
+        759
+      ],
+      "arrival_foot_px": [
+        1100,
+        846
+      ],
+      "reach_m": 1.3,
+      "z_m": -0.45,
+      "required_machine_id": "breath_cistern_membrane"
+    }
+  ],
+  "volumes": [],
+  "navigation": [
+    {
+      "from": "entry",
+      "to": "machine_control",
+      "mode": "walk"
+    },
+    {
+      "from": "machine_control",
+      "to": "exit",
+      "mode": "door",
+      "required_machine_id": "breath_cistern_membrane"
+    }
+  ],
+  "connections": [],
+  "qualification": {
+    "status": "ISOLATED_CONTRACT_LABORATORY",
+    "production_location": false,
+    "physical_authority": "builtin_godot_collision_fixture_only",
+    "owner_acceptance": "not_applicable_to_production_location",
+    "membrane_passage": "Moving native overhead cross-section follows the registered source hem. Active and saved stance determine passage admission. Required qualification includes first-clear threshold, crouched partial retraction, stand refusal and cross-process restoration."
+  }
+}

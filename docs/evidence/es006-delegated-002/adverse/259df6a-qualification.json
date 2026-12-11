@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "mission": "ES-006",
+  "source_commit": "259df6a212008dc0366fe3ab3ee750a565da50e3",
+  "source_tree": "732dbc171523d5d1e1ad53321fda92bf4c7c5400",
+  "source_dirty": false,
+  "source_verification_start": {
+    "schema_version": 1,
+    "source_commit": "259df6a212008dc0366fe3ab3ee750a565da50e3",
+    "source_tree": "732dbc171523d5d1e1ad53321fda92bf4c7c5400",
+    "canonical_source_clean": true,
+    "tracked_files": 1099,
+    "hashed_working_files": 1099,
+    "checked_working_bytes": 193692927,
+    "canonical_inventory_sha256": "adc9cbd14eee41a0781f45b24e76ee8fcbd6acfe6843bc6b390186734bb51ae0",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.8647
+  },
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "tests": [
+    {
+      "name": "production-import-presets",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.0345,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "addons/entropy_authoring/apply_import_presets.py",
+        "--project",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--output",
+        "/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/import-presets-before.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/brine_conservatory/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/cartographers_wake/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/inversion_clinic/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/low_bell_bunks/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/studies/breath_cistern/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/studies/pale_switchyard/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/white_keel_yard/environment.json"
+      ],
+      "log": "production-import-presets.log",
+      "log_sha256": "4d83e8f6b46f042f05f98e8470d1d026c362829a88ae8a20523a6520d5fe5312"
+    },
+    {
+      "name": "native-import",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 3.3437,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--editor",
+        "--import"
+      ],
+      "log": "native-import.log",
+      "log_sha256": "f15ffd4c558b01611d562c8c257508942bdc2dc542124f423ae2a592a46edfa6"
+    },
+    {
+      "name": "production-import-presets-check",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.038,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "addons/entropy_authoring/apply_import_presets.py",
+        "--project",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--check",
+        "--output",
+        "/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/import-presets-after.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/brine_conservatory/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/cartographers_wake/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/inversion_clinic/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/low_bell_bunks/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/studies/breath_cistern/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/studies/pale_switchyard/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/white_keel_yard/environment.json"
+      ],
+      "log": "production-import-presets-check.log",
+      "log_sha256": "c09206b2729a4f6ba80be5d6cb4021d7346714e4bced9efa050fc80a06679760"
+    },
+    {
+      "name": "machinery-contracts",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.2403,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/machinery006_contracts.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/machinery-contracts.json"
+      ],
+      "log": "machinery-contracts.log",
+      "log_sha256": "3202506177e5273ff123a4c0705c5b227a36ddfa9a1fc83a34d93aec3cc96623"
+    },
+    {
+      "name": "machinery-persistence",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.2456,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/machinery006_persistence.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/machinery-persistence.json"
+      ],
+      "log": "machinery-persistence.log",
+      "log_sha256": "fd0ff69233491c7ed547a81130c82bafe1ee9cddfaa8420ed3785260ac6aa072"
+    },
+    {
+      "name": "restored-passage-traversal",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 1.3086,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/machinery006_passage_restore.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/restored-passage-traversal.json"
+      ],
+      "log": "restored-passage-traversal.log",
+      "log_sha256": "f5e9c66adfbb01d3fa5983e93a0c210d6ef17b0894260e6cd7e8198fc4dd65e6"
+    },
+    {
+      "name": "spatial-collision",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 8.736,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/spatial006/runtime.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/spatial-collision.json"
+      ],
+      "log": "spatial-collision.log",
+      "log_sha256": "f6e954eb1172f1b9a5115742ae2a04b88932a429ad416a3c4f1d400e0ea72435"
+    },
+    {
+      "name": "authored-traversal",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 81.5856,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/spatial006/locations.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/authored-traversal.json"
+      ],
+      "log": "authored-traversal.log",
+      "log_sha256": "05cc2c13a2a02b2bc6f41cd5d68d0f7f964910cfb70d57bb94dc91c55253d49e"
+    },
+    {
+      "name": "authoring-workbench",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 4.5867,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/spatial006/authoring.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/authoring-workbench.json"
+      ],
+      "log": "authoring-workbench.log",
+      "log_sha256": "d465f7a1f09028175ddd6103f74b9470e50f654f4dfe60d76995a7c018d468f1"
+    },
+    {
+      "name": "package-authoring-roundtrip",
+      "passed": false,
+      "returncode": 1,
+      "engine_error_count": 0,
+      "elapsed_s": 1.3234,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/spatial006/package_authoring.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/package-authoring-roundtrip.json"
+      ],
+      "log": "package-authoring-roundtrip.log",
+      "log_sha256": "3fc4d77a4f6091feaac617433f29097d85f46fed6e965f63527c23b92970896f"
+    },
+    {
+      "name": "human-scale-crouched-route",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 21.2166,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/spatial006/low_bell_vertical.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/human-scale-crouched-route.json"
+      ],
+      "log": "human-scale-crouched-route.log",
+      "log_sha256": "45b66b5d84d035c5b3bcf802a31ecf7cad56c38fc01aa9fe38192406ae4e0f69"
+    },
+    {
+      "name": "saved-actor-collision-admission",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.3446,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/spatial006/saved_pose.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/saved-actor-collision-admission.json"
+      ],
+      "log": "saved-actor-collision-admission.log",
+      "log_sha256": "53601f8efebc5bbefb56c6bc4da7badc8c158a181d27dfcc0c322d2580d01d95"
+    },
+    {
+      "name": "atlas-integration",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 1.8466,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/environmental006_integration.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/atlas-integration.json"
+      ],
+      "log": "atlas-integration.log",
+      "log_sha256": "fa207762d989a3125e2573fb54d163677cb587c011452c2b2de2be072fd8072e"
+    },
+    {
+      "name": "portable-scene",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 1.301,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/environmental006_portable.gd",
+        "--",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/portable-scene.json"
+      ],
+      "log": "portable-scene.log",
+      "log_sha256": "68db8fdc3506b33b115e4c863a826506f19e752a3cd08a0d83ed247edda3107d"
+    },
+    {
+      "name": "all-machinery-packages",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.5443,
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--script",
+        "tests/machinery006_assets.gd",
+        "--",
+        "--studies",
+        "--output=/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/all-machinery-packages.json"
+      ],
+      "log": "all-machinery-packages.log",
+      "log_sha256": "65088ca8e47ce7e708fd7f83482211cb325e93ac28d82656a2362316064a54fa"
+    },
+    {
+      "name": "source-assets-and-preservation",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.7142,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/environmental006_assets.py",
+        "--output",
+        "/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/asset-preservation.json"
+      ],
+      "log": "source-assets-and-preservation.log",
+      "log_sha256": "49365c10d6f52709c5dd167a82101a432bc77563fcb567fecd325820041f814b"
+    },
+    {
+      "name": "production-asset-pipeline",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 9.3493,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/b89184cc41d0/es006-integration/tools/art006_validate.py",
+        "--output",
+        "/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/asset-pipeline.json"
+      ],
+      "log": "production-asset-pipeline.log",
+      "log_sha256": "db4d6f256318b377059cd3bc53ab11b179cef01b5710a9bb08792a65625a2f3b"
+    },
+    {
+      "name": "strict-production-import",
+      "passed": false,
+      "returncode": 1,
+      "engine_error_count": 0,
+      "elapsed_s": 0.073,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "addons/entropy_authoring/validate_environment.py",
+        "--project",
+        "/workspace/scratch/b89184cc41d0/es006-integration",
+        "--verify-index",
+        "--output",
+        "/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/strict-manifest-validation.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/brine_conservatory/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/cartographers_wake/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/inversion_clinic/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/low_bell_bunks/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/studies/breath_cistern/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/studies/pale_switchyard/environment.json",
+        "/workspace/scratch/b89184cc41d0/es006-integration/content/environments_006/white_keel_yard/environment.json"
+      ],
+      "log": "strict-production-import.log",
+      "log_sha256": "90691004580f499bc92c71c84f162e41b23902b251d7f10ba24087301fb3e536"
+    },
+    {
+      "name": "retained-es002-suite",
+      "passed": false,
+      "returncode": 1,
+      "engine_error_count": 0,
+      "elapsed_s": 44.935,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "presentation/exhibition/run_checks.py",
+        "--godot",
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--output",
+        "/workspace/scratch/b89184cc41d0/es006-integration/out/es006-259df6a-native/predecessor"
+      ],
+      "log": "retained-es002-suite.log",
+      "log_sha256": "88acf472ec9089ad52c8d19bc49b51e6fbe80a85404022280a2be33b8d263101"
+    },
+    {
+      "name": "exact-source-identity",
+      "passed": false,
+      "development_override": false,
+      "scope": "Committed tracked source and index before/after native execution"
+    }
+  ],
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "development_only": false,
+  "owner_hardware_acceptance": "PENDING",
+  "disposition": "Experimental / Draft / HOLD",
+  "source_verification_end": {
+    "schema_version": 1,
+    "source_commit": "259df6a212008dc0366fe3ab3ee750a565da50e3",
+    "source_tree": "732dbc171523d5d1e1ad53321fda92bf4c7c5400",
+    "canonical_source_clean": false,
+    "tracked_files": 1099,
+    "hashed_working_files": 1099,
+    "checked_working_bytes": 193692920,
+    "canonical_inventory_sha256": "a715907063cf8828bc667f1357c7f56c3aee5601fa6fb26cf9166dbb4e170bf8",
+    "working_content_mismatches": [
+      {
+        "path": "content/architecture/donor_fossil_exchange/bridge_breached.png.import",
+        "reason": "working content differs from HEAD",
+        "expected_git_blob": "e17303e4c9d682a8e4002062b2bdee3c8d1bdea3",
+        "observed_canonical_git_blob": "c87f86402fdc568c5aea9f06a5e2587cdb46f99f"
+      },
+      {
+        "path": "content/architecture/donor_fossil_exchange/bridge_intact.png.import",
+        "reason": "working content differs from HEAD",
+        "expected_git_blob": "01066aa3add4437952e2d36fc9000b973475f344",
+        "observed_canonical_git_blob": "3792fb443c0b1411be8c241fc1434a4d74e93876"
+      },
+      {
+        "path": "content/architecture/donor_fossil_exchange/clean_backing.png.import",
+        "reason": "working content differs from HEAD",
+        "expected_git_blob": "a3c354e83b7340a346174a27087635eccbe14057",
+        "observed_canonical_git_blob": "4b3411a809c3a935615dec4db082aec0e6695c26"
+      },
+      {
+        "path": "content/architecture/shared/biomechanical_vault_vista.png.import",
+        "reason": "working content differs from HEAD",
+        "expected_git_blob": "b0ce97515449d91833285eaf00ec7e297a4038d3",
+        "observed_canonical_git_blob": "d5a7f1e416c7a6497374b5cbb56c14ee8bef4034"
+      },
+      {
+        "path": "content/architecture/shared/ossuary_conduit_vista.png.import",
+        "reason": "working content differs from HEAD",
+        "expected_git_blob": "d4c9d1b4cbc1d7ac8c453b4d10c0305f717974c9",
+        "observed_canonical_git_blob": "5aecb8165ca8a292916e46845f59d406757f0321"
+      },
+      {
+        "path": "content/architecture/shared/pressure_habitat_vista.png.import",
+        "reason": "working content differs from HEAD",
+        "expected_git_blob": "afdc454e895bbe056318d41d754ec8d32247f40b",
+        "observed_canonical_git_blob": "c7f24ea433e7584a59b467a5be80c71166a715ef"
+      },
+      {
+        "path": "content/architecture/shared/salvage_hangar_vista.png.import",
+        "reason": "working content differs from HEAD",
+        "expected_git_blob": "aa8e1017130ee30ffd9512f237ae46dbad520fa7",
+        "observed_canonical_git_blob": "d44b36a778a5f56459d625bc31d896143e67c76b"
+      }
+    ],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": " M content/architecture/donor_fossil_exchange/bridge_breached.png.import\n M content/architecture/donor_fossil_exchange/bridge_intact.png.import\n M content/architecture/donor_fossil_exchange/clean_backing.png.import\n M content/architecture/shared/biomechanical_vault_vista.png.import\n M content/architecture/shared/ossuary_conduit_vista.png.import\n M content/architecture/shared/pressure_habitat_vista.png.import\n M content/architecture/shared/salvage_hangar_vista.png.import\n",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.5343
+  },
+  "source_unchanged": false,
+  "status": "FAIL"
+}

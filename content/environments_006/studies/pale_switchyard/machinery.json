@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:pale_switchyard_study",
+  "classification": "unqualified_donor_contract_laboratory",
+  "mechanisms": [
+    {
+      "id": "pale_switchyard_mirror",
+      "title": "Pale Switchyard \u00b7 Fixed-pivot study",
+      "description": "The atlas leaf is a redraw with predominantly partial alpha. Its full-scene registration remains unqualified. The image-plane pivot is explicit and mechanically fixed in this laboratory; the receiver gate is an authored angle demonstration, not ray-traced optics.",
+      "default_command": "toggle",
+      "binding": {
+        "entity_id": "es006-fixture:pale_switchyard_mirror",
+        "sector_id": "es:pale_switchyard_study",
+        "source_kind": "laboratory_fixture"
+      },
+      "commands": [
+        "toggle",
+        "toggle_power",
+        "damage",
+        "repair",
+        "remove",
+        "install"
+      ],
+      "fixture": {
+        "kind": "mirror",
+        "actuation_seconds": 1.5,
+        "aligned_angle_rad": 0.28
+      },
+      "components": [
+        {
+          "id": "mirror_donor",
+          "albedo": "res://content/environments_006/studies/pale_switchyard/mirror.png",
+          "dimensions_px": [
+            1672,
+            941
+          ],
+          "extent_m": [
+            16.72,
+            9.41
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.9,
+          "relight_strength": 0.15,
+          "registration": "unqualified approximate atlas donor; explicit authored laboratory placement",
+          "motion": "rotation",
+          "field": "angle_rad",
+          "pivot_px": [
+            866,
+            408
+          ]
+        }
+      ],
+      "lights": [
+        {
+          "position_m": [
+            3.5,
+            -0.6,
+            0.3
+          ],
+          "color_rgb": [
+            0.4,
+            0.9,
+            1
+          ],
+          "energy": 2.0,
+          "range_m": 4.0,
+          "field": "illumination_fraction",
+          "show_marker": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "An isolated contract laboratory, not a playable atlas location or a qualified source-image separation.",
+    "Native PNG donor bytes are unchanged; no measured metric depth, optical transmission or physical mechanics is claimed.",
+    "The atlas leaf is a redraw with predominantly partial alpha. Its full-scene registration remains unqualified.",
+    "The image-plane pivot is explicit and mechanically fixed in this laboratory; the receiver gate is an authored angle demonstration, not ray-traced optics."
+  ]
+}

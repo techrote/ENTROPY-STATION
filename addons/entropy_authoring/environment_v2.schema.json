@@ -226,6 +226,18 @@
             },
             "required": [],
             "additionalProperties": false
+          },
+          "baked_preserve": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Fraction of existing baked beauty retained as emission; does not imply recovered reflectance."
+          },
+          "relight_strength": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "Artistic additive diffuse response gain on baked artwork; zero is neutral when baked_preserve is one and extra emission is zero."
           }
         },
         "required": [

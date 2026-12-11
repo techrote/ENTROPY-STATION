@@ -1,0 +1,134 @@
+{
+	"authority": "explicit laboratory fixtures; not a persistent gameplay world",
+	"catalogue_sha256": "877a44c07c0933442f124d96dfc8041ce3e029faef1e9bc220daab5ee8f2d1fd",
+	"kind": "es006_laboratory_session",
+	"locations": {
+		"es:breath_cistern_study": {
+			"actor": {
+				"active": true,
+				"adapter": "builtin_godot_collision_fixture",
+				"authority": "laboratory_fixture",
+				"contacts": 1,
+				"crouching": false,
+				"current_height_m": 1.65,
+				"environment_id": "es:breath_cistern_study",
+				"facing": 1.0,
+				"fixture_tick": 35,
+				"generation": 1,
+				"lane": "default",
+				"on_floor": true,
+				"physics_claim": "laboratory proxy only; not Rapier",
+				"position_art_m": [
+					0.8199999928474426,
+					-3.365856170654297,
+					-0.44999998807907104
+				],
+				"schema_version": 1,
+				"standing_height_m": 1.65,
+				"tether_fixture": false,
+				"velocity_m_s": [
+					0.0,
+					0.0,
+					0.0
+				]
+			},
+			"machinery": {
+				"classification": "laboratory_fixture_only",
+				"environment_id": "es:breath_cistern_study",
+				"mechanisms": {
+					"breath_cistern_membrane": {
+						"generation": 6,
+						"state": {
+							"angle_rad": 0.0,
+							"condition": "operating",
+							"damage_fraction": 0.0,
+							"frost_fraction": 0.0,
+							"illumination_fraction": 0.0,
+							"insert_state": "clear",
+							"installed": true,
+							"operating": true,
+							"passable": true,
+							"pose": "extended",
+							"position_fraction": 0.7999999999999992,
+							"power_fraction": 1.0,
+							"pressure_boundary": "unknown",
+							"pressure_delta_pa": 0.0,
+							"sensor_accessible": false
+						},
+						"targets": {
+							"angle_rad": 0.0,
+							"frost_fraction": 0.0,
+							"position_fraction": 1.0
+						}
+					}
+				},
+				"schema_version": 1
+			}
+		},
+		"es:pale_switchyard_study": {
+			"actor": {
+				"active": true,
+				"adapter": "builtin_godot_collision_fixture",
+				"authority": "laboratory_fixture",
+				"contacts": 0,
+				"crouching": false,
+				"current_height_m": 1.65,
+				"environment_id": "es:pale_switchyard_study",
+				"facing": 1.0,
+				"fixture_tick": 1,
+				"generation": 1,
+				"lane": "default",
+				"on_floor": false,
+				"physics_claim": "laboratory proxy only; not Rapier",
+				"position_art_m": [
+					-2.5079996585845947,
+					-3.0777249336242676,
+					-0.44999998807907104
+				],
+				"schema_version": 1,
+				"standing_height_m": 1.65,
+				"tether_fixture": false,
+				"velocity_m_s": [
+					0.0,
+					-0.16349999606609344,
+					0.0
+				]
+			},
+			"machinery": {
+				"classification": "laboratory_fixture_only",
+				"environment_id": "es:pale_switchyard_study",
+				"mechanisms": {
+					"pale_switchyard_mirror": {
+						"generation": 5,
+						"state": {
+							"angle_rad": 0.0,
+							"condition": "idle",
+							"damage_fraction": 0.0,
+							"frost_fraction": 0.0,
+							"illumination_fraction": 0.0,
+							"insert_state": "clear",
+							"installed": true,
+							"operating": false,
+							"passable": false,
+							"pose": "deployed",
+							"position_fraction": 0.0,
+							"power_fraction": 1.0,
+							"pressure_boundary": "unknown",
+							"pressure_delta_pa": 0.0,
+							"sensor_accessible": false
+						},
+						"targets": {
+							"angle_rad": 0.0,
+							"frost_fraction": 0.0,
+							"position_fraction": 0.0
+						}
+					}
+				},
+				"schema_version": 1
+			}
+		}
+	},
+	"saved_utc": "2026-12-11T17:36:34",
+	"schema_version": 1,
+	"selected_environment_id": "es:breath_cistern_study"
+}

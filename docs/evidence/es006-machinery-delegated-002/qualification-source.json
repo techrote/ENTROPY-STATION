@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "machinery_published_commit": "ec3820a6438e91077065844c1521a3269a8a0a00",
+  "base_recovery_tree": "3c9619c8d21acde4eba76e5d2aff09a27dd77937",
+  "test_context": "Machinery checkpoint plus independently recovered spatial/session and selected crane overlays; exact files below.",
+  "source_sha256": {
+    "content/environments_006/brine_conservatory/machinery.json": "b4783a39c25aaacb71d2f55a6d30d628f36be5478661fce73aae5eece3cba9a9",
+    "content/environments_006/cartographers_wake/machinery.json": "1df62bac74e44148d1a3b482aafc2b58d334d875d44a0a80fe5392c80f697f30",
+    "content/environments_006/inversion_clinic/machinery.json": "f94316540141f8b41d363c133c79ac175700bb329b0cab9973d45be5d8506fd3",
+    "content/environments_006/low_bell_bunks/machinery.json": "1e50a2f3a7b09b3af09b4e9853489cab7dfe3a4a470ee3041962b98196764abd",
+    "content/environments_006/studies/breath_cistern/machinery.json": "4bce069825e763ad49442bccf86003379d3195e08f701ad2bb94d9cecadd5687",
+    "content/environments_006/studies/pale_switchyard/machinery.json": "44a9bcf87596985b8e70deaba100be5b730f2feb909176ffdd49fbfc58f39668",
+    "content/environments_006/white_keel_yard/asset_index.json": "867abe5a297f8524d4c0889693513aa66f681054bcfad570da7ce6b1448d6317",
+    "content/environments_006/white_keel_yard/crane_base.png": "e2bebc7762f084e60aaa8b22f4f6ffe1d041a2dde2a534d21249f7c7b4faacba",
+    "content/environments_006/white_keel_yard/crane_deployed.png": "1790c69aa524d9b2a1eff6b91e9c08ba0291409bdc0626913a10941418138b1d",
+    "content/environments_006/white_keel_yard/crane_inner_boom.png": "195ecf9bbb418fd015c329d0083ed38311bc8e56ef5a1e498ecb1bb455a9d2dd",
+    "content/environments_006/white_keel_yard/machinery.json": "a16f36382628446bc6afed3600cbeb554e562f8281462889abdf21ec861c86f7",
+    "content/environments_006/white_keel_yard/production.json": "c9c3672e744e8296405972f502d26bdda94296c0ef55adfa555182825a2f3560",
+    "content/spatial_006/low_bell_bunks.json": "fcc9343c9de8844df186d538f48160494ccc6679cc802035d5605e9c181fd849",
+    "presentation/machinery_006/lab_fixture_authority.gd": "e83f87cc31f97fc102ddf30b6811a9a8c7e4451d7eb3a545661c23119a067006",
+    "presentation/machinery_006/machinery_presenter.gd": "25ef192af906f9b35a10b8269acf7dc706e3643a41a9648319799274882b0137",
+    "presentation/machinery_006/machinery_state_gate.gd": "c9db22b2f503e19139b0362eba30647d1188d70590059ae454ecc4f4c408d9f0",
+    "presentation/spatial_006/layout_guard.gd": "9714c7af1eb36c11f4c3aa27201b51950886eef2eed3563c6146350ea0001e19",
+    "presentation/spatial_006/spatial_stage.gd": "f964a7a4fc21b1a5162bfbc425eb5f9bae85e2759ef27972f5053935cd17a75b",
+    "presentation/spatial_006/traversal_fixture.gd": "5fa09e4d7ad942176444da322ed0678c13be38292d9a1c9d6d021b984f4ab9b0",
+    "scenes/laboratories/environmental_006/atlas.gd": "3ea823af8a25fb5477457ba0a962d0ca99c65d5a2d1386a84586c53e30974df9",
+    "tests/machinery006_assets.gd": "62ca4ad38611d8d1c41204525ea235636ace55fc3e66e9ef1fc13d1fa22ff1c5",
+    "tests/machinery006_contracts.gd": "3dba7057f1123c466d8d56b31280bf1e4de278a65400db01ec77cdb8eefdcc88",
+    "tests/machinery006_fresh_session.gd": "76de8a68d6ba43b8b315a5d63102f7e39c153aadd6b16275e7c5a58510405e56",
+    "tests/machinery006_passage_restore.gd": "2892c6aca72c506bb7424652fde80947b7d61f7d8f662a69649422af3f08783c",
+    "tests/machinery006_persistence.gd": "1476f629e8d26a1726d4f22c174f0839a56aa5caa8e3636cd8ddf1cfee7c3645",
+    "tests/machinery006_pose_render.gd": "6c549d27ed84ad0705dbaf5a86ddcaaf90440ded7fc549dde76c2c967bbaa1f8",
+    "tests/machinery006_render.gd": "2cefeb1088c5141b76a8970f369cdb86f35aee69c800db40ecd2260b8e2bff0f",
+    "tests/machinery006_studies_render.gd": "b6375007af371226a0513ef7ff8fcd3dd82e159751b4c782ec83b5d3872cb0fa"
+  },
+  "render_scope": "Forward+ / Vulkan llvmpipe LLVM19.1.7 software device, not owner hardware",
+  "fresh_process_invocations": [
+    "godot --headless --path . --script tests/machinery006_fresh_session.gd -- --phase=write",
+    "godot --headless --path . --script tests/machinery006_fresh_session.gd -- --phase=read"
+  ]
+}

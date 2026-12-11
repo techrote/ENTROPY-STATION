@@ -1,0 +1,72 @@
+{
+	"authority": "explicit laboratory fixtures; not a persistent gameplay world",
+	"catalogue_sha256": "92b486ff82526f72a042ae619fd94277075d193e43408ce1f4d3a64bbb2bfe11",
+	"kind": "es006_laboratory_session",
+	"locations": {
+		"es:low_bell_bunks": {
+			"actor": {
+				"active": true,
+				"adapter": "builtin_godot_collision_fixture",
+				"authority": "laboratory_fixture",
+				"contacts": 0,
+				"crouching": false,
+				"current_height_m": 1.65,
+				"environment_id": "es:low_bell_bunks",
+				"facing": 1.0,
+				"fixture_tick": 0,
+				"generation": 1,
+				"lane": "floor",
+				"on_floor": false,
+				"physics_claim": "laboratory proxy only; not Rapier",
+				"position_art_m": [
+					3.11500000953674,
+					-1.85249996185303,
+					-0.449999988079071
+				],
+				"schema_version": 1,
+				"standing_height_m": 1.65,
+				"tether_fixture": false,
+				"velocity_m_s": [
+					0.0,
+					0.0,
+					0.0
+				]
+			},
+			"machinery": {
+				"classification": "laboratory_fixture_only",
+				"environment_id": "es:low_bell_bunks",
+				"mechanisms": {
+					"low_bell_privacy_curtain": {
+						"generation": 2,
+						"state": {
+							"angle_rad": 0.0,
+							"condition": "idle",
+							"damage_fraction": 0.0,
+							"frost_fraction": 0.0,
+							"illumination_fraction": 0.0,
+							"insert_state": "clear",
+							"installed": true,
+							"operating": false,
+							"passable": true,
+							"pose": "deployed",
+							"position_fraction": 1.0,
+							"power_fraction": 1.0,
+							"pressure_boundary": "unknown",
+							"pressure_delta_pa": 0.0,
+							"sensor_accessible": false
+						},
+						"targets": {
+							"angle_rad": 0.0,
+							"frost_fraction": 0.0,
+							"position_fraction": 1.0
+						}
+					}
+				},
+				"schema_version": 1
+			}
+		}
+	},
+	"saved_utc": "2026-12-11T16:36:05",
+	"schema_version": 1,
+	"selected_environment_id": "es:low_bell_bunks"
+}

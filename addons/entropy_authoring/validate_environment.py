@@ -31,7 +31,7 @@ ROOT_KEYS = {"schema_version","environment_id","projection","extent_m","layers",
 LAYER_KEYS = {"id","depth_m","order","albedo","alpha_mode","parallax","maps","dimensions_px",
               "color_space","surface_kind","normal_space","alpha_cutoff","offset_m","extent_m",
               "normal_strength","emission_strength","roughness","lit","depth_encoding","depth_subdivisions",
-              "map_color_spaces"}
+              "map_color_spaces","baked_preserve","relight_strength"}
 
 def is_number(value):
     return isinstance(value, (int,float)) and not isinstance(value, bool) and math.isfinite(value)
@@ -252,6 +252,8 @@ def validate_manifest(manifest, project, check_files=True):
         number(layer,"normal_strength",at,0,4)
         number(layer,"emission_strength",at,0,64)
         number(layer,"roughness",at,0,1)
+        number(layer,"baked_preserve",at,0,1)
+        number(layer,"relight_strength",at,0,4)
         number(layer,"depth_subdivisions",at,1,256,integer=True)
         if layer.get("alpha_mode") not in tuple(ALPHA_MODES): error(at+".alpha_mode","use opaque, cutout or blend")
         if "lit" in layer and not isinstance(layer["lit"],bool): error(at+".lit","expected boolean")

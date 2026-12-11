@@ -1,0 +1,100 @@
+{
+	"checks": [
+		{
+			"detail": {
+				"errors": [],
+				"ok": true,
+				"warnings": [
+					"Image-plane geometry and scale are manually estimated; this is not recovered metric scene geometry."
+				]
+			},
+			"name": "authoring_loads_actual_sidecar",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "authoring_original_source_image_available",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "select_registered_anchor",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "edit_fractional_pixel_anchor",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "anchor_edit_preserves_subpixel_value",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "undo_restores_exact_document",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "redo_reapplies_edit",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "invalid_metadata_retains_good_document",
+			"ok": true
+		},
+		{
+			"detail": {
+				"ok": true,
+				"path": "res://out/spatial006/authoring_saved.json",
+				"sha256": "160df8cbee433048c41a987b8b8505911ddd7ab1175b48e4f9c6ebfc5a7211a9"
+			},
+			"name": "explicit_save_writes_valid_json",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "saved_spatial_sidecar_reopens_in_authoring",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "saved_sidecar_admits_actual_runtime_collision_fixture",
+			"ok": true
+		},
+		{
+			"detail": [
+				{
+					"anchor": "machine_control",
+					"command": "toggle",
+					"machine": "low_bell_privacy_curtain"
+				}
+			],
+			"name": "reopened_fractional_anchor_is_physically_reachable_and_emits_machine_request",
+			"ok": true
+		},
+		{
+			"detail": {
+				"errors": [
+					"File changed externally or has not been loaded. Reload before replacing it."
+				],
+				"ok": false
+			},
+			"name": "external_edit_fence_prevents_overwrite",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "authoring_rejects_path_escape",
+			"ok": true
+		}
+	],
+	"claim": "Actual shipped editor-dock methods; headless functional UI, not editor rendering",
+	"engine": "4.7.2-stable (official)",
+	"failed": 0,
+	"passed": 14,
+	"suite": "ES006-spatial-authoring"
+}

@@ -9,7 +9,7 @@ const MAX_LAYERS := 96
 const MAP_NAMES := ["normal", "depth", "emissive", "roughness", "material", "ao"]
 const FX_KINDS := ["sparks", "arc", "steam", "smoke", "thruster", "plasma", "debris", "hologram", "distortion", "dust", "light_pulse"]
 const ROOT_FIELDS := ["schema_version","environment_id","projection","extent_m","layers","colliders","anchors","title","description","camera","lights","fx_regions","connections","traversal","provenance"]
-const LAYER_FIELDS := ["id","depth_m","order","albedo","alpha_mode","parallax","maps","dimensions_px","color_space","surface_kind","normal_space","alpha_cutoff","offset_m","extent_m","normal_strength","emission_strength","roughness","lit","depth_encoding","depth_subdivisions","map_color_spaces"]
+const LAYER_FIELDS := ["id","depth_m","order","albedo","alpha_mode","parallax","maps","dimensions_px","color_space","surface_kind","normal_space","alpha_cutoff","offset_m","extent_m","normal_strength","emission_strength","roughness","lit","depth_encoding","depth_subdivisions","map_color_spaces","baked_preserve","relight_strength"]
 
 static func inspect_file(path: String, verify_assets := true) -> Dictionary:
 	var errors: Array[String] = []
@@ -88,11 +88,13 @@ static func inspect_dictionary(manifest: Dictionary, verify_assets := true) -> D
 		_range(layer.get("depth_m"), -100000.0, 100000.0, at + ".depth_m", errors)
 		_range(layer.get("order"), -100000.0, 100000.0, at + ".order", errors, true)
 		_range(layer.get("parallax"), 0.0, 8.0, at + ".parallax", errors)
-		for key in ["alpha_cutoff","roughness"]:
+		for key in ["alpha_cutoff","roughness","baked_preserve"]:
 			if layer.has(key):
 				_range(layer[key], 0.0, 1.0, at + "." + key, errors)
 		if layer.has("normal_strength"):
 			_range(layer["normal_strength"], 0.0, 4.0, at + ".normal_strength", errors)
+		if layer.has("relight_strength"):
+			_range(layer["relight_strength"], 0.0, 4.0, at + ".relight_strength", errors)
 		if layer.has("emission_strength"):
 			_range(layer["emission_strength"], 0.0, 64.0, at + ".emission_strength", errors)
 		if layer.has("depth_subdivisions"):

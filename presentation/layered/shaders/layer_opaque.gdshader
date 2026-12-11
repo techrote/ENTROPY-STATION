@@ -11,7 +11,7 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(MODEL_NORMAL_MATRIX * surface.local_normal, 0.0)).xyz);
 	ROUGHNESS = clamp(surface.roughness, 0.04, 1.0);
 	METALLIC = 0.0;
-	SPECULAR = debug_view == 0 ? 0.3 : 0.0;
+	SPECULAR = debug_view == 0 ? 0.3 * relight_specular_scale : 0.0;
 	AO = surface.occlusion;
 	AO_LIGHT_AFFECT = 0.0;
 }

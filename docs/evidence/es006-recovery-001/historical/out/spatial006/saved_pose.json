@@ -1,0 +1,58 @@
+{
+	"checks": [
+		{
+			"detail": null,
+			"name": "validation_fixture_loaded",
+			"ok": true
+		},
+		{
+			"detail": {
+				"mismatches": [],
+				"probe_count": 672
+			},
+			"name": "672_dormant_capsule_probes_match_actual_godot",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "closed_gate_dormant_pose_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "accepted_open_gate_allows_same_dormant_pose",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "dormant_unbound_depth_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "dormant_identity_mismatch_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "dormant_nonfinite_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "dormant_lane_label_mismatch_rejected",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "gate_passability_requires_accepted_boolean_values",
+			"ok": true
+		}
+	],
+	"claim": "Pure capsule/proxy overlap guard cross-checked against actual Godot space queries. This does not prove historical gameplay reachability.",
+	"engine": "4.7.2-stable (official)",
+	"failed": 0,
+	"passed": 9,
+	"probe_count": 672,
+	"suite": "ES006-dormant-pose-admission"
+}

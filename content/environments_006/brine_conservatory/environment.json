@@ -1,0 +1,228 @@
+{
+  "schema_version": 2,
+  "environment_id": "es:brine_conservatory",
+  "title": "The Brine Conservatory",
+  "description": "Mineral beds, worn drains and a blue enclosed passage surround a quiet circulation floor. A separated salt frond reveals a fixed-coverage material transition without pretending to simulate plant growth.",
+  "projection": "oblique",
+  "extent_m": [
+    15.36,
+    10.24
+  ],
+  "camera": {
+    "position_m": [
+      0,
+      0,
+      32
+    ],
+    "target_m": [
+      0,
+      0,
+      0
+    ],
+    "up_xyz": [
+      0,
+      1,
+      0
+    ],
+    "vertical_size_m": 10.24,
+    "near_m": 0.05,
+    "far_m": 200
+  },
+  "layers": [
+    {
+      "id": "recovered_architecture",
+      "depth_m": 2.0,
+      "order": 0,
+      "alpha_mode": "opaque",
+      "albedo": "res://content/environments_006/brine_conservatory/backing.png",
+      "parallax": 1.0,
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "lit": true,
+      "maps": {
+        "normal": "res://content/environments_006/brine_conservatory/normal_control.png",
+        "roughness": "res://content/environments_006/brine_conservatory/roughness_control.png",
+        "material": "res://content/environments_006/brine_conservatory/material_control.png",
+        "emissive": "res://content/environments_006/brine_conservatory/emissive_control.png"
+      },
+      "map_color_spaces": {
+        "normal": "linear",
+        "roughness": "linear",
+        "material": "linear",
+        "emissive": "srgb"
+      },
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.7,
+      "baked_preserve": 1.0,
+      "relight_strength": 0.22,
+      "emission_strength": 0.12
+    },
+    {
+      "id": "registered_near_occluder",
+      "depth_m": -0.05,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.36,
+      "albedo": "res://content/environments_006/brine_conservatory/near_occluder.png",
+      "parallax": 1.0,
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "lit": true,
+      "maps": {
+        "normal": "res://content/environments_006/brine_conservatory/normal_control.png",
+        "roughness": "res://content/environments_006/brine_conservatory/roughness_control.png",
+        "material": "res://content/environments_006/brine_conservatory/material_control.png",
+        "emissive": "res://content/environments_006/brine_conservatory/emissive_control.png"
+      },
+      "map_color_spaces": {
+        "normal": "linear",
+        "roughness": "linear",
+        "material": "linear",
+        "emissive": "srgb"
+      },
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.7,
+      "baked_preserve": 1.0,
+      "relight_strength": 0.22,
+      "emission_strength": 0.12
+    }
+  ],
+  "colliders": [],
+  "anchors": [],
+  "lights": [],
+  "fx_regions": [],
+  "connections": [],
+  "provenance": {
+    "type": "original_ai_art_with_source_registered_components",
+    "rights": "Original owner project artwork from techrote/entsta-maps. No third-party art. Public project licence remains unselected.",
+    "alpha": "straight",
+    "atlas_commit": "b869b974a8019cb95cbaee1d43e79c7a55f35321",
+    "atlas_tree": "9c7b4b6463b29422937ca12d57f313078ed1f7b1",
+    "source_blob": "8a386f227353ff4cfb8044ccb775edaa4f2bc5f4",
+    "native_dimensions_px": [
+      1536,
+      1024
+    ],
+    "source_frame": "pixel top-left; +x right, +y down; full original frame retained",
+    "source_camera": "apparent side/oblique composition, not recovered camera calibration",
+    "auxiliary_truth": "Explicit artist-authored planar normal controls, roughness/material regions and lamp emission masks. No reconstructed geometry, measured material parameters or metric depth. Neutral beauty retained with relight/emission multipliers zero.",
+    "camera_limits": {
+      "minimum_zoom": 1.04,
+      "pan_fraction_of_extent": [
+        0.012,
+        0.012
+      ],
+      "overscan": "source frame inset only; no invented off-frame pixels"
+    },
+    "machinery_sidecar": "res://content/environments_006/brine_conservatory/machinery.json",
+    "spatial_sidecar": "res://content/spatial_006/brine_conservatory.json",
+    "asset_detail": {
+      "registration": {
+        "method": "native-frame donor, manually authored placement",
+        "status": "approximate; original twig shape was redrawn",
+        "fit_rms_px": null,
+        "independent_alignment_qualification": "not claimed"
+      },
+      "components": [
+        "frond_dry.png",
+        "frond_frost.png",
+        "frond_contact_shadow.png"
+      ],
+      "alpha_specks_removed_outside_component_window": 10,
+      "backing": "source-protected local patch derived from atlas backing donor; floor under removed pot is reconstructed, not known",
+      "limits": [
+        "Native donor geometry differs from the concept's branches; the state pair is independently qualified for common coverage, not exact source silhouette.",
+        "Left-edge frond clipping remains; no off-frame overscan or physical frost growth is claimed.",
+        "Shadow is an explicitly artistic approximation."
+      ],
+      "stationary_occlusion": {
+        "kind": "stationary_source_registered_occluder",
+        "source_pixels": "exact original RGB; hand-authored coverage matte",
+        "camera_constraint": "same art projection, parallax=1, offset=0; no independent transform or camera orbit",
+        "backing": "none for stationary member; source painting retains it and the identical registered foreground restores correct live-actor occlusion",
+        "movement_allowed": false
+      },
+      "auxiliary_controls": {
+        "classification": "artist_authored_planar_controls",
+        "spec": "res://art_source/006_controls.json",
+        "spec_sha256": "6ca7bca292c67eaa6fe2385430802f3717cf67a59a6dd1b14157dce480c3f060",
+        "renderer": "res://tools/art006_controls.py",
+        "renderer_sha256": "35c2ef749ff5b0643850d4b6d69f9061e296f8fe25228d2276f0a90f3a0a009a",
+        "native_dimensions_px": [
+          1536,
+          1024
+        ],
+        "normal": {
+          "classification": "artist_authored_planar_control",
+          "space": "camera_opengl: +X image right, +Y image up, +Z toward camera",
+          "method": "explicit broad-region unit vectors with softened boundaries; not extracted from source RGB",
+          "metric_or_recovered_geometry": false
+        },
+        "roughness": {
+          "classification": "artistic_response_control",
+          "measurement": false,
+          "range": [
+            0.3799999952316284,
+            0.949999988079071
+          ]
+        },
+        "material": {
+          "classification": "authored_categorical_regions",
+          "rgb_palette": {
+            "ceramic": [
+              174,
+              169,
+              145
+            ],
+            "metal": [
+              74,
+              106,
+              139
+            ],
+            "textile": [
+              137,
+              76,
+              57
+            ],
+            "glazing": [
+              73,
+              151,
+              138
+            ],
+            "botanical": [
+              133,
+              148,
+              67
+            ],
+            "floor": [
+              128,
+              118,
+              101
+            ]
+          },
+          "use": "authoring/debug classifications; no automatic collision or physical-material assignment"
+        },
+        "emissive": {
+          "classification": "source_registered_artistic_lamp_mask",
+          "nonzero_pixels": 2989,
+          "physical_radiance": false
+        },
+        "neutral_reference": {
+          "source_beauty_bytes_changed": false,
+          "baked_preserve": 1.0,
+          "runtime_relight_multiplier": 0.0,
+          "runtime_emission_multiplier": 0.0
+        },
+        "selected_relight_gain": 0.22
+      }
+    }
+  }
+}

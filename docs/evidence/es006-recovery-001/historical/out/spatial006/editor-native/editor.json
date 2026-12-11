@@ -1,0 +1,493 @@
+{
+	"adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"captures": [
+		{
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "01-spatial-editor-loaded.png"
+		},
+		{
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "02-spatial-editor-point-edited.png"
+		},
+		{
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "03-spatial-editor-scroll-save.png"
+		}
+	],
+	"checks": [
+		{
+			"detail": null,
+			"name": "native_editor_plugin_execution",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "shipped_spatial_plugin_enabled",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "shipped_scrollable_dock_created",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "actual_control:LoadSpatialLayout",
+			"ok": true
+		},
+		{
+			"detail": {
+				"document": {
+					"actor": {
+						"crouch_height_m": 1.0,
+						"height_m": 1.65,
+						"radius_m": 0.19,
+						"spawn_px": [
+							240.0,
+							814.0
+						],
+						"speed_m_s": 1.4,
+						"z_m": -0.45
+					},
+					"anchors": [
+						{
+							"arrival_foot_px": [
+								240.0,
+								814.0
+							],
+							"id": "entry",
+							"kind": "entry",
+							"position_px": [
+								145.0,
+								635.0
+							],
+							"reach_m": 1.25,
+							"source_lane": "floor",
+							"title": "Previous location",
+							"z_m": -0.45
+						},
+						{
+							"arrival_foot_px": [
+								1640.0,
+								814.0
+							],
+							"id": "exit",
+							"kind": "exit",
+							"position_px": [
+								1650.0,
+								635.0
+							],
+							"reach_m": 1.3,
+							"source_lane": "floor",
+							"title": "Continue through the pressure passage",
+							"z_m": -0.45
+						},
+						{
+							"command": "toggle",
+							"id": "machine_control",
+							"kind": "interaction",
+							"machinery_id": "low_bell_privacy_curtain",
+							"position_px": [
+								1438.0,
+								627.0
+							],
+							"reach_m": 1.3,
+							"source_lane": "floor",
+							"title": "Move the privacy curtain",
+							"z_m": -0.45
+						},
+						{
+							"colour": "#f4c893",
+							"energy": 0.35,
+							"id": "worklight",
+							"kind": "light",
+							"position_px": [
+								816.0,
+								230.0
+							],
+							"range_m": 4.0,
+							"reach_m": 0.0,
+							"title": "Layer-aware maintenance light",
+							"z_m": 1.2
+						},
+						{
+							"id": "stairs_entry",
+							"kind": "route_link",
+							"position_px": [
+								265.0,
+								638.0
+							],
+							"reach_m": 1.0,
+							"source_lane": "floor",
+							"target_foot_px": [
+								255.0,
+								750.0
+							],
+							"target_lane": "stairs",
+							"title": "Step behind the rail onto the stairs",
+							"z_m": -0.45
+						},
+						{
+							"id": "stairs_return",
+							"kind": "route_link",
+							"position_px": [
+								255.0,
+								600.0
+							],
+							"reach_m": 1.0,
+							"source_lane": "stairs",
+							"target_crouch": false,
+							"target_foot_px": [
+								290.0,
+								814.0
+							],
+							"target_lane": "floor",
+							"title": "Step off the stairs to the lower floor",
+							"z_m": -1.1
+						},
+						{
+							"id": "upper_bunk",
+							"kind": "inspection",
+							"note": "The fixture is1m high when crouched. Standing is prevented by an independently authored ceiling proxy.",
+							"position_px": [
+								1430.0,
+								127.0
+							],
+							"reach_m": 0.9,
+							"source_lane": "stairs",
+							"title": "Upper bunk: crouch beneath the old pressure arch",
+							"z_m": -1.1
+						}
+					],
+					"calibration": {
+						"holdout_registration_claim": false,
+						"note": "Door height suggests a roughly2m scale. A1.65m fixture occupies330source pixels. The upper bunk requires1m crouching. Mainfloor and stair route use separate explicitly authored art-depth lanes; their short handoff is a fixture link, not recovered spatial geometry.",
+						"source": "Owner-authored original atlas concept; source landmarks selected manually inES006.",
+						"source_landmarks_fitted": false,
+						"truth": "estimated_art_plane"
+					},
+					"camera": {
+						"constraint": "Crop-safe bounds derived from actual viewport aspect; no missing backing exposure.",
+						"edge_guard_px": 8.0,
+						"follow": "continuous_fractional_pixel",
+						"follow_uses_full_inset": true,
+						"overscan_fraction": 0.04,
+						"pan_limit_px": [
+							6.0,
+							4.0
+						]
+					},
+					"connections": [
+						{
+							"anchor_id": "entry",
+							"target_anchor_id": "exit",
+							"target_environment_id": "es:cartographers_wake"
+						},
+						{
+							"anchor_id": "exit",
+							"target_anchor_id": "entry",
+							"target_environment_id": "es:inversion_clinic"
+						}
+					],
+					"environment_id": "es:low_bell_bunks",
+					"environment_manifest": "res://content/environments_006/low_bell_bunks/environment.json",
+					"extent_m": [
+						8.87,
+						4.435
+					],
+					"image_size_px": [
+						1774.0,
+						887.0
+					],
+					"ladders": [],
+					"lanes": [
+						{
+							"id": "floor",
+							"truth": "estimated_artist_traversal_lane",
+							"z_m": -0.45
+						},
+						{
+							"id": "stairs",
+							"truth": "estimated_artist_traversal_lane",
+							"z_m": -1.1
+						}
+					],
+					"navigation": [
+						{
+							"from": "entry",
+							"mode": "walk",
+							"to": "machine_control"
+						},
+						{
+							"from": "machine_control",
+							"mode": "walk",
+							"to": "exit"
+						},
+						{
+							"from": "entry",
+							"mode": "walk",
+							"to": "stairs_entry"
+						},
+						{
+							"from": "stairs_entry",
+							"mode": "crouch",
+							"to": "upper_bunk"
+						},
+						{
+							"from": "upper_bunk",
+							"mode": "crouch",
+							"to": "stairs_return"
+						},
+						{
+							"from": "stairs_return",
+							"mode": "walk",
+							"to": "machine_control"
+						}
+					],
+					"obstacles": [
+						{
+							"depth_m": 2.0,
+							"id": "left_boundary",
+							"points_px": [
+								[
+									65.0,
+									848.0
+								],
+								[
+									65.0,
+									318.0
+								]
+							],
+							"thickness_m": 0.06,
+							"truth": "fixture_boundary",
+							"z_m": -0.45
+						},
+						{
+							"depth_m": 2.0,
+							"id": "right_boundary",
+							"points_px": [
+								[
+									1710.0,
+									848.0
+								],
+								[
+									1710.0,
+									318.0
+								]
+							],
+							"thickness_m": 0.06,
+							"truth": "fixture_boundary",
+							"z_m": -0.45
+						},
+						{
+							"depth_m": 0.45,
+							"id": "bunk_low_ceiling",
+							"points_px": [
+								[
+									930.0,
+									28.0
+								],
+								[
+									1710.0,
+									28.0
+								]
+							],
+							"solid_side": "above",
+							"thickness_m": 0.16,
+							"truth": "conservative_authored_clearance_proxy",
+							"z_m": -1.1
+						}
+					],
+					"preview_image": "res://content/environments_006/low_bell_bunks/source.png",
+					"qualification": {
+						"geometry_reconstructed": false,
+						"metric_depth_claim": false,
+						"owner_acceptance": "pending",
+						"physical_authority": "builtin_godot_collision_fixture_only",
+						"status": "DRAFT_HOLD",
+						"vertical_route": "Pending runtime and rendered admission after authored depth-lane ramp addition."
+					},
+					"schema_version": 1.0,
+					"surfaces": [
+						{
+							"depth_m": 1.6,
+							"fixture_collision": true,
+							"id": "main_route",
+							"points_px": [
+								[
+									65.0,
+									818.0
+								],
+								[
+									1710.0,
+									818.0
+								]
+							],
+							"thickness_m": 0.08,
+							"truth": "manually_authored_proxy",
+							"walkable": true,
+							"z_m": -0.45
+						},
+						{
+							"clearance_m": 1.0,
+							"depth_m": 0.3,
+							"fixture_collision": true,
+							"id": "stair_tread_reference",
+							"note": "Smooth independent ramp fitted to the visible stair treads. Separate art-depth lane keeps the lower-floor route open. The source does not supply recovered metric depth.",
+							"points_px": [
+								[
+									210.0,
+									773.0
+								],
+								[
+									292.0,
+									747.0
+								],
+								[
+									1135.0,
+									280.0
+								],
+								[
+									1208.0,
+									243.0
+								],
+								[
+									1670.0,
+									243.0
+								]
+							],
+							"thickness_m": 0.07,
+							"truth": "manual_registered_collision_ramp",
+							"walkable": true,
+							"z_m": -1.1
+						}
+					],
+					"title": "Low-Bell Bunks",
+					"volumes": [
+						{
+							"authority": "external_infrastructure_snapshot",
+							"id": "inhabited_volume",
+							"kind": "atmosphere",
+							"note": "Presentation metadata only; this record does not simulate air or assert a pressure boundary.",
+							"rect_px": [
+								0.0,
+								0.0,
+								1774.0,
+								887.0
+							],
+							"z_m": -0.8
+						},
+						{
+							"id": "upper_bunk_clearance",
+							"kind": "clearance",
+							"max_actor_height_m": 1.0,
+							"note": "Low bunk headroom; ordinary standing ascent is not admitted.",
+							"rect_px": [
+								1020.0,
+								20.0,
+								700.0,
+								230.0
+							],
+							"z_m": -0.45
+						}
+					]
+				},
+				"loaded_path": "res://content/spatial_006/low_bell_bunks.json",
+				"loaded_sha256": "24169125063dac33617c39bfec963c0f2b89e661f854fdeb9d3adfe61f8ab877",
+				"selection": {
+					"id": "main_route",
+					"section": "surfaces"
+				},
+				"source_image_available": true,
+				"status": "Loaded es:low_bell_bunks. Source-pixel registration; estimated_art_plane.",
+				"undo_count": 0
+			},
+			"name": "actual_load_button_reads_source_and_layout",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "save_editor_capture:01-spatial-editor-loaded",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "actual_record_selector_has_machine_anchor",
+			"ok": true
+		},
+		{
+			"detail": [
+				1410.25,
+				640.75
+			],
+			"name": "actual_canvas_click_maps_fractional_source_pixels",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "save_editor_capture:02-spatial-editor-point-edited",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "actual_control:ValidateSpatialJson",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "actual_validation_button_preserves_good_preview",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "actual_undo_restores_original_anchor",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "actual_redo_restores_edited_anchor",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "actual_control:SaveSpatialLayout",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "actual_save_button_writes_selected_sidecar",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "save_editor_capture:03-spatial-editor-scroll-save",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "plugin_disable_retires_dock_and_wrapper",
+			"ok": true
+		},
+		{
+			"detail": null,
+			"name": "plugin_reenable_creates_fresh_empty_authoring_dock",
+			"ok": true
+		}
+	],
+	"claim": "Actual shipped EditorPlugin controls and source-pixel mouse handler in isolated native editor; software-rendered functional evidence.",
+	"display": "X11",
+	"engine": "4.7.2-stable (official)",
+	"failed": 0,
+	"passed": 18,
+	"renderer": "forward_plus",
+	"suite": "ES006-native-editor-spatial-workbench"
+}

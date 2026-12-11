@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:cartographers_wake",
+  "authority": "presentation_only",
+  "disposition": "Experimental / Draft / HOLD",
+  "units": "art-frame metres for placement; image pixels for source pivots; radians for rotation",
+  "mechanisms": [
+    {
+      "id": "cartographers_wake_insert",
+      "label": "Survey instrument insert",
+      "title": "Survey instrument insert",
+      "description": "Registered layers follow completed laboratory state. Commands can be refused by power, damage or pressure interlocks; source bindings can be replaced by mission 004.",
+      "default_command": "cycle_insert",
+      "binding": {
+        "entity_id": "es006-fixture:cartographers_wake_insert",
+        "sector_id": "es:cartographers_wake",
+        "source_kind": "laboratory_fixture"
+      },
+      "commands": [
+        "cycle_insert",
+        "toggle_power",
+        "damage",
+        "repair",
+        "remove",
+        "install"
+      ],
+      "fixture": {
+        "kind": "insert",
+        "actuation_seconds": 1.0,
+        "insert_states": [
+          "clear",
+          "smoked",
+          "opaque"
+        ]
+      },
+      "components": [
+        {
+          "id": "instrument_contact_shadow",
+          "albedo": "res://content/environments_006/cartographers_wake/instrument_contact_shadow.png",
+          "dimensions_px": [
+            1752,
+            897
+          ],
+          "extent_m": [
+            17.52,
+            8.97
+          ],
+          "depth_m": 1.97,
+          "parallax": 1.0,
+          "motion": "static",
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.85,
+          "relight_strength": 0.2,
+          "registration": {
+            "method": "independent interior texture witnesses; not contour fitting landmarks",
+            "fit": "none: exact source coordinates and pixels",
+            "witnesses": [
+              {
+                "box_px": [
+                  1450,
+                  610,
+                  1454,
+                  620
+                ],
+                "opaque_samples": 30,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  1474,
+                  650,
+                  1482,
+                  659
+                ],
+                "opaque_samples": 36,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  1560,
+                  599,
+                  1575,
+                  603
+                ],
+                "opaque_samples": 31,
+                "max_rgb_delta": 0
+              }
+            ]
+          },
+          "lit": false
+        },
+        {
+          "id": "instrument_clear",
+          "albedo": "res://content/environments_006/cartographers_wake/instrument_clear.png",
+          "dimensions_px": [
+            1752,
+            897
+          ],
+          "extent_m": [
+            17.52,
+            8.97
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "motion": "pose",
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.85,
+          "relight_strength": 0.2,
+          "registration": {
+            "method": "independent interior texture witnesses; not contour fitting landmarks",
+            "fit": "none: exact source coordinates and pixels",
+            "witnesses": [
+              {
+                "box_px": [
+                  1450,
+                  610,
+                  1454,
+                  620
+                ],
+                "opaque_samples": 30,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  1474,
+                  650,
+                  1482,
+                  659
+                ],
+                "opaque_samples": 36,
+                "max_rgb_delta": 0
+              },
+              {
+                "box_px": [
+                  1560,
+                  599,
+                  1575,
+                  603
+                ],
+                "opaque_samples": 31,
+                "max_rgb_delta": 0
+              }
+            ]
+          },
+          "field": "insert_state",
+          "show_damage": true,
+          "states": {
+            "clear": "res://content/environments_006/cartographers_wake/instrument_clear.png",
+            "smoked": "res://content/environments_006/cartographers_wake/instrument_smoke.png",
+            "opaque": "res://content/environments_006/cartographers_wake/instrument_closed.png"
+          }
+        }
+      ],
+      "state_owner": "explicit ES-006 laboratory fixture; replace with the mission 004 authority binding"
+    }
+  ],
+  "limits": [
+    "Clear, smoked and opaque instrument inserts are discrete registered RGBA states.",
+    "Moving-backing tests qualify digital coverage; they do not measure physical optical transmission or refraction.",
+    "Source hardware is independently checked against original pixels; local recovered backing remains authored."
+  ]
+}

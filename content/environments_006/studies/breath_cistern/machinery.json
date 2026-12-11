@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "environment_id": "es:breath_cistern_study",
+  "classification": "unqualified_donor_contract_laboratory",
+  "mechanisms": [
+    {
+      "id": "breath_cistern_membrane",
+      "title": "Breath Cistern \u00b7 State-interface study",
+      "description": "The flap is a detached redraw with low-alpha contamination outside its main silhouette. It is not a registered replacement for the original canopy. The logical fixture pressure boundary is distinct from this translucent card. Equalize unlocks its lab actuator; no gas flow or pressure load is simulated. Retraction translates the separate carrier. It is not a qualified interpolated full-membrane endpoint. Explicit laboratory staging lowers the unchanged carrier by 2.7 art-plane metres and raises it 2.2 metres over its travel; the fixed hanger is shifted by the matching 270 source pixels. This aligns visible obstruction and the authored actor lane, not a reconstructed source canopy.",
+      "default_command": "toggle",
+      "binding": {
+        "entity_id": "es006-fixture:breath_cistern_membrane",
+        "sector_id": "es:breath_cistern_study",
+        "source_kind": "laboratory_fixture"
+      },
+      "commands": [
+        "toggle",
+        "equalize",
+        "toggle_power",
+        "damage",
+        "repair",
+        "remove",
+        "install"
+      ],
+      "fixture": {
+        "kind": "membrane",
+        "actuation_seconds": 1.5,
+        "aligned_angle_rad": 0.28,
+        "initial_state": {
+          "pressure_delta_pa": 20000.0,
+          "pressure_boundary": "sealed"
+        },
+        "passage_clearance": {
+          "schema_version": 1,
+          "model": "overhead_boundary",
+          "component_id": "membrane_donor",
+          "rest_boundary_px": 857.5,
+          "open_boundary_px": 637.5,
+          "capsule_limit_px": 682.585640907288,
+          "margin_px": 1,
+          "source_witness_px": [
+            849.5,
+            587.5
+          ],
+          "source_alpha_threshold": 63,
+          "source_albedo_sha256": "d8bb829a11bca8894c0506cd8130ea52e37848f173c24254bbc4fe5f6b777e8c",
+          "binding": {
+            "albedo": "res://content/environments_006/studies/breath_cistern/membrane.png",
+            "translation_m": [
+              0,
+              2.2,
+              0
+            ],
+            "offset_m": [
+              0,
+              -2.7
+            ],
+            "dimensions_px": [
+              1536,
+              1024
+            ],
+            "extent_m": [
+              15.36,
+              10.24
+            ],
+            "depth_m": 0,
+            "parallax": 1,
+            "spatial_sidecar": "res://content/spatial_006/breath_cistern_study.json",
+            "gate_id": "membrane_passage",
+            "gate_points_px": [
+              [
+                850,
+                854
+              ],
+              [
+                850,
+                670
+              ]
+            ],
+            "standing_capsule": {
+              "height_m": 1.65,
+              "crouch_height_m": 1,
+              "radius_m": 0.19,
+              "z_m": -0.45,
+              "native_safe_margin_m": 0.005,
+              "reference_foot_px": [
+                827.8333418369293,
+                848.585640907288
+              ]
+            },
+            "support_surface": {
+              "id": "laboratory_floor",
+              "points_px": [
+                [
+                  153.60000000000002,
+                  849
+                ],
+                [
+                  1382.4,
+                  849
+                ]
+              ],
+              "thickness_m": 0.1,
+              "z_m": -0.45,
+              "truth": "explicit_laboratory_fixture"
+            }
+          },
+          "measurement": "Independently measured offline native source silhouette at the declared alpha-support threshold, with a one-source-pixel clearance margin. Native settled capsule foot comes from docs/evidence/es006-machinery-delegated-002/final-gates/read.json (Godot4.7.2 standalone collision fixture). Governing horizontal witnesses remain within both standing and crouched height bands. Overhead headroom is adjusted for active/saved stance. This is an authored route cross-section proxy; it is not pixel collision generation or recovered physical geometry. Recompute after changing any bound artwork, transform, floor or capsule input."
+        }
+      },
+      "components": [
+        {
+          "id": "membrane_donor",
+          "albedo": "res://content/environments_006/studies/breath_cistern/membrane.png",
+          "dimensions_px": [
+            1536,
+            1024
+          ],
+          "extent_m": [
+            15.36,
+            10.24
+          ],
+          "depth_m": 0.0,
+          "parallax": 1.0,
+          "alpha_mode": "blend",
+          "surface_kind": "baked_lit_color",
+          "baked_preserve": 0.9,
+          "relight_strength": 0.15,
+          "registration": "unqualified approximate atlas donor; explicit authored laboratory placement",
+          "motion": "translation",
+          "field": "position_fraction",
+          "translation_m": [
+            0,
+            2.2,
+            0
+          ],
+          "offset_m": [
+            0,
+            -2.7
+          ]
+        }
+      ],
+      "lights": [
+        {
+          "position_m": [
+            3.0,
+            0.1,
+            0.3
+          ],
+          "color_rgb": [
+            0.45,
+            0.9,
+            0.55
+          ],
+          "energy": 1.0,
+          "range_m": 2.0,
+          "field": "illumination_fraction",
+          "show_marker": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "An isolated contract laboratory, not a playable atlas location or a qualified source-image separation.",
+    "Native PNG donor bytes are unchanged; no measured metric depth, optical transmission or physical mechanics is claimed.",
+    "The flap is a detached redraw with low-alpha contamination outside its main silhouette. It is not a registered replacement for the original canopy.",
+    "The logical fixture pressure boundary is distinct from this translucent card. Equalize unlocks its lab actuator; no gas flow or pressure load is simulated.",
+    "Retraction translates the separate carrier. It is not a qualified interpolated full-membrane endpoint.",
+    "Explicit laboratory staging lowers the unchanged carrier by 2.7 art-plane metres and raises it 2.2 metres over its travel; the fixed hanger is shifted by the matching 270 source pixels. This aligns visible obstruction and the authored actor lane, not a reconstructed source canopy."
+  ]
+}

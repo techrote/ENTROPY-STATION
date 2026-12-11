@@ -31,6 +31,7 @@ var _quality: String = "balanced"
 var _debug_view: String = "lit"
 var _normal_strength_multiplier: float = 1.0
 var _emission_strength_multiplier: float = 1.0
+var _relight_strength_multiplier: float = 1.0
 var _depth_enabled: bool = false
 var _last_load_us: int = 0
 var _load_generation: int = 0
@@ -150,6 +151,7 @@ func load_manifest(source: Variant) -> Dictionary:
 	set_debug_view(_debug_view)
 	set_normal_strength(_normal_strength_multiplier)
 	set_emission_strength(_emission_strength_multiplier)
+	set_relight_strength(_relight_strength_multiplier)
 	set_depth_enabled(_depth_enabled)
 	if is_instance_valid(_camera):
 		configure_camera(_camera, _camera_aspect)
@@ -291,6 +293,19 @@ func set_emission_strength(multiplier: float) -> bool:
 		record.material.set_shader_parameter("emission_strength", float(record.source.get("emission_strength", 1.0)) * multiplier)
 	return true
 
+func set_relight_strength(multiplier: float) -> bool:
+	## Independent from normal slope: zero gives a neutral source-beauty comparison
+	## on preservation=1 layers without leaving an unrequested specular highlight.
+	## Default one preserves all pre-existing ES-002 response gains and specular.
+	if not is_finite(multiplier) or multiplier < 0.0 or multiplier > 4.0:
+		return false
+	_relight_strength_multiplier = multiplier
+	for record in _records:
+		var gain: float = minf(4.0, float(record.source.get("relight_strength", 0.45)) * multiplier)
+		record.material.set_shader_parameter("relight_strength", gain)
+		record.material.set_shader_parameter("relight_specular_scale", 0.0 if multiplier == 0.0 else 1.0)
+	return true
+
 func set_depth_enabled(value: bool) -> void:
 	_depth_enabled = value
 	for record in _records:
@@ -342,6 +357,7 @@ func get_statistics() -> Dictionary:
 		"quality": _quality, "debug_view": _debug_view,
 		"last_sync_stage_ms": float(_last_load_us) / 1000.0,
 		"projection": _manifest.get("projection", ""),
+		"relight_strength_multiplier": _relight_strength_multiplier,
 		"depth_enabled": _depth_enabled
 	}
 
