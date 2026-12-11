@@ -47,6 +47,7 @@ var _transaction_busy: bool = false
 var _rejected_effects: int = 0
 var _interaction_points: Dictionary = {}
 var _stream_update_s: float = 0.0
+var _save_slot_revisions: Dictionary = {}
 
 func start(seed: int = 31003, difficulty: String = "relaxed") -> Dictionary:
 	var candidate_world: Dictionary = Generator.generate(seed)
@@ -93,6 +94,7 @@ func start(seed: int = 31003, difficulty: String = "relaxed") -> Dictionary:
 	_transaction_busy = false
 	_rejected_effects = 0
 	_stream_update_s = 0.0
+	_save_slot_revisions.clear()
 	paused = false
 	ready = true
 	last_error = ""
@@ -233,6 +235,7 @@ func actions() -> Array:
 	if not ready or physical == null:
 		return []
 	gameplay.refresh_environment(simulation.snapshot())
+	gameplay.physical_resource_access = _resource_access()
 	var result: Array = gameplay.available_actions(current_sector_id())
 	for row: Dictionary in result:
 		var action: String = str(row.id)
@@ -266,6 +269,7 @@ func perform(action_id: String, target_id: String = "", params: Dictionary = {})
 		return _fail("Action staging failed", staged)
 	var candidate_game = staged.gameplay
 	var candidate_sim = staged.simulation
+	candidate_game.physical_resource_access = _resource_access()
 	var result: Dictionary = candidate_game.perform(action_id, target_id, params)
 	if not bool(result.get("ok", false)):
 		_transaction_busy = false
@@ -396,7 +400,7 @@ func interaction_points() -> Array:
 	var result: Array = []
 	var current_actions: Array = actions()
 	for id: String in _interaction_points:
-		var point: Dictionary = _interaction_points[id]
+		var point: Dictionary = _live_point(_interaction_points[id])
 		if str(point.sector_id) != current_sector_id():
 			continue
 		var copy: Dictionary = point.duplicate(true)
@@ -460,9 +464,21 @@ func save_to(path: String = SAVE_PATH) -> Dictionary:
 	var validation: Dictionary = _stage_save(payload)
 	if not validation.ok:
 		return _fail("Save authorities do not reconcile", validation)
-	var result: Dictionary = SaveStore.save(path, payload, save_revision)
+	# Each slot has an independent optimistic lease. A new session explicitly
+	# saving over a compatible existing slot first acquires its current verified
+	# revision. Once acquired, an intervening writer must still be rejected.
+	if not _save_slot_revisions.has(path):
+		var existing: Dictionary = SaveStore.load_save(path)
+		if existing.ok:
+			_save_slot_revisions[path] = int(existing.revision)
+		elif str(existing.get("reason", "")) == "missing_save":
+			_save_slot_revisions[path] = 0
+		else:
+			return _fail("Existing save slot must be recovered or migrated before replacement", existing)
+	var result: Dictionary = SaveStore.save(path, payload, int(_save_slot_revisions[path]))
 	if result.ok:
 		save_revision = int(result.revision)
+		_save_slot_revisions[path] = save_revision
 		_log("save", "Committed expedition revision %d, including physical ownership and finite resources." % save_revision)
 	else:
 		_log("rejected", "Save was not published: " + _reason(result))
@@ -478,6 +494,7 @@ func load_from(path: String = SAVE_PATH) -> Dictionary:
 	if not restored.ok:
 		return restored
 	save_revision = int(loaded.revision)
+	_save_slot_revisions[path] = save_revision
 	_log("load", ("Recovered previous committed expedition" if bool(loaded.get("recovered", false)) else "Resumed expedition") + " revision %d." % save_revision)
 	return {"ok": true, "revision": save_revision, "recovered": loaded.get("recovered", false), "pending_ignored": loaded.get("pending_ignored", false), "physical_receipt": restored.get("physical_receipt", {})}
 
@@ -549,8 +566,9 @@ func _physical_batch(requests: Array, action_id: String, target_id: String, plan
 		request.payload["simulation_tick"] = simulation_tick
 		request.payload["expected_physics_generation"] = int(_location.generation)
 		request.payload["producer_generation"] = int(request.get("generation", 0))
-		request.payload["action_id"] = action_id
-		request.payload["source_entity_id"] = target_id
+		if action_id != "environment_step":
+			request.payload["action_id"] = action_id
+			request.payload["source_entity_id"] = target_id
 		if action_id == "salvage":
 			for source: Dictionary in world.resources:
 				if str(source.id) == target_id:
@@ -576,9 +594,17 @@ func _physical_batch(requests: Array, action_id: String, target_id: String, plan
 		return receipt
 	if str(receipt.get("transaction_id", "")) != transaction_id or not receipt.get("receipts") is Array or receipt.receipts.size() != normalized.size():
 		return {"ok": false, "reason": "Physical batch acknowledgement does not cover its exact transaction", "receipt": receipt}
-	for row: Variant in receipt.receipts:
-		if not row is Dictionary or not bool(row.get("accepted", row.get("ok", false))) or str(row.get("status", "completed")) in ["queued", "pending"]:
+	for index in range(receipt.receipts.size()):
+		var row: Variant = receipt.receipts[index]
+		var submitted: Dictionary = normalized[index]
+		if not row is Dictionary or not bool(row.get("accepted", row.get("ok", false))) or not bool(row.get("completed", true)) or str(row.get("status", "completed")) in ["queued", "pending"]:
 			return {"ok": false, "reason": "Physical intent has not completed", "receipt": receipt}
+		if row.get("event_type") != submitted.event_type or int(row.get("sequence", -1)) != int(submitted.sequence):
+			return {"ok": false, "reason": "Physical receipt does not identify the submitted request", "receipt": receipt}
+		if submitted.has("entity_id") and row.get("entity_id") != submitted.entity_id:
+			return {"ok": false, "reason": "Physical receipt identifies another entity", "receipt": receipt}
+		if submitted.has("graph_id") and row.get("graph_id") != submitted.graph_id:
+			return {"ok": false, "reason": "Physical receipt identifies another infrastructure graph", "receipt": receipt}
 	physical_receipts.append({"transaction_id": transaction_id, "action_id": action_id, "time_s": elapsed_s, "receipt": receipt.duplicate(true)})
 	while physical_receipts.size() > MAX_RECEIPTS:
 		physical_receipts.pop_front()
@@ -681,6 +707,41 @@ func _validate_authorities(payload: Dictionary, sim: Dictionary, play: Dictionar
 	var expected_mass: float = float(payload.convergence.base_mass_kg) + _inventory_mass(play.inventory.items)
 	if absf(float(location.mass_kg) - expected_mass) > 0.00001:
 		return {"ok": false, "reason": "Saved body mass differs from its single carried inventory"}
+	var bodies: Dictionary = payload.convergence.physical
+	if bodies.has("actor"):
+		# The native owner validates individual bodies; this adapter validates
+		# their relation to inventory, sources, construction and gas boundaries.
+		if not bodies.actor is Dictionary or str(bodies.actor.get("entity_id", "")) != PLAYER_ID or absf(float(bodies.actor.get("mass_kg", -1)) - expected_mass) > 0.00001:
+			return {"ok": false, "reason": "Saved actor body contradicts its gameplay mass"}
+		if int(bodies.actor.get("generation", -1)) != int(location.generation) or bodies.actor.get("physics_domain") != location.physics_domain:
+			return {"ok": false, "reason": "Saved completed pose references another body generation"}
+		if not Values.equivalent(bodies.get("location"), location):
+			return {"ok": false, "reason": "Saved physical location and presentation copy disagree"}
+		if absf(float(bodies.get("inventory_mass_kg", -1)) - _inventory_mass(play.inventory.items)) > 0.00001 or absf(float(bodies.get("base_mass_kg", -1)) - float(payload.convergence.base_mass_kg)) > 0.00001:
+			return {"ok": false, "reason": "Physical and gameplay inventory ownership disagree"}
+		var claims: Variant = bodies.get("source_claims")
+		if not claims is Dictionary or claims.size() != play.salvaged.size():
+			return {"ok": false, "reason": "Physical salvage claims differ from the resource journal"}
+		for id: String in play.salvaged:
+			if not claims.has(id) or not Values.equivalent(claims[id].get("items"), play.salvaged[id].items):
+				return {"ok": false, "reason": "Recovered resource source has no matching physical contents receipt"}
+		var placed: Variant = bodies.get("placed_records")
+		if not placed is Dictionary or placed.size() != play.construction.placements.size():
+			return {"ok": false, "reason": "Construction ledger differs from actual physical attachment owners"}
+		for slot_id: String in play.construction.placements:
+			var spec: Dictionary = play.construction.placements[slot_id]
+			var body: Dictionary = placed.get(str(spec.entity_id), {})
+			if body.is_empty() or body.get("kind") != spec.kind or absf(float(body.get("mass_kg", -1)) - float(spec.mass_kg)) > 0.00001 or str(body.get("state", {}).get("slot_id", "")) != slot_id:
+				return {"ok": false, "reason": "A physical installation disagrees with its paid recipe or stored mass"}
+			if str(body.state.get("habitat_sector_id", "")) != str(spec.sector_id):
+				return {"ok": false, "reason": "Physical installation has moved away from its declared attachment sector"}
+		var doors: Variant = bodies.get("doors")
+		if not doors is Dictionary:
+			return {"ok": false, "reason": "Saved physical pressure hatches are missing"}
+		for route: Dictionary in payload.world.traversal:
+			var id: String = str(route.connection_id)
+			if not doors.get(id) is bool or bool(doors[id]) != (float(sim.connections[id].open_fraction) >= 0.5):
+				return {"ok": false, "reason": "Saved physical hatch aperture disagrees with atmosphere topology"}
 	if absf(float(sim.pending_s)) > 0.000001 or absf(float(sim.time_s) - float(payload.elapsed_s)) > 0.000001 or absf(float(play.time_s) - float(payload.elapsed_s)) > 0.000001:
 		return {"ok": false, "reason": "Completed habitat clocks or queued debt disagree"}
 	if str(stream.focus) != str(play.player.sector_id) or absf(float(stream.clock_s) - float(payload.elapsed_s)) > 0.000001:
@@ -735,8 +796,10 @@ func _check_access(action_id: String, target_id: String) -> Dictionary:
 		return {"ok": true, "distance_m": 0.0}
 	if not _inside():
 		return {"ok": false, "reason": "Board the maintenance district and approach the local equipment"}
-	var point: Dictionary = _interaction_points.get(target_id, {})
-	if point.is_empty() or str(point.get("sector_id", "")) != current_sector_id():
+	var point: Dictionary = _live_point(_interaction_points.get(target_id, {}))
+	if not point.is_empty() and str(point.get("sector_id", "")) != current_sector_id():
+		return {"ok": false, "reason": "The physical source or mounting point is in another compartment"}
+	if point.is_empty():
 		point = _interaction_points.get(current_sector_id() + ":service_panel", {})
 	if point.is_empty():
 		return {"ok": false, "reason": "No registered physical interaction mount"}
@@ -744,6 +807,27 @@ func _check_access(action_id: String, target_id: String) -> Dictionary:
 	if distance > REACH_M:
 		return {"ok": false, "reason": "Approach %s (%.1f m away; reach %.1f m)" % [str(point.label), distance, REACH_M], "distance_m": distance, "position_m": point.position_m}
 	return {"ok": true, "distance_m": distance, "position_m": point.position_m}
+
+func _resource_access() -> Dictionary:
+	var result: Dictionary = {}
+	if physical == null or not physical.has_method("resource_location"):
+		return result
+	for source: Dictionary in world.get("resources", []):
+		var actual: Variant = physical.call("resource_location", str(source.id))
+		if actual is Dictionary and not actual.is_empty() and str(actual.get("entity_id", "")) == str(source.id):
+			result[str(source.id)] = actual.duplicate(true)
+	return result
+
+func _live_point(authored: Dictionary) -> Dictionary:
+	var point: Dictionary = authored.duplicate(true)
+	if point.is_empty() or point.kind != "salvage" or physical == null or not physical.has_method("resource_location"):
+		return point
+	var actual: Variant = physical.call("resource_location", str(point.id))
+	if actual is Dictionary and not actual.is_empty() and str(actual.get("entity_id", "")) == str(point.id):
+		for key: String in ["sector_id", "position_m", "world_position_m"]:
+			if actual.has(key):
+				point[key] = actual[key]
+	return point
 
 func _distance(point: Array) -> float:
 	var position: Array = _location.get("position_m", [0.0, 0.0, 0.0])

@@ -51,6 +51,7 @@ func run() -> void:
 	if not check(game.ship.docked and game.ship.global_position.z<-25,"actual flight and destination docking"):
 		finish(); return
 	await ticks(20)
+	check(game.spacecraft_runtime_snapshot().thrusters.actuations.is_empty(),"secured vessel publishes actual zero thruster actuation")
 	check(bool(game.exit_ship().get("accepted",false)),"physical EVA disembark")
 	check(bool(game.toggle_tether().get("accepted",false)),"physical tether on exterior")
 	game.actor.release_tether()

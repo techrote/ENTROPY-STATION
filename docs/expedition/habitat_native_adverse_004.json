@@ -1,0 +1,521 @@
+{
+  "backend_2d": "RapierPhysicsServer2D",
+  "backend_3d": "RapierPhysicsServer3D",
+  "checks": 53,
+  "evidence_scope": "actual production physical body plus habitat route; headless",
+  "failures": [
+    "climb or thrust to shaft pressure door service_bypass"
+  ],
+  "findings": {
+    "actual_physics_ticks": 5371,
+    "compartment_receipts": [
+      {
+        "accepted": true,
+        "entity_id": "player:explorer",
+        "event_type": "physical_compartment_crossing",
+        "from_sector_id": "anchorage:dock",
+        "generation": 2,
+        "physical_observation": true,
+        "position_m": [
+          0.0376205444335938,
+          0.914318323135376,
+          0.0
+        ],
+        "tick": 1939,
+        "to_sector_id": "anchorage:vestibule",
+        "world_position_m": [
+          14.0376205444336,
+          0.914318323135376,
+          0.0
+        ]
+      },
+      {
+        "accepted": true,
+        "entity_id": "player:explorer",
+        "event_type": "physical_compartment_crossing",
+        "from_sector_id": "anchorage:vestibule",
+        "generation": 2,
+        "physical_observation": true,
+        "position_m": [
+          0.00341796875,
+          0.904041647911072,
+          0.0
+        ],
+        "tick": 2254,
+        "to_sector_id": "anchorage:workshop",
+        "world_position_m": [
+          23.00341796875,
+          0.904041647911072,
+          0.0
+        ]
+      }
+    ],
+    "completion": {
+      "ancient_knowledge": false,
+      "approach": true,
+      "boarded_station": true,
+      "coolant_knowledge": true,
+      "expedition_complete": false,
+      "persistent_foothold": false,
+      "physical_owner_acceptance": false,
+      "returned_to_ship": false,
+      "secured_ship": true,
+      "valuable_equipment_recovered": false
+    },
+    "conservation": {
+      "energy_residual_j": -2.86102294921875e-06,
+      "ledger": {
+        "battery_charge_j": 0.0,
+        "battery_discharge_j": 1071.60000000002,
+        "combustion_heat_j": 0.0,
+        "electrical_consumed_j": 1071.60000000002,
+        "electrical_generated_j": 0.0,
+        "external_energy_in_j": 0.0,
+        "external_energy_out_j": 19899749.7951985,
+        "external_mass_in_kg": 0.0,
+        "external_mass_out_kg": 17.1608103474513,
+        "gas_external_in_mol": {},
+        "gas_external_out_mol": {
+          "N2": 29.759800163364,
+          "O2": 7.91083295481826
+        },
+        "initial_energy_j": 4510669957.47747,
+        "initial_mass_kg": 4359.72178352298,
+        "mechanical_work_out_j": 0.0,
+        "radiated_heat_j": 173829.198258091
+      },
+      "mass_residual_kg": -9.09494701772928e-13,
+      "totals": {
+        "energy_j": 4490770207.68227,
+        "gas_mol": {
+          "N2": 118105.2749271,
+          "O2": 31395.0730818874
+        },
+        "mass_kg": 4342.56097317552
+      }
+    },
+    "diagnostic_skipped_approach_reload": false,
+    "elapsed_s": 89.2999999999992,
+    "final_position_m": [
+      29.5999698638916,
+      1.54071164131165,
+      0.0
+    ],
+    "flight_end_m": [
+      -8.2516173449676e-08,
+      4.95566432334726e-08,
+      -27.2482604980469
+    ],
+    "last_events": [
+      {
+        "entity_id": "player:explorer",
+        "event_type": "hatch",
+        "generation": 2,
+        "message": "Closed Worn Processional Seal. Connected gas continues to evolve.",
+        "payload": {},
+        "schema_version": 1,
+        "sequence": 18,
+        "tick": 2298,
+        "time_s": 38.3000000000003
+      },
+      {
+        "entity_id": "player:explorer",
+        "event_type": "observe",
+        "generation": 2,
+        "message": "Younger arrows reverse the direction implied by the older manifold. Following the physical pipe identifies the leaking return and the service bus it cools.",
+        "payload": {
+          "entity_id": "player:explorer",
+          "event_type": "observe",
+          "generation": 3,
+          "message": "Younger arrows reverse the direction implied by the older manifold. Following the physical pipe identifies the leaking return and the service bus it cools.",
+          "payload": {
+            "target_id": "anchorage:coolant_observation"
+          },
+          "schema_version": 1,
+          "sequence": 4,
+          "tick": 2514,
+          "time_s": 41.9000000000003
+        },
+        "schema_version": 1,
+        "sequence": 19,
+        "tick": 2514,
+        "time_s": 41.9000000000003
+      },
+      {
+        "entity_id": "player:explorer",
+        "event_type": "action",
+        "generation": 2,
+        "message": "Younger arrows reverse the direction implied by the older manifold. Following the physical pipe identifies the leaking return and the service bus it cools.",
+        "payload": {
+          "action_id": "observe",
+          "target_id": "anchorage:coolant_observation",
+          "transaction_id": ""
+        },
+        "schema_version": 1,
+        "sequence": 20,
+        "tick": 2514,
+        "time_s": 41.9000000000003
+      },
+      {
+        "entity_id": "player:explorer",
+        "event_type": "decipher",
+        "generation": 2,
+        "message": "The labels trace the coolant return through the gallery. A failed sleeve interrupts heat rejection.",
+        "payload": {
+          "entity_id": "player:explorer",
+          "event_type": "decipher",
+          "generation": 4,
+          "message": "The labels trace the coolant return through the gallery. A failed sleeve interrupts heat rejection.",
+          "payload": {
+            "target_id": "anchorage:coolant_observation"
+          },
+          "schema_version": 1,
+          "sequence": 5,
+          "tick": 2514,
+          "time_s": 41.9000000000003
+        },
+        "schema_version": 1,
+        "sequence": 21,
+        "tick": 2514,
+        "time_s": 41.9000000000003
+      },
+      {
+        "entity_id": "player:explorer",
+        "event_type": "action",
+        "generation": 2,
+        "message": "The labels trace the coolant return through the gallery. A failed sleeve interrupts heat rejection.",
+        "payload": {
+          "action_id": "decipher",
+          "target_id": "anchorage:coolant_observation",
+          "transaction_id": ""
+        },
+        "schema_version": 1,
+        "sequence": 22,
+        "tick": 2514,
+        "time_s": 41.9000000000003
+      },
+      {
+        "entity_id": "player:explorer",
+        "event_type": "salvage",
+        "generation": 2,
+        "message": "Recovered Workshop spares",
+        "payload": {
+          "entity_id": "player:explorer",
+          "event_type": "salvage",
+          "generation": 5,
+          "message": "Recovered Workshop spares",
+          "payload": {
+            "target_id": "anchorage:workshop_salvage"
+          },
+          "schema_version": 1,
+          "sequence": 7,
+          "tick": 2850,
+          "time_s": 47.5000000000004
+        },
+        "schema_version": 1,
+        "sequence": 23,
+        "tick": 2850,
+        "time_s": 47.5000000000004
+      },
+      {
+        "entity_id": "player:explorer",
+        "event_type": "action",
+        "generation": 2,
+        "message": "Recovered Workshop spares",
+        "payload": {
+          "action_id": "salvage",
+          "target_id": "anchorage:workshop_salvage",
+          "transaction_id": "expedition:world:sepulchral:31003:477"
+        },
+        "schema_version": 1,
+        "sequence": 24,
+        "tick": 2850,
+        "time_s": 47.5000000000004
+      },
+      {
+        "entity_id": "player:explorer",
+        "event_type": "save",
+        "generation": 2,
+        "message": "Committed expedition revision 1, including physical ownership and finite resources.",
+        "payload": {},
+        "schema_version": 1,
+        "sequence": 25,
+        "tick": 2850,
+        "time_s": 47.5000000000004
+      }
+    ],
+    "navigation_failure": {
+      "last_plan": "{ \"acceleration_m_s2\": (0.000044, -9.81, 0.0), \"angular_accel_rad_s2\": (0.0, 0.0, -0.0), \"jump_delta_m_s\": (0.0, 0.0, 0.0), \"support_accel_m_s2\": (0.0, 0.0, 0.0), \"propulsion_accel_m_s2\": (0.000044, 0.0, 0.0), \"mode\": \"airborne\", \"jumped\": false }",
+      "location": {
+        "aboard": false,
+        "authoritative": true,
+        "base_mass_kg": 100.0,
+        "entity_id": "player:explorer",
+        "generation": 2,
+        "grip_active": false,
+        "grounded": false,
+        "inventory_mass_kg": 7.1,
+        "is_interior": true,
+        "magnetic": false,
+        "mass_kg": 107.099998474121,
+        "mode": "airborne",
+        "physical_sector_id": "physical:interior",
+        "physics_domain": "2d",
+        "position_m": [
+          6.5999698638916,
+          1.54071164131165,
+          0.0
+        ],
+        "room_index": 2,
+        "schema_version": 1,
+        "sector_id": "anchorage:workshop",
+        "sector_origin_m": [
+          23.0,
+          0.0,
+          0.0
+        ],
+        "tether_active": false,
+        "tick": 5372,
+        "vehicle_id": "",
+        "world_position_m": [
+          29.5999698638916,
+          1.54071164131165,
+          0.0
+        ]
+      },
+      "mode": "airborne",
+      "position_m": [
+        29.5999698638916,
+        1.54071164131165,
+        0.0
+      ],
+      "propellant_ns": 37362.3865077113,
+      "stage": "traverse service_bypass",
+      "target_m": [
+        29.6000003814697,
+        8.5,
+        0.0
+      ],
+      "velocity_px": "(0.006795, 139.2961)"
+    },
+    "physical_ledger": {
+      "board": true,
+      "dock": true,
+      "eva": true,
+      "flight": true,
+      "interior": true,
+      "recover": false,
+      "return": false,
+      "secure": true
+    },
+    "physical_receipts": [
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 894,
+        "tick": 5303
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 895,
+        "tick": 5309
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 896,
+        "tick": 5315
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 897,
+        "tick": 5321
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 898,
+        "tick": 5327
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 899,
+        "tick": 5333
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 900,
+        "tick": 5339
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 901,
+        "tick": 5345
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 902,
+        "tick": 5351
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 903,
+        "tick": 5357
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 904,
+        "tick": 5363
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "entity_id": "player:explorer",
+        "event_type": "pressure_flow_request",
+        "graph_id": "anchorage:habitat",
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+        "physics_generation": 2,
+        "reason": "no_exposed_physical_target",
+        "sequence": 905,
+        "tick": 5369
+      }
+    ],
+    "stage": "traverse service_bypass"
+  },
+  "hardware_owner_acceptance": false,
+  "suite": "habitat_native_campaign"
+}

@@ -216,6 +216,7 @@ func _run() -> void:
 	_test_save_recovery(expedition, owner)
 	_test_pressure_refusal(expedition, owner)
 	_test_confirmed_impacts(expedition, owner)
+	_test_slot_revisions(expedition)
 	var report: Dictionary = {"mission": "ES-EXPEDITION-CONVERGENCE-004", "suite": "habitat_bridge_contract",
 		"checks": checks, "failures": failures, "ok": failures.is_empty(), "evidence_scope": "Headless isolated cross-authority adapter with explicitly supplied owner snapshots/receipts; not a native physical campaign", "godot": Engine.get_version_info().string}
 	print(JSON.stringify(report))
@@ -320,6 +321,33 @@ func _test_confirmed_impacts(expedition: RefCounted, owner: OwnerProbe) -> void:
 	event.payload.expected_damage_generation = 1
 	_check(not expedition.apply_confirmed_impact(event).ok, "future physical impact cannot be accepted")
 	_check(expedition._stage_save(expedition.snapshot()).ok, "physical injury history survives coherent save staging")
+
+func _test_slot_revisions(expedition: RefCounted) -> void:
+	var manual: String = "user://es-expedition-004-tests/manual-slot.json"
+	var automatic: String = "user://es-expedition-004-tests/auto-slot.json"
+	for path: String in [manual, automatic]:
+		for suffix: String in ["", ".previous", ".pending", ".previous.pending"]:
+			if FileAccess.file_exists(path + suffix):
+				DirAccess.remove_absolute(path + suffix)
+	_check(expedition.save_to(manual).ok, "manual slot acquires its own revision lease")
+	_check(expedition.save_to(automatic).ok, "autosave uses independent revision rather than manual revision")
+	var second: Dictionary = expedition.save_to(manual)
+	_check(second.ok and int(second.get("revision", 0)) == 2, "alternating slots preserves manual publication sequence")
+	var fresh = Bridge.new()
+	_check(fresh.start().ok, "fresh game session initialized for existing-slot save")
+	var other_owner = OwnerProbe.new()
+	other_owner.configure(fresh.world)
+	_check(fresh.bind_physical(other_owner).ok, "fresh single physical explorer binds")
+	var replacement: Dictionary = fresh.save_to(manual)
+	_check(replacement.ok and int(replacement.get("revision", 0)) == 3, "first explicit save in new session acquires verified existing revision")
+	_check(Bridge.SaveStore.load_save(manual + ".previous").ok, "new-game replacement preserves previous committed expedition")
+	var stale: Dictionary = expedition.save_to(manual)
+	_check(not stale.ok and stale.get("reason") == "stale_revision", "intervening independent writer remains fenced after lease acquisition")
+	var automatic_next: Dictionary = expedition.save_to(automatic)
+	_check(automatic_next.ok and int(automatic_next.get("revision", 0)) == 2, "manual-slot conflict cannot corrupt independent autosave lease")
+	_check(expedition.load_from(manual).ok, "explicit load adopts newer compatible slot and refreshes only its lease")
+	var after_load: Dictionary = expedition.save_to(manual)
+	_check(after_load.ok and int(after_load.get("revision", 0)) == 4, "save after explicit load uses adopted slot revision")
 
 func _check(condition: bool, label: String) -> void:
 	checks += 1

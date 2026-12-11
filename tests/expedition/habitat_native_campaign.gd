@@ -216,6 +216,7 @@ func fly_3d(target: Vector3, limit: int = 2100) -> bool:
 	return false
 
 func move_2d(target: Vector3, limit: int = 1800, climb: bool = false) -> bool:
+	var stalled_ticks: int = 0
 	for i in range(limit):
 		if driver != null and not driver.failure.is_empty():
 			return false
@@ -233,10 +234,20 @@ func move_2d(target: Vector3, limit: int = 1800, climb: bool = false) -> bool:
 			move = basis.transposed() * desired / float(physical.actor.session.profile.eva_speed_m_s)
 		else:
 			move = Vector3(clampf(error.x * 0.8, -0.65, 0.65), clampf(error.y * 0.8, -1.0, 1.0) if climb else 0.0, 0)
-		var jump: bool = climb and error.y > 1.0 and physical.actor.grounded and i % 45 < 2
+		if absf(error.x) > 0.8 and absf(velocity.x) < 0.12 and physical.actor.grounded:
+			stalled_ticks += 1
+		else:
+			stalled_ticks = 0
+		# A visible physical crate is an actual obstacle. Use the ordinary jump
+		# command when blocked; never alter a body transform or velocity.
+		var low_obstacle: bool = false
+		if absf(error.x) > 0.8:
+			var feet_ray: Vector3 = p - Vector3(0, 0.55, 0)
+			low_obstacle = not physical.actor._ray(feet_ray, feet_ray + Vector3(signf(error.x) * 1.2, 0, 0)).is_empty()
+		var jump: bool = physical.actor.grounded and ((climb and error.y > 1.0 and i % 45 < 2) or (low_obstacle or stalled_ticks > 25) and i % 45 < 2)
 		physical.inject_input({"move": move, "rotate": Vector3.ZERO, "jump": jump, "climb": climb})
 		await ticks(1)
-	findings["navigation_failure"] = {"stage": stage, "target_m": arr(target), "position_m": arr(physical.actor_position_m()), "mode": physical.actor.session.mode, "propellant_ns": physical.actor.session.propellant_ns, "location": physical.location_snapshot()}
+	findings["navigation_failure"] = {"stage": stage, "target_m": arr(target), "position_m": arr(physical.actor_position_m()), "mode": physical.actor.session.mode, "propellant_ns": physical.actor.session.propellant_ns, "location": physical.location_snapshot(), "velocity_px": str(physical.actor.linear_velocity), "last_plan": str(physical.actor.last_plan)}
 	return false
 
 func go(alias: String) -> bool:
@@ -270,7 +281,9 @@ func go(alias: String) -> bool:
 		if not check(await move_2d(beyond), "cross continuous physical passage " + alias):
 			return false
 	else:
-		var shaft_x: float = float(branch.x_m)
+		# Real handhold rail is 1.35 m from shaft centre; the body climbs while
+		# within its qualified 0.77 m support probe, not from empty centre space.
+		var shaft_x: float = float(branch.x_m) + 0.7
 		var from_y: float = float(current.origin_m[1])
 		var to_y: float = float(destination.origin_m[1])
 		var upwards: bool = to_y > from_y
@@ -282,7 +295,10 @@ func go(alias: String) -> bool:
 		var opened: Dictionary = bridge.set_hatch(str(route.connection_id), true)
 		if not check(opened.ok, "open actual branch aperture " + alias + ": " + str(opened)):
 			return false
-		var landing: Vector3 = Vector3(shaft_x, to_y + 1.15, 0)
+		var landing_y: float = to_y + 1.15
+		if target == str(branch.main_sector_id) and from_y > 0.0:
+			landing_y = float(branch.boundary_y_m) - 1.5
+		var landing: Vector3 = Vector3(shaft_x, landing_y, 0)
 		if not check(await move_2d(landing, 2400, true), "physical vertical traversal " + alias):
 			return false
 	await ticks(4)
@@ -297,6 +313,9 @@ func go(alias: String) -> bool:
 			closed = bridge.set_hatch(str(route.connection_id), false)
 	if not check(closed.ok, "reseal actual route " + alias + ": " + str(closed)):
 		return false
+	if not branch.is_empty() and target == str(branch.main_sector_id):
+		if not check(await move_2d(Vector3(float(branch.x_m) + 0.7, target_origin.y + 1.15, 0), 2400, true), "descend physical handholds to main deck " + alias):
+			return false
 	return driver.failure.is_empty()
 
 func act(action: String, target: String, params: Dictionary = {}) -> bool:

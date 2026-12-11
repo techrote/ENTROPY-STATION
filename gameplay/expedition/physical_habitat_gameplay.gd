@@ -1,6 +1,48 @@
 extends "res://gameplay/habitat/expedition_gameplay.gd"
 ## The original finite-resource game, with exposure supplied by the physical
 ## explorer. There is no survey avatar, motion integrator or second inventory.
+var physical_resource_access: Dictionary = {}
+
+func _salvage(target_id: String) -> Dictionary:
+	var resource: Dictionary = _definition("resources", target_id)
+	var access: Dictionary = physical_resource_access.get(target_id, {})
+	var actual_sector: String = str(access.get("sector_id", resource.get("sector_id", "")))
+	if resource.is_empty() or actual_sector != str(player.sector_id):
+		return VALUES.receipt(false, "Salvage requires access to its actual physical container")
+	if salvaged.has(target_id) or bool(access.get("claimed", false)):
+		return VALUES.receipt(false, "This salvage has already been recovered")
+	var required: String = str(resource.get("requires_knowledge", ""))
+	if not required.is_empty() and not knowledge.has(required):
+		return VALUES.receipt(false, "Identify the equipment before disconnecting it")
+	if not resource.get("items") is Dictionary:
+		return VALUES.receipt(false, "Salvage inventory is invalid")
+	var receipt: Dictionary = inventory.transact({}, resource.items, "salvage:" + target_id, "recover " + str(resource.get("label", target_id)))
+	if not receipt.ok:
+		return receipt
+	salvaged[target_id] = {"time_s": time_s, "items": resource.items.duplicate(true)}
+	return VALUES.receipt(true, "", {"message": "Recovered " + str(resource.get("label", target_id)), "items": resource.items.duplicate(true)})
+
+func available_actions(room_id: String = "") -> Array:
+	var room: String = room_id if not room_id.is_empty() else str(player.sector_id)
+	var result: Array = super.available_actions(room_id)
+	var retained: Array = []
+	var seen: Dictionary = {}
+	for action: Dictionary in result:
+		if str(action.id) == "salvage":
+			var access: Dictionary = physical_resource_access.get(str(action.target_id), {})
+			if not access.is_empty() and str(access.sector_id) != room:
+				continue
+			seen[str(action.target_id)] = true
+		retained.append(action)
+	for resource: Dictionary in world.get("resources", []):
+		var access: Dictionary = physical_resource_access.get(str(resource.id), {})
+		if access.is_empty() or seen.has(str(resource.id)) or str(access.sector_id) != room:
+			continue
+		var required: String = str(resource.get("requires_knowledge", ""))
+		retained.append(_action("salvage", "Recover " + str(resource.get("label", "salvage")), str(resource.id),
+			room == str(player.sector_id) and not salvaged.has(resource.id) and not bool(access.get("claimed", false)) and (required.is_empty() or knowledge.has(required)),
+			"Already recovered or identification is required", "Recover the original finite contents from its current physical location."))
+	return retained
 
 func advance_physical(delta_s: float, environment_snapshot: Dictionary, exposure: Dictionary, occupied_compartment: String) -> Dictionary:
 	if _busy or not is_finite(delta_s) or delta_s < 0.0 or delta_s > 3600.0:

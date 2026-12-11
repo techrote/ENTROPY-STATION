@@ -15,6 +15,8 @@ const SpatialFX = preload("res://presentation/fx/spatial_fx.gd")
 const SiblingAdapter = preload("res://presentation/fx/sibling_event_adapter.gd")
 const InspectionEnvironment = preload("res://presentation/layered/inspection_environment.gd")
 const Telemetry = preload("res://presentation/telemetry/frame_telemetry.gd")
+const PoseValidator = preload("res://presentation/layered/snapshot_interpolator.gd")
+const RegisteredProps = preload("res://presentation/expedition/registered_props.gd")
 const DEBUG_VIEWS := ["lit", "albedo", "normal", "emissive", "depth", "alpha", "roughness", "ao", "material"]
 
 var compositor: Node3D
@@ -71,6 +73,8 @@ var _tether_state: Dictionary = {}
 var _environment_history: Array[String] = []
 var _current_manifest_path: String = ""
 var _pressure_fences: Dictionary = {}
+var _pose_validator = PoseValidator.new()
+var _cargo_claimed: Dictionary = {}
 
 func _ready() -> void:
 	name = "CompletedExpeditionPresentation"
@@ -146,6 +150,17 @@ func submit_state(physical: Dictionary, habitat: Dictionary) -> Dictionary:
 		return _reject("Completed physical tick and sequence are required")
 	if tick < _last_tick or sequence < _last_sequence:
 		return _reject("Stale cumulative snapshot; reset_session is required after a committed load")
+	if (tick > _last_tick and sequence == _last_sequence) or (sequence > _last_sequence and tick == _last_tick):
+		return _reject("Completed physical tick and sequence must advance together")
+	var actor_record: Dictionary = physical.get("actor_record", physical.get("actor", {}))
+	var actor_checked: Dictionary = _validate_pose(actor_record, tick, sequence)
+	if not actor_checked.ok or actor_record.get("physics_domain", "none") == "none":
+		return _reject("Physical explorer record rejected: " + str(actor_checked.get("reason", "An active physical domain is required")))
+	var exterior: bool = actor_record.get("physics_domain", "") == "3d"
+	if exterior:
+		var ship_checked: Dictionary = _validate_pose(physical.get("ship", {}), tick, sequence)
+		if not ship_checked.ok:
+			return _reject("Physical vessel record rejected: " + str(ship_checked.reason))
 	var registration: Dictionary = Registration.resolve(physical, habitat)
 	if not registration.get("ok", false):
 		return _reject(str(registration.get("reason", "Registration rejected")))
@@ -156,7 +171,6 @@ func submit_state(physical: Dictionary, habitat: Dictionary) -> Dictionary:
 	_last_habitat = habitat
 	var accepted_pose: bool = false
 	if changed or (tick > _last_tick and sequence > _last_sequence):
-		var actor_record: Dictionary = physical.get("actor_record", physical.get("actor", {}))
 		if not actor_record.is_empty() and actor_record.get("physics_domain", "none") != "none":
 			var mapped: Dictionary = Registration.map_record(actor_record, _physical_frame)
 			var receipt: Dictionary = actor.submit_snapshot(mapped, tick, sequence, changed)
@@ -165,13 +179,13 @@ func submit_state(physical: Dictionary, habitat: Dictionary) -> Dictionary:
 				_actor_model.apply_physical_motion(mapped)
 				accepted_pose = true
 			else:
-				last_error = str(receipt.get("reason", "Actor pose rejected"))
+				return _reject("Physical explorer pose rejected: " + str(receipt.get("reason", "Actor pose rejected")))
 		var ship_record: Dictionary = physical.get("ship", {})
 		if bool(_registration.exterior) and not ship_record.is_empty():
 			var mapped_ship: Dictionary = Registration.map_record(ship_record, _physical_frame)
 			var ship_receipt: Dictionary = ship.submit_physical_snapshot(mapped_ship, tick, sequence, changed)
 			if not ship_receipt.get("ok", false):
-				last_error = str(ship_receipt.get("reason", "Ship pose rejected"))
+				return _reject("Physical vessel pose rejected: " + str(ship_receipt.get("reason", "Ship pose rejected")))
 		_sync_cargo(physical.get("cargo", []), tick, sequence, changed)
 		_tether_state = physical.get("tether", {})
 		_last_tick = tick
@@ -182,9 +196,16 @@ func submit_state(physical: Dictionary, habitat: Dictionary) -> Dictionary:
 	_sync_hatches(physical.get("hatches", []))
 	_refresh_visibility()
 	ready_ok = true
+	last_error = ""
 	return {"ok": true, "tick": tick, "sequence": sequence, "actor_pose_accepted": accepted_pose,
 		"registration": _registration.key, "environment_id": current_manifest.get("environment_id", ""),
 		"source": "completed_physical_and_habitat_state", "simulation_authority": false}
+
+func _validate_pose(record: Dictionary, tick: int, sequence: int) -> Dictionary:
+	# Validate the producer's exact record before any view-frame conversion.
+	# Mapping must never normalize an invalid quaternion or invent a missing pose.
+	_pose_validator.reset()
+	return _pose_validator.submit_snapshot(record, tick, sequence, true)
 
 func _bind_environment(registration: Dictionary, physical: Dictionary, habitat: Dictionary) -> bool:
 	var started: int = Time.get_ticks_usec()
@@ -353,7 +374,7 @@ func _rebuild_geometry(layout: Dictionary) -> void:
 	_clear_children(_debug_root)
 	_geometry_records.clear()
 	_hatch_nodes.clear()
-	var material: Material = _material(Color("#3c4847"), 0.7)
+	var material: Material = RegisteredProps.material(Color("#52605b"), 0.34)
 	if not bool(_registration.exterior):
 		# Actual divided deck spans preserve every open shaft. A solid decorative
 		# strip over a physical hole would misrepresent the traversal surface.
@@ -368,6 +389,7 @@ func _rebuild_geometry(layout: Dictionary) -> void:
 			if right <= left or displayed.y < -9.0 or displayed.y > 13.0:
 				continue
 			_box(_geometry_root, Vector3((left + right) * 0.5, displayed.y, 0.0), Vector3(right - left, float(size_array[1]), 1.6), material)
+			RegisteredProps.deck_trim(_geometry_root, left, right, displayed.y, float(size_array[1]))
 			if str(row.get("id", "")).contains(":floor"):
 				for index in range(int(ceil((right - left) / 0.8))):
 					var x: float = left + float(index) * 0.8
@@ -376,12 +398,9 @@ func _rebuild_geometry(layout: Dictionary) -> void:
 			var centre: Vector3 = _physical_frame * Vector3(float(shaft.x_m), (float(shaft.bottom_m) + float(shaft.top_m)) * 0.5, 0.0)
 			if absf(centre.x) > 17.0:
 				continue
-			var height: float = float(shaft.top_m) - float(shaft.bottom_m)
-			for sign_value: float in [-1.0, 1.0]:
-				_box(_geometry_root, centre + Vector3(sign_value * 1.35, 0.0, 0.0), Vector3(0.1, height, 0.14), material)
-			for index in range(int(height / 1.5)):
-				var y: float = centre.y - height * 0.5 + float(index) * 1.5
-				_box(_geometry_root, Vector3(centre.x + 1.25, y, 0.04), Vector3(0.2, 0.08, 0.18), _material(Color("#af9a68"), 0.5))
+			var bottom: Vector3 = _physical_frame * Vector3(float(shaft.x_m), float(shaft.bottom_m), 0.0)
+			var top: Vector3 = _physical_frame * Vector3(float(shaft.x_m), float(shaft.top_m), 0.0)
+			RegisteredProps.shaft_rail(_geometry_root, centre, bottom.y, top.y)
 	else:
 		# Actual berth and airlock positions, transformed by the same rigid frame
 		# as the ship and explorer. These rails give exterior EVA readable depth.
@@ -414,13 +433,20 @@ func _sync_interactions(entries: Array) -> void:
 			continue
 		visible_entries.append(row)
 	var stable_descriptors: Array = []
+	var physical_ids: Dictionary = {}
+	for body: Dictionary in _last_physical.get("cargo", []):
+		physical_ids[str(body.get("entity_id", ""))] = true
 	for row: Dictionary in visible_entries:
 		stable_descriptors.append([row.get("id", ""), row.get("kind", ""), row.get("label", ""),
-			row.get("world_position_m", row.get("position_m", [])), row.get("recovered", false), row.get("interpreted", false)])
+			row.get("recovered", false), row.get("interpreted", false), physical_ids.has(str(row.get("id", "")))])
 	# Reach distances and action explanations change every physical frame. They
 	# must not recreate meshes, labels or materials while the player walks.
 	var signature: String = JSON.stringify(stable_descriptors)
 	if signature == _last_interaction_signature:
+		for row: Dictionary in visible_entries:
+			var id: String = str(row.get("id", ""))
+			if _interaction_nodes.has(id):
+				_interaction_nodes[id].position = _physical_frame * Registration.vector3(row.get("world_position_m", row.get("position_m", [])))
 		return
 	_last_interaction_signature = signature
 	_clear_children(_interaction_root)
@@ -435,14 +461,13 @@ func _sync_interactions(entries: Array) -> void:
 		root.position = p
 		_interaction_root.add_child(root)
 		var colour: Color = Color("#74aaa4") if kind in ["discovery", "knowledge", "inspect"] else Color("#c5aa70")
-		var base: Material = _material(Color("#384347"), 0.6)
-		var glow: Material = _material(colour, 0.2, true)
 		if kind in ["resource", "salvage", "cache"]:
-			_box(root, Vector3(0.0, -0.2, 0.0), Vector3(0.62, 0.42, 0.46), base)
-			_box(root, Vector3(0.0, -0.05, 0.25), Vector3(0.45, 0.04, 0.025), glow)
+			# An actual rigid container is rendered once by its physical record.
+			# Its interaction anchor contributes only a reachable label.
+			if not physical_ids.has(id):
+				RegisteredProps.cargo(root)
 		else:
-			_box(root, Vector3(0.0, -0.05, -0.35), Vector3(0.48, 0.74, 0.18), base)
-			_box(root, Vector3(0.0, 0.10, -0.24), Vector3(0.34, 0.23, 0.02), glow)
+			RegisteredProps.terminal(root, Registration.FLOOR_Y - p.y, kind in ["discovery", "knowledge", "inspect"], colour)
 		var marker := Label3D.new()
 		marker.text = str(row.get("label", "Service point"))
 		marker.font_size = 26
@@ -492,23 +517,33 @@ func _sync_cargo(records: Variant, tick: int, sequence: int, cut: bool) -> void:
 	for record: Dictionary in entries:
 		if not record.has("entity_id") or not record.has("pose_m"):
 			continue
+		var domain: String = "3d" if bool(_registration.exterior) else "2d"
+		if str(record.get("physics_domain", "")) != domain:
+			continue
+		var mapped: Dictionary = Registration.map_record(record, _physical_frame)
+		var p: Vector3 = Registration.position_of(mapped)
+		if absf(p.x) > 21.0 or p.y < -12.0 or p.y > 16.0:
+			continue
 		var id: String = str(record.entity_id)
 		visible_ids[id] = true
 		if not _cargo_nodes.has(id):
 			var presenter := HybridActor.new()
 			_cargo_root.add_child(presenter)
-			var model := Node3D.new()
-			_box(model, Vector3.ZERO, Vector3(0.55, 0.45, 0.42), _material(Color("#8a7355"), 0.65))
-			_box(model, Vector3(0.0, 0.0, 0.22), Vector3(0.46, 0.04, 0.02), _material(Color("#abbdaf"), 0.2, true))
-			presenter.adopt_live_model(model)
 			_cargo_nodes[id] = presenter
+		var claimed: bool = bool(record.get("state", {}).get("contents_claimed", false))
+		if not _cargo_claimed.has(id) or bool(_cargo_claimed[id]) != claimed:
+			var model := Node3D.new()
+			RegisteredProps.cargo(model, claimed)
+			_cargo_nodes[id].adopt_live_model(model)
+			_cargo_claimed[id] = claimed
 		var presenter: Node3D = _cargo_nodes[id]
-		presenter.submit_snapshot(Registration.map_record(record, _physical_frame), tick, sequence, cut)
+		presenter.submit_snapshot(mapped, tick, sequence, cut)
 	for id: String in _cargo_nodes.keys():
 		if not visible_ids.has(id):
 			var node: Node = _cargo_nodes[id]
 			node.queue_free()
 			_cargo_nodes.erase(id)
+			_cargo_claimed.erase(id)
 
 func _process(delta: float) -> void:
 	if not ready_ok:
@@ -516,7 +551,7 @@ func _process(delta: float) -> void:
 	var following_ship: bool = bool(_registration.exterior) and str(_last_physical.get("control_mode", "")) == "ship"
 	var focus: Vector3 = ship.position if following_ship else actor.position
 	if bool(_registration.exterior):
-		_camera_target = Vector2(clampf(focus.x * 0.35, -6.0, 6.0), clampf(focus.y * 0.12, -1.0, 1.0))
+		_camera_target = Vector2(clampf(focus.x * 0.62, -8.5, 10.0), clampf(focus.y * 0.12, -1.0, 1.0))
 	else:
 		_camera_target = Vector2(clampf(focus.x * 0.22, -2.4, 2.4), -0.8 + clampf((focus.y + 4.0) * 0.22, 0.0, 2.5))
 	_camera_pan = _camera_pan.lerp(_camera_target, 1.0 - exp(-4.0 * delta))
@@ -524,7 +559,10 @@ func _process(delta: float) -> void:
 	_survey_light.position = actor.position + Vector3(0.15, 0.65, 0.65)
 	_draw_tether()
 	# Labels fade with actual interaction distance without becoming hidden menus.
-	for node: Node3D in _interaction_nodes.values():
+	for id: String in _interaction_nodes:
+		var node: Node3D = _interaction_nodes[id]
+		if _cargo_nodes.has(id):
+			node.position = _cargo_nodes[id].position
 		for child in node.get_children():
 			if child is Label3D:
 				child.visible = node.position.distance_to(actor.position) < 5.5 and _inspection_view == "lit"

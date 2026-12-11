@@ -23,6 +23,7 @@ var placed_records: Dictionary = {}
 var station_momentum_ns := Vector3.ZERO
 var registered_world: Dictionary = {}
 var _initial_inventory_mass: float = 0.0
+var _starting_vessel: String = "utility_shuttle"
 var _physics_sequence: int = 0
 var _previous_location: Dictionary = {}
 var _loaded_state: Dictionary = {}
@@ -43,6 +44,8 @@ func configure(source_world: Dictionary, options: Dictionary = {}) -> Dictionary
 	world=source_world.duplicate(true)
 	start_aboard=bool(options.get("start_aboard",true))
 	_initial_inventory_mass=float(options.get("inventory_mass_kg",0.0))
+	_starting_vessel=str(options.get("vessel_id","utility_shuttle"))
+	if not VESSELS.has(_starting_vessel): return {"ok":false,"reason":"unknown_vessel_profile"}
 	return {"ok":is_finite(_initial_inventory_mass) and _initial_inventory_mass>=0.0}
 
 func _ready() -> void:
@@ -69,7 +72,7 @@ func _ready() -> void:
 	coordinator.register_capture_anchor(CAPTURE,INTERIOR,Vector3(2,1.1,0),1.8,500.0,200.0,1000.0)
 	coordinator.register_domain("2d",interior,Callable(self,"_actor_factory_2d"))
 	coordinator.register_domain("3d",exterior,Callable(self,"_actor_factory_3d"))
-	_spawn_vessel("utility_shuttle")
+	_spawn_vessel(_starting_vessel)
 	actor=ACTOR3.new()
 	actor.configure(PLAYER,ship.hull_point_to_world(ship.model.definition.boarding_point_m))
 	actor.sector_id=EXTERIOR
@@ -285,8 +288,8 @@ func message() -> String:
 func presentation_state(fraction: float) -> Dictionary:
 	var state: Dictionary=super.presentation_state(fraction)
 	state["location"]=location_snapshot()
-	state["ship"]=ship.snapshot()
-	state["actor_record"]=coordinator.snapshot(PLAYER)
+	state["ship"]=spacecraft_runtime_snapshot()
+	state["actor_record"]=live_actor_record()
 	state["tether"]=actor.tether_render_state()
 	state["grip"]=actor.grip_state()
 	var cargo: Array=[_plain_body_record(exterior_layout.cargo,"cargo:survey_core","3d"),_plain_body_record(interior_layout.cargo,"cargo:workshop_crate","2d")]
@@ -305,6 +308,34 @@ func presentation_state(fraction: float) -> Dictionary:
 	state["hatches"]=layout_snapshot().hatches
 	state["placements"]=placed_records.duplicate(true)
 	state["layout"]=registered_world
+	return state
+
+func spacecraft_runtime_snapshot() -> Dictionary:
+	var state: Dictionary=ship.snapshot()
+	# The selected donor retains its previous allocator result for diagnostics.
+	# Its body callback applies no forces while docked/frozen. Publish that actual
+	# guard result as live actuation, keeping the previous allocation explicit.
+	var applies: bool=ship.authoritative and not ship.freeze and not ship.docked
+	state["actuation_enabled"]=applies
+	if not applies:
+		state["previous_control_allocation"]=state.get("thrusters",{}).duplicate(true)
+		state["thrusters"]={"actuations":[],"force_n":Vector3.ZERO,"torque_nm":Vector3.ZERO,"guard":"docked_frozen_or_inactive"}
+	return state
+
+func live_actor_record() -> Dictionary:
+	var record: Dictionary=coordinator.snapshot(PLAYER)
+	var live: Dictionary=actor.snapshot()
+	if record.is_empty() or live.is_empty(): return record
+	# Coordinator capture refreshes durable adapter data and native observations;
+	# locomotion labels are live actor observations rather than persisted intent.
+	for key: String in ["mode","grounded","magnetic","climbing","tether","grip"]:
+		if live.state.has(key): record.state[key]=live.state[key].duplicate(true) if live.state[key] is Dictionary or live.state[key] is Array else live.state[key]
+	return record
+
+func snapshot_state() -> Dictionary:
+	var state: Dictionary=super.snapshot_state()
+	state["actor"]=live_actor_record()
+	state["vehicle_telemetry"]=spacecraft_runtime_snapshot()
 	return state
 
 func begin_performance_capture(duration_s: float = 60.0) -> Dictionary:
@@ -637,6 +668,8 @@ func apply_environment_request(request: Dictionary, context: Dictionary = {}) ->
 			var impulse:=Vector3.ZERO
 			if actor is RigidBody2D and bool(door.open) and actor_position_m().distance_to(aperture)<2.5:
 				var direction:=Vector3.RIGHT if float(door.size_m[1])>float(door.size_m[0]) else Vector3.UP
+				if direction==Vector3.UP and interior_layout.rooms_by_id.has(door.a) and interior_layout.rooms_by_id.has(door.get("b","")):
+					if float(interior_layout.rooms_by_id[door.b].origin_m[1])<float(interior_layout.rooms_by_id[door.a].origin_m[1]): direction=Vector3.DOWN
 				if str(payload.get("from_compartment_id",""))!=str(door.a): direction=-direction
 				# A local, bounded momentum-flux model; the pressure bound is never
 				# applied as an unlimited entire-compartment force to the astronaut.

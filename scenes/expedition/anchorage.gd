@@ -1,6 +1,7 @@
 extends Node
 ## Single cumulative application. Authorities live in the three injected adapters.
 const SAVE_PATH: String = "user://expedition-004/anchorage.json"
+const AUTO_PATH: String = "user://expedition-004/anchorage-auto.json"
 const SETTINGS_PATH: String = "user://expedition-004/preferences.cfg"
 const PHYSICS_PATH: String = "res://physics/expedition/expedition_physics.gd"
 const HABITAT_PATH: String = "res://gameplay/expedition/expedition_bridge.gd"
@@ -12,6 +13,7 @@ var presentation = null
 var session: Node
 var running: bool = false
 var menu: Control
+var menu_backdrop: Control
 var pause_panel: Control
 var help_panel: Control
 var field_panel: Control
@@ -25,9 +27,11 @@ var vitals_label: Label
 var prompt_label: Label
 var message_label: Label
 var telemetry_label: Label
+var navigation_label: Label
 var journal: RichTextLabel
 var action_list: VBoxContainer
 var inventory_label: Label
+var instruments_label: Label
 var difficulty_selector: OptionButton
 var ship_selector: OptionButton
 var continue_button: Button
@@ -46,6 +50,8 @@ var _capturing: bool = false
 var _journal_lines: Array[String] = []
 var _last_sector: String = ""
 var test_control: bool = false
+var _autosave_clock: float = 0.0
+var _autosave_signature: String = ""
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -80,7 +86,7 @@ func start_new() -> Dictionary:
 	session.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(session)
 	physical = Physics.new()
-	physical.configure(habitat.world, {"inventory_mass_kg": habitat.gameplay.inventory.mass_kg()})
+	physical.configure(habitat.world, {"inventory_mass_kg": habitat.gameplay.inventory.mass_kg(), "vessel_id": ["utility_shuttle", "salvage_tug", "survey_cutter", "cargo_platform", "eva_rig"][ship_selector.selected]})
 	session.add_child(physical)
 	if not physical.initialized:
 		return _report({"ok": false, "reason": physical.initialization_error})
@@ -95,11 +101,14 @@ func start_new() -> Dictionary:
 	_apply_quality()
 	running = true
 	menu.hide()
+	menu_backdrop.hide()
 	pause_panel.hide()
 	hud.show()
 	get_tree().paused = false
 	if get_viewport().gui_get_focus_owner() != null: get_viewport().gui_get_focus_owner().release_focus()
 	_action_signature = ""
+	_autosave_clock = 0.0
+	_autosave_signature = ""
 	_report({"ok": true, "message": "The Anchorage is silent. Bring your vessel to its berth, secure the clamps, and survey the maintenance entrance."})
 	return {"ok": true}
 
@@ -121,8 +130,6 @@ func sample_controls(_delta: float) -> void:
 	if Input.is_action_just_pressed("es_dock"): _report(physical.toggle_dock())
 	if Input.is_action_just_pressed("es_tether"): _report(physical.toggle_tether())
 	if Input.is_action_just_pressed("es_grab"): _report(physical.toggle_grab())
-	if Input.is_physical_key_pressed(KEY_N) and not physical.navigation_assist:
-		physical.set_guidance(true)
 	var location: Dictionary = physical.location_snapshot()
 	var planar: bool = location.get("physics_domain", "") == "2d"
 	var flying: bool = location.get("aboard", false) or (physical.actor.gravity_m_s2.length_squared() < 0.01 and not physical.actor.grounded)
@@ -156,6 +163,15 @@ func _physics_process(delta: float) -> void:
 	if not stepped.get("ok", false):
 		_report(stepped)
 		set_paused(true)
+	_autosave_clock += delta
+	if not _smoke and not test_control and _autosave_clock > 10.0 and habitat.pending_s < 0.00001:
+		var phase: String = str(physical.location_snapshot().physics_domain) + "|" + str(habitat.gameplay.knowledge.keys()) + "|" + str(habitat.gameplay.safe_compartments.keys())
+		if phase != _autosave_signature or _autosave_clock > 90.0:
+			var saved: Dictionary = habitat.save_to(AUTO_PATH)
+			if saved.get("ok", false):
+				_autosave_signature = phase
+				_autosave_clock = 0.0
+				continue_button.disabled = false
 	if _smoke:
 		_smoke_ticks += 1
 		if _smoke_ticks == 120:
@@ -203,6 +219,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_L:
 			light_enabled = not light_enabled
 			if presentation != null: presentation.set_survey_enabled(light_enabled)
+		KEY_N:
+			if running:
+				physical.set_guidance(not physical.navigation_assist)
+				_report({"ok": true, "message": "Approach guidance " + ("engaged; direct pilot input overrides." if physical.navigation_assist else "disengaged.")})
 		KEY_F6:
 			if running:
 				physical.toggle_performance_capture()
@@ -226,12 +246,15 @@ func save_game() -> Dictionary:
 	return _report(result)
 
 func continue_game() -> Dictionary:
-	if not FileAccess.file_exists(SAVE_PATH):
+	var selected: String = SAVE_PATH
+	if FileAccess.file_exists(AUTO_PATH) and (not FileAccess.file_exists(SAVE_PATH) or FileAccess.get_modified_time(AUTO_PATH) > FileAccess.get_modified_time(SAVE_PATH)):
+		selected = AUTO_PATH
+	if not FileAccess.file_exists(selected):
 		return _report({"ok": false, "reason": "There is no saved expedition yet."})
 	if not running:
 		var started: Dictionary = start_new()
 		if not started.get("ok", false): return started
-	var result: Dictionary = habitat.load_from(SAVE_PATH)
+	var result: Dictionary = habitat.load_from(selected)
 	if result.get("ok", false):
 		get_tree().paused = false
 		pause_panel.hide()
@@ -256,6 +279,15 @@ func _refresh_hud() -> void:
 	var status: Dictionary = habitat.status()
 	var suit: Dictionary = status.get("survival", {})
 	var location: Dictionary = physical.location_snapshot()
+	if bool(location.get("aboard", false)):
+		var target: Vector3 = physical.exterior_layout.target_anchor.global_position
+		var distance: float = physical.ship.global_position.distance_to(target)
+		navigation_label.text = "BERTH  %.1f m\nSPEED  %.2f m/s\n%s\nN  approach guidance" % [distance, physical.ship.linear_velocity.length(), "CLAMP SECURED" if physical.ship.docked else ("GUIDANCE ACTIVE" if physical.navigation_assist else "MANUAL FLIGHT")]
+	elif not bool(location.get("is_interior", false)):
+		navigation_label.text = "MAINTENANCE AIRLOCK\nRANGE  %.1f m\nT  tether    B  magnetic boots" % physical.actor_position_m().distance_to(Vector3(6, 0, -30))
+	else:
+		var ambient: Dictionary = status.get("environment", {})
+		navigation_label.text = "PRESSURE  %.1f kPa\nTEMPERATURE  %.1f K\n%s" % [float(ambient.get("pressure_pa", 0)) / 1000.0, float(ambient.get("temperature_k", 0)), str(status.get("warnings", [""])[0]) if not status.get("warnings", []).is_empty() else "ATMOSPHERE SUPPORTS THE SUIT"]
 	var sector: String = str(location.get("sector_id", ""))
 	title_label.text = str(status.get("sector_label", "THE SEPULCHRAL ANCHORAGE")).to_upper() if str(location.get("physics_domain", "")) == "2d" else "THE BROKEN MERIDIAN  /  EXTERIOR"
 	objective_label.text = str(status.get("objective", "Approach the maintenance berth."))
@@ -267,6 +299,11 @@ func _refresh_hud() -> void:
 	var inventory_lines: Array[String] = []
 	for item: String in inventory: inventory_lines.append("%s  ×%s" % [item.replace("_", " "), inventory[item]])
 	inventory_label.text = "CARRIED EQUIPMENT\n" + "\n".join(PackedStringArray(inventory_lines))
+	var ambient_now: Dictionary = status.get("environment", {})
+	instruments_label.text = "FIELD INSTRUMENTS\nPressure  %.1f kPa\nTemperature  %.1f K\nCarried mass  %.2f kg\nSafe dwell  %.0f s\n\n%s" % [float(ambient_now.get("pressure_pa", 0)) / 1000.0, float(ambient_now.get("temperature_k", 0)), float(status.get("inventory_mass_kg", 0)), float(status.get("safe_dwell_s", 0)), "\n".join(PackedStringArray(status.get("warnings", [])))]
+	var complete: Dictionary = status.get("completion", {})
+	if bool(complete.get("expedition_complete", false)):
+		objective_label.text = "EXPEDITION COMPLETE  •  Ancient equipment recovered  •  " + ("Safe foothold established" if complete.get("persistent_foothold", false) else "Returned to your spacecraft")
 	var actions: Array = habitat.available_actions()
 	var signature: String = JSON.stringify(actions)
 	if signature != _action_signature:
@@ -282,7 +319,7 @@ func _refresh_hud() -> void:
 	if chart_panel.visible: chart.update_chart(habitat.world, location)
 	if sector != _last_sector:
 		_last_sector = sector
-		if not sector.is_empty(): _report({"ok": true, "message": "Survey location: " + str(status.get("sector_label", sector))})
+		if not sector.is_empty() and bool(location.get("is_interior", false)): _report({"ok": true, "message": "Survey location: " + str(status.get("sector_label", sector))})
 	if diagnostics.visible:
 		telemetry_label.text = "FPS  %.1f\nPhysics tick  %s\nDomain  %s\nPlayer generation  %s\nHabitat time  %.2f s\nInventory  %.3f kg\n\n%s" % [Engine.get_frames_per_second(), Engine.get_physics_frames(), location.get("physics_domain", ""), location.get("generation", ""), float(status.get("time_s", 0)), float(status.get("inventory_mass_kg", 0)), JSON.stringify(presentation.snapshot(), "  ").left(1400)]
 
@@ -297,6 +334,14 @@ func _build_ui() -> void:
 	var theme := Theme.new()
 	theme.default_font_size = 19
 	root.theme = theme
+	menu_backdrop = TextureRect.new()
+	root.add_child(menu_backdrop)
+	menu_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	menu_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	menu_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	menu_backdrop.texture = load("res://content/architecture/shared/orbital_vista.png")
+	menu_backdrop.modulate = Color(0.30, 0.35, 0.36, 1.0)
+	menu_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud = Control.new()
 	root.add_child(hud)
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -307,6 +352,10 @@ func _build_ui() -> void:
 	hud.add_child(header)
 	title_label = _label(header, "THE SEPULCHRAL ANCHORAGE", 25, Color("d8e3da"))
 	objective_label = _label(header, "", 20, Color("c1c2a4"))
+	navigation_label = _label(hud, "", 18, Color("a8d0ca"))
+	navigation_label.position = Vector2(1400, 32)
+	navigation_label.size = Vector2(480, 150)
+	navigation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var lower := VBoxContainer.new()
 	hud.add_child(lower)
 	lower.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -317,7 +366,7 @@ func _build_ui() -> void:
 	message_label = _label(lower, "", 20, Color("e6ddbd"))
 	prompt_label = _label(lower, "", 16, Color("95aaa8"))
 	hud.hide()
-	menu = _panel(root, Vector2(620, 760), "ENTROPY STATION", "THE SEPULCHRAL ANCHORAGE")
+	menu = _panel(root, Vector2(660, 880), "ENTROPY STATION", "THE SEPULCHRAL ANCHORAGE")
 	var box: VBoxContainer = menu.get_meta("body")
 	_label(box, "A small vessel. An impossible age.\nThe lights ahead were old before your world had a name.", 23, Color("c2d2cd"))
 	_label(box, "Pilot, board and investigate the maintenance district. Restore its damaged networks, recover their operating knowledge, and establish a place to return to.", 20)
@@ -325,9 +374,12 @@ func _build_ui() -> void:
 	difficulty_selector = OptionButton.new()
 	for label in ["Relaxed — gradual exposure, time to explore", "Standard — equipment and habitat management", "Demanding — stricter survival"]: difficulty_selector.add_item(label)
 	box.add_child(difficulty_selector)
+	ship_selector = OptionButton.new()
+	for label in ["Utility shuttle · forgiving all-round transport", "Salvage tug · heavy work and towing", "Survey cutter · responsive exploration craft", "Cargo platform · substantial carrying mass", "EVA rig · personal propulsion frame"]: ship_selector.add_item(label)
+	box.add_child(ship_selector)
 	_button(box, "Begin expedition", start_new)
 	continue_button = _button(box, "Continue expedition", continue_game)
-	continue_button.disabled = not FileAccess.file_exists(SAVE_PATH)
+	continue_button.disabled = not FileAccess.file_exists(SAVE_PATH) and not FileAccess.file_exists(AUTO_PATH)
 	_button(box, "Controls and expedition guide", func(): help_panel.show())
 	_button(box, "Graphics and diagnostics", func(): diagnostics.show())
 	_button(box, "Independent laboratories", func(): _open_laboratories())
@@ -340,7 +392,7 @@ func _build_ui() -> void:
 	_button(box, "Load committed save  ·  F10", continue_game)
 	_button(box, "Controls", func(): help_panel.show())
 	_button(box, "Graphics and diagnostics", func(): diagnostics.show())
-	_button(box, "Return to title", func(): _stop_session(); pause_panel.hide(); hud.hide(); menu.show())
+	_button(box, "Return to title", func(): _stop_session(); pause_panel.hide(); hud.hide(); menu.show(); menu_backdrop.show())
 	pause_panel.hide()
 	help_panel = _panel(root, Vector2(1080, 850), "FIELD MANUAL", "Physical exploration • persistent discoveries")
 	box = help_panel.get_meta("body")
@@ -358,7 +410,12 @@ func _build_ui() -> void:
 	action_list = VBoxContainer.new()
 	action_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(action_list)
-	inventory_label = _label(columns, "", 18)
+	var instruments := VBoxContainer.new()
+	instruments.custom_minimum_size.x = 370
+	instruments.add_theme_constant_override("separation", 20)
+	columns.add_child(instruments)
+	inventory_label = _label(instruments, "", 18)
+	instruments_label = _label(instruments, "", 17, Color("a4c8c2"))
 	journal = RichTextLabel.new()
 	journal.custom_minimum_size = Vector2(1000, 105)
 	journal.scroll_following = true
@@ -387,6 +444,16 @@ func _build_ui() -> void:
 	_check(box, "Survey light", light_enabled, func(value): light_enabled = value; _apply_quality())
 	_check(box, "Flight stability assistance", accessible_assist, func(value): accessible_assist = value; if physical != null: physical.pilot_assist = value)
 	_check(box, "Show registered physical geometry", false, func(value): if presentation != null: presentation.set_geometry_debug(value))
+	var map_selector := OptionButton.new()
+	for label in ["Lit gameplay", "Albedo", "Normals", "Emissive", "Depth", "Alpha", "Roughness"]: map_selector.add_item(label)
+	map_selector.item_selected.connect(func(index): if presentation != null: presentation.set_debug_view(["lit", "albedo", "normal", "emissive", "depth", "alpha", "roughness"][index]))
+	box.add_child(map_selector)
+	var survival_selector := OptionButton.new()
+	for label in ["Relaxed survival", "Standard survival", "Demanding survival"]: survival_selector.add_item(label)
+	survival_selector.item_selected.connect(func(index):
+		difficulty_selector.select(index)
+		if running: _report(habitat.set_difficulty(["relaxed", "standard", "demanding"][index])))
+	box.add_child(survival_selector)
 	telemetry_label = _label(box, "Start an expedition to view live telemetry.", 15)
 	telemetry_label.custom_minimum_size.y = 300
 	_button(box, "Close diagnostics", func(): diagnostics.hide(); _save_preferences())
@@ -451,6 +518,10 @@ func _label(parent: Node, text: String, size_px: int = 20, color: Color = Color(
 	label.text = text
 	label.add_theme_font_size_override("font_size", size_px)
 	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_shadow_color", Color(0.01, 0.02, 0.02, 0.95))
+	label.add_theme_constant_override("shadow_offset_x", 1)
+	label.add_theme_constant_override("shadow_offset_y", 2)
+	label.add_theme_constant_override("shadow_outline_size", 3)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(label)

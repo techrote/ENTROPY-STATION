@@ -208,7 +208,7 @@ def main():
         if args.donors: suites+=DONOR_SUITES
         for suite in suites:
             log=args.output/(suite.replace('/','_')+'.log')
-            result=checked(base+['--script','res://'+suite],log,360)
+            result=checked(base+['--script','res://'+suite],log,900 if 'native_campaign' in suite else 360)
             result['suite']=suite
             report['results'].append(result)
             write_json(args.output/'qualification-progress.json',report)

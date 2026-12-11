@@ -50,6 +50,14 @@ func run() -> void:
 	check(absf(game.actor.mass-107.1)<0.00001,"inventory mass installed on actual suit")
 	check(absf(game.source_bodies["anchorage:workshop_salvage"].mass-1.0)<0.00001,"source contents mass removed from real container")
 	check(absf(before_source+103.3-game.actor.mass-game.source_bodies["anchorage:workshop_salvage"].mass)<0.00001,"pickup total mass conserved")
+	var native_before: PhysicsDirectBodyState2D=PhysicsServer2D.body_get_direct_state(game.actor.get_rid())
+	var velocity_before: Vector2=native_before.linear_velocity
+	var impulse:=Vector2(game.actor.mass*0.25*64.0,0)
+	PhysicsServer2D.body_apply_central_impulse(game.actor.get_rid(),impulse)
+	var native_after: PhysicsDirectBodyState2D=PhysicsServer2D.body_get_direct_state(game.actor.get_rid())
+	var measured: float=(native_after.linear_velocity.x-velocity_before.x)/64.0
+	check(absf(measured-0.25)<0.00001,"same-tick native inventory mass impulse response: "+str(measured))
+	PhysicsServer2D.body_apply_central_impulse(game.actor.get_rid(),-impulse)
 	var builder=CONSTRUCTION.new()
 	builder.setup(game.world)
 	var placement: Dictionary=builder.commit_placement("storage","anchorage:workshop_slot","authorized:store")
