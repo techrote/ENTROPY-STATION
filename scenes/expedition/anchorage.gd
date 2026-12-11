@@ -8,6 +8,7 @@ const HABITAT_PATH: String = "res://gameplay/expedition/expedition_bridge.gd"
 const VIEW_PATH: String = "res://presentation/expedition/expedition_view.gd"
 const CHART = preload("res://scenes/expedition/chart.gd")
 const SOUNDSCAPE = preload("res://scenes/expedition/soundscape.gd")
+const SAVE_STORE = preload("res://core/persistence/habitat_save_store.gd")
 var physical = null
 var habitat = null
 var presentation = null
@@ -38,6 +39,7 @@ var instruments_label: Label
 var difficulty_selector: OptionButton
 var ship_selector: OptionButton
 var continue_button: Button
+var menu_message_label: Label
 var quality: String = "balanced"
 var exposure: float = 1.0
 var effects_enabled: bool = true
@@ -52,11 +54,13 @@ var _action_signature: String = ""
 var _smoke: bool = false
 var _smoke_ticks: int = 0
 var _capturing: bool = false
+var last_combined_capture_path: String = ""
 var _journal_lines: Array[String] = []
 var _last_sector: String = ""
 var test_control: bool = false
 var _autosave_clock: float = 0.0
 var _autosave_signature: String = ""
+var _autosave_retry_s: float = 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -117,6 +121,8 @@ func start_new() -> Dictionary:
 	_action_signature = ""
 	_autosave_clock = 0.0
 	_autosave_signature = ""
+	_autosave_retry_s = 0.0
+	menu_message_label.hide()
 	_report({"ok": true, "message": "The Anchorage is silent. Bring your vessel to its berth, secure the clamps, and survey the maintenance entrance."})
 	return {"ok": true}
 
@@ -145,6 +151,9 @@ func sample_controls(_delta: float) -> void:
 
 func _stop_session() -> void:
 	get_tree().paused = false
+	if _capturing and is_instance_valid(physical):
+		if physical.performance_capture.active: physical.toggle_performance_capture()
+		_finish_combined_capture()
 	running = false
 	if is_instance_valid(session):
 		remove_child(session)
@@ -160,6 +169,9 @@ func _stop_session() -> void:
 func _physics_process(delta: float) -> void:
 	if not running or get_tree().paused:
 		return
+	if habitat.paused:
+		set_paused(true)
+		return
 	for command: Dictionary in pending_actions:
 		var result: Dictionary
 		if command.get("action", "") == "hatch":
@@ -167,16 +179,23 @@ func _physics_process(delta: float) -> void:
 		else:
 			result = habitat.perform(command.action, command.get("target", ""), command.get("params", {}))
 		_report(result)
+		if habitat.paused:
+			pending_actions.clear()
+			set_paused(true)
+			return
 	pending_actions.clear()
 	var stepped: Dictionary = habitat.advance_fixed(delta)
 	if not stepped.get("ok", false):
 		_report(stepped)
 		set_paused(true)
+		return
 	_autosave_clock += delta
-	if not _smoke and not test_control and _autosave_clock > 10.0 and habitat.pending_s < 0.00001:
+	_autosave_retry_s = maxf(0.0, _autosave_retry_s - delta)
+	if not _smoke and not test_control and _autosave_retry_s <= 0.0 and _autosave_clock > 10.0 and habitat.pending_s < 0.00001:
 		var phase: String = str(physical.location_snapshot().physics_domain) + "|" + str(habitat.gameplay.knowledge.keys()) + "|" + str(habitat.gameplay.safe_compartments.keys())
 		if phase != _autosave_signature or _autosave_clock > 90.0:
 			var saved: Dictionary = habitat.save_to(AUTO_PATH)
+			_autosave_retry_s = 10.0
 			if saved.get("ok", false):
 				_autosave_signature = phase
 				_autosave_clock = 0.0
@@ -206,6 +225,8 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if not running:
 		return
+	if _capturing and not physical.performance_capture.active:
+		_finish_combined_capture()
 	if not get_tree().paused:
 		var physical_frame: Dictionary = physical.presentation_state(Engine.get_physics_interpolation_fraction())
 		var habitat_frame: Dictionary = habitat.presentation_state()
@@ -239,6 +260,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_F3: diagnostics.visible = not diagnostics.visible
 		KEY_F9: if running: save_game()
 		KEY_F10: continue_game()
+		KEY_F11:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 		KEY_L:
 			light_enabled = not light_enabled
 			if presentation != null: presentation.set_survey_enabled(light_enabled)
@@ -248,20 +271,26 @@ func _unhandled_input(event: InputEvent) -> void:
 				_report({"ok": true, "message": "Approach guidance " + ("engaged; direct pilot input overrides." if physical.navigation_assist else "disengaged.")})
 		KEY_F6:
 			if running:
-				physical.toggle_performance_capture()
-				_report({"ok": true, "message": "Frame capture toggled. Measurement includes renderer and physical cadence; results are saved with the evaluation data."})
+				_toggle_combined_capture()
 		_: return
 	get_viewport().set_input_as_handled()
 
-func set_paused(value: bool) -> void:
+func set_paused(value: bool) -> Dictionary:
 	if not running:
-		return
+		return {"ok": false, "reason": "No active expedition"}
+	if not value and habitat.paused:
+		get_tree().paused = true
+		pause_panel.show()
+		return _report({"ok": false, "reason": "The expedition's physical and habitat authorities are suspended. Load a coherent checkpoint before resuming."})
 	get_tree().paused = value
 	pause_panel.visible = value
+	return {"ok": true, "paused": value}
 
 func save_game() -> Dictionary:
 	if not running:
 		return _report({"ok": false, "reason": "Start an expedition before saving."})
+	if habitat.paused:
+		return _report({"ok": false, "reason": "A suspended authority cannot replace your committed expedition. Load a coherent checkpoint first."})
 	var result: Dictionary = habitat.save_to(SAVE_PATH)
 	if result.get("ok", false):
 		result["message"] = "Expedition saved. The previous committed save is retained for recovery."
@@ -269,21 +298,39 @@ func save_game() -> Dictionary:
 	return _report(result)
 
 func continue_game() -> Dictionary:
-	var selected: String = SAVE_PATH
-	if FileAccess.file_exists(AUTO_PATH) and (not FileAccess.file_exists(SAVE_PATH) or FileAccess.get_modified_time(AUTO_PATH) > FileAccess.get_modified_time(SAVE_PATH)):
-		selected = AUTO_PATH
-	return load_checkpoint(selected)
+	var selected: Dictionary = _select_continue_checkpoint([SAVE_PATH, AUTO_PATH])
+	if not selected.ok: return _report(selected)
+	return load_checkpoint(str(selected.path))
+
+func _select_continue_checkpoint(paths: Array) -> Dictionary:
+	var selected: Dictionary = {}
+	var failures: Array = []
+	for slot: String in paths:
+		var loaded: Dictionary = SAVE_STORE.load_save(slot)
+		if not loaded.ok:
+			failures.append({"path": slot, "reason": loaded.get("reason", "unreadable_checkpoint")})
+			continue
+		var source: String = str(loaded.get("source_path", slot))
+		var modified: int = FileAccess.get_modified_time(source)
+		if selected.is_empty() or modified > int(selected.modified):
+			selected = {"ok": true, "path": slot, "source_path": source, "modified": modified,
+				"revision": loaded.revision, "recovered": loaded.get("recovered", false)}
+	return selected if not selected.is_empty() else {"ok": false, "reason": "No readable committed expedition is available. Open Checkpoints to inspect the preserved slots.", "detail": failures}
 
 func load_checkpoint(selected: String) -> Dictionary:
-	if not FileAccess.file_exists(selected):
-		return _report({"ok": false, "reason": "There is no saved expedition yet."})
+	# SaveStore may recover a missing or damaged primary from its verified
+	# predecessor. A raw existence check would bypass that recovery contract.
+	var readable: Dictionary = SAVE_STORE.load_save(selected)
+	if not readable.ok:
+		return _report({"ok": false, "reason": "This checkpoint could not be verified. Choose another committed checkpoint; its files remain preserved.", "detail": readable})
+	var had_session: bool = running
 	if not running:
 		var started: Dictionary = start_new()
 		if not started.get("ok", false): return started
 	var result: Dictionary = habitat.load_from(selected)
 	if result.get("ok", false):
-		get_tree().paused = false
-		pause_panel.hide()
+		get_tree().paused = habitat.paused
+		pause_panel.visible = habitat.paused
 		field_panel.hide()
 		chart_panel.hide()
 		help_panel.hide()
@@ -291,9 +338,18 @@ func load_checkpoint(selected: String) -> Dictionary:
 		if is_instance_valid(checkpoint_panel): checkpoint_panel.hide()
 		pending_actions.clear()
 		_autosave_clock = 0.0
+		_autosave_retry_s = 0.0
 		presentation.reset_session()
-		result["message"] = "Expedition resumed from its committed physical and habitat state."
+		result["message"] = ("Recovered the previous committed expedition" if bool(result.get("recovered", false)) else "Resumed the committed expedition") + " · revision %d." % int(result.get("revision", 0))
+		if habitat.paused: result.message += " Its authorities remain suspended; choose a coherent checkpoint before resuming."
 		_action_signature = ""
+	elif not had_session:
+		# A failed Continue never leaves a fresh world running or autosaving.
+		_stop_session()
+		pause_panel.hide()
+		hud.hide()
+		menu.show()
+		menu_backdrop.show()
 	return _report(result)
 
 func _open_checkpoints() -> void:
@@ -305,10 +361,14 @@ func _open_checkpoints() -> void:
 	_label(box, "Automatic checkpoints and manual saves are separate. Earlier committed states remain available if a later decision leaves you in danger.", 20)
 	for row in [["Manual save", SAVE_PATH], ["Automatic checkpoint", AUTO_PATH], ["Earlier manual save", SAVE_PATH + ".previous"], ["Earlier automatic checkpoint", AUTO_PATH + ".previous"]]:
 		var path: String = row[1]
-		var exists: bool = FileAccess.file_exists(path)
+		var readable: Dictionary = SAVE_STORE.load_save(path)
+		var exists: bool = bool(readable.get("ok", false))
 		var label: String = row[0]
-		if exists: label += "  ·  " + Time.get_datetime_string_from_unix_time(FileAccess.get_modified_time(path)).replace("T", " ") + " UTC"
-		else: label += "  ·  no committed state"
+		if exists:
+			var modified: int = FileAccess.get_modified_time(str(readable.get("source_path", path)))
+			label += "  ·  " + Time.get_datetime_string_from_unix_time(modified).replace("T", " ") + " UTC"
+			if bool(readable.get("recovered", false)): label += "  ·  recovered predecessor"
+		else: label += "  ·  no readable committed state"
 		var button: Button = _button(box, label, func(): load_checkpoint(path))
 		button.disabled = not exists
 	_button(box, "Close checkpoint selection", func(): checkpoint_panel.hide())
@@ -320,6 +380,10 @@ func _report(result: Dictionary) -> Dictionary:
 	if not okay: print("ES_EXPEDITION_REFUSAL=", JSON.stringify(result))
 	message_label.text = message
 	message_label.modulate = Color("d3e8df") if okay else Color("efc08a")
+	if not running and is_instance_valid(menu_message_label):
+		menu_message_label.text = message
+		menu_message_label.modulate = message_label.modulate
+		menu_message_label.show()
 	_journal_lines.append(("" if okay else "REJECTED  ") + message)
 	if _journal_lines.size() > 100: _journal_lines.pop_front()
 	journal.text = "\n\n".join(PackedStringArray(_journal_lines))
@@ -356,7 +420,20 @@ func _refresh_hud() -> void:
 	if bool(complete.get("expedition_complete", false)):
 		objective_label.text = "EXPEDITION COMPLETE  •  Ancient equipment recovered  •  " + ("Safe foothold established" if complete.get("persistent_foothold", false) else "Returned to your spacecraft")
 	var actions: Array = habitat.available_actions()
-	var signature: String = JSON.stringify(actions)
+	_update_action_buttons(actions)
+	if chart_panel.visible: chart.update_chart(habitat.world, location)
+	if sector != _last_sector:
+		_last_sector = sector
+		if not sector.is_empty() and bool(location.get("is_interior", false)): _report({"ok": true, "message": "Survey location: " + str(status.get("sector_label", sector))})
+	if diagnostics.visible:
+		var visual: Dictionary = presentation.snapshot()
+		telemetry_label.text = "FPS  %.1f\nPhysics tick  %s\nDomain  %s  ·  generation %s\nHabitat time  %.2f s  ·  debt %.3f s\nCarried mass  %.3f kg\nVisual snapshots  %s accepted / %s rejected\nEnvironment  %s\nQuality  %s\nAuthority  %s" % [Engine.get_frames_per_second(), Engine.get_physics_frames(), location.get("physics_domain", ""), location.get("generation", ""), float(status.get("time_s", 0)), float(status.get("pending_s", 0)), float(status.get("inventory_mass_kg", 0)), visual.get("accepted_snapshots", 0), visual.get("rejected_snapshots", 0), visual.get("environment_id", ""), visual.get("quality", quality), "suspended" if habitat.paused else "active"]
+
+func _update_action_buttons(actions: Array) -> void:
+	var identities: Array = []
+	for action: Dictionary in actions:
+		identities.append([action.get("id", action.get("action", "")), action.get("target", action.get("target_id", "")), action.get("params", {})])
+	var signature: String = JSON.stringify(identities)
 	if signature != _action_signature:
 		_action_signature = signature
 		for child in action_list.get_children():
@@ -365,14 +442,15 @@ func _refresh_hud() -> void:
 		for action: Dictionary in actions:
 			var button: Button = _button(action_list, str(action.get("label", action.get("id", "Action"))), func():
 				pending_actions.append({"action": str(action.get("id", action.get("action", ""))), "target": str(action.get("target", action.get("target_id", ""))), "params": action.get("params", {}).duplicate(true)}))
-			button.disabled = not bool(action.get("enabled", false))
-			button.tooltip_text = str(action.get("description", "")) + "\n" + str(action.get("reason", ""))
-	if chart_panel.visible: chart.update_chart(habitat.world, location)
-	if sector != _last_sector:
-		_last_sector = sector
-		if not sector.is_empty() and bool(location.get("is_interior", false)): _report({"ok": true, "message": "Survey location: " + str(status.get("sector_label", sector))})
-	if diagnostics.visible:
-		telemetry_label.text = "FPS  %.1f\nPhysics tick  %s\nDomain  %s\nPlayer generation  %s\nHabitat time  %.2f s\nInventory  %.3f kg\n\n%s" % [Engine.get_frames_per_second(), Engine.get_physics_frames(), location.get("physics_domain", ""), location.get("generation", ""), float(status.get("time_s", 0)), float(status.get("inventory_mass_kg", 0)), JSON.stringify(presentation.snapshot(), "  ").left(1400)]
+	# Reach, instrument readings and refusal text can change every physical tick.
+	# Update those properties without destroying an action under the pointer or
+	# losing keyboard focus between press and release.
+	for index in range(actions.size()):
+		var action: Dictionary = actions[index]
+		var button: Button = action_list.get_child(index)
+		button.text = str(action.get("label", action.get("id", "Action")))
+		button.disabled = not bool(action.get("enabled", false))
+		button.tooltip_text = str(action.get("description", "")) + "\n" + str(action.get("reason", ""))
 
 func _build_ui() -> void:
 	var canvas := CanvasLayer.new()
@@ -434,7 +512,9 @@ func _build_ui() -> void:
 	continue_button = _button(continue_row, "Continue expedition", continue_game)
 	continue_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_button(continue_row, "Checkpoints", _open_checkpoints)
-	continue_button.disabled = not FileAccess.file_exists(SAVE_PATH) and not FileAccess.file_exists(AUTO_PATH)
+	continue_button.disabled = not bool(_select_continue_checkpoint([SAVE_PATH, AUTO_PATH]).get("ok", false))
+	menu_message_label = _label(box, "", 16, Color("efc08a"))
+	menu_message_label.hide()
 	_button(box, "Controls and expedition guide", func(): help_panel.show())
 	_button(box, "Graphics and diagnostics", func(): diagnostics.show())
 	_button(box, "Independent laboratories", func(): _open_laboratories())
@@ -451,7 +531,7 @@ func _build_ui() -> void:
 	pause_panel.hide()
 	help_panel = _panel(root, Vector2(1080, 850), "FIELD MANUAL", "Physical exploration • persistent discoveries")
 	box = help_panel.get_meta("body")
-	_label(box, "SPACECRAFT / EVA\nW/S forward/back · A/D strafe · Space/Ctrl rise/descend\nArrow keys pitch/yaw · Q/Z roll · Shift brake · F stability assistance\nC docking clamp · E board, leave vessel or enter an airlock\nB magnetic boots · T tether · R reel in · G grip / release cargo\n\nINTERIORS\nA/D move · W/S climb or thrust vertically in zero gravity\nSpace jump · Ctrl crouch · B magnetic boots\nRelease constraints and stand upright before changing physical domains.\n\nFIELD WORK\nTAB or I opens nearby actions and carried equipment. Approach the actual apparatus; actions outside reach remain unavailable. M opens a topology chart.\nF9 saves · F10 loads · L survey lamp · F3 diagnostics · F6 frame capture\n\nEXPEDITION\nSecure the berth and enter the maintenance airlock. Interpret the workshop diagram and recover its spares. The older service way holds the coolant sleeve. Isolate the generator, repair the coolant return, route reserve power and restore atmosphere. Read the archive sequence before approaching the sentinel. A shelter requires a compartment safe for 30 seconds. Return with your discoveries or save a foothold.", 20)
+	_label(box, "SPACECRAFT / EVA\nW/S forward/back · A/D strafe · Space/Ctrl rise/descend\nArrow keys pitch/yaw · Q/Z roll · Shift brake · F stability assistance\nC docking clamp · E board, leave vessel or enter an airlock\nB magnetic boots · T tether · R reel in · G grip / release cargo\n\nINTERIORS\nA/D move · W/S climb or thrust vertically in zero gravity\nSpace jump · Ctrl crouch · B magnetic boots\nRelease constraints and stand upright before changing physical domains.\n\nFIELD WORK\nTAB or I opens nearby actions and carried equipment. Approach the actual apparatus; actions outside reach remain unavailable. M opens a topology chart.\nF9 saves · F10 loads · F11 fullscreen · L survey lamp · F3 diagnostics · F6 frame capture\n\nEXPEDITION\nSecure the berth and enter the maintenance airlock. Interpret the workshop diagram and recover its spares. The older service way holds the coolant sleeve. Isolate the generator, repair the coolant return, route reserve power and restore atmosphere. Read the archive sequence before approaching the sentinel. A shelter requires a compartment safe for 30 seconds. Return with your discoveries or save a foothold.", 20)
 	_button(box, "Close manual", func(): help_panel.hide())
 	help_panel.hide()
 	field_panel = _panel(root, Vector2(1220, 850), "FIELD EQUIPMENT", "Operations require physical access. Tooltips explain a refused action.")
@@ -517,7 +597,10 @@ func _build_ui() -> void:
 	box.add_child(audio_slider)
 	telemetry_label = _label(box, "Start an expedition to view live telemetry.", 15)
 	telemetry_label.custom_minimum_size.y = 210
-	_button(box, "Close diagnostics", func(): diagnostics.hide(); _save_preferences())
+	var diagnostic_actions := HBoxContainer.new()
+	box.add_child(diagnostic_actions)
+	_button(diagnostic_actions, "Open captures", _open_captures)
+	_button(diagnostic_actions, "Close diagnostics", func(): diagnostics.hide(); _save_preferences())
 	diagnostics.hide()
 	# Ensure the message surface is available before any operation reports.
 	message_label.text = ""
@@ -528,6 +611,58 @@ func _open_laboratories() -> void:
 	for row in [["Physical foundation", "physical/expedition.tscn"], ["Layered visual exhibition", "visual/exhibition.tscn"], ["Habitat simulation", "habitat/habitat_lab.tscn"]]:
 		_button(box, row[0], func(): get_tree().paused = false; get_tree().change_scene_to_file("res://scenes/laboratories/" + row[1]))
 	_button(box, "Return", func(): panel.queue_free())
+
+func _open_captures() -> void:
+	var directory: String = ProjectSettings.globalize_path("user://physical-captures")
+	var created: Error = DirAccess.make_dir_recursive_absolute(directory)
+	if created not in [OK, ERR_ALREADY_EXISTS]:
+		_report({"ok": false, "reason": "The performance capture folder could not be opened.", "error": created})
+		return
+	var opened: Error = OS.shell_open(directory)
+	if opened != OK: _report({"ok": false, "reason": "The system file browser could not open the performance capture folder.", "error": opened})
+
+func _toggle_combined_capture() -> void:
+	if not running: return
+	physical.set_meta("es_control_source", "scripted_test" if test_control or _smoke else "human_input")
+	var finishing: bool = physical.performance_capture.active
+	physical.toggle_performance_capture()
+	if finishing:
+		if _capturing: _finish_combined_capture()
+	elif physical.performance_capture.active:
+		presentation.telemetry.start_capture(0, 36000)
+		_capturing = true
+		_report({"ok": true, "message": "Capturing up to 60 seconds of actual physical cadence and renderer measurements. F6 stops and saves; Open captures shows the report."})
+
+func _finish_combined_capture() -> void:
+	if not _capturing or not is_instance_valid(physical) or not is_instance_valid(presentation): return
+	_capturing = false
+	var context: Dictionary = physical._performance_context()
+	var report: Dictionary = {"schema_version": 1, "mission": "ES-EXPEDITION-CONVERGENCE-004",
+		"utc": Time.get_datetime_string_from_system(true), "context": context,
+		"source": context.get("source", {}).duplicate(true), "build_identity": context.get("build_identity", {}).duplicate(true),
+		"physical": physical.last_performance_capture.duplicate(true),
+		"visual": {"summary": presentation.telemetry.get_summary(), "raw_samples": presentation.telemetry.get_raw_samples()},
+		"evidence_class": "headless_functional_capture" if DisplayServer.get_name() == "headless" else ("interactive_rendered_capture" if context.get("control_source") == "human_input" else "scripted_rendered_capture"),
+		"hardware_owner_acceptance": false}
+	var directory: String = "user://physical-captures"
+	var created: Error = DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
+	if created not in [OK, ERR_ALREADY_EXISTS]:
+		_report({"ok": false, "reason": "Combined performance capture could not create its folder.", "error": created})
+		return
+	var path: String = directory.path_join("expedition-%s-%s-%s.json" % [Time.get_datetime_string_from_system(true).replace(":", "-"), OS.get_process_id(), Time.get_ticks_usec()])
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		_report({"ok": false, "reason": "Combined performance capture could not be written.", "error": FileAccess.get_open_error()})
+		return
+	file.store_string(JSON.stringify(report, "  ", true, true) + "\n")
+	file.flush()
+	var written: Error = file.get_error()
+	file.close()
+	if written != OK:
+		_report({"ok": false, "reason": "Combined performance capture was not committed.", "error": written})
+		return
+	last_combined_capture_path = path
+	_report({"ok": true, "message": "Saved combined physical and renderer capture. Open captures in Graphics & diagnostics to review it.", "path": path})
 
 func _apply_quality() -> void:
 	if presentation != null:

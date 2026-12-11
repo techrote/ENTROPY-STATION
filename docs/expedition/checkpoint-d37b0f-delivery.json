@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "candidate_commit": "d37b0f43633034fa72d22ac84f3c8a1e3ee63c9d",
+  "candidate_tree": "4df15a119e5bbbd83713acc0aca90b5e05aa98e9",
+  "source_manifest_sha256": "deab0b381821f2729ad7452d282fe23075c79d192cb686791c488c77e9522273",
+  "stage_files": 1006,
+  "qualification_run": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808083381",
+  "linux": {
+    "status": "PASS",
+    "scope": "Native cumulative suites, original donor suites, actual main application and fresh shipped launcher from path with spaces and unrelated working directory. Rendered owner hardware remains unaccepted.",
+    "artifact": "ENTROPY-STATION-004-Linux-d37b0f436330.zip",
+    "bytes": 341562029,
+    "sha256": "f1443fe6c5cc8f3f6450d59e4142b586a45497a85f7480f4ecb1f5b63716da1d",
+    "fresh_extraction": {
+      "status": "PASS",
+      "file_count": 1981,
+      "path_contains_spaces": true,
+      "unrelated_working_directory": true,
+      "shipped_launcher_executed": true
+    },
+    "main_smoke_checks": 9,
+    "library_file_id": "libfile_a48d36f7c3c48191b6a34638406a09f3"
+  },
+  "windows": {
+    "status": "FAIL",
+    "reason": "Canonical source hash mismatch after Godot import: content/architecture/biomechanical_vault/architecture.png.import",
+    "scope": "Both cumulative and donor stages stopped at source-integrity gate. No Windows cumulative evaluator selected from this candidate.",
+    "next_action": "Capture exact original and generated import bytes, narrowly validate engine-generated cache remaps against unchanged authored settings and image hashes, and requalify on Windows."
+  },
+  "hardware_owner_acceptance": false
+}

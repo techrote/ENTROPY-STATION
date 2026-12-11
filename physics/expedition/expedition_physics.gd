@@ -362,8 +362,20 @@ func snapshot_state() -> Dictionary:
 func begin_performance_capture(duration_s: float = 60.0) -> Dictionary:
 	return performance_capture.begin(_performance_context(),duration_s)
 
+func _performance_context() -> Dictionary:
+	var context: Dictionary = super._performance_context()
+	context["mission"] = "ES-EXPEDITION-CONVERGENCE-004"
+	context["application"] = "res://scenes/expedition/anchorage.tscn"
+	context["control_source"] = str(get_meta("es_control_source", "external_commands"))
+	if is_instance_valid(actor): context["gravity_m_s2"] = _arr(actor.gravity_m_s2)
+	context["compartment"] = str(location_snapshot().get("sector_id", ""))
+	return context
+
 func _finish_performance_capture(reason: String) -> void:
 	last_performance_capture=performance_capture.finish(_performance_context(),reason)
+	if bool(last_performance_capture.get("accepted",false)) and not bool(last_performance_capture.get("headless",true)):
+		var source: String=str(last_performance_capture.get("initial_context",{}).get("control_source","external_commands"))
+		last_performance_capture["evidence_class"]="interactive_rendered_wall_clock_capture" if source=="human_input" else "scripted_rendered_wall_clock_capture"
 	call_deferred("_save_performance_capture")
 
 static func _arr(value: Vector3) -> Array:

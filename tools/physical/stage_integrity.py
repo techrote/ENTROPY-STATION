@@ -5,6 +5,7 @@ mutations or engine execution occur here. Requalify this recovered commit.
 """
 from __future__ import annotations
 import re
+import importlib.util
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -246,11 +247,27 @@ def verify_stage(stage: Path | str) -> dict:
         if _digest(project_layout.get("source_sha256"), "project source") != manifest["project.godot"]:
             raise StageIntegrityError("Generated project ledger names a different source project")
         _digest(project_layout.get("generated_sha256"), "generated project")
+    source_imports = {"transformations": {}, "evidence": []}
+    if (root / "source-import-metadata-layout.json").exists():
+        # Additive SOURCE policy; keep the selected donor's dependency ledger
+        # and every existing verification gate intact. Original source bytes
+        # remain bound to the canonical manifest, never replaced in it.
+        spec = importlib.util.spec_from_file_location(
+            "es_source_texture_imports", Path(__file__).with_name("source_texture_imports.py"))
+        helper = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(helper)
+        try:
+            source_imports = helper.verify_source_import_metadata(root, manifest, manifest_digest,
+                _digest(dependencies.get("engine_binary_sha256"), "source import generator engine"))
+        except (ValueError, OSError, TypeError, KeyError) as exc:
+            raise StageIntegrityError("Source texture import verification failed: " + str(exc)) from exc
     for relative, expected in manifest.items():
         relative = _relative(relative)
         expected = _digest(expected, relative)
         if relative == "project.godot" and project_layout is not None:
             expected = project_layout["generated_sha256"]
+        if relative in source_imports["transformations"]:
+            expected = source_imports["transformations"][relative]
         _expect_file(root, relative, expected, "Source")
 
     engine_expected = _digest(dependencies.get("engine_binary_sha256"), "dependencies.engine_binary_sha256 (rebuild an older stage)")
@@ -368,5 +385,7 @@ def verify_stage(stage: Path | str) -> dict:
         "extension_descriptors_transformed": descriptor_count,
         "texture_import_metadata_transformed": len(import_transformations),
         "texture_import_metadata": import_evidence,
+        "source_texture_import_metadata_transformed": len(source_imports["transformations"]),
+        "source_texture_import_metadata": source_imports["evidence"],
         "executable_source_files_inventoried": executable_count,
     }

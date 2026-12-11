@@ -3,12 +3,19 @@ on:
   push:
     branches: [integration/expedition-convergence-004]
     paths:
-      - 'scenes/expedition/**'
-      - 'physics/expedition/**'
-      - 'gameplay/expedition/**'
-      - 'presentation/expedition/**'
-      - 'tests/expedition/**'
+      - 'project.godot'
+      - 'addons/rapier/**'
+      - 'scenes/**'
+      - 'core/**'
+      - 'content/**'
+      - 'physics/**'
+      - 'gameplay/**'
+      - 'simulation/**'
+      - 'presentation/**'
+      - 'tests/**'
       - 'tools/expedition/**'
+      - 'tools/physical/**'
+      - 'tools/validate_foundation.py'
       - '.github/workflows/expedition-004.yml'
   workflow_dispatch:
 permissions:
