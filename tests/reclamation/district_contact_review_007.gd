@@ -36,7 +36,7 @@ func _drive(id:String,goal:Vector2,options:Dictionary={})->Dictionary:
 
 func _run():
  for path in SOURCES:source_hashes[path]=FileAccess.get_sha256("res://"+path)
- game=Game.new();root.add_child(game);game.external_control=true;Engine.max_fps=0
+ game=Game.new();game.auto_resume_enabled=false;root.add_child(game);game.external_control=true;Engine.max_fps=0
  await _wait(2)
  _record("ordinary_runtime",game.ready_ok and game.backend_class=="RapierPhysicsServer2D",{"backend":game.backend_class})
  var decoded:Dictionary=Save.decode(FileAccess.get_file_as_string(source_path))

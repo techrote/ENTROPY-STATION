@@ -16,6 +16,11 @@ Status: Experimental / Draft / HOLD. No merge or production admission.
 | D010 | Unselected supported ground actors use bounded physical parking brakes in Assisted/Damped; Drift retains coasting. | Preserve momentum at selection, finite actuation and unsupported ballistic motion. |
 | D011 | Descending lift has an actual obstruction interlock, controls outside its crush envelope and a reachable car button; stop/reverse remains recoverable. | Native contact review found an impact and control-reach defect. |
 | D013 | Drive Rook through the powered gate and park clear before sending Tumbler through; contextual guidance explains the movable obstruction. | Improved parking revealed a real garage obstruction. No objective order, collision bypass or in-play relocation is introduced. |
+| D012 | Finish readable machinery materials, local actor contrast/contact presentation and foreground fade. | Preserve actual route readability within the approved art composition. |
+| D014 | Bound remote camera handoffs while ordinary moving-target tracking remains responsive. | Avoid discomfort without introducing low-speed stepping or speed-limited flight tracking. |
+| D015 | Add separate estimated normal/emissive channels and causal bounded sparks, flow jets, plasma and damage smoke. | Close explicit graphical requirements without claiming calibrated geometry or a volumetric solver. |
+| D016 | Resume valid ordinary saves automatically; deliberate F2 New expedition archives raw previous files and completed state before reset. | Avoid silent fresh-world overwrite while preserving revision fences and incompatible files. |
+| D017 | Application focus loss pauses coherently and revokes controls; movement must return to neutral before rearming. | Prevent stale thrust after Alt-Tab without changing physical momentum. |
 | E001 | Main/design branch lineage; selective exact004 gas/infrastructure/inventory/save engineering,006 art technique, stock Rapier2D0.36.1 with one worker initially. | Approved engineering foundation; no blind donor merges. Native variants remain separate scoped experiments. |
 
 ## Ownership

@@ -11,7 +11,7 @@ func _wait(count: int) -> void:
 func _check(name: String, pass_value: bool, evidence: Dictionary={}) -> void:
 	checks.append({"check":name,"passed":pass_value,"evidence":evidence})
 func _run() -> void:
-	game=Game.new();root.add_child(game);Engine.max_fps=0
+	game=Game.new();game.auto_resume_enabled=false;root.add_child(game);Engine.max_fps=0
 	await _wait(5)
 	# Real keyboard events reach the ordinary app's normal heartbeat path.
 	_key(KEY_E,true)

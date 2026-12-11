@@ -71,7 +71,7 @@ func _approach(goal:Vector2)->Dictionary:
 
 func _run():
  for p in SOURCES:hashes[p]=FileAccess.get_sha256("res://"+p)
- game=Game.new();root.add_child(game);game.external_control=true;Engine.max_fps=0
+ game=Game.new();game.auto_resume_enabled=false;root.add_child(game);game.external_control=true;Engine.max_fps=0
  await physics_frame
  await physics_frame
  var ship=game.fleet.actor("ship")

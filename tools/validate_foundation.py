@@ -96,7 +96,11 @@ def main():
     check(lock["production"]["godot"]["version"] == "4.7.2-stable", "foundation stable candidate")
     check(lock["experimental"]["godot"]["version"] == "4.8-rc3", "experimental isolation")
     project = (ROOT / "project.godot").read_text(encoding="utf-8")
-    check('run/main_scene="res://scenes/foundation/bootstrap.tscn"' in project, "bootstrap main scene")
+    if (ROOT / "scripts/reclamation/game.gd").is_file():
+        check('run/main_scene="res://scenes/reclamation/mooring_loom.tscn"' in project, "ES007 ordinary district main scene")
+        check('2d/physics_engine="Rapier2D"' in project, "ES007 declared planar backend")
+    else:
+        check('run/main_scene="res://scenes/foundation/bootstrap.tscn"' in project, "bootstrap main scene")
     design = (ROOT / "docs/design/ES-DESIGN-001.md").read_text(encoding="utf-8")
     check(all(f"|{i}|" in design for i in range(1, 31)), "all questionnaire answers")
     print("ES-FOUNDATION-000 static checks PASS (schema subset, fixtures, graph, provenance manifest, required paths). No runtime qualification.")

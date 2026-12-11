@@ -28,6 +28,10 @@ var save_slot: String = SAVE_PATH
 var ready_ok: bool = false
 var startup_error: String = ""
 var external_control: bool = false
+var auto_resume_enabled: bool = true
+var startup_resume_receipt: Dictionary = {}
+var new_expedition_receipt: Dictionary = {}
+var _initial_world: Dictionary = {}
 var route_receipts: Array = []
 var backend_class: String = ""
 var _message: String = "Pilot to the illuminated berth. W thrust, A/D turn, Q/E lateral jets. F1 opens field notes."
@@ -50,6 +54,8 @@ var _pressures: Dictionary = {}
 var _wall_frame_us: int = 0
 var _recent_intervals: Array[float] = []
 var _camera_actor_id: String = "ship"
+var _neutral_input_required: bool = false
+const MOVEMENT_KEYS: Array[Key]=[KEY_W,KEY_A,KEY_S,KEY_D,KEY_Q,KEY_E,KEY_SHIFT,KEY_R,KEY_SPACE]
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -86,10 +92,26 @@ func _ready() -> void:
 	hud = Hud.new();add_child(hud);hud.action_requested.connect(_ui_action)
 	_load_settings();_apply_settings()
 	_parse_arguments()
-	var existing_save: Dictionary=Save.load_save(save_slot)
-	if existing_save.ok:revision=int(existing_save.revision)
 	ready_ok = true
 	_update_cargo()
+	_initial_world=snapshot()
+	var existing_save: Dictionary=Save.load_save(save_slot)
+	if existing_save.ok:
+		revision=int(existing_save.revision)
+		if auto_resume_enabled:
+			camera.apply_profile({"handoff_mode":"instant"})
+			startup_resume_receipt=restore_snapshot(existing_save.payload)
+			if startup_resume_receipt.ok:
+				_message="Saved expedition resumed. F5 saves; F2 offers configuration or a new expedition with an archive."
+				_message_left=14.0
+			else:
+				_apply_camera()
+				_message="Saved expedition rejected: "+str(startup_resume_receipt.get("reason","invalid state"))+". File preserved; F2 → New expedition archives it safely."
+				_message_left=30.0
+	elif existing_save.reason!="missing_save" and auto_resume_enabled:
+		startup_resume_receipt=existing_save
+		_message="Saved expedition is incompatible or damaged. Original files are preserved. F2 → New expedition archives them safely."
+		_message_left=30.0
 	_update_hud()
 	print("ES007_READY " + JSON.stringify({"backend":backend_class,"actors":fleet.actors.keys(),"district":"mooring_loom","main_scene":"res://scenes/reclamation/mooring_loom.tscn","physics_domain":"2d","runtime":Engine.get_version_info().string}))
 
@@ -98,6 +120,7 @@ func _dress_actors() -> void:
 		var skin=ActorVisual.new()
 		body.add_child(skin)
 		if not skin.configure(body):skin.queue_free()
+		elif skin.has_method("set_quality"):skin.set_quality(str(settings.quality))
 
 func _fail_start(reason: String) -> void:
 	startup_error=reason;push_error(reason)
@@ -128,7 +151,8 @@ func _physics_process(delta: float) -> void:
 	for id in fleet.actors:
 		var body = fleet.actor(id)
 		var environment: Dictionary = habitat.environment_at(body.global_position)
-		fleet.set_environment(id,environment.gravity_vector_mps2,float(environment.temperature_k),float(environment.radiation_sv_s)*0.5)
+		var exposure_scale: float=0.15 if settings.survival=="relaxed" else (1.0 if settings.survival=="survival" else 0.5)
+		fleet.set_environment(id,environment.gravity_vector_mps2,float(environment.temperature_k),float(environment.radiation_sv_s)*exposure_scale)
 		if settings.survival == "relaxed":
 			body.receive_energy(float(body.profile.idle_w)*delta*0.75)
 		if str(id)==habitat.charging_actor and body.global_position.distance_to(_anchor("charge"))<150.0 and habitat.power_fraction("charger")>0.95:
@@ -147,6 +171,14 @@ func _physics_process(delta: float) -> void:
 	_update_cargo()
 
 func _submit_keyboard_control() -> void:
+	if _neutral_input_required:
+		var held: bool=false
+		for key in MOVEMENT_KEYS:
+			if Input.is_physical_key_pressed(key):held=true
+		if held:
+			fleet.submit_control({"entity_id":fleet.selected_id,"generation":fleet.authority_generation,"sequence":sequence,"move":Vector2.ZERO,"assistance":str(settings.assistance)})
+			return
+		_neutral_input_required=false
 	var move:=Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))
 	var strafe: float=float(Input.is_physical_key_pressed(KEY_E))-float(Input.is_physical_key_pressed(KEY_Q))
 	var body=fleet.selected_actor()
@@ -176,13 +208,15 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not ready_ok:return
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.pressed and not get_tree().paused:
 		if event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 			settings.camera_zoom=clampf(float(settings.camera_zoom)+(0.08 if event.button_index==MOUSE_BUTTON_WHEEL_UP else -0.08),0.45,1.8);_apply_camera();return
 	if not event is InputEventKey or not event.pressed or event.echo:return
+	if get_tree().paused and not event.physical_keycode in [KEY_F1,KEY_F2,KEY_ESCAPE,KEY_F5,KEY_F9]:return
 	match event.physical_keycode:
 		KEY_F1:_toggle_menu("help")
-		KEY_F2,KEY_ESCAPE:_toggle_menu("settings")
+		KEY_F2:_toggle_menu("settings")
+		KEY_ESCAPE:_toggle_menu("help" if hud.help_panel.visible else "settings")
 		KEY_F5:request_save()
 		KEY_F9:request_load()
 		KEY_1:select_actor("ship")
@@ -196,6 +230,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			if not get_tree().paused:deploy_or_recover()
 		KEY_X:
 			if not get_tree().paused:secure_or_release()
+
+func _notification(what: int) -> void:
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:_on_application_focus_exited()
+
+func _on_application_focus_exited() -> void:
+	if not ready_ok or external_control:return
+	_neutral_input_required=true
+	if not hud.menu_visible():_toggle_menu("settings")
+	else:fleet.cancel_controls();sequence=0
+	_message="Application paused after focus changed. Release movement keys, then F2 resumes."
+	_message_left=14.0
+	_update_hud()
 
 func select_actor(id: String) -> Dictionary:
 	var result: Dictionary=fleet.select_actor(id)
@@ -397,24 +443,91 @@ func request_load() -> Dictionary:
 	if result.ok:revision=int(loaded.revision)
 	_notify_receipt(result,"Expedition resumed.");_record("load",result);return result
 
+func request_new_expedition() -> Dictionary:
+	# Deliberate owner reset: archive completed authority and raw previous files.
+	var current: Dictionary=snapshot()
+	var checked: Dictionary=validate_snapshot(current)
+	if not checked.ok:return _new_expedition_result(checked)
+	var fresh: Dictionary=_initial_world.duplicate(true)
+	fresh.settings=settings.duplicate(true)
+	fresh.habitat_metadata.survival_mode=settings.survival
+	checked=validate_snapshot(fresh)
+	if not checked.ok:return _new_expedition_result(checked)
+	var existing: Dictionary=Save.load_save(save_slot)
+	if existing.ok and int(existing.revision)!=revision:
+		return _new_expedition_result({"ok":false,"reason":"Saved expedition changed elsewhere. Load it before starting a new expedition.","expected_revision":revision,"actual_revision":existing.revision})
+	var archive: String=save_slot.get_base_dir().path_join("archives").path_join("expedition-%d-%d"%[int(Time.get_unix_time_from_system()),Time.get_ticks_usec()])
+	var saved_current: Dictionary=Save.save(archive.path_join("completed-world.json"),current,0)
+	if not saved_current.ok:return _new_expedition_result(saved_current)
+	var moved: Array=[]
+	for suffix in ["",".previous",".pending",".previous.pending"]:
+		var source: String=save_slot+suffix
+		if not FileAccess.file_exists(source):continue
+		var target: String=archive.path_join("previous-slot.json"+suffix)
+		var digest: String=FileAccess.get_sha256(source)
+		var error: Error=DirAccess.rename_absolute(source,target)
+		if error!=OK:
+			_rollback_archive(moved)
+			return _new_expedition_result({"ok":false,"reason":"Archive move failed; existing expedition retained.","error":error,"archive_directory":archive})
+		moved.append({"source":source,"archive":target,"sha256":digest})
+		if FileAccess.get_sha256(target)!=digest:
+			_rollback_archive(moved)
+			return _new_expedition_result({"ok":false,"reason":"Archive byte verification failed; reset refused.","archive_directory":archive})
+	var committed: Dictionary=Save.save(save_slot,fresh,0)
+	if not committed.ok:
+		_preserve_failed_new_slot(archive)
+		_rollback_archive(moved)
+		return _new_expedition_result(committed)
+	camera.apply_profile({"handoff_mode":"instant"})
+	var restored: Dictionary=restore_snapshot(fresh)
+	if not restored.ok:
+		_preserve_failed_new_slot(archive)
+		_rollback_archive(moved)
+		restore_snapshot(current)
+		return _new_expedition_result(restored)
+	revision=int(committed.revision)
+	startup_resume_receipt={"ok":true,"reason":"explicit_new_expedition"}
+	return _new_expedition_result({"ok":true,"reason":"New expedition started. Previous saved files and the completed world are archived.","archive_directory":archive,"archived_files":moved,"completed_world_path":archive.path_join("completed-world.json"),"revision":revision})
+
+func _rollback_archive(moved: Array) -> void:
+	for index in range(moved.size()-1,-1,-1):
+		var row: Dictionary=moved[index]
+		if FileAccess.file_exists(row.archive):DirAccess.rename_absolute(row.archive,row.source)
+
+func _preserve_failed_new_slot(archive: String) -> void:
+	for suffix in ["",".previous",".pending",".previous.pending"]:
+		if FileAccess.file_exists(save_slot+suffix):DirAccess.rename_absolute(save_slot+suffix,archive.path_join("failed-new-slot.json"+suffix))
+
+func _new_expedition_result(receipt: Dictionary) -> Dictionary:
+	new_expedition_receipt=receipt.duplicate(true)
+	_notify_receipt(receipt,str(receipt.get("reason","New expedition request completed.")))
+	_record("new_expedition",receipt)
+	return receipt
+
+
 func _ui_action(action: String, payload: Variant) -> void:
 	match action:
 		"help","settings":_toggle_menu(action)
 		"save":request_save()
 		"load":request_load()
+		"new_expedition":request_new_expedition()
 		"setting":
 			settings[str(payload.key)]=payload.value
 			if str(payload.key)=="camera_profile":
-				camera.set_profile(str(payload.value));settings.camera_zoom=float(camera.profile.zoom)
+				camera.set_profile(str(payload.value));settings.camera_zoom=float(camera.profile.zoom);settings.camera_follow_speed=float(camera.profile.response);settings.camera_lookahead_s=float(camera.profile.lookahead_seconds)
 			_apply_settings();_write_settings()
 
 func _toggle_menu(kind: String) -> void:
 	if kind=="help":hud.toggle_help()
 	else:hud.toggle_settings()
 	get_tree().paused=hud.menu_visible()
+	_neutral_input_required=true
 	fleet.cancel_controls();sequence=0
 
 func _apply_camera() -> void:
+	settings.camera_zoom=clampf(float(settings.camera_zoom),0.45,1.8)
+	settings.camera_follow_speed=clampf(float(settings.camera_follow_speed),2.0,12.0)
+	settings.camera_lookahead_s=clampf(float(settings.camera_lookahead_s),0.0,0.8)
 	camera.set_profile(str(settings.camera_profile))
 	camera.apply_profile({"zoom":float(settings.camera_zoom),"response":float(settings.camera_follow_speed),"lookahead_seconds":float(settings.camera_lookahead_s),"handoff_mode":str(settings.camera_handoff)})
 	if is_instance_valid(hud):hud.sync_settings(settings)
@@ -422,7 +535,10 @@ func _apply_settings() -> void:
 	_apply_camera();habitat.survival_mode=str(settings.survival)
 	district.set_quality(str(settings.quality))
 	Engine.max_fps=0 if settings.frame_cap=="unlimited" else int(settings.frame_cap)
-	for body in fleet.actors.values():body.assistance=str(settings.assistance)
+	for body in fleet.actors.values():
+		body.assistance=str(settings.assistance)
+		for skin in body.get_children():
+			if skin.has_method("set_quality"):skin.set_quality(str(settings.quality))
 	if is_instance_valid(hud):hud.sync_settings(settings)
 func _load_settings() -> void:
 	if not FileAccess.file_exists(SETTINGS_PATH):return
@@ -442,7 +558,12 @@ func _write_settings() -> void:
 
 func _update_presentation() -> void:
 	var room: Dictionary=habitat.simulation.compartment("gallery")
-	district.apply_environment_state({"pressure_pa":float(room.pressure_pa),"power_fraction":habitat.power_fraction("lighting"),"gravity_mps2":3.2*habitat.power_fraction("gravity"),"salvage_collected":habitat.progress.salvage_collected,"light_level":1.0})
+	var connections: Dictionary={}
+	for id in ["main_gate","service_shutter"]:
+		var completed: Dictionary=habitat.simulation.state.connections[id]
+		connections[id]={"signed_flow_mol_s":float(completed.last_flow_mol_s),"pressure_delta_pa":float(room.pressure_pa),"open_fraction":float(completed.open_fraction),"physical_aperture":machinery.observation(id)}
+	# Presentation observes accepted completed state; it owns no opening or power.
+	district.apply_environment_state({"pressure_pa":float(room.pressure_pa),"power_fraction":habitat.power_fraction("lighting"),"gravity_mps2":3.2*habitat.power_fraction("gravity"),"gravity_power_fraction":habitat.power_fraction("gravity"),"salvage_collected":habitat.progress.salvage_collected,"light_level":1.0,"connections":connections,"infrastructure_generation":habitat.simulation.state.generation,"restoration_serial":1 if habitat.inventory.transactions.has("mooring_loom:generator_fuse") and habitat.power_fraction("lighting")>0.95 else 0,"generator":habitat.simulation.machine("generator").duplicate(true)})
 
 func _objective() -> String:
 	var p: Dictionary=habitat.progress
@@ -467,7 +588,8 @@ func _update_hud() -> void:
 		interaction="Dock: %s · %.2f m/s · %.0f° tilt · X secure"%["contact" if body.grounded else "landing gear clear",body.linear_velocity.length()/64.0,absf(rad_to_deg(wrapf(body.rotation,-PI,PI)))]
 	if bool(machinery.observation("salvage_lift").get("blocked",false)):
 		interaction+="  ·  LIFT STOPPED: clear below the platform or pressF to reverse"
-	var controls: String="W thrust · A/D turn · Q/E lateral · Shift brake · X secure · G deploy/recover · F interact · 1–4 actors · F1 help · F2 settings · F5 save · F9 load"
+	if _neutral_input_required and not get_tree().paused:interaction="RELEASE MOVEMENT KEYS TO REARM CONTROLS · momentum is preserved"
+	var controls: String="W thrust · A/D turn · Q/E lateral · R upright · Shift brake · X secure · G deploy/recover · F interact · 1–4 actors · F1 help · F2 settings · F5 save · F9 load"
 	if body.family=="gyrocrate":controls="A/D roll · W charge flywheel · Space hop · R self-right · Shift brake · F interact · 1–4 actors · F1 help · F2 settings · F5 save · F9 load"
 	elif body.family=="buggy":controls="A/D drive · Q/E air lean · Space hop · Shift wheel brake · F interact · 1–4 actors · F1 help · F2 settings · F5 save · F9 load"
 	var interval_ms: float=0.0

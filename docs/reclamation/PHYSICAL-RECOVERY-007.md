@@ -41,8 +41,13 @@ and braking, lift descent impact and unreachable car control failures. Reviewer
 assertion mistakes (premature sampling and absolute chassis height) are identified
 separately from those product defects.
 
-The native reference is Godot 4.7.2, Rapier2D 0.36.1, one worker, 60 Hz and
-64 px/metre. Integration independently authenticated the native dependency
+The native product reference is Godot 4.7.2, Rapier2D 0.36.1, one worker, 60 Hz and
+64 px/metre. Its valid worker key is `physics/rapier/solver/num_threads=1`.
+The earlier isolated harness used the unregistered `parallel/num_threads` key;
+its worker count was not established and earlier one-worker descriptions are
+withdrawn. Actual observations remain intact. Staged cumulative reruns with the
+valid product configuration provide worker-specific admission evidence.
+Integration independently authenticated the native dependency
 against ES-004. Local untracked addon files are test inputs, not source files to
 commit. Native test commands are documented beside their receipts. The original
 2-second buggy stopping failures remain adverse. The corrected explicit
@@ -72,3 +77,18 @@ available for such regressions and final evidence review.
 
 Owner control-feel evaluation, actual Windows hardware performance and production
 admission remain pending. The intended disposition is Experimental / Draft / HOLD.
+
+## Executor interruption and cloud recovery
+
+After preview01, the shared executor returned 502 and went offline. Physical
+implementation and the earlier case receipts were already published in
+`b2050b6f78f87a9ba1ea79fd687ddbfc22369621`. Documentation-only local checkpoints
+`a5c6e10` and `8acfe4f` had not yet been published. Their worker-scope correction,
+independent preview review and D015 observation contract are reconstructed here
+from preserved tool/context output; this cloud recovery commit is not presented
+as the same Git object as either local checkpoint.
+
+No new local execution result is claimed after the interruption. Subsequent
+qualification must use actual CI receipts or a restored executor. Remaining
+review targets are corrected Windows extracted-launch custody, the final
+read-only graphics bindings, and focus-loss/release-to-neutral input handling.

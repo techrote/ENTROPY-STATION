@@ -26,14 +26,40 @@ def run(command,log,timeout=300,env=None):
 def stage_source(project,commit):
  project.mkdir(parents=True,exist_ok=False)
  archive=project.parent/'source.tar'
- with archive.open('wb') as f:subprocess.run(['git','-C',str(ROOT),'archive','--format=tar',commit],stdout=f,check=True)
+ with archive.open('wb') as f:subprocess.run(['git','-c','core.autocrlf=false','-c','core.eol=lf','-C',str(ROOT),'archive','--format=tar',commit],stdout=f,check=True)
  with tarfile.open(archive) as tar:
   for member in tar.getmembers():
    p=Path(member.name)
    if p.is_absolute() or '..' in p.parts or member.issym() or member.islnk():raise RuntimeError('Unsafe source archive member')
   tar.extractall(project,filter='data')
  archive.unlink()
+ # Compare immutable Git object bytes; Windows checkout/auto-CRLF is not source.
+ tracked={}
+ for record in subprocess.check_output(['git','-C',str(ROOT),'ls-tree','-r','-z',commit]).split(b'\0'):
+  if not record:continue
+  metadata,name=record.split(b'\t',1);mode,kind,blob=metadata.split()
+  if kind!=b'blob':raise RuntimeError('Unsupported non-blob source tree entry')
+  relative=name.decode('utf-8');data=(project/relative).read_bytes()
+  actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+  if actual!=blob.decode():raise RuntimeError('Staged bytes differ from published Git blob: '+relative)
+  tracked[relative]=actual
+ write_json(project.parent/'SOURCE-GIT-BLOBS.json',{'commit':commit,'files':tracked,'verification':'Every staged file compared to canonical Git blob bytes before import'})
  return {p.relative_to(project).as_posix():sha256(p) for p in project.rglob('*') if p.is_file()}
+
+def preserve_source_bytes(project,sources):
+ """Restore published import LF bytes only if newline conversion is the entire
+ observed difference. All semantic metadata or source mutations remain fatal.
+ """
+ normalized=[]
+ for relative,expected in sources.items():
+  path=project/relative;actual=sha256(path)
+  if actual==expected:continue
+  canonical=path.read_bytes().replace(b'\r\n',b'\n')
+  if relative.endswith('.import') and hashlib.sha256(canonical).hexdigest()==expected:
+   path.write_bytes(canonical)
+   normalized.append({'path':relative,'importer_sha256':actual,'published_sha256':expected,'change':'CRLF-to-LF only; exact published bytes restored'})
+  else:raise RuntimeError('Staged source changed beyond import line endings: '+relative)
+ return normalized
 
 def local_runtime(project,engine,reference_project):
  receipt=json.loads((reference_project/'docs/development/es007/native-dependencies.json').read_text())
@@ -88,14 +114,21 @@ def main():
   r=run(command,output/(name+'.log'),timeout,env);r['name']=name;results.append(r);write_json(output/'steps.json',results);print(json.dumps({'step':name,'passed':r['passed'],'returncode':r['returncode'],'seconds':round(r['seconds'],3)}),flush=True)
   return r['passed']
  try:
-  if not step('source-import',[engine,'--headless','--path',project,'--editor','--import','--quit'],300):raise RuntimeError('Exact staged source import failed')
+  if (project/'art_source/reclamation/bake_material_channels.gd').is_file():
+   if not step('bake-material-channels',[engine,'--headless','--path',project,'--script','res://art_source/reclamation/bake_material_channels.gd'],600):raise RuntimeError('Estimated material-channel generation failed')
+   if not step('configure-material-channels',[sys.executable,project/'tools/reclamation/configure_material_channels.py','--project',project]):raise RuntimeError('Derived channel import configuration failed')
+  if not step('source-import',[engine,'--headless','--path',project,'--editor','--import','--quit'],600):raise RuntimeError('Exact staged source import failed')
+  if (project/'art_source/reclamation/material_channels.json').is_file():
+   if not step('derived-material-manifest',[sys.executable,project/'tools/reclamation/manifest_material_channels.py','--project',project,'--output',output/'derived-material-channels.json']):raise RuntimeError('Derived native material provenance failed')
   base=[engine,'--headless','--fixed-fps','60','--path',project]
   if not step('infrastructure',base+['--script','res://tests/reclamation/infrastructure_test.gd']):raise RuntimeError('Infrastructure qualification failed')
-  if not step('physical-actors',base+['--script','res://tests/reclamation/physics_qualification_007.gd','--',str(output/'physics.json')],600):raise RuntimeError('Physical actor qualification failed')
+  if not step('physical-actors',base+['--script','res://tests/reclamation/physics_qualification_007.gd','--',str(output/'physics.json'),source['commit']],600):raise RuntimeError('Physical actor qualification failed')
   if not step('default-body-axis-approach',base+['--script','res://tests/reclamation/default_approach_007.gd','--',str(output/'default-approach.json')],300):raise RuntimeError('Default body-axis approach and physical landing failed')
   if not step('keyboard-routing',base+['--script','res://tests/reclamation/keyboard_routing.gd','--',str(output/'keyboard.json')]):raise RuntimeError('Ordinary keyboard routing failed')
+  if not step('configuration-ui',base+['--script','res://tests/reclamation/configuration_ui_007.gd','--','--output='+str(output/'configuration-ui')]):raise RuntimeError('Ordinary configuration keyboard/restart review failed')
   if not a.skip_route and not step('cumulative-route',base+['--script','res://tests/reclamation/route_qualification.gd','--','--output='+str(output/'route.json')],600):raise RuntimeError('Ordinary cumulative route failed')
   if not a.skip_route and not step('district-contacts',base+['--script','res://tests/reclamation/district_contact_review_007.gd','--',str(output/'route-completed-save.json'),str(output/'district-contacts.json')],600):raise RuntimeError('Physical lift and registered clearance review failed')
+  if (project/'tests/reclamation/fx_qualification_007.gd').is_file() and not step('causal-visual-fx',base+['--script','res://tests/reclamation/fx_qualification_007.gd'],300):raise RuntimeError('Causal presentation FX contract failed')
   if not step('ordinary-launch',[engine,'--headless','--path',project,'--','--es007-smoke','--es007-seconds=5','--es007-report='+str(output/'ordinary-launch.json')],120):raise RuntimeError('Ordinary main launch failed')
   engine_dir=stage/'engine';engine_dir.mkdir()
   if host=='windows':
@@ -103,6 +136,9 @@ def main():
   else:
    target=engine_dir/'Godot_v4.7.2-stable_linux.x86_64';shutil.copy2(engine,target);target.chmod(0o755)
   if not step('engine-notices',[engine,'--headless','--path',project,'--script','res://tools/reclamation/write_notices.gd','--',str(stage/'GODOT-AND-DEPENDENCY-NOTICES.txt')]):raise RuntimeError('Engine notices missing')
+  import_line_endings=preserve_source_bytes(project,sources)
+  receipt['qualification']={'scope':'Exact-product native headless runtime gates','source_commit':source['commit'],'hardware_acceptance':False}
+  receipt['qualified']=True
   make_launchers(stage,host)
   for name in ['LICENSE_STATUS.md','THIRD_PARTY_NOTICES.md']:shutil.copy2(project/name,stage/name)
   owner_guide=project/'docs/development/es007/OWNER-GUIDE.md'
@@ -113,7 +149,10 @@ def main():
   for part in ['editor','shader_cache']:
    shutil.rmtree(project/'.godot'/part,ignore_errors=True)
   runtime_resources={p.relative_to(project).as_posix():sha256(p) for p in (project/'.godot/imported').rglob('*') if p.is_file()}
-  metadata={'schema_version':1,'product':'ENTROPY STATION ES007 / The Mooring Loom','source':source,'source_files':sources,'runtime_resource_files':runtime_resources,'runtime':receipt,'engine_files':{p.name:sha256(p) for p in engine_dir.iterdir()},'main_scene':'res://scenes/reclamation/mooring_loom.tscn','physics_domain':'2d','native_workers':1,'qualification':results,'hardware_acceptance':False,'disposition':'EXPERIMENTAL_DRAFT_HOLD'}
+  derived_files={p.relative_to(project).as_posix():sha256(p) for p in (project/'art_source/reclamation/channels').rglob('*') if p.is_file()}
+  channel_receipt=project/'art_source/reclamation/material_channels.json'
+  if channel_receipt.is_file():derived_files[channel_receipt.relative_to(project).as_posix()]=sha256(channel_receipt)
+  metadata={'schema_version':1,'product':'ENTROPY STATION ES007 / The Mooring Loom','source':source,'source_files':sources,'derived_asset_files':derived_files,'runtime_resource_files':runtime_resources,'import_line_ending_normalization':import_line_endings,'runtime':receipt,'engine_files':{p.name:sha256(p) for p in engine_dir.iterdir()},'main_scene':'res://scenes/reclamation/mooring_loom.tscn','physics_domain':'2d','native_workers':1,'qualification':results,'hardware_acceptance':False,'disposition':'EXPERIMENTAL_DRAFT_HOLD'}
   write_json(stage/'DELIVERY.json',metadata)
   write_json(output/'delivery.json',metadata)
   if a.no_package:return 0
@@ -129,6 +168,8 @@ def main():
   # shipped launcher itself. No path may point to the build or donor checkout.
   for path,digest in sources.items():
    if sha256(extracted/'project'/path)!=digest:raise RuntimeError('Extracted source custody mismatch: '+path)
+  for path,digest in derived_files.items():
+   if sha256(extracted/'project'/path)!=digest:raise RuntimeError('Extracted derived material mismatch: '+path)
   for path,digest in runtime_resources.items():
    if sha256(extracted/'project'/path)!=digest:raise RuntimeError('Extracted derived resource mismatch: '+path)
   for row in receipt['files']:

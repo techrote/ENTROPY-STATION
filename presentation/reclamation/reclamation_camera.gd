@@ -18,6 +18,8 @@ var _has_initial_target := false
 var _target_velocity := Vector2.ZERO
 var profile_name := "flight"
 var smoothing_enabled := true
+var handoff_mode := "smooth"
+var _handoff_active := false
 
 func _ready() -> void:
 	position_smoothing_enabled = false
@@ -29,14 +31,19 @@ func _ready() -> void:
 	enabled = true
 
 func set_target(body: Node2D) -> void:
+	var changed := body != target
 	target = body
+	if not changed:
+		return
 	_lookahead = Vector2.ZERO
 	_target_velocity = Vector2.ZERO
 	if is_instance_valid(target):
 		_previous_target_position = target.global_position
-		if not _has_initial_target:
-			global_position = _bounded(target.global_position)
+		_handoff_active = _has_initial_target and handoff_mode != "instant"
+		if not _has_initial_target or handoff_mode == "instant":
+			global_position = _bounded(target.global_position + Vector2(0.0,float(profile.vertical_bias)))
 			_has_initial_target = true
+			_handoff_active = false
 
 func set_profile(name_value: String) -> void:
 	if name_value == "precision":
@@ -58,6 +65,8 @@ func apply_profile(overrides: Dictionary) -> void:
 		overrides.lookahead_seconds = overrides.lookahead_s
 	if overrides.has("position_smoothing"):
 		smoothing_enabled = bool(overrides.position_smoothing)
+	if String(overrides.get("handoff_mode",handoff_mode)) in ["smooth","calm","instant"]:
+		handoff_mode = String(overrides.get("handoff_mode",handoff_mode))
 	for key in ["zoom", "response", "lookahead_seconds", "lookahead_limit", "vertical_bias"]:
 		if overrides.has(key) and is_finite(float(overrides[key])):
 			profile[key] = float(overrides[key])
@@ -68,7 +77,10 @@ func apply_profile(overrides: Dictionary) -> void:
 	profile.vertical_bias = clampf(float(profile.vertical_bias), -200.0, 200.0)
 
 func get_profile() -> Dictionary:
-	return profile.duplicate(true)
+	var result := profile.duplicate(true)
+	result.handoff_mode = handoff_mode
+	result.position_smoothing = smoothing_enabled
+	return result
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(target) or delta <= 0.0:
@@ -84,7 +96,19 @@ func _process(delta: float) -> void:
 	var desired_zoom := Vector2.ONE * float(profile.zoom)
 	zoom = zoom.lerp(desired_zoom, 1.0 - exp(-3.0 * delta))
 	var desired := target_pose + _lookahead + Vector2(0.0, float(profile.vertical_bias))
-	global_position = global_position.lerp(_bounded(desired), 1.0 - exp(-float(profile.response) * delta)) if smoothing_enabled else _bounded(desired)
+	desired = _bounded(desired)
+	var step := (desired-global_position)*(1.0-exp(-float(profile.response)*delta)) if smoothing_enabled or _handoff_active else desired-global_position
+	if _handoff_active:
+		# Only remote handoffs are capped. Ordinary flight tracking has no cap.
+		# A moving destination raises the cap above its actual speed, so a fast
+		# craft cannot indefinitely outrun a calm transition.
+		var base_cap := 900.0 if handoff_mode == "calm" else 1800.0
+		var cap := maxf(base_cap,sample_velocity.length()*1.35+240.0)
+		step = step.limit_length(cap*delta)
+		var settled_distance := maxf(48.0,sample_velocity.length()/float(profile.response)*1.4)
+		if (desired-global_position).length() < settled_distance:
+			_handoff_active = false
+	global_position += step
 	# No rounding, pixel snapping, shake, fixed dead-zone jumps or z movement.
 
 func _bounded(value: Vector2) -> Vector2:

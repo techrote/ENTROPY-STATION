@@ -36,7 +36,10 @@ func _ground(id: String, target_x: float, speed_limit: float = 2.0) -> bool:
 		await physics_frame
 	return _record("ground travel "+id+" to "+str(target_x),false,{"reason":"ground_drive_timeout","position_px":[body.global_position.x,body.global_position.y],"goal_x":target_x,"body":body.observation()})
 func _run() -> void:
-	game=Game.new();root.add_child(game);game.external_control=true;game.save_slot="user://es007/tests/route-qualification.json";Engine.max_fps=0
+	DirAccess.make_dir_recursive_absolute(output.get_base_dir())
+	game=Game.new();game.external_control=true;game.auto_resume_enabled=false;game.save_slot="user://es007/tests/route-"+output.get_base_dir().sha256_text().substr(0,16)+".json"
+	# Safe isolated slot is selected before ordinary revision preflight.
+	root.add_child(game);Engine.max_fps=0
 	await _wait(2)
 	if not _record("ordinary game starts with real Rapier2D and four actors",game.ready_ok and game.backend_class=="RapierPhysicsServer2D" and game.fleet.actors.size()==4):_finish();return
 	# All initial placements are the ordinary game spawns. Subsequent motion only

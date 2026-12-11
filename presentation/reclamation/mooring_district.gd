@@ -7,6 +7,8 @@ const CAMERA_SCRIPT := preload("res://presentation/reclamation/reclamation_camer
 const ATMOSPHERE_SHADER := preload("res://presentation/reclamation/shaders/atmosphere.gdshader")
 const RELIGHT_SHADER := preload("res://presentation/reclamation/shaders/layer_relight.gdshader")
 const SPINDLE_SCRIPT := preload("res://presentation/reclamation/gravity_spindle.gd")
+const CHANNELS := preload("res://presentation/reclamation/material_channels.gd")
+const FX_SCRIPT := preload("res://presentation/reclamation/spatial_fx.gd")
 const ART_ROOT := "res://art_source/reclamation/mooring_loom/"
 
 var _layout: Dictionary = {}
@@ -26,6 +28,10 @@ var _relight_materials: Array[ShaderMaterial] = []
 var _gallery_layer: Sprite2D
 var _far_layer: Sprite2D
 var _spindle: Node2D
+var _occluders: Array[Sprite2D] = []
+var _fx: Node2D
+var _fx_credit: Dictionary = {}
+var _last_restoration_serial := -1
 
 func _init() -> void:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_PATH))
@@ -85,7 +91,11 @@ func apply_environment_state(state: Dictionary) -> void:
 	for item in _relight_materials:
 		item.set_shader_parameter("power_fraction",clampf(float(_environment.get("power_fraction",0.15)),0.0,1.0))
 	if is_instance_valid(_spindle):
-		_spindle.call("apply_observation",float(_environment.get("power_fraction",0.15)),float(_environment.get("gravity_mps2",0.0)))
+		_spindle.call("apply_observation",float(_environment.get("gravity_power_fraction",_environment.get("power_fraction",0.15))),float(_environment.get("gravity_mps2",0.0)))
+	var serial := int(_environment.get("restoration_serial",0))
+	if _last_restoration_serial>=0 and serial>_last_restoration_serial and is_instance_valid(_fx):
+		_fx.emit_particles("spark",Vector2(4352,1720),Vector2.UP,1.0,int(24.0*_fx.emission_scale()))
+	_last_restoration_serial=serial
 	queue_redraw()
 
 func set_camera(camera: Camera2D) -> void:
@@ -93,12 +103,15 @@ func set_camera(camera: Camera2D) -> void:
 
 func set_quality(value: String) -> void:
 	_quality = value
+	for effect in _relight_materials:
+		effect.set_shader_parameter("relief_enabled",value != "low")
 	if is_instance_valid(_spindle):
 		_spindle.call("set_quality",value)
+	if is_instance_valid(_fx):_fx.set_quality(value)
 	queue_redraw()
 
 func _build_presentation() -> void:
-	for file_name in ["far_orbit", "gallery_backing", "platform_trim", "berth_rib"]:
+	for file_name in ["far_orbit", "gallery_backing", "platform_trim", "berth_rib", "pressure_leaf", "console"]:
 		var path: String = ART_ROOT + String(file_name) + ".png"
 		if ResourceLoader.exists(path):
 			_textures[file_name] = load(path)
@@ -121,6 +134,10 @@ func _build_presentation() -> void:
 		_gallery_layer = _picture(_textures.gallery_backing,Rect2(3744,1088,2336,704),self,-8,true)
 	if _textures.has("berth_rib"):
 		_picture(_textures.berth_rib,Rect2(2152,-96,1552,2656),self,-12,true)
+	_foreground = Node2D.new()
+	_foreground.name = "ForegroundOcclusion"
+	_foreground.z_index = 18
+	add_child(_foreground)
 	if _textures.has("platform_trim"):
 		for entry in _layout.get("static_rects", []):
 			if String(entry.surface) not in ["landing","floor"]:
@@ -128,12 +145,12 @@ func _build_presentation() -> void:
 			var values: Array = entry.rect
 			var width := float(values[2])
 			var detail_height := minf(width / 3.0,320.0)
-			var trim := _picture(_textures.platform_trim,Rect2(float(values[0]),float(values[1])-detail_height*0.193,width,detail_height),self,-4,true)
+			var near_catwalk := float(values[1]) == 1280.0
+			var trim := _picture(_textures.platform_trim,Rect2(float(values[0]),float(values[1])-detail_height*0.193,width,detail_height),_foreground if near_catwalk else self,0 if near_catwalk else -4,true)
 			trim.name = String(entry.id) + "_registered_trim"
-	_foreground = Node2D.new()
-	_foreground.name = "ForegroundOcclusion"
-	_foreground.z_index = 18
-	add_child(_foreground)
+			if near_catwalk:
+				trim.modulate = Color(0.84,0.87,0.88,0.9)
+				_occluders.append(trim)
 	for item in _layout.get("machines", []):
 		var marker := Node2D.new()
 		marker.name = String(item.id) + "_presentation"
@@ -142,10 +159,22 @@ func _build_presentation() -> void:
 		marker.z_index = 5
 		add_child(marker)
 		_machine_visuals[item.id] = marker
+		if String(item.id) != "salvage_lift" and _textures.has("pressure_leaf"):
+			var atlas := AtlasTexture.new()
+			atlas.atlas = _textures.pressure_leaf
+			atlas.region = Rect2(375,6,254,1552)
+			var size := Vector2(float(item.size[0]),float(item.size[1]))
+			var leaf := _picture(atlas,Rect2(-size/2.0,size),marker,0,true)
+			leaf.name = "RegisteredMovingPressureLeaf"
 	_spindle = SPINDLE_SCRIPT.new()
 	_spindle.position = Vector2(5664,1608)
 	_spindle.z_index = -3
 	add_child(_spindle)
+	_fx = FX_SCRIPT.new()
+	_fx.name = "AcceptedInfrastructureFX"
+	_fx.z_index = 24
+	add_child(_fx)
+	_fx.set_quality(_quality)
 
 func _picture(texture: Texture2D, rect: Rect2, parent: Node, depth: int, relight: bool) -> Sprite2D:
 	var sprite := Sprite2D.new()
@@ -157,6 +186,8 @@ func _picture(texture: Texture2D, rect: Rect2, parent: Node, depth: int, relight
 		var effect := ShaderMaterial.new()
 		effect.shader = RELIGHT_SHADER
 		effect.set_shader_parameter("power_fraction",float(_environment.power_fraction))
+		var source_path: String = (texture as AtlasTexture).atlas.resource_path if texture is AtlasTexture else texture.resource_path
+		CHANNELS.bind(effect,source_path)
 		sprite.material = effect
 		_relight_materials.append(effect)
 	parent.add_child(sprite)
@@ -164,6 +195,7 @@ func _picture(texture: Texture2D, rect: Rect2, parent: Node, depth: int, relight
 
 func _process(delta: float) -> void:
 	_visual_time += delta
+	_emit_environment_fx(delta)
 	for id in _machines:
 		var body: Node2D = _machines[id]
 		if is_instance_valid(body) and _machine_visuals.has(id):
@@ -174,7 +206,45 @@ func _process(delta: float) -> void:
 		_last_camera_position = _camera.global_position
 		for material in _relight_materials:
 			material.set_shader_parameter("actor_light_position",_camera.global_position)
+		var focus = _camera.get("target")
+		if is_instance_valid(focus):
+			for occluder in _occluders:
+				var local_focus: Vector2 = occluder.to_local(focus.global_position)
+				var near_actor := occluder.get_rect().grow(180.0).has_point(local_focus)
+				occluder.modulate.a = lerpf(occluder.modulate.a,0.19 if near_actor else 0.9,1.0-exp(-5.0*delta))
 	queue_redraw()
+
+func fx_diagnostics() -> Dictionary:
+	return _fx.diagnostics() if is_instance_valid(_fx) else {}
+
+func _emit_environment_fx(delta: float) -> void:
+	if not is_instance_valid(_fx):return
+	var connections: Dictionary = _environment.get("connections",{})
+	for id in ["main_gate","service_shutter"]:
+		var link: Dictionary = connections.get(id,{})
+		var flow := float(link.get("signed_flow_mol_s",0.0))
+		var pressure := absf(float(link.get("pressure_delta_pa",0.0)))
+		var opening := float(link.get("open_fraction",0.0))
+		var strength := clampf(absf(flow)/75.0,0.0,1.0)
+		if opening<=0.001 or pressure<=30.0 or absf(flow)<=0.001:strength=0.0
+		var origin := Vector2(3712,1712) if id=="main_gate" else Vector2(3712,1184)
+		# Connection A is berth, B gallery. Negative flow is outward to the left.
+		var direction := Vector2.LEFT if flow<0.0 else Vector2.RIGHT
+		_emit_rate(id,"steam",strength*28.0,delta,origin,direction,strength,1.0)
+	var gravity_power := float(_environment.get("gravity_power_fraction",0.0))
+	var active := gravity_power if absf(float(_environment.get("gravity_mps2",0.0)))>0.001 else 0.0
+	var angle := _visual_time*2.5
+	var radial := Vector2(cos(angle)*41.0,sin(angle)*28.0)
+	_emit_rate("spindle","plasma",active*16.0,delta,Vector2(5664,1608)+radial,radial.orthogonal(),active,1.0)
+
+func _emit_rate(key: String, kind: String, rate: float, delta: float, at: Vector2, direction: Vector2, strength: float, spatial_scale: float) -> void:
+	if rate<=0.0:
+		_fx_credit[key]=0.0
+		return
+	var credit: float = float(_fx_credit.get(key,0.0))+rate*delta*float(_fx.emission_scale())
+	var count := mini(int(credit),8)
+	_fx_credit[key]=credit-float(count)
+	if count>0:_fx.emit_particles(kind,at,direction,strength,count,Vector2.ZERO,spatial_scale)
 
 func _draw() -> void:
 	if _layout.is_empty():
@@ -214,6 +284,16 @@ func _draw_architectural_backing() -> void:
 	for x in [5254.0,5498.0]:
 		draw_line(Vector2(x,1136), Vector2(x,1904), Color("4f5b5b"), 8.0, true)
 		draw_line(Vector2(x-3,1136), Vector2(x-3,1904), Color("b39c72"), 2.0, true)
+	# Clean recesses remain in place while the independent leaves move. Nothing
+	# painted into this backing claims the opening is physically passable.
+	for spec in _layout.get("machines", []):
+		if String(spec.id) == "salvage_lift":continue
+		var centre := Vector2(float(spec.closed_position[0]),float(spec.closed_position[1]))
+		var size := Vector2(float(spec.size[0]),float(spec.size[1]))
+		for side in [-1.0,1.0]:
+			var x: float = centre.x+float(side)*(size.x/2.0+5.0)
+			draw_line(Vector2(x,float(spec.open_position[1])-size.y/2.0),Vector2(x,centre.y+size.y/2.0),Color("302e2b"),5.0,true)
+			draw_line(Vector2(x+side*2.0,float(spec.open_position[1])-size.y/2.0),Vector2(x+side*2.0,centre.y+size.y/2.0),Color("9c8057"),1.2,true)
 	for x in range(2500, 6030, 384):
 		var intensity := float(_environment.get("power_fraction",0.15))
 		var lamp_colour := Color(1.0,0.55,0.23,0.24+intensity*0.7)
@@ -229,8 +309,11 @@ func _draw_surface(rect: Rect2, kind: String) -> void:
 		var y := rect.position.y
 		while y < rect.end.y:
 			var height := minf(128.0,rect.end.y-y)
-			var width := minf(rect.size.x,128.0)
-			draw_texture_rect_region(_textures.gallery_backing,Rect2(rect.position.x,y,width,height),Rect2(1120,256,width*2.0,height*2.0),Color(0.72,0.72,0.72,1.0))
+			var x := rect.position.x
+			while x < rect.end.x:
+				var width := minf(rect.end.x-x,128.0)
+				draw_texture_rect_region(_textures.gallery_backing,Rect2(x,y,width,height),Rect2(1120,256,width*2.0,height*2.0),Color(0.72,0.72,0.72,1.0))
+				x += width
 			y += height
 	elif _textures.has("platform_trim"):
 		draw_texture_rect_region(_textures.platform_trim,rect,Rect2(0,140,2172,72),Color(0.8,0.8,0.8,1.0))
@@ -251,26 +334,39 @@ func _draw_machine_observations() -> void:
 		var pose: Vector2 = _machine_visuals[spec.id].position if _machine_visuals.has(spec.id) else Vector2(float(spec.closed_position[0]),float(spec.closed_position[1]))
 		var size := Vector2(float(spec.size[0]),float(spec.size[1]))
 		var rect := Rect2(pose-size/2.0,size)
-		draw_rect(rect,Color("66594b"))
-		draw_rect(rect,Color("b39a70"),false,2.0)
 		if String(spec.id) != "salvage_lift":
-			for y in range(int(rect.position.y)+8,int(rect.end.y),18):
-				draw_line(Vector2(rect.position.x+4,y),Vector2(rect.end.x-4,y-6),Color("b79255"),3.0,true)
+			if not _textures.has("pressure_leaf"):
+				draw_rect(rect,Color("66594b"))
+				draw_rect(rect,Color("b39a70"),false,2.0)
 		else:
+			if _textures.has("platform_trim"):
+				draw_texture_rect_region(_textures.platform_trim,rect,Rect2(0,140,768,72))
+			else:draw_rect(rect,Color("66594b"))
 			draw_line(rect.position,rect.position+Vector2(size.x,0),Color("c6b891"),3.0,true)
 			var button := pose+Vector2(0,-76)
 			draw_line(pose-Vector2(0,12),button+Vector2(0,15),Color("665e4d"),4.0,true)
-			draw_rect(Rect2(button-Vector2(12,15),Vector2(24,30)),Color("263e40"))
-			draw_rect(Rect2(button-Vector2(7,10),Vector2(14,12)),Color("7bddd2"))
+			_draw_control(button,Color("7bddd2"),false)
+
+func _draw_control(pos: Vector2, colour: Color, compact: bool) -> void:
+	var size := Vector2(22,36) if compact else Vector2(38,62)
+	if _textures.has("console"):
+		draw_texture_rect_region(_textures.console,Rect2(pos-size/2.0,size),Rect2(54,13,932,1509))
+	else:draw_rect(Rect2(pos-size/2.0,size),Color("253338"))
+	var at := pos+Vector2(0,-size.y*0.24)
+	var width := size.x*0.48
+	var power := clampf(float(_environment.get("power_fraction",0.0)),0.0,1.0)
+	var pressure := clampf(float(_environment.get("pressure_pa",12000.0))/101325.0,0.0,1.0)
+	draw_line(at-Vector2(width/2.0,2),at+Vector2(width*(power-0.5),-2),Color(colour,0.85),1.5,true)
+	draw_line(at-Vector2(width/2.0,-2),at+Vector2(width*(pressure-0.5),2),Color(0.45,0.73,0.76,0.72),1.0,true)
+	draw_circle(pos+Vector2(size.x*0.2,size.y*0.03),1.6,colour,true,-1.0,true)
 
 func _draw_anchors() -> void:
-	for id in ["gate_control","service_control","gate_control_inside","service_control_inside","power","gravity","charge"]:
+	for id in ["gate_control","service_control","gate_control_inside","service_control_inside","power","gravity","charge","lift_lower","lift_upper"]:
+		if not _layout.anchors.has(id):continue
 		var a: Array = _layout.anchors[id]
 		var pos := Vector2(float(a[0]),float(a[1]))
 		var colour := Color("58bdc0") if id in ["charge","service_control"] else Color("e3af68")
-		draw_rect(Rect2(pos-Vector2(13,20),Vector2(26,40)),Color("253338"))
-		draw_rect(Rect2(pos-Vector2(9,15),Vector2(18,15)),Color(colour,0.65))
-		draw_circle(pos+Vector2(0,10),3.0,colour,true,-1.0,true)
+		_draw_control(pos,colour,String(id).begins_with("service"))
 	if not bool(_environment.get("salvage_collected",false)):
 		var a: Array = _layout.anchors.salvage
 		var pos := Vector2(float(a[0]),float(a[1]))

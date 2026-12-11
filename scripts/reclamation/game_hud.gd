@@ -36,7 +36,7 @@ func _ready() -> void:
 	var footer := PanelContainer.new();footer.position = Vector2(24,995);footer.size = Vector2(1872,61)
 	footer.add_theme_stylebox_override("panel",_panel(Color(0.02,0.034,0.044,0.9),Color(0.18,0.3,0.32,0.5)))
 	add_child(footer); var f := VBoxContainer.new();footer.add_child(f)
-	_label(f,"controls","W thrust · A/D turn · Q/E lateral · Shift brake · X secure · G deploy/recover · F interact · 1–4 actors · F1 help · F2 settings · F5 save · F9 load",16,Color("b7c5c1"))
+	_label(f,"controls","W thrust · A/D turn · Q/E lateral · R upright · Shift brake · X secure · G deploy/recover · F interact · 1–4 actors · F1 help · F2 settings · F5 save · F9 load",16,Color("b7c5c1"))
 	_label(f,"interaction","",16,Color("8ce0d1"))
 	var message := Label.new(); message.position=Vector2(460,905);message.size=Vector2(1000,70);message.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	message.add_theme_font_size_override("font_size",21);message.add_theme_color_override("font_color",Color("ead5a2"));message.add_theme_color_override("font_shadow_color",Color(0,0,0,0.85));message.add_theme_constant_override("shadow_offset_x",2);message.add_theme_constant_override("shadow_offset_y",2)
@@ -67,7 +67,7 @@ func _build_help() -> void:
 	add_child(help_panel);var box:=VBoxContainer.new();box.add_theme_constant_override("separation",17);help_panel.add_child(box)
 	_label(box,"help_title","THE MOORING LOOM  /  FIELD NOTES",27,Color("e3c38c"))
 	var text:=Label.new();text.add_theme_font_size_override("font_size",19);text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;text.custom_minimum_size=Vector2(950,510)
-	text.text="A derelict mooring frame hangs inside an older orbital. Your relay operates four machines. Select one by number. The others remain in place and keep drawing power.\n\n1  Kestrel spacecraft: W thrust, A/D rotate, Q/E lateral jets, Shift strong airbrake. Land on the amber berth and X to secure or release.\n2  Mote drone: same controls at compact scale. G releases the cradle, or recovers near a slow spacecraft. Reach the high service shutter and F to open it.\n3  Tumbler: A/D rolls, hold W to charge the flywheel, Space to hop, R to counterspin and recover.\n4  Rook buggy: A/D drives actual sprung wheels, Space hops, Q/E leans in air, Shift brakes.\n\nRestore the service generator inside the gallery with F. Power enables the main gate, lift, artificial gravity, charging and air reserve. F operates nearby controls and collects the archive salvage upstairs. Open gates vent real gas; gravity failure changes actual planar forces. Robots use energy rather than breathing oxygen.\n\nReturn the drone to its spacecraft cradle, G to recover it, select1 and X to release the berth. Save with F5 and resume with F9. F2 opens flight assistance, camera, survival and quality settings. Mouse wheel adjusts zoom."
+	text.text="A derelict mooring frame hangs inside an older orbital. Your relay operates four machines. Select one by number. The others remain in place and keep drawing power.\n\n1  Kestrel spacecraft: W thrust, A/D rotate, Q/E lateral jets, R upright assist, Shift strong airbrake. Land on the amber berth and X to secure or release.\n2  Mote drone: same controls at compact scale. G releases the cradle, or recovers near a slow spacecraft. Reach the high service shutter and F to open it.\n3  Tumbler: A/D rolls, hold W to charge the flywheel, Space to hop, R to counterspin and recover.\n4  Rook buggy: A/D drives actual sprung wheels, Space hops, Q/E leans in air, Shift brakes.\n\nRestore the service generator inside the gallery with F. Power enables the main gate, lift, artificial gravity, charging and air reserve. F operates nearby controls and collects the archive salvage upstairs. Open gates vent real gas; gravity failure changes actual planar forces. Robots use energy rather than breathing oxygen.\n\nReturn the drone to its spacecraft cradle, G to recover it, select1 and X to release the berth. Save with F5 and resume with F9. F2 opens flight assistance, camera, survival and quality settings. Mouse wheel adjusts zoom."
 	box.add_child(text);_button(box,"Close field notes  [F1]","help")
 
 func _build_settings() -> void:
@@ -78,14 +78,15 @@ func _build_settings() -> void:
 	_option(box,"Flight assistance","assistance",["assisted","damped","drift","vector"])
 	_option(box,"Camera profile","camera_profile",["flight","exploration","precision","comfort"])
 	_option(box,"Actor camera handoff","camera_handoff",["smooth","calm","instant"])
-	_slider(box,"Camera zoom","camera_zoom",0.45,2.2,0.05,1.0)
+	_slider(box,"Camera zoom","camera_zoom",0.45,1.8,0.05,1.0)
 	_slider(box,"Camera response","camera_follow_speed",2.0,12.0,0.5,5.0)
-	_slider(box,"Flight lookahead (seconds)","camera_lookahead_s",0.0,1.5,0.05,0.45)
+	_slider(box,"Flight lookahead (seconds)","camera_lookahead_s",0.0,0.8,0.05,0.45)
 	_option(box,"Survival complexity","survival",["relaxed","standard","survival"])
 	_option(box,"Graphical detail","quality",["high","medium","low"])
 	_option(box,"Frame cap","frame_cap",["60","120","unlimited"])
 	_label(box,"settings_note","Vector assistance gives direct WASD flight guidance. Assisted flight uses body thrust and rapid attitude control; Damped and Drift provide progressively less automatic stabilisation.",16,Color("a6bdbc"),true)
 	var row:=HBoxContainer.new();box.add_child(row);_button(row,"Save expedition  [F5]","save");_button(row,"Load expedition  [F9]","load");_button(row,"Resume  [F2]","settings")
+	_button(box,"New expedition — archive current world and previous save","new_expedition")
 
 func _option(parent: Node, title: String, key: String, values: Array) -> void:
 	var row:=HBoxContainer.new();parent.add_child(row)
@@ -116,10 +117,17 @@ func sync_settings(settings: Dictionary) -> void:
 
 func toggle_help() -> void:
 	help_panel.visible=not help_panel.visible
-	if help_panel.visible:settings_panel.visible=false
+	if help_panel.visible:
+		settings_panel.visible=false
+		var buttons: Array=help_panel.find_children("*","Button",true,false)
+		if not buttons.is_empty():buttons[0].grab_focus.call_deferred()
+	else:get_viewport().gui_release_focus()
 func toggle_settings() -> void:
 	settings_panel.visible=not settings_panel.visible
-	if settings_panel.visible:help_panel.visible=false
+	if settings_panel.visible:
+		help_panel.visible=false
+		labels.assistance.grab_focus.call_deferred()
+	else:get_viewport().gui_release_focus()
 func menu_visible() -> bool:
 	return settings_panel.visible or help_panel.visible
 func update_state(data: Dictionary) -> void:
