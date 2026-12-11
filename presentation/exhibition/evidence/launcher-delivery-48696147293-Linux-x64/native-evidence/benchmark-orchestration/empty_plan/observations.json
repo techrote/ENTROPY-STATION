@@ -1,0 +1,231 @@
+{
+	"acceptance": "OBSERVATION_ONLY_OWNER_REVIEW_REQUIRED",
+	"benchmark": {
+		"actual_readback_size": [
+			0,
+			0
+		],
+		"archive_chunks": [],
+		"archive_missing_frames": 0,
+		"archive_write_failures": 0,
+		"archived_frame_count": 0,
+		"automatic_target_acceptance": false,
+		"cancelled": false,
+		"capture_wall_duration_s": 0.0,
+		"checkpoint_overhead": "Trace exports are labelled capture_export and retained in raw history. Compare sustained_motion separately; transitions are preserved. Final export after capture is not timed.",
+		"cumulative_summary_scope": "Retained ring tail only; inspect archive_chunks for the entire campaign and each scene/quality.",
+		"duration_semantics": "Requested seconds are total dwell divided across scenarios; recorded transitions add to wall duration.",
+		"errors": [
+			"Benchmark plan is empty; refusing to start an observation."
+		],
+		"frame_cap": 60,
+		"headless_orchestration": true,
+		"logical_viewport_size": [
+			1920.0,
+			1080.0
+		],
+		"maximum_sample_capacity": 36000,
+		"motion": "Read-only visual fixture: continuous actor, camera and survey-light paths; no physics simulation.",
+		"output_directory": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/native-evidence/benchmark-orchestration/empty_plan",
+		"quantile_scope": "Exact nearest-rank quantiles per retained context segment and archived chunk. A view split across chunks has separate exact distributions; no combined quantile is invented.",
+		"raw_history_complete_on_disk": true,
+		"readback_performed": false,
+		"renderer": {
+			"adapter": "",
+			"api_version": "",
+			"classification": "headless_functional",
+			"cpu": "AMD EPYC 7763 64-Core Processor",
+			"cpu_threads": 4,
+			"device_type": 0,
+			"display_server": "headless",
+			"engine_version": {
+				"build": "official",
+				"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+				"hex": 263938,
+				"major": 4,
+				"minor": 7,
+				"patch": 2,
+				"status": "stable",
+				"string": "4.7.2-stable (official)",
+				"timestamp": 0
+			},
+			"hardware_acceptance_claimed": false,
+			"os": "Linux",
+			"rendering_method": "forward_plus",
+			"vendor": ""
+		},
+		"renderer_classification": "headless_functional",
+		"requested_dwell_s": 1.5,
+		"requested_readback_size": [
+			1920,
+			1080
+		],
+		"requested_rendering_method": "forward_plus",
+		"sample_capacity": 36000,
+		"scenario_archive_coverage": [],
+		"scenario_receipts": [],
+		"scenarios": [],
+		"schema_version": 1,
+		"single_initial_warmup_s": 0.1,
+		"source_identity": {
+			"benchmark_runner_sha256": "0cb823717f46ea92ecabffd9d71d12aa8e52d36536e7c69b778fcd5fc55c0cab",
+			"entry_script_sha256": "cbcef71d0c27937058fc0be01e2dbfc13e3f02c1bdf2b6d097a69e44fc99fc55",
+			"qualification": "Source identity file not supplied",
+			"source_commit": "UNRECORDED_SOURCE_CHECKOUT",
+			"source_tree": "UNRECORDED"
+		},
+		"status": "FAILED",
+		"transition_drained": true,
+		"transition_pending_at_shutdown": false,
+		"vsync_mode": null
+	},
+	"captured_wall_duration_s": 0.0,
+	"context": {
+		"environment_id": "es:ossuary_conduit",
+		"motion_source": "visual_mock",
+		"projection": "side",
+		"quality": "balanced",
+		"source_revision": "source checkout: see git HEAD",
+		"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+		"target_is_measurement": false
+	},
+	"context_evicted_samples": 0,
+	"context_segments": [
+		{
+			"context": {
+				"environment_id": "es:ossuary_conduit",
+				"motion_source": "visual_mock",
+				"projection": "side",
+				"quality": "balanced",
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false
+			},
+			"id": 0,
+			"retained_frames": 0
+		}
+	],
+	"cpu_timestamp_samples": 0,
+	"frames_over_16_667_ms": 0,
+	"frames_over_8_333_ms": 0,
+	"frames_seen": 0,
+	"gpu_timestamp_samples": 0,
+	"hitches_over_100_ms": 0,
+	"hitches_over_50_ms": 0,
+	"mean_fps_from_wall_intervals": 0.0,
+	"measurement_notes": [
+		"Wall frame intervals include pacing, scheduling and all work, and are not GPU time.",
+		"Viewport GPU timestamps cover this viewport only; 0/unsupported values are missing.",
+		"Render CPU adds shared frame-setup work once; script and simulation CPU are not included.",
+		"Particles and translucent overdraw need external GPU capture for causal attribution.",
+		"Warmup is excluded explicitly; scene-transition hitches after warmup remain in this capture.",
+		"Ring retains the newest samples when full; export before overwriting if every frame is needed.",
+		"Raw frame segment IDs preserve the scene/quality context at sample time; summary context is the current view.",
+		"GPU timestamps can lag wall intervals; use steady segments for causal comparisons, not one-frame alignment."
+	],
+	"mission": "ES-LAYERED-VISUAL-RENAISSANCE-002",
+	"render_counters": {
+		"buffer_memory_bytes": 0,
+		"draw_calls": 0,
+		"note": "Engine estimates, not a full GPU residency or utilization measurement.",
+		"objects": 0,
+		"primitives": 0,
+		"texture_memory_bytes": 0,
+		"video_memory_bytes": 0
+	},
+	"renderer": {
+		"adapter": "",
+		"api_version": "",
+		"classification": "headless_functional",
+		"cpu": "AMD EPYC 7763 64-Core Processor",
+		"cpu_threads": 4,
+		"device_type": 0,
+		"display_server": "headless",
+		"engine_version": {
+			"build": "official",
+			"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+			"hex": 263938,
+			"major": 4,
+			"minor": 7,
+			"patch": 2,
+			"status": "stable",
+			"string": "4.7.2-stable (official)",
+			"timestamp": 0
+		},
+		"hardware_acceptance_claimed": false,
+		"os": "Linux",
+		"rendering_method": "forward_plus",
+		"vendor": ""
+	},
+	"retained_frames": 0,
+	"ring_overwritten": 0,
+	"sample_capacity": 7200,
+	"samples": [],
+	"samples_recorded": 0,
+	"schema_version": 1,
+	"segments": [
+		{
+			"context": {
+				"environment_id": "es:ossuary_conduit",
+				"motion_source": "visual_mock",
+				"projection": "side",
+				"quality": "balanced",
+				"source_revision": "source checkout: see git HEAD",
+				"target": "Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
+				"target_is_measurement": false
+			},
+			"frames": 0,
+			"gpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"id": 0,
+			"render_cpu_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			},
+			"wall_duration_s": 0.0,
+			"wall_frame_ms": {
+				"count": 0,
+				"max": null,
+				"p50": null,
+				"p95": null,
+				"p99": null
+			}
+		}
+	],
+	"started_at_utc": "2026-12-11 02:12:40",
+	"target_120_over_budget_fraction": 0.0,
+	"target_60_over_budget_fraction": 0.0,
+	"viewport_gpu_ms": {
+		"available": false,
+		"count": 0,
+		"max": null,
+		"p50": null,
+		"p95": null,
+		"p99": null
+	},
+	"viewport_render_cpu_plus_setup_ms": {
+		"available": false,
+		"count": 0,
+		"max": null,
+		"p50": null,
+		"p95": null,
+		"p99": null
+	},
+	"wall_frame_ms": {
+		"available": false,
+		"count": 0,
+		"max": null,
+		"p50": null,
+		"p95": null,
+		"p99": null
+	},
+	"warmup_frames_excluded": 120
+}

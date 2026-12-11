@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "FAIL",
+  "classification": "native_os_shipped_launcher_headless_layout",
+  "platform": "Linux",
+  "launcher": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/launcher delivery/ENTROPY-STATION-Visual002-Linux-x64-2ec747fa1e9d/000PLAY.sh",
+  "launcher_sha256": "d0a34d946d6501ba75039011fb6195a0f56182c1d7a81e34b42c65babd19ee9f",
+  "mode": "--portable-smoke",
+  "command": [
+    "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/launcher delivery/ENTROPY-STATION-Visual002-Linux-x64-2ec747fa1e9d/000PLAY.sh",
+    "--portable-smoke",
+    "--launcher-witness=argument with spaces",
+    "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+    "--launcher-literal=semi;colon&literal",
+    "--launcher-empty="
+  ],
+  "caller_cwd": "/tmp/es-portable-unrelated-cwd-lb66m7hd",
+  "caller_cwd_unrelated_to_package": true,
+  "package_path_contains_spaces": true,
+  "fixed_diagnostic_command_observed": false,
+  "expected_user_arguments": [
+    "--portable-smoke",
+    "--launcher-witness=argument with spaces",
+    "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+    "--launcher-literal=semi;colon&literal",
+    "--launcher-empty="
+  ],
+  "actual_user_arguments": [
+    "--portable-smoke",
+    "--launcher-witness=argument with spaces",
+    "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+    "--launcher-literal=semi;colon&literal",
+    "--launcher-empty="
+  ],
+  "user_arguments_preserved": true,
+  "project_root": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/launcher delivery/ENTROPY-STATION-Visual002-Linux-x64-2ec747fa1e9d/project/",
+  "project_root_matches_package": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "engine_error_count": 0,
+  "scene_probe_ran": true,
+  "scene_assertions_passed": true,
+  "scene_probe": {
+    "checks": 6,
+    "classification": "native_os_headless_layout_validation",
+    "failures": [],
+    "invocation": {
+      "engine_arguments": [
+        "--script",
+        "res://tests/visual/portable_smoke.gd"
+      ],
+      "headless": true,
+      "project_root": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/launcher delivery/ENTROPY-STATION-Visual002-Linux-x64-2ec747fa1e9d/project/",
+      "user_arguments": [
+        "--portable-smoke",
+        "--launcher-witness=argument with spaces",
+        "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+        "--launcher-literal=semi;colon&literal",
+        "--launcher-empty="
+      ]
+    },
+    "rendered_hardware_acceptance": false
+  },
+  "hardware_rendered_acceptance": false,
+  "ordinary_graphical_startup_measured": false,
+  "log": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/launcher delivery/ENTROPY-STATION-Visual002-Linux-x64-2ec747fa1e9d/PORTABLE_SMOKE.log",
+  "scope": "Actual shipped launcher, native OS, unrelated caller cwd, fixed headless scene/streaming diagnostic; not hardware or ordinary gameplay acceptance."
+}
