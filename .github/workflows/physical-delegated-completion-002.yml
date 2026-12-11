@@ -1,0 +1,84 @@
+name: ES-PHYSICAL-005 delegated matched momentum qualification
+on:
+  push:
+    branches: [experimental/physical-backend-005-completion-002]
+    paths:
+      - .github/workflows/physical-delegated-completion-002.yml
+      - tools/physical/delegated_completion_002_ci.json
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  CARGO_INCREMENTAL: "0"
+concurrency:
+  group: es-delegated-002-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    name: Matched ${{ matrix.momentum }} / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        momentum: [state-joints-v1, state-joints-v2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate source and preserved helper requirements
+        run: |
+          python tools/validate_foundation.py
+          python -m unittest discover -s tests/physical -p "test_*.py" -q
+      - name: Install exact compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Build matched stock collision and cooperative scheduling candidate
+        run: python tools/physical/native_collision_build_005.py --mode stock-rebuild --momentum-mode ${{ matrix.momentum }} --cooperative-bvh-join --engine 4.7.2-stable --work "${{ runner.temp }}/es-completion-build" --cache "${{ runner.temp }}/es-completion-cache" --output artifacts/completion/native --jobs 2 --profile release
+      - name: Qualify actual application original1633 original148 and reciprocal controls
+        run: python tools/physical/qualify_momentum_runtime_005.py --native-candidate artifacts/completion/native/native-candidate.json --stage "${{ runner.temp }}/es-completion-runtime" --cache "${{ runner.temp }}/es-completion-cache" --output artifacts/completion/application
+      - name: Retain complete original collision population
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/completion/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          ES_STAGE: ${{ runner.temp }}/es-completion-collision
+          ES_CACHE: ${{ runner.temp }}/es-completion-cache
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          code=subprocess.call([sys.executable,'tools/physical/native_collision_qualify_005.py','--engine','4.7.2-stable','--native-candidate','artifacts/completion/native/native-candidate.json','--stage',os.environ['ES_STAGE'],'--cache',os.environ['ES_CACHE'],'--output','artifacts/completion/collision'])
+          p=Path('artifacts/completion/collision/collision005-qualification.json')
+          r=json.loads(p.read_text()) if p.is_file() else {}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+              f.write('Original collision population: '+str(r.get('checks'))+' checks, '+str(r.get('failures'))+' failures; actual exit '+str(code)+'. Draft/HOLD.\n')
+          if code not in (0,1) or r.get('status') not in ('COMPLETE_BOUNDED_PASS','COMPLETE_ADVERSE') or r.get('checks')!=3737:raise SystemExit(2)
+      - name: Build unchanged original synchronized native momentum oracle
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/completion/native/native-candidate.json') != '' }}
+        run: python tools/physical/native_momentum_005.py build --mode ${{ matrix.momentum }} --precision f32 --ccd-mode prior --work "${{ runner.temp }}/es-completion-oracle" --cache "${{ runner.temp }}/es-completion-cache" --reports "${{ runner.temp }}/es-completion-oracle-reports"
+      - name: Preserve original120 and deliberate gyro-disabled negative control
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/completion/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          ES_WORK: ${{ runner.temp }}/es-completion-oracle
+          ES_REPORTS: ${{ runner.temp }}/es-completion-oracle-reports
+        run: |
+          import json, os, shutil, subprocess, sys
+          from pathlib import Path
+          code=subprocess.call([sys.executable,'tools/physical/native_momentum_005.py','probe','--work',os.environ['ES_WORK'],'--reports',os.environ['ES_REPORTS']])
+          reports=Path(os.environ['ES_REPORTS'])
+          result=json.loads((reports/'momentum-qualification.json').read_text())
+          shutil.copytree(reports,'artifacts/completion/native-oracle',dirs_exist_ok=True)
+          if code not in (0,1) or result.get('checks')!=120:raise SystemExit(2)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+              f.write('Original120 retained with actual probe exit '+str(code)+'. Expected gyro-off negatives remain separate from unexpected failures. Native original angular bound remains0.001.\n')
+      - name: Export exact native candidate and execute from fresh extraction
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/completion/native/native-candidate.json') != '' }}
+        run: python tools/physical/package_evaluator.py --include-reciprocal-support --engine 4.7.2-stable --native-candidate artifacts/completion/native/native-candidate.json --stage "${{ runner.temp }}/es-completion-export" --cache "${{ runner.temp }}/es-completion-cache" --output artifacts/completion/portable
+      - name: Retain source identity native binaries actual failures and portable evaluators
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: completion002-${{ matrix.momentum }}-${{ matrix.os }}
+          path: artifacts/completion
+          if-no-files-found: error
+          retention-days: 30
