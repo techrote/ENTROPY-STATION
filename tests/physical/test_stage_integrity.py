@@ -199,7 +199,7 @@ class StageIntegrityFixtures(unittest.TestCase):
         relative = "addons/godot-rapier3d/logo_square_3d.png.import"
         # Exact upstream Godot metadata contains a multi-line Variant dictionary.
         # Python ConfigParser rejects its closing brace; keep that real syntax.
-        fixture = ROOT / "tests/physical/fixtures/rapier_logo_square_3d.png.import"
+        fixture = ROOT / "tests/physical/fixtures/rapier_logo_square_3d_import.txt"
         upstream = fixture.read_bytes()
         generated = (upstream.decode("utf-8")
                      .replace('importer="texture"', 'importer="' + importer + '"', 1)
