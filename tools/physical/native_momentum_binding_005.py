@@ -1,7 +1,9 @@
 """Authenticate the exact built native source used by the unchanged momentum oracle."""
 from __future__ import annotations
 
+import copy
 import json
+import tomllib
 from pathlib import Path
 
 from native_candidate import checked_file, digest, read_json, relative
@@ -12,7 +14,14 @@ def source_rows(root: Path) -> list[dict]:
              if not any(part in ("target", ".git") for part in p.relative_to(root).parts)]
     files.extend(p for p in (root / "Cargo.toml", root / "Cargo.lock") if p.is_file())
     return [{"path": p.relative_to(root).as_posix(), "bytes": p.stat().st_size,
-             "sha256": digest(p)} for p in sorted(files)]
+             "sha256": digest(p)} for p in sorted(files, key=lambda p: p.relative_to(root).as_posix())]
+
+
+def canonical_rows(rows: list[dict]) -> list[dict]:
+    """Inventory order follows host Path semantics; file identities do not."""
+    if len({row["path"] for row in rows}) != len(rows):
+        raise ValueError("Native source inventory contains duplicate paths")
+    return sorted(rows, key=lambda row: row["path"])
 
 
 def authenticate_binding(manifest_path: Path, source_work: Path) -> dict:
@@ -45,7 +54,7 @@ def authenticate_binding(manifest_path: Path, source_work: Path) -> dict:
             local = root / relative(row["path"])
             if not local.resolve(strict=True).is_relative_to(root.resolve(strict=True)):
                 raise ValueError("Native source escaped its authenticated crate")
-        if source_rows(root) != expected:
+        if source_rows(root) != canonical_rows(expected):
             raise ValueError("Actual native source differs from the four-library build: " + name)
         roots[name] = root
     files = manifest.get("files", [])
@@ -89,5 +98,44 @@ def overlay_bound_crate(binding: dict, name: str, destination: Path) -> None:
         target = destination / relative(row["path"])
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(source.read_bytes())
-    if source_rows(destination) != expected:
+    if source_rows(destination) != canonical_rows(expected):
         raise ValueError("Source-bound native crate copy failed byte authentication: " + name)
+
+
+def relocated_wrapper(binding: dict, destination: Path) -> list[dict]:
+    """Copy authenticated wrapper files; translate only generated patch paths."""
+    if destination.exists():
+        raise ValueError("Metadata wrapper destination must not exist")
+    original = binding["roots"]["godot-rapier-wrapper"]
+    for row in binding["inventory"]["godot-rapier-wrapper"]:
+        source = checked_file(original, row["path"], row["sha256"], row["bytes"])
+        target = destination / row["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source.read_bytes())
+    manifest = destination / "Cargo.toml"
+    text = manifest.read_bytes().decode("utf-8")
+    before = tomllib.loads(text)
+    expected = copy.deepcopy(before)
+    patches = before.get("patch", {}).get("crates-io", {})
+    names = set(binding["roots"]) - {"godot-rapier-wrapper"}
+    if set(patches) != names:
+        raise ValueError("Wrapper patch set differs from authenticated native sources")
+    translations = []
+    for name in sorted(names):
+        spec = patches[name]
+        if set(spec) != {"path"} or not isinstance(spec["path"], str):
+            raise ValueError("Only the native builder's path-only patches may be relocated")
+        old_path = spec["path"]
+        new_path = str(binding["roots"][name].resolve(strict=True))
+        old_line = name + " = { path = " + json.dumps(old_path) + " }"
+        new_line = name + " = { path = " + json.dumps(new_path) + " }"
+        if text.count(old_line) != 1:
+            raise ValueError("Native builder patch declaration is not uniquely identified: " + name)
+        text = text.replace(old_line, new_line, 1)
+        expected["patch"]["crates-io"][name]["path"] = new_path
+        translations.append({"crate": name, "original_path": old_path, "metadata_path": new_path})
+    if tomllib.loads(text) != expected:
+        raise ValueError("Metadata relocation changed more than native patch paths")
+    manifest.write_bytes(text.encode("utf-8"))
+    return translations
+

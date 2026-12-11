@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_PREPARATION_ONLY_NOT_COMPILED_OR_QUALIFIED",
+  "disabled_selectors_exact_match_D021_archived_native_sources": true,
+  "all_2d_sources_unchanged": true,
+  "changed_native_files": [
+    {
+      "crate": "rapier3d",
+      "path": "src/dynamics/ccd/ccd_solver.rs",
+      "before": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+      "after": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171"
+    },
+    {
+      "crate": "rapier3d",
+      "path": "src/geometry/narrow_phase/pair_update.rs",
+      "before": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016",
+      "after": "103aac56e5cc000efb60cc674b1450b815f0a368c95284a7b6fe752ef7495b8b"
+    },
+    {
+      "crate": "parry3d",
+      "path": "src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+      "before": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c",
+      "after": "7d6c7960ea668794c89ac561110b52a120a86436d62b5828ad4a08d2f6de87a2"
+    }
+  ],
+  "source_files_per_crate": {
+    "rapier2d": 285,
+    "rapier3d": 323,
+    "parry3d": 431
+  },
+  "input_donor_files": [
+    {
+      "role": "collision",
+      "ref": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+      "path": "tools/physical/native_capsule_support_005.py",
+      "sha": "aeece0e777a2ed46530233b458f0ea27dbc79e9e"
+    },
+    {
+      "role": "collision",
+      "ref": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+      "path": "addons/rapier/experiments/collision-005/capsule_speculative_support.rs.inc",
+      "sha": "0e66e5b8c19c401fc6f7779cac83d860d70d9694"
+    },
+    {
+      "role": "collision",
+      "ref": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+      "path": "addons/rapier/experiments/collision-005/capsule_feature_reach.rs.inc",
+      "sha": "2ffad866159ee1a6f01f49745f3cdfa61bd5ef7b"
+    },
+    {
+      "role": "collision",
+      "ref": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+      "path": "tools/physical/native_capsule_empty_scope_005.py",
+      "sha": "b477b6a19267d76054dee9ab2e93901b304021aa"
+    },
+    {
+      "role": "collision",
+      "ref": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+      "path": "tools/physical/native_contact_recycle_005.py",
+      "sha": "3c66433baf5c3c6c491e501a7bc9a87c23ddae9f"
+    },
+    {
+      "role": "momentum",
+      "ref": "d52c057d542b1ec92da293e3707c9649973f94bb",
+      "path": "tools/physical/native_ccd_momentum_005.py",
+      "sha": "0bc6ec4f8e03b4ce6892e72f43a65e9fadf4a1c0"
+    },
+    {
+      "role": "momentum",
+      "ref": "ef99e48adfb7f1d4c89473465620fe3ad585b609",
+      "path": "tools/physical/native_momentum_binding_005.py",
+      "sha": "6341caa3d88675a6c66fe6c155ae0a0dc600bc5c"
+    },
+    {
+      "role": "momentum",
+      "ref": "ef99e48adfb7f1d4c89473465620fe3ad585b609",
+      "path": "tools/physical/native_momentum_005.py",
+      "sha": "ff19cf81a47ad5c585504e1f72941571eca09d76"
+    },
+    {
+      "role": "momentum",
+      "ref": "ef99e48adfb7f1d4c89473465620fe3ad585b609",
+      "path": "tools/physical/audit_native_wrapper_features_005.py",
+      "sha": "eef7b66bab484c368eb98cbd5eb48d641ccebb46"
+    },
+    {
+      "role": "base",
+      "ref": "bf0f6e15d832aac19f76c39a9f5760a8ac40b807",
+      "path": "tools/physical/native_collision_build_005.py",
+      "sha": "545086f6ab87710e811c4237a3b72bc1a66973fd"
+    }
+  ],
+  "new_builder_sha256": "bd6f948f28697fb966bf4e2a7700f875b2f8c5a44771c8786b12fd677fdcf55d",
+  "native_compilation": false,
+  "physical_acceptance": false
+}
