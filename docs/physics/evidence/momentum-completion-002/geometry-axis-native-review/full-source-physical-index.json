@@ -1,0 +1,203 @@
+{
+  "status": "D061_D062_REJECT_BOTH_NATIVE_C_ROUTES_NO_WRAPPER",
+  "frozen_source": "f5c98f33856c180514333be5ce82432f26acb001",
+  "run_id": 48876415279,
+  "published_static_proof_review": "c27041544fbe91c6293f5de5d58d74c25f4ccde6",
+  "artifacts": [
+    {
+      "artifact_id": 16570921834,
+      "artifact_outer_sha256": "f3a43da5e1e8aab5e906d1dc69b559ad8e529be026d8bd035a03c08e1c3d1b79",
+      "source": {
+        "commit": "f5c98f33856c180514333be5ce82432f26acb001",
+        "tree": "f0fb240f23f2d3ac08e854bbbbda0934457bb3b7",
+        "dirty": false
+      },
+      "experimental_derivation": "d047-normal-rotation-continuation-v5",
+      "verified_native_source_files": 1039,
+      "actual_source_inventory_sha256": "3c00774dd6dd7f475a7dc1d92fe1f088db04226f4b6e3ec4723a86e8463fa13f",
+      "source_archive_sha256": "cd539d98da19311926d2a316d366ac76440ff17139580250b7f25e8d80aa5b64",
+      "original120_binary_sha256": "6d2a5175b2ef345b3f3b220008d2f5ae37b19a785bafef49ef3b6266abe8ceb2",
+      "original120_raw_sha256": "678472a1b31fe53660a8ff0827c282305462ac0d1bb21b595acdae30eb67f226",
+      "original120_oracle_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+      "original120_unique_explicit_target_verified": true,
+      "actual_resolved_feature_union_equal_wrapper": true,
+      "positive_passed_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "unexpected_positive_failures": [],
+      "label": "b-plus-c",
+      "source_delta_from_matched_B_or_AB": "Exactly rapier3d/src/dynamics/ccd/sweeps.rs:8420fb52\u219292eaa8a8; all1039 archived rows verified against completed build inventory.",
+      "native120_unchanged_full_records_vs_matched_control": 14,
+      "progress_raw_sha256": "3a6516ff47cc608ca7fe49df3203a7fddb1c2f5c54a4df30630231ed9f6cdd41",
+      "original990_adverse": 13,
+      "progress504_adverse": 50,
+      "query216_adverse": 6
+    },
+    {
+      "artifact_id": 16570721574,
+      "artifact_outer_sha256": "1cd277f7f6e4f80a9d88e7aa6d4686b97e3f54df8e221868125fc9cbc0f2d5b2",
+      "source": {
+        "commit": "f5c98f33856c180514333be5ce82432f26acb001",
+        "tree": "f0fb240f23f2d3ac08e854bbbbda0934457bb3b7",
+        "dirty": false
+      },
+      "experimental_derivation": "d047-normal-rotation-continuation-v5-cache",
+      "verified_native_source_files": 1039,
+      "actual_source_inventory_sha256": "bff3a62dd707912f8f44dbcb4d1f6ada436be69864d436f44d079bca5d43a065",
+      "source_archive_sha256": "476a6bb7e6cd364c49c47fb1f7eaf1baef307b695b5a4aa55e417871d2ef0827",
+      "original120_binary_sha256": "7fafeaed3e379429e880153234d459e8bb170d7761ef6b61d30b15841d0c447f",
+      "original120_raw_sha256": "678472a1b31fe53660a8ff0827c282305462ac0d1bb21b595acdae30eb67f226",
+      "original120_oracle_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+      "original120_unique_explicit_target_verified": true,
+      "actual_resolved_feature_union_equal_wrapper": true,
+      "positive_passed_checks": 114,
+      "negative_control_passed_checks": 4,
+      "negative_control_expected_failed_checks": 2,
+      "unexpected_positive_failures": [],
+      "label": "ab-plus-c",
+      "source_delta_from_matched_B_or_AB": "Exactly rapier3d/src/dynamics/ccd/sweeps.rs:8420fb52\u219292eaa8a8; all1039 archived rows verified against completed build inventory.",
+      "native120_unchanged_full_records_vs_matched_control": 14,
+      "progress_raw_sha256": "3a6516ff47cc608ca7fe49df3203a7fddb1c2f5c54a4df30630231ed9f6cdd41",
+      "original990_adverse": 12,
+      "progress504_adverse": 50,
+      "query216_adverse": 6
+    }
+  ],
+  "cross_route_original120_raw_equal": true,
+  "cross_route_progress72_raw_equal": true,
+  "selected_records": [
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+      "B_C_and_AB_C_complete_record_equal": true,
+      "B_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 7.36247567800774e-07,
+        "peak_linear_momentum_error": 1.7881393432617188e-05,
+        "first_reaction_tick": 1,
+        "nonzero_velocity_exact_pose_stalled_ticks": 239,
+        "final_quarter_actual_com_motion_m": 0.0,
+        "final_quarter_expected_com_motion_m": 0.25,
+        "whole_second_actual_com_motion_m": 0.0013118745991960168,
+        "first_stalled_independent_gap_m": 3.75139042194661e-05
+      },
+      "AB_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 7.36247567800774e-07,
+        "peak_linear_momentum_error": 1.7881393432617188e-05,
+        "first_reaction_tick": 1,
+        "nonzero_velocity_exact_pose_stalled_ticks": 239,
+        "final_quarter_actual_com_motion_m": 0.0,
+        "final_quarter_expected_com_motion_m": 0.25,
+        "whole_second_actual_com_motion_m": 0.0013118745991960168,
+        "first_stalled_independent_gap_m": 3.75139042194661e-05
+      }
+    },
+    {
+      "case": "wren_yaw_tight_nearmiss_60hz",
+      "B_C_and_AB_C_complete_record_equal": true,
+      "B_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 0.0,
+        "peak_linear_momentum_error": 0.0,
+        "first_reaction_tick": null,
+        "nonzero_velocity_exact_pose_stalled_ticks": 0
+      },
+      "AB_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 0.0,
+        "peak_linear_momentum_error": 0.0,
+        "first_reaction_tick": null,
+        "nonzero_velocity_exact_pose_stalled_ticks": 0
+      }
+    },
+    {
+      "case": "wren_yaw15_60hz",
+      "B_C_and_AB_C_complete_record_equal": true,
+      "B_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 0.09134793028057832,
+        "peak_linear_momentum_error": 0.0,
+        "first_reaction_tick": 1,
+        "nonzero_velocity_exact_pose_stalled_ticks": 56,
+        "first_stalled_independent_gap_m": 0.00016132279281411144
+      },
+      "AB_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 0.09134793028057832,
+        "peak_linear_momentum_error": 0.0,
+        "first_reaction_tick": 1,
+        "nonzero_velocity_exact_pose_stalled_ticks": 56,
+        "first_stalled_independent_gap_m": 0.00016132279281411144
+      }
+    },
+    {
+      "case": "wren_yaw45_240hz",
+      "B_C_and_AB_C_complete_record_equal": false,
+      "B_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 0.0,
+        "peak_linear_momentum_error": 0.0,
+        "first_reaction_tick": null,
+        "nonzero_velocity_exact_pose_stalled_ticks": 237,
+        "first_stalled_independent_gap_m": 0.00018311142921456636
+      },
+      "AB_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 0.0028501558907090205,
+        "peak_linear_momentum_error": 0.0,
+        "first_reaction_tick": 2,
+        "nonzero_velocity_exact_pose_stalled_ticks": 238,
+        "first_stalled_independent_gap_m": 0.00018221276104135598
+      }
+    },
+    {
+      "case": "frame2_wren_yaw15_240hz",
+      "B_C_and_AB_C_complete_record_equal": false,
+      "B_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 0.0,
+        "peak_linear_momentum_error": 0.0,
+        "first_reaction_tick": null,
+        "nonzero_velocity_exact_pose_stalled_ticks": 237,
+        "first_stalled_independent_gap_m": 0.00017040371894871953
+      },
+      "AB_C": {
+        "peak_depth_m": 0.0,
+        "peak_angular_momentum_error": 1.543720391543965,
+        "peak_linear_momentum_error": 0.0,
+        "first_reaction_tick": 2,
+        "nonzero_velocity_exact_pose_stalled_ticks": 226,
+        "first_stalled_independent_gap_m": 0.00016116933246657084
+      }
+    }
+  ],
+  "endpoint_scope": "Existing endpoint Impact(1) returns before interval certificate discovery. C improves only its safe-prefix directions. A currently positive gap does not establish that the endpoint Impact result is false; independent geometry at the actual angular endpoint would be required.",
+  "time_scope": "The selected complete physical records prove239 exact pose stalls and zero final-quarter COM travel while published velocity remains about1m/s. Their elapsed_s is nominal tick/hz; actual per-substep clamped dt was not instrumented for C and is not claimed.",
+  "query_adverse_scope": "Six initial_arithmetic_uncertainty conservative-prefix-policy checks remain actual failures across3axes\u00d72orders. They are not negative controls.",
+  "work_observed": {
+    "b-plus-c": {
+      "existing_proof_and_roundoff_unchanged": true,
+      "generated_axes": 142099312,
+      "generation_calls": 11901912,
+      "interval_axis_tests": 151459236,
+      "maximum_generated_axes_per_call": 16,
+      "prefix_axis_tests": 811370,
+      "prefix_support_calls": 1596264,
+      "rational_projection_bounds": 1779809128,
+      "scope": "All executed axis/projection work; original prefix and admission GJK query counts are separately retained"
+    },
+    "ab-plus-c": {
+      "existing_proof_and_roundoff_unchanged": true,
+      "generated_axes": 152697904,
+      "generation_calls": 12564324,
+      "interval_axis_tests": 162893432,
+      "maximum_generated_axes_per_call": 16,
+      "prefix_axis_tests": 624436,
+      "prefix_support_calls": 1244388,
+      "rational_projection_bounds": 1962756264,
+      "scope": "All executed axis/projection work; original prefix and admission GJK query counts are separately retained"
+    }
+  },
+  "timing_scope": "Same-worker timing remains collision-owned and pending; no speed claim is made from counters.",
+  "decision": "Retain D055 selected delivery. Source proof and114positive native120 checks cannot waive50/504 progress failures, retained query failures or supplemental H damage. No actual application/Windows wrapper qualification or new physical variant is authorized."
+}

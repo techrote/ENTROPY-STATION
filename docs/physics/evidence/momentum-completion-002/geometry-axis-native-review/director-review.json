@@ -1,0 +1,142 @@
+{
+  "status": "D061_D062_REJECTED_BOTH_NATIVE_C_ROUTES_D055_RETAINED",
+  "frozen_source": "f5c98f33856c180514333be5ce82432f26acb001",
+  "run_id": 48876415279,
+  "static_peer_commit": "c27041544fbe91c6293f5de5d58d74c25f4ccde6",
+  "artifacts": [
+    {
+      "route": "B+C",
+      "id": 16570921834,
+      "outer_sha256": "f3a43da5e1e8aab5e906d1dc69b559ad8e529be026d8bd035a03c08e1c3d1b79",
+      "native_source_inventory_sha256": "3c00774dd6dd7f475a7dc1d92fe1f088db04226f4b6e3ec4723a86e8463fa13f",
+      "source_files_verified": 1039,
+      "exact_C_delta": "Only rapier3d/src/dynamics/ccd/sweeps.rs:8420fb52\u219292eaa8a8",
+      "original120_binary_sha256": "6d2a5175b2ef345b3f3b220008d2f5ae37b19a785bafef49ef3b6266abe8ceb2",
+      "original120_positive_checks": 114,
+      "gyro_control": "4pass;2expectedfail",
+      "unmodified_oracle_unique_binary_actual_features_verified": true,
+      "unchanged_full_original_records_vs_control": 14,
+      "progress": "50failed/504",
+      "maximum_exact_pose_stall_ticks": 240,
+      "query_contract": "6failed/216"
+    },
+    {
+      "route": "A+B+C",
+      "id": 16570721574,
+      "outer_sha256": "1cd277f7f6e4f80a9d88e7aa6d4686b97e3f54df8e221868125fc9cbc0f2d5b2",
+      "native_source_inventory_sha256": "bff3a62dd707912f8f44dbcb4d1f6ada436be69864d436f44d079bca5d43a065",
+      "source_files_verified": 1039,
+      "exact_C_delta": "Only rapier3d/src/dynamics/ccd/sweeps.rs:8420fb52\u219292eaa8a8",
+      "original120_binary_sha256": "7fafeaed3e379429e880153234d459e8bb170d7761ef6b61d30b15841d0c447f",
+      "original120_positive_checks": 114,
+      "gyro_control": "4pass;2expectedfail",
+      "unmodified_oracle_unique_binary_actual_features_verified": true,
+      "unchanged_full_original_records_vs_control": 14,
+      "progress": "50failed/504",
+      "maximum_exact_pose_stall_ticks": 240,
+      "query_contract": "6failed/216"
+    }
+  ],
+  "original120_raw_equal_between_C_routes": true,
+  "original120_raw_sha256": "678472a1b31fe53660a8ff0827c282305462ac0d1bb21b595acdae30eb67f226",
+  "progress72_raw_equal_between_C_routes": true,
+  "selected_physical_records": [
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+      "C_routes_complete_record_equal": true,
+      "B+C": {
+        "Hpeak": 7.36247567800774e-07,
+        "Ppeak": 1.7881393432617188e-05,
+        "depth_m": 0.0,
+        "reaction_tick": 1,
+        "stalled_ticks": 239
+      },
+      "A+B+C": {
+        "Hpeak": 7.36247567800774e-07,
+        "Ppeak": 1.7881393432617188e-05,
+        "depth_m": 0.0,
+        "reaction_tick": 1,
+        "stalled_ticks": 239
+      }
+    },
+    {
+      "case": "wren_yaw_tight_nearmiss_60hz",
+      "C_routes_complete_record_equal": true,
+      "B+C": {
+        "Hpeak": 0.0,
+        "Ppeak": 0.0,
+        "depth_m": 0.0,
+        "reaction_tick": null,
+        "stalled_ticks": 0
+      },
+      "A+B+C": {
+        "Hpeak": 0.0,
+        "Ppeak": 0.0,
+        "depth_m": 0.0,
+        "reaction_tick": null,
+        "stalled_ticks": 0
+      }
+    },
+    {
+      "case": "wren_yaw15_60hz",
+      "C_routes_complete_record_equal": true,
+      "B+C": {
+        "Hpeak": 0.09134793028057832,
+        "Ppeak": 0.0,
+        "depth_m": 0.0,
+        "reaction_tick": 1,
+        "stalled_ticks": 56
+      },
+      "A+B+C": {
+        "Hpeak": 0.09134793028057832,
+        "Ppeak": 0.0,
+        "depth_m": 0.0,
+        "reaction_tick": 1,
+        "stalled_ticks": 56
+      }
+    },
+    {
+      "case": "wren_yaw45_240hz",
+      "C_routes_complete_record_equal": false,
+      "B+C": {
+        "Hpeak": 0.0,
+        "Ppeak": 0.0,
+        "depth_m": 0.0,
+        "reaction_tick": null,
+        "stalled_ticks": 237
+      },
+      "A+B+C": {
+        "Hpeak": 0.0028501558907090205,
+        "Ppeak": 0.0,
+        "depth_m": 0.0,
+        "reaction_tick": 2,
+        "stalled_ticks": 238
+      }
+    },
+    {
+      "case": "frame2_wren_yaw15_240hz",
+      "C_routes_complete_record_equal": false,
+      "B+C": {
+        "Hpeak": 0.0,
+        "Ppeak": 0.0,
+        "depth_m": 0.0,
+        "reaction_tick": null,
+        "stalled_ticks": 237
+      },
+      "A+B+C": {
+        "Hpeak": 1.543720391543965,
+        "Ppeak": 0.0,
+        "depth_m": 0.0,
+        "reaction_tick": 2,
+        "stalled_ticks": 226
+      }
+    }
+  ],
+  "capsule_progress": "Both routes:239 exact pose stalls,0m final-quarter COM motion vs0.25m expected; whole-secondCOM0.0013118746m. SmallHdoes not qualify frozen motion.",
+  "remaining_query_failures": "Six initial_arithmetic_uncertainty/conservative_prefix_policy checks over3axes\u00d72orders; not negative controls.",
+  "endpoint_limit": "Endpoint Impact(1) returns before interval certification. Current positive gap alone does not prove a false future endpoint. No independent angular-endpoint false-impact claim is made.",
+  "time_limit": "Raw elapsed_s is nominal tick/hz. C actual internal clamped dt was not observed.",
+  "work_limit": "A+B+C original990 records162893432 interval-axis tests and1962756264 rational-projection bounds. Matched timing remains collision-owned; no speed claim here.",
+  "selection": "No wrapper or new physical variant. Original120 preservation cannot waive50progress failures or supplemental H damage. D055 delivery and its unchanged adverse application gates remain selected only within existing scope.",
+  "detail": "Matched source/binary/oracle chain, selected complete records and both full reports retained in this directory."
+}
