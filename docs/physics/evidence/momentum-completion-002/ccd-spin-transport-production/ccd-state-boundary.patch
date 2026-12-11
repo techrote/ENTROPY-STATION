@@ -1,0 +1,66 @@
+--- a/src/dynamics/ccd/ccd_solver.rs
++++ b/src/dynamics/ccd/ccd_solver.rs
+@@ -16,7 +16,8 @@
+ 
+ /// Continuous Collision Detection solver preventing fast objects from tunneling:
+ /// after the solver, bodies that moved more than half their thinnest extent sweep their colliders
+-/// and `next_position` is clamped to the earliest impact — velocities untouched, no re-solve; the
++/// and `next_position` is clamped to the earliest impact. Retained world spin is transported
++/// to the clamped inertia frame without a new impact impulse or re-solve; the
+ /// residual approach resolves next step via speculative contacts.
+ ///
+ /// Fast dynamic bodies sweep against fixed colliders and soft-body meshes; `ccd_enabled` makes a
+@@ -175,7 +176,8 @@
+     /// Runs the continuous-collision pass on all fast bodies and clamps their `next_position`
+     /// to their earliest time of impact: non-bullets sweep the automatic targets (fixed
+     /// colliders and soft-body collision meshes) first, then bullets sweep every (possibly
+-    /// already clamped) body; velocities are never modified. Sensor
++    /// already clamped) body. Linear velocity is unchanged; retained spin momentum
++    /// is transported to the clamped orientation. Sensor
+     /// crossings the narrow phase would miss entirely emit paired `Started`/`Stopped`
+     /// intersection events.
+     #[profiling::function]
+@@ -352,7 +354,7 @@
+     }
+ 
+     /// Clamps each impacted body's `next_position` to the interpolated pose at its impact
+-    /// fraction. Pose only — velocities are preserved.
++    /// fraction. Preserve retained world spin across this internal inertia-frame change.
+     fn apply_clamps(bodies: &mut RigidBodySet, results: &[BodyContinuousResult]) {
+         for result in results {
+             if result.fraction < 1.0 {
+@@ -362,7 +364,33 @@
+                     &rb.pos.next_position,
+                     rb.mprops.local_mprops.local_com,
+                 );
+-                rb.pos.next_position = sweep.transform_at(result.fraction);
++                let clamped_pose = sweep.transform_at(result.fraction);
++                #[cfg(feature = "dim3")]
++                if let Some(mut state) = rb.angular_momentum {
++                    // Internal post-solve CCD truncation changes the inertia
++                    // frame without applying a torque. Retain this body's world
++                    // spin momentum and publish omega at the clamped frame.
++                    // Authored pose changes still follow normal invalidation.
++                    if rb.is_dynamic() && rb.forces.gyroscopic_forces_enabled
++                        && rb.is_rotation_locked() == [false; 3]
++                        && state.principal.min_element() > 0.0
++                        && clamped_pose.rotation != state.rotation
++                        && state.rotation == rb.pos.next_position.rotation
++                        && state.angular == rb.vels.angvel
++                        && state.principal == rb.mprops.local_mprops.principal_inertia()
++                        && state.frame == rb.mprops.local_mprops.principal_inertia_local_frame
++                    {
++                        use crate::dynamics::rigid_body::{angular_inertia_f64, angular_vector_real};
++                        let inertia = angular_inertia_f64(clamped_pose.rotation * state.frame, state.principal);
++                        if let Some(inverse) = inertia.try_inverse() {
++                            rb.vels.angvel = angular_vector_real(inverse * state.world);
++                            state.angular = rb.vels.angvel;
++                            state.rotation = clamped_pose.rotation;
++                            rb.angular_momentum = Some(state);
++                        }
++                    }
++                }
++                rb.pos.next_position = clamped_pose;
+             }
+         }
+     }

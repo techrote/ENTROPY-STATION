@@ -58,8 +58,10 @@ patches, and before the native source inventory is frozen. The helper accepts
 only reviewed input source hashes, records its exact patch/output identity,
 and does not modify the installed addon or select a production backend.
 
-The uninstrumented helper must reproduce the observed prototype's original20
-records before it is admitted as a donor. Then the exact composed source must
+The uninstrumented helper reproduces all20 original records from the observed
+prototype exactly, with114/114 positive checks and the two expected gyro-off
+failures. This establishes a native donor for further composition only. The
+exact composed source must
 run the shared198/990 collision population, original120 momentum population,
 actual148/1910 support application checks and full3737 collision checks, with
 Windows/Linux builds and portable extraction. Existing failed gates remain
