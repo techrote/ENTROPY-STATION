@@ -47,6 +47,22 @@ func _run() -> void:
 	bad = baseline.duplicate(true)
 	bad["layers"][0]["dimensions_px"] = [1.5, 64]
 	_check(not Importer.inspect_dictionary(bad, false)["ok"], "fractional pixel dimensions rejected")
+	for metadata in [
+		{"lights":[{"id":"lamp","position_m":[0,1,2],"color":"orange"}]},
+		{"fx_regions":[{"id":"dust","kind":"dust","position_m":[0,0,0],"extent_m":[1,1000,1]}]},
+		{"traversal":{"bounds_m":[4,-4,0,10]}},
+		{"title":{"unexpected":"object"}}
+	]:
+		bad = baseline.duplicate(true)
+		bad.merge(metadata, true)
+		_check(not Importer.inspect_dictionary(bad, false)["ok"], "malformed presentation descriptor rejected")
+	var fake_exr := PackedByteArray()
+	fake_exr.resize(8)
+	fake_exr.encode_u32(0, 20000630)
+	fake_exr.encode_u32(4, 0x1002)
+	_check(not Importer._exr_header_error(fake_exr).is_empty(), "multipart EXR rejected before decode")
+	fake_exr.encode_u32(4, 2)
+	_check(not Importer._exr_header_error(fake_exr).is_empty(), "missing EXR dataWindow rejected before decode")
 	var header_path := "res://tests/visual/temporary_oversize_header.png"
 	var header_file := FileAccess.open(header_path, FileAccess.WRITE)
 	header_file.store_buffer(PackedByteArray([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82]))

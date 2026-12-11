@@ -125,6 +125,19 @@ class DataTests(unittest.TestCase):
         self.assertTrue(config["process/fix_alpha_border"])
         self.assertFalse(config["process/premult_alpha"])
 
+    def test_import_metadata_symlink_cannot_redirect_writes(self):
+        png8(self.path / "normal.png")
+        (self.path / "project.godot").write_text("original project settings")
+        (self.path / "normal.png.import").symlink_to(self.path / "project.godot")
+        manifest = {"schema_version":1,"environment_id":"test","projection":"side","extent_m":[2,2],
+                    "layers":[{"id":"layer","depth_m":0,"order":0,"albedo":"res://normal.png","alpha_mode":"opaque","parallax":1}],
+                    "colliders":[],"anchors":[]}
+        source = self.path / "environment.json"
+        source.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "symlink texture metadata"):
+            presets.apply(self.path, [source])
+        self.assertEqual((self.path / "project.godot").read_text(), "original project settings")
+
 
 ENGINE_SCRIPT = '''extends SceneTree
 func _initialize():

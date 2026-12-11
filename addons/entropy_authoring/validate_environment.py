@@ -227,6 +227,8 @@ def validate_manifest(manifest, project, check_files=True):
     version=manifest.get("schema_version")
     if not isinstance(version,int) or isinstance(version,bool) or version not in (1,2): error("schema_version","supported versions are 1 and 2")
     if not isinstance(manifest.get("environment_id"),str) or not manifest.get("environment_id","").strip(): error("environment_id","nonempty stable string required")
+    for key in ["title","description"]:
+        if key in manifest and (not isinstance(manifest[key],str) or len(manifest[key])>8192): error(key,"text up to 8192 characters required")
     if manifest.get("projection") not in tuple(PROJECTIONS): error("projection","use side, oblique or perspective")
     if not vector(manifest.get("extent_m"),2,positive=True): error("extent_m","two positive finite metres required")
     if version==2 and not isinstance(manifest.get("provenance"),dict): error("provenance","v2 requires source/provenance object")
@@ -324,26 +326,50 @@ def validate_manifest(manifest, project, check_files=True):
             if is_number(camera.get("near_m")) and is_number(camera.get("far_m")) and camera["near_m"]>=camera["far_m"]: error("camera","far_m must exceed near_m")
     for key in ["lights","fx_regions","connections"]:
         if key in manifest and not isinstance(manifest[key],list): error(key,"expected array")
+        elif key in ("lights","fx_regions") and len(manifest.get(key,[]))>32: error(key,"at most 32 descriptors supported")
+    fx_ids=set()
     for i,region in enumerate(manifest.get("fx_regions",[]) if isinstance(manifest.get("fx_regions",[]),list) else []):
         at=f"fx_regions[{i}]"
         if not isinstance(region,dict): error(at,"expected object");continue
+        ident=region.get("id")
+        if not isinstance(ident,str) or not ident or ident in fx_ids: error(at+".id","nonempty unique ID required")
+        else: fx_ids.add(ident)
         if region.get("kind") not in tuple(FX_KINDS): error(at+".kind","unsupported effect family")
+        if not vector(region.get("position_m"),3): error(at+".position_m","three finite metre coordinates required")
         for key in ["position_m","direction_xyz","extent_m","colour"]:
             if key in region and not vector(region[key],3,positive=key=="extent_m"): error(at+"."+key,"three finite values required")
+            elif key in region and key in ("extent_m","colour") and any(value<0 or value>(128 if key=="extent_m" else 16) for value in region[key]):
+                error(at+"."+key,"outside presentation bounds")
         number(region,"intensity",at,0,1)
+        if "enabled" in region and not isinstance(region["enabled"],bool): error(at+".enabled","boolean required")
     for i,connection in enumerate(manifest.get("connections",[]) if isinstance(manifest.get("connections",[]),list) else []):
         if isinstance(connection,dict) and connection.get("anchor_id") not in anchor_ids: error(f"connections[{i}].anchor_id","anchor does not exist")
+    light_ids=set()
     for i,light in enumerate(manifest.get("lights",[]) if isinstance(manifest.get("lights",[]),list) else []):
         at=f"lights[{i}]"
         if not isinstance(light,dict): error(at,"expected object");continue
+        ident=light.get("id")
+        if not isinstance(ident,str) or not ident or ident in light_ids: error(at+".id","nonempty unique ID required")
+        else: light_ids.add(ident)
         if not vector(light.get("position_m"),3): error(at+".position_m","three finite metre coordinates required")
         if not vector(light.get("color"),3): error(at+".color","three finite RGB values required")
+        elif any(value<0 or value>16 for value in light["color"]): error(at+".color","linear RGB within 0..16 required")
         number(light,"energy",at,0,128);number(light,"range_m",at,.01,10000)
+    traversal=manifest.get("traversal",{})
+    if not isinstance(traversal,dict): error("traversal","expected object")
+    else:
+        number(traversal,"floor_y_m","traversal",-100000,100000)
+        if "bounds_m" in traversal:
+            bounds=traversal["bounds_m"]
+            if not vector(bounds,4): error("traversal.bounds_m","four finite coordinates required")
+            elif bounds[0]>=bounds[1] or bounds[2]>=bounds[3]: error("traversal.bounds_m","increasing X/Y intervals required")
     provenance=manifest.get("provenance",{})
     if isinstance(provenance,dict):
         if version==2:
             required(provenance,{"type","rights","alpha"},"provenance")
             if provenance.get("alpha")!="straight": error("provenance.alpha","runtime source contract requires straight alpha")
+            for key in ["type","rights"]:
+                if not isinstance(provenance.get(key),str) or not provenance.get(key,"").strip(): error("provenance."+key,"nonempty string required")
     if total_pixels>256*1024*1024: warning("texture_budget","uncompressed residency including mips may exceed 1.3 GiB")
     return {"ok":not errors,"errors":errors,"warnings":warnings,"assets":list(assets.values()),
             "estimated_rgba_mip_bytes":math.ceil(total_pixels*4*4/3),"asset_bytes":sum(x["bytes"] for x in assets.values())}
@@ -380,7 +406,10 @@ def validate_file(path,project,check_files=True,verify_index=False):
                 candidate=safe_asset(project,asset["path"])
                 if candidate.is_relative_to(path.parent.resolve()) and candidate not in indexed:
                     report["errors"].append("asset missing from inventory: "+asset["path"])
-            for source in data.get("provenance",{}).get("source_assets",[]):
+            provenance=data.get("provenance",{})
+            sources=provenance.get("source_assets",[]) if isinstance(provenance,dict) else []
+            if not isinstance(sources,list): raise ValueError("source_assets must be an array")
+            for source in sources:
                 if isinstance(source,dict) and "path" in source and "sha256" in source:
                     candidate=safe_asset(project,source["path"])
                     if not re.fullmatch(r"[0-9a-f]{64}",str(source["sha256"])) or candidate.stat().st_size>MAX_ASSET_BYTES:
