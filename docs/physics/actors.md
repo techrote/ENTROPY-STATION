@@ -1,6 +1,23 @@
 # Astronauts, EVA and physical equipment
 
-Experimental / Draft / HOLD. This source was reconstructed after the executor became unavailable; compare against recovered local objects and rerun the actual-backend cohorts before admission. The actor APIs below are implemented. Dynamic force exchange with a freely moving support has an open conservation failure, retained in `tests/physical/actors_support_momentum.gd`; that limitation prevents blanket physical qualification.
+Experimental / Draft / HOLD. The reconstructed actor and canonical-host boundary now have fresh actual-Rapier qualification under Godot 4.7.2 on Windows and Linux. Dynamic force exchange with a freely moving support still has an open conservation failure, retained in `tests/physical/actors_support_momentum.gd`; that limitation prevents blanket physical qualification. Godot 4.8 did not reach these suites because the pinned extension failed editor method binding.
+
+## Current hosted actor evidence
+
+[Combined source 612490a](https://github.com/techrote/ENTROPY-STATION/commit/612490a44bd05217086a94426b03cc1ba303e6da), tree `9618d74575685378bce7b0704a812072497b303a`, ran in [qualification run 48692694600](https://github.com/techrote/ENTROPY-STATION/actions/runs/48692694600). Actor adapter and primary-test Git blobs exactly match specialist source `647f1640b6d7688bfe2addc10a7e4ff2213c6a1f`.
+
+| Cohort | Ubuntu 24.04 / Godot 4.7.2 | Windows 2025 / Godot 4.7.2 |
+|---|---:|---:|
+| Actor forces, controls, equipment, occupancy and host boundaries | 297 / 297 pass | 297 / 297 pass |
+| Focused laboratory, gravity and controller roll | 15 / 15 pass | 15 / 15 pass |
+| Moving support, repeated rope and active-body soak | 21 / 21 pass | 21 / 21 pass |
+| Selected free-support conservation adverse case | 3 / 6 pass; failure retained | 3 / 6 pass; failure retained |
+| Isolated shared-phase support exchange | 14 / 18 pass; failure retained | 14 / 18 pass; failure retained |
+
+Both jobs identified `RapierPhysicsServer2D` and `RapierPhysicsServer3D` and reported no script errors in the actor lane. The main cohort measured approximately 2.799998 m/s² suit acceleration in both domains, using 121 actual force ticks on Linux and 125 on Windows. The host-boundary cases cover translation, rotation, scale and a 1 cm host offset with the actor at a 10 km local coordinate, followed by explicit participation and seat recovery.
+
+The sustained cohort advanced 43,430 actual fixed ticks, or 723.833 simulated seconds, including 600 seconds on a translating and rotating support and 120 tether cycles per domain. Complete source-bound result rows are in `docs/physics/evidence/actors-612490-both-platforms.json`. This establishes headless functional behavior for these bounded cases; it does not establish rendered throughput, physical controller ergonomics or owner acceptance.
+
 
 ## Running the laboratories and tests
 
@@ -33,9 +50,9 @@ All receipts include `ES_PHYSICAL_RESULT`, backend names, check/failure counts, 
 | Grip / release cargo | G | B |
 | Flight assistance | F | Back/select |
 | Emergency brake | Shift | Left shoulder |
-| Profile / gravity | F2 / F3 | Profile button |
+| Profile / gravity | F2 / F3 | Not bound by default |
 | Separate laboratory | Tab | Y |
-| Laboratory reset and refill | Backspace | Reset button |
+| Laboratory reset and refill | Backspace | Not bound by default |
 
 Runtime actions use the `es_actor_*` namespace and install only when absent. `install(overrides)` accepts key arrays, and standard InputMap rebinding is available. The cumulative expedition displays its own bindings while submitting the same control commands.
 
@@ -69,7 +86,7 @@ Publish an AnimatableBody's complete transform once per fixed tick when sync-to-
 
 ## Integration API
 
-Configure the adapter before adding it to its host. The domain coordinator owns generation publication and exclusive authority.
+Configure the adapter before adding it to an identity simulation host. Logical moving and rotating sector frames belong to the domain coordinator; physical platforms and ships move as bodies. Parent Node transforms cannot supply a second physics frame in this cohort. See `actors-coordinate-boundary.md`. The domain coordinator owns generation publication and exclusive authority.
 
 ```gdscript
 var actor = preload("res://gameplay/actors/astronaut_3d.gd").new()
@@ -87,10 +104,11 @@ Inputs require current generation and monotonic integer sequence/tick values. No
 
 | API | Meaning |
 |---|---|
-| `snapshot()` | Entity schema pose, velocity, mass, generation, adapter payload and equipment telemetry |
+| `snapshot()` | Sector-local entity schema pose, velocity, mass, generation and equipment; empty on an unsupported host |
+| `has_canonical_simulation_host()` / `coordinate_frame_status()` | Explicit physical-host admission and rejection reason |
 | `export_physical_state()` / `import_physical_state()` | Persistent equipment/inventory references, profile, reserve, damage, assistance and seat ID |
 | `import_snapshot(record)` | Validated dimensional pose and state restoration |
-| `set_physics_authority(active)` | Final physical participation hook; alias `set_authority_active` |
+| `set_physics_authority(active)` | Boolean final participation admission; alias `set_authority_active`; unsupported activation is fenced |
 | `can_transfer_domain(destination)` | Refuses live boots, rope, grip or seat constraints |
 | `enter_vehicle(vehicle_id)` | Freezes, hides and collision-excludes the admitted passenger |
 | `can_exit_vehicle(position, velocity, departure)` | Read-only actual capsule clearance at proposed pose |
@@ -115,7 +133,7 @@ The rope is a unilateral spring/damper: slack does not push, loaded tension pull
 
 Grips use bounded compliant handle forces with lever arms. Deleted/frozen cargo releases its grip and collision exception. Duplicate grip admission is rejected. The current single-capsule actor is not a finished articulated ragdoll, and diagnostic geometry does not compete with the presentation mission.
 
-The freely moving support diagnostic found approximately 23.33 N·s pair linear offset and 375–384 kg·m²/s angular error after traversal. The linear offset equals one 60 Hz step of nominal boot adhesion, suggesting callback-order staging; it has not yet been distinguished from accumulated leakage by a zero-force flush. The angular exchange also lacks the support couple needed when centre-applied force reacts at a displaced foot point. No speculative correction is selected. Required next qualification includes both body creation orders, coherent pair force/impulse application, torque closure and a zero-force flush.
+The selected freely moving support diagnostic retains approximately 23.33 N·s pair linear offset and 375–384 kg·m²/s angular error after traversal. An isolated experiment publishes both reaction forces in one Node physics phase and includes the displaced-foot torque couple. On both operating systems it reduced linear residuals below 0.000519 N·s in both creation orders, but angular residuals remained approximately 9.9 kg·m²/s and survived a six-tick no-force flush. Its original 2 kg·m²/s tolerance remains unchanged, and the experiment is not selected. Additional read-only server-state diagnostics, contact-free force-pair controls and torque-free anisotropic controls are implemented for the next run; they have no claimed result yet. See `actors-support-angular-investigation.md`.
 
 ## Historical observations and recovery status
 
