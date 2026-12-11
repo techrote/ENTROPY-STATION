@@ -58,9 +58,9 @@ near its centre; external cargo should use actual attachment constraints.
 
 `attach_actor(child_id,parent_id, options)` installs two native PinJoint2D
 constraints at the current relative pose; it never snaps, freezes or teleports.
-Options: `parent_anchor_px`, `child_anchor_px`, `max_distance_m` (default 1.4),
+Options: `parent_anchor_px`, `child_anchor_px`, `max_distance_m` (default 0.35),
 `max_relative_speed_m_s` (default 1.25), `constraint_id`. Suggested drone cradle:
-parent local `(128,-41.6)` px, initially spawn drone at that registered point.
+parent local `(166.4,-41.6)` px, initially spawn drone at that registered point.
 Before recovery the real drone must approach within the cradle range and slow.
 `detach_actor(id)` or `detach_constraint(id)` removes those constraints and
 retains physical velocities. An attached actor's propulsion is disabled.
@@ -83,3 +83,11 @@ is invalidated. `Actor.observation()` exposes completed PhysicsServer2D motion,
 energy, mass, temperature, contacts and applied actuator wrench. Body transform
 writes occur only at initial spawn and validated save restore. Ordinary play is
 force/contact/constraint driven.
+
+
+## Presentation hook
+
+Each chassis accepts ordinary visual child nodes inheriting its real physical
+transform. Set `procedural_skin_enabled=false` to use the environment specialist's
+skin. Wheels are real sibling bodies in `actor.wheels`; attach wheel visuals to
+them separately. The fleet draws the capture strut between attached bodies.

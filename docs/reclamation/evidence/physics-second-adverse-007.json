@@ -1,0 +1,369 @@
+{
+  "backend_class": "RapierPhysicsServer2D",
+  "checks": [
+    {
+      "case": "actual_rapier_runtime",
+      "detail": {
+        "engine": "4.7.2-stable (official)",
+        "server_class": "RapierPhysicsServer2D"
+      },
+      "pass": true
+    },
+    {
+      "case": "body_axis_craft_acceleration",
+      "detail": 10.5124473571777,
+      "pass": true
+    },
+    {
+      "case": "airbrake_stops_craft",
+      "detail": 0.0255074314773083,
+      "pass": true
+    },
+    {
+      "case": "responsive_torque_turn",
+      "detail": {
+        "angle": 1.45982754230499,
+        "omega": 3.77039742469788
+      },
+      "pass": true
+    },
+    {
+      "case": "angular_damping_releases_turn",
+      "detail": 0.151257276535034,
+      "pass": true
+    },
+    {
+      "case": "stale_control_generation_rejected",
+      "detail": "stale_authority_generation",
+      "pass": true
+    },
+    {
+      "case": "drone_turn_distinct",
+      "detail": 5.15421485900879,
+      "pass": true
+    },
+    {
+      "case": "depleted_propulsion_falls",
+      "detail": {
+        "fall_m": 1.95787048339844,
+        "powered": false
+      },
+      "pass": true
+    },
+    {
+      "case": "robotic_oxygen_zero",
+      "detail": {},
+      "pass": true
+    },
+    {
+      "case": "gyro_real_support",
+      "detail": {
+        "contacts": 1,
+        "y": 1166.08117675781
+      },
+      "pass": true
+    },
+    {
+      "case": "gyro_contact_torque_rolls",
+      "detail": {
+        "omega": 9.71449851989746,
+        "travel_m": 6.11181831359863
+      },
+      "pass": true
+    },
+    {
+      "case": "gyro_empty_flywheel_cannot_hop",
+      "detail": {
+        "delta_px": 0.0006103515625,
+        "spin_j": 0.0
+      },
+      "pass": true
+    },
+    {
+      "case": "gyro_supported_stored_energy_hop",
+      "detail": {
+        "charged_j": 887.25,
+        "remaining_j": 0.0,
+        "rise_m": 1.61197662353516
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_sprung_wheels_support",
+      "detail": {
+        "contacts": 2,
+        "grounded": true,
+        "y": 1174.88684082031
+      },
+      "pass": true
+    },
+    {
+      "case": "real_axle_traction_drives",
+      "detail": {
+        "speed_m_s": 6.48700666427612,
+        "travel_m": 9.28095149993896,
+        "wheel_offsets_m": [
+          [
+            -0.850000381469727,
+            0.0789413452148438
+          ],
+          [
+            0.849958419799805,
+            0.0866107940673828
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "wheel_brake_stops",
+      "detail": 2.04322814941406,
+      "pass": false
+    },
+    {
+      "case": "wheel_pose_velocity_restore",
+      "detail": {
+        "accepted": true,
+        "motion": {
+          "angle_rad": 0.00409721815958619,
+          "angular_velocity_rad_s": -0.777801334857941,
+          "position_m": [
+            28.6118240356445,
+            -18.3084812164307
+          ],
+          "velocity_m_s": [
+            2.04069900512695,
+            -0.101630330085754
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "case": "legacy_3d_save_rejected_without_mutation",
+      "detail": "unsupported_or_legacy_nonplanar_save",
+      "pass": true
+    },
+    {
+      "case": "physical_drone_cradle_installed",
+      "detail": {
+        "accepted": true,
+        "anchor_a_local_m": [
+          2.60000038146973,
+          0.649999618530273
+        ],
+        "anchor_b_local_m": [
+          0.0,
+          0.0
+        ],
+        "capture_impulse_n_s": [
+          0.0,
+          0.0
+        ],
+        "capture_policy": "retain_current_relative_pose",
+        "child_id": "drone",
+        "constraint_id": "attach:drone:craft",
+        "distance_m": 0.0,
+        "generation": 2,
+        "kind": "actor",
+        "parent_id": "craft",
+        "reason": "actor_physically_attached",
+        "relative_speed_m_s": 0.0,
+        "span_m": 0.34,
+        "tick": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "airborne_dock_rejected",
+      "detail": "dock_requires_actual_support",
+      "pass": true
+    },
+    {
+      "case": "exterior_flight_with_attached_drone",
+      "detail": {
+        "accepted": true,
+        "distance_m": 33.701358795166,
+        "error_m": 0.115880556404591,
+        "maximum_speed_m_s": 8.00507164001465,
+        "reason": "goal_reached_by_actuators",
+        "ticks": 361
+      },
+      "pass": true
+    },
+    {
+      "case": "physical_landing",
+      "detail": {
+        "contacts": 4,
+        "grounded": true,
+        "pilot": {
+          "accepted": true,
+          "distance_m": 3.7055184841156,
+          "error_m": 0.089663065969944,
+          "maximum_speed_m_s": 2.49497556686401,
+          "reason": "goal_reached_by_actuators",
+          "ticks": 132
+        },
+        "y": 1689.40637207031
+      },
+      "pass": true
+    },
+    {
+      "case": "supported_dock_captures",
+      "detail": {
+        "accepted": true,
+        "anchor_a_local_m": [
+          -0.0200157165527344,
+          -0.146974563598633
+        ],
+        "anchor_b_local_m": [
+          0.0,
+          0.0
+        ],
+        "capture_impulse_n_s": [
+          0.0,
+          0.0
+        ],
+        "capture_policy": "retain_contact_pose_native_constraints",
+        "child_id": "craft",
+        "constraint_id": "dock:craft:berth",
+        "distance_m": 0.148331224918365,
+        "dock_position_m": [
+          45.0,
+          -26.25
+        ],
+        "generation": 2,
+        "kind": "dock",
+        "parent_id": "berth",
+        "reason": "dock_captured",
+        "relative_speed_m_s": 0.0262458138167858,
+        "span_m": 0.8,
+        "tick": 490
+      },
+      "pass": true
+    },
+    {
+      "case": "dock_cradle_settling_stable",
+      "detail": {
+        "dock_drift_m": 0.000011444091796875,
+        "drone_speed_m_s": 0.0740948393940926
+      },
+      "pass": true
+    },
+    {
+      "case": "selection_does_not_teleport",
+      "detail": {},
+      "pass": true
+    },
+    {
+      "case": "cradle_release_has_no_explosive_energy",
+      "detail": {
+        "released": true,
+        "speed_m_s": 0.0713780224323273
+      },
+      "pass": true
+    },
+    {
+      "case": "indoor_drone_actuator_travel",
+      "detail": {
+        "accepted": true,
+        "distance_m": 5.49490976333618,
+        "error_m": 0.0997084602713585,
+        "maximum_speed_m_s": 2.98786163330078,
+        "reason": "goal_reached_by_actuators",
+        "ticks": 165
+      },
+      "pass": true
+    },
+    {
+      "case": "return_to_craft_by_flight",
+      "detail": {
+        "accepted": true,
+        "distance_m": 5.55117607116699,
+        "error_m": 0.0569547191262245,
+        "maximum_speed_m_s": 1.99976146221161,
+        "reason": "goal_reached_by_actuators",
+        "ticks": 217
+      },
+      "pass": true
+    },
+    {
+      "case": "physical_drone_recovery",
+      "detail": {
+        "accepted": true,
+        "anchor_a_local_m": [
+          2.57669067382812,
+          0.633636474609375
+        ],
+        "anchor_b_local_m": [
+          0.0233268737792969,
+          0.0163326263427734
+        ],
+        "capture_impulse_n_s": [
+          0.0,
+          0.0
+        ],
+        "capture_policy": "retain_current_relative_pose",
+        "child_id": "drone",
+        "constraint_id": "attach:drone:craft",
+        "distance_m": 0.0569536276161671,
+        "generation": 3,
+        "kind": "actor",
+        "parent_id": "craft",
+        "reason": "actor_physically_attached",
+        "relative_speed_m_s": 0.112958006560802,
+        "span_m": 0.34,
+        "tick": 1471
+      },
+      "pass": true
+    },
+    {
+      "case": "docked_fleet_restore_stability",
+      "detail": {
+        "constraints": 2,
+        "receipt": {
+          "accepted": true,
+          "actor_count": 2,
+          "attachment_count": 2,
+          "generation": 4,
+          "old_commands_invalidated": true,
+          "reason": "fleet_restored",
+          "tick": 1471
+        },
+        "validation": ""
+      },
+      "pass": true
+    }
+  ],
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failed": 1,
+  "metrics": {
+    "craft_speed_after_1s": 10.5124473571777,
+    "suspension_rest_offsets_m": [
+      [
+        -0.850000381469727,
+        0.0789413452148438
+      ],
+      [
+        0.849958419799805,
+        0.0866107940673828
+      ]
+    ]
+  },
+  "owner_hardware_or_control_feel": "NOT_RUN",
+  "passed": 29,
+  "rendering": "headless",
+  "schema": "es007-native-physics-qualification-v1",
+  "status": "FAIL",
+  "wall_seconds": 0.751
+}

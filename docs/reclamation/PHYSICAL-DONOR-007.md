@@ -56,3 +56,14 @@ Native scenario metrics and adverse results are recorded separately in
 `docs/reclamation/physics-qualification-007.json` when executed. Reference
 backend remains stock Rapier2D 0.36.1 under Godot 4.7.2, one worker, inherited
 from the exact ES-004 delivery manifests; no unqualified ES-005 3D correction.
+
+## First native adverse campaign
+
+The first native campaign (`evidence/physics-first-adverse-007.json`) passed 29/30
+scoped cases. Its original drone cradle at `(128,-41.6)` px lay partly inside the
+ship hull; physical return correctly stopped 0.238 m short. The corrected authored
+cradle is `(166.4,-41.6)` px, outside the hull. No collision bypass/teleport fixes
+this return. An insufficient original buggy gate allowed a tipped chassis to count
+as travelled: later qualification includes upright attitude and suspension travel.
+Energy refinement additionally reserves electrical work before flywheel charging
+or a buggy hop and applies supported impulse reaction to a dynamic support body.

@@ -18,6 +18,7 @@ var environment_temperature_k: float = 293.15
 var radiation_w_kg: float = 0.0
 var attached: bool = false
 var controlled: bool = false
+var procedural_skin_enabled: bool = true
 var grounded: bool = false
 var support_normal := Vector2.UP
 var contact_count: int = 0
@@ -36,6 +37,8 @@ var _previous_contacts: int = 0
 var _last_velocity := Vector2.ZERO
 var _last_torque_nm: float = 0.0
 var _selected_glow: float = 0.0
+var _support_body: Object
+var _support_point := Vector2.ZERO
 var _wheel_torques: Array[float] = [0.0,0.0]
 
 func configure(id: String, actor_family: String) -> bool:
@@ -220,6 +223,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
  var force_n := Vector2.ZERO
  var torque_nm: float = 0.0
  var requested_w: float = float(profile.idle_w)
+ var event_spent_j: float = 0.0
  var powered := integrity>0.05 and energy_j>0.0 and temperature_k<620.0 and not attached
  var thrust_fraction: float = 0.0
  if powered:
@@ -231,7 +235,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
    var strafe := clampf(float(command.get("strafe",0.0)),-1.0,1.0)
    thrust_fraction=absf(_throttle)+absf(strafe)*0.65
    var thrust_axis := Vector2.UP.rotated(angle)
-   force_n=(thrust_axis*_throttle+Vector2.RIGHT.rotated(angle)*strafe*0.65)*float(profile.drive_accel_m_s2)*mass
+   force_n=(thrust_axis*_throttle+Vector2.RIGHT.rotated(angle)*strafe*0.65)*float(profile.drive_accel_m_s2)*float(profile.mass_kg)
    var turn := clampf(move.x+float(command.get("trim",0.0)),-1.0,1.0)
    if absf(turn)>0.001 or assistance!="drift" or brake:
     var turn_accel := clampf((turn*float(profile.turn_rate_rad_s)-omega)/0.11,-float(profile.turn_accel_rad_s2),float(profile.turn_accel_rad_s2))
@@ -249,12 +253,12 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
     if assistance=="assisted" and not grounded:force_n-=g*mass
     var damping := 0.0 if assistance=="drift" else float(profile.damped_drag_s)
     if brake:damping=9.5
-    var braking := (-velocity_m*damping).limit_length(float(profile.brake_accel_m_s2))
-    force_n+=braking*mass
+    var braking := (-velocity_m*damping*mass).limit_length(float(profile.brake_accel_m_s2)*float(profile.mass_kg))
+    force_n+=braking
     # Overspeed uses counter-thrust, never a hidden velocity clamp.
     var overspeed := velocity_m.length()-float(profile.max_speed_m_s)
-    if overspeed>0.0:force_n-=velocity_m.normalized()*minf(overspeed*5.0,float(profile.brake_accel_m_s2))*mass
-   var max_force := mass*(float(profile.drive_accel_m_s2)+float(profile.brake_accel_m_s2)+g.length())
+    if overspeed>0.0:force_n-=velocity_m.normalized()*minf(overspeed*5.0,float(profile.brake_accel_m_s2))*float(profile.mass_kg)
+   var max_force := float(profile.mass_kg)*(float(profile.drive_accel_m_s2)+8.0)
    force_n=force_n.limit_length(max_force)
    requested_w+=float(profile.actuator_w)*(force_n.length()/maxf(1.0,mass*float(profile.drive_accel_m_s2))+absf(turn)*0.12)
   elif family=="gyrocrate":
@@ -264,7 +268,14 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
    torque_nm=clampf((desired_spin-omega)*7.5,-float(profile.turn_accel_rad_s2),float(profile.turn_accel_rad_s2))*inertia/(PPM*PPM)
    if absf(drive)<.001 and not brake and not recover:torque_nm=0.0
    if charge:
-    flywheel_omega=move_toward(flywheel_omega,65.0,30.0*dt)
+    # Electrical work is reserved before storing any mechanical energy.
+    var reserve_j := minf(maxf(0.0,energy_j-float(profile.idle_w)*dt),1000.0*dt)
+    var old_spin_j := 0.5*0.42*flywheel_omega*flywheel_omega
+    var new_spin_j := minf(887.25,old_spin_j+reserve_j*0.82)
+    var paid_j := (new_spin_j-old_spin_j)/0.82
+    energy_j-=paid_j
+    event_spent_j+=paid_j
+    flywheel_omega=sqrt(2.0*new_spin_j/0.42)
    else:flywheel_omega=move_toward(flywheel_omega,0.0,0.7*dt)
    spin_j=0.5*0.42*flywheel_omega*flywheel_omega
    var hop := bool(command.get("hop",false))
@@ -272,17 +283,18 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
     var hop_speed := minf(5.0,sqrt(2.0*spin_j*0.72/mass))
     var up := -g.normalized() if g.length_squared()>.001 else -support_normal
     if g.length_squared()<.001:up=support_normal
-    state.apply_central_impulse(up*hop_speed*mass*PPM)
-    flywheel_omega*=0.35
-    spin_j=0.5*.42*flywheel_omega*flywheel_omega
+    _supported_impulse(state,up*hop_speed*mass*PPM)
+    var spent_spin_j := 0.5*mass*hop_speed*hop_speed/0.72
+    spin_j=maxf(0.0,spin_j-spent_spin_j)
+    flywheel_omega=sqrt(2.0*spin_j/0.42)
     _cooldown=0.45
    _previous_hop=hop
    if brake:torque_nm=clampf(-omega*18.0,-45.0,45.0)*inertia/(PPM*PPM)
    if recover:torque_nm=clampf(-wrapf(angle,-PI,PI)*18.0-omega*6.0,-35.0,35.0)*inertia/(PPM*PPM)
-   requested_w+=float(profile.actuator_w)*(absf(drive)*0.65+(0.6 if charge else 0.0)+(0.2 if recover else 0.0))
+   requested_w+=float(profile.actuator_w)*(absf(drive)*0.65+(0.2 if recover else 0.0))
   elif family=="buggy":
    var drive := clampf(move.x-move.y,-1.0,1.0)
-   var wheel_limit := mass*float(profile.drive_accel_m_s2)*float(profile.wheel_radius_m)*0.5
+   var wheel_limit := float(profile.mass_kg)*(5.5 if brake else minf(3.2,float(profile.drive_accel_m_s2)))*float(profile.wheel_radius_m)*0.5
    for i in wheels.size():
     var wheel=wheels[i]
     var target := drive*float(profile.max_speed_m_s)/float(profile.wheel_radius_m)
@@ -293,17 +305,31 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
     torque_nm-=axle
    var lean := float(command.get("trim",0.0))
    if absf(lean)>.001:torque_nm+=clampf((lean*3.0-omega)*8.0,-19.0,19.0)*inertia/(PPM*PPM)
+   if grounded and assistance!="drift":
+    var supported_angle := support_normal.angle()+PI*0.5
+    torque_nm+=clampf(wrapf(supported_angle-angle,-PI,PI)*15.0-omega*5.0,-18.0,18.0)*inertia/(PPM*PPM)
    if recover:torque_nm+=clampf(-wrapf(angle,-PI,PI)*16.0-omega*6.0,-25.0,25.0)*inertia/(PPM*PPM)
    var hop := bool(command.get("hop",false)) or bool(command.get("primary",false))
    if hop and not _previous_hop and grounded and _cooldown<=0.0:
     var up := -g.normalized() if g.length_squared()>.001 else support_normal
-    state.apply_central_impulse(up*mass*2.8*PPM)
+    var assembly_mass := mass+float(profile.wheel_mass_kg)*2.0
+    var available_j := maxf(0.0,energy_j-float(profile.idle_w)*dt)
+    var hop_speed := minf(2.8,sqrt(2.0*available_j*0.70/assembly_mass))
+    var paid_j := 0.5*assembly_mass*hop_speed*hop_speed/0.70
+    energy_j-=paid_j
+    event_spent_j+=paid_j
+    if hop_speed>0.03:_supported_impulse(state,up*assembly_mass*hop_speed*PPM)
     _cooldown=0.65
    _previous_hop=hop
    requested_w+=float(profile.actuator_w)*(absf(drive)+(0.15 if recover else 0.0))
  else:
   _throttle=0.0
   _wheel_torques=[0.0,0.0]
+ # Positive mechanical work is included in the electrical budget; hover and
+ # actuator overhead remain nonzero even at zero mechanical velocity.
+ var mechanical_w := maxf(0.0,force_n.dot(velocity_m)+torque_nm*omega)
+ for i in wheels.size():mechanical_w+=maxf(0.0,_wheel_torques[i]*wheels[i].angular_velocity)
+ requested_w+=mechanical_w/0.72
  var energy_scale := minf(1.0,energy_j/maxf(0.00001,requested_w*dt))
  if not powered:energy_scale=0.0
  force_n*=energy_scale
@@ -317,7 +343,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
  var spent := minf(energy_j,requested_w*dt if powered else float(profile.idle_w)*dt)
  energy_j=maxf(0.0,energy_j-spent)
  # Robotics exchange heat and take radiation/overheat exposure; no O2 demand.
- temperature_k+=(environment_temperature_k-temperature_k)*dt*0.015+spent*0.0000012+radiation_w_kg*dt*0.001
+ temperature_k+=(environment_temperature_k-temperature_k)*dt*0.015+(spent+event_spent_j)*0.0000012+radiation_w_kg*dt*0.001
  if temperature_k>480.0:integrity=maxf(0.0,integrity-(temperature_k-480.0)*dt*0.00004)
  if contact_count>0 and _previous_contacts==0 and _last_velocity.length()>9.0:
   var impact_loss := maxf(0.0,_last_velocity.length()-velocity_m.length())
@@ -325,13 +351,14 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
  _previous_contacts=contact_count
  _last_velocity=velocity_m
  actuator={"force_n":[force_n.x,-force_n.y],"torque_nm":-torque_nm,
-  "throttle":_throttle,"power_w":spent/dt,"energy_scale":energy_scale,
+  "throttle":_throttle,"power_w":(spent+event_spent_j)/dt,"energy_scale":energy_scale,
   "assistance":assistance,"powered":powered,"wheel_torques_nm":_wheel_torques.duplicate(),
   "flywheel_j":spin_j,"cooldown_s":_cooldown,"tick":tick}
  queue_redraw()
 
 func _read_support(state: PhysicsDirectBodyState2D, g: Vector2) -> void:
  grounded=false
+ _support_body=null
  contact_count=state.get_contact_count()
  var up := -g.normalized() if g.length_squared()>0.001 else Vector2.UP
  for i in contact_count:
@@ -339,11 +366,20 @@ func _read_support(state: PhysicsDirectBodyState2D, g: Vector2) -> void:
   if normal.dot(up)>0.3:
    grounded=true
    support_normal=normal
+   _support_body=state.get_contact_collider_object(i)
+   _support_point=state.transform*state.get_contact_local_position(i)
  for wheel in wheels:
   if wheel.supported:
    grounded=true
    support_normal=wheel.support_normal
+   _support_body=wheel.support_body
+   _support_point=wheel.support_point
   contact_count+=wheel.contact_count
+
+func _supported_impulse(state: PhysicsDirectBodyState2D, impulse_px: Vector2) -> void:
+ state.apply_central_impulse(impulse_px)
+ if is_instance_valid(_support_body) and _support_body is RigidBody2D:
+  _support_body.apply_impulse(-impulse_px,_support_point-_support_body.global_position)
 
 func observation() -> Dictionary:
  var motion := Profiles.body_state(self)
@@ -407,7 +443,7 @@ func _process(_delta: float) -> void:
  queue_redraw()
 
 func _draw() -> void:
- if profile.is_empty():return
+ if profile.is_empty() or not procedural_skin_enabled:return
  var color: Color = profile.color
  if family=="gyrocrate":
   var r := float(profile.radius_m)*PPM

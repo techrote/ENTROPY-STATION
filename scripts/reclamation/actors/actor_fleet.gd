@@ -60,7 +60,7 @@ func select_actor(entity_id: String) -> Dictionary:
 
 func submit_control(command: Dictionary) -> Dictionary:
  if str(command.get("entity_id",""))!=selected_id or not actors.has(selected_id):return _reject("control_identity_mismatch")
- if int(command.get("generation",-1))!=authority_generation:return _reject("stale_authority_generation")
+ if not Profiles.valid_number(command.get("generation"),2147483647.0) or float(command.generation)!=float(int(command.generation)) or int(command.generation)!=authority_generation:return _reject("stale_authority_generation")
  if not Profiles.valid_number(command.get("sequence"),9007199254740991.0) or float(command.sequence)!=float(int(command.sequence)) or int(command.sequence)<=last_sequence:return _reject("stale_or_invalid_sequence")
  var move: Variant = command.get("move",Vector2.ZERO)
  if not move is Vector2 or not move.is_finite() or absf(move.x)>1.001 or absf(move.y)>1.001:return _reject("invalid_move")
@@ -106,12 +106,15 @@ func attach_actor(child_id: String, parent_id: String, options: Dictionary={}) -
   walk=str(attachments[link].get("parent_id",""))
  var child=actors[child_id]
  var parent=actors[parent_id]
+ if not options.get("parent_anchor_px",Vector2.ZERO) is Vector2 or not options.get("child_anchor_px",Vector2.ZERO) is Vector2:return _reject("invalid_attachment_anchor")
+ for key in ["max_distance_m","max_relative_speed_m_s"]:
+  if options.has(key) and (not Profiles.valid_number(options[key],3.0) or float(options[key])<=0):return _reject("invalid_attachment_bound")
  var anchor: Vector2 = options.get("parent_anchor_px",Vector2.ZERO)
  var child_anchor: Vector2 = options.get("child_anchor_px",Vector2.ZERO)
  if not anchor.is_finite() or not child_anchor.is_finite():return _reject("invalid_attachment_anchor")
  var a: Vector2 = parent.global_transform*anchor
  var b: Vector2 = child.global_transform*child_anchor
- var reach := clampf(float(options.get("max_distance_m",1.4)),0.02,3.0)
+ var reach := clampf(float(options.get("max_distance_m",0.35)),0.02,3.0)
  var speed := clampf(float(options.get("max_relative_speed_m_s",1.25)),0.01,3.0)
  var delta_m := a.distance_to(b)/PPM
  var relative_m_s: float = (child.linear_velocity-parent.linear_velocity).length()/PPM
@@ -164,6 +167,8 @@ func detach_constraint(constraint_id: String) -> Dictionary:
 func dock_actor(entity_id: String, dock_id: String, anchor_px: Vector2, options: Dictionary={}) -> Dictionary:
  if not actors.has(entity_id) or dock_id.is_empty() or not anchor_px.is_finite():return _reject("dock_identity")
  if not _child_attachment(entity_id).is_empty():return _reject("actor_already_attached")
+ for key in ["max_distance_m","max_speed_m_s"]:
+  if options.has(key) and (not Profiles.valid_number(options[key],4.0) or float(options[key])<=0):return _reject("invalid_dock_bound")
  var body=actors[entity_id]
  var distance: float = body.global_position.distance_to(anchor_px)/PPM
  var reach := clampf(float(options.get("max_distance_m",2.5)),0.1,4.0)
@@ -310,3 +315,19 @@ func _reject(reason: String, detail: Dictionary={}) -> Dictionary:
 
 static func _pair(v: Vector2) -> Array:
  return [v.x,v.y]
+
+func _process(_dt: float) -> void:
+ queue_redraw()
+
+func _draw() -> void:
+ # Visible physical capture strut spans retained relative poses; body skins
+ # cover its interior portions. No invisible long-range attachment.
+ for link in attachments.values():
+  if link.kind!="actor":continue
+  var parent=actors.get(link.parent_id)
+  var child=actors.get(link.child_id)
+  if parent==null or child==null:continue
+  var a:=to_local(parent.global_position)
+  var b:=to_local(child.global_position)
+  draw_line(a,b,Color("202b31"),7.0,true)
+  draw_line(a,b,Color("b4a88b"),3.0,true)

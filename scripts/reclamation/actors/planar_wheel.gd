@@ -8,6 +8,8 @@ var radius_m: float = 0.31
 var supported: bool = false
 var contact_count: int = 0
 var support_normal := Vector2.UP
+var support_body: Object
+var support_point := Vector2.ZERO
 var wheel_color := Color("718087")
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -16,12 +18,15 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
  state.apply_torque(motor_torque_nm*PPM*PPM)
  contact_count=state.get_contact_count()
  supported=false
+ support_body=null
  var up: Vector2 = -g.normalized() if g.length_squared()>0.001 else Vector2.UP
  for i in contact_count:
   var normal := state.transform.basis_xform(state.get_contact_local_normal(i)).normalized()
   if normal.dot(up)>0.3:
    supported=true
    support_normal=normal
+   support_body=state.get_contact_collider_object(i)
+   support_point=state.transform*state.get_contact_local_position(i)
 
 func _draw() -> void:
  var r := radius_m*PPM

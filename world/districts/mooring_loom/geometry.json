@@ -1,0 +1,78 @@
+{
+  "schema": "es007.planar-district.v1",
+  "district_id": "mooring_loom",
+  "name": "The Mooring Loom",
+  "world_size_px": [6144, 2560],
+  "pixels_per_metre": 64.0,
+  "coordinate_frame": "Godot Canvas XY; +y downward; SI snapshots invert y",
+  "source_commit": "f3444f32bd0faa855bf49df677c2a8a22b5f9a86",
+  "source_blob": "773cd836a5cd1ee960858a5bb5d655070385cd49",
+  "source_classification": "owner_level_basis_candidate",
+  "runtime_admission": "experimental_pending_cumulative_gameplay",
+  "actor_envelopes_px": {
+    "spacecraft": [332.8, 204.8],
+    "drone": [56.32, 40.96],
+    "gyrocrate": [67.84, 67.84],
+    "buggy": [147.2, 76.8]
+  },
+  "static_rects": [
+    {"id":"berth_deck", "rect":[2304,1792,1280,96], "surface":"landing"},
+    {"id":"gallery_deck", "rect":[3584,1792,2496,96], "surface":"floor"},
+    {"id":"station_roof", "rect":[3584,960,2496,128], "surface":"ceiling"},
+    {"id":"service_roof", "rect":[3456,1088,768,64], "surface":"ceiling"},
+    {"id":"service_floor", "rect":[3456,1216,768,32], "surface":"duct"},
+    {"id":"seal_wall", "rect":[3672,1248,80,384], "surface":"wall"},
+    {"id":"mezzanine_west", "rect":[4224,1280,1024,48], "surface":"floor"},
+    {"id":"mezzanine_east", "rect":[5504,1280,448,48], "surface":"floor"},
+    {"id":"station_east_wall", "rect":[6080,960,64,928], "surface":"wall"},
+    {"id":"approach_ledge", "rect":[256,2080,768,48], "surface":"landing"},
+    {"id":"upper_berth_ledge", "rect":[2304,576,704,64], "surface":"landing"},
+    {"id":"berth_column", "rect":[3312,1888,128,672], "surface":"wall"},
+    {"id":"lower_berth_buttress", "rect":[2560,2112,752,80], "surface":"wall"},
+    {"id":"world_west", "rect":[-64,-64,64,2688], "surface":"boundary"},
+    {"id":"world_east", "rect":[6144,-64,64,2688], "surface":"boundary"},
+    {"id":"world_north", "rect":[0,-64,6144,64], "surface":"boundary"},
+    {"id":"world_south", "rect":[0,2560,6144,64], "surface":"boundary"}
+  ],
+  "static_polygons": [
+    {"id":"berth_taper", "points":[[2176,1888],[2304,1792],[2304,1888]], "surface":"landing"},
+    {"id":"berth_underside", "points":[[2304,1888],[2496,2048],[3312,2192],[3312,1888]], "surface":"structure"}
+  ],
+  "machines": [
+    {"id":"main_gate", "type":"pressure_gate", "size":[32,160], "closed_position":[3712,1712], "open_position":[3712,1536], "aperture":[3696,1632,32,160], "requires_power":true, "compartments":["berth","gallery"], "presentation":"copper_gate"},
+    {"id":"service_shutter", "type":"pressure_gate", "size":[24,64], "closed_position":[3712,1184], "open_position":[3712,1104], "aperture":[3700,1152,24,64], "requires_power":false, "compartments":["berth","gallery"], "presentation":"ceramic_shutter"},
+    {"id":"salvage_lift", "type":"lift", "size":[256,24], "closed_position":[5376,1804], "open_position":[5376,1292], "requires_power":true, "presentation":"copper_lift"}
+  ],
+  "anchors": {
+    "ship_spawn":[768,1050], "ship_dock":[2880,1680],
+    "drone_deploy":[3008,1638.4], "gyro_spawn":[3220,1756], "buggy_spawn":[3430,1744],
+    "gate_control":[3590,1715], "service_control":[3590,1184],
+    "power":[4352,1736], "salvage":[4800,1240], "gravity":[5664,1736],
+    "charge":[3328,1736], "recovery":[3072,1680],
+    "lift_lower":[5200,1736], "lift_upper":[5568,1230],
+    "crane_pivot":[3168,1376], "departure":[512,1024]
+  },
+  "regions": [
+    {"id":"berth", "rect":[0,0,3672,2560], "kind":"vacuum", "default_pressure_kpa":0.0, "gravity_mps2":[0,0]},
+    {"id":"landing_field", "rect":[2176,1408,1496,480], "kind":"artificial_gravity", "source_machine":"berth_capture", "gravity_mps2":[0,3.2]},
+    {"id":"gallery", "rect":[3752,1088,2328,704], "kind":"habitat", "default_pressure_kpa":12.0, "gravity_mps2":[0,6.4], "source_machine":"gravity"}
+  ],
+  "route": [
+    {"id":"approach", "point":[1824,1200], "actors":["spacecraft"]},
+    {"id":"secure", "point":[2880,1680], "actors":["spacecraft"]},
+    {"id":"service_access", "point":[3590,1184], "actors":["drone"]},
+    {"id":"power_restore", "point":[4352,1736], "actors":["drone","gyrocrate","buggy"]},
+    {"id":"ground_gallery", "point":[4928,1736], "actors":["gyrocrate","buggy"]},
+    {"id":"salvage", "point":[4800,1240], "actors":["drone","gyrocrate","buggy"]},
+    {"id":"return", "point":[3072,1680], "actors":["drone","gyrocrate","buggy"]},
+    {"id":"departure", "point":[512,1024], "actors":["spacecraft"]}
+  ],
+  "sector_links": [],
+  "qualification_notes": [
+    "Geometry is authored before visual refinement and is not inferred from source image alpha.",
+    "Service duct has 64px actual vertical clearance: drone fits; 67.84px gyrocrate does not.",
+    "Main gate has 160px aperture: buggy fits; 204.8px spacecraft does not.",
+    "Both physical pressure openings require explicit authoritative machinery receipts.",
+    "No floor extends into image depth; all route points occupy the same Canvas plane."
+  ]
+}
