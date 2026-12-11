@@ -191,23 +191,42 @@ func allocate(target_force: Vector3, target_torque: Vector3, dimensions: int = 3
     var solution := PackedFloat64Array()
     solution.resize(columns.size())
     solution.fill(0.0)
-    var residual: Array[float] = [target_force.x, target_force.y, target_force.z, target_torque.x / arm, target_torque.y / arm, target_torque.z / arm]
-    # Keep the original 20 sweeps, arithmetic order and saturation. Only static
-    # column geometry and each column's squared norm are reused.
+    # These are the original six float64 residuals. Scalars avoid repeated
+    # Variant-array indexing; every product/add/subtract retains its old order.
+    var r0: float = target_force.x
+    var r1: float = target_force.y
+    var r2: float = target_force.z
+    var r3: float = target_torque.x / arm
+    var r4: float = target_torque.y / arm
+    var r5: float = target_torque.z / arm
     for sweep in range(20):
         for i in range(columns.size()):
             var column: Array = columns[i]
+            var c0: float = column[0]
+            var c1: float = column[1]
+            var c2: float = column[2]
+            var c3: float = column[3]
+            var c4: float = column[4]
+            var c5: float = column[5]
             var norm_squared: float = norms[i]
             var projection: float = 0.0
-            for k in range(6):
-                projection += float(column[k]) * residual[k]
+            projection += c0 * r0
+            projection += c1 * r1
+            projection += c2 * r2
+            projection += c3 * r3
+            projection += c4 * r4
+            projection += c5 * r5
             if norm_squared < 0.000001:
                 continue
             var next_value: float = clampf(solution[i] + projection / norm_squared, 0.0, 1.0)
             var difference: float = next_value - solution[i]
             solution[i] = next_value
-            for k in range(6):
-                residual[k] -= float(column[k]) * difference
+            r0 -= c0 * difference
+            r1 -= c1 * difference
+            r2 -= c2 * difference
+            r3 -= c3 * difference
+            r4 -= c4 * difference
+            r5 -= c5 * difference
     return solution
 
 static func calculate_mass_properties(modules: Array) -> Dictionary:

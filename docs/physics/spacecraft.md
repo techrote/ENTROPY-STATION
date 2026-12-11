@@ -392,3 +392,22 @@ The actor adapter separately checks its live geometry before admitting boarding
 or transfer; the ship guard provides the same boundary for direct callers.
 The crew suite exercises rejected metadata in both domains and then boards and
 rolls back a valid standing payload.
+
+### Scalar residual follow-up
+
+The first cached implementation passed all 552 exact allocation comparisons and
+414 exact full-step comparisons on Linux in combined source
+`57654da5ec22f471542ab620c50d2aa23326df8b`, workflow
+`48699476343`, spacecraft job `149695126025`. Its 32 active 3D vessel
+callback sum still measured 19.042 ms at p50 versus 25.994 ms for the frozen
+uncached implementation. This is a measured hosted CPU limitation even without
+collision pairs; it is not a 60 Hz owner-hardware acceptance result.
+
+The follow-up uses six explicitly typed scalar residuals and unrolls the
+six-term projection and residual updates. It preserves the initial zero
+accumulator, term order, twenty sweeps, division, clamp and solution update
+exactly. Columns and norms retain the existing cache and invalidation checks.
+No float32 vector dot product, approximate convergence exit or alternative
+control allocation is introduced. The same frozen pre-cache oracle and the
+same active-body cohorts remain the gates; this follow-up requires its own
+source-bound results before a performance claim.
