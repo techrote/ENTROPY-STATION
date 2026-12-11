@@ -7,6 +7,7 @@ from pathlib import Path
 import platform
 import shutil
 import tempfile
+import traceback
 import zipfile
 from install_dependencies import install_templates
 import audit_licenses
@@ -49,6 +50,26 @@ def write_zip(source: Path, target: Path) -> None:
     with zipfile.ZipFile(target,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
         for path in sorted(source.rglob("*")):
             if path.is_file(): archive.write(path,"EntropyStation/"+path.relative_to(source).as_posix())
+
+
+def valid_exported_result(result: dict, engine_version: str) -> bool:
+    # Engine.get_version_info().string uses the API form "4.7.2-stable
+    # (official)"; the startup banner uses "4.7.2.stable.official". Comparing
+    # those different representations rejected a real, clean exported run.
+    expected_version=engine_version+" (official)"
+    return bool(
+        result.get("suite")=="export"
+        and type(result.get("checks")) is int and result["checks"]>=6
+        and type(result.get("failures")) is int and result["failures"]==0
+        and result.get("is_exported") is True
+        and result.get("scene_initialized") is True
+        and result.get("physical_dock") is True
+        and type(result.get("actor_authorities")) is int and result["actor_authorities"]==1
+        and result.get("source_scene")=="res://scenes/laboratories/physical/expedition.tscn"
+        and result.get("backend_2d")=="RapierPhysicsServer2D"
+        and result.get("backend_3d")=="RapierPhysicsServer3D"
+        and result.get("engine")==expected_version
+    )
 
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
@@ -136,7 +157,9 @@ def main() -> int:
         notices.mkdir()
         for filename in ["LICENSE_STATUS.md","THIRD_PARTY_NOTICES.md"]:
             shutil.copy2(stage/filename,notices/filename)
-        for path in (stage/"addons/rapier").glob("LICENSE*"): shutil.copy2(path,notices/path.name)
+        for path in (stage/"addons/rapier").glob("LICENSE*"):
+            # Windows glob also matches the lowercase derived "licenses" directory.
+            if path.is_file(): shutil.copy2(path,notices/path.name)
         native_notices=stage/"addons/rapier/licenses"
         report["staged_notice_verification"]=audit_licenses.verify(native_notices)
         if report["staged_notice_verification"]["manifest_sha256"]!=report["derived_notice_audit"]["manifest_sha256"]:
@@ -193,7 +216,7 @@ def main() -> int:
         if len(markers)!=1: raise RuntimeError("Expected exactly one exported-main marker: "+log[-4000:])
         result=json.loads(markers[0])
         report["exported_result"]=result
-        valid=result.get("suite")=="export" and type(result.get("checks")) is int and result["checks"]>=6 and result.get("failures")==0 and result.get("is_exported") is True and result.get("backend_2d")=="RapierPhysicsServer2D" and result.get("backend_3d")=="RapierPhysicsServer3D" and str(result.get("engine","")).startswith(args.engine.replace("-stable",".stable"))
+        valid=valid_exported_result(result,args.engine)
         if smoke["returncode"] or smoke["script_errors"] or not valid: raise RuntimeError("Actual extracted main-scene qualification failed: "+log[-4000:])
         report.update(payload_files_verified=len(payload),extracted_from_zip=True,extracted_path_contains_spaces=True,status="PASS")
         (product/"EXPORT-QUALIFICATION.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
@@ -213,6 +236,8 @@ def main() -> int:
     except Exception as exc:
         report["status"]="FAIL"
         report["failures"].append(type(exc).__name__+": "+str(exc))
+        report["exception_traceback"]=traceback.format_exc()
+        (args.output/"failure-traceback.txt").write_text(report["exception_traceback"],encoding="utf-8")
         failed_audit=stage/"addons/rapier/licenses/license-audit.json"
         if failed_audit.is_file():
             audit=json.loads(failed_audit.read_text(encoding="utf-8"))
@@ -222,7 +247,7 @@ def main() -> int:
             inventory=failed_audit.parent/"crate-inventory.json"
             if inventory.is_file(): shutil.copy2(inventory,args.output/"native-crate-inventory.json")
     (args.output/"export-qualification.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"status":report["status"],"source":report["source"],"failures":report["failures"],"archive":report.get("archive"),"native_notice_audit":report.get("native_notice_audit"),"report":str(args.output/"export-qualification.json")},indent=2),flush=True)
+    print(json.dumps({"status":report["status"],"source":report["source"],"failures":report["failures"],"archive":report.get("archive"),"native_notice_audit":report.get("native_notice_audit"),"exception_traceback":report.get("exception_traceback"),"report":str(args.output/"export-qualification.json")},indent=2),flush=True)
     return 0 if report["status"]=="PASS" else 1
 
 if __name__=="__main__":

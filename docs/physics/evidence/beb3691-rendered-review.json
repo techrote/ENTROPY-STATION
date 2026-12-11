@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "source": {
+    "commit": "beb3691f7379983e181f2507b9ba377179baeffd",
+    "tree": "94605c757f0ea597be3db5b5c028de64ff02fe5a"
+  },
+  "workflow_run": 48694166852,
+  "job": 149676910393,
+  "status": "PASS",
+  "checks": 59,
+  "failures": 0,
+  "source_stage_integrity": {
+    "status": "generated_configuration_verified",
+    "files_verified": 2,
+    "stage_schema_version": 2,
+    "sha256": {
+      "override.cfg": "4148207844392208135313c1662940bb674d92e2999f161bf08ab105cb396fbc",
+      ".godot/extension_list.cfg": "226859dd94bdde44d3a5f21e9935af46feb31a2bca6e91e150b2cbdc922034d6"
+    },
+    "override_removed_for_export": false,
+    "removed_override_sha256": null,
+    "project_generator_source": null,
+    "extension_registry_regenerated": false,
+    "registered_extension_paths": [
+      "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+      "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+    ],
+    "extension_registry_layout": null
+  },
+  "audio_driver": "Dummy",
+  "audio_qualification": "NOT_RUN",
+  "owner_hardware_acceptance": false,
+  "actual_physics_ticks": 1442,
+  "ledger": {
+    "board": true,
+    "dock": true,
+    "eva": true,
+    "flight": true,
+    "interior": true,
+    "recover": true,
+    "return": true,
+    "secure": true
+  },
+  "images": {
+    "01-interior-arrival.png": "1766b1b2d34052403e7d12e3e5b05dc40672f9b94e8754077b41e94fdc925d77",
+    "02-interior-hatch.png": "9264ff243bc275476d29072227ffe08d759f147652fc4d91778a6f03ef87a6e7",
+    "03-utility-cockpit.png": "8be58db82655c2e460427374ded077979e7145fbf5319e1ba084ccac9884a07d",
+    "04-salvage-dock.png": "fa741f55eb6ad086798fcbea35efd8b5ea907965ebb5433367aed2997ecd9392",
+    "05-tethered-eva.png": "b8c3d5610b10bca03a99ab355353b9d026e33d9f99a3c19c5dab4b8606f93f45",
+    "06-cargo-recovery.png": "47431264fa0735bde741da61f52fa35eac8a8537fc349e8675cada8910d0de7d",
+    "07-returned-to-vessel.png": "778bbbb1d3beedb16e05242b929512b9c642404e46293a4d830568ba2dd614dd"
+  },
+  "review": {
+    "preview_dimensions": [
+      960,
+      540
+    ],
+    "original_dimensions": [
+      1920,
+      1080
+    ],
+    "reviewed_actual_views": [
+      {
+        "bytes": 83574,
+        "height": 540,
+        "label": "01-interior-arrival",
+        "sha256": "69437ad29901daf8b46d3bb017c7f8f91dcfbd82193e65c93f1b5af8cc55599f",
+        "source": "actual_viewport",
+        "width": 960
+      },
+      {
+        "bytes": 105607,
+        "height": 540,
+        "label": "03-utility-cockpit",
+        "sha256": "b2a271404d7bcb049bad25eda0e2942ef3ca20674b44a27672aa167178d46ac0",
+        "source": "actual_viewport",
+        "width": 960
+      },
+      {
+        "bytes": 120219,
+        "height": 540,
+        "label": "05-tethered-eva",
+        "sha256": "24e84439a921ea31a530379722eafa122efbc9e54a1e357ca0898147bf282f6b",
+        "source": "actual_viewport",
+        "width": 960
+      }
+    ],
+    "findings": [
+      "The interior astronaut, cargo obstacles, slope, magnetic surfaces and airlock direction are visible.",
+      "The spacecraft chase view shows the actual vessel, home berth and distant salvage berth.",
+      "The EVA view shows the astronaut beside the vessel, the physical cargo, attachment line and exterior fixtures.",
+      "Vessel selection, assistance, gravity, inversion, sensitivity and help remain visible; the status and route panels do not overlap the central actor in these views.",
+      "Original diagnostic geometry establishes playable spatial relationships; final environmental artwork is not part of this physical mission."
+    ],
+    "limitations": [
+      "This was source-project rendering on hosted llvmpipe, not an exported Windows GPU session.",
+      "The three review previews are reduced from real viewport captures; all seven original PNGs remain in the workflow artifact.",
+      "Human control feel and physical controller ergonomics remain untested."
+    ]
+  }
+}

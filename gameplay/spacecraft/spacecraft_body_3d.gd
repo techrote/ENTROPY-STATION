@@ -129,6 +129,10 @@ func _publish_native_mass_properties() -> void:
     # Reset marks that flag; explicit server setters restore our authored COM
     # and inertia; a zero impulse forces the pending native recomputation.
     # This is one synchronous publication transaction, with no elapsed tick.
+    # Node3D queues transform notifications. Publish a changed principal frame
+    # first so native world inertia uses the same axes as the body/shape record.
+    # This is a no-op when no transform notification is pending.
+    force_update_transform()
     var rid: RID = get_rid()
     PhysicsServer3D.body_reset_mass_properties(rid)
     PhysicsServer3D.body_set_param(rid, PhysicsServer3D.BODY_PARAM_MASS, mass)

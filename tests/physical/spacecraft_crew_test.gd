@@ -66,6 +66,15 @@ func collider_count(body) -> int:
             count += 1
     return count
 
+func native_velocities(body: Variant, dimensions: int) -> Dictionary:
+    if dimensions == 3:
+        return {
+            "linear_velocity": PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY),
+            "angular_velocity": PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)}
+    return {
+        "linear_velocity": SHIP2.to_si(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)),
+        "angular_velocity": Vector3(0, 0, -float(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)))}
+
 func native_impulse_probe(body: Variant, dimensions: int, mass_kg: float) -> Dictionary:
     # Read native velocities immediately: wrapper inverse_mass is only a cache
     # and reported the new mass even during the retained 2400/2500kg failure.
@@ -115,16 +124,15 @@ func dimension_tests(dimensions: int) -> void:
     var initial: Dictionary = pose(body, dimensions)
     var before: Dictionary = momentum(body, dimensions)
     var original_state: Variant = body.export_physical_state()
+    var native_before: Dictionary = native_velocities(body, dimensions)
     body._publish_native_mass_properties()
-    var republished_v: Vector3
-    var republished_w: Vector3
-    if dimensions == 3:
-        republished_v = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
-        republished_w = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
-    else:
-        republished_v = SHIP2.to_si(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY))
-        republished_w = Vector3(0, 0, -float(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)))
-    check(republished_v.distance_to(initial.velocity_m_s) < 0.000001 and republished_w.distance_to(initial.spin_rad_s) < 0.000001, label + "mass_publication_applies_no_momentum")
+    var native_after: Dictionary = native_velocities(body, dimensions)
+    var publication_v_delta: float = (native_after.linear_velocity as Vector3).distance_to(native_before.linear_velocity)
+    var publication_w_delta: float = (native_after.angular_velocity as Vector3).distance_to(native_before.angular_velocity)
+    metrics[label + "publication_native_linear_delta_m_s"] = publication_v_delta
+    metrics[label + "publication_native_angular_delta_rad_s"] = publication_w_delta
+    metrics[label + "cached_vs_native_spin_before_publication_rad_s"] = (native_before.angular_velocity as Vector3).distance_to(initial.spin_rad_s)
+    check(publication_v_delta < 0.000001 and publication_w_delta < 0.000001, label + "mass_publication_applies_no_momentum")
     check(JSON.stringify(body.export_physical_state()) == JSON.stringify(original_state), label + "mass_publication_preserves_explicit_payload")
     var count_before: int = collider_count(body)
     var actor_p: Vector3 = initial.position_m + Vector3(5, 1, 0 if dimensions == 2 else 2)

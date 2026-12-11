@@ -1,0 +1,2342 @@
+{
+  "schema_version": 1,
+  "disposition": "EXPERIMENTAL_HOLD",
+  "review_type": "independent_source_and_trace_review",
+  "workflow_run": 48693907624,
+  "workflow_job": 149676033177,
+  "log_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48693907624/job/149676033177",
+  "source_claim": "Exact GitHub commit source independently read and SHA-256 hashed. These added file digests have not been compared with extracted Cargo archives in this review. The native experiment owns archive/build receipts.",
+  "source_files": [
+    {
+      "repository": "dimforge/parry",
+      "commit": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+      "path": "src/query/sweep_toi/sweep_toi.rs",
+      "sha256": "29ea7906d88e10c2853888979cf47df008ab09dd52f4191c58b905736d078479",
+      "bytes": 15985,
+      "url": "https://github.com/dimforge/parry/blob/3383f51cbbe9af70565427e7a66c605e1557c1fc/src/query/sweep_toi/sweep_toi.rs"
+    },
+    {
+      "repository": "dimforge/rapier",
+      "commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+      "path": "src/pipeline/physics_pipeline/substep.rs",
+      "sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+      "bytes": 30677,
+      "url": "https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/pipeline/physics_pipeline/substep.rs"
+    },
+    {
+      "repository": "dimforge/rapier",
+      "commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+      "path": "src/dynamics/integration_parameters.rs",
+      "sha256": "85780cd4252c2d6f7b780cb1e7a5646492f09a5b2e2827736d027a8b3fee4c2c",
+      "bytes": 20972,
+      "url": "https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/integration_parameters.rs"
+    },
+    {
+      "repository": "dimforge/rapier",
+      "commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+      "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+      "sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+      "bytes": 51151,
+      "url": "https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/solver/staged_island_solver/worker.rs"
+    },
+    {
+      "repository": "dimforge/rapier",
+      "commit": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+      "path": "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+      "sha256": "1ae23e76b0e5d67e30eb96bafc679abdfc209dea9746f1be8cab2af96d7cb219",
+      "bytes": 44565,
+      "url": "https://github.com/dimforge/rapier/blob/3406750a38286a0d3c7d0f4be2f9d53153e81d90/src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs"
+    }
+  ],
+  "parry_locked_crates": {
+    "version": "0.31.1",
+    "parry2d_sha256": "fe1ba500175e957aaa27ddc92290ec8ff503d73331365443660816d6302e2a31",
+    "parry3d_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+    "lock_repository": "appsinacup/godot-rapier-physics",
+    "lock_commit": "7bd25b62de20078419f059e6a157df5ded350902"
+  },
+  "artifacts": [
+    {
+      "label": "linux-relative-convex",
+      "artifact_id": 16477256839,
+      "artifact_sha256": "99c7ca0f56b826ca99a04650d4f2ece528605a574ec6bf8630695518fa94bc5c",
+      "source": {
+        "commit": "d732c2d4a030633cbc5ef0b579a5a843f9e950fe",
+        "tree": "b16e0aeb6fc48807e6d2e343a52c8f738478c87f",
+        "dirty": false
+      },
+      "plugin": "0.36.1-es-relative-convex-001-godot4-7-2",
+      "checks": 207,
+      "failures": 16,
+      "scenarios": [
+        {
+          "case": "2d_head_on_3.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 3,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.000917565822601329,
+          "order_crossed": false,
+          "last_overlap_m": 0.0001610338687896007,
+          "first_overlap": {
+            "tick": 5,
+            "position_a": [
+              -0.0999999940395355,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0999999940395355,
+              0,
+              0
+            ],
+            "velocity_a": [
+              3,
+              0,
+              0
+            ],
+            "velocity_b": [
+              -3,
+              0,
+              0
+            ],
+            "overlap_m": 1.1920929021691506e-8,
+            "contacts_a": 0,
+            "contacts_b": 0,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 6,
+            "position_a": [
+              -0.0995412170886993,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0995412170886993,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.0009175658226014127,
+            "contacts_a": 2,
+            "contacts_b": 2,
+            "contact_impulse_a_ns": [
+              3,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -3,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_3.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 3,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.000917565822601329,
+          "order_crossed": false,
+          "last_overlap_m": 0.0001610338687896007,
+          "first_overlap": {
+            "tick": 5,
+            "position_a": [
+              -0.0999999940395355,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0999999940395355,
+              0,
+              0
+            ],
+            "velocity_a": [
+              3,
+              0,
+              0
+            ],
+            "velocity_b": [
+              -3,
+              0,
+              0
+            ],
+            "overlap_m": 1.1920929021691506e-8,
+            "contacts_a": 0,
+            "contacts_b": 0,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 6,
+            "position_a": [
+              -0.0995412170886993,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0995412170886993,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.0009175658226014127,
+            "contacts_a": 2,
+            "contacts_b": 2,
+            "contact_impulse_a_ns": [
+              3,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -3,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_30.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 30,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.0177817761898041,
+          "order_crossed": false,
+          "last_overlap_m": 0.0026991486549378108,
+          "first_overlap": {
+            "tick": 43,
+            "position_a": [
+              -0.091109111905098,
+              0,
+              0
+            ],
+            "position_b": [
+              0.091109111905098,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.017781776189804005,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              30,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -30,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 44,
+            "position_a": [
+              -0.0923093110322952,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0923093110322952,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.015381377935409613,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_30.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 30,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.0177817761898041,
+          "order_crossed": false,
+          "last_overlap_m": 0.0026991486549378108,
+          "first_overlap": {
+            "tick": 43,
+            "position_a": [
+              -0.091109111905098,
+              0,
+              0
+            ],
+            "position_b": [
+              0.091109111905098,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.017781776189804005,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              30,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -30,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 44,
+            "position_a": [
+              -0.0923093110322952,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0923093110322952,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.015381377935409613,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_60.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 60,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.0310554325580597,
+          "order_crossed": false,
+          "last_overlap_m": 0.004714024066925004,
+          "first_overlap": {
+            "tick": 81,
+            "position_a": [
+              -0.0844722837209702,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0844722837209702,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -4.91738319396973e-7,
+              0,
+              0
+            ],
+            "velocity_b": [
+              4.91738319396973e-7,
+              0,
+              0
+            ],
+            "overlap_m": 0.03105543255805962,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              60,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -60,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 82,
+            "position_a": [
+              -0.0865684077143669,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0865684077143669,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -4.91738319396973e-7,
+              0,
+              0
+            ],
+            "velocity_b": [
+              4.91738319396973e-7,
+              0,
+              0
+            ],
+            "overlap_m": 0.026863184571266213,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_60.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 60,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.0310554325580597,
+          "order_crossed": false,
+          "last_overlap_m": 0.004714024066925004,
+          "first_overlap": {
+            "tick": 81,
+            "position_a": [
+              -0.0844722837209702,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0844722837209702,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -4.91738319396973e-7,
+              0,
+              0
+            ],
+            "velocity_b": [
+              4.91738319396973e-7,
+              0,
+              0
+            ],
+            "overlap_m": 0.03105543255805962,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              60,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -60,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 82,
+            "position_a": [
+              -0.0865684077143669,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0865684077143669,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -4.91738319396973e-7,
+              0,
+              0
+            ],
+            "velocity_b": [
+              4.91738319396973e-7,
+              0,
+              0
+            ],
+            "overlap_m": 0.026863184571266213,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_180.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 180,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.083766919374466,
+          "order_crossed": false,
+          "last_overlap_m": 0.012715351581573414,
+          "first_overlap": {
+            "tick": 119,
+            "position_a": [
+              -0.058116540312767,
+              0,
+              0
+            ],
+            "position_b": [
+              0.058116540312767,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000268220901489258,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000268220901489258,
+              0,
+              0
+            ],
+            "overlap_m": 0.08376691937446601,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              180,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -180,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 120,
+            "position_a": [
+              -0.0637705102562904,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0637705102562904,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000268220901489258,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000268220901489258,
+              0,
+              0
+            ],
+            "overlap_m": 0.07245897948741922,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_180.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 180,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.083766919374466,
+          "order_crossed": false,
+          "last_overlap_m": 0.012715351581573414,
+          "first_overlap": {
+            "tick": 119,
+            "position_a": [
+              -0.058116540312767,
+              0,
+              0
+            ],
+            "position_b": [
+              0.058116540312767,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000268220901489258,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000268220901489258,
+              0,
+              0
+            ],
+            "overlap_m": 0.08376691937446601,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              180,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -180,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 120,
+            "position_a": [
+              -0.0637705102562904,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0637705102562904,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000268220901489258,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000268220901489258,
+              0,
+              0
+            ],
+            "overlap_m": 0.07245897948741922,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_300.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 300,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.136407975852489,
+          "order_crossed": false,
+          "last_overlap_m": 0.0207059353590012,
+          "first_overlap": {
+            "tick": 157,
+            "position_a": [
+              -0.0317960120737553,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0317960120737553,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000631809234619141,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000631809234619141,
+              0,
+              0
+            ],
+            "overlap_m": 0.13640797585248943,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              300,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -300,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 158,
+            "position_a": [
+              -0.041003055870533,
+              0,
+              0
+            ],
+            "position_b": [
+              0.041003055870533,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000631809234619141,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000631809234619141,
+              0,
+              0
+            ],
+            "overlap_m": 0.117993888258934,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_300.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 300,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.136407975852489,
+          "order_crossed": false,
+          "last_overlap_m": 0.0207059353590012,
+          "first_overlap": {
+            "tick": 157,
+            "position_a": [
+              -0.0317960120737553,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0317960120737553,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000631809234619141,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000631809234619141,
+              0,
+              0
+            ],
+            "overlap_m": 0.13640797585248943,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              300,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -300,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 158,
+            "position_a": [
+              -0.041003055870533,
+              0,
+              0
+            ],
+            "position_b": [
+              0.041003055870533,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000631809234619141,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000631809234619141,
+              0,
+              0
+            ],
+            "overlap_m": 0.117993888258934,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        }
+      ]
+    },
+    {
+      "label": "linux-stock-rebuild",
+      "artifact_id": 16476774727,
+      "artifact_sha256": "4549d645444c21057dedf864fd0a4fff6d50757b7a376d83397589385d6cae4d",
+      "source": {
+        "commit": "d732c2d4a030633cbc5ef0b579a5a843f9e950fe",
+        "tree": "b16e0aeb6fc48807e6d2e343a52c8f738478c87f",
+        "dirty": false
+      },
+      "plugin": "0.36.1-es-stock-rebuild-001-godot4-7-2",
+      "checks": 207,
+      "failures": 32,
+      "scenarios": [
+        {
+          "case": "2d_head_on_3.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 3,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.00129431188106538,
+          "order_crossed": false,
+          "last_overlap_m": 0.0002271205186843983,
+          "first_overlap": {
+            "tick": 5,
+            "position_a": [
+              -0.0999999940395355,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0999999940395355,
+              0,
+              0
+            ],
+            "velocity_a": [
+              3,
+              0,
+              0
+            ],
+            "velocity_b": [
+              -3,
+              0,
+              0
+            ],
+            "overlap_m": 1.1920929021691506e-8,
+            "contacts_a": 0,
+            "contacts_b": 0,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 6,
+            "position_a": [
+              -0.0993528440594673,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0993528440594673,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -2.04890966415405e-8,
+              0,
+              0
+            ],
+            "velocity_b": [
+              2.04890966415405e-8,
+              0,
+              0
+            ],
+            "overlap_m": 0.0012943118810654075,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              3,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -3,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_3.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 3,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.00129431188106538,
+          "order_crossed": false,
+          "last_overlap_m": 0.0002271205186843983,
+          "first_overlap": {
+            "tick": 5,
+            "position_a": [
+              -0.0999999940395355,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0999999940395355,
+              0,
+              0
+            ],
+            "velocity_a": [
+              3,
+              0,
+              0
+            ],
+            "velocity_b": [
+              -3,
+              0,
+              0
+            ],
+            "overlap_m": 1.1920929021691506e-8,
+            "contacts_a": 0,
+            "contacts_b": 0,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 6,
+            "position_a": [
+              -0.0993528440594673,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0993528440594673,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -2.04890966415405e-8,
+              0,
+              0
+            ],
+            "velocity_b": [
+              2.04890966415405e-8,
+              0,
+              0
+            ],
+            "overlap_m": 0.0012943118810654075,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              3,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -3,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_30.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 30,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "3d_head_on_30.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 30,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "2d_head_on_60.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 60,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "3d_head_on_60.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 60,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "2d_head_on_180.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 180,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "3d_head_on_180.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 180,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "2d_head_on_300.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 300,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "3d_head_on_300.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 300,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        }
+      ]
+    },
+    {
+      "label": "windows-relative-convex",
+      "artifact_id": 16477158187,
+      "artifact_sha256": "7cc1b817aaed757866c3b0a038f60511c53fdfad85517a70d4abbfab3a44d6c1",
+      "source": {
+        "commit": "d732c2d4a030633cbc5ef0b579a5a843f9e950fe",
+        "tree": "b16e0aeb6fc48807e6d2e343a52c8f738478c87f",
+        "dirty": false
+      },
+      "plugin": "0.36.1-es-relative-convex-001-godot4-7-2",
+      "checks": 207,
+      "failures": 16,
+      "scenarios": [
+        {
+          "case": "2d_head_on_3.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 3,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.000917565822601329,
+          "order_crossed": false,
+          "last_overlap_m": 0.0001610338687896007,
+          "first_overlap": {
+            "tick": 5,
+            "position_a": [
+              -0.0999999940395355,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0999999940395355,
+              0,
+              0
+            ],
+            "velocity_a": [
+              3,
+              0,
+              0
+            ],
+            "velocity_b": [
+              -3,
+              0,
+              0
+            ],
+            "overlap_m": 1.1920929021691506e-8,
+            "contacts_a": 0,
+            "contacts_b": 0,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 6,
+            "position_a": [
+              -0.0995412170886993,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0995412170886993,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.0009175658226014127,
+            "contacts_a": 2,
+            "contacts_b": 2,
+            "contact_impulse_a_ns": [
+              3,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -3,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_3.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 3,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.000917565822601329,
+          "order_crossed": false,
+          "last_overlap_m": 0.0001610338687896007,
+          "first_overlap": {
+            "tick": 5,
+            "position_a": [
+              -0.0999999940395355,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0999999940395355,
+              0,
+              0
+            ],
+            "velocity_a": [
+              3,
+              0,
+              0
+            ],
+            "velocity_b": [
+              -3,
+              0,
+              0
+            ],
+            "overlap_m": 1.1920929021691506e-8,
+            "contacts_a": 0,
+            "contacts_b": 0,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 6,
+            "position_a": [
+              -0.0995412170886993,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0995412170886993,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.0009175658226014127,
+            "contacts_a": 2,
+            "contacts_b": 2,
+            "contact_impulse_a_ns": [
+              3,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -3,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_30.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 30,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.0177817761898041,
+          "order_crossed": false,
+          "last_overlap_m": 0.0026991486549378108,
+          "first_overlap": {
+            "tick": 43,
+            "position_a": [
+              -0.091109111905098,
+              0,
+              0
+            ],
+            "position_b": [
+              0.091109111905098,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.017781776189804005,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              30,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -30,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 44,
+            "position_a": [
+              -0.0923093110322952,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0923093110322952,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.015381377935409613,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_30.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 30,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.0177817761898041,
+          "order_crossed": false,
+          "last_overlap_m": 0.0026991486549378108,
+          "first_overlap": {
+            "tick": 43,
+            "position_a": [
+              -0.091109111905098,
+              0,
+              0
+            ],
+            "position_b": [
+              0.091109111905098,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.017781776189804005,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              30,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -30,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 44,
+            "position_a": [
+              -0.0923093110322952,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0923093110322952,
+              0,
+              0
+            ],
+            "velocity_a": [
+              0,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0,
+              0,
+              0
+            ],
+            "overlap_m": 0.015381377935409613,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_60.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 60,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.0310554325580597,
+          "order_crossed": false,
+          "last_overlap_m": 0.004714024066925004,
+          "first_overlap": {
+            "tick": 81,
+            "position_a": [
+              -0.0844722837209702,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0844722837209702,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -4.91738319396973e-7,
+              0,
+              0
+            ],
+            "velocity_b": [
+              4.91738319396973e-7,
+              0,
+              0
+            ],
+            "overlap_m": 0.03105543255805962,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              60,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -60,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 82,
+            "position_a": [
+              -0.0865684077143669,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0865684077143669,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -4.91738319396973e-7,
+              0,
+              0
+            ],
+            "velocity_b": [
+              4.91738319396973e-7,
+              0,
+              0
+            ],
+            "overlap_m": 0.026863184571266213,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_60.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 60,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.0310554325580597,
+          "order_crossed": false,
+          "last_overlap_m": 0.004714024066925004,
+          "first_overlap": {
+            "tick": 81,
+            "position_a": [
+              -0.0844722837209702,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0844722837209702,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -4.91738319396973e-7,
+              0,
+              0
+            ],
+            "velocity_b": [
+              4.91738319396973e-7,
+              0,
+              0
+            ],
+            "overlap_m": 0.03105543255805962,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              60,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -60,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 82,
+            "position_a": [
+              -0.0865684077143669,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0865684077143669,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -4.91738319396973e-7,
+              0,
+              0
+            ],
+            "velocity_b": [
+              4.91738319396973e-7,
+              0,
+              0
+            ],
+            "overlap_m": 0.026863184571266213,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_180.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 180,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.083766919374466,
+          "order_crossed": false,
+          "last_overlap_m": 0.012715351581573414,
+          "first_overlap": {
+            "tick": 119,
+            "position_a": [
+              -0.058116540312767,
+              0,
+              0
+            ],
+            "position_b": [
+              0.058116540312767,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000268220901489258,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000268220901489258,
+              0,
+              0
+            ],
+            "overlap_m": 0.08376691937446601,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              180,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -180,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 120,
+            "position_a": [
+              -0.0637705102562904,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0637705102562904,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000268220901489258,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000268220901489258,
+              0,
+              0
+            ],
+            "overlap_m": 0.07245897948741922,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_180.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 180,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.083766919374466,
+          "order_crossed": false,
+          "last_overlap_m": 0.012715351581573414,
+          "first_overlap": {
+            "tick": 119,
+            "position_a": [
+              -0.058116540312767,
+              0,
+              0
+            ],
+            "position_b": [
+              0.058116540312767,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000268220901489258,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000268220901489258,
+              0,
+              0
+            ],
+            "overlap_m": 0.08376691937446601,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              180,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -180,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          },
+          "next_overlap": {
+            "tick": 120,
+            "position_a": [
+              -0.0637705102562904,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0637705102562904,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000268220901489258,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000268220901489258,
+              0,
+              0
+            ],
+            "overlap_m": 0.07245897948741922,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_300.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 300,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.136407975852489,
+          "order_crossed": false,
+          "last_overlap_m": 0.0207059353590012,
+          "first_overlap": {
+            "tick": 157,
+            "position_a": [
+              -0.0317960120737553,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0317960120737553,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000631809234619141,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000631809234619141,
+              0,
+              0
+            ],
+            "overlap_m": 0.13640797585248943,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              300,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -300,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 158,
+            "position_a": [
+              -0.041003055870533,
+              0,
+              0
+            ],
+            "position_b": [
+              0.041003055870533,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000631809234619141,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000631809234619141,
+              0,
+              0
+            ],
+            "overlap_m": 0.117993888258934,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_300.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 300,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.136407975852489,
+          "order_crossed": false,
+          "last_overlap_m": 0.0207059353590012,
+          "first_overlap": {
+            "tick": 157,
+            "position_a": [
+              -0.0317960120737553,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0317960120737553,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000631809234619141,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000631809234619141,
+              0,
+              0
+            ],
+            "overlap_m": 0.13640797585248943,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              300,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -300,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 158,
+            "position_a": [
+              -0.041003055870533,
+              0,
+              0
+            ],
+            "position_b": [
+              0.041003055870533,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -0.00000631809234619141,
+              0,
+              0
+            ],
+            "velocity_b": [
+              0.00000631809234619141,
+              0,
+              0
+            ],
+            "overlap_m": 0.117993888258934,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        }
+      ]
+    },
+    {
+      "label": "windows-stock-rebuild",
+      "artifact_id": 16477811798,
+      "artifact_sha256": "5505cb4595385b78a14251973339006ba964e13408f3958b8da94fa90e3e4259",
+      "source": {
+        "commit": "d732c2d4a030633cbc5ef0b579a5a843f9e950fe",
+        "tree": "b16e0aeb6fc48807e6d2e343a52c8f738478c87f",
+        "dirty": false
+      },
+      "plugin": "0.36.1-es-stock-rebuild-001-godot4-7-2",
+      "checks": 207,
+      "failures": 32,
+      "scenarios": [
+        {
+          "case": "2d_head_on_3.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 3,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.00129431188106538,
+          "order_crossed": false,
+          "last_overlap_m": 0.0002271205186843983,
+          "first_overlap": {
+            "tick": 5,
+            "position_a": [
+              -0.0999999940395355,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0999999940395355,
+              0,
+              0
+            ],
+            "velocity_a": [
+              3,
+              0,
+              0
+            ],
+            "velocity_b": [
+              -3,
+              0,
+              0
+            ],
+            "overlap_m": 1.1920929021691506e-8,
+            "contacts_a": 0,
+            "contacts_b": 0,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 6,
+            "position_a": [
+              -0.0993528440594673,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0993528440594673,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -2.04890966415405e-8,
+              0,
+              0
+            ],
+            "velocity_b": [
+              2.04890966415405e-8,
+              0,
+              0
+            ],
+            "overlap_m": 0.0012943118810654075,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              3,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -3,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "3d_head_on_3.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 3,
+          "radius_m": 0.1,
+          "max_overlap_m": 0.00129431188106538,
+          "order_crossed": false,
+          "last_overlap_m": 0.0002271205186843983,
+          "first_overlap": {
+            "tick": 5,
+            "position_a": [
+              -0.0999999940395355,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0999999940395355,
+              0,
+              0
+            ],
+            "velocity_a": [
+              3,
+              0,
+              0
+            ],
+            "velocity_b": [
+              -3,
+              0,
+              0
+            ],
+            "overlap_m": 1.1920929021691506e-8,
+            "contacts_a": 0,
+            "contacts_b": 0,
+            "contact_impulse_a_ns": [
+              0,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              0,
+              0,
+              0
+            ],
+            "ccd_active_a": true,
+            "ccd_active_b": true
+          },
+          "next_overlap": {
+            "tick": 6,
+            "position_a": [
+              -0.0993528440594673,
+              0,
+              0
+            ],
+            "position_b": [
+              0.0993528440594673,
+              0,
+              0
+            ],
+            "velocity_a": [
+              -2.04890966415405e-8,
+              0,
+              0
+            ],
+            "velocity_b": [
+              2.04890966415405e-8,
+              0,
+              0
+            ],
+            "overlap_m": 0.0012943118810654075,
+            "contacts_a": 1,
+            "contacts_b": 1,
+            "contact_impulse_a_ns": [
+              3,
+              0,
+              0
+            ],
+            "contact_impulse_b_ns": [
+              -3,
+              0,
+              0
+            ],
+            "ccd_active_a": false,
+            "ccd_active_b": false
+          }
+        },
+        {
+          "case": "2d_head_on_30.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 30,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "3d_head_on_30.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 30,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "2d_head_on_60.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 60,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "3d_head_on_60.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 60,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "2d_head_on_180.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 180,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "3d_head_on_180.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 180,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "2d_head_on_300.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 300,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        },
+        {
+          "case": "3d_head_on_300.0",
+          "mass_kg_each": 1,
+          "speed_each_m_s": 300,
+          "radius_m": 0.1,
+          "max_overlap_m": 0,
+          "order_crossed": true,
+          "last_overlap_m": 0,
+          "first_overlap": null,
+          "next_overlap": null
+        }
+      ]
+    }
+  ],
+  "computed": {
+    "measured_overlap_ratio_300m_s": 0.8650072513833921,
+    "default_contact_erp_at_60_hz": 0.13575524816363319,
+    "one_minus_erp": 0.8642447518363668
+  },
+  "qualification": "No new runtime was executed by this review. Completed-step traces establish residual overlap after inelastic response, not internal substep attribution."
+}
