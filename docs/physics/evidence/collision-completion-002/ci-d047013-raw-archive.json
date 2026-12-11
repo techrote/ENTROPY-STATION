@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "format": "ordered_byte_concatenation",
+  "status": "COMPLETE",
+  "archive": "ci-d047013-raw.tar.xz",
+  "bytes": 5858864,
+  "sha256": "3a0045d024401f340766b0b281cd3e1f4c238e905b52d6fe3b8c27fcd6d5293b",
+  "archive_bytes": 5858864,
+  "archive_sha256": "3a0045d024401f340766b0b281cd3e1f4c238e905b52d6fe3b8c27fcd6d5293b",
+  "compression": "xz",
+  "parts": [
+    {
+      "path": "ci-d047013-raw-part000.bin",
+      "bytes": 2000000,
+      "sha256": "412ef9c8b31f5aac43284d071fd46251780850092cdbd65407ea91102d74a5a7",
+      "git_blob": "a6737390c9dc1a558ff304335ecb09137a2b8f20"
+    },
+    {
+      "path": "ci-d047013-raw-part001.bin",
+      "bytes": 2000000,
+      "sha256": "f3e4e2bb9d63548252eaabf845317616c31a74e164f8dade24d2cdd25ed5c748",
+      "git_blob": "3d21ee1e29c0d4cac21abb70684393ad1f1c0c71"
+    },
+    {
+      "path": "ci-d047013-raw-part002.bin",
+      "bytes": 1858864,
+      "sha256": "a85fddca0c2efa630c807160c22df01ddcc9b725c8ef1387f6cfdfdf8350dd01",
+      "git_blob": "11986fd1ec5b5202073fdb74a43570f1ea777d0a"
+    }
+  ],
+  "input_artifacts": [
+    {
+      "artifact_id": 16571687924,
+      "bytes": 9607244,
+      "sha256": "c93ce6609be19a57f3449659b6f2d466e93fdc0b0b580d0d029643a7864ee0f1"
+    }
+  ],
+  "original_path_count": 28,
+  "unique_content_members": 27,
+  "omitted_native_executable_members": 1,
+  "source_evidence_commit": "f585c669a7e2b223cb542fa168fd4c46d8e8e61b",
+  "qualification": "D063 Linux standalone D047 baseline diagnostics only; native sources, selected products and application scope unchanged",
+  "restore": "Read paths.json and copy each sha256/<hash> member to the indexed artifact/path; verify size/SHA256. No textual or trajectory normalization.",
+  "limits": [
+    "Compiled native executables are hashed here and remain in named original Actions artifacts; all source archives, numerical records and build logs are verbatim.",
+    "All remote part Git identities and final manifest independently verified; archive source SHA256 verified. No full remote archive redownload claimed."
+  ],
+  "reassemble": "python tools/physical/reassemble_evidence.py docs/physics/evidence/collision-completion-002/ci-d047013-raw-archive.json --output /absolute/new/ci-d047013-raw.tar.xz"
+}
