@@ -1,0 +1,74 @@
+name: ES-VISUAL-002 Windows import diagnosis
+on:
+  push:
+    branches: [work/visual-foundry-diagnosis-002]
+    paths:
+      - '.github/workflows/visual-foundry-windows-diagnosis-002.yml'
+      - 'art_source/diagnose_windows_import.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    env:
+      PYTHONUTF8: '1'
+      ES_VISUAL_EXPECTED_ENVIRONMENTS: '5'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Identify diagnostic commit and configure evidence author
+        run: |
+          git rev-parse HEAD
+          git config user.name "Entropy Foundry Diagnosis"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+      - name: Retrieve original failed Windows evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48689913767 --repo techrote/ENTROPY-STATION --name ES-Visual002-Windows-x64-aa09c42ee20bba11c3610dd5d83288673b03835f --dir out/previous-windows
+          python - <<'PY'
+          from pathlib import Path
+          for source in Path("out/previous-windows").rglob("complete.log"):
+              print("ORIGINAL BENCHMARK LOG: " + str(source))
+              print(source.read_text(encoding="utf-8", errors="replace"))
+          PY
+      - name: Acquire authenticated baseline runtime
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Compare actual Windows imports before and after narrow LF experiment
+        run: python art_source/diagnose_windows_import.py
+      - name: Preserve original and experimental evidence only on isolated branch
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, shutil
+          destination = Path("art_source/evidence") / ("windows-import-" + os.environ["GITHUB_RUN_ID"])
+          destination.mkdir(parents=True, exist_ok=True)
+          for name in ("windows-import-diagnosis", "previous-windows"):
+              source = Path("out") / name
+              if source.exists():
+                  shutil.copytree(source, destination / name, dirs_exist_ok=True)
+          tool = Path("out/visual-toolchain/godot-receipt.json")
+          if tool.exists():
+              shutil.copy2(tool, destination / tool.name)
+          PY
+          git add -f "art_source/evidence/windows-import-${{ github.run_id }}"
+          if ! git diff --cached --quiet; then
+            git commit -m "Preserve Windows import diagnosis and original failed evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-foundry-windows-evidence-${{ github.run_id }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-Windows-import-diagnosis-${{ github.run_id }}
+          path: art_source/evidence/windows-import-${{ github.run_id }}
+          retention-days: 90
+          if-no-files-found: error
