@@ -147,3 +147,42 @@ both dimensional dependency graphs for inspection; each native compilation
 still enables exactly one dimension. Archive/source pins are unchanged.
 Build exceptions now appear directly in job logs, and the reference-engine
 GDScript import runs before costly native compilation.
+
+## Follow-up matrix at 9490dc2: matched near misses and nominal shapes
+
+Source commit `9490dc238eb4187728c64abb90366cb8db5155e4`, tree `1fdba1fc44793427565075173059c1277c9ed317`, Actions run [48695791990](https://github.com/techrote/ENTROPY-STATION/actions/runs/48695791990). All six native source builds and editor imports completed. Each mode ran the same baseline plus 22 separate-process profiles. Windows and Linux have identical check/failure counts for every profile. A successful workflow preserves adverse nonzero numerical results; it does not promote a backend.
+
+| Matched profile | Stock source | Relative pair | Positive gap |
+| --- | ---: | ---: | ---: |
+| Baseline, 223 checks | 32 failures | 16 failures | 0 failures |
+| 0.25 mm near miss, axis aligned | 32 head-on failures | 16 head-on failures | 40 near-miss failures |
+| 0.25 mm near miss, 45 degrees | 32 head-on failures | 16 head-on failures | 30 near-miss failures |
+| 0.75 and 1.5 mm near misses, both angles | 32 head-on failures | 16 head-on failures | 0 failures |
+| Capsule at 60/120/240 Hz, 67 checks | 4/4/4 failures | 4/4/4 failures | 4/4/4 failures |
+| Utility broadside at 60/120/240 Hz, 69 checks | 3/3/1 failures | 3/3/1 failures | 3/3/1 failures |
+| Cutter broadside at 60/120/240 Hz, 69 checks | 5/3/3 failures | 3/3/3 failures | 3/3/3 failures |
+
+The stock-source and original relative-pair modes pass **every near-miss assertion** in these matched runs, including 0.25 mm clearance. Their displayed failures concern the separate true head-on collision scenarios. Thus the positive-gap mode introduces the tight-clearance false contacts. At 300 m/s and 0.25 mm clearance, its axis-aligned case changes a velocity to approximately (299.206, 15.415, 0) m/s and loses about 15.066 m of expected forward travel over the observation. This is a material collision regression, not merely submillimetre conservative stopping.
+
+The isolated 1000 Hz contact-frequency profile gives 223/0 for the original relative-pair mode, while stock source still has 32 failures. That is an experimental stiffness result for this paired fixture. It neither qualifies the original backend nor authorizes changing global gameplay contact tuning. The positive-gap mode's passing round head-on profiles likewise do not qualify nominal actor or vessel geometry.
+
+The nominal fixtures use original capsule and bare catalogue box hull dimensions. Spacecraft +X is explicitly a broadside approach, not the authored -Z bow. Sampled capsule/box overlap uses their actual geometry; the between-sample nonround chord check is an inscribed-sphere lower bound. At 60 Hz the gap mode measures about 50.000 mm capsule penetration in 2D, 209.920 mm in 3D, and 300.000 mm utility hull penetration in both dimensions. These remain adverse. Full trajectories, angular momentum, energy and settling reports are retained in each artifact.
+
+| Artifact | ID | Uploaded ZIP SHA256 |
+| --- | --- | --- |
+| Linux stock | 16479847595 | e6daccf6527465ffa9ad1e5ccc72b5a6befc90c99809c2c1846d7d1ddd578b34 |
+| Linux relative pair | 16479516042 | 65a5414348f506c16d2d2a9bb7c051e6cfa43ef0820f46a5f5f8bb80eef06a47 |
+| Linux positive gap | 16479421423 | b09060bc5272b594c4c2c8124f89d60ae38344bcd869b80c533b5950fced2f0f |
+| Windows stock | 16479322227 | 7548283b48a5278d84e7351da3ca5ca07cd10c7cfd28f04a77e8ed4257a6eb8c |
+| Windows relative pair | 16480027698 | 6a7bf3d730d86a7501241f9edd6d7e6633d2b143f433104bb6a1e755214d66ae |
+| Windows positive gap | 16478708081 | ecdce69144124f095b3456f83151531210a0859ca55563f2df2792d49b9ad7bd |
+
+## New isolated hit-confirmed modes: source prepared, qualification pending
+
+`relative-convex-hit-gap` adds an independent translational cast of the **uninflated physical shapes**, with target distance zero, over the entire proposed normalized [0,1] interval. Only a converged, finite future physical hit may admit the separate positive-gap proxy clamp. The relative displacement is target minus mover, expressed in the first collider's start frame. The query uses the full horizon even if another candidate has already reduced the best stopping fraction. A no-hit, unsupported, unconverged, or initial-overlap query does not create an experimental collision. These unresolved paths remain limitations.
+
+`relative-convex-hit-gap-all` additionally tests the nominal-shape admission hypothesis. Stock Rapier activates CCD only after the maximum point displacement exceeds half its CCD thickness. For the utility box the translation threshold is 0.5 m per step, greater than its 12 m/s displacement at 60, 120 or 240 Hz. The cutter threshold is 0.4 m: 28 m/s exceeds it at 60 Hz, but not at 120 or 240 Hz. This source-backed inference explains why a pass restricted to already-active bodies can miss nominal contacts and regress as the fixed rate increases. It does not imply the stock criterion promises a 5 mm gameplay penetration bound.
+
+The `all` experiment changes only the authenticated `update_ccd_active_flags` decision to `moving_fast || ccd_enabled` for active dynamic bodies, and recomputes that decision after the staged solver instead of consuming its fast-only cached verdict. This adds an active-body scan and exposes the existing bounded O(bullets × colliders) pair enumeration to more bodies. It is not a scalable production choice without measurement. Both new modes retain the existing no-rotation convex-pair restriction, stock CCD paths, masks/hooks, actual colliders, mass/inertia and impulses. No pose repair, fake impulse, tolerance widening or primary backend change is introduced.
+
+The workflow now builds these two new modes on Windows and Linux. Earlier stock/original/gap controls and their exact source remain in the preceding immutable run; the fixture and its thresholds are unchanged. The native receipt includes distinct plugin versions, the true-geometry predicate policy, activation policy, all original and modified source hashes, and unified patches. Build success, numerical results, rotational/compound/multi-body suitability and native export suitability must be assessed separately. All modes remain **EXPERIMENTAL / HOLD**.

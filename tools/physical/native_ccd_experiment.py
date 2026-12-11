@@ -9,7 +9,9 @@ RUST_TOOLCHAIN="1.94.0"
 CRATES={"2d":"b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d","3d":"033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317"}
 SWEEPS_SHA256="c0b9d1b1defea1a0aa1ef839421f4d5de9932c8e849bc56e247115fe8e84d4f9"
 FRAGMENT=ROOT/"addons/rapier/experiments/relative-convex-001/sweep_pair.rs.inc"
-VERSIONS={"stock-rebuild":"0.36.1-es-stock-rebuild-001","relative-convex":"0.36.1-es-relative-convex-001","relative-convex-gap":"0.36.1-es-relative-convex-gap-001"}
+VERSIONS={"stock-rebuild":"0.36.1-es-stock-rebuild-001","relative-convex":"0.36.1-es-relative-convex-001","relative-convex-gap":"0.36.1-es-relative-convex-gap-001",
+          "relative-convex-hit-gap":"0.36.1-es-relative-convex-hit-gap-001",
+          "relative-convex-hit-gap-all":"0.36.1-es-relative-convex-hit-gap-all-001"}
 def write_json(path,value):
     Path(path).parent.mkdir(parents=True,exist_ok=True)
     Path(path).write_text(json.dumps(value,indent=2)+"\n",encoding="utf-8")
@@ -50,12 +52,41 @@ def apply_pair_patch(source,fragment):
 
     BodyContinuousResult {
 """
+    if "dispatcher: &dyn QueryDispatcher" in fragment:
+        replacement=replacement.replace("bodies, colliders, hooks,","bodies, colliders, hooks, dispatcher,")
     text=text.replace(marker,replacement)
     marker="/// Fake hook that simply detects if hooks are enabled during CCD."
     if text.count(marker)!=1: raise RuntimeError("Unexpected helper insertion site")
     text=text.replace(marker,fragment+"\n"+marker)
     source.write_bytes(text.encode("utf-8"))
     return original.decode("utf-8"),text
+
+def apply_explicit_ccd_activation(source,dimension,reports):
+    # Each source is authenticated by its original crate SHA and this exact file witness.
+    specs=[["src/dynamics/ccd/ccd_solver.rs","0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",None,"                rb.ccd.ccd_active = moving_fast;\n                ccd_active = ccd_active || moving_fast;","                // ENTROPY experiment: explicitly requested CCD also sweeps\n                // below the stock half-thickness activation threshold.\n                let selected = moving_fast || rb.ccd.ccd_enabled;\n                rb.ccd.ccd_active = selected;\n                ccd_active = ccd_active || selected;"],["src/pipeline/physics_pipeline/substep.rs",None,"913cc7ac7458fb6091d8f3396143ad0746758369","                // The staged solver's body writeback already computed the post-solve CCD flags;\n                // a serial walk is only needed when that verdict is unavailable (multibodies).\n                // NOTE: don't include forces — the solver already integrated them into the velocities.\n                let ccd_active = match self.staged_solver.post_solve_ccd_active {\n                    Some(any_active) => any_active,\n                    None => ccd_solver.update_ccd_active_flags(\n                        islands,\n                        bodies,\n                        integration_parameters.dt,\n                        false,\n                    ),\n                };","                // ENTROPY experiment: recompute post-solve eligibility so the\n                // staged solver's cached fast-motion-only verdict cannot omit\n                // awake dynamic bodies with explicitly enabled full CCD.\n                // Forces are already integrated; this deliberately adds a scan.\n                let ccd_active = ccd_solver.update_ccd_active_flags(\n                    islands,\n                    bodies,\n                    integration_parameters.dt,\n                    false,\n                );"]]
+    rows=[]
+    for relative,expected_sha256,expected_blob,old,new in specs:
+        path=source/relative
+        original=path.read_bytes()
+        original_sha=hashlib.sha256(original).hexdigest()
+        blob=hashlib.sha1(b"blob "+str(len(original)).encode("ascii")+b"\0"+original).hexdigest()
+        if expected_sha256 and original_sha!=expected_sha256:
+            raise RuntimeError("Activation source SHA mismatch: "+relative)
+        if expected_blob and blob!=expected_blob:
+            raise RuntimeError("Activation source Git blob mismatch: "+relative)
+        text=original.decode("utf-8")
+        if text.count(old)!=1:
+            raise RuntimeError("Activation patch site changed: "+relative)
+        modified=text.replace(old,new,1)
+        path.write_bytes(modified.encode("utf-8"))
+        label="rapier"+dimension+"-"+path.stem
+        (reports/(label+".patch")).write_text("".join(difflib.unified_diff(
+            text.splitlines(True),modified.splitlines(True),fromfile="stock/"+relative,
+            tofile="candidate/"+relative)),encoding="utf-8")
+        (reports/(label+"-modified.rs")).write_bytes(path.read_bytes())
+        rows.append({"source":relative,"original_sha256":original_sha,"original_git_blob":blob,
+                     "modified_sha256":sha256(path)})
+    return rows
 
 def verify_lock_delta(before,after):
     def registry(packages):
@@ -114,7 +145,10 @@ def build(args):
         (reports/"wrapper-original-LICENSE").write_bytes((wrapper/"LICENSE").read_bytes())
         local_sources={}
         receipt["crates"]=[]
-        selected_fragment=FRAGMENT.with_name("sweep_pair_gap.rs.inc") if args.mode=="relative-convex-gap" else FRAGMENT
+        fragment_names={"relative-convex-gap":"sweep_pair_gap.rs.inc",
+                        "relative-convex-hit-gap":"sweep_pair_hit_gap.rs.inc",
+                        "relative-convex-hit-gap-all":"sweep_pair_hit_gap.rs.inc"}
+        selected_fragment=FRAGMENT.with_name(fragment_names.get(args.mode,FRAGMENT.name))
         fragment=selected_fragment.read_text(encoding="utf-8")
         shutil.copyfile(selected_fragment,reports/"sweep_pair.rs.inc")
 
@@ -130,6 +164,7 @@ def build(args):
             original=sweep.read_text(encoding="utf-8")
             modified=original
             if args.mode!="stock-rebuild": original,modified=apply_pair_patch(sweep,fragment)
+            activation_sources=apply_explicit_ccd_activation(source,dimension,reports) if args.mode=="relative-convex-hit-gap-all" else []
             diff="".join(difflib.unified_diff(original.splitlines(True),modified.splitlines(True),
                                              fromfile=name+"/stock/sweeps.rs",tofile=name+"/candidate/sweeps.rs"))
             (reports/(name+".patch")).write_text(diff,encoding="utf-8")
@@ -137,7 +172,7 @@ def build(args):
             shutil.copyfile(archive,reports/(name+"-0.36.1.crate"))
             local_sources[name]=source
             receipt["crates"].append({"name":name,"archive":acquired,"original_sweeps_sha256":SWEEPS_SHA256,
-                                     "modified_sweeps_sha256":sha256(sweep),
+                                     "modified_sweeps_sha256":sha256(sweep),"activation_sources":activation_sources,
                                      "vcs":json.loads((source/".cargo_vcs_info.json").read_text(encoding="utf-8"))})
         manifest=original_toml.decode("utf-8").replace('version = "0.36.1"','version = "'+version+'"',1)
         manifest+="\n[patch.crates-io]\n"
@@ -202,7 +237,9 @@ def build(args):
             raise RuntimeError("Candidate editor import reported errors")
         receipt["status"]="BUILT_AND_IMPORTED_NOT_PHYSICS_QUALIFIED"
         receipt["source_patch_sha256"]=sha256(selected_fragment)
-        receipt["ccd_geometry_policy"]="positive physical gap of 0.1 times allowed linear error, TOI proxy only" if args.mode=="relative-convex-gap" else "unmodified Parry target separation"
+        receipt["ccd_geometry_policy"]="positive physical gap of 0.1 times allowed linear error, TOI proxy only" if "gap" in args.mode else "unmodified Parry target separation"
+        receipt["true_geometry_hit_confirmation"]=args.mode in ("relative-convex-hit-gap","relative-convex-hit-gap-all")
+        receipt["explicit_ccd_below_fast_threshold"]=args.mode=="relative-convex-hit-gap-all"
         return 0
     except Exception as error:
         receipt["status"]="BUILD_FAILED"
