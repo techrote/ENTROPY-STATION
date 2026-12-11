@@ -1,0 +1,18 @@
+--- a/src/dynamics/rigid_body.rs
++++ b/src/dynamics/rigid_body.rs
+@@ -33,8 +33,13 @@
+ 
+ #[cfg(feature = "dim3")]
+ pub(crate) fn angular_inertia_f64(frame: Rotation, inertia: AngVector) -> na::Matrix3<f64> {
+-    let axes = [frame * Vector::X, frame * Vector::Y, frame * Vector::Z];
+-    let r = na::Matrix3::from_columns(&axes.map(|v| angular_vector_f64(v)));
++    // A rigid inertia frame is a unit rotation. Preserve that invariant in
++    // the f64 retained-momentum coordinate, as the midpoint integrator already
++    // does, instead of widening axes that were scaled/rounded by f32 q*v.
++    // Authored principal inertia is unchanged; no pair or oracle state enters.
++    let unit = na::UnitQuaternion::new_normalize(na::Quaternion::new(
++        frame.w as f64, frame.x as f64, frame.y as f64, frame.z as f64));
++    let r = unit.to_rotation_matrix().into_inner();
+     r * na::Matrix3::from_diagonal(&angular_vector_f64(inertia)) * r.transpose()
+ }
+ 

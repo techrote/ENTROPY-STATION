@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "REJECTED_ORIGINAL_POSITIVE_REGRESSION",
+  "scope": "One general native inertia helper experiment; no wrapper/publication change or application qualification",
+  "published_source": "9241b916219e01e5bff47feefa80afbca15ec617",
+  "original_checks": 120,
+  "failed_checks": 3,
+  "positive_checks_passed": 113,
+  "positive_checks_required": 114,
+  "gyro_disabled_expected_failures": 2,
+  "new_failure": {
+    "case": "cutter_60hz_free_rotor_gyro_on",
+    "check": "final_physical_angular_momentum",
+    "measured": 0.0011781523323189165,
+    "limit": 0.001
+  },
+  "executable_sha256": "35692bf7092d08569c5c6d30218d0b125039f60a2e06fc00a7781e1733929ef7",
+  "independent_rigid_frame_comparison": [
+    {
+      "control": "D021",
+      "cases": [
+        {
+          "case": "cutter_60hz_head_on",
+          "original_failed_checks": [],
+          "original_physical_H_error": 0.000305379270987033,
+          "original_effective_H_error": 0.0002917183352912891,
+          "unit_frame_actual_mass_inertia_final_H": [
+            -0.00016474926828990988,
+            -0.0006456372402681154,
+            4.530968908511568e-05
+          ],
+          "unit_frame_actual_mass_inertia_final_H_error": 0.0006678643090838728,
+          "unit_frame_actual_mass_inertia_peak_H_error": 0.001148118865424967,
+          "unit_frame_initial_energy": 1489600.095703125,
+          "unit_frame_final_energy": 6222.902128631344
+        },
+        {
+          "case": "cutter_120hz_head_on",
+          "original_failed_checks": [],
+          "original_physical_H_error": 0.0004400028670210258,
+          "original_effective_H_error": 0.0007473995039133713,
+          "unit_frame_actual_mass_inertia_final_H": [
+            -8.857282527963313e-05,
+            0.0012992705278520589,
+            -0.00021319695906640845
+          ],
+          "unit_frame_actual_mass_inertia_final_H_error": 0.0013196219130031707,
+          "unit_frame_actual_mass_inertia_peak_H_error": 0.0013283586901043204,
+          "unit_frame_initial_energy": 1489600.095703125,
+          "unit_frame_final_energy": 6357.191951015096
+        },
+        {
+          "case": "cutter_60hz_free_rotor_gyro_on",
+          "original_failed_checks": [],
+          "original_physical_H_error": 0.00033741539875311,
+          "original_effective_H_error": 0.0005459150335692846,
+          "unit_frame_actual_mass_inertia_final_H": [
+            0.00036586496025847737,
+            0.0012122682655899553,
+            0.0007224607704756636
+          ],
+          "unit_frame_actual_mass_inertia_final_H_error": 0.0014578755371353568,
+          "unit_frame_actual_mass_inertia_peak_H_error": 0.0023086903228033986,
+          "unit_frame_initial_energy": 5171.04460486534,
+          "unit_frame_final_energy": 5171.043539702725
+        }
+      ]
+    },
+    {
+      "control": "unit-frame",
+      "cases": [
+        {
+          "case": "cutter_60hz_head_on",
+          "original_failed_checks": [],
+          "original_physical_H_error": 0.0005375297576426262,
+          "original_effective_H_error": 0.000600027597275018,
+          "unit_frame_actual_mass_inertia_final_H": [
+            -0.00012563114472285974,
+            0.0006668737069048802,
+            1.797659024305176e-05
+          ],
+          "unit_frame_actual_mass_inertia_final_H_error": 0.0006788423110577292,
+          "unit_frame_actual_mass_inertia_peak_H_error": 0.0008405530403867137,
+          "unit_frame_initial_energy": 1489600.095703125,
+          "unit_frame_final_energy": 6222.897774108093
+        },
+        {
+          "case": "cutter_120hz_head_on",
+          "original_failed_checks": [],
+          "original_physical_H_error": 0.00020007908507542,
+          "original_effective_H_error": 0.0003947870464096802,
+          "unit_frame_actual_mass_inertia_final_H": [
+            -8.04941335148259e-05,
+            0.00019953545597672928,
+            -3.485047909634886e-05
+          ],
+          "unit_frame_actual_mass_inertia_final_H_error": 0.0002179638952106264,
+          "unit_frame_actual_mass_inertia_peak_H_error": 0.0004019005849325545,
+          "unit_frame_initial_energy": 1489600.095703125,
+          "unit_frame_final_energy": 6357.188245214707
+        },
+        {
+          "case": "cutter_60hz_free_rotor_gyro_on",
+          "original_failed_checks": [
+            "final_physical_angular_momentum"
+          ],
+          "original_physical_H_error": 0.0011781523323189165,
+          "original_effective_H_error": 0.00044013077093066273,
+          "unit_frame_actual_mass_inertia_final_H": [
+            -6.288549684541067e-05,
+            1.504855026723817e-05,
+            -6.48742128532831e-05
+          ],
+          "unit_frame_actual_mass_inertia_final_H_error": 9.159534961979692e-05,
+          "unit_frame_actual_mass_inertia_peak_H_error": 0.0005850970827902979,
+          "unit_frame_initial_energy": 5171.04460486534,
+          "unit_frame_final_energy": 5171.044231067293
+        }
+      ]
+    }
+  ],
+  "decision": "Do not select or build wrapper. Independent normalized-frame physical arithmetic improves cutter120/free-gyro but cannot waive original f32-axis failure. General frame consistency remains distinct from score.",
+  "next": "Investigate per-body retained-state transport across actual CCD pose clamps after collision continuation isolated six new H failures; preserve authored-state invalidation and equal/opposite contact conventions."
+}
