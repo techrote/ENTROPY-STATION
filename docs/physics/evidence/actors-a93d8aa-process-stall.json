@@ -1,0 +1,149 @@
+{
+  "schema": "es.physical.evidence.actor-process-stall/v1",
+  "source_commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+  "source_tree": "a5ef07f429e257d15d3a4267df9df58e0e1cd81c",
+  "run_id": 48701863491,
+  "original_failure": {
+    "source_commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+    "run_id": 48701863491,
+    "job_id": 149703179899,
+    "artifact_id": 16481334207,
+    "artifact_sha256": "20de58dc1dfa7babac60a94fd22b8ad0cf4fc7f6b3fc95ad9b074360f1655f84",
+    "primary_row": {
+      "suite": "actors",
+      "pass": false,
+      "result": null,
+      "elapsed_s": 300.15600000000006,
+      "timed_out": true,
+      "aborted_script_error": false
+    },
+    "script_error_count": 0,
+    "assertion_results_available": false,
+    "raw_log_excerpt": "FAILED SUITE LOG: actors\r\n2026-12-11T03:00:40.4425534Z Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\r\n2026-12-11T03:00:40.4426783Z Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\r\n2026-12-11T03:00:40.4428217Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\r\n2026-12-11T03:00:40.4428848Z \r\n2026-12-11T03:00:40.4430292Z \u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.36.1\u001b[39m\u001b[0m\r\n2026-12-11T03:00:40.4431127Z \u001b[92mPHYSICS ENGINE 3D: Rapier3D v0.36.1\u001b[39m\u001b[0m\r\n2026-12-11T03:00:40.4431790Z \r\n2026-12-11T03:00:40.4432545Z {\"suite\": \"actors\", \"pass\": false, \"result\": null, \"elapsed_s\": 300.15600000000006, \"timed_out\": true, \"aborted_script_error\": false}\r\n2",
+    "cause": "undetermined; no phase markers in this primary test revision"
+  },
+  "counterpart_linux": {
+    "job_id": 149703180244,
+    "primary_actor_checks": 473,
+    "primary_actor_failures": 0,
+    "script_errors": 0,
+    "metadata_observation": {
+      "carried_volume": [
+        29.5599994659424,
+        5.11999988555908,
+        30.4133338928223
+      ],
+      "compact": {
+        "com_local_m": [
+          0,
+          -0.324999988079071,
+          0
+        ],
+        "height_m": 1.15,
+        "standing_height_m": 1.8,
+        "status": "compact_geometry_not_represented"
+      },
+      "compact_reason": "compact_geometry_not_represented",
+      "initial_planar": [
+        0,
+        0,
+        30.4133338928223
+      ],
+      "returned_planar": [
+        0,
+        0,
+        30.4133338928223
+      ],
+      "standing": {
+        "com_local_m": [
+          0,
+          0,
+          0
+        ],
+        "height_m": 1.8,
+        "standing_height_m": 1.8,
+        "status": "standing_settled"
+      },
+      "transfer_generations": [
+        1,
+        2
+      ],
+      "transferred_volume": [
+        29.5599994659424,
+        5.11999988555908,
+        30.4133338928223
+      ]
+    }
+  },
+  "windows_later_cohorts": [
+    {
+      "suite": "actors_lab",
+      "checks": 15,
+      "failures": 0,
+      "retained_failures": []
+    },
+    {
+      "suite": "actors_soak",
+      "checks": 21,
+      "failures": 0,
+      "retained_failures": []
+    },
+    {
+      "suite": "actors_support_momentum",
+      "checks": 6,
+      "failures": 3,
+      "retained_failures": [
+        "locomotion exchanges linear momentum with dynamic support",
+        "planar support motor closes force and torque couple within 2 kg m2/s",
+        "volumetric support motor closes force and torque couple within 2 kg m2/s"
+      ]
+    },
+    {
+      "suite": "actors_support_exchange_experiment",
+      "checks": 148,
+      "failures": 18,
+      "retained_failures": [
+        "support_first pair force/torque closure within 2 kg m2/s",
+        "support_first no-force flush retains angular closure",
+        "actor_first pair force/torque closure within 2 kg m2/s",
+        "actor_first no-force flush retains angular closure",
+        "contact_free_support_first loaded torque closes within 0.05 kg m2/s",
+        "contact_free_support_first no-force angular momentum remains closed",
+        "contact_free_actor_first loaded torque closes within 0.05 kg m2/s",
+        "contact_free_actor_first no-force angular momentum remains closed",
+        "force_30hz_contact_on loaded angular closure within unchanged limit",
+        "force_30hz_contact_on flushed angular closure within unchanged limit",
+        "force_60hz_contact_on loaded angular closure within unchanged limit",
+        "force_60hz_contact_on flushed angular closure within unchanged limit",
+        "force_120hz_contact_off loaded angular closure within unchanged limit",
+        "force_120hz_contact_off flushed angular closure within unchanged limit",
+        "force_120hz_contact_on loaded angular closure within unchanged limit",
+        "force_120hz_contact_on flushed angular closure within unchanged limit",
+        "impulse_60hz_contact_on loaded angular closure within unchanged limit",
+        "impulse_60hz_contact_on flushed angular closure within unchanged limit"
+      ]
+    }
+  ],
+  "diagnostic_change": {
+    "scope": "tests/physical/actors_test.gd only",
+    "emitted_phase_sites": 37,
+    "marker": "ES_ACTOR_PHASE",
+    "fields": [
+      "phase",
+      "physics_tick",
+      "checks",
+      "failures",
+      "monotonic_ms"
+    ],
+    "purpose": "Locate a future initialization, cohort, transfer, await or cleanup stall. This is instrumentation, not a demonstrated fix.",
+    "changes_to_controllers": false,
+    "changes_to_assertions_or_tolerances": false,
+    "changes_to_deadlines": false
+  },
+  "unchanged_retry": {
+    "requested_job_id": 149703179899,
+    "latest_windows_job_id": 149706271688,
+    "status": "in_progress_when_checkpoint_prepared"
+  },
+  "conclusion": "Windows primary has no assertion result for the original attempt. Startup versus mid-suite phase and root cause are undetermined. A subsequent pass cannot prove a hang fix; preserve the failed attempt."
+}
