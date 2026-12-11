@@ -83,7 +83,7 @@ func has_canonical_simulation_host() -> bool:
 	var host: Node = get_parent()
 	if not host is Node3D:
 		return true
-	var frame: Transform3D = host.global_transform
+	var frame: Transform3D = (host as Node3D).global_transform
 	return frame.origin.length() <= 0.000001 and frame.basis.x.distance_to(Vector3.RIGHT) <= 0.000001 and frame.basis.y.distance_to(Vector3.UP) <= 0.000001 and frame.basis.z.distance_to(Vector3.BACK) <= 0.000001
 
 func coordinate_frame_status() -> Dictionary:
