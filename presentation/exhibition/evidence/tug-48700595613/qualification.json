@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "source_commit": "8826ff25ee0c9e8bf13dc9b39abfe28589c81f6d",
+  "source_tree": "fab643f226fdfc57e5418ced50cd13988fc94713",
+  "tests": [
+    {
+      "name": "native-import",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 25.5693,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--editor",
+        "--import"
+      ],
+      "log": "native-import.log",
+      "log_sha256": "411adab55c19034ea6387261b3b6b73e1aa8c68d05a45bc5416dc13338299178"
+    },
+    {
+      "name": "tug-lifecycle",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.5211,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--script",
+        "res://tests/visual/fx_tug_smoke.gd",
+        "--",
+        "--output=/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/survey-tug-evidence/functional"
+      ],
+      "log": "tug-lifecycle.log",
+      "log_sha256": "53dc6263ad9c25d293705684902972477db403f76d3196c1dba2b5fa6078ba2f"
+    },
+    {
+      "name": "tug-rendered-candidate",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 36.8892,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1920x1080x24",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION",
+        "--rendering-method",
+        "forward_plus",
+        "--rendering-driver",
+        "vulkan",
+        "--resolution",
+        "1920x1080",
+        "--script",
+        "res://tests/visual/fx_tug_render_probe.gd",
+        "--",
+        "--output=/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/survey-tug-evidence/rendered"
+      ],
+      "log": "tug-rendered-candidate.log",
+      "log_sha256": "40c65efbac6a9c196b3ebc13fca135dab30a87022e28635577aaac3797a27f64"
+    },
+    {
+      "name": "source-identity",
+      "passed": true
+    }
+  ],
+  "source_verification_start": {
+    "schema_version": 1,
+    "source_commit": "8826ff25ee0c9e8bf13dc9b39abfe28589c81f6d",
+    "source_tree": "fab643f226fdfc57e5418ced50cd13988fc94713",
+    "canonical_source_clean": true,
+    "tracked_files": 593,
+    "hashed_working_files": 593,
+    "checked_working_bytes": 135773325,
+    "canonical_inventory_sha256": "97f32bef57a0e27eb89d143dfd36cde00058e2d8125e91955aa3b67b9b594c75",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.5453
+  },
+  "source_verification_end": {
+    "schema_version": 1,
+    "source_commit": "8826ff25ee0c9e8bf13dc9b39abfe28589c81f6d",
+    "source_tree": "fab643f226fdfc57e5418ced50cd13988fc94713",
+    "canonical_source_clean": true,
+    "tracked_files": 593,
+    "hashed_working_files": 593,
+    "checked_working_bytes": 135773325,
+    "canonical_inventory_sha256": "97f32bef57a0e27eb89d143dfd36cde00058e2d8125e91955aa3b67b9b594c75",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.2812
+  },
+  "selected_exterior_source": "b8248b26d8aedca0d6ef383037e4124ca4be5306",
+  "selected_exterior_tree": "eca045bd695c965b425ec247cbc74977ce17eafa",
+  "scope": "Original presentation geometry and contract fixture; rendered evidence is explicit software Vulkan.",
+  "physical_simulation_integration": false,
+  "hardware_performance_acceptance": "NOT_CLAIMED"
+}
