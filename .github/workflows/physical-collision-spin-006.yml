@@ -1,0 +1,112 @@
+name: ES-PHYSICAL-005 CCD spin transport collision composition
+on:
+  push:
+    branches: [renaissance/physical-backend-005-collision-spin-ci-006]
+    paths:
+      - .github/workflows/physical-collision-spin-006.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  CARGO_INCREMENTAL: "0"
+concurrency:
+  group: es-collision-spin-006-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    name: CCD spin composition ${{ matrix.derivation }} / exact native cohorts
+    strategy:
+      fail-fast: false
+      matrix:
+        derivation: [empty-capsule, empty-capsule-normal-rotation-continuation-v2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Authenticate frozen upstream artifact metadata
+        shell: python
+        env:
+          ARTIFACT_ID: "16553185692"
+          EXPECTED_DIGEST: sha256:6baff83478065321c43ec1cdc9b7bafe59eded9410fb453a87ecbd371a5db92c
+          EXPECTED_NAME: cumulative002-state-joints-v2-ubuntu-24.04
+          ARTIFACT_RECORD: ${{ runner.temp }}/upstream-artifact.json
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, urllib.request
+          from pathlib import Path
+          url='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+os.environ['ARTIFACT_ID']
+          request=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+          with urllib.request.urlopen(request,timeout=60) as response:record=json.load(response)
+          if record['name']!=os.environ['EXPECTED_NAME'] or record['digest']!=os.environ['EXPECTED_DIGEST'] or record['expired']:raise RuntimeError('Frozen artifact identity mismatch')
+          if record['workflow_run']['id']!=48835327565 or record['workflow_run']['head_sha']!='783194e1d51a4d90044822ea941452f90aaadaa8':raise RuntimeError('Wrong upstream source/run')
+          Path(os.environ['ARTIFACT_RECORD']).write_text(json.dumps(record,indent=2)+'\n')
+          print('Frozen upstream artifact identity verified',record['id'],record['digest'])
+      - name: Download already built four-role native package and exact source
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cumulative002-state-joints-v2-ubuntu-24.04
+          run-id: 48835327565
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/cumulative-upstream
+      - name: Authenticate frozen same-worker timing baseline
+        shell: python
+        env:
+          ARTIFACT_ID: "16556482215"
+          EXPECTED_DIGEST: sha256:c3415ee189b07e7c235ed51ea919e433aa0ce1561a244ba99b26a56db255edb5
+          EXPECTED_NAME: collision-continuation004-none-7a283673f2c8570d5b9ddad6577d542ad00a1ea2
+          ARTIFACT_RECORD: ${{ runner.temp }}/timing-baseline-artifact.json
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, urllib.request
+          from pathlib import Path
+          url='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+os.environ['ARTIFACT_ID']
+          request=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+          with urllib.request.urlopen(request,timeout=60) as response:record=json.load(response)
+          if record['name']!=os.environ['EXPECTED_NAME'] or record['digest']!=os.environ['EXPECTED_DIGEST'] or record['expired']:raise RuntimeError('Frozen artifact identity mismatch')
+          if record['workflow_run']['id']!=48847433112 or record['workflow_run']['head_sha']!='7a283673f2c8570d5b9ddad6577d542ad00a1ea2':raise RuntimeError('Wrong upstream source/run')
+          Path(os.environ['ARTIFACT_RECORD']).write_text(json.dumps(record,indent=2)+'\n')
+          print('Frozen upstream artifact identity verified',record['id'],record['digest'])
+      - name: Download authenticated original990 timing executable
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: collision-continuation004-none-7a283673f2c8570d5b9ddad6577d542ad00a1ea2
+          run-id: 48847433112
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/timing-baseline
+      - name: Install exact native compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Run original990 and original120 on separately inventoried derived native source
+        run: python tools/physical/native_collision_bound_replay_005.py --upstream "${{ runner.temp }}/cumulative-upstream" --root "${{ runner.temp }}/spin-collision-${{ matrix.derivation }}" --jobs 2 --experimental-derivation ${{ matrix.derivation }} --extra-cohorts --ccd-momentum-transport
+      - name: Measure matched native fixture cost on the same worker
+        run: python tools/physical/native_collision_matched_cost_005.py --baseline "${{ runner.temp }}/timing-baseline" --candidate "${{ runner.temp }}/spin-collision-${{ matrix.derivation }}/evidence" --output "${{ runner.temp }}/spin-collision-${{ matrix.derivation }}/evidence/matched-native-cost.json"
+      - name: Retain upstream provenance alongside replay evidence
+        if: always()
+        shell: python
+        env:
+          ARTIFACT_RECORD: ${{ runner.temp }}/upstream-artifact.json
+          OUTPUT: ${{ runner.temp }}/spin-collision-${{ matrix.derivation }}/evidence
+        run: |
+          import json, os, shutil
+          from pathlib import Path
+          output=Path(os.environ['OUTPUT']);output.mkdir(parents=True,exist_ok=True)
+          source=Path(os.environ['ARTIFACT_RECORD'])
+          if source.is_file():shutil.copy2(source,output/source.name)
+          timing=source.with_name("timing-baseline-artifact.json")
+          if timing.is_file():shutil.copy2(timing,output/timing.name)
+          path=output/'bound-replay.json'
+          result=json.loads(path.read_text()) if path.is_file() else {'status':'MISSING'}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out:
+              out.write('## Exact cumulative collision replay — Draft/HOLD\n\n')
+              out.write(json.dumps({k:result.get(k) for k in ('status','failure','experimental_derivation','ccd_momentum_transport','original_advanced_operational','original_synchronized_momentum120','additional_cohorts','independent_geometry_and_discovery','normal_cache_observations','safe_continuation_observations','resolved_wrapper_features')})+'\n\n')
+              out.write('Original four native libraries are authenticated baseline evidence only. Each experimental source derivative has its own inventory and retained source archive. Original990 and original120 remain unchanged and distinct from actual3737. Adverse exits and the gyro-disabled negative control are retained.\n')
+      - name: Publish exact-source native replay artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collision-spin006-${{ matrix.derivation }}-${{ github.sha }}
+          path: ${{ runner.temp }}/spin-collision-${{ matrix.derivation }}/evidence
+          if-no-files-found: error
+          retention-days: 30

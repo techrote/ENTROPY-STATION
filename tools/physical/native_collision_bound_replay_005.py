@@ -21,6 +21,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--experimental-derivation", choices=DERIVATIONS, default="none")
     parser.add_argument("--extra-cohorts", action="store_true", help="Run original phase1080, additional capsule720 and rigid-frame960 on the same native binary")
+    parser.add_argument("--ccd-momentum-transport", action="store_true", help="Compose independently qualified spin donor after collision patches, before actual source inventory")
     args = parser.parse_args()
     upstream, root = args.upstream.resolve(), args.root.resolve()
     if root == ROOT or root.is_relative_to(ROOT) or ROOT.is_relative_to(root):
@@ -35,6 +36,7 @@ def main():
               "upstream_workflow_source":"783194e1d51a4d90044822ea941452f90aaadaa8",
               "physical_source_equal_to":"bf0f6e15d832aac19f76c39a9f5760a8ac40b807",
               "experimental_derivation":args.experimental_derivation,
+              "ccd_momentum_transport":args.ccd_momentum_transport,
               "disposition":"EXPERIMENTAL_DRAFT_HOLD", "commands":[]}
     try:
         for name, expected in ORIGINAL_INSTRUMENTS.items():
@@ -65,7 +67,7 @@ def main():
                 raise RuntimeError("Archived binding differs from four native libraries: " + name)
         report["upstream_source_archive"] = archive_record
         report["native_binding"] = binding["receipt"]
-        if args.experimental_derivation != "none":
+        if args.experimental_derivation != "none" or args.ccd_momentum_transport:
             report["baseline_native_binding"] = report.pop("native_binding")
             report["scope"] = "Explicit standalone collision derivative of authenticated D021 native source; original input libraries unchanged and not claimed to contain the derivative"
         (evidence / "upstream-native-source-work.json").write_bytes(record.read_bytes())
@@ -76,6 +78,8 @@ def main():
             "--cache", str(root / "cache"), "--jobs", str(args.jobs)]
         if args.experimental_derivation != "none":
             command += ["--experimental-derivation", args.experimental_derivation]
+        if args.ccd_momentum_transport:
+            command += ["--ccd-momentum-transport"]
         with (evidence / "operational-driver.log").open("w", encoding="utf-8") as log:
             code = subprocess.call(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
         report["commands"].append({"command":command, "actual_exit":code})
@@ -95,7 +99,7 @@ def main():
             report["additional_cohorts"] = run_additional_cohorts(root / "operational-work", evidence / "operational", evidence / "additional")
             from native_collision_derived_geometry_005 import run_derived_geometry
             report["independent_geometry_and_discovery"] = run_derived_geometry(root / "operational-work",evidence / "operational",evidence / "geometry",root / "target",args.jobs)
-        if args.experimental_derivation != "none":
+        if args.experimental_derivation != "none" or args.ccd_momentum_transport:
             report["actual_derived_source_archive"] = archive_sources(root / "operational-work", evidence)
             from native_collision_derived_momentum_005 import run_original_momentum
             report["original_synchronized_momentum120"] = run_original_momentum(root / "operational-work",
@@ -113,14 +117,14 @@ def main():
         if code != 0 or audit.get("status") != "RESOLVED_FEATURE_UNION_MATCH":
             raise RuntimeError("Relocated actual wrapper feature audit failed")
         authenticate_binding(manifest, source)
-        report["status"] = "COMPLETE_BOUND_ORIGINAL_COHORT_FOR_REVIEW" if args.experimental_derivation == "none" else "COMPLETE_DERIVED_ORIGINAL_COHORTS_FOR_REVIEW"
+        report["status"] = "COMPLETE_BOUND_ORIGINAL_COHORT_FOR_REVIEW" if args.experimental_derivation == "none" and not args.ccd_momentum_transport else "COMPLETE_DERIVED_ORIGINAL_COHORTS_FOR_REVIEW"
         return 0
     except Exception as error:
         report["failure"] = type(error).__name__ + ": " + str(error)
         return 2
     finally:
         write_json(evidence / "bound-replay.json", report)
-        print(json.dumps({key:report.get(key) for key in ("status", "failure", "experimental_derivation", "original_advanced_operational", "original_synchronized_momentum120", "additional_cohorts", "independent_geometry_and_discovery", "normal_cache_observations", "safe_continuation_observations", "resolved_wrapper_features")}), flush=True)
+        print(json.dumps({key:report.get(key) for key in ("status", "failure", "experimental_derivation", "ccd_momentum_transport", "original_advanced_operational", "original_synchronized_momentum120", "additional_cohorts", "independent_geometry_and_discovery", "normal_cache_observations", "safe_continuation_observations", "resolved_wrapper_features")}), flush=True)
 
 
 if __name__ == "__main__":

@@ -44,6 +44,7 @@ def build_run(args):
         "gap_continuation": args.gap_continuation,
         "capsule_support": args.capsule_support,
         "experimental_derivation": args.experimental_derivation,
+        "ccd_momentum_transport": args.ccd_momentum_transport,
         "operational_probe_workers": 1, "worker_scope": "geometry causality only; two-worker application gates are separate"}
     build = output / "operational-build.json"
     started = time.monotonic()
@@ -51,6 +52,8 @@ def build_run(args):
         binding = None
         if args.experimental_derivation != "none" and not args.native_candidate:
             raise ValueError("Explicit collision derivation requires an authenticated native baseline")
+        if args.ccd_momentum_transport and not args.native_candidate:
+            raise ValueError("CCD spin transport experiment requires an authenticated native baseline")
         if args.native_candidate or args.native_source_work:
             if not args.native_candidate or not args.native_source_work:
                 raise ValueError("Exact-source qualification requires both native candidate and source work")
@@ -98,6 +101,16 @@ def build_run(args):
                 receipt["relative_rotation"] = "rotation" in args.experimental_derivation
                 receipt["capsule_support"] = args.experimental_derivation.startswith("empty-capsule")
                 receipt["contact_mechanism"] = "empty-recycle" if receipt["capsule_support"] else "control"
+            if args.ccd_momentum_transport:
+                if "native_source_binding" in receipt:
+                    receipt["baseline_native_source_binding"] = receipt.pop("native_source_binding")
+                donor = ROOT / "tools/physical/native_ccd_momentum_005.py"
+                if sha256(donor) != "8a137e66606f012c8370a2236cc93171036c8b48bf0f48e784f6a85aa804bf9f":
+                    raise RuntimeError("Published independently qualified CCD spin donor changed")
+                from native_ccd_momentum_005 import apply_ccd_momentum_transport
+                receipt["ccd_spin_transport_derivation"] = apply_ccd_momentum_transport(sources["rapier3d"],native)
+                receipt["ccd_spin_transport_donor_commit"] = "d52c057d542b1ec92da293e3707c9649973f94bb"
+                receipt["selector_scope"] = "Explicit standalone native derivative, CCD spin donor applied after frozen collision patches; input four libraries remain unchanged"
         if args.relative_rotation:
             if args.mode != "capsule-bvh": raise ValueError("Rotational experiment requires exact capsule-BVH predecessor")
             from native_rotation_005 import apply_rotating_relative_sweep
@@ -183,7 +196,7 @@ def build_run(args):
             project, output, "build", receipt)
         finish_inventory(sources, source_inventory, receipt)
         if binding:
-            if args.experimental_derivation == "none":
+            if args.experimental_derivation == "none" and not args.ccd_momentum_transport:
                 for name, root in sources.items():
                     if source_rows(root) != binding["inventory"][name]:
                         raise RuntimeError("Native source changed during exact-source operational build: " + name)
@@ -229,6 +242,7 @@ def build_run(args):
             "gap_continuation": args.gap_continuation,
             "capsule_support": receipt["capsule_support"],
             "experimental_derivation": args.experimental_derivation,
+            "ccd_momentum_transport": args.ccd_momentum_transport,
             "scenarios": [{k: v for k, v in s.items() if k not in ("trajectory", "first_contact_incoming_witness")} for s in scenarios]}
         if normal_observer is not None:
             prefix = "ES_NATIVE_NORMAL_REFRESH005 "
@@ -268,6 +282,7 @@ def main():
     parser.add_argument("--native-source-work", type=Path, help="Actual source work root named by the candidate's before/after inventory")
     parser.add_argument("--experimental-derivation", choices=DERIVATIONS, default="none",
         help="Explicit independently inventoried standalone derivative of the authenticated native source; never claims the original libraries contain it")
+    parser.add_argument("--ccd-momentum-transport", action="store_true", help="Explicit independently qualified donor d52c057: retained per-body spin across internal CCD pose truncation")
     parser.add_argument("--jobs", type=int, default=2)
     return build_run(parser.parse_args())
 
