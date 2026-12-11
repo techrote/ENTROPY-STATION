@@ -1,0 +1,977 @@
+{
+  "d047-control": [
+    {
+      "crate": "rapier2d",
+      "archive": {
+        "name": "rapier2d-0.36.1.crate",
+        "url": "https://static.crates.io/crates/rapier2d/rapier2d-0.36.1.crate",
+        "expected_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+        "actual_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+        "bytes": 796697,
+        "reused_verified_cache": true
+      },
+      "patches": [
+        {
+          "predecessor_fragment_sha256": "c917f4e254728659cd0a5765670a9c0136a177d863cf0d4938fccfe354e0cce2",
+          "activation": [
+            {
+              "source": "src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",
+              "original_git_blob": "68e496f85be8db7770d5bbabad332609e4de2328",
+              "modified_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a"
+            },
+            {
+              "source": "src/pipeline/physics_pipeline/substep.rs",
+              "original_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+              "original_git_blob": "913cc7ac7458fb6091d8f3396143ad0746758369",
+              "modified_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0"
+            }
+          ]
+        },
+        {
+          "mode": "relative-swept-bvh-005",
+          "source_files": [
+            {
+              "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier2d/src/dynamics/ccd/sweeps.rs",
+              "original_sha256": "1be25a13398bd432608b5eb4be3e775266c786a4d4165983dd93ef4ff27f3cae",
+              "modified_sha256": "2d12706d01ad63921c2823c640e01eb99f218f05b1fa4768655f2208ae34d480",
+              "patch_sha256": "ce0789514292cd5d7977b8a3d7892a75cd80d24e900daa7847ab7af8627f9fa5"
+            },
+            {
+              "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier2d/src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+              "modified_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+              "patch_sha256": "c73a6f0d0f78702855d4ba1e8dc492cd5e438ad16e36a544ac476cadcba59d37"
+            }
+          ],
+          "query_order": "original enabled-collider iteration order",
+          "persistent_broadphase_mutation": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "schema_version": 1,
+          "experiment": "native-momentum-005",
+          "mode": "state-joints-v2",
+          "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+          "native_real_changed": false,
+          "source_index_sha256": "7b493083c8ad78c16ad59f658d0767cb3fc8b6c53bf8803981f3b35dd6842885",
+          "additional_source_indices": [
+            {
+              "path": "joint-v1-source-index.json",
+              "sha256": "053432aaf7710345e70e418ad21fc2446aed842af38578fe519546853f2464c0"
+            },
+            {
+              "path": "state-v2-source-index.json",
+              "sha256": "e6f0b9c9f7c3ee0cf0f1b50e85cac08868e226a12ae40d449509c4063a16e0d4"
+            }
+          ],
+          "changes": [
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+              "original_sha256": "f1d273d32942f6c71706119eeef839b3f3e06ad94eb05073dfca55338c976d01",
+              "modified_sha256": "86aec6a8a649f5c842261d85289c70cb9dbd1949e5fc04de76d4e0487afe7cc4",
+              "patch": "contact_with_coulomb_friction.patch",
+              "patch_sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b"
+            },
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+              "original_sha256": "1ae23e76b0e5d67e30eb96bafc679abdfc209dea9746f1be8cab2af96d7cb219",
+              "modified_sha256": "8750be637fb75aaaf159cc008a5751791d177e52d5a1b107ea70c19d64ef2ab0",
+              "patch": "contact_with_twist_friction.patch",
+              "patch_sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/solve.rs",
+              "original_sha256": "c9d1b21bd474d174d6dada560d0fd651b280de8e0161cc5867f174fe5b5db63f",
+              "modified_sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+              "patch": "joint-v1/solve.rs.patch",
+              "patch_sha256": "076c4a94a8204e7c392f2df4c29ecfc847da9103380b958615cc269a9911cd3b"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+              "original_sha256": "5d9a6bdf472458f4315e5d6c099d3a4e6015c08edebfebdaf958b7cca0a22219",
+              "modified_sha256": "e18119de20ee44990a5d6e99ef2e8b332238230f621fe1484a5d19da14ceeb6e",
+              "patch": "joint-v1/joint_constraint_builder.rs.patch",
+              "patch_sha256": "bbf9cd8819bf2455b02e5af70a8614620e591ae3f4d096a6af73dd721788b892"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+              "original_sha256": "a7ee6680a61bdabaf915b1ae557da190485c7c19ce5de3a6585f8a0033cb22b7",
+              "modified_sha256": "24ae5229f1184722b10570d394d4b9aca3dd2c19327e4873632b47793f2ddfe1",
+              "patch": "joint-v1/joint_constraint_helper.rs.patch",
+              "patch_sha256": "a0d62c979bf13fce959987931827f2751e1c235a99e276b0e66b952e8d500d66"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+              "original_sha256": "2402babd0039143d5886a8944476ff08aa6e58a7d5b085029d2e717a54c5a741",
+              "modified_sha256": "4319d48d1f4f2ddf297196fc792056c931ae68be87e79c826443c654cacd8dd0",
+              "patch": "joint-v1/joint_velocity_constraint.rs.patch",
+              "patch_sha256": "df7b81f2f0fcce6e782ec778e74743a7737343d7915e3d003a1c9c7fdccbd460"
+            },
+            {
+              "path": "src/dynamics/rigid_body.rs",
+              "original_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+              "modified_sha256": "a4b2534925b8362676b757da4a3b9009d0211f58c088527fd56645ee507f60c6",
+              "patch": "state-v2/rigid_body.rs.patch",
+              "patch_sha256": "3bee5e7364b3243de9c50114e5697dc2743af1d2b5c5ad49e15ab212a3580300"
+            },
+            {
+              "path": "src/dynamics/rigid_body_components.rs",
+              "original_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+              "modified_sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+              "patch": "state-v2/rigid_body_components.rs.patch",
+              "patch_sha256": "2e8156c353a994b0e716be7a503dfdc0d11b4ed592cc310f04c40809121ca94d"
+            },
+            {
+              "path": "src/dynamics/solver/velocity_solver.rs",
+              "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+              "modified_sha256": "69b59c69921ecb8834cd27a109ec39f53fa4b20e746f86c96ffca5e8a7c14bcd",
+              "patch": "state-v2/velocity_solver.rs.patch",
+              "patch_sha256": "c6c2503efd717f0f5a15baef4543c3cc3c252fea0c74d9db73e9d7bcd42fa159"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/helpers.rs",
+              "original_sha256": "ccd64b5ff4f5738d1b21d73ed0d5b1468bb030185dfdd2d1a18346f040da4f35",
+              "modified_sha256": "819a5a664f5fc64fd8495eb4f48b3b76279fcc6c1dbf0f0fbb1077b817f28e63",
+              "patch": "state-v2/helpers.rs.patch",
+              "patch_sha256": "6918b4cb4b34ae234ba2b2e31c5b744f8ff0f14b0a03fa9e8577d3e183ec7176"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+              "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+              "modified_sha256": "b1fd36fc21bbd7bb64c13946cba4dac2a00f11fb31114fa406205781d3ad7d8d",
+              "patch": "state-v2/worker.rs.patch",
+              "patch_sha256": "739187c584fb91f8ad9511dcd74f2d0cb627d73ae1923efe475c1ac6a1013291"
+            }
+          ],
+          "scope": "Native integration and selected finite-pair contact/joint Jacobians; no script state projection",
+          "limitations": [
+            "State-v2 is an independently qualified successor; do not reuse state-v1 qualification or relabel recovered prototypes",
+            "f64 is a separately labelled precision control, not a Godot migration",
+            "Multibody and locked/static/kinematic conservation require separate external reaction ledgers",
+            "Gyro-disabled bodies deliberately retain the original negative-control behavior"
+          ]
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier2d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "ebf88ea45269d79a82f164df94840395cafe64e89acd8850188280fbd69e3469",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier2d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016",
+          "modified_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+          "patch_sha256": "f5d02be28904f34e070426006e2d2be6b692423c367e07177fceed8353dd29d8",
+          "disposition": "EXPERIMENTAL_HOLD",
+          "policy": "no uncertified relative drift for empty contact manifolds",
+          "active_contact_recycling_changed": false,
+          "prediction_distance_changed": false,
+          "solver_settings_changed": false
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier2d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+          "modified_sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016",
+          "patch_sha256": "fd1cea08f49b8928c107d80fc90f3f84c834d815986f2f048589a0a4b3829210",
+          "disposition": "EXPERIMENTAL_HOLD_UNSELECTED",
+          "active_contact_recycling_changed": false,
+          "solver_settings_changed": false,
+          "original_2d_source_restored": true,
+          "scope": "3D capsule/capsule empty contacts only; original policy for every other pair"
+        },
+        {
+          "correction": "internal-ccd-spin-transport-v1",
+          "applied": false,
+          "reason": "Planar inertia is independent of rotation; 2D source remains unchanged"
+        }
+      ],
+      "vcs": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier2d"
+      }
+    },
+    {
+      "crate": "rapier3d",
+      "archive": {
+        "name": "rapier3d-0.36.1.crate",
+        "url": "https://static.crates.io/crates/rapier3d/rapier3d-0.36.1.crate",
+        "expected_sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+        "actual_sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+        "bytes": 872641,
+        "reused_verified_cache": true
+      },
+      "patches": [
+        {
+          "predecessor_fragment_sha256": "c917f4e254728659cd0a5765670a9c0136a177d863cf0d4938fccfe354e0cce2",
+          "activation": [
+            {
+              "source": "src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",
+              "original_git_blob": "68e496f85be8db7770d5bbabad332609e4de2328",
+              "modified_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a"
+            },
+            {
+              "source": "src/pipeline/physics_pipeline/substep.rs",
+              "original_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+              "original_git_blob": "913cc7ac7458fb6091d8f3396143ad0746758369",
+              "modified_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0"
+            }
+          ]
+        },
+        {
+          "mode": "relative-swept-bvh-005",
+          "source_files": [
+            {
+              "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier3d/src/dynamics/ccd/sweeps.rs",
+              "original_sha256": "1be25a13398bd432608b5eb4be3e775266c786a4d4165983dd93ef4ff27f3cae",
+              "modified_sha256": "2d12706d01ad63921c2823c640e01eb99f218f05b1fa4768655f2208ae34d480",
+              "patch_sha256": "3abd2fa4c8f7a609932865581386a7076f7ac1d29aca215e412f079b35d558e6"
+            },
+            {
+              "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier3d/src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+              "modified_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+              "patch_sha256": "1c36c2163940dc49ac98761b63dababa998e2638f9568ba5b9d962a477f66f91"
+            }
+          ],
+          "query_order": "original enabled-collider iteration order",
+          "persistent_broadphase_mutation": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "schema_version": 1,
+          "experiment": "native-momentum-005",
+          "mode": "state-joints-v2",
+          "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+          "native_real_changed": false,
+          "source_index_sha256": "7b493083c8ad78c16ad59f658d0767cb3fc8b6c53bf8803981f3b35dd6842885",
+          "additional_source_indices": [
+            {
+              "path": "joint-v1-source-index.json",
+              "sha256": "053432aaf7710345e70e418ad21fc2446aed842af38578fe519546853f2464c0"
+            },
+            {
+              "path": "state-v2-source-index.json",
+              "sha256": "e6f0b9c9f7c3ee0cf0f1b50e85cac08868e226a12ae40d449509c4063a16e0d4"
+            }
+          ],
+          "changes": [
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+              "original_sha256": "f1d273d32942f6c71706119eeef839b3f3e06ad94eb05073dfca55338c976d01",
+              "modified_sha256": "86aec6a8a649f5c842261d85289c70cb9dbd1949e5fc04de76d4e0487afe7cc4",
+              "patch": "contact_with_coulomb_friction.patch",
+              "patch_sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b"
+            },
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+              "original_sha256": "1ae23e76b0e5d67e30eb96bafc679abdfc209dea9746f1be8cab2af96d7cb219",
+              "modified_sha256": "8750be637fb75aaaf159cc008a5751791d177e52d5a1b107ea70c19d64ef2ab0",
+              "patch": "contact_with_twist_friction.patch",
+              "patch_sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/solve.rs",
+              "original_sha256": "c9d1b21bd474d174d6dada560d0fd651b280de8e0161cc5867f174fe5b5db63f",
+              "modified_sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+              "patch": "joint-v1/solve.rs.patch",
+              "patch_sha256": "076c4a94a8204e7c392f2df4c29ecfc847da9103380b958615cc269a9911cd3b"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+              "original_sha256": "5d9a6bdf472458f4315e5d6c099d3a4e6015c08edebfebdaf958b7cca0a22219",
+              "modified_sha256": "e18119de20ee44990a5d6e99ef2e8b332238230f621fe1484a5d19da14ceeb6e",
+              "patch": "joint-v1/joint_constraint_builder.rs.patch",
+              "patch_sha256": "bbf9cd8819bf2455b02e5af70a8614620e591ae3f4d096a6af73dd721788b892"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+              "original_sha256": "a7ee6680a61bdabaf915b1ae557da190485c7c19ce5de3a6585f8a0033cb22b7",
+              "modified_sha256": "24ae5229f1184722b10570d394d4b9aca3dd2c19327e4873632b47793f2ddfe1",
+              "patch": "joint-v1/joint_constraint_helper.rs.patch",
+              "patch_sha256": "a0d62c979bf13fce959987931827f2751e1c235a99e276b0e66b952e8d500d66"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+              "original_sha256": "2402babd0039143d5886a8944476ff08aa6e58a7d5b085029d2e717a54c5a741",
+              "modified_sha256": "4319d48d1f4f2ddf297196fc792056c931ae68be87e79c826443c654cacd8dd0",
+              "patch": "joint-v1/joint_velocity_constraint.rs.patch",
+              "patch_sha256": "df7b81f2f0fcce6e782ec778e74743a7737343d7915e3d003a1c9c7fdccbd460"
+            },
+            {
+              "path": "src/dynamics/rigid_body.rs",
+              "original_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+              "modified_sha256": "a4b2534925b8362676b757da4a3b9009d0211f58c088527fd56645ee507f60c6",
+              "patch": "state-v2/rigid_body.rs.patch",
+              "patch_sha256": "3bee5e7364b3243de9c50114e5697dc2743af1d2b5c5ad49e15ab212a3580300"
+            },
+            {
+              "path": "src/dynamics/rigid_body_components.rs",
+              "original_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+              "modified_sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+              "patch": "state-v2/rigid_body_components.rs.patch",
+              "patch_sha256": "2e8156c353a994b0e716be7a503dfdc0d11b4ed592cc310f04c40809121ca94d"
+            },
+            {
+              "path": "src/dynamics/solver/velocity_solver.rs",
+              "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+              "modified_sha256": "69b59c69921ecb8834cd27a109ec39f53fa4b20e746f86c96ffca5e8a7c14bcd",
+              "patch": "state-v2/velocity_solver.rs.patch",
+              "patch_sha256": "c6c2503efd717f0f5a15baef4543c3cc3c252fea0c74d9db73e9d7bcd42fa159"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/helpers.rs",
+              "original_sha256": "ccd64b5ff4f5738d1b21d73ed0d5b1468bb030185dfdd2d1a18346f040da4f35",
+              "modified_sha256": "819a5a664f5fc64fd8495eb4f48b3b76279fcc6c1dbf0f0fbb1077b817f28e63",
+              "patch": "state-v2/helpers.rs.patch",
+              "patch_sha256": "6918b4cb4b34ae234ba2b2e31c5b744f8ff0f14b0a03fa9e8577d3e183ec7176"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+              "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+              "modified_sha256": "b1fd36fc21bbd7bb64c13946cba4dac2a00f11fb31114fa406205781d3ad7d8d",
+              "patch": "state-v2/worker.rs.patch",
+              "patch_sha256": "739187c584fb91f8ad9511dcd74f2d0cb627d73ae1923efe475c1ac6a1013291"
+            }
+          ],
+          "scope": "Native integration and selected finite-pair contact/joint Jacobians; no script state projection",
+          "limitations": [
+            "State-v2 is an independently qualified successor; do not reuse state-v1 qualification or relabel recovered prototypes",
+            "f64 is a separately labelled precision control, not a Godot migration",
+            "Multibody and locked/static/kinematic conservation require separate external reaction ledgers",
+            "Gyro-disabled bodies deliberately retain the original negative-control behavior"
+          ]
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier3d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "82f5f87812cd73fb3ece81f06a4992caf767300f6d3217f09ff6c2ebaafde595",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier3d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016",
+          "modified_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+          "patch_sha256": "07930395a6d4224732b52f78ab26fedd26ba5212dcc36de4770afac2f11e8fb2",
+          "disposition": "EXPERIMENTAL_HOLD",
+          "policy": "no uncertified relative drift for empty contact manifolds",
+          "active_contact_recycling_changed": false,
+          "prediction_distance_changed": false,
+          "solver_settings_changed": false
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier3d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+          "modified_sha256": "99239ff87419ed0dd7d4642c817c2ea41656014c8ff3430b725e9fa65dbd36bd",
+          "patch_sha256": "285eef7f931200a0fee5f41fc41afa47eea9cf0101b892e75fd1697000c68075",
+          "disposition": "EXPERIMENTAL_HOLD_UNSELECTED",
+          "non_capsule_recycling_changed": false,
+          "solver_settings_changed": false,
+          "fragment_sha256": "2be1ed23d5491f11e8a4efa2872c5b3ee83531a628095c7cac6d5a5a7298d225",
+          "policy": "refresh a one-to-two physical capsule feature transition; extra candidate reach requires a true physical cast"
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/rapier3d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "99239ff87419ed0dd7d4642c817c2ea41656014c8ff3430b725e9fa65dbd36bd",
+          "modified_sha256": "103aac56e5cc000efb60cc674b1450b815f0a368c95284a7b6fe752ef7495b8b",
+          "patch_sha256": "c24f0fd1632ebf673a97965314e777f1ed18c5ab285fc073c65cf1d9d473c7a8",
+          "disposition": "EXPERIMENTAL_HOLD_UNSELECTED",
+          "active_contact_recycling_changed": false,
+          "solver_settings_changed": false,
+          "original_2d_source_restored": false,
+          "scope": "3D capsule/capsule empty contacts only; original policy for every other pair"
+        },
+        {
+          "correction": "internal-ccd-spin-transport-v1",
+          "applied": true,
+          "source": "src/dynamics/ccd/ccd_solver.rs",
+          "input": "D021 capsule-BVH CCD solver",
+          "original_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+          "modified_sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171",
+          "patch_sha256": "c294f92ad785fb2ce053978a77e99427fffc843b98e22ac16a80958e398396b3",
+          "tool_sha256": "8a137e66606f012c8370a2236cc93171036c8b48bf0f48e784f6a85aa804bf9f",
+          "scope": "Internal dynamic changed-orientation CCD clamp only; validated per-body retained spin, no pair or orbital residual repair",
+          "authored_state_semantics_changed": false,
+          "linear_velocity_changed": false,
+          "collision_fraction_or_queries_changed": false,
+          "selected_backend_changed": false
+        }
+      ],
+      "vcs": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier3d"
+      }
+    },
+    {
+      "crate": "parry3d",
+      "archive": {
+        "name": "parry3d-0.31.1.crate",
+        "url": "https://static.crates.io/crates/parry3d/parry3d-0.31.1.crate",
+        "expected_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+        "actual_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+        "bytes": 681886,
+        "reused_verified_cache": true
+      },
+      "vcs": {
+        "git": {
+          "sha1": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/parry3d"
+      },
+      "patches": [
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/parry3d/src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+          "original_sha256": "0b04715a1315ec2b0aeedde5e0a5d5c6447d13f68ad5c50d9dbcf0e837a56915",
+          "modified_sha256": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c",
+          "patch_sha256": "496049b7268d2faf07442f4bea760ae2e560f23b4b446985d0bb9ac2b1735de6",
+          "policy": "two endpoint contacts only for parallel lateral capsule axes",
+          "fragment_sha256": "4c04ba3475fde2ae08183b9fd1dfaffa335869c9526dc38412e69e1aca1c00eb",
+          "upstream_archive_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+          "upstream_commit": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/d047-control/sources/parry3d/src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+          "original_sha256": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c",
+          "modified_sha256": "7d6c7960ea668794c89ac561110b52a120a86436d62b5828ad4a08d2f6de87a2",
+          "patch_sha256": "bb97c19c57d956626875c0576ebeac49afdde7e54d6c92125109850e5590d198",
+          "fragment_sha256": "bff3afaa498d5c41aa9dc35b1cd11d92b6435fd704ec8b4dccdecaa08fecf30b",
+          "physical_geometry_changed": false,
+          "prediction_distance_changed": false,
+          "policy": "two actual capsule-surface witnesses sharing the contact normal within local floating-point roundoff",
+          "disposition": "EXPERIMENTAL_HOLD_UNSELECTED"
+        }
+      ]
+    }
+  ],
+  "cache-A": [
+    {
+      "crate": "rapier2d",
+      "archive": {
+        "name": "rapier2d-0.36.1.crate",
+        "url": "https://static.crates.io/crates/rapier2d/rapier2d-0.36.1.crate",
+        "expected_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+        "actual_sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+        "bytes": 796697,
+        "reused_verified_cache": true
+      },
+      "patches": [
+        {
+          "predecessor_fragment_sha256": "c917f4e254728659cd0a5765670a9c0136a177d863cf0d4938fccfe354e0cce2",
+          "activation": [
+            {
+              "source": "src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",
+              "original_git_blob": "68e496f85be8db7770d5bbabad332609e4de2328",
+              "modified_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a"
+            },
+            {
+              "source": "src/pipeline/physics_pipeline/substep.rs",
+              "original_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+              "original_git_blob": "913cc7ac7458fb6091d8f3396143ad0746758369",
+              "modified_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0"
+            }
+          ]
+        },
+        {
+          "mode": "relative-swept-bvh-005",
+          "source_files": [
+            {
+              "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier2d/src/dynamics/ccd/sweeps.rs",
+              "original_sha256": "1be25a13398bd432608b5eb4be3e775266c786a4d4165983dd93ef4ff27f3cae",
+              "modified_sha256": "2d12706d01ad63921c2823c640e01eb99f218f05b1fa4768655f2208ae34d480",
+              "patch_sha256": "ce0789514292cd5d7977b8a3d7892a75cd80d24e900daa7847ab7af8627f9fa5"
+            },
+            {
+              "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier2d/src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+              "modified_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+              "patch_sha256": "c73a6f0d0f78702855d4ba1e8dc492cd5e438ad16e36a544ac476cadcba59d37"
+            }
+          ],
+          "query_order": "original enabled-collider iteration order",
+          "persistent_broadphase_mutation": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "schema_version": 1,
+          "experiment": "native-momentum-005",
+          "mode": "state-joints-v2",
+          "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+          "native_real_changed": false,
+          "source_index_sha256": "7b493083c8ad78c16ad59f658d0767cb3fc8b6c53bf8803981f3b35dd6842885",
+          "additional_source_indices": [
+            {
+              "path": "joint-v1-source-index.json",
+              "sha256": "053432aaf7710345e70e418ad21fc2446aed842af38578fe519546853f2464c0"
+            },
+            {
+              "path": "state-v2-source-index.json",
+              "sha256": "e6f0b9c9f7c3ee0cf0f1b50e85cac08868e226a12ae40d449509c4063a16e0d4"
+            }
+          ],
+          "changes": [
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+              "original_sha256": "f1d273d32942f6c71706119eeef839b3f3e06ad94eb05073dfca55338c976d01",
+              "modified_sha256": "86aec6a8a649f5c842261d85289c70cb9dbd1949e5fc04de76d4e0487afe7cc4",
+              "patch": "contact_with_coulomb_friction.patch",
+              "patch_sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b"
+            },
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+              "original_sha256": "1ae23e76b0e5d67e30eb96bafc679abdfc209dea9746f1be8cab2af96d7cb219",
+              "modified_sha256": "8750be637fb75aaaf159cc008a5751791d177e52d5a1b107ea70c19d64ef2ab0",
+              "patch": "contact_with_twist_friction.patch",
+              "patch_sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/solve.rs",
+              "original_sha256": "c9d1b21bd474d174d6dada560d0fd651b280de8e0161cc5867f174fe5b5db63f",
+              "modified_sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+              "patch": "joint-v1/solve.rs.patch",
+              "patch_sha256": "076c4a94a8204e7c392f2df4c29ecfc847da9103380b958615cc269a9911cd3b"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+              "original_sha256": "5d9a6bdf472458f4315e5d6c099d3a4e6015c08edebfebdaf958b7cca0a22219",
+              "modified_sha256": "e18119de20ee44990a5d6e99ef2e8b332238230f621fe1484a5d19da14ceeb6e",
+              "patch": "joint-v1/joint_constraint_builder.rs.patch",
+              "patch_sha256": "bbf9cd8819bf2455b02e5af70a8614620e591ae3f4d096a6af73dd721788b892"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+              "original_sha256": "a7ee6680a61bdabaf915b1ae557da190485c7c19ce5de3a6585f8a0033cb22b7",
+              "modified_sha256": "24ae5229f1184722b10570d394d4b9aca3dd2c19327e4873632b47793f2ddfe1",
+              "patch": "joint-v1/joint_constraint_helper.rs.patch",
+              "patch_sha256": "a0d62c979bf13fce959987931827f2751e1c235a99e276b0e66b952e8d500d66"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+              "original_sha256": "2402babd0039143d5886a8944476ff08aa6e58a7d5b085029d2e717a54c5a741",
+              "modified_sha256": "4319d48d1f4f2ddf297196fc792056c931ae68be87e79c826443c654cacd8dd0",
+              "patch": "joint-v1/joint_velocity_constraint.rs.patch",
+              "patch_sha256": "df7b81f2f0fcce6e782ec778e74743a7737343d7915e3d003a1c9c7fdccbd460"
+            },
+            {
+              "path": "src/dynamics/rigid_body.rs",
+              "original_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+              "modified_sha256": "a4b2534925b8362676b757da4a3b9009d0211f58c088527fd56645ee507f60c6",
+              "patch": "state-v2/rigid_body.rs.patch",
+              "patch_sha256": "3bee5e7364b3243de9c50114e5697dc2743af1d2b5c5ad49e15ab212a3580300"
+            },
+            {
+              "path": "src/dynamics/rigid_body_components.rs",
+              "original_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+              "modified_sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+              "patch": "state-v2/rigid_body_components.rs.patch",
+              "patch_sha256": "2e8156c353a994b0e716be7a503dfdc0d11b4ed592cc310f04c40809121ca94d"
+            },
+            {
+              "path": "src/dynamics/solver/velocity_solver.rs",
+              "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+              "modified_sha256": "69b59c69921ecb8834cd27a109ec39f53fa4b20e746f86c96ffca5e8a7c14bcd",
+              "patch": "state-v2/velocity_solver.rs.patch",
+              "patch_sha256": "c6c2503efd717f0f5a15baef4543c3cc3c252fea0c74d9db73e9d7bcd42fa159"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/helpers.rs",
+              "original_sha256": "ccd64b5ff4f5738d1b21d73ed0d5b1468bb030185dfdd2d1a18346f040da4f35",
+              "modified_sha256": "819a5a664f5fc64fd8495eb4f48b3b76279fcc6c1dbf0f0fbb1077b817f28e63",
+              "patch": "state-v2/helpers.rs.patch",
+              "patch_sha256": "6918b4cb4b34ae234ba2b2e31c5b744f8ff0f14b0a03fa9e8577d3e183ec7176"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+              "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+              "modified_sha256": "b1fd36fc21bbd7bb64c13946cba4dac2a00f11fb31114fa406205781d3ad7d8d",
+              "patch": "state-v2/worker.rs.patch",
+              "patch_sha256": "739187c584fb91f8ad9511dcd74f2d0cb627d73ae1923efe475c1ac6a1013291"
+            }
+          ],
+          "scope": "Native integration and selected finite-pair contact/joint Jacobians; no script state projection",
+          "limitations": [
+            "State-v2 is an independently qualified successor; do not reuse state-v1 qualification or relabel recovered prototypes",
+            "f64 is a separately labelled precision control, not a Godot migration",
+            "Multibody and locked/static/kinematic conservation require separate external reaction ledgers",
+            "Gyro-disabled bodies deliberately retain the original negative-control behavior"
+          ]
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier2d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "ebf88ea45269d79a82f164df94840395cafe64e89acd8850188280fbd69e3469",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier2d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016",
+          "modified_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+          "patch_sha256": "f5d02be28904f34e070426006e2d2be6b692423c367e07177fceed8353dd29d8",
+          "disposition": "EXPERIMENTAL_HOLD",
+          "policy": "no uncertified relative drift for empty contact manifolds",
+          "active_contact_recycling_changed": false,
+          "prediction_distance_changed": false,
+          "solver_settings_changed": false
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier2d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+          "modified_sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016",
+          "patch_sha256": "fd1cea08f49b8928c107d80fc90f3f84c834d815986f2f048589a0a4b3829210",
+          "disposition": "EXPERIMENTAL_HOLD_UNSELECTED",
+          "active_contact_recycling_changed": false,
+          "solver_settings_changed": false,
+          "original_2d_source_restored": true,
+          "scope": "3D capsule/capsule empty contacts only; original policy for every other pair"
+        },
+        {
+          "correction": "internal-ccd-spin-transport-v1",
+          "applied": false,
+          "reason": "Planar inertia is independent of rotation; 2D source remains unchanged"
+        },
+        {
+          "correction": "internal-ccd-empty-cache-v1",
+          "applied": false,
+          "reason": "This independently scoped donor leaves all 2D source unchanged"
+        }
+      ],
+      "vcs": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier2d"
+      }
+    },
+    {
+      "crate": "rapier3d",
+      "archive": {
+        "name": "rapier3d-0.36.1.crate",
+        "url": "https://static.crates.io/crates/rapier3d/rapier3d-0.36.1.crate",
+        "expected_sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+        "actual_sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+        "bytes": 872641,
+        "reused_verified_cache": true
+      },
+      "patches": [
+        {
+          "predecessor_fragment_sha256": "c917f4e254728659cd0a5765670a9c0136a177d863cf0d4938fccfe354e0cce2",
+          "activation": [
+            {
+              "source": "src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",
+              "original_git_blob": "68e496f85be8db7770d5bbabad332609e4de2328",
+              "modified_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a"
+            },
+            {
+              "source": "src/pipeline/physics_pipeline/substep.rs",
+              "original_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+              "original_git_blob": "913cc7ac7458fb6091d8f3396143ad0746758369",
+              "modified_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0"
+            }
+          ]
+        },
+        {
+          "mode": "relative-swept-bvh-005",
+          "source_files": [
+            {
+              "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier3d/src/dynamics/ccd/sweeps.rs",
+              "original_sha256": "1be25a13398bd432608b5eb4be3e775266c786a4d4165983dd93ef4ff27f3cae",
+              "modified_sha256": "2d12706d01ad63921c2823c640e01eb99f218f05b1fa4768655f2208ae34d480",
+              "patch_sha256": "3abd2fa4c8f7a609932865581386a7076f7ac1d29aca215e412f079b35d558e6"
+            },
+            {
+              "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier3d/src/dynamics/ccd/ccd_solver.rs",
+              "original_sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+              "modified_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+              "patch_sha256": "1c36c2163940dc49ac98761b63dababa998e2638f9568ba5b9d962a477f66f91"
+            }
+          ],
+          "query_order": "original enabled-collider iteration order",
+          "persistent_broadphase_mutation": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "schema_version": 1,
+          "experiment": "native-momentum-005",
+          "mode": "state-joints-v2",
+          "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+          "native_real_changed": false,
+          "source_index_sha256": "7b493083c8ad78c16ad59f658d0767cb3fc8b6c53bf8803981f3b35dd6842885",
+          "additional_source_indices": [
+            {
+              "path": "joint-v1-source-index.json",
+              "sha256": "053432aaf7710345e70e418ad21fc2446aed842af38578fe519546853f2464c0"
+            },
+            {
+              "path": "state-v2-source-index.json",
+              "sha256": "e6f0b9c9f7c3ee0cf0f1b50e85cac08868e226a12ae40d449509c4063a16e0d4"
+            }
+          ],
+          "changes": [
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_coulomb_friction.rs",
+              "original_sha256": "f1d273d32942f6c71706119eeef839b3f3e06ad94eb05073dfca55338c976d01",
+              "modified_sha256": "86aec6a8a649f5c842261d85289c70cb9dbd1949e5fc04de76d4e0487afe7cc4",
+              "patch": "contact_with_coulomb_friction.patch",
+              "patch_sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b"
+            },
+            {
+              "path": "src/dynamics/solver/contact_constraint/contact_with_twist_friction.rs",
+              "original_sha256": "1ae23e76b0e5d67e30eb96bafc679abdfc209dea9746f1be8cab2af96d7cb219",
+              "modified_sha256": "8750be637fb75aaaf159cc008a5751791d177e52d5a1b107ea70c19d64ef2ab0",
+              "patch": "contact_with_twist_friction.patch",
+              "patch_sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/solve.rs",
+              "original_sha256": "c9d1b21bd474d174d6dada560d0fd651b280de8e0161cc5867f174fe5b5db63f",
+              "modified_sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+              "patch": "joint-v1/solve.rs.patch",
+              "patch_sha256": "076c4a94a8204e7c392f2df4c29ecfc847da9103380b958615cc269a9911cd3b"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+              "original_sha256": "5d9a6bdf472458f4315e5d6c099d3a4e6015c08edebfebdaf958b7cca0a22219",
+              "modified_sha256": "e18119de20ee44990a5d6e99ef2e8b332238230f621fe1484a5d19da14ceeb6e",
+              "patch": "joint-v1/joint_constraint_builder.rs.patch",
+              "patch_sha256": "bbf9cd8819bf2455b02e5af70a8614620e591ae3f4d096a6af73dd721788b892"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+              "original_sha256": "a7ee6680a61bdabaf915b1ae557da190485c7c19ce5de3a6585f8a0033cb22b7",
+              "modified_sha256": "24ae5229f1184722b10570d394d4b9aca3dd2c19327e4873632b47793f2ddfe1",
+              "patch": "joint-v1/joint_constraint_helper.rs.patch",
+              "patch_sha256": "a0d62c979bf13fce959987931827f2751e1c235a99e276b0e66b952e8d500d66"
+            },
+            {
+              "path": "src/dynamics/solver/joint_constraint/joint_velocity_constraint.rs",
+              "original_sha256": "2402babd0039143d5886a8944476ff08aa6e58a7d5b085029d2e717a54c5a741",
+              "modified_sha256": "4319d48d1f4f2ddf297196fc792056c931ae68be87e79c826443c654cacd8dd0",
+              "patch": "joint-v1/joint_velocity_constraint.rs.patch",
+              "patch_sha256": "df7b81f2f0fcce6e782ec778e74743a7737343d7915e3d003a1c9c7fdccbd460"
+            },
+            {
+              "path": "src/dynamics/rigid_body.rs",
+              "original_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+              "modified_sha256": "a4b2534925b8362676b757da4a3b9009d0211f58c088527fd56645ee507f60c6",
+              "patch": "state-v2/rigid_body.rs.patch",
+              "patch_sha256": "3bee5e7364b3243de9c50114e5697dc2743af1d2b5c5ad49e15ab212a3580300"
+            },
+            {
+              "path": "src/dynamics/rigid_body_components.rs",
+              "original_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+              "modified_sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+              "patch": "state-v2/rigid_body_components.rs.patch",
+              "patch_sha256": "2e8156c353a994b0e716be7a503dfdc0d11b4ed592cc310f04c40809121ca94d"
+            },
+            {
+              "path": "src/dynamics/solver/velocity_solver.rs",
+              "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+              "modified_sha256": "69b59c69921ecb8834cd27a109ec39f53fa4b20e746f86c96ffca5e8a7c14bcd",
+              "patch": "state-v2/velocity_solver.rs.patch",
+              "patch_sha256": "c6c2503efd717f0f5a15baef4543c3cc3c252fea0c74d9db73e9d7bcd42fa159"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/helpers.rs",
+              "original_sha256": "ccd64b5ff4f5738d1b21d73ed0d5b1468bb030185dfdd2d1a18346f040da4f35",
+              "modified_sha256": "819a5a664f5fc64fd8495eb4f48b3b76279fcc6c1dbf0f0fbb1077b817f28e63",
+              "patch": "state-v2/helpers.rs.patch",
+              "patch_sha256": "6918b4cb4b34ae234ba2b2e31c5b744f8ff0f14b0a03fa9e8577d3e183ec7176"
+            },
+            {
+              "path": "src/dynamics/solver/staged_island_solver/worker.rs",
+              "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+              "modified_sha256": "b1fd36fc21bbd7bb64c13946cba4dac2a00f11fb31114fa406205781d3ad7d8d",
+              "patch": "state-v2/worker.rs.patch",
+              "patch_sha256": "739187c584fb91f8ad9511dcd74f2d0cb627d73ae1923efe475c1ac6a1013291"
+            }
+          ],
+          "scope": "Native integration and selected finite-pair contact/joint Jacobians; no script state projection",
+          "limitations": [
+            "State-v2 is an independently qualified successor; do not reuse state-v1 qualification or relabel recovered prototypes",
+            "f64 is a separately labelled precision control, not a Godot migration",
+            "Multibody and locked/static/kinematic conservation require separate external reaction ledgers",
+            "Gyro-disabled bodies deliberately retain the original negative-control behavior"
+          ]
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier3d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "82f5f87812cd73fb3ece81f06a4992caf767300f6d3217f09ff6c2ebaafde595",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier3d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "3610cb4653cd87cb25e3509a1c2c60063d02a2ca573392ec72fff1f6116b5016",
+          "modified_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+          "patch_sha256": "07930395a6d4224732b52f78ab26fedd26ba5212dcc36de4770afac2f11e8fb2",
+          "disposition": "EXPERIMENTAL_HOLD",
+          "policy": "no uncertified relative drift for empty contact manifolds",
+          "active_contact_recycling_changed": false,
+          "prediction_distance_changed": false,
+          "solver_settings_changed": false
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier3d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "6060f40471c775122afb7eedcee301df247e98e8e37c6196460c2c5d27e239f5",
+          "modified_sha256": "99239ff87419ed0dd7d4642c817c2ea41656014c8ff3430b725e9fa65dbd36bd",
+          "patch_sha256": "285eef7f931200a0fee5f41fc41afa47eea9cf0101b892e75fd1697000c68075",
+          "disposition": "EXPERIMENTAL_HOLD_UNSELECTED",
+          "non_capsule_recycling_changed": false,
+          "solver_settings_changed": false,
+          "fragment_sha256": "2be1ed23d5491f11e8a4efa2872c5b3ee83531a628095c7cac6d5a5a7298d225",
+          "policy": "refresh a one-to-two physical capsule feature transition; extra candidate reach requires a true physical cast"
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/rapier3d/src/geometry/narrow_phase/pair_update.rs",
+          "original_sha256": "99239ff87419ed0dd7d4642c817c2ea41656014c8ff3430b725e9fa65dbd36bd",
+          "modified_sha256": "103aac56e5cc000efb60cc674b1450b815f0a368c95284a7b6fe752ef7495b8b",
+          "patch_sha256": "c24f0fd1632ebf673a97965314e777f1ed18c5ab285fc073c65cf1d9d473c7a8",
+          "disposition": "EXPERIMENTAL_HOLD_UNSELECTED",
+          "active_contact_recycling_changed": false,
+          "solver_settings_changed": false,
+          "original_2d_source_restored": false,
+          "scope": "3D capsule/capsule empty contacts only; original policy for every other pair"
+        },
+        {
+          "correction": "internal-ccd-spin-transport-v1",
+          "applied": true,
+          "source": "src/dynamics/ccd/ccd_solver.rs",
+          "input": "D021 capsule-BVH CCD solver",
+          "original_sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+          "modified_sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171",
+          "patch_sha256": "c294f92ad785fb2ce053978a77e99427fffc843b98e22ac16a80958e398396b3",
+          "tool_sha256": "8a137e66606f012c8370a2236cc93171036c8b48bf0f48e784f6a85aa804bf9f",
+          "scope": "Internal dynamic changed-orientation CCD clamp only; validated per-body retained spin, no pair or orbital residual repair",
+          "authored_state_semantics_changed": false,
+          "linear_velocity_changed": false,
+          "collision_fraction_or_queries_changed": false,
+          "selected_backend_changed": false
+        },
+        {
+          "correction": "internal-ccd-empty-cache-v1",
+          "applied": true,
+          "status": "SOURCE_NOT_SELECTED_REQUIRES_NATIVE_AND_APPLICATION_QUALIFICATION",
+          "tool_sha256": "c3c2d24245400f4f152345683c2f905b79cb2e1c14283bef2b65b7bf7c905577",
+          "files": [
+            {
+              "path": "src/dynamics/ccd/ccd_solver.rs",
+              "input": "D047 with authenticated d52 spin transport",
+              "original_sha256": "879c85434f817e0c6ac9edf42a8d1d282db6a6cd64b75cd573781c8d44e5d171",
+              "modified_sha256": "f93ce8f847c714e6e789fa72c53ab9fc40704d6894e83577162de90b1b3008f8",
+              "patch_sha256": "56cdf43e32484679e988f9e31d95232dd71af2fcb9ee0fccda8a0a9efc4e200c"
+            },
+            {
+              "path": "src/pipeline/physics_pipeline/substep.rs",
+              "input": "Common authenticated D047/rejected79 pipeline",
+              "original_sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0",
+              "modified_sha256": "b93f4293149dc241d7f0c2106fbb7709d9df2be331590002a6d68d9c47edd101",
+              "patch_sha256": "c3f76d2b73e2dd832c26f1adae9686efea40679379e5388756d64053478dbbfa"
+            },
+            {
+              "path": "src/geometry/narrow_phase/queries.rs",
+              "input": "Common authenticated D047/rejected79 narrow-phase accessors",
+              "original_sha256": "a7ced84103efd197d6b7c97f849afd6d4de521e265e1c9dcd2992b37130e2b50",
+              "modified_sha256": "855e1910a167b20788d18f7ed5b3ff4560a46daed3fb0c16d0db4bb76f0c3aaf",
+              "patch_sha256": "a773e97413855fc81f806d3457eb598725afc8c6c8bd26394451ab930498b4df"
+            }
+          ],
+          "trigger": "Dynamic body's actual internal CCD truncation relative to predicted next pose; includes a zero-fraction hold",
+          "eligibility": "Incident rigid pair with no active solver contacts and zero geometric points in current raw and solver manifolds",
+          "lifecycle": "Transient generation-bearing handles, cleared each solve, consumed before advancement, never serialized",
+          "preserved": [
+            "d52 retained-spin transport",
+            "public solve_continuous API",
+            "CCD queries/fractions/budget",
+            "body state and authored transforms",
+            "all 2D sources",
+            "active contacts",
+            "inactive populated contacts",
+            "contact points, workspaces, anchors, colors and impulses",
+            "ordinary non-clamped paths",
+            "all thresholds and fixtures"
+          ]
+        }
+      ],
+      "vcs": {
+        "git": {
+          "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/rapier3d"
+      }
+    },
+    {
+      "crate": "parry3d",
+      "archive": {
+        "name": "parry3d-0.31.1.crate",
+        "url": "https://static.crates.io/crates/parry3d/parry3d-0.31.1.crate",
+        "expected_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+        "actual_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+        "bytes": 681886,
+        "reused_verified_cache": true
+      },
+      "vcs": {
+        "git": {
+          "sha1": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "dirty": true
+        },
+        "path_in_vcs": "crates/parry3d"
+      },
+      "patches": [
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/parry3d/src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+          "original_sha256": "0b04715a1315ec2b0aeedde5e0a5d5c6447d13f68ad5c50d9dbcf0e837a56915",
+          "modified_sha256": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c",
+          "patch_sha256": "496049b7268d2faf07442f4bea760ae2e560f23b4b446985d0bb9ac2b1735de6",
+          "policy": "two endpoint contacts only for parallel lateral capsule axes",
+          "fragment_sha256": "4c04ba3475fde2ae08183b9fd1dfaffa335869c9526dc38412e69e1aca1c00eb",
+          "upstream_archive_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+          "upstream_commit": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/dev/shm/es-delivery-cache-prep-004-exact/cache-A/sources/parry3d/src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs",
+          "original_sha256": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c",
+          "modified_sha256": "7d6c7960ea668794c89ac561110b52a120a86436d62b5828ad4a08d2f6de87a2",
+          "patch_sha256": "bb97c19c57d956626875c0576ebeac49afdde7e54d6c92125109850e5590d198",
+          "fragment_sha256": "bff3afaa498d5c41aa9dc35b1cd11d92b6435fd704ec8b4dccdecaa08fecf30b",
+          "physical_geometry_changed": false,
+          "prediction_distance_changed": false,
+          "policy": "two actual capsule-surface witnesses sharing the contact normal within local floating-point roundoff",
+          "disposition": "EXPERIMENTAL_HOLD_UNSELECTED"
+        }
+      ]
+    }
+  ]
+}

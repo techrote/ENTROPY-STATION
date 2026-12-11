@@ -51,7 +51,8 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
                     momentum_mode: str = "stock", cooperative_bvh_join: bool = False,
                     empty_contact_recycle: bool = False, relative_rotation: bool = False,
                     gap_continuation: bool = False, capsule_support: bool = False,
-                    capsule_empty_scope: bool = False, ccd_spin_transport: bool = False):
+                    capsule_empty_scope: bool = False, ccd_spin_transport: bool = False,
+                    ccd_empty_cache: bool = False):
     """Authenticate original archives, extract disposable sources and patch independently."""
     sources, derivations = {}, []
     if (relative_rotation or gap_continuation) and mode != "capsule-bvh":
@@ -62,6 +63,10 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
         raise ValueError("Capsule empty scope requires explicit empty recycling and narrowed capsule support")
     if ccd_spin_transport and momentum_mode not in ("state-v1", "state-joints-v1", "state-v2", "state-joints-v2"):
         raise ValueError("CCD spin transport requires an authenticated native angular-state mode")
+    if ccd_empty_cache and not (mode == "capsule-bvh" and momentum_mode == "state-joints-v2"
+            and cooperative_bvh_join and empty_contact_recycle and capsule_support
+            and capsule_empty_scope and ccd_spin_transport and not relative_rotation and not gap_continuation):
+        raise ValueError("CCD empty-cache prototype A requires the complete selected D047 predecessor without rotational/continuation experiments")
     for dimension, checksum in CRATES.items():
         name = "rapier" + dimension
         archive, acquired = acquire({"name":name+"-0.36.1.crate", "sha256":checksum,
@@ -109,6 +114,9 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
         if ccd_spin_transport:
             from native_ccd_momentum_005 import apply_ccd_momentum_transport
             derivation["patches"].append(apply_ccd_momentum_transport(source, output / (name+"-ccd-spin")))
+        if ccd_empty_cache:
+            from native_ccd_empty_cache_005 import apply_ccd_empty_cache_invalidation
+            derivation["patches"].append(apply_ccd_empty_cache_invalidation(source, output / (name+"-ccd-empty-cache")))
         sources[name] = source
         derivations.append(derivation)
     if mode in ("capsule", "capsule-bvh", "capsule-bvh-lazy"):
@@ -177,18 +185,23 @@ def build(args):
         identifier += "-capsule-empty-scope"
     if args.ccd_spin_transport:
         identifier += "-ccd-spin-transport3d"
+    if args.ccd_empty_cache:
+        if args.engine != "4.7.2-stable":
+            raise ValueError("CCD empty-cache prototype A wrapper scope requires Godot4.7.2")
+        identifier += "-ccd-empty-cache3d"
     version = "0.36.1-"+identifier
     receipt = {"schema_version":1,"mission":"ES-PHYSICAL-BACKEND-RENAISSANCE-005",
         "candidate_id":identifier,"status":"BUILDING","disposition":"EXPERIMENTAL_DRAFT_HOLD",
         "source":source_identity(ROOT),"host":platform.platform(),"target":target,"profile":args.profile,
         "mode":args.mode,"momentum_mode":args.momentum_mode,"wrapper_commit":WRAPPER_COMMIT,"engine_version":args.engine,
         "builder_source_sha256":sha256(Path(__file__)),"debug_symbols_requested":args.symbols,
-        "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild" or args.momentum_mode!="stock" or args.empty_contact_recycle or args.relative_rotation or args.gap_continuation or args.capsule_support or args.capsule_empty_scope or args.ccd_spin_transport,
+        "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild" or args.momentum_mode!="stock" or args.empty_contact_recycle or args.relative_rotation or args.gap_continuation or args.capsule_support or args.capsule_empty_scope or args.ccd_spin_transport or args.ccd_empty_cache,
         "native_scheduling_changed":args.cooperative_bvh_join,
         "empty_contact_recycle":args.empty_contact_recycle,"relative_rotation_3d":args.relative_rotation,
         "gap_continuation_3d":args.gap_continuation,
         "capsule_support_3d":args.capsule_support,
         "capsule_empty_scope":args.capsule_empty_scope,"ccd_spin_transport_3d":args.ccd_spin_transport,
+        "ccd_empty_cache_invalidation_3d":args.ccd_empty_cache,
         "editor_documentation_enabled":True,"selected_backend_changed":False,"owner_hardware_qualified":False}
     started=time.monotonic()
     try:
@@ -222,7 +235,8 @@ def build(args):
             momentum_mode=args.momentum_mode,cooperative_bvh_join=args.cooperative_bvh_join,
             empty_contact_recycle=args.empty_contact_recycle,relative_rotation=args.relative_rotation,
             gap_continuation=args.gap_continuation,capsule_support=args.capsule_support,
-            capsule_empty_scope=args.capsule_empty_scope,ccd_spin_transport=args.ccd_spin_transport)
+            capsule_empty_scope=args.capsule_empty_scope,ccd_spin_transport=args.ccd_spin_transport,
+            ccd_empty_cache=args.ccd_empty_cache)
         manifest=original_manifest.decode().replace('version = "0.36.1"','version = "'+version+'"',1)
         manifest+='\n[patch.crates-io]\n'+''.join(name+' = { path = '+json.dumps(str(path))+' }\n' for name,path in sources.items())
         (wrapper/"Cargo.toml").write_text(manifest,encoding="utf-8",newline="\n")
@@ -301,6 +315,7 @@ def build(args):
             "gap_continuation_3d":args.gap_continuation,
             "capsule_support_3d":args.capsule_support,
             "capsule_empty_scope":args.capsule_empty_scope,"ccd_spin_transport_3d":args.ccd_spin_transport,
+        "ccd_empty_cache_invalidation_3d":args.ccd_empty_cache,
             "native_source_inventory":receipt["native_source_inventory"],
             "build_receipt":{"path":"native-build.json","sha256":sha256(output/"native-build.json")},
             "files":files,"source_files":source_files}
@@ -339,6 +354,8 @@ def main():
                         help="Restrict empty recycling to 3D capsule pairs and restore original 2D/other-shape policy; requires capsule-support")
     parser.add_argument("--ccd-spin-transport",action="store_true",
                         help="Transport validated per-body world spin across internal CCD pose clamps; requires native angular-state mode")
+    parser.add_argument("--ccd-empty-cache",action="store_true",
+                        help="Experimental A: invalidate truly empty contact caches after actual internal CCD clamps; requires complete selected D047 recipe")
     parser.add_argument("--target-cache",type=Path,
                         help="Reuse a compiler target directory outside the checkout; builds must be sequential")
     return build(parser.parse_args())
