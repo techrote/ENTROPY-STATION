@@ -4,6 +4,23 @@ Experimental / Draft / HOLD. This branch develops ENTROPY STATION's physical
 gameplay foundation. The shared shell, production engine lock, contracts and
 sibling presentation/habitat work remain separate.
 
+## Qualified product and retained limits
+
+The exact passing evaluator checkpoint `518fdd23f47491b00ef84a9880378b100000aaaf`
+(tree `234ed0b0a15be9ddced333b7a536573684848a44`) passed all ten jobs in
+[run48700523348](https://github.com/techrote/ENTROPY-STATION/actions/runs/48700523348):
+1,545 core checks on each OS,21 actor-soak checks,59 rendered checks and extracted
+Windows/Linux executable checks. Later qualified products, if selected, are
+identified explicitly in the delivery index and PR; a newer branch head alone
+is not a product qualification.
+
+The source remains Draft/HOLD. The stock newer-engine editor incompatibility,
+dynamic contact/CCD limits and magnetic support momentum discrepancy are retained.
+The native experiment has improved matched round-body and near-miss cases on
+both OS, but ordinary-speed3D capsule contacts and hull angular-momentum
+observations remain adverse. Its custom binaries are not selected. See
+[native evidence and scope](native-ccd-experiment-001.md).
+
 ## Run the orbital recovery expedition
 
 The [owner guide](owner-evaluation.md) covers the playable route and vessel
@@ -51,6 +68,7 @@ core toward the vessel, release equipment, and return to its hatch.
 | V | Interior gravity, including zero and sideways |
 | F1 / F5 | Help / restart |
 | F6 | Start a 60-second gameplay capture; press again to save early |
+| Tab / Escape or controller B | Focus controls / return to movement |
 
 The left panel retains vessel selection, assistance, gravity, pitch inversion
 and sensitivity. Controller bindings use left/right sticks, A/LB for vertical
@@ -59,6 +77,9 @@ Physical controller ergonomics and human control feel still require owner tests.
 The capture control records wall-clock frame intervals, source identity, renderer,
 vessel context, engine monitors and active-body counts. Open captures reveals the
 JSON report; capture results never automatically declare owner acceptance.
+Focused widgets own input and publish neutral gameplay commands; physics and
+active guidance continue. Captures retain original integer microseconds, declared
+native dependencies and separate logical-canvas and actual-window dimensions.
 
 ## Actors, vessels and supplementary laboratories
 

@@ -69,6 +69,10 @@ func _run() -> void:
             continue
         check(lab.actor.freeze and not lab.actor.visible and lab.actor.collision_layer==0,prefix+"passenger_participation_removed")
         check(absf(lab.ship.mass-empty_mass-100)<0.01,prefix+"crew_mass_carried")
+        var coordinated_actor: Dictionary = lab.coordinator.snapshot(lab.PLAYER)
+        var live_actor: Dictionary = lab.actor.snapshot()
+        check(coordinated_actor.state.physical_inertia_kg_m2==live_actor.state.physical_inertia_kg_m2 and float(coordinated_actor.state.physical_inertia_kg_m2[0])>0.0 and float(coordinated_actor.state.physical_inertia_kg_m2[1])>0.0,prefix+"coordinator_exposes_live_volumetric_actor_inertia")
+        check(coordinated_actor.state.physical_geometry==live_actor.state.physical_geometry,prefix+"coordinator_and_direct_actor_geometry_agree")
         var preview: Dictionary=lab.ship.preview_disembark(lab.PLAYER,lab.ship.generation)
         check(bool(preview.accepted),prefix+"departure_preview_available")
         var obstacle:=StaticBody3D.new()
@@ -194,7 +198,7 @@ func _run() -> void:
                 if numeric_match:
                     var expected: Dictionary = capture.frame_interval_ms
                     var observed: Dictionary = saved.frame_interval_ms
-                    numeric_match = observed.size()==expected.size()
+                    numeric_match = observed.size()==expected.size() and exact_integer_sequence([expected.count],[observed.get("count")])
                     for key: String in expected:
                         var wanted: float = float(expected[key])
                         var actual: float = float(observed.get(key,NAN))

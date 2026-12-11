@@ -212,16 +212,22 @@ func import_physical_state(value: Dictionary) -> bool:
 	_refresh_participation()
 	return true
 
+func export_physical_observations() -> Dictionary:
+	# These derived fields describe the live body; persistent references stay in Session.
+	# Read explicit body inertia so a carried planar Izz survives domain conversion.
+	return {"physical_geometry": physical_geometry_state(), "physical_inertia_kg_m2": [0.0, 0.0, inertia / (PPM * PPM)]}
+
 func snapshot() -> Dictionary:
 	if not has_canonical_simulation_host():
 		return {}
+	var physical: Dictionary = export_physical_observations()
 	var q := Quaternion(Vector3.BACK, -rotation)
 	var v: Vector3 = canonical(linear_velocity)
 	return {"schema_version": 1, "entity_id": entity_id, "sector_id": sector_id, "kind": "astronaut",
 		"physics_domain": "2d", "generation": generation,
 		"pose_m": {"position_xyz": _array(canonical(position)), "quaternion_xyzw": [q.x, q.y, q.z, q.w]},
 		"linear_velocity_m_s": _array(v), "angular_velocity_rad_s": [0.0, 0.0, -angular_velocity],
-		"mass_kg": mass, "state": {"adapter": export_physical_state(), "pose_frame": "sector_local_canonical", "simulation_host": "identity", "physical_geometry": physical_geometry_state(), "physical_inertia_kg_m2": [0.0, 0.0, inertia / (PPM * PPM)], "mode": session.mode,
+		"mass_kg": mass, "state": {"adapter": export_physical_state(), "pose_frame": "sector_local_canonical", "simulation_host": "identity", "physical_geometry": physical.physical_geometry, "physical_inertia_kg_m2": physical.physical_inertia_kg_m2, "mode": session.mode,
 		"grounded": grounded, "magnetic": magnetic, "climbing": climbing, "tether": session.tether.snapshot(), "grip": grip_state()}}
 
 func import_snapshot(record: Dictionary) -> bool:

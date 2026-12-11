@@ -130,3 +130,14 @@ authority. It separates logical canvas size from actual window size and records
 content and3D scaling. Declared source/dependency/native receipts are carried
 with an explicit `declared_receipt_not_rehashed` status; sampling does not claim
 to authenticate running binaries or measure GPU execution time.
+
+## Live observations after dimensional transfer
+
+The optional actor `export_physical_observations()` hook refreshes only
+`state.physical_geometry` and `state.physical_inertia_kg_m2` when the coordinator
+captures a body. Those observations are derived from the current body; old
+planar metadata is not presented as a volumetric observation after transfer.
+The canonical coordinator `state.physical_inertia` remains authoritative and
+separately preserves carried volumetric axes for a planar owner. The hook cannot
+replace equipment, inventory, damage, identity or other persistent state.
+Malformed or inconsistent observations fail capture before returning a record.
