@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "suite": "foundry-dock-controls-and-editor",
+  "source_start": {
+    "schema_version": 1,
+    "source_commit": "40bc2499e07a647b90d93a2adeb7afada1a7981a",
+    "source_tree": "2c46c009e4c4fe9aa438f7da4f7e7398d5d10e00",
+    "canonical_source_clean": true,
+    "tracked_files": 602,
+    "hashed_working_files": 602,
+    "checked_working_bytes": 137844209,
+    "canonical_inventory_sha256": "b9f0f5aae2fafd367b49ba0982139ef724622cddd7fd4b2f8ab5bd909b7cc18f",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.6447
+  },
+  "tests": [
+    {
+      "name": "editor-presets",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.0597,
+      "command": [
+        "/usr/bin/python",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/addons/entropy_authoring/apply_import_presets.py",
+        "--project",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/foundry-dock-projects/editor",
+        "--output",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/foundry-dock-evidence/editor/import-presets.json"
+      ],
+      "log": "editor-presets.log",
+      "log_sha256": "17c357dceedb5280329da2bb9ef0a1c47bed693e8686e4e31076101cd92befc8"
+    },
+    {
+      "name": "editor-import",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 9.7057,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--editor",
+        "--import",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/foundry-dock-projects/editor"
+      ],
+      "log": "editor-import.log",
+      "log_sha256": "a71a461f83ab91a0bf51d8e4330ea8302402105f2b8725bbda8d6d47f2603690"
+    },
+    {
+      "name": "editor-controls",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 35.0131,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/foundry-dock-projects/editor",
+        "--rendering-method",
+        "forward_plus",
+        "--rendering-driver",
+        "vulkan",
+        "--editor",
+        "--resolution",
+        "1920x1080",
+        "--position",
+        "0,0"
+      ],
+      "log": "editor-controls.log",
+      "log_sha256": "4b886c4504b6522befa1ab6c9b17d92150933aa2c8fdb1a9567edaba420d8d84"
+    },
+    {
+      "name": "editor-receipt",
+      "passed": true,
+      "checks": 74,
+      "failures": [],
+      "editor_hint": true
+    },
+    {
+      "name": "shared-source-and-project-unchanged",
+      "passed": true
+    }
+  ],
+  "isolated_projects": [
+    {
+      "project": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/foundry-dock-projects/editor",
+      "editor_plugins_enabled": true,
+      "compositor_present": true,
+      "project_godot_sha256": "312edfeef452901a4b3102cbcb9491ccb4432cf9bc2df6c726e29b4d04a1bb3e",
+      "copied_authenticated_files": [
+        {
+          "source": "addons/entropy_authoring/authoring_dock.gd",
+          "destination": "addons/entropy_authoring/authoring_dock.gd",
+          "sha256": "314bd937d39dd38458dcbe4c9b72745c8b350714f04b95e52d8df6503fbfdead",
+          "bytes": 10601
+        },
+        {
+          "source": "addons/entropy_authoring/manifest_importer.gd",
+          "destination": "addons/entropy_authoring/manifest_importer.gd",
+          "sha256": "c98e9f46d6074a3918c1cf1db16d36b6df9c36ba1f75d0a86b0754c2bfd28156",
+          "bytes": 19647
+        },
+        {
+          "source": "addons/entropy_authoring/manifest_importer.gd.uid",
+          "destination": "addons/entropy_authoring/manifest_importer.gd.uid",
+          "sha256": "7bc87ee086eb8c5a2e18af0b8d255e02f9c9de84851a613ba7487c8af7324569",
+          "bytes": 20
+        },
+        {
+          "source": "addons/entropy_authoring/plugin.cfg",
+          "destination": "addons/entropy_authoring/plugin.cfg",
+          "sha256": "53ebba14d57150d1cf617f065c63e842b40c5dc0eb0248ee0ebaa267da73fde2",
+          "bytes": 192
+        },
+        {
+          "source": "addons/entropy_authoring/plugin.gd",
+          "destination": "addons/entropy_authoring/plugin.gd",
+          "sha256": "3b6d782799590278ae21c942db0815f7687e2e410f76d6a428b460cafb991f5f",
+          "bytes": 381
+        },
+        {
+          "source": "addons/entropy_authoring/preview_display.gd",
+          "destination": "addons/entropy_authoring/preview_display.gd",
+          "sha256": "ea07f5c7b65511f3dae42f3c850b00b71f1b05b462eb493397ee7580f64d5cd5",
+          "bytes": 1311
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture.png",
+          "destination": "content/architecture/ossuary_conduit/architecture.png",
+          "sha256": "a749ed268072da0c930b8e3217661d17a5f43a1b57f909cdd329021a041513e0",
+          "bytes": 1550046
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture.png.import",
+          "destination": "content/architecture/ossuary_conduit/architecture.png.import",
+          "sha256": "270767a6b47c24be52fcdfeb9208fa63b575190979d1ce79b74dc21e707f7123",
+          "bytes": 975
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_depth.exr",
+          "destination": "content/architecture/ossuary_conduit/architecture_depth.exr",
+          "sha256": "4b313ca955ffecc97100d8f657e97b3a7822dd90c41a83b54b5cfbe98e8bc797",
+          "bytes": 298743
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_depth.exr.import",
+          "destination": "content/architecture/ossuary_conduit/architecture_depth.exr.import",
+          "sha256": "3f720a5ad14cce9e89cc9c132dd229fa9f015daafcdd96983e5be51961ab1bfa",
+          "bytes": 995
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_depth.png",
+          "destination": "content/architecture/ossuary_conduit/architecture_depth.png",
+          "sha256": "795a36caee35515b22816a3e14858958686aed4d53da01ba301dfb1315a14484",
+          "bytes": 262407
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_depth.png.import",
+          "destination": "content/architecture/ossuary_conduit/architecture_depth.png.import",
+          "sha256": "6c29dd983fcaa6854dde1c0de2561da8f73b2638367a4a2d53cf56f645d9430b",
+          "bytes": 995
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_emissive.png",
+          "destination": "content/architecture/ossuary_conduit/architecture_emissive.png",
+          "sha256": "fbd3c9f08ec1c686f11d3fdb5e37d38224f4d61b70ab32ec4bc7830a956255b9",
+          "bytes": 769381
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_emissive.png.import",
+          "destination": "content/architecture/ossuary_conduit/architecture_emissive.png.import",
+          "sha256": "5771e77207c0eb9a4af3cdcc7b6efe0c083aa402bcb6de2bdcca71072bcbefdd",
+          "bytes": 1003
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_normal.png",
+          "destination": "content/architecture/ossuary_conduit/architecture_normal.png",
+          "sha256": "6d0ad5a252b34b08416dc5818fdc1f8bdd02f4f0b280eec3e946d66ba5c0ff93",
+          "bytes": 1401641
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_normal.png.import",
+          "destination": "content/architecture/ossuary_conduit/architecture_normal.png.import",
+          "sha256": "266de8c95a43bb2f181d2fc25e468236192d59c76b8a68cfbc264f5a198728a8",
+          "bytes": 998
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_roughness.png",
+          "destination": "content/architecture/ossuary_conduit/architecture_roughness.png",
+          "sha256": "96c123eec8c661e09354bba9563ea9d4db1fb229f072e14c46105102f32437d7",
+          "bytes": 455133
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/architecture_roughness.png.import",
+          "destination": "content/architecture/ossuary_conduit/architecture_roughness.png.import",
+          "sha256": "e30d6587c87f18eeb38af125233786c03e5782fcfca20e30dffe0cc84f6b7f84",
+          "bytes": 1007
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/asset_index.json",
+          "destination": "content/architecture/ossuary_conduit/asset_index.json",
+          "sha256": "4dd9d14d58dc218d53431809d382f66c327b261092403249da69ebdd3f1ab745",
+          "bytes": 4267
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/environment.json",
+          "destination": "content/architecture/ossuary_conduit/environment.json",
+          "sha256": "39f9481004474c92a7752f105babc532499749c7546c02482d7f4444cbc8e56b",
+          "bytes": 17263
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground.png",
+          "destination": "content/architecture/ossuary_conduit/foreground.png",
+          "sha256": "4bb2c77278cf105df65c41286b7f8ba773b367ab81bd6ab1eb03ab61adb92ffd",
+          "bytes": 1073246
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground.png.import",
+          "destination": "content/architecture/ossuary_conduit/foreground.png.import",
+          "sha256": "7dc5a8714efc9b388656569f20e4cd00570a840b7d91f00f23805ed0837df729",
+          "bytes": 970
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_depth.exr",
+          "destination": "content/architecture/ossuary_conduit/foreground_depth.exr",
+          "sha256": "9cf763c00a0c96974cfd534abfbb450c161f2b453288e87e0fa3bb11fd29e2b6",
+          "bytes": 102993
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_depth.exr.import",
+          "destination": "content/architecture/ossuary_conduit/foreground_depth.exr.import",
+          "sha256": "b1552ab2fb1f7cb50fb5d6f90e41c1d291f6ab566cab15d502ff5728c0d35733",
+          "bytes": 989
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_depth.png",
+          "destination": "content/architecture/ossuary_conduit/foreground_depth.png",
+          "sha256": "44f92addf67c4eea607d3898f55a5c4dee32d4cc8dea2807e55dcc6fd21ec7f4",
+          "bytes": 126795
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_depth.png.import",
+          "destination": "content/architecture/ossuary_conduit/foreground_depth.png.import",
+          "sha256": "62fa14f84cc63daf0f098325f1d377cf7647a47da561c8b63619a469faf5dc4e",
+          "bytes": 989
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_emissive.png",
+          "destination": "content/architecture/ossuary_conduit/foreground_emissive.png",
+          "sha256": "81a9b5ef088b85504b40c8d9fd83d3ebb57aaaaa7ad3a5e6af95f54b6de6a22a",
+          "bytes": 769381
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_emissive.png.import",
+          "destination": "content/architecture/ossuary_conduit/foreground_emissive.png.import",
+          "sha256": "b4e111efbea35270e37b1528cd42680904ce1d72981d204fe5f2a8c522926c75",
+          "bytes": 997
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_normal.png",
+          "destination": "content/architecture/ossuary_conduit/foreground_normal.png",
+          "sha256": "4b419b1facb4f49b682c5201faf36c2ffc5715d12f181f8f8012fa79990da44f",
+          "bytes": 950479
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_normal.png.import",
+          "destination": "content/architecture/ossuary_conduit/foreground_normal.png.import",
+          "sha256": "82c054c6c4b7b8dacabcfdfde93e3669d3982fbd7c98b17c746a2098f11660ed",
+          "bytes": 992
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_roughness.png",
+          "destination": "content/architecture/ossuary_conduit/foreground_roughness.png",
+          "sha256": "2dc26139a6f6a59ebdc536cd361b6563661f58d9f9c7b886fc9adfc8a5e82842",
+          "bytes": 184128
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/foreground_roughness.png.import",
+          "destination": "content/architecture/ossuary_conduit/foreground_roughness.png.import",
+          "sha256": "73d0a5e532266980cd9b1226dda685cd2180ca3f627ccadc914a8ade1f6f64aa",
+          "bytes": 1000
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure.png",
+          "destination": "content/architecture/ossuary_conduit/infrastructure.png",
+          "sha256": "3049cb461f8e0f704becc5a64b890a84aef0a65544408daf713d1187c5c84966",
+          "bytes": 984190
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure.png.import",
+          "destination": "content/architecture/ossuary_conduit/infrastructure.png.import",
+          "sha256": "9744f33e3086ad4b90ef05cf57b973530d845d39152f0362094c406bf702523f",
+          "bytes": 982
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_depth.exr",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_depth.exr",
+          "sha256": "7cfd208847ea00361ad98c8d5a9c4cee1f36d1535369ec9e46942d459a0835da",
+          "bytes": 91283
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_depth.exr.import",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_depth.exr.import",
+          "sha256": "f4cb2d07f5f5bd58322d59c08d1cd1ef2745f4057ff2792f0e22a00f26e96279",
+          "bytes": 1001
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_depth.png",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_depth.png",
+          "sha256": "1c73e6592d361ef48470870332f2a0a46c6b89b3a078fe052a886266a4224871",
+          "bytes": 118146
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_depth.png.import",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_depth.png.import",
+          "sha256": "137aa492b2c1078f7768eaa9b053a4795d7317038551d258effb598de94c0ec2",
+          "bytes": 1001
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_emissive.png",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_emissive.png",
+          "sha256": "5cebb0497ef1a26601659f35fea7d799c5e219963d32054a836da3dcb3312ed4",
+          "bytes": 783095
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_emissive.png.import",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_emissive.png.import",
+          "sha256": "ce89a9a2cca2aa683c8e40ac0de391a14c1d349a2d490a170198bfa97992d908",
+          "bytes": 1008
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_normal.png",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_normal.png",
+          "sha256": "7be22c3e5fcc7649849605cf4771ae70cf1cb5f6c20425a439dee3df3183c640",
+          "bytes": 955356
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_normal.png.import",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_normal.png.import",
+          "sha256": "cb12f87b97e6661a55e79f45316e3f7adfcf945590b7bc7100859516601bd2ad",
+          "bytes": 1004
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_roughness.png",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_roughness.png",
+          "sha256": "9540f052a89471703b095fd038c6f869fbc19c5f0e18314e0180137c063e10fa",
+          "bytes": 151290
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/infrastructure_roughness.png.import",
+          "destination": "content/architecture/ossuary_conduit/infrastructure_roughness.png.import",
+          "sha256": "4c8bcc0975ba407207f6a1e648f4f59890fc15a2a42b7d668acf35ab1553f0b1",
+          "bytes": 1013
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/proxies.json",
+          "destination": "content/architecture/ossuary_conduit/proxies.json",
+          "sha256": "3b14dd7213f4db26dda1d4b9a68942353f335295a4f2292915a0ea371740c6eb",
+          "bytes": 412
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote.png",
+          "destination": "content/architecture/ossuary_conduit/remote.png",
+          "sha256": "f622648f48ff7ed80b2dca51fef8393177d7ea68cb3da6ccffc87987e1c8123d",
+          "bytes": 1586896
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote.png.import",
+          "destination": "content/architecture/ossuary_conduit/remote.png.import",
+          "sha256": "5ac4c8ffc5d6e3a970881c632fcaf3916b431216467cdea3aa1671f80db17910",
+          "bytes": 958
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_depth.exr",
+          "destination": "content/architecture/ossuary_conduit/remote_depth.exr",
+          "sha256": "78072da9b710fbc1d6f0f15f29126e7c5df1953cb33190b5c8cfc7a1aa923991",
+          "bytes": 113074
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_depth.exr.import",
+          "destination": "content/architecture/ossuary_conduit/remote_depth.exr.import",
+          "sha256": "0cf0d96ada299e9b9025e3346a578da21a8df1daf159e39d48b0364834be1ce4",
+          "bytes": 977
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_depth.png",
+          "destination": "content/architecture/ossuary_conduit/remote_depth.png",
+          "sha256": "2ce6130f9e44aea2bb96adec262cf32286d9d6a8d21b7e3a8cb1c94c2d684541",
+          "bytes": 137118
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_depth.png.import",
+          "destination": "content/architecture/ossuary_conduit/remote_depth.png.import",
+          "sha256": "ca156368716c1e34a87db4d92c583513698a15e96c83b9feb2830824b5a88d21",
+          "bytes": 977
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_emissive.png",
+          "destination": "content/architecture/ossuary_conduit/remote_emissive.png",
+          "sha256": "4fa514db9aa1c04a77ca7b7e3e97989c05c241190549a155ba959d576efa858c",
+          "bytes": 771134
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_emissive.png.import",
+          "destination": "content/architecture/ossuary_conduit/remote_emissive.png.import",
+          "sha256": "f3ff127bb9b4fbf49494e58e59d7a5174b28801f64317026e1a7c3d58dd52edb",
+          "bytes": 984
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_normal.png",
+          "destination": "content/architecture/ossuary_conduit/remote_normal.png",
+          "sha256": "337cd70bcbc584687c17a69d2539707ab1d0b2a602dec8f5b6ad7ee68533f8d1",
+          "bytes": 1357609
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_normal.png.import",
+          "destination": "content/architecture/ossuary_conduit/remote_normal.png.import",
+          "sha256": "646d85616c2fc846baeb9d656b3433046bf1a4b716764658c3279282e081aa35",
+          "bytes": 980
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_roughness.png",
+          "destination": "content/architecture/ossuary_conduit/remote_roughness.png",
+          "sha256": "9bb5067269a631f48722cdc09b46dd82c62b3fc49fabd36fdff1f9f30f34c228",
+          "bytes": 477266
+        },
+        {
+          "source": "content/architecture/ossuary_conduit/remote_roughness.png.import",
+          "destination": "content/architecture/ossuary_conduit/remote_roughness.png.import",
+          "sha256": "d8baa7e08de4ef2f352c029c79ef25e971c9245dbfa049c34ee94f1b59309ae9",
+          "bytes": 989
+        },
+        {
+          "source": "content/architecture/shared/ossuary_conduit_vista.png",
+          "destination": "content/architecture/shared/ossuary_conduit_vista.png",
+          "sha256": "eea7105e9c604fb6bf3849ce334b4f0838690d6a44770416654d03cad3f7c48c",
+          "bytes": 2256015
+        },
+        {
+          "source": "presentation/layered/layer_material.gd",
+          "destination": "presentation/layered/layer_material.gd",
+          "sha256": "dfdf737fab7af38b3d52dcf137f258106fc1f3090ce4476cc525435866d5f877",
+          "bytes": 2419
+        },
+        {
+          "source": "presentation/layered/layered_environment.gd",
+          "destination": "presentation/layered/layered_environment.gd",
+          "sha256": "0f2622361101408a57fbdeda7cdc5a4a56a085757250df83375b5ec76fa5ec2d",
+          "bytes": 16098
+        },
+        {
+          "source": "presentation/layered/manifest_guard.gd",
+          "destination": "presentation/layered/manifest_guard.gd",
+          "sha256": "27267db7c609abb5695352513608d0be6a0a9979d42bccf13318030eca81a269",
+          "bytes": 15034
+        },
+        {
+          "source": "presentation/layered/shaders/layer_blend.gdshader",
+          "destination": "presentation/layered/shaders/layer_blend.gdshader",
+          "sha256": "0c0cc69ea4e14b990afd10ec9fa3426280b8e20bacbfc7186001b889f9fef79d",
+          "bytes": 556
+        },
+        {
+          "source": "presentation/layered/shaders/layer_blend.gdshader.uid",
+          "destination": "presentation/layered/shaders/layer_blend.gdshader.uid",
+          "sha256": "35a9c87d1bb4fc0d82181a084534144bc35a1b3374c6dba39f6cb46fcb31e0a8",
+          "bytes": 20
+        },
+        {
+          "source": "presentation/layered/shaders/layer_cutout.gdshader",
+          "destination": "presentation/layered/shaders/layer_cutout.gdshader",
+          "sha256": "c3a7f33424ee5a065788c388405f07a3578fe4640b99bdff5da3ee1f61e1a9a2",
+          "bytes": 591
+        },
+        {
+          "source": "presentation/layered/shaders/layer_cutout.gdshader.uid",
+          "destination": "presentation/layered/shaders/layer_cutout.gdshader.uid",
+          "sha256": "de78227e3ddb68dd2c197793bb26cbd3bd7a2eb06e21e13cf3e34c40bf3dba05",
+          "bytes": 20
+        },
+        {
+          "source": "presentation/layered/shaders/layer_opaque.gdshader",
+          "destination": "presentation/layered/shaders/layer_opaque.gdshader",
+          "sha256": "aff2aff7887f7f39d9ccfeefc53f262366727eedf0f930378710843ee48bed90",
+          "bytes": 526
+        },
+        {
+          "source": "presentation/layered/shaders/layer_opaque.gdshader.uid",
+          "destination": "presentation/layered/shaders/layer_opaque.gdshader.uid",
+          "sha256": "becc0381a7329a77a468d167814d0972ca6cc1e345422dbab308ac2afac3dec4",
+          "bytes": 20
+        },
+        {
+          "source": "presentation/layered/shaders/layer_surface.gdshaderinc",
+          "destination": "presentation/layered/shaders/layer_surface.gdshaderinc",
+          "sha256": "52332f389c06d270c1a327a708b1c09ae91829f8fd5679a7749962a088eed8ae",
+          "bytes": 4438
+        },
+        {
+          "source": "presentation/layered/shaders/layer_surface.gdshaderinc.uid",
+          "destination": "presentation/layered/shaders/layer_surface.gdshaderinc.uid",
+          "sha256": "f9ee44e441e1fc6b92c4ae224f4e7a4ec1edb77d28b82a8364b8ee2944cab60d",
+          "bytes": 20
+        },
+        {
+          "source": "tests/visual/foundry_dock_harness.gd",
+          "destination": "tests/visual/foundry_dock_harness.gd",
+          "sha256": "d7f715f71b2648c676871ab915b17261a7c81759c9e124898444e2c28d768726",
+          "bytes": 12228
+        },
+        {
+          "source": "tests/visual/foundry_dock_render.gd",
+          "destination": "tests/visual/foundry_dock_render.gd",
+          "sha256": "f6824b3e37c625367b70a759f349974a7ef5c450cd38b4b2f43f5a8420c79b0c",
+          "bytes": 1142
+        },
+        {
+          "source": "tests/visual/foundry_dock_editor_probe.gd",
+          "destination": "tests/visual/foundry_dock_editor_probe.gd",
+          "sha256": "411937272fe4aa7a2d15073a16d28b471a66d8f9ddea84b10d960517f5c2a656",
+          "bytes": 2923
+        },
+        {
+          "source": "tests/visual/foundry_dock_editor_probe.gd",
+          "destination": "addons/foundry_probe/plugin.gd",
+          "sha256": "411937272fe4aa7a2d15073a16d28b471a66d8f9ddea84b10d960517f5c2a656",
+          "bytes": 2923
+        }
+      ],
+      "qualification_plugin_cfg": "[plugin]\nname=\"Foundry Qualification Automation\"\ndescription=\"Isolated qualification-only control driver.\"\nauthor=\"ENTROPY STATION\"\nversion=\"1\"\nscript=\"plugin.gd\"\n"
+    }
+  ],
+  "shared_project_godot_sha256": "172097557243725072b0a1e8dd6ab01150fb3aaf970e85d5efdc8aaeec5696e1",
+  "hardware_acceptance": false,
+  "classification": "Actual Godot Forward+ software Vulkan viewport and EditorPlugin qualification",
+  "requested_components": [
+    "editor"
+  ],
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "source_end": {
+    "schema_version": 1,
+    "source_commit": "40bc2499e07a647b90d93a2adeb7afada1a7981a",
+    "source_tree": "2c46c009e4c4fe9aa438f7da4f7e7398d5d10e00",
+    "canonical_source_clean": true,
+    "tracked_files": 602,
+    "hashed_working_files": 602,
+    "checked_working_bytes": 137844209,
+    "canonical_inventory_sha256": "b9f0f5aae2fafd367b49ba0982139ef724622cddd7fd4b2f8ab5bd909b7cc18f",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.3251
+  },
+  "status": "PASS"
+}
