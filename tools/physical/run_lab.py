@@ -58,28 +58,51 @@ def stage_project(destination: Path, version: str, cache: Path|None = None) -> d
     (destination/"physical-stage.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     return {"project":str(destination),"engine":str(dependency["engine"]),"receipt":receipt}
 
-def run_logged(command: list[str], output: Path, timeout: int = 240, cwd: Path|None = None) -> dict:
+def run_logged(command: list[str], output: Path, timeout: int = 240, cwd: Path|None = None,
+               abort_on_script_error: bool = False) -> dict:
     begin = time.monotonic()
     output.parent.mkdir(parents=True,exist_ok=True)
     timed_out = False
+    aborted_script_error = False
+    observed = ""
+    cursor = 0
     with output.open("wb") as stream:
         options = {"creationflags":subprocess.CREATE_NEW_PROCESS_GROUP} if os.name=="nt" else {"start_new_session":True}
         process = subprocess.Popen(command,stdout=stream,stderr=subprocess.STDOUT,cwd=cwd,**options)
-        try:
-            code = process.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            timed_out = True
-            if os.name=="nt":
-                subprocess.run(["taskkill","/PID",str(process.pid),"/T","/F"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=30,check=False)
-            else:
-                try: os.killpg(process.pid,signal.SIGKILL)
-                except ProcessLookupError: pass
-            process.wait(timeout=30)
-            code = 124
+        while True:
+            try:
+                code = process.wait(timeout=0.1)
+                break
+            except subprocess.TimeoutExpired:
+                if abort_on_script_error:
+                    with output.open("rb") as reader:
+                        reader.seek(cursor)
+                        chunk = reader.read()
+                        cursor = reader.tell()
+                    observed = (observed[-512:] + chunk.decode("utf-8",errors="replace"))
+                    # A GDScript runtime failure can strand SceneTree indefinitely.
+                    # Failed scientific assertions use ERROR, not SCRIPT ERROR, and
+                    # must finish their cohort to retain every adverse case.
+                    aborted_script_error = any(token in observed for token in
+                        ("SCRIPT ERROR:", "Parse Error:", "Failed to load script"))
+                timed_out = time.monotonic()-begin >= timeout
+                if not timed_out and not aborted_script_error:
+                    continue
+                if os.name=="nt":
+                    subprocess.run(["taskkill","/PID",str(process.pid),"/T","/F"],
+                        stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=30,check=False)
+                else:
+                    try: os.killpg(process.pid,signal.SIGKILL)
+                    except ProcessLookupError: pass
+                process.wait(timeout=30)
+                code = 124 if timed_out else 125
+                break
     log = output.read_text(encoding="utf-8",errors="replace")
     errors = [line for line in log.splitlines() if any(token in line for token in ("ERROR:","Parse Error:","Failed to load script"))]
     return {"command":command,"working_directory":str(cwd) if cwd else None,"returncode":code,
-            "elapsed_s":time.monotonic()-begin,"timed_out":timed_out,"script_errors":errors,"log":output.name}
+            "process_returncode":process.returncode,"elapsed_s":time.monotonic()-begin,
+            "timed_out":timed_out,"aborted_script_error":aborted_script_error,
+            "script_errors":errors,"log":output.name}
 
 def record_import_metadata(stage: Path) -> list[dict]:
     receipt = json.loads((stage/"physical-stage.json").read_text(encoding="utf-8"))

@@ -7,6 +7,7 @@ const MODEL = preload("res://gameplay/spacecraft/spacecraft_model.gd")
 const CODEC = preload("res://gameplay/spacecraft/spacecraft_state_codec.gd")
 const U = preload("res://core/physics_domains/physical_units.gd")
 const COORDINATOR = preload("res://core/physics_domains/domain_coordinator.gd")
+const ADAPTER = preload("res://core/physics_domains/body_adapter.gd")
 var checks: int = 0
 var failures: int = 0
 var retained_failures: Array[String] = []
@@ -86,6 +87,38 @@ func codec_body_tests(dimensions: int) -> void:
     var canonical: Dictionary = clone.entity_record()
     check(U.record_error(canonical).is_empty() and U.json_safe(canonical), label + "canonical_record_has_no_engine_variants")
     check(canonical.state.linear_velocity_reference == "center_of_mass", label + "velocity_reference_is_explicit")
+
+    check(clone.validate_physical_record(canonical), label + "canonical_module_mass_model_is_self_consistent")
+    var rounded: Dictionary = canonical.duplicate(true)
+    rounded.mass_kg = float(rounded.mass_kg) * (1.0 + 2.0 * 1.1920928955078125e-7)
+    rounded.state.physical_inertia.diagonal_kg_m2[2] *= 1.0 + 2.0 * 1.1920928955078125e-7
+    check(clone.validate_physical_record(rounded), label + "float32_relative_rounding_is_admitted")
+    var mismatch: Dictionary = canonical.duplicate(true)
+    mismatch.mass_kg = float(mismatch.mass_kg) + 100.0
+    check(not clone.validate_physical_record(mismatch), label + "positive_but_inconsistent_native_mass_rejected")
+    var before_mass: float = clone.mass
+    var before_native_inertia: Variant = clone.inertia
+    var before_native_center: Variant = clone.center_of_mass
+    var before_adapter_state: String = stable_json(clone.export_physical_state())
+    var adapter = ADAPTER.new(clone, "2d" if dimensions == 2 else "3d")
+    check(not adapter.apply_record(mismatch), label + "wrapper_rejects_mass_mismatch_before_mutation")
+    check(clone.mass == before_mass and clone.inertia == before_native_inertia and clone.center_of_mass == before_native_center and stable_json(clone.export_physical_state()) == before_adapter_state, label + "rejected_record_preserves_native_and_model_state")
+    mismatch = canonical.duplicate(true)
+    mismatch.state.physical_inertia.diagonal_kg_m2[2] *= 1.1
+    check(not clone.validate_physical_record(mismatch) and not adapter.apply_record(mismatch), label + "positive_but_inconsistent_native_inertia_rejected")
+    check(clone.inertia == before_native_inertia and stable_json(clone.export_physical_state()) == before_adapter_state, label + "inertia_rejection_is_transactional")
+    var carried: Dictionary = canonical.duplicate(true)
+    if dimensions == 3:
+        carried.state.physical_inertia.diagonal_kg_m2[0] = 0.0
+        carried.state.physical_inertia.diagonal_kg_m2[1] = 0.0
+        check(clone.validate_physical_record(carried), label + "planar_source_allows_factory_to_fill_missing_xy_inertia")
+        carried.state.physical_inertia.diagonal_kg_m2[0] = float(canonical.state.physical_inertia.diagonal_kg_m2[0]) * 1.1
+        check(not clone.validate_physical_record(carried), label + "supplied_volumetric_moment_must_match_module_model")
+    else:
+        carried.state.physical_inertia.diagonal_kg_m2[0] = 123.0
+        carried.state.physical_inertia.diagonal_kg_m2[1] = 456.0
+        check(clone.validate_physical_record(carried), label + "planar_dynamics_preserve_carried_volumetric_metadata")
+
     check(not clone.can_transfer_domain("3d" if dimensions == 2 else "2d"), label + "occupied_or_offaxis_transfer_refused")
 
     var before: String = stable_json(clone.export_physical_state())

@@ -173,9 +173,17 @@ func _restore_occupancy(saved: Dictionary) -> void:
     crew_payload = saved.crew_payload.duplicate(true)
     _boarding_rollback = saved.boarding_rollback.duplicate(true)
 
+
+func has_supported_physical_host() -> bool:
+    return is_inside_tree() and global_position.distance_to(position) <= 0.000001 and global_basis.is_equal_approx(basis)
+
 func board(actor_id: String, expected_generation: int, actor_state: Dictionary = {}) -> Dictionary:
     if expected_generation != generation or not authoritative:
         return {"accepted": false, "reason": "stale_generation_or_authority"}
+    if not has_supported_physical_host():
+        return {"accepted": false, "reason": "unsupported_boarding_host_transform"}
+    if not actor_state.is_empty() and (actor_state.get("physics_domain") != "3d" or actor_state.get("sector_id") != sector_id):
+        return {"accepted": false, "reason": "crew_coordinate_frame_mismatch"}
     if actor_id.is_empty() or not occupant_id.is_empty():
         return {"accepted": false, "reason": "seat_unavailable"}
     if not _pending_construction.is_empty():
@@ -223,6 +231,8 @@ func cancel_boarding(actor_id: String, expected_generation: int) -> Dictionary:
 func preview_disembark(actor_id: String, expected_generation: int) -> Dictionary:
     if not authoritative or expected_generation != generation or occupant_id != actor_id or actor_id.is_empty() or crew_payload.is_empty():
         return {"accepted": false, "reason": "occupancy_mismatch"}
+    if not has_supported_physical_host():
+        return {"accepted": false, "reason": "unsupported_boarding_host_transform"}
     var modules: Array = []
     for module in model.definition.modules:
         if str(module.id) != "crew:" + actor_id:
@@ -377,6 +387,9 @@ func export_physical_state() -> Variant:
     if not _configured:
         return null
     return STATE_CODEC.pack(model, occupant_id, crew_payload, _applied_transactions)
+
+func validate_physical_record(record: Dictionary) -> bool:
+    return _configured and STATE_CODEC.validate_physical_record(record, 3)
 
 func import_physical_state(state: Dictionary) -> bool:
     if not _configured:

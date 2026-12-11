@@ -184,3 +184,54 @@ static func unpack(state: Dictionary) -> Dictionary:
     model.last_tick = int(state.last_tick)
     return {"valid": true, "model": model, "occupant_id": occupant_id,
         "crew_payload": crew, "applied_transactions": transactions}
+
+
+static func _record_number_matches(actual: Variant, expected: float) -> bool:
+    if not _number(actual) or not is_finite(expected) or expected <= 0.0:
+        return false
+    # Native Basis/Vector storage in the official single-precision builds is
+    # float32. Compare physical quantities relative to their own SI magnitude.
+    var tolerance: float = maxf(0.000000001, absf(expected) * 8.0 * 1.1920928955078125e-7)
+    return absf(float(actual) - expected) <= tolerance
+
+static func validate_physical_record(record: Dictionary, dimensions: int) -> bool:
+    # The coordinator calls this before importing or writing any body property.
+    # An adapter-owned module model and an unrelated positive outer body mass
+    # are not one coherent physical state.
+    if record.get("physics_domain") != ("2d" if dimensions == 2 else "3d"):
+        return false
+    var persistent: Variant = record.get("state")
+    if not persistent is Dictionary or not persistent.get("adapter") is Dictionary or not persistent.get("physical_inertia") is Dictionary:
+        return false
+    var decoded: Dictionary = unpack(persistent.adapter)
+    if not bool(decoded.valid):
+        return false
+    if not decoded.crew_payload.is_empty() and int(decoded.crew_payload.dimensions) != dimensions:
+        return false
+    var properties: Dictionary = decoded.model.mass_properties
+    if not _record_number_matches(record.get("mass_kg"), float(properties.mass_kg)):
+        return false
+    var physical: Dictionary = persistent.physical_inertia
+    var supplied_value: Variant = CREW.vector(physical.get("diagonal_kg_m2"))
+    if supplied_value == null:
+        return false
+    var supplied: Vector3 = supplied_value
+    if supplied.x < 0.0 or supplied.y < 0.0 or supplied.z <= 0.0:
+        return false
+    var expected: Vector3 = properties.principal_inertia_kg_m2
+    if dimensions == 2:
+        expected.z = (properties.tensor_kg_m2 as Basis).z.z
+    if not _record_number_matches(supplied.z, expected.z):
+        return false
+    if physical.has("planar_z_kg_m2") and not _record_number_matches(physical.planar_z_kg_m2, expected.z):
+        return false
+    if dimensions == 3:
+        # A true planar source may only carry Izz. The volumetric factory owns
+        # the missing positive X/Y moments, matching body_adapter's fill policy.
+        if supplied.x > 0.0 and not _record_number_matches(supplied.x, expected.x):
+            return false
+        if supplied.y > 0.0 and not _record_number_matches(supplied.y, expected.y):
+            return false
+    # COM is derived from validated modules on import. The outer foundation
+    # schema carries no independent COM field that may override that result.
+    return true

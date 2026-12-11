@@ -32,6 +32,7 @@ def main() -> int:
     parser.add_argument("--stage",type=Path)
     parser.add_argument("--cache",type=Path)
     parser.add_argument("--suite",action="append")
+    parser.add_argument("--adverse-collisions",action="store_true",help="Retain the complete adverse collision cohort with a focused domain lane")
     parser.add_argument("--fixed-fps",type=int,default=0,help="Explicit accelerated fixed-frame experiment; zero retains normal timing")
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
@@ -61,7 +62,7 @@ def main() -> int:
                 if not path.is_file():
                     report["failures"].append("missing_suite:"+suite)
                     continue
-                row=run_logged(base+timing+["--script","res://"+path.relative_to(stage).as_posix()],args.output/(suite+".log"),timeout=300)
+                row=run_logged(base+timing+["--script","res://"+path.relative_to(stage).as_posix()],args.output/(suite+".log"),timeout=300,abort_on_script_error=True)
                 row["suite"]=suite
                 log=(args.output/row["log"]).read_text(encoding="utf-8",errors="replace")
                 try:
@@ -74,8 +75,10 @@ def main() -> int:
                     report["failures"].append(suite)
                     print("FAILED SUITE LOG: "+suite+"\n"+log,flush=True)
                 report["suites"].append(row)
+                print(json.dumps({"suite":suite,"pass":row["pass"],"result":row.get("result"),"elapsed_s":row["elapsed_s"],"timed_out":row["timed_out"],"aborted_script_error":row.get("aborted_script_error")},default=str),flush=True)
+                (args.output/"qualification-progress.json").write_text(json.dumps(report,indent=2,default=str)+"\n",encoding="utf-8")
             adverse=stage/"tests/physical/engine_collision_adverse.gd"
-            if wanted==REQUIRED and adverse.is_file():
+            if (wanted==REQUIRED or args.adverse_collisions) and adverse.is_file():
                 row=run_logged(base+["--script","res://tests/physical/engine_collision_adverse.gd"],args.output/"collision-adverse.log",timeout=300)
                 log=(args.output/"collision-adverse.log").read_text(encoding="utf-8",errors="replace")
                 try:
@@ -87,7 +90,7 @@ def main() -> int:
                     report["collision_suitability"]="INCOMPLETE"
                 row["original_nonzero_exit_retained"]=row["returncode"]!=0
                 report["collision_probe"]=row
-            elif wanted==REQUIRED:
+            elif wanted==REQUIRED or args.adverse_collisions:
                 report["collision_suitability"]="INCOMPLETE"
                 report["collision_probe"]={"error":"Expected adverse collision probe is missing","pass":False}
             for path in (stage/"artifacts/physical").glob("engine-collision-adverse-*.json"):

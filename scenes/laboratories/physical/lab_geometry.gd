@@ -48,6 +48,10 @@ static func build_interior(host: Node2D) -> Dictionary:
     layout["tether_anchor"] = tether_anchor
     var cargo := RigidBody2D.new()
     cargo.name = "TrainingCargo2D"
+    cargo.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+    cargo.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+    cargo.linear_damp = 0.0
+    cargo.angular_damp = 0.0
     cargo.mass = 12.0
     cargo.position = _canvas(Vector2(3.6, 1.0))
     cargo.gravity_scale = 0.0
@@ -121,6 +125,10 @@ static func build_exterior(host: Node3D) -> Dictionary:
     _mesh_box(tether_anchor, Vector3.ZERO, Vector3.ONE * 0.2, AMBER, true)
     var cargo := RigidBody3D.new()
     cargo.name = "SurveyCore"
+    cargo.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+    cargo.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+    cargo.linear_damp = 0.0
+    cargo.angular_damp = 0.0
     cargo.mass = 18.0
     cargo.gravity_scale = 0.0
     cargo.position = Vector3(4.0,0.0,-30.2)

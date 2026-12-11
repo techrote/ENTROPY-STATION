@@ -24,9 +24,10 @@ Register each sector with
 `register_frame(id, Transform3D, origin_velocity_world, angular_velocity_world)`.
 Register domain factories through `register_domain("2d"|"3d", host, factory)`.
 A factory receives a JSON-compatible entity record and returns a detached
-RigidBody2D or RigidBody3D. The host's global axes must be identity; translation
-is permitted. Rotated/scaled physical hosts are refused because body velocity
-properties and local entity coordinates otherwise have incompatible axes.
+RigidBody2D or RigidBody3D. The simulation host's complete global transform must be identity, including
+origin and basis. Translated, rotated or scaled Node ancestry is refused so
+controller snapshots and canonical records use the same coordinates. Logical
+sector reference frames remain free to translate, rotate and move.
 Graphical representations can use separate transforms.
 
 `register_entity(record, body)` validates the Foundation record, actual backend
@@ -167,3 +168,10 @@ orbital angular momentum from guide displacement. The real-body test has mass
 capture, the station must receive (0.5,1.25,0) N m s. An anchor whose angular
 budget is 1 N m s rejects this operation without changing its ledger. This
 reconstructed correction requires a fresh exact-source qualification run.
+
+## Pre-mutation controller validation
+
+An optional `validate_physical_record(record) -> bool` hook verifies any
+controller-owned mass and inertia model before payload import or body writes.
+A failed initial admission freezes the body and clears its physics authority.
+This prevents a persisted outer mass from overriding an incompatible module model.

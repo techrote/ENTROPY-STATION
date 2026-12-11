@@ -12,6 +12,11 @@ class Refusing3D:
 	func set_physics_authority(enabled: bool) -> bool:
 		return not (enabled and refuse_activation)
 
+class RecordValidating3D:
+	extends RigidBody3D
+	func validate_physical_record(value: Dictionary) -> bool:
+		return float(value.get("mass_kg", 0.0)) == 4.0
+
 class ReadyChannels3D:
 	extends RigidBody3D
 	func _ready() -> void:
@@ -81,7 +86,7 @@ func make3(value: Dictionary) -> Node:
 		return null
 	if factory_mode == "wrong_type":
 		return Node3D.new()
-	var body: RigidBody3D = Refusing3D.new() if factory_mode == "refuse_activation" else (ReadyChannels3D.new() if factory_mode == "ready_channels" else RigidBody3D.new())
+	var body: RigidBody3D = Refusing3D.new() if factory_mode == "refuse_activation" else (ReadyChannels3D.new() if factory_mode == "ready_channels" else (RecordValidating3D.new() if factory_mode == "validate_record" else RigidBody3D.new()))
 	body.mass = value["mass_kg"]
 	body.inertia = Vector3(1.5, 1.5, 2.0)
 	body.gravity_scale = 0.0
@@ -311,6 +316,19 @@ func _run() -> void:
 func adversarial(generation: int) -> int:
 	# Recovered hardening checks need a fresh run; they do not inherit the lost
 	# checkpoint's 181-check observation.
+	var guarded_record: Dictionary = record("3d")
+	guarded_record["entity_id"] = "test:validation"
+	factory_mode = "validate_record"
+	var guarded_body := make3(guarded_record) as RigidBody3D
+	host3.add_child(guarded_body)
+	guarded_record["mass_kg"] = 7.0
+	var admission: Dictionary = coordinator.register_entity(guarded_record, guarded_body)
+	check(not admission["accepted"], "controller_record_validation_rejects_model_mismatch")
+	check(is_equal_approx(guarded_body.mass, 4.0), "record_validation_precedes_native_body_mutation")
+	check(guarded_body.freeze and not guarded_body.get_meta("physical_authority", false)
+		and coordinator.current_body("test:validation") == null, "failed_initial_admission_fences_body")
+	guarded_body.queue_free()
+	factory_mode = "normal"
 	var invalid: Dictionary = record()
 	invalid["generation"] = 1.5
 	check(U.record_error(invalid) == "invalid_generation", "fractional_persisted_generation_rejected")
@@ -360,6 +378,15 @@ func adversarial(generation: int) -> int:
 	var ray := PhysicsRayQueryParameters3D.create(ready_body.global_position - Vector3(1, 0, 0), ready_body.global_position + Vector3(1, 0, 0), 32)
 	var hit: Dictionary = ready_body.get_world_3d().direct_space_state.intersect_ray(ray)
 	check(hit.get("collider") == ready_body, "ready_channel_actual_server_query")
+	host3.position = Vector3(1, 0, 0)
+	check(coordinator.request_transfer(request("2d", generation)).get("reason") == "source_host_axes_changed", "translated_source_host_rejected")
+	check(not coordinator.register_domain("3d", host3, Callable(self, "make3"))["accepted"], "translated_host_registration_rejected")
+	host3.position = Vector3.ZERO
+	host2.position = Vector2(64, 0)
+	coordinator.request_transfer(request("2d", generation))
+	result = await advance()
+	check(result.size() == 1 and result[0]["reason"] == "destination_host_axes_changed", "translated_destination_host_rejected")
+	host2.position = Vector2.ZERO
 	host3.rotation.z = 0.2
 	check(coordinator.request_transfer(request("2d", generation)).get("reason") == "source_host_axes_changed", "changed_source_axes_rejected")
 	host3.rotation = Vector3.ZERO

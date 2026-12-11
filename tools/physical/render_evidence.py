@@ -22,7 +22,7 @@ def main() -> int:
     command=[xvfb,"-a","-s","-screen 0 1920x1080x24",receipt["dependencies"]["engine_path"],
              "--path",str(args.stage),"--rendering-method","gl_compatibility","--resolution","1920x1080",
              "--script","res://tests/physical/expedition_test.gd","--","--capture-directory="+str(args.output.resolve())]
-    row=run_logged(command,args.output/"rendered-route.log",timeout=300)
+    row=run_logged(command,args.output/"rendered-route.log",timeout=300,abort_on_script_error=True)
     log=(args.output/"rendered-route.log").read_text(encoding="utf-8",errors="replace")
     markers=[line.split("ES_PHYSICAL_RESULT ",1)[1] for line in log.splitlines() if "ES_PHYSICAL_RESULT " in line]
     row.update(source=receipt["source"],stage_integrity=integrity,evidence_class="rendered_functional_uncontrolled_host",owner_hardware_acceptance=False)

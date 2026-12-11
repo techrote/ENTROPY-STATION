@@ -41,9 +41,9 @@ func _host_axes_valid(host: Node) -> bool:
 		return false
 	if host is Node2D:
 		var axes: Transform2D = host.global_transform
-		return axes.x.is_equal_approx(Vector2.RIGHT) and axes.y.is_equal_approx(Vector2.DOWN)
+		return axes.is_equal_approx(Transform2D.IDENTITY)
 	if host is Node3D:
-		return host.global_transform.basis.is_equal_approx(Basis.IDENTITY)
+		return host.global_transform.is_equal_approx(Transform3D.IDENTITY)
 	return true
 
 func register_domain(domain: String, host: Node, factory: Callable) -> Dictionary:
@@ -118,6 +118,7 @@ func register_entity(record: Dictionary, body: Node) -> Dictionary:
 	if not adapter.valid() or not body.is_inside_tree():
 		return {"accepted": false, "reason": "invalid_live_body"}
 	if not adapter.apply_record(record) or not adapter.set_authority(true):
+		adapter.set_authority(false)
 		return {"accepted": false, "reason": "initial_body_activation_failed"}
 	var captured: Dictionary = adapter.capture(record)
 	if captured.is_empty() or not U.record_error(captured).is_empty():

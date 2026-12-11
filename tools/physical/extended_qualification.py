@@ -29,7 +29,7 @@ def main():
                 row={"suite":suite,"status":"INCOMPLETE","required":required,"error":"Missing source"}
             else:
                 row=run_logged([engine,"--headless","--path",str(args.stage),"--fixed-fps","60",
-                    "--script","res://tests/physical/"+path.name],args.output/(suite+".log"),timeout=300)
+                    "--script","res://tests/physical/"+path.name],args.output/(suite+".log"),timeout=300,abort_on_script_error=True)
                 row.update(suite=suite,required=required,timing_mode="accelerated_fixed_fps_60")
                 try:
                     log=(args.output/(suite+".log")).read_text(encoding="utf-8",errors="replace")

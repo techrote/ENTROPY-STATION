@@ -170,7 +170,7 @@ def main() -> int:
         extracted_executable=extracted/executable.name
         if target=="linux": extracted_executable.chmod(0o755)
         smoke=run_logged([str(extracted_executable),"--headless","--fixed-fps","60","--","--physical-export-smoke"],
-                         args.output/"extracted-export.log",timeout=120,cwd=extracted)
+                         args.output/"extracted-export.log",timeout=120,cwd=extracted,abort_on_script_error=True)
         smoke["timing_mode"]="accelerated_fixed_fps_60_export_startup_only"
         smoke["hardware_performance_accepted"]=False
         report["checks"].append(smoke)

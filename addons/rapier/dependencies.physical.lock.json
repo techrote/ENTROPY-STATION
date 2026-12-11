@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission": "ES-PHYSICAL-FOUNDATION-RENAISSANCE-001",
-  "status": "ARCHIVES_PINNED_RUNTIME_QUALIFICATION_PENDING",
+  "status": "STOCK_REFERENCE_4_7_2_EDITOR_4_8_BLOCKED_DYNAMIC_CCD_HOLD",
   "baseline_commit": "fec78b6c98a73dccdd9aba3788146ea461a96e4c",
   "policy": "Isolated evaluation only. Root dependencies.lock.json and project.godot are not migrated. SHA-256 pins are authenticated release asset metadata; install independently verifies every downloaded byte.",
   "engines": {
@@ -85,12 +85,42 @@
     "physics/rapier/solver/length_unit_3d": 1,
     "physics/rapier/solver/max_ccd_substeps": 8
   },
-  "local_observations": {
+  "provenance_observed_utc": "2026-12-10",
+  "initial_intake_observations": {
     "godot_4_7_2_linux_sha256_verified": true,
     "godot_4_8_linux_sha256_verified": true,
     "rapier_bytes_verified": false,
     "reason": "Executor became offline during Rapier download; archive/runtime success is not inferred.",
     "windows_execution": false
   },
-  "provenance_observed_utc": "2026-12-10"
+  "qualification": {
+    "runtime_core": {
+      "status": "HISTORICAL_26_CHECKS_PASS_ALL_FOUR",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48677813764",
+      "scope": "Exact historical source only; not editor or universal CCD qualification"
+    },
+    "godot_4_8_editor": {
+      "status": "FAILED_BOTH_HOSTS",
+      "run_id": 48690481221,
+      "jobs": [
+        149664305108,
+        149664305292
+      ],
+      "cause": "godot-ffi 0.5.5 API4.7 GDScriptTextDocument::foldingRange hash3877611628 binding missing under runtime4.8"
+    },
+    "opposing_dynamic_ccd": {
+      "status": "FAILED_HOLD",
+      "report": "docs/physics/engine-collision-recovery-report.md",
+      "cause": "Stock native bullet-vs-bullet exclusion plus target motion limitations"
+    },
+    "engine_migration": {
+      "recommended": false,
+      "reference": "4.7.2-stable"
+    },
+    "native_experiment": {
+      "selected": false,
+      "branch": "experiment/physical-native-ccd-001",
+      "separate_custom_version_required": true
+    }
+  }
 }

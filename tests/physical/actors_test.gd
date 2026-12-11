@@ -344,6 +344,93 @@ func _adversarial_handles() -> void:
 		body.queue_free()
 	await process_frame
 
+func _coordinate_host_boundaries() -> void:
+	var cases: Array[Dictionary] = []
+	for planar: bool in [true, false]:
+		var ancestor = Node2D.new() if planar else Node3D.new()
+		var host = Node2D.new() if planar else Node3D.new()
+		world.add_child(ancestor)
+		ancestor.add_child(host)
+		var suit = Actor2.new() if planar else Actor3.new()
+		var domain: String = "2d" if planar else "3d"
+		var location := Vector3(300.0, 40.0, 0.0)
+		suit.configure("test:frame-boundary:" + domain, location, "inertial")
+		suit.set_gravity(Vector3.ZERO)
+		suit.session.inventory_ids = ["inventory:frame-boundary"]
+		host.add_child(suit)
+		if planar:
+			suit.rotation = -0.3
+		else:
+			suit.quaternion = Quaternion(Vector3.UP, 0.3)
+		var cargo = _cargo2(Vector3(350.0, 40.0, 0.0)) if planar else _cargo3(Vector3(350.0, 40.0, 0.0))
+		await _step(2)
+		var clean: Dictionary = suit.snapshot()
+		_check(not clean.is_empty() and suit.has_canonical_simulation_host(), domain + " identity host admits displaced and rotated physical actor")
+		if clean.is_empty():
+			ancestor.queue_free()
+			cargo.queue_free()
+			continue
+		_check(Vector3(clean.pose_m.position_xyz[0], clean.pose_m.position_xyz[1], clean.pose_m.position_xyz[2]).distance_to(location) < 0.0001, domain + " public pose remains sector-local SI")
+		var transforms: Array
+		if planar:
+			transforms = [["translation", Transform2D(0.0, Vector2(8.0, -4.0) * 64.0)],
+				["rotation", Transform2D(0.35, Vector2.ZERO)],
+				["scale", Transform2D(Vector2(1.25, 0.0), Vector2(0.0, 0.8), Vector2.ZERO)],
+				["distant_origin_translation", Transform2D(0.0, Vector2(0.01, 0.0) * 64.0)]]
+		else:
+			transforms = [["translation", Transform3D(Basis.IDENTITY, Vector3(8.0, 4.0, 2.0))],
+				["rotation", Transform3D(Basis(Vector3.UP, 0.35), Vector3.ZERO)],
+				["scale", Transform3D(Basis.from_scale(Vector3(1.25, 0.8, 1.0)), Vector3.ZERO)],
+				["distant_origin_translation", Transform3D(Basis.IDENTITY, Vector3(0.01, 0.0, 0.0))]]
+		for row: Array in transforms:
+			var label: String = domain + " " + str(row[0]) + " ancestor"
+			if str(row[0]) == "distant_origin_translation":
+				location = Vector3(10000.0, 40.0, 0.0)
+				clean.pose_m.position_xyz = [location.x, location.y, location.z]
+				_check(suit.import_snapshot(clean), domain + " far-origin fixture uses an admitted sector-local pose")
+			var before: Dictionary = suit.export_physical_state()
+			var changed: Dictionary = before.duplicate(true)
+			changed.damage = float(before.damage) + 0.5
+			changed.inventory_ids = ["inventory:must-not-be-admitted"]
+			ancestor.set("transform", row[1])
+			if planar:
+				cargo.global_position = suit.global_position + Vector2(64.0, 0.0)
+			else:
+				cargo.global_position = suit.global_position + Vector3.RIGHT
+			_check(not suit.coordinate_frame_status().accepted and suit.snapshot().is_empty(), label + " cannot publish a mixed-frame entity record")
+			_check(not suit.import_snapshot(clean), label + " rejects pose restoration before mutation")
+			_check(not suit.import_physical_state(changed), label + " rejects physical-state restoration before mutation")
+			sequence += 1
+			_check(not suit.submit_input({"tick": Engine.get_physics_frames(), "sequence": sequence, "generation": suit.generation, "move": Vector3.RIGHT}), label + " rejects otherwise valid gameplay input")
+			_check(not suit.apply_hazard_force(Vector3.RIGHT * 50.0, 0.25), label + " rejects force and damage together")
+			_check(not suit.set_gravity(Vector3.DOWN), label + " rejects unrepresented gravity frame")
+			_check(not suit.enter_vehicle("ship:frame-boundary"), label + " rejects boarding")
+			_check(not suit.attach_tether(host, Vector3.ZERO, 1.0) and not suit.grab_body(cargo), label + " rejects equipment constraints")
+			_check(not suit.can_transfer_domain("3d" if planar else "2d"), label + " rejects independent domain transfer")
+			_check(suit.export_physical_state() == before and not suit.has_active_constraints(), label + " retains inventory, damage, fuel and occupancy")
+			await _step(2)
+			_check(not suit.authority_active and suit.freeze and not suit.visible and suit.collision_layer == 0 and suit.collision_mask == 0, label + " is fenced at an actual fixed boundary")
+			_check(not suit.set_physics_authority(true), label + " cannot reactivate unsupported coordinates")
+			ancestor.set("transform", Transform2D.IDENTITY if planar else Transform3D.IDENTITY)
+			suit.release_tether()
+			suit.release_object()
+			_check(suit.import_snapshot(clean) and suit.set_physics_authority(true), label + " recovers explicitly after restoring the canonical host")
+			suit.set_gravity(Vector3.ZERO)
+			await _step(2)
+			var recovered: Dictionary = suit.snapshot()
+			_check(not recovered.is_empty() and recovered.state.adapter.inventory_ids == ["inventory:frame-boundary"] and suit.visible and not suit.freeze, label + " recovery preserves payload and participation")
+			_check(suit.enter_vehicle("ship:frame-boundary"), label + " canonical host admits a real seat state")
+			ancestor.set("transform", row[1])
+			_check(not suit.can_exit_vehicle(location, Vector3.ZERO) and not suit.exit_vehicle(location, Vector3.ZERO) and suit.session.vehicle_id == "ship:frame-boundary", label + " obstructed frame cannot release seated authority")
+			ancestor.set("transform", Transform2D.IDENTITY if planar else Transform3D.IDENTITY)
+			_check(suit.set_physics_authority(true) and suit.exit_vehicle(location, Vector3.ZERO), label + " restored canonical frame admits departure")
+			cases.append({"domain": domain, "ancestor_transform": str(row[0]), "generation": suit.generation, "snapshot_frame": recovered.get("state", {}).get("pose_frame", "")})
+			await _step(2)
+		ancestor.queue_free()
+		cargo.queue_free()
+		await _step(2)
+	metrics.coordinate_host_cases = cases
+
 func _run() -> void:
 	var backend2: String = PhysicsServer2D.get_class()
 	var backend3: String = PhysicsServer3D.get_class()
@@ -489,6 +576,7 @@ func _run() -> void:
 	await _adversarial_handles()
 	await _ground_recovery()
 	await _occupancy_restore_and_clearance()
+	await _coordinate_host_boundaries()
 	metrics.test_physics_ticks = Engine.get_physics_frames()
 	world.queue_free()
 	await process_frame
