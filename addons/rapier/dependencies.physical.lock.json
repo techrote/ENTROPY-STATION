@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-FOUNDATION-RENAISSANCE-001",
+  "status": "STOCK_REFERENCE_4_7_2_EDITOR_4_8_BLOCKED_DYNAMIC_CCD_HOLD",
+  "baseline_commit": "fec78b6c98a73dccdd9aba3788146ea461a96e4c",
+  "policy": "Isolated evaluation only. Root dependencies.lock.json and project.godot are not migrated. SHA-256 pins are authenticated release asset metadata; install independently verifies every downloaded byte.",
+  "engines": {
+    "4.7.2-stable": {
+      "release_url": "https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable",
+      "license": "MIT (engine plus bundled dependency notices)",
+      "assets": {
+        "linux": {
+          "name": "Godot_v4.7.2-stable_linux.x86_64.zip",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip",
+          "sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+          "size": 77860424
+        },
+        "windows": {
+          "name": "Godot_v4.7.2-stable_win64.exe.zip",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip",
+          "sha256": "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953",
+          "size": 86013866
+        },
+        "templates": {
+          "name": "Godot_v4.7.2-stable_export_templates.tpz",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz",
+          "sha256": "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011",
+          "size": 1281349702
+        }
+      }
+    },
+    "4.8-stable": {
+      "release_url": "https://github.com/godotengine/godot-builds/releases/tag/4.8-stable",
+      "published_at": "2026-12-10T18:24:22Z",
+      "license": "MIT (engine plus bundled dependency notices)",
+      "assets": {
+        "linux": {
+          "name": "Godot_v4.8-stable_linux.x86_64.zip",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip",
+          "sha256": "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893",
+          "size": 66987858
+        },
+        "windows": {
+          "name": "Godot_v4.8-stable_win64.exe.zip",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_win64.exe.zip",
+          "sha256": "a7e86c1dcbf8a1846f5f26c3d35a2bdd222459b5fc74c52f13f4422941e38001",
+          "size": 70001334
+        },
+        "templates": {
+          "name": "Godot_v4.8-stable_export_templates.tpz",
+          "url": "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz",
+          "sha256": "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78",
+          "size": 1351038273
+        }
+      }
+    }
+  },
+  "rapier": {
+    "version": "0.36.1",
+    "tag": "v0.36.1",
+    "source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "release_url": "https://github.com/appsinacup/godot-rapier-physics/releases/tag/v0.36.1",
+    "license": "MIT (plugin); native dependencies retain their respective licenses",
+    "minimum_godot": "4.7",
+    "assets": {
+      "2d": {
+        "name": "godot-rapier-2d-single.zip",
+        "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-2d-single.zip",
+        "sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+        "size": 111471098
+      },
+      "3d": {
+        "name": "godot-rapier-3d-single.zip",
+        "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-3d-single.zip",
+        "sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+        "size": 125956303
+      }
+    }
+  },
+  "settings": {
+    "physics/2d/physics_engine": "Rapier2D",
+    "physics/3d/physics_engine": "Rapier3D",
+    "physics/common/physics_ticks_per_second": 60,
+    "physics/rapier/solver/length_unit_2d": 64,
+    "physics/rapier/solver/length_unit_3d": 1,
+    "physics/rapier/solver/max_ccd_substeps": 8
+  },
+  "provenance_observed_utc": "2026-12-10",
+  "initial_intake_observations": {
+    "godot_4_7_2_linux_sha256_verified": true,
+    "godot_4_8_linux_sha256_verified": true,
+    "rapier_bytes_verified": false,
+    "reason": "Executor became offline during Rapier download; archive/runtime success is not inferred.",
+    "windows_execution": false
+  },
+  "qualification": {
+    "runtime_core": {
+      "status": "HISTORICAL_26_CHECKS_PASS_ALL_FOUR",
+      "run_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48677813764",
+      "scope": "Exact historical source only; not editor or universal CCD qualification"
+    },
+    "godot_4_8_editor": {
+      "status": "FAILED_BOTH_HOSTS",
+      "run_id": 48690481221,
+      "jobs": [
+        149664305108,
+        149664305292
+      ],
+      "cause": "godot-ffi 0.5.5 API4.7 GDScriptTextDocument::foldingRange hash3877611628 binding missing under runtime4.8"
+    },
+    "opposing_dynamic_ccd": {
+      "status": "FAILED_HOLD",
+      "report": "docs/physics/engine-collision-recovery-report.md",
+      "cause": "Stock native bullet-vs-bullet exclusion plus target motion limitations"
+    },
+    "engine_migration": {
+      "recommended": false,
+      "reference": "4.7.2-stable"
+    },
+    "native_experiment": {
+      "selected": false,
+      "branch": "experiment/physical-native-ccd-001",
+      "separate_custom_version_required": true
+    }
+  }
+}
