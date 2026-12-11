@@ -24,14 +24,25 @@ func configure(vessel_id: String) -> bool:
     return true
 
 func submit(input: Dictionary, generation: int) -> Dictionary:
-    if int(input.get("generation", -1)) != generation:
+    # Runtime fence tokens are strict integers. Persistent JSON decoders have
+    # their own explicit normalization; command admission must never truncate.
+    for field in ["generation", "sequence", "tick"]:
+        if not input.get(field) is int:
+            return {"accepted": false, "reason": "invalid_command_fence", "field": field}
+    if input.generation != generation:
         return {"accepted": false, "reason": "stale_generation"}
-    var sequence: int = int(input.get("sequence", -1))
-    var tick: int = int(input.get("tick", -1))
+    var sequence: int = input.sequence
+    var tick: int = input.tick
     if sequence <= last_sequence:
         return {"accepted": false, "reason": "duplicate_or_out_of_order"}
     if tick < last_tick or tick < 0:
         return {"accepted": false, "reason": "stale_tick"}
+    for field in ["translation", "rotation"]:
+        if not input.get(field, Vector3.ZERO) is Vector3:
+            return {"accepted": false, "reason": "invalid_command_vector", "field": field}
+    for field in ["assist", "brake"]:
+        if input.has(field) and not input[field] is bool:
+            return {"accepted": false, "reason": "invalid_command_mode", "field": field}
     var translation: Vector3 = input.get("translation", Vector3.ZERO)
     var rotation: Vector3 = input.get("rotation", Vector3.ZERO)
     if not translation.is_finite() or not rotation.is_finite():

@@ -160,6 +160,8 @@ func _physics_process(delta: float) -> void:
     control_sample_count += 1
 
 func submit_command(input: Dictionary) -> Dictionary:
+    if input.has("entity_id") and (not input.entity_id is String or input.entity_id != entity_id):
+        return {"accepted": false, "reason": "entity_mismatch"}
     if not authoritative:
         return {"accepted": false, "reason": "not_authoritative"}
     if docked:

@@ -219,7 +219,77 @@ func transfer_tests() -> void:
     coordinator.queue_free()
     await process_frame
 
+func command_boundary_tests(dimensions: int) -> void:
+    var label: String = str(dimensions) + "d:command:"
+    var body: Variant = SHIP3.new() if dimensions == 3 else SHIP2.new()
+    body.configure("utility_shuttle", "command:ship:" + str(dimensions), 3)
+    body.freeze = true
+    body.collision_layer = 0
+    body.collision_mask = 0
+    root.add_child(body)
+    var base: Dictionary = {"entity_id": body.entity_id, "generation": 3, "sequence": 0, "tick": 1,
+        "translation": Vector3(0.2, 0, 0), "rotation": Vector3.ZERO, "assist": false, "brake": false}
+    check(bool(body.submit_command(base).accepted), label + "valid_envelope_accepted")
+    var original_command: Dictionary = body.model.command.duplicate(true)
+    var original_payload: String = stable_json(body.export_physical_state())
+    var original_throttles: PackedFloat64Array = body.model.throttles.duplicate()
+    # Every rejection is tried with a fresh future cursor. A malformed command
+    # must not consume it or alter the preceding authoritative command.
+    var rejected: Array[Dictionary] = [
+        {"name": "fractional_generation", "patch": {"generation": 3.9}},
+        {"name": "float_generation", "patch": {"generation": 3.0}},
+        {"name": "string_generation", "patch": {"generation": "3"}},
+        {"name": "boolean_generation", "patch": {"generation": true}},
+        {"name": "fractional_sequence", "patch": {"sequence": 1.9}},
+        {"name": "float_sequence", "patch": {"sequence": 1.0}},
+        {"name": "string_sequence", "patch": {"sequence": "1"}},
+        {"name": "fractional_tick", "patch": {"tick": 2.9}},
+        {"name": "float_tick", "patch": {"tick": 2.0}},
+        {"name": "boolean_tick", "patch": {"tick": true}},
+        {"name": "vector_array", "patch": {"translation": [1, 0, 0]}},
+        {"name": "vector_string", "patch": {"translation": "right"}},
+        {"name": "wrong_dimensional_vector", "patch": {"rotation": Vector2.ONE}},
+        {"name": "null_vector", "patch": {"rotation": null}},
+        {"name": "nonfinite_translation", "patch": {"translation": Vector3(NAN, 0, 0)}},
+        {"name": "nonfinite_rotation", "patch": {"rotation": Vector3(INF, 0, 0)}},
+        {"name": "integer_assist", "patch": {"assist": 1}},
+        {"name": "string_brake", "patch": {"brake": "false"}},
+        {"name": "wrong_entity", "patch": {"entity_id": "command:other"}},
+        {"name": "nonstring_entity", "patch": {"entity_id": 123}},
+        {"name": "stale_generation", "patch": {"generation": 2}},
+        {"name": "duplicate_sequence", "patch": {"sequence": 0}},
+        {"name": "stale_tick", "patch": {"tick": 0}},
+        {"name": "future_cursor_invalid_payload", "patch": {"sequence": 1000000, "translation": 42}}
+    ]
+    for malformed in rejected:
+        var candidate: Dictionary = base.duplicate(true)
+        candidate.sequence = 1
+        candidate.tick = 2
+        candidate.merge(malformed.patch, true)
+        var receipt: Dictionary = body.submit_command(candidate)
+        check(not bool(receipt.accepted), label + str(malformed.name) + "_rejected")
+        check(body.model.command == original_command and body.model.throttles == original_throttles
+            and stable_json(body.export_physical_state()) == original_payload,
+            label + str(malformed.name) + "_atomic")
+    for missing in ["generation", "sequence", "tick"]:
+        var candidate: Dictionary = base.duplicate(true)
+        candidate.sequence = 1
+        candidate.tick = 2
+        candidate.erase(missing)
+        check(not bool(body.submit_command(candidate).accepted), label + "missing_" + missing + "_rejected")
+    var next_command: Dictionary = {"generation": 3, "sequence": 1, "tick": 2,
+        "translation": Vector3(5, 0, 0), "rotation": Vector3.ZERO}
+    check(bool(body.submit_command(next_command).accepted), label + "valid_command_after_rejections")
+    check(body.model.last_sequence == 1 and body.model.last_tick == 2 and
+        (body.model.command.translation as Vector3).is_equal_approx(Vector3.RIGHT),
+        label + "only_valid_command_advances_cursor_and_clamps_magnitude")
+    metrics[label + "malformed_payloads_rejected"] = rejected.size() + 3
+    body.queue_free()
+    await process_frame
+
 func _run() -> void:
+    await command_boundary_tests(2)
+    await command_boundary_tests(3)
     await codec_body_tests(2)
     await codec_body_tests(3)
     await transfer_tests()
