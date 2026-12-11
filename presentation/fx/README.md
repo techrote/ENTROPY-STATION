@@ -140,6 +140,9 @@ Observed physical source: 353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1;
 observed habitat source: 31360c36b4ec26457dde48f972b82f4c4121316d.
 These are interface observations, not qualification or cumulative admission of
 either sibling. The primary exhibition can continue to use labelled mock data.
+`sibling_intake.json` records pinned blob identities and function-section digests.
+Later astronaut changes added inertia in the ignored state object; the consumed
+identity/pose fields still match the pinned source.
 
 - `physical_snapshot(record, completed_tick, sequence)` accepts the astronaut
   contract arrays or spacecraft Vector3/Quaternion snapshots. It copies and

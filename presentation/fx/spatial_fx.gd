@@ -218,6 +218,8 @@ func apply_event(envelope: Dictionary) -> Dictionary:
 	return receipt
 
 func update_snapshot(snapshot: Dictionary) -> Dictionary:
+	if snapshot.has("environment_id") and str(snapshot["environment_id"]) != environment_id:
+		return {"accepted": false, "reason": "snapshot belongs to another environment"}
 	var validation: Dictionary = _validate_envelope(snapshot, _snapshot_watermarks, false)
 	if not bool(validation.get("accepted", false)):
 		return {"accepted": false, "reason": validation["reason"]}

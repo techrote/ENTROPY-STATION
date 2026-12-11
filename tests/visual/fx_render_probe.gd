@@ -63,8 +63,8 @@ func _run() -> void:
 	_fx.set_enabled(true)
 	await _frames(3)
 	var behind: Image = await _capture("02_effect_behind.png")
-	var left: Rect2i = _screen_rect(Vector2(-1.6, -1.6), Vector2(-0.2, 1.6))
-	var right: Rect2i = _screen_rect(Vector2(0.2, -1.6), Vector2(1.6, 1.6))
+	var left: Rect2i = _screen_rect(Vector2(-1.6, -1.6), Vector2(-0.2, 1.6), baseline.get_size())
+	var right: Rect2i = _screen_rect(Vector2(0.2, -1.6), Vector2(1.6, 1.6), baseline.get_size())
 	var hidden_difference: float = _mean_difference(baseline, behind, left)
 	var open_difference: float = _mean_difference(baseline, behind, right)
 	_check(hidden_difference < 0.003, "foreground cutout opaque half occludes rear hologram")
@@ -99,6 +99,10 @@ func _run() -> void:
 			"behind_opaque_half": hidden_difference, "behind_open_half": open_difference,
 			"in_front_of_opaque_half": front_difference
 		},
+		"capture_geometry": {"image_size": [baseline.get_width(), baseline.get_height()],
+			"logical_viewport_size": [root.get_visible_rect().size.x, root.get_visible_rect().size.y],
+			"left_sample_rect": [left.position.x, left.position.y, left.size.x, left.size.y],
+			"right_sample_rect": [right.position.x, right.position.y, right.size.x, right.size.y]},
 		"fx_statistics": _fx.get_statistics(),
 		"hardware_performance_acceptance": "NOT_MEASURED_BY_THIS_PROBE",
 		"scope": "Real cutout/depth ordering with rendered hologram; all FX materials exercised in gallery."
@@ -130,9 +134,15 @@ func _capture(filename: String) -> Image:
 	_check(error == OK, "write rendered frame " + filename)
 	return image
 
-func _screen_rect(a: Vector2, b: Vector2) -> Rect2i:
+func _screen_rect(a: Vector2, b: Vector2, image_size: Vector2i) -> Rect2i:
 	var p0: Vector2 = _camera.unproject_position(Vector3(a.x, a.y, 1.0))
 	var p1: Vector2 = _camera.unproject_position(Vector3(b.x, b.y, 1.0))
+	# Canvas stretch can make camera coordinates logical pixels while readback uses
+	# physical pixels. Never sample a 960x540 image with unscaled 1920x1080 points.
+	var logical_size: Vector2 = root.get_visible_rect().size
+	var pixel_scale: Vector2 = Vector2(image_size) / logical_size
+	p0 *= pixel_scale
+	p1 *= pixel_scale
 	return Rect2i(Vector2i(p0.min(p1)), Vector2i((p1 - p0).abs())).grow(-2)
 
 func _mean_difference(a: Image, b: Image, area: Rect2i) -> float:

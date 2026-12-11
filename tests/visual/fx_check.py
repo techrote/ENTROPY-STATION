@@ -57,7 +57,7 @@ def main() -> int:
     ]
     if args.render:
         commands.append(("rendered_occlusion", [str(binary), "--path", str(ROOT),
-                         "--rendering-method", "forward_plus", "--script",
+                         "--rendering-method", "forward_plus", "--audio-driver", "Dummy", "--script",
                          "tests/visual/fx_render_probe.gd", "--", f"--output={output}"],
                          "ES_FX_RENDER_REPORT=", 240))
     success = True

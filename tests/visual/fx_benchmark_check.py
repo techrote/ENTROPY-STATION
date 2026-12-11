@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Run the real benchmark orchestration headlessly, without claiming rendered FPS.
+
+The fixture subclass only supplies a second catalogue entry when a checkout has
+one environment and injects cancellation during an actual asynchronous handoff.
+All renderer/controller/streaming/telemetry code is the integrated exhibition.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+
+ERROR = re.compile(r"(?:SCRIPT ERROR|SHADER ERROR|^ERROR:)", re.MULTILINE)
+CHECKS: list[str] = []
+
+
+def check(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
+    CHECKS.append(message)
+
+
+def sha256(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def source_identity(project: pathlib.Path) -> dict:
+    result = {"project": str(project)}
+    for name, command in (
+        ("source_commit", ["git", "rev-parse", "HEAD"]),
+        ("source_tree", ["git", "rev-parse", "HEAD^{tree}"]),
+        ("working_tree_status", ["git", "status", "--short", "--untracked-files=no"]),
+    ):
+        proc = subprocess.run(command, cwd=project, capture_output=True, text=True)
+        result[name] = proc.stdout.strip() if proc.returncode == 0 else "UNAVAILABLE"
+    return result
+
+
+def validate_report(case: dict, expect_cancelled: bool) -> dict:
+    directory = pathlib.Path(case["result"]["output_directory"])
+    report = json.loads((directory / "observations.json").read_text())
+    index = json.loads((directory / "benchmark_index.json").read_text())
+    check(index["status"] == "HEADLESS_ORCHESTRATION_ONLY", "headless status is explicit")
+    check(report["renderer"]["classification"] == "headless_functional", "dummy renderer is not hardware evidence")
+    check(index["automatic_target_acceptance"] is False, "no target acceptance is invented")
+    check(index["cancelled"] is expect_cancelled, "cancellation state is retained")
+    check(index["transition_drained"] is True, "pending handoff is drained")
+    check(index["actual_readback_size"] == [0, 0] and not index["readback_performed"], "headless has no rendered image dimensions")
+    check(not list(directory.glob("*.png")), "headless exports no pretend screenshot")
+    check(0 < report["retained_frames"] <= 36000, "retained sample memory is bounded")
+    check(report["gpu_timestamp_samples"] == 0, "headless GPU timestamps are unavailable")
+    samples = report["samples"]
+    check(len(samples) == report["retained_frames"], "raw sample count matches summary")
+    check(all(sample["gpu_ms"] is None for sample in samples), "missing GPU measurements remain null")
+    check(all(sample["wall_frame_ms"] > 0 for sample in samples), "wall intervals are positive")
+    check(all(a["sample_serial"] < b["sample_serial"] and a["timestamp_us"] < b["timestamp_us"]
+              for a, b in zip(samples, samples[1:])), "sample serials and timestamps retain chronology")
+    contexts = {entry["id"]: entry["context"] for entry in report["context_segments"]}
+    check(all(sample["context_segment"] in contexts for sample in samples), "each frame retains its context")
+    check(all(context.get("motion_source") == "benchmark_visual_fixture" for context in contexts.values()), "scripted actor stays labelled as a visual fixture")
+    check(all(len(context.get("manifest_sha256", "")) == 64 for context in contexts.values()), "retained contexts identify exact manifests")
+    with (directory / "frames.csv").open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    check(len(rows) == len(samples), "CSV preserves every retained frame")
+    check(all(row["gpu_ms"] == "" for row in rows), "CSV leaves unavailable GPU values empty")
+    for segment in report["segments"]:
+        values = sorted(sample["wall_frame_ms"] for sample in samples if sample["context_segment"] == segment["id"])
+        check(len(values) == segment["frames"], "segment count matches raw membership")
+        if values:
+            for quantile, fraction in (("p50", .50), ("p95", .95), ("p99", .99)):
+                expected = values[max(0, math.ceil(len(values) * fraction) - 1)]
+                check(abs(segment["wall_frame_ms"][quantile] - expected) < 1e-9, "segment quantile matches raw nearest rank")
+    archive_samples = []
+    archive_contexts = []
+    for chunk_entry in index["archive_chunks"]:
+        chunk = json.loads((directory / chunk_entry["json"]).read_text())
+        check(chunk_entry["write_succeeded"] and sha256(directory / chunk_entry["json"]) == chunk_entry["json_sha256"],
+              "checkpoint JSON matches its recorded digest")
+        check(sha256(directory / chunk_entry["csv"]) == chunk_entry["csv_sha256"], "checkpoint CSV matches its recorded digest")
+        check(chunk["raw_range_complete"] and chunk["missing_frames"] == 0, "checkpoint retains its complete serial range")
+        check(len(chunk["samples"]) <= 48, "test checkpoint stays within the reduced ring bound")
+        archive_samples.extend(chunk["samples"])
+        archive_contexts.extend(entry["context"] for entry in chunk["context_segments"])
+    check(len(archive_samples) == report["samples_recorded"], "all raw history survives in archived chunks")
+    check([sample["sample_serial"] for sample in archive_samples] == list(range(report["samples_recorded"])),
+          "archive serial ranges have neither gaps nor duplicated frames")
+    check(index["raw_history_complete_on_disk"] and index["archive_missing_frames"] == 0, "complete disk history is reported accurately")
+    check(any(context.get("benchmark_phase") == "transition" for context in archive_contexts), "transition intervals survive the capture")
+    check(any(context.get("benchmark_phase") == "capture_export" for context in archive_contexts), "checkpoint cost is retained and identified")
+    qualities = {context.get("quality") for context in archive_contexts}
+    if not expect_cancelled:
+        check(qualities == {"full", "balanced", "performance"}, "quality sweep records all profiles")
+        check(len(index["scenario_receipts"]) == len(index["scenarios"]), "all planned scenarios complete")
+        check(report["ring_overwritten"] > 0, "fixture actually exercised cumulative ring overwrite")
+        check(all(not scene["no_sustained_samples"] for scene in index["scenario_archive_coverage"]),
+              "earlier scene coverage survives cumulative tail overwrite")
+    else:
+        check(len(index["scenario_receipts"]) < len(index["scenarios"]), "cancellation stops remaining dwell")
+        check(index["source_identity"].get("fixture_cancelled_during_transition") is True,
+              "cancellation was injected while a real handoff was pending")
+    return {"output": str(directory), "frames": len(samples), "segments": len(report["segments"]),
+            "scenarios": len(index["scenarios"]), "cancelled": index["cancelled"]}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parents[2])
+    parser.add_argument("--runner", type=pathlib.Path)
+    parser.add_argument("--godot", default=shutil.which("godot") or "godot")
+    parser.add_argument("--output", type=pathlib.Path, required=True)
+    args = parser.parse_args()
+    project = args.project.resolve()
+    runner = (args.runner or project / "presentation/telemetry/exhibition_benchmark.gd").resolve()
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    check(runner.is_file(), "benchmark source exists")
+    check((project / "scenes/laboratories/visual/exhibition.tscn").is_file(), "integrated exhibition exists")
+    receipt = {"schema_version": 1, "evidence_kind": "headless_orchestration_only",
+               "hardware_performance_acceptance": "NOT_CLAIMED", "source": source_identity(project),
+               "runner_sha256": sha256(runner), "cases": [], "checks": CHECKS}
+    try:
+        for name, cancelled in (("complete", False), ("cancel_during_handoff", True)):
+            fixture = output / (name + "_fixture.gd")
+            script = "extends " + json.dumps(str(runner)) + "\n\n"
+            script += '''func _build_plan() -> String:
+\t_source_identity["evidence_kind"] = "headless_orchestration_fixture"
+\t_archive_sample_target = 16
+\t_capture_capacity = 48
+\tif _stage.catalogue.size() == 1:
+\t\t_stage.catalogue.append(_stage.catalogue[0].duplicate(true))
+\t\t_stage.get("_environment_selector").add_item("Repeated manifest for handoff fixture")
+\t\t_source_identity["fixture_repeated_manifest"] = true
+\treturn super._build_plan()
+'''
+            if cancelled:
+                script += '''\nfunc _poll_cancel() -> void:
+\tsuper._poll_cancel()
+\tif _scenario_index > 0 and is_instance_valid(_stage) and bool(_stage.get("_transition_busy")):
+\t\t_source_identity["fixture_cancelled_during_transition"] = true
+\t\t_cancelled = true
+'''
+            fixture.write_text(script)
+            case_output = output / name
+            case_output.mkdir(exist_ok=True)
+            # A rerun must preserve existing evidence rather than replacing it.
+            sentinel = case_output / "observations.json"
+            sentinel.write_text('{"preserve_prior_observation":true}\n')
+            command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", str(project),
+                       "--script", str(fixture), "--", "--headless-smoke", "--seconds=0.6", "--warmup=0.02",
+                       "--sweep-quality", "--output=" + str(case_output)]
+            started = time.monotonic()
+            proc = subprocess.run(command, capture_output=True, text=True, timeout=90)
+            log = proc.stdout + proc.stderr
+            (output / (name + ".log")).write_text(log)
+            case = {"name": name, "command": command, "exit_code": proc.returncode,
+                    "elapsed_wall_s": time.monotonic() - started, "fixture_sha256": sha256(fixture)}
+            receipt["cases"].append(case)
+            check(proc.returncode == 0, name + " exits cleanly")
+            check(ERROR.search(log) is None, name + " has no runtime/shader/resource errors")
+            marker = next(line.split("=", 1)[1] for line in log.splitlines() if line.startswith("ES_VISUAL_BENCHMARK="))
+            case["result"] = json.loads(marker)
+            check(json.loads(sentinel.read_text()).get("preserve_prior_observation") is True, "prior evidence is preserved")
+            case["validated"] = validate_report(case, cancelled)
+        command = [args.godot, "--headless", "--audio-driver", "Dummy", "--path", str(project), "--script", str(runner)]
+        proc = subprocess.run(command, capture_output=True, text=True, timeout=20)
+        check(proc.returncode == 2 and "requires --headless-smoke" in proc.stdout + proc.stderr,
+              "unlabelled headless benchmark is refused")
+        receipt["status"] = "PASSED_HEADLESS_ORCHESTRATION_ONLY"
+    except (AssertionError, StopIteration, OSError, ValueError, subprocess.SubprocessError) as exc:
+        receipt["status"] = "FAILED"
+        receipt["failure"] = str(exc)
+    receipt["check_count"] = len(CHECKS)
+    (output / "fx_benchmark_check.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    print(json.dumps({key: receipt[key] for key in ("status", "check_count", "evidence_kind")}, indent=2))
+    if "failure" in receipt:
+        print(receipt["failure"], file=sys.stderr)
+    return 0 if receipt["status"].startswith("PASSED") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
