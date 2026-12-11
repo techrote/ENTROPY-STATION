@@ -35,4 +35,27 @@ Two additional collision-disabled cutter rotor scenarios explicitly select gyro 
 
 ## Interpretation boundary
 
-The original 24ff matrix remains failed. This probe can establish whether a residual also exists in synchronized native states and how the two inertia oracles agree. It cannot by itself attribute every difference to caching: feature sets, body preparation, trajectories and sample horizons must be compared first. It does not qualify arbitrary rotating, compound, unequal-mass or multi-body CCD, performance on the owner's hardware, Windows native instrumentation, or any selected-backend replacement. Results are pending the new hosted build.
+The original 24ff matrix remains failed. This probe can establish whether a residual also exists in synchronized native states and how the two inertia oracles agree. It cannot by itself attribute every difference to caching: feature sets, body preparation, trajectories and sample horizons must be compared first. It does not qualify arbitrary rotating, compound, unequal-mass or multi-body CCD, performance on the owner's hardware, Windows native instrumentation, or any selected-backend replacement. The hosted results are recorded below.
+
+## Actual native-state result
+
+Source `c139cd8dafd453d363ff29e7ba10b030de8a3fa1` completed the authenticated build and diagnostic in [run 48702188715, job 149704280510](https://github.com/techrote/ENTROPY-STATION/actions/runs/48702188715/job/149704280510). The native process returned **1**: **120 checks, 16 failed checks across 8 of 20 scenarios**. Workflow artifact preservation succeeded; it does not invert the adverse result. Source/feature authentication and compilation completed before any physics claim. Full trajectories are in artifact `16481612344`, uploaded ZIP SHA-256 `4a4aade4e206355023a9de2eb2d650f0d96683da3bac379924987f09f362d75c`.
+
+| Colliding hull | Fixed rate | Public-callback final angular error (kg m²/s) | Synchronized native physical error (kg m²/s) |
+|---|---:|---:|---:|
+| utility | 60 Hz | 25.943054 | 25.943171 |
+| utility | 120 Hz | 9.959839 | 9.960023 |
+| utility | 240 Hz | 9.085388 | 9.085565 |
+| cutter | 60 Hz | 141.231804 | 141.231644 |
+| cutter | 120 Hz | 60.193512 | 60.192966 |
+| cutter | 240 Hz | 23.716888 | 23.716744 |
+
+The independent f64 principal-inertia and native effective-inertia oracles both fail the unchanged 0.001 kg m²/s bound for all six colliding hull cases. Across those six cases the largest difference between the public final error and the native physical final error is 0.000547 kg m²/s, compared with retained errors from 9.0856 to 141.2316 kg m²/s. The largest instantaneous disagreement between the two native inertia oracles is 0.001979 kg m²/s. This establishes a native residual for these matched trajectories; a Godot cached-pose phase difference cannot explain away the measured hull failures.
+
+All nine collision-disabled, initially nonspinning controls pass with zero pair momentum error. The three colliding capsule cases pass this **momentum-only** instrument, while their previously retained collision-depth failures remain unchanged. Every scenario has zero final pair linear-momentum error and passes the final no-energy-creation bound.
+
+The additional anisotropic cutter rotor controls retain final angular errors of 4.427239 kg m²/s with gyro enabled and 7882.114862 kg m²/s with gyro explicitly disabled. Both fail the same absolute bound. The enabled control's residual demonstrates that finite-step free rotational integration is also relevant; these data do not isolate the contact solver as the sole origin of every hull error. The disabled control is diagnostic and is not the wrapper's selected configuration.
+
+Complete compact results and matched public rows are retained in `docs/physics/evidence/native-momentum-c139cd8.json`. A separate read-only artifact inspection authenticates the original ZIP and reviews actual per-sample gyro and COM readbacks without another simulation. No selected dependency, collision gate, controller or solver parameter changes follow from this diagnostic. The native collision candidate remains **HOLD**.
+
+The first orchestration attempt at `377a471` failed before Rust compilation because Cargo reports `source: null` for local packages. Its failed build artifact is retained separately; `c139cd8` corrects that metadata handling and leaves the physics instrument unchanged.
