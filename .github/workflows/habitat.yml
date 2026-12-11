@@ -71,3 +71,20 @@ jobs:
           path: habitat-output/ES-Habitat-003-linux.tar.gz
           if-no-files-found: error
           retention-days: 30
+      - name: Download the actual uploaded evaluator
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ES-Habitat-003-Portable-${{ matrix.target }}-${{ env.HABITAT_SOURCE_SHA }}
+          path: habitat-output/artifact-download
+      - name: Verify uploaded file digests and the shipped launcher
+        run: python tools/habitat/verify_downloaded_evaluator.py --download-dir habitat-output/artifact-download
+      - name: Preserve downloaded evaluator verification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ES-Habitat-003-Downloaded-Verification-${{ matrix.target }}-${{ env.HABITAT_SOURCE_SHA }}
+          path: |
+            habitat-output/artifact-roundtrip.json
+            habitat-output/artifact-roundtrip.log
+          if-no-files-found: warn
+          retention-days: 30
