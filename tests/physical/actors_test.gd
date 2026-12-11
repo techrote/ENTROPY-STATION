@@ -468,6 +468,21 @@ func _run() -> void:
 	_check(eva2.collision_layer == 2 and not eva2.freeze, "vehicle exit restores actor collision authority")
 	_check(eva3.enter_vehicle("ship:test3") and eva3.exit_vehicle(Vector3(25.0, 8.0, 0.0), Vector3(1.0, 2.0, 3.0)), "3D vehicle occupancy and exit")
 	_check(eva3.linear_velocity == Vector3(1.0, 2.0, 3.0), "3D exit preserves all velocity components")
+	_check(eva3.enter_vehicle("ship:spinning"), "spinning spacecraft reboarding")
+	var departure := {"orientation": Quaternion(Vector3.UP, 0.4), "angular_velocity_rad_s": Vector3(0.1, 0.2, 0.3)}
+	_check(eva3.exit_vehicle(Vector3(25.0, 8.0, 0.0), Vector3.ONE, departure), "3D disembark consumes complete departure receipt")
+	_check(eva3.angular_velocity.is_equal_approx(departure.angular_velocity_rad_s), "3D disembark preserves inherited spin")
+	_check(absf(eva3.quaternion.dot(departure.orientation)) > 0.99999, "3D disembark preserves inherited orientation")
+	_check(eva2.enter_vehicle("ship:planar-spin"), "planar spacecraft reboarding")
+	_check(not eva2.exit_vehicle(Vector3(25.0, 8.0, 0.0), Vector3.ZERO, departure), "planar disembark rejects unrepresented rotation")
+	_check(eva2.session.vehicle_id == "ship:planar-spin", "rejected disembark leaves occupancy intact")
+	var planar_departure := {"orientation": Quaternion(Vector3.BACK, 0.3), "angular_velocity_rad_s": Vector3(0.0, 0.0, 0.7)}
+	_check(eva2.exit_vehicle(Vector3(25.0, 8.0, 0.0), Vector3.ZERO, planar_departure), "planar disembark accepts representable rotation")
+	_near(-eva2.angular_velocity, 0.7, 0.00001, "planar disembark converts angular sign once")
+	var invalid_planar: Dictionary = eva2.snapshot()
+	invalid_planar.pose_m.position_xyz[2] = 1.0
+	_check(not eva2.import_snapshot(invalid_planar), "planar snapshot rejects off-plane position instead of projecting")
+	_check(eva2.snapshot().state.physical_inertia_kg_m2[2] > 0.0 and eva3.snapshot().state.physical_inertia_kg_m2[0] > 0.0, "crew snapshots carry physical inertia for boarding momentum")
 	_check(eva2.snapshot().state.adapter.equipment_ids.size() == 3, "2D schema snapshot exposes persistent adapter payload")
 	_check(eva3.snapshot().pose_m.quaternion_xyzw.size() == 4, "3D schema snapshot exposes full orientation")
 	await _adversarial_traversal()
