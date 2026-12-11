@@ -1,0 +1,63 @@
+{
+  "status": "AUTHENTICATED_PRODUCTS_AND_DOWNLOADED_LINUX_LAUNCH_PASS",
+  "products": [
+    {
+      "platform": "linux",
+      "artifact_id": 16565243888,
+      "bytes": 71747935,
+      "sha256": "a2ddb96b02e49b838ac2f0713cbef2b23f79fd4aa001e1bad54628f27412b617",
+      "product_files_verified": 509,
+      "original_payload_files_verified": 505,
+      "original_payload_bytes_changed": false,
+      "manifest_sha256": "dafb58884a59999db48b5d2ee2998a340fc14cdf216be9dab9f59753bd8a0e4b"
+    },
+    {
+      "platform": "windows",
+      "artifact_id": 16564623837,
+      "bytes": 81506475,
+      "sha256": "ad344f8e142112e1e9699133e7a261f072bd670136527f7721c4282230198734",
+      "product_files_verified": 511,
+      "original_payload_files_verified": 507,
+      "original_payload_bytes_changed": false,
+      "manifest_sha256": "47bd4196d1227f4bc2304771b310f92f1b4b8495389e96c88d0bf51cc112a7b9"
+    }
+  ],
+  "linux_actual_launcher": {
+    "command": [
+      "/tmp/es-delivery-d047-products/fresh D047 Linux product/play-reciprocal-support.sh",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--log-file",
+      "/workspace/scratch/63dbffe3448c/delivery-evidence/d047-products/downloaded-linux-engine.log",
+      "--",
+      "--physical-export-smoke"
+    ],
+    "working_directory": "/tmp/es-delivery-d047-products/fresh D047 Linux product",
+    "returncode": 0,
+    "result": {
+      "actor_authorities": 1,
+      "backend_2d": "RapierPhysicsServer2D",
+      "backend_3d": "RapierPhysicsServer3D",
+      "checks": 7,
+      "engine": "4.7.2-stable (official)",
+      "failures": 0,
+      "is_exported": true,
+      "physical_dock": true,
+      "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d",
+      "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d",
+      "reciprocal_support_active": true,
+      "reciprocal_support_requested": true,
+      "scene_initialized": true,
+      "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+      "suite": "export"
+    },
+    "payload_unchanged_after_launch": true,
+    "engine_log_sha256": "b33b94ee41f3fd764e5276f18ed94f05e2a8e364a0d96e72692684f231b14232"
+  },
+  "windows_execution_scope": "Actual reciprocal launcher ran on Windows Actions; downloaded bytes independently verified on Linux host, no local Windows execution",
+  "headless": true,
+  "gui_rendering_observation": "NOT_RUN",
+  "owner_hardware_acceptance": "NOT_RUN",
+  "global_physics_qualified": false
+}

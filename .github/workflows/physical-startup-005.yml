@@ -1,0 +1,29 @@
+name: ES-PHYSICAL-005 Windows startup investigation
+on:
+  push:
+    branches: [renaissance/physical-backend-005]
+    paths:
+      - .github/workflows/physical-startup-005.yml
+      - tools/physical/startup_005_ci.json
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+jobs:
+  startup:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Repeat stock actor and scaling processes with native thread controls
+        run: python tools/physical/native_startup_diagnostic_005.py --stage "${{ runner.temp }}/es-005-startup" --cache "${{ runner.temp }}/es-005-startup-cache" --output artifacts/startup --attempts 2 --diagnostic-deadline 90
+      - name: Preserve startup phases and stalled-process native dumps
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backend005-windows-startup-diagnostic
+          path: artifacts/startup
+          if-no-files-found: error
+          retention-days: 30

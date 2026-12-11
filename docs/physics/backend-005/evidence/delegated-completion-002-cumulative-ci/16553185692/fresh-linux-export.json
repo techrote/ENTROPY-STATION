@@ -1,0 +1,70 @@
+{
+  "artifact_id": 16553185692,
+  "source_commit": "783194e1d51a4d90044822ea941452f90aaadaa8",
+  "path_contains_spaces": true,
+  "executable_sha256": "d9f79ab89b5ae369aeed11c6052d402e8218cd503bf85b4a235f9c30c46a7c63",
+  "launches": [
+    {
+      "launcher": "play-reciprocal-support.sh",
+      "command": [
+        "/tmp/es-delivery-ci/fresh D021 extracted/EntropyStation/play-reciprocal-support.sh",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--",
+        "--physical-export-smoke"
+      ],
+      "returncode": 0,
+      "result": {
+        "actor_authorities": 1,
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 7,
+        "engine": "4.7.2-stable (official)",
+        "failures": 0,
+        "is_exported": true,
+        "physical_dock": true,
+        "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "reciprocal_support_active": true,
+        "reciprocal_support_requested": true,
+        "scene_initialized": true,
+        "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+        "suite": "export"
+      },
+      "log": "play-reciprocal-support.sh.fresh-export.log",
+      "log_sha256": "8e8073cfb7246d4bd211bfc4636fa1a6a2c78654d6b3d4eac05c467199c52bb7"
+    },
+    {
+      "launcher": "play.sh",
+      "command": [
+        "/tmp/es-delivery-ci/fresh D021 extracted/EntropyStation/play.sh",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--",
+        "--physical-export-smoke"
+      ],
+      "returncode": 0,
+      "result": {
+        "actor_authorities": 1,
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 7,
+        "engine": "4.7.2-stable (official)",
+        "failures": 0,
+        "is_exported": true,
+        "physical_dock": true,
+        "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "reciprocal_support_active": false,
+        "reciprocal_support_requested": false,
+        "scene_initialized": true,
+        "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+        "suite": "export"
+      },
+      "log": "play.sh.fresh-export.log",
+      "log_sha256": "87acc18ffc2d1ae7a5140baf8b97edd9ef91aa623fa39d519f51faede5989a42"
+    }
+  ]
+}

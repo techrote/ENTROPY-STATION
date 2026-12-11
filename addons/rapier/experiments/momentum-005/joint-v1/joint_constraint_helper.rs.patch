@@ -1,0 +1,21 @@
+--- a/src/dynamics/solver/joint_constraint/joint_constraint_helper.rs
++++ b/src/dynamics/solver/joint_constraint/joint_constraint_helper.rs
+@@ -101,0 +102,11 @@
++        Self::new_with_common_point(frame1, frame2, world_com1, world_com2,
++            locked_lin_axes, N::zero())
++    }
++
++    /// The finite rigid-body pair transmits equal and opposite impulses at one
++    /// current world point. Separate positional-error anchors remain the RHS.
++    pub fn new_with_common_point(
++        frame1: &N::Pose, frame2: &N::Pose,
++        world_com1: &N::Vector, world_com2: &N::Vector,
++        locked_lin_axes: u8, finite_pair_weight: N,
++    ) -> Self {
+@@ -122,2 +133,4 @@
+-        let r1 = frame1.translation() - *world_com1;
+-        let r2 = frame2.translation() - *world_com2;
++        let half_gap = (frame2.translation() - frame1.translation())
++            * (finite_pair_weight / (N::one() + N::one()));
++        let r1 = frame1.translation() + half_gap - *world_com1;
++        let r2 = frame2.translation() - half_gap - *world_com2;

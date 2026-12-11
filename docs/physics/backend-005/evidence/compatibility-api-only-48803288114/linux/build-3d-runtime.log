@@ -1,0 +1,38 @@
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling heapless v0.8.0
+   Compiling byteorder v1.5.0
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling rstar v0.13.1
+   Compiling glam v0.33.12
+   Compiling num-complex v0.4.6
+   Compiling simba v0.10.2
+   Compiling hashbrown v0.16.1
+   Compiling hashbrown v0.17.1
+   Compiling indexmap v2.14.2
+   Compiling nalgebra v0.35.0
+   Compiling spade v2.15.1
+   Compiling arrayvec v0.7.8
+   Compiling serde_arrays v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling godot-core v0.5.5
+   Compiling glamx v0.3.1
+   Compiling parry3d v0.31.1
+   Compiling rapier3d v0.36.1
+   Compiling salva3d v0.11.0
+   Compiling godot v0.5.5
+   Compiling bincode v1.3.3
+   Compiling serde_json v1.0.154
+   Compiling godot-rapier v0.36.1-es-api-custom-4-8-005 (/home/runner/work/_temp/es-48-native/wrapper)
+error[E0046]: not all trait items implemented, missing: `generic_6dof_joint_set_angular_target_rotation`, `generic_6dof_joint_get_angular_target_rotation`
+  --> src/servers/rapier_physics_server_3d.rs:36:1
+   |
+36 | impl IPhysicsServer3DExtension for RapierPhysicsServer3D {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `generic_6dof_joint_set_angular_target_rotation`, `generic_6dof_joint_get_angular_target_rotation` in implementation
+   |
+   = help: implement the missing item: `fn generic_6dof_joint_set_angular_target_rotation(&mut self, _: godot::prelude::Rid, _: godot::prelude::Quaternion) { todo!() }`
+   = help: implement the missing item: `fn generic_6dof_joint_get_angular_target_rotation(&self, _: godot::prelude::Rid) -> godot::prelude::Quaternion { todo!() }`
+
+For more information about this error, try `rustc --explain E0046`.
+error: could not compile `godot-rapier` (lib) due to 1 previous error

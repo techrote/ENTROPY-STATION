@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 import time
 from install_dependencies import install
+from native_candidate import install_candidate
 
 ROOT = Path(__file__).resolve().parents[2]
 EXCLUDED = {".git",".godot",".physical-stage","__pycache__","artifacts","exports",".pytest_cache",".mypy_cache"}
@@ -32,7 +33,8 @@ def source_identity(source: Path) -> dict:
         pass
     return result
 
-def stage_project(destination: Path, version: str, cache: Path|None = None) -> dict:
+def stage_project(destination: Path, version: str, cache: Path|None = None,
+                  native_candidate: Path|None = None) -> dict:
     destination = destination.resolve()
     if destination == ROOT or ROOT.is_relative_to(destination) or destination.is_relative_to(ROOT):
         raise ValueError("Stage must be outside the source and its ancestors")
@@ -57,6 +59,8 @@ def stage_project(destination: Path, version: str, cache: Path|None = None) -> d
                    ("override.cfg",".godot/extension_list.cfg")},
                "scene":"res://scenes/laboratories/physical/expedition.tscn",
                "disposition":"EXPERIMENTAL_DRAFT_HOLD","created_unix":time.time()}
+    if native_candidate is not None:
+        receipt["native_candidate"] = install_candidate(destination, dependencies, version, native_candidate)
     (destination/"physical-stage.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     return {"project":str(destination),"engine":str(dependency["engine"]),"receipt":receipt}
 
@@ -145,13 +149,14 @@ def main() -> int:
     parser.add_argument("--engine",default="4.7.2-stable",choices=["4.7.2-stable","4.8-stable"])
     parser.add_argument("--stage",type=Path)
     parser.add_argument("--cache",type=Path)
+    parser.add_argument("--native-candidate",type=Path,help="Explicit research package manifest; stock pins remain unchanged")
     parser.add_argument("--headless",action="store_true")
     parser.add_argument("--prepare-only",action="store_true")
     parser.add_argument("--compatibility",action="store_true")
     args,extra = parser.parse_known_args()
     if extra and extra[0]=="--": extra=extra[1:]
     destination = args.stage or Path(tempfile.mkdtemp(prefix="entropy-physical-"))
-    prepared = stage_project(destination,args.engine,args.cache)
+    prepared = stage_project(destination,args.engine,args.cache,args.native_candidate)
     base = [prepared["engine"],"--path",str(destination)]
     imported = run_logged(base+["--headless","--editor","--import"],destination/"physical-import.log")
     print(json.dumps({"stage":str(destination),"source":prepared["receipt"]["source"],"import":imported}),flush=True)

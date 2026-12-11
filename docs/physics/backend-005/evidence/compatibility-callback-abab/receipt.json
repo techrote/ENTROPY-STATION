@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "status": "COMPLETE_CALLBACK_COMPARISON",
+  "method": "A/B/A/B, original 130-check spacecraft_scaling_test.gd, same host, process and child affinity CPUs0,1; each reported metric contains120frames",
+  "checks_per_run": [
+    130,
+    130,
+    130,
+    130
+  ],
+  "all_original_assertions_preserved": true,
+  "matched_source_files": 39,
+  "summary_32_vessels": [
+    {
+      "dimensions": 2,
+      "bodies": 32,
+      "cached_mean_us": {
+        "A": [
+          8690.16666666667,
+          10091.9
+        ],
+        "B": [
+          7666.39166666667,
+          10107.9583333333
+        ]
+      },
+      "uncached_mean_us": {
+        "A": [
+          19188.0333333333,
+          15408.4166666667
+        ],
+        "B": [
+          14419.9583333333,
+          18575.1333333333
+        ]
+      },
+      "same_run_cached_over_uncached": {
+        "A": [
+          0.4528951203962201,
+          0.6549602219566132
+        ],
+        "B": [
+          0.5316514437455047,
+          0.5441661253216658
+        ]
+      },
+      "candidate_over_reference_ratio_of_two_run_means": 0.9463468698865212
+    },
+    {
+      "dimensions": 3,
+      "bodies": 32,
+      "cached_mean_us": {
+        "A": [
+          11487.275,
+          10154.35
+        ],
+        "B": [
+          8492.60833333333,
+          11340.9583333333
+        ]
+      },
+      "uncached_mean_us": {
+        "A": [
+          19404.6833333333,
+          20403.7166666667
+        ],
+        "B": [
+          16804.1833333333,
+          22437.725
+        ]
+      },
+      "same_run_cached_over_uncached": {
+        "A": [
+          0.5919846669317812,
+          0.4976715843437013
+        ],
+        "B": [
+          0.5053865555303201,
+          0.5054415424617825
+        ]
+      },
+      "candidate_over_reference_ratio_of_two_run_means": 0.9164545946372618
+    }
+  ],
+  "scope": {
+    "scripting_control_callback": true,
+    "isolated_native_solver": false,
+    "renderer": false,
+    "total_application_frame_time": false,
+    "hardware_owner_acceptance": false
+  },
+  "conclusion": "Allocator equivalence checks pass on both engines. Cached means are lower than the same-run uncached controls. Overlapping ranges and large tail variation prevent a reliable engine-speedup or frame-budget claim from these two observations per variant.",
+  "files": {
+    ".gitattributes": {
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae",
+      "bytes": 20
+    },
+    "1-A.log": {
+      "sha256": "231ad1207bbfe034571e7bca7a9b182a6423f189312dc99d0945d169679f1eb8",
+      "bytes": 8320
+    },
+    "2-B.log": {
+      "sha256": "81b7644a35f62e3081cdeff515d2bdb5e407691eb92afdcfcc25452eea3c66de",
+      "bytes": 8338
+    },
+    "3-A.log": {
+      "sha256": "8d2b39fd0b9e40d8f47e4eeaaab0d2a9f6c71c0e2762f0959a5fcf0394f54059",
+      "bytes": 8291
+    },
+    "4-B.log": {
+      "sha256": "54dd21fd8d7236083386bc96e31501c912a71042ea8e96113f8914042078a294",
+      "bytes": 8375
+    },
+    "callback-comparison.json": {
+      "sha256": "3ebd533ce75be36296ce4b72796a3922d03210e567ac751b7148b554795f2318",
+      "bytes": 153167
+    },
+    "compatibility-perf-a-stage-receipts/dependencies.lock.json": {
+      "sha256": "89b5fff68eb1a366ee31535d566e6fb089f42bd85a5bc949e5659b002a770fb3",
+      "bytes": 2078
+    },
+    "compatibility-perf-a-stage-receipts/import-metadata-layout.json": {
+      "sha256": "d2491bdb5101fd56849c4e3669d02224bf3080bf2afdf8065e0b8db492db103f",
+      "bytes": 424
+    },
+    "compatibility-perf-a-stage-receipts/physical-source-files.json": {
+      "sha256": "063d4017051d213d5fd8e4c7489e51d27f84b46e36c984e09395a73b3ba75c93",
+      "bytes": 23694
+    },
+    "compatibility-perf-a-stage-receipts/physical-stage.json": {
+      "sha256": "929908102ea83e8aa34e47989a6fe49e9355b9e9c932b1b5027711a0d6f31bb8",
+      "bytes": 23618
+    },
+    "compatibility-qualified-stage-receipts/dependencies.lock.json": {
+      "sha256": "89b5fff68eb1a366ee31535d566e6fb089f42bd85a5bc949e5659b002a770fb3",
+      "bytes": 2078
+    },
+    "compatibility-qualified-stage-receipts/import-metadata-layout.json": {
+      "sha256": "8cc6377185b60f7a9442b3f5c049ca55a3f0f9633c21d29953b10e771de5a3ba",
+      "bytes": 2954
+    },
+    "compatibility-qualified-stage-receipts/native-candidate-build.json": {
+      "sha256": "118659a3bb5ee13f21d1a417ef45a1929710df510565863fbd638d52c72331c1",
+      "bytes": 38216
+    },
+    "compatibility-qualified-stage-receipts/native-candidate.json": {
+      "sha256": "24836fc025ad6279e68ad1708d72a95a5e38a687db5b491658b184cddffaf79c",
+      "bytes": 5892
+    },
+    "compatibility-qualified-stage-receipts/physical-source-files.json": {
+      "sha256": "cb0a3b985828e0d431449517d197b87a076efa43a43f8fb7a51b45bff8328ac6",
+      "bytes": 21692
+    },
+    "compatibility-qualified-stage-receipts/physical-stage.json": {
+      "sha256": "a3053d0a607f60606d5298ccfec66eab0735d9099f75bdedb4abc615335f1312",
+      "bytes": 30947
+    },
+    "reference-import.log": {
+      "sha256": "c23f37ca00e2a2289a95afdcaea507270f4d3e8f4007600a5b9173f2f4440f04",
+      "bytes": 10146
+    },
+    "retired-stage-receipts.json": {
+      "sha256": "25462a567be723bbe23645005879b9aa9a18a8ca86159d26e1dd8b0a15ac9d87",
+      "bytes": 1412
+    }
+  }
+}

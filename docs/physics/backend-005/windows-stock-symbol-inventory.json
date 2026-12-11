@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "release": "v0.36.1",
+  "wrapper_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+  "release_url": "https://github.com/appsinacup/godot-rapier-physics/releases/tag/v0.36.1",
+  "observed_release_assets": [
+    "godot-rapier-2d-single.zip",
+    "godot-rapier-3d-single.zip",
+    "static-rapier-2d-single.zip",
+    "static-rapier-3d-single.zip"
+  ],
+  "dlls": [
+    {
+      "dimension": "2d",
+      "role": "runtime",
+      "archive_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+      "member": "godot-rapier-2d-single/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "dll_sha256": "8f5888da4b02af0f2266f5340d7de231a2ef5c5b3f8a04192e8490018fe43188",
+      "debug_files_in_archive": [],
+      "codeview": {
+        "pdb": "godot_rapier.pdb",
+        "guid": "fc3c72b5-1b82-4d0d-bd3e-2de091039a31",
+        "age": 1
+      }
+    },
+    {
+      "dimension": "2d",
+      "role": "editor",
+      "archive_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+      "member": "godot-rapier-2d-single/addons/godot-rapier2d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "dll_sha256": "a58cf939f87e6f10ca5a7a56f5e0d4d2d6b10603afed209acf3a98b710201fb7",
+      "debug_files_in_archive": [],
+      "codeview": {
+        "pdb": "godot_rapier.pdb",
+        "guid": "66f2453a-a0ae-4210-8ecb-79f5cf191c0b",
+        "age": 1
+      }
+    },
+    {
+      "dimension": "3d",
+      "role": "runtime",
+      "archive_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+      "member": "godot-rapier-3d-single/addons/godot-rapier3d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "dll_sha256": "3285559bedaed8932e4b8f8df3f317a9fae467a35d4b06a600c2bf0d95c83ffd",
+      "debug_files_in_archive": [],
+      "codeview": {
+        "pdb": "godot_rapier.pdb",
+        "guid": "df5f1d43-cc0c-4967-8abf-ae8a0fa4fc61",
+        "age": 1
+      }
+    },
+    {
+      "dimension": "3d",
+      "role": "editor",
+      "archive_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+      "member": "godot-rapier-3d-single/addons/godot-rapier3d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "dll_sha256": "5e865d9cb5f7c49550a78554d840b4edc1bb8fd729b95737896e594c9a17bc87",
+      "debug_files_in_archive": [],
+      "codeview": {
+        "pdb": "godot_rapier.pdb",
+        "guid": "9abc068f-7722-4ae0-8cb6-1cb3ee948328",
+        "age": 1
+      }
+    }
+  ],
+  "upstream_packaging_sources": [
+    {
+      "path": ".github/actions/build/action.yml",
+      "sha256": "a25994dcc8078c6047d43deea00298dee23e0f9752731bd8e46ebc3b4647694f",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/blob/7bd25b62de20078419f059e6a157df5ded350902/.github/actions/build/action.yml"
+    },
+    {
+      "path": ".github/workflows/windows_builds.yml",
+      "sha256": "48868ea79e7e91b7065a5c6b364cd0c7e129c7860fe190f219051be20d741351",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/blob/7bd25b62de20078419f059e6a157df5ded350902/.github/workflows/windows_builds.yml"
+    },
+    {
+      "path": "scripts/package-build.sh",
+      "sha256": "082d9f71e767b189e6adfafa480fb86e255952458b14baaea2157364443e1359",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/blob/7bd25b62de20078419f059e6a157df5ded350902/scripts/package-build.sh"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb",
+      "url": "https://github.com/appsinacup/godot-rapier-physics/blob/7bd25b62de20078419f059e6a157df5ded350902/Cargo.toml"
+    }
+  ],
+  "finding": "Dynamic archives contain no PDB/debug file; DLLs reference external godot_rapier.pdb. Exact upstream build/package globs omit PDB files and the release Cargo profile strips debuginfo. No source-symbol mapping for the authenticated stock DLLs was recovered.",
+  "diagnostic_boundary": "A symbol-enabled rebuild can establish source-level reproduction, but its PDB must match its own DLL GUID/age. Do not apply a newly built PDB as evidence about stock binary addresses."
+}

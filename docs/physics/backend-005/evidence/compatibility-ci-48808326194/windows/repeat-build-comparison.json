@@ -1,0 +1,998 @@
+{
+  "schema_version": 1,
+  "status": "BUILD_COMPARISON_COMPLETE",
+  "first": {
+    "file": "artifact.zip",
+    "sha256": "47a8f3ef23d7e401b222730ce3967338d36a6f255e4a829209737d92249330d2",
+    "bytes": 92413506,
+    "native_manifest_sha256": "3fcefef7fb4ef66f480b706b999328caa73b12bd2ea7179b055b9d84b6c1e35c",
+    "candidate_id": "es-api-custom-4-8-005",
+    "engine": "4.8-stable",
+    "platform": "windows"
+  },
+  "second": {
+    "file": "artifact.zip",
+    "sha256": "0deac96d9d4b70cc953ef964e0e025f93b2a15f0c93aa3c883a71d4a541dc99d",
+    "bytes": 92419570,
+    "native_manifest_sha256": "6d607ccc7bcd4c8ae2ca52929d09f7866d2dc0af797e91824b24df7b4000a772",
+    "candidate_id": "es-api-custom-4-8-005",
+    "engine": "4.8-stable",
+    "platform": "windows"
+  },
+  "native_files_modified": false,
+  "physical_qualification": false,
+  "rows": [
+    {
+      "dimension": "2d",
+      "role": "editor",
+      "first": {
+        "dimension": "2d",
+        "role": "editor",
+        "path": "binaries/2d/editor/godot_rapier.dll",
+        "sha256": "f9f05d47d25e850e10922ce7d4c82dd9058c75c4bd598496e890c4affdfb645a",
+        "bytes": 11539968
+      },
+      "second": {
+        "dimension": "2d",
+        "role": "editor",
+        "path": "binaries/2d/editor/godot_rapier.dll",
+        "sha256": "f0157d5573c79b9c6e7a94910cf7ac3d71672dd6dc5c300cf8f00e2466bfc987",
+        "bytes": 11539968
+      },
+      "complete_binary_equal": false,
+      "outcome": "ONLY_COFF_DEBUG_TIMESTAMPS_AND_CODEVIEW_GUID",
+      "first_pe": {
+        "machine": 34404,
+        "timestamp": 1797001669,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "size": 9336832,
+            "offset": 1024,
+            "sha256": "d4e51e5d1fdea4246fd2d9d89655200b0624a67a52802447ac2fa455b745a061"
+          },
+          {
+            "name": ".rdata",
+            "rva": 9342976,
+            "size": 1922048,
+            "offset": 9337856,
+            "sha256": "a397ba8bc5e554ade3ec8f53b296fc4e433e1b557ad48e53f6a7ed4b6045eba4"
+          },
+          {
+            "name": ".data",
+            "rva": 11268096,
+            "size": 9728,
+            "offset": 11259904,
+            "sha256": "e39f61ca10e9cfe055f6946051e1576414932ce5efae1e5c74a5c1f3632046bf"
+          },
+          {
+            "name": ".pdata",
+            "rva": 11284480,
+            "size": 253952,
+            "offset": 11269632,
+            "sha256": "992633bfa09f52a2fec71cadcf12b09b05755db8140aca3a435a86257c1d61cb"
+          },
+          {
+            "name": ".fptable",
+            "rva": 11538432,
+            "size": 512,
+            "offset": 11523584,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 11542528,
+            "size": 15872,
+            "offset": 11524096,
+            "sha256": "423a4650db462d2a61b8f24d78bdd60c4eb65b1758009296ce3e988d561fbe63"
+          }
+        ],
+        "metadata_ranges": [
+          {
+            "kind": "coff_timestamp",
+            "start": 256,
+            "end": 260
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9971652,
+            "end": 9971656
+          },
+          {
+            "kind": "codeview_guid",
+            "start": 9972528,
+            "end": 9972544
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9971680,
+            "end": 9971684
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9971708,
+            "end": 9971712
+          }
+        ],
+        "debug": [
+          {
+            "kind": 2,
+            "timestamp": 1797001669,
+            "bytes": 41,
+            "sha256": "b5e7e9c69873de6264ba6430359c6eed86c7c2036acdbe5e791c2a71b31919d6",
+            "guid_bytes": "0a5934147cf7794b82b072ca4841c7df",
+            "age": 1,
+            "path": "godot_rapier.pdb"
+          },
+          {
+            "kind": 12,
+            "timestamp": 1797001669,
+            "bytes": 20,
+            "sha256": "b628c87442588d0cc5818eb5876e446ab6839cd19a8705cf25147c59091a304b"
+          },
+          {
+            "kind": 13,
+            "timestamp": 1797001669,
+            "bytes": 948,
+            "sha256": "1e952d4e04a7d1153509446cd3a89625dd9739b6b426ffb056c5212cdead621f"
+          }
+        ]
+      },
+      "second_pe": {
+        "machine": 34404,
+        "timestamp": 1797002028,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "size": 9336832,
+            "offset": 1024,
+            "sha256": "d4e51e5d1fdea4246fd2d9d89655200b0624a67a52802447ac2fa455b745a061"
+          },
+          {
+            "name": ".rdata",
+            "rva": 9342976,
+            "size": 1922048,
+            "offset": 9337856,
+            "sha256": "d6697e48d30a0e3530a19765f3441ebdda0592c6e229391bb264ba590b3dc35e"
+          },
+          {
+            "name": ".data",
+            "rva": 11268096,
+            "size": 9728,
+            "offset": 11259904,
+            "sha256": "e39f61ca10e9cfe055f6946051e1576414932ce5efae1e5c74a5c1f3632046bf"
+          },
+          {
+            "name": ".pdata",
+            "rva": 11284480,
+            "size": 253952,
+            "offset": 11269632,
+            "sha256": "992633bfa09f52a2fec71cadcf12b09b05755db8140aca3a435a86257c1d61cb"
+          },
+          {
+            "name": ".fptable",
+            "rva": 11538432,
+            "size": 512,
+            "offset": 11523584,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 11542528,
+            "size": 15872,
+            "offset": 11524096,
+            "sha256": "423a4650db462d2a61b8f24d78bdd60c4eb65b1758009296ce3e988d561fbe63"
+          }
+        ],
+        "metadata_ranges": [
+          {
+            "kind": "coff_timestamp",
+            "start": 256,
+            "end": 260
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9971652,
+            "end": 9971656
+          },
+          {
+            "kind": "codeview_guid",
+            "start": 9972528,
+            "end": 9972544
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9971680,
+            "end": 9971684
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9971708,
+            "end": 9971712
+          }
+        ],
+        "debug": [
+          {
+            "kind": 2,
+            "timestamp": 1797002028,
+            "bytes": 41,
+            "sha256": "03250626c2d963b2399fdd1931e56cee717152c90575cd5dcbc8458526c24248",
+            "guid_bytes": "edf757fdb917df448113be9265c7a035",
+            "age": 1,
+            "path": "godot_rapier.pdb"
+          },
+          {
+            "kind": 12,
+            "timestamp": 1797002028,
+            "bytes": 20,
+            "sha256": "b628c87442588d0cc5818eb5876e446ab6839cd19a8705cf25147c59091a304b"
+          },
+          {
+            "kind": 13,
+            "timestamp": 1797002028,
+            "bytes": 948,
+            "sha256": "1e952d4e04a7d1153509446cd3a89625dd9739b6b426ffb056c5212cdead621f"
+          }
+        ]
+      },
+      "differing_byte_offsets": [
+        256,
+        257,
+        9971652,
+        9971653,
+        9971680,
+        9971681,
+        9971708,
+        9971709,
+        9972528,
+        9972529,
+        9972530,
+        9972531,
+        9972532,
+        9972533,
+        9972534,
+        9972535,
+        9972536,
+        9972537,
+        9972538,
+        9972539,
+        9972540,
+        9972541,
+        9972542,
+        9972543
+      ],
+      "metadata_only": true
+    },
+    {
+      "dimension": "2d",
+      "role": "runtime",
+      "first": {
+        "dimension": "2d",
+        "role": "runtime",
+        "path": "binaries/2d/runtime/godot_rapier.dll",
+        "sha256": "71adf9b2c25005536582123f782e1191023f2b4f2880d7b6a8e0b69e11551d9d",
+        "bytes": 11464704
+      },
+      "second": {
+        "dimension": "2d",
+        "role": "runtime",
+        "path": "binaries/2d/runtime/godot_rapier.dll",
+        "sha256": "8eef5d5fe78f768ab79046447b1d6d3f66bc4e3559c37ae8cc057c319a64a8c6",
+        "bytes": 11464704
+      },
+      "complete_binary_equal": false,
+      "outcome": "ONLY_COFF_DEBUG_TIMESTAMPS_AND_CODEVIEW_GUID",
+      "first_pe": {
+        "machine": 34404,
+        "timestamp": 1797001327,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "size": 9301504,
+            "offset": 1024,
+            "sha256": "0672bfa3d244e900b2e0e080f5a34628ecef6c75a409f125d19234bde9325a48"
+          },
+          {
+            "name": ".rdata",
+            "rva": 9306112,
+            "size": 1884672,
+            "offset": 9302528,
+            "sha256": "900c86f7c9e1f4cd8806e8c0de01eacb9ad304c6f768d1660a31dcc257bbc464"
+          },
+          {
+            "name": ".data",
+            "rva": 11194368,
+            "size": 9728,
+            "offset": 11187200,
+            "sha256": "c3080fba19adb4a210e16eb18fe532e6f22cea627f6f765aa0ee055576529260"
+          },
+          {
+            "name": ".pdata",
+            "rva": 11210752,
+            "size": 251392,
+            "offset": 11196928,
+            "sha256": "3ab55d30d7641cccf6eb03bdc0d75bfac4d60836615b61724c5497b0b500ef9f"
+          },
+          {
+            "name": ".fptable",
+            "rva": 11464704,
+            "size": 512,
+            "offset": 11448320,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 11468800,
+            "size": 15872,
+            "offset": 11448832,
+            "sha256": "140799cdd7aa3a97dccbbcfdefe9102000a506265c45d2dab288d3d9bae75a9e"
+          }
+        ],
+        "metadata_ranges": [
+          {
+            "kind": "coff_timestamp",
+            "start": 256,
+            "end": 260
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9909204,
+            "end": 9909208
+          },
+          {
+            "kind": "codeview_guid",
+            "start": 9910192,
+            "end": 9910208
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9909232,
+            "end": 9909236
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9909260,
+            "end": 9909264
+          }
+        ],
+        "debug": [
+          {
+            "kind": 2,
+            "timestamp": 1797001327,
+            "bytes": 41,
+            "sha256": "478133c65c579437e6cbee490e0a2db4f71b6aba3c8050a7d520252a99e9f829",
+            "guid_bytes": "948877abb0ac5b45b7fd848951c5cf1b",
+            "age": 1,
+            "path": "godot_rapier.pdb"
+          },
+          {
+            "kind": 12,
+            "timestamp": 1797001327,
+            "bytes": 20,
+            "sha256": "b628c87442588d0cc5818eb5876e446ab6839cd19a8705cf25147c59091a304b"
+          },
+          {
+            "kind": 13,
+            "timestamp": 1797001327,
+            "bytes": 948,
+            "sha256": "21f6aa40c60ca07d029c7f44fe4dc98661fb21da9f70ff21fdaa877deed4629f"
+          }
+        ]
+      },
+      "second_pe": {
+        "machine": 34404,
+        "timestamp": 1797001687,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "size": 9301504,
+            "offset": 1024,
+            "sha256": "0672bfa3d244e900b2e0e080f5a34628ecef6c75a409f125d19234bde9325a48"
+          },
+          {
+            "name": ".rdata",
+            "rva": 9306112,
+            "size": 1884672,
+            "offset": 9302528,
+            "sha256": "5bfb99a59ad6d864c52956a123727bf0b52e893fbd28bae25e212930486e8c89"
+          },
+          {
+            "name": ".data",
+            "rva": 11194368,
+            "size": 9728,
+            "offset": 11187200,
+            "sha256": "c3080fba19adb4a210e16eb18fe532e6f22cea627f6f765aa0ee055576529260"
+          },
+          {
+            "name": ".pdata",
+            "rva": 11210752,
+            "size": 251392,
+            "offset": 11196928,
+            "sha256": "3ab55d30d7641cccf6eb03bdc0d75bfac4d60836615b61724c5497b0b500ef9f"
+          },
+          {
+            "name": ".fptable",
+            "rva": 11464704,
+            "size": 512,
+            "offset": 11448320,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 11468800,
+            "size": 15872,
+            "offset": 11448832,
+            "sha256": "140799cdd7aa3a97dccbbcfdefe9102000a506265c45d2dab288d3d9bae75a9e"
+          }
+        ],
+        "metadata_ranges": [
+          {
+            "kind": "coff_timestamp",
+            "start": 256,
+            "end": 260
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9909204,
+            "end": 9909208
+          },
+          {
+            "kind": "codeview_guid",
+            "start": 9910192,
+            "end": 9910208
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9909232,
+            "end": 9909236
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 9909260,
+            "end": 9909264
+          }
+        ],
+        "debug": [
+          {
+            "kind": 2,
+            "timestamp": 1797001687,
+            "bytes": 41,
+            "sha256": "081ebba53b91f3aa09b995690423bf4ee6192e336a0966d6885d83ffc921c7e2",
+            "guid_bytes": "6fcafc364d13354f9cf4eef8823906f7",
+            "age": 1,
+            "path": "godot_rapier.pdb"
+          },
+          {
+            "kind": 12,
+            "timestamp": 1797001687,
+            "bytes": 20,
+            "sha256": "b628c87442588d0cc5818eb5876e446ab6839cd19a8705cf25147c59091a304b"
+          },
+          {
+            "kind": 13,
+            "timestamp": 1797001687,
+            "bytes": 948,
+            "sha256": "21f6aa40c60ca07d029c7f44fe4dc98661fb21da9f70ff21fdaa877deed4629f"
+          }
+        ]
+      },
+      "differing_byte_offsets": [
+        256,
+        257,
+        9909204,
+        9909205,
+        9909232,
+        9909233,
+        9909260,
+        9909261,
+        9910192,
+        9910193,
+        9910194,
+        9910195,
+        9910196,
+        9910197,
+        9910198,
+        9910199,
+        9910200,
+        9910201,
+        9910202,
+        9910203,
+        9910204,
+        9910205,
+        9910206,
+        9910207
+      ],
+      "metadata_only": true
+    },
+    {
+      "dimension": "3d",
+      "role": "editor",
+      "first": {
+        "dimension": "3d",
+        "role": "editor",
+        "path": "binaries/3d/editor/godot_rapier.dll",
+        "sha256": "f2e66463c41f3f88c33bfff1cc1b72a185c5e9470c74edd083a245ed0c4fee33",
+        "bytes": 12794368
+      },
+      "second": {
+        "dimension": "3d",
+        "role": "editor",
+        "path": "binaries/3d/editor/godot_rapier.dll",
+        "sha256": "dac3be01850554a251e9adcf0467a3ff5a44e8612b64324a584f35e1139a47ff",
+        "bytes": 12794368
+      },
+      "complete_binary_equal": false,
+      "outcome": "ONLY_COFF_DEBUG_TIMESTAMPS_AND_CODEVIEW_GUID",
+      "first_pe": {
+        "machine": 34404,
+        "timestamp": 1797002361,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "size": 10475520,
+            "offset": 1024,
+            "sha256": "e9297af8896e617597bd9d1d9c01db8970daca5e9fcdfbc2114aa538f1a5c16d"
+          },
+          {
+            "name": ".rdata",
+            "rva": 10481664,
+            "size": 2018816,
+            "offset": 10476544,
+            "sha256": "441cf9edaac99a0474249d50c804ee49fc06b2a8fdca9f17f785a425b2301f52"
+          },
+          {
+            "name": ".data",
+            "rva": 12500992,
+            "size": 9728,
+            "offset": 12495360,
+            "sha256": "93952a9085e13b7265d7622f6a97733c1100232137f3dc080176f5e5c71a40b4"
+          },
+          {
+            "name": ".pdata",
+            "rva": 12517376,
+            "size": 271360,
+            "offset": 12505088,
+            "sha256": "693da0732a5a59ea5501b1e5534f180be328164ec92eaea96b5abd0a85dd13b3"
+          },
+          {
+            "name": ".fptable",
+            "rva": 12791808,
+            "size": 512,
+            "offset": 12776448,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 12795904,
+            "size": 17408,
+            "offset": 12776960,
+            "sha256": "1f2c2c085fcb2b62c35b2d868a992239ba0a100d1f562547f02e8d2ed3b4e2a8"
+          }
+        ],
+        "metadata_ranges": [
+          {
+            "kind": "coff_timestamp",
+            "start": 264,
+            "end": 268
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11130532,
+            "end": 11130536
+          },
+          {
+            "kind": "codeview_guid",
+            "start": 11131440,
+            "end": 11131456
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11130560,
+            "end": 11130564
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11130588,
+            "end": 11130592
+          }
+        ],
+        "debug": [
+          {
+            "kind": 2,
+            "timestamp": 1797002361,
+            "bytes": 41,
+            "sha256": "b2e96df5be90e8ed92c2dc628bf6dfb88a990f015451b56e43c6c15c6d3331c6",
+            "guid_bytes": "8f2068b9bfa0af4585036f86171cd39b",
+            "age": 1,
+            "path": "godot_rapier.pdb"
+          },
+          {
+            "kind": 12,
+            "timestamp": 1797002361,
+            "bytes": 20,
+            "sha256": "ebc0e09fbd445e0397c271c203bd3179f0bd80f2255a03e8559a9c9af90b359b"
+          },
+          {
+            "kind": 13,
+            "timestamp": 1797002361,
+            "bytes": 948,
+            "sha256": "e1c6b91a97df4ef1f2b9d08d2ee61e9e0d8222d9fbcd84dcf9ccbf3f01ec8478"
+          }
+        ]
+      },
+      "second_pe": {
+        "machine": 34404,
+        "timestamp": 1797002714,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "size": 10475520,
+            "offset": 1024,
+            "sha256": "e9297af8896e617597bd9d1d9c01db8970daca5e9fcdfbc2114aa538f1a5c16d"
+          },
+          {
+            "name": ".rdata",
+            "rva": 10481664,
+            "size": 2018816,
+            "offset": 10476544,
+            "sha256": "81ad6dadb55d2e5a97134b2318bb72d4578d87652d30b771b89d3083051ee7e3"
+          },
+          {
+            "name": ".data",
+            "rva": 12500992,
+            "size": 9728,
+            "offset": 12495360,
+            "sha256": "93952a9085e13b7265d7622f6a97733c1100232137f3dc080176f5e5c71a40b4"
+          },
+          {
+            "name": ".pdata",
+            "rva": 12517376,
+            "size": 271360,
+            "offset": 12505088,
+            "sha256": "693da0732a5a59ea5501b1e5534f180be328164ec92eaea96b5abd0a85dd13b3"
+          },
+          {
+            "name": ".fptable",
+            "rva": 12791808,
+            "size": 512,
+            "offset": 12776448,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 12795904,
+            "size": 17408,
+            "offset": 12776960,
+            "sha256": "1f2c2c085fcb2b62c35b2d868a992239ba0a100d1f562547f02e8d2ed3b4e2a8"
+          }
+        ],
+        "metadata_ranges": [
+          {
+            "kind": "coff_timestamp",
+            "start": 264,
+            "end": 268
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11130532,
+            "end": 11130536
+          },
+          {
+            "kind": "codeview_guid",
+            "start": 11131440,
+            "end": 11131456
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11130560,
+            "end": 11130564
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11130588,
+            "end": 11130592
+          }
+        ],
+        "debug": [
+          {
+            "kind": 2,
+            "timestamp": 1797002714,
+            "bytes": 41,
+            "sha256": "0ed45522eb1d5ed563b1d9a77afcfc0246edd345f93a0db32fd049c54716ea73",
+            "guid_bytes": "1a3edf0aafe7de4d85873b3f8c1ef5bc",
+            "age": 1,
+            "path": "godot_rapier.pdb"
+          },
+          {
+            "kind": 12,
+            "timestamp": 1797002714,
+            "bytes": 20,
+            "sha256": "ebc0e09fbd445e0397c271c203bd3179f0bd80f2255a03e8559a9c9af90b359b"
+          },
+          {
+            "kind": 13,
+            "timestamp": 1797002714,
+            "bytes": 948,
+            "sha256": "e1c6b91a97df4ef1f2b9d08d2ee61e9e0d8222d9fbcd84dcf9ccbf3f01ec8478"
+          }
+        ]
+      },
+      "differing_byte_offsets": [
+        264,
+        265,
+        11130532,
+        11130533,
+        11130560,
+        11130561,
+        11130588,
+        11130589,
+        11131440,
+        11131441,
+        11131442,
+        11131443,
+        11131444,
+        11131445,
+        11131446,
+        11131447,
+        11131449,
+        11131450,
+        11131451,
+        11131452,
+        11131453,
+        11131454,
+        11131455
+      ],
+      "metadata_only": true
+    },
+    {
+      "dimension": "3d",
+      "role": "runtime",
+      "first": {
+        "dimension": "3d",
+        "role": "runtime",
+        "path": "binaries/3d/runtime/godot_rapier.dll",
+        "sha256": "27bf40573d1c85ab2a3b211e067477c04d2e5eb6873dae98b08e7cbc6e49ee50",
+        "bytes": 12719104
+      },
+      "second": {
+        "dimension": "3d",
+        "role": "runtime",
+        "path": "binaries/3d/runtime/godot_rapier.dll",
+        "sha256": "1f4673e4163cc7e125d46d7f740b672b99a68b0d32acd1c085ab0d3341d6e08a",
+        "bytes": 12719104
+      },
+      "complete_binary_equal": false,
+      "outcome": "ONLY_COFF_DEBUG_TIMESTAMPS_AND_CODEVIEW_GUID",
+      "first_pe": {
+        "machine": 34404,
+        "timestamp": 1797002025,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "size": 10440192,
+            "offset": 1024,
+            "sha256": "fd55255640761bb9e2278428379e23b080487b3f75dc114d6755a41eb356c6f5"
+          },
+          {
+            "name": ".rdata",
+            "rva": 10444800,
+            "size": 1981440,
+            "offset": 10441216,
+            "sha256": "606f1f7895ff194889f6fca480c1f1e18f3bba8b86bd9e247edd9db17ba6ef54"
+          },
+          {
+            "name": ".data",
+            "rva": 12427264,
+            "size": 9728,
+            "offset": 12422656,
+            "sha256": "379034a4efb6794edc6f2f0a9cc1d84a1a7bd9ef97ca531ed3026adc0b137786"
+          },
+          {
+            "name": ".pdata",
+            "rva": 12443648,
+            "size": 269312,
+            "offset": 12432384,
+            "sha256": "765f0c85da5c223a14dfa97cc2998ee0b22c07ee467ace2add81b6d343b068b8"
+          },
+          {
+            "name": ".fptable",
+            "rva": 12713984,
+            "size": 512,
+            "offset": 12701696,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 12718080,
+            "size": 16896,
+            "offset": 12702208,
+            "sha256": "f04e4f756ce8969427aa3be0007da25c83568071fb7e436d199296d803dfa584"
+          }
+        ],
+        "metadata_ranges": [
+          {
+            "kind": "coff_timestamp",
+            "start": 264,
+            "end": 268
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11068260,
+            "end": 11068264
+          },
+          {
+            "kind": "codeview_guid",
+            "start": 11069232,
+            "end": 11069248
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11068288,
+            "end": 11068292
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11068316,
+            "end": 11068320
+          }
+        ],
+        "debug": [
+          {
+            "kind": 2,
+            "timestamp": 1797002025,
+            "bytes": 41,
+            "sha256": "d91ea4627f96469ac0d60440e7160826d109a3c26f51adb4cf42a4d14316cfdb",
+            "guid_bytes": "af4166c04ad8b9469d514aa9e7cda24d",
+            "age": 1,
+            "path": "godot_rapier.pdb"
+          },
+          {
+            "kind": 12,
+            "timestamp": 1797002025,
+            "bytes": 20,
+            "sha256": "ebc0e09fbd445e0397c271c203bd3179f0bd80f2255a03e8559a9c9af90b359b"
+          },
+          {
+            "kind": 13,
+            "timestamp": 1797002025,
+            "bytes": 948,
+            "sha256": "e6edbf12659ec6e2e643f7916daa5f3abc4d19369a7aa1437ce6f43d92500404"
+          }
+        ]
+      },
+      "second_pe": {
+        "machine": 34404,
+        "timestamp": 1797002381,
+        "sections": [
+          {
+            "name": ".text",
+            "rva": 4096,
+            "size": 10440192,
+            "offset": 1024,
+            "sha256": "fd55255640761bb9e2278428379e23b080487b3f75dc114d6755a41eb356c6f5"
+          },
+          {
+            "name": ".rdata",
+            "rva": 10444800,
+            "size": 1981440,
+            "offset": 10441216,
+            "sha256": "235b2c861764776916451bab8caa2165c59ff8523dd5acb0f5c9d1c7e3e925c6"
+          },
+          {
+            "name": ".data",
+            "rva": 12427264,
+            "size": 9728,
+            "offset": 12422656,
+            "sha256": "379034a4efb6794edc6f2f0a9cc1d84a1a7bd9ef97ca531ed3026adc0b137786"
+          },
+          {
+            "name": ".pdata",
+            "rva": 12443648,
+            "size": 269312,
+            "offset": 12432384,
+            "sha256": "765f0c85da5c223a14dfa97cc2998ee0b22c07ee467ace2add81b6d343b068b8"
+          },
+          {
+            "name": ".fptable",
+            "rva": 12713984,
+            "size": 512,
+            "offset": 12701696,
+            "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+          },
+          {
+            "name": ".reloc",
+            "rva": 12718080,
+            "size": 16896,
+            "offset": 12702208,
+            "sha256": "f04e4f756ce8969427aa3be0007da25c83568071fb7e436d199296d803dfa584"
+          }
+        ],
+        "metadata_ranges": [
+          {
+            "kind": "coff_timestamp",
+            "start": 264,
+            "end": 268
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11068260,
+            "end": 11068264
+          },
+          {
+            "kind": "codeview_guid",
+            "start": 11069232,
+            "end": 11069248
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11068288,
+            "end": 11068292
+          },
+          {
+            "kind": "debug_timestamp",
+            "start": 11068316,
+            "end": 11068320
+          }
+        ],
+        "debug": [
+          {
+            "kind": 2,
+            "timestamp": 1797002381,
+            "bytes": 41,
+            "sha256": "19ac510bc892127e458bea3c3224df1e6ab4088a270940a62c8fa300d454099c",
+            "guid_bytes": "523a187d4ab80c49bb75569a209b407f",
+            "age": 1,
+            "path": "godot_rapier.pdb"
+          },
+          {
+            "kind": 12,
+            "timestamp": 1797002381,
+            "bytes": 20,
+            "sha256": "ebc0e09fbd445e0397c271c203bd3179f0bd80f2255a03e8559a9c9af90b359b"
+          },
+          {
+            "kind": 13,
+            "timestamp": 1797002381,
+            "bytes": 948,
+            "sha256": "e6edbf12659ec6e2e643f7916daa5f3abc4d19369a7aa1437ce6f43d92500404"
+          }
+        ]
+      },
+      "differing_byte_offsets": [
+        264,
+        265,
+        11068260,
+        11068261,
+        11068288,
+        11068289,
+        11068316,
+        11068317,
+        11069232,
+        11069233,
+        11069234,
+        11069235,
+        11069237,
+        11069238,
+        11069239,
+        11069240,
+        11069241,
+        11069242,
+        11069243,
+        11069244,
+        11069245,
+        11069246,
+        11069247
+      ],
+      "metadata_only": true
+    }
+  ],
+  "all_complete_binaries_equal": false,
+  "all_differences_accounted_for": true
+}

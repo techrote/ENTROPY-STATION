@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "experiment": "native-momentum-005-extended",
+  "status": "BUILT_NOT_PHYSICS_QUALIFIED",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "mode": "coupled",
+  "precision": "f64",
+  "base_receipt_sha256": "521e11c4c97ba6edc9d5ac0c2047462dffc9891bd5ffc5359fe7c215fccfdeaf",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "metadata",
+        "--offline",
+        "--format-version=1"
+      ],
+      "working_directory": "/workspace/scratch/9e5d3d50aae9/momentum-native-005-f64/extended-probe-843c48dcc840",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.06582249900020543,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "extended-metadata.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--locked",
+        "--offline"
+      ],
+      "working_directory": "/workspace/scratch/9e5d3d50aae9/momentum-native-005-f64/extended-probe-843c48dcc840",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 1.4094864100006816,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "compile-extended.log"
+    }
+  ],
+  "original_probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+  "extension_sha256": "843c48dcc8406bd128a255c654002c609354320f29722f26c5da9661a5029b0b",
+  "generated_source_sha256": "602b8236e5464132ba499b8d987dab05dfd935479aeeff3f58b1b8c571e11270",
+  "source_generation": "rename historical fn main to historical_main; append exact extension",
+  "selected_backend_changed": false,
+  "historical_executable_preserved": true,
+  "tool_sha256": "0b297919b0d697251da1eb1188436f73b9a0b4ed7cd05456d8b77cbdb65be4e4",
+  "expected_cases": [
+    "angular_damping",
+    "fixed_dock_nonprincipal",
+    "fixed_dock_rotating",
+    "fixed_dock_rotating_long",
+    "free_120",
+    "free_240",
+    "free_60",
+    "free_intermediate_axis",
+    "free_intermediate_axis_fast",
+    "free_shifted_frame",
+    "free_shifted_frame_long",
+    "free_spin10",
+    "free_spin100",
+    "free_spin1000",
+    "free_spin100_capped",
+    "free_spin30",
+    "joint_chain_256",
+    "offcentre_tether",
+    "offset_contact_coulomb",
+    "offset_contact_frictionless",
+    "offset_contact_restitution",
+    "offset_contact_twist",
+    "rotation_lock_contact_external",
+    "rotation_lock_external",
+    "world_torque",
+    "world_torque_and_damping"
+  ],
+  "executable": "/workspace/scratch/9e5d3d50aae9/momentum-native-005-f64/843c48dcc840-entropy-native-momentum-causal",
+  "executable_sha256": "60a76fafc73848fb3046577e458d3526eeb12892838b701346d57d0538df32a7"
+}

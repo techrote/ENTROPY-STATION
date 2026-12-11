@@ -1,0 +1,8 @@
+--- a/src/dynamics/solver/velocity_solver.rs
++++ b/src/dynamics/solver/velocity_solver.rs
+@@ -22,0 +23,2 @@
++    pub transport: bool,
++    pub torque_impulse: AngVector,
+@@ -32,0 +35,2 @@
++            transport: false,
++            torque_impulse: AngVector::ZERO,

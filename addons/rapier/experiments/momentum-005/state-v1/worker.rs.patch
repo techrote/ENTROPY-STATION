@@ -1,0 +1,108 @@
+--- a/src/dynamics/solver/staged_island_solver/worker.rs
++++ b/src/dynamics/solver/staged_island_solver/worker.rs
+@@ -8 +8,2 @@
+-use crate::dynamics::rigid_body::gyroscopic_corrected_angvel;
++use crate::dynamics::rigid_body::{gyroscopic_corrected_angvel, AngularMomentumState,
++    angular_inertia_f64, angular_inverse_inertia_real, angular_vector_f64, angular_vector_real};
+@@ -90,0 +92,7 @@
++                        gyro.transport = rb.is_rotation_locked() == [false; 3]
++                            && gyro.inv_principal_inertia.min_element() > 0.0;
++                        gyro.torque_impulse = angular_vector_f64(rb.forces.torque) * slot_dt as f64;
++                        gyro.reference_angular = rb.vels.angvel;
++                        gyro.world_momentum = rb.native_angular_momentum().map(|state| state.world)
++                            .unwrap_or_else(|| angular_inertia_f64(rb.pos.position.rotation * gyro.principal_frame,
++                                gyro.principal_inertia) * angular_vector_f64(rb.vels.angvel));
+@@ -94,0 +103 @@
++                        gyro.transport = false;
+@@ -290 +299,14 @@
+-                            vels.angular += incr.angular;
++                            #[cfg(feature = "dim2")]
++                            { vels.angular += incr.angular; }
++                            #[cfg(feature = "dim3")]
++                            {
++                                let gyro = &mut vs.solver_gyro[i];
++                                if gyro.transport {
++                                    let frame = vs.solver_bodies.poses[i].rotation * gyro.principal_frame;
++                                    let inertia = angular_inertia_f64(frame, gyro.principal_inertia);
++                                    gyro.world_momentum += inertia * angular_vector_f64(vels.angular - gyro.reference_angular);
++                                    gyro.world_momentum += gyro.torque_impulse;
++                                    vels.angular = angular_vector_real(inertia.try_inverse().expect("positive native inertia") * gyro.world_momentum);
++                                    gyro.reference_angular = vels.angular;
++                                } else { vels.angular += incr.angular; }
++                            }
+@@ -299 +321 @@
+-                            if gyro.enabled {
++                            if gyro.enabled && !gyro.transport {
+@@ -688,5 +710,44 @@
+-                        new_vels.integrate_linearized(
+-                            params.dt,
+-                            &mut pose.translation,
+-                            &mut pose.rotation,
+-                        );
++                        #[cfg(feature = "dim3")]
++                        if has_gyroscopic && vs.solver_gyro[i].transport {
++                            // A native momentum-coordinate midpoint integrator.
++                            // Contact/external torque increments have already acted
++                            // at the current pose. Integrate that world momentum.
++                            let gyro = &mut vs.solver_gyro[i];
++                            let old_rotation = pose.rotation;
++                            let old_frame = old_rotation * gyro.principal_frame;
++                            gyro.world_momentum += angular_inertia_f64(old_frame, gyro.principal_inertia)
++                                * angular_vector_f64(vels.angular - gyro.reference_angular);
++                            let momentum = gyro.world_momentum;
++                            let q0 = na::UnitQuaternion::new_normalize(na::Quaternion::new(
++                                old_rotation.w as f64, old_rotation.x as f64, old_rotation.y as f64, old_rotation.z as f64));
++                            let pq = gyro.principal_frame;
++                            let principal = na::UnitQuaternion::new_normalize(na::Quaternion::new(
++                                pq.w as f64, pq.x as f64, pq.y as f64, pq.z as f64));
++                            let inverse = na::Vector3::new(gyro.inv_principal_inertia.x as f64,
++                                gyro.inv_principal_inertia.y as f64, gyro.inv_principal_inertia.z as f64);
++                            let mut midpoint_angular = na::Vector3::new(vels.angular.x as f64,
++                                vels.angular.y as f64, vels.angular.z as f64);
++                            for _ in 0..6 {
++                                let half = na::UnitQuaternion::from_scaled_axis(midpoint_angular * (params.dt as f64 * 0.5)) * q0 * principal;
++                                midpoint_angular = half * (inverse.component_mul(&(half.inverse() * momentum)));
++                            }
++                            let next = na::UnitQuaternion::from_scaled_axis(midpoint_angular * params.dt as f64) * q0;
++                            let q = next.quaternion();
++                            pose.rotation = crate::math::Rotation::from_xyzw(q.i as Real,q.j as Real,q.k as Real,q.w as Real);
++                            pose.translation += vels.linear * params.dt;
++                            let frame = pose.rotation * gyro.principal_frame;
++                            let inverse_world = angular_inertia_f64(frame,gyro.principal_inertia).try_inverse().expect("positive transported inertia");
++                            let next_angular = inverse_world * momentum;
++                            vs.solver_bodies.vels[i].angular = crate::math::Vector::new(
++                                next_angular.x as Real,next_angular.y as Real,next_angular.z as Real);
++                            gyro.reference_angular = vs.solver_bodies.vels[i].angular;
++                            pose.ii = angular_inverse_inertia_real(frame, gyro.principal_inertia)
++                                .expect("positive native inertia");
++                        } else {
++                            new_vels.integrate_linearized(params.dt,
++                                &mut pose.translation, &mut pose.rotation);
++                        }
++                        #[cfg(feature = "dim2")]
++                        new_vels.integrate_linearized(params.dt,
++                            &mut pose.translation, &mut pose.rotation);
++
+@@ -975,0 +1037,22 @@
++                #[cfg(feature = "dim3")]
++                {
++                    let gyro = vs.solver_gyro[rb.ids.active_set_id as usize];
++                    rb.angular_momentum = if gyro.transport {
++                        let frame = solver_poses.rotation * gyro.principal_frame;
++                        let impulse = angular_inertia_f64(frame, gyro.principal_inertia)
++                            * angular_vector_f64(solver_vels.angular - gyro.reference_angular);
++                        let damp = 1.0 / (1.0 + base_params.dt as f64 * rb.damping.angular_damping as f64);
++                        let world = (gyro.world_momentum + impulse) * damp;
++                        if rb.damping.angular_damping != 0.0 {
++                            // Damping acts on the native momentum coordinate.
++                            // Publish its Real angular velocity with one rounding.
++                            rb.vels.angvel = angular_vector_real(angular_inertia_f64(frame, gyro.principal_inertia)
++                                .try_inverse().expect("positive native inertia") * world);
++                        }
++                        Some(AngularMomentumState {
++                            world,
++                            angular: rb.vels.angvel, rotation: solver_poses.rotation,
++                            principal: gyro.principal_inertia, frame: gyro.principal_frame,
++                        })
++                    } else { None };
++                }

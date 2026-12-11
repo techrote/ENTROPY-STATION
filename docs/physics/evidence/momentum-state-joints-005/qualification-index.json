@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "experiment": "native-momentum-state-joints-005",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "selected_backend_changed": false,
+  "historical_oracle_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+  "historical_angular_bound_kg_m2_s": 0.001,
+  "native_real_precision_changed": false,
+  "owner_hardware_qualified": false,
+  "source_recovery": "Base f32-coupled/f64-coupled source locks, features and patch identities are in ../momentum-005; per-control native .rs overrides and raw trajectories retained here. Native .rs.gz snapshots decode losslessly to their recorded source bytes before applying as overrides.",
+  "joint_source_cleanup": "The final joint-v1 source removes unused SIMD inertia-cache fields from the measured common-point prototype; planar corrected builds use that exact final source. Formal final-source f64 rebuild is separate qualification.",
+  "scope": "Standalone native phase/precision/impulse controls; not Godot wrapper or full application acceptance. Native effective-inertia accessor math is accurately inverted but still returns native Real. All original Rust oracle expressions remain unchanged.",
+  "results": [
+    {
+      "id": "coupled-f64-extended-v2",
+      "base_native_source": "f64-coupled",
+      "source_directory": "005-f64-extended-v2",
+      "summary": "coupled-f64-extended-v2/summary.json",
+      "checks": 150,
+      "failed_checks": 13,
+      "scenarios": 26,
+      "trajectories": {
+        "path": "coupled-f64-extended-v2/trajectories.jsonl.gz",
+        "raw_sha256": "e442b1ca10beeb911d50c411b24aad4483d71023da7c45341fc2b07b3a461649",
+        "raw_bytes": 18353054,
+        "gzip_sha256": "8cb168dcda356634aa6300e02a5575f39e253a76e77d4c52b804eb07ee4d9d4f",
+        "gzip_bytes": 5218587
+      },
+      "retained_source_build_files": {
+        "extended-generated-main.rs": {
+          "sha256": "602b8236e5464132ba499b8d987dab05dfd935479aeeff3f58b1b8c571e11270",
+          "bytes": 42895
+        },
+        "extended-Cargo.toml": {
+          "sha256": "de1e6b2e26b70180691a916f2210c5036ffae3a28d05250e6bd76da75930556a",
+          "bytes": 1075
+        },
+        "extended-Cargo.lock": {
+          "sha256": "cc1a3a5da4d04c677208a3adf145a82156f14c41a8a3473d15858e4a01b16ce7",
+          "bytes": 16506
+        },
+        "momentum-extended-build.json": {
+          "sha256": "ed0f21083c9127ca62dcaca3a3c109311645e2fc05656abc42c75394add69a4b",
+          "bytes": 2726
+        },
+        "compile-extended.log": {
+          "sha256": "02e8c7900b32ceb1eba8edd17149d4645958b5f9d34d3b37d7982ec7052e48b9",
+          "bytes": 1423
+        }
+      }
+    },
+    {
+      "id": "joint-relaxation",
+      "base_native_source": "f64-coupled",
+      "source_directory": "joint-relax-v2",
+      "summary": "joint-relaxation/summary.json",
+      "checks": 150,
+      "failed_checks": 7,
+      "scenarios": 26,
+      "trajectories": {
+        "path": "joint-relaxation/trajectories.jsonl.gz",
+        "raw_sha256": "299ecf02e5803df96ffbc06ce53e3fc4bad756ae9acd91261f95b3eecaa5fc13",
+        "raw_bytes": 18353921,
+        "gzip_sha256": "8e2b321aeed1e35a37f5c0b576b7f0eb8cde825bfac87a52e535a1ab47b31925",
+        "gzip_bytes": 5207597
+      },
+      "retained_source_build_files": {
+        "main.rs": {
+          "sha256": "602b8236e5464132ba499b8d987dab05dfd935479aeeff3f58b1b8c571e11270",
+          "bytes": 42895
+        },
+        "solve.rs": {
+          "sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+          "bytes": 21806
+        },
+        "build.log": {
+          "sha256": "121bf49dd02efee96cd1cb7e5f273deff787c5154a31e29eb5e3447696b7c479",
+          "bytes": 1403
+        }
+      }
+    },
+    {
+      "id": "joint-relaxation-current-inertia",
+      "base_native_source": "f64-coupled",
+      "source_directory": "joint-relax-simd-v2",
+      "summary": "joint-relaxation-current-inertia/summary.json",
+      "checks": 150,
+      "failed_checks": 7,
+      "scenarios": 26,
+      "trajectories": {
+        "path": "joint-relaxation-current-inertia/trajectories.jsonl.gz",
+        "raw_sha256": "79d025a836ffd146b19443d85c1969023dae5ec52919b6445a1950329fa1c774",
+        "raw_bytes": 18353765,
+        "gzip_sha256": "f5f0f523af5b480639ae3f017e3fb8efe8fabdf6c17aa6a8ea1ccaa6b66d498c",
+        "gzip_bytes": 5206410
+      },
+      "retained_source_build_files": {
+        "solve.rs": {
+          "sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+          "bytes": 21806
+        },
+        "joint_constraint_builder.rs": {
+          "sha256": "50c7c47f0cd9f34b3cd7b903bdc23ee32ecba71c4fab70f1fb0169a1cf58644e",
+          "bytes": 19672
+        },
+        "build.log": {
+          "sha256": "3b7b9255fcf5297f901e7bd57e78af303d1839ae3663afb21b7590df1c89b7ef",
+          "bytes": 2236
+        }
+      }
+    },
+    {
+      "id": "joint-common-point",
+      "base_native_source": "f64-coupled",
+      "source_directory": "joint-common-v2",
+      "summary": "joint-common-point/summary.json",
+      "checks": 150,
+      "failed_checks": 3,
+      "scenarios": 26,
+      "trajectories": {
+        "path": "joint-common-point/trajectories.jsonl.gz",
+        "raw_sha256": "ee5ea05ff98d39a813bdef221935bcca6354e00e9e8e61890ab2dcbaac1a8dab",
+        "raw_bytes": 18351515,
+        "gzip_sha256": "d59006139d80bccb6f13a3871fba64278be26b324aa3d52bb2f5b040405b6f64",
+        "gzip_bytes": 5185649
+      },
+      "retained_source_build_files": {
+        "joint_constraint_helper.rs": {
+          "sha256": "24ae5229f1184722b10570d394d4b9aca3dd2c19327e4873632b47793f2ddfe1",
+          "bytes": 32133
+        },
+        "solve.rs": {
+          "sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+          "bytes": 21806
+        },
+        "joint_constraint_builder.rs": {
+          "sha256": "50c7c47f0cd9f34b3cd7b903bdc23ee32ecba71c4fab70f1fb0169a1cf58644e",
+          "bytes": 19672
+        },
+        "joint_velocity_constraint.rs": {
+          "sha256": "4319d48d1f4f2ddf297196fc792056c931ae68be87e79c826443c654cacd8dd0",
+          "bytes": 18938
+        },
+        "build.log": {
+          "sha256": "ff7b839cab77ccdad48e947e50a0ca5affdef36af4da564ddedd9069059081da",
+          "bytes": 2236
+        }
+      }
+    },
+    {
+      "id": "state-only",
+      "base_native_source": "f32-coupled",
+      "source_directory": "state-only",
+      "summary": "state-only/summary.json",
+      "checks": 120,
+      "failed_checks": 5,
+      "scenarios": 20,
+      "trajectories": {
+        "path": "state-only/trajectories.jsonl.gz",
+        "raw_sha256": "4b645d04989a816657c48322785f03433fdf844c53e7513b71f3b0ad0f2eab4c",
+        "raw_bytes": 12933505,
+        "gzip_sha256": "c7bc3dfb48da2722808c7bffda95abd1971321ff0f9b19f1636b7ab45d4022e3",
+        "gzip_bytes": 949875
+      },
+      "retained_source_build_files": {
+        "velocity_solver.rs": {
+          "sha256": "f8af5a98f0b2c2b6369a1d72847eb37f5b834368b7029fdbcec862da8b71c86a",
+          "bytes": 2916
+        },
+        "worker.rs": {
+          "sha256": "e63984451f0095e39ad9b4c31e5dd07266d49246413cf056da642201e2109b6c",
+          "bytes": 57738
+        },
+        "build.log": {
+          "sha256": "e55584fafea766cc0027acfcf49f4fb0a41f6c944e8a634b1c8a031cb5f0468c",
+          "bytes": 297
+        },
+        "rigid_body.rs.gz": {
+          "sha256": "5c7062ce261f06dc2a17217eb6872d3638e4a225cf2bee2f71a73de1e0d83930",
+          "bytes": 18948,
+          "decoded_name": "rigid_body.rs",
+          "decoded_sha256": "65a245c5331a0d4f0bed791de9101ae3087ced07469a71165f727023be3d103e",
+          "decoded_bytes": 89106,
+          "reason": "Lossless source archive preserves authenticated upstream trailing whitespace without treating an evidence snapshot as newly authored code."
+        }
+      }
+    },
+    {
+      "id": "state-current-inertia",
+      "base_native_source": "f32-coupled",
+      "source_directory": "state-inertia",
+      "summary": "state-current-inertia/summary.json",
+      "checks": 120,
+      "failed_checks": 3,
+      "scenarios": 20,
+      "trajectories": {
+        "path": "state-current-inertia/trajectories.jsonl.gz",
+        "raw_sha256": "179d8309b4de480d9838db10def1919e421d9e9b65bcde96212f45a0d9c5fe12",
+        "raw_bytes": 13019593,
+        "gzip_sha256": "45d7a45cd640a72b9b1f5bdde0235ac87d352195d85de48dab480831311cec38",
+        "gzip_bytes": 990902
+      },
+      "retained_source_build_files": {
+        "velocity_solver.rs": {
+          "sha256": "f8af5a98f0b2c2b6369a1d72847eb37f5b834368b7029fdbcec862da8b71c86a",
+          "bytes": 2916
+        },
+        "rigid_body_components.rs": {
+          "sha256": "1b70fd8adcd2cbafc4ef49e9849a1e3edb15baaaabd4f499c9b6502ead536f05",
+          "bytes": 62865
+        },
+        "worker.rs": {
+          "sha256": "25e16148c421a7b293ddffc4e3174a8bd9d92c42c4c48a2b83e95c793198d7bc",
+          "bytes": 57487
+        },
+        "build.log": {
+          "sha256": "b4dc29cc726a058840b38f63a3f83d14b571110b0fb5c6e7caa58366479417da",
+          "bytes": 268
+        },
+        "rigid_body.rs.gz": {
+          "sha256": "fcd70ca02e38f779ac0a27fc807813087064060b1101de182aac9a16c3982a30",
+          "bytes": 19081,
+          "decoded_name": "rigid_body.rs",
+          "decoded_sha256": "d836fcd1bdb81aec1ae39588400c2cf35b213ce5062525af04aacc7e5732c8d5",
+          "decoded_bytes": 89555,
+          "reason": "Lossless source archive preserves authenticated upstream trailing whitespace without treating an evidence snapshot as newly authored code."
+        }
+      }
+    },
+    {
+      "id": "state-accurate-accessor",
+      "base_native_source": "f32-coupled",
+      "source_directory": "state-inertia-accessor",
+      "summary": "state-accurate-accessor/summary.json",
+      "checks": 120,
+      "failed_checks": 2,
+      "scenarios": 20,
+      "trajectories": {
+        "path": "state-accurate-accessor/trajectories.jsonl.gz",
+        "raw_sha256": "6e79aa4689a7989af2e6860348f460e3a7242b4addbbc53711d6431ac84f023c",
+        "raw_bytes": 13018607,
+        "gzip_sha256": "4ea5623ab207f0eaabe13eb56bd76d14c57d3540ac6832dff7419f71b8f7a477",
+        "gzip_bytes": 986950
+      },
+      "retained_source_build_files": {
+        "velocity_solver.rs": {
+          "sha256": "f8af5a98f0b2c2b6369a1d72847eb37f5b834368b7029fdbcec862da8b71c86a",
+          "bytes": 2916
+        },
+        "rigid_body_components.rs": {
+          "sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+          "bytes": 63609
+        },
+        "worker.rs": {
+          "sha256": "25e16148c421a7b293ddffc4e3174a8bd9d92c42c4c48a2b83e95c793198d7bc",
+          "bytes": 57487
+        },
+        "build.log": {
+          "sha256": "5c6cccb37e394c5d2224a98b8a46c0fb8b3b90208de998939f6aa818d114aca6",
+          "bytes": 268
+        },
+        "rigid_body.rs.gz": {
+          "sha256": "fcd70ca02e38f779ac0a27fc807813087064060b1101de182aac9a16c3982a30",
+          "bytes": 19081,
+          "decoded_name": "rigid_body.rs",
+          "decoded_sha256": "d836fcd1bdb81aec1ae39588400c2cf35b213ce5062525af04aacc7e5732c8d5",
+          "decoded_bytes": 89555,
+          "reason": "Lossless source archive preserves authenticated upstream trailing whitespace without treating an evidence snapshot as newly authored code."
+        }
+      }
+    },
+    {
+      "id": "state-hardened-original",
+      "base_native_source": "f32-coupled",
+      "source_directory": "state-lifecycle",
+      "summary": "state-hardened-original/summary.json",
+      "checks": 120,
+      "failed_checks": 2,
+      "scenarios": 20,
+      "trajectories": {
+        "path": "state-hardened-original/trajectories.jsonl.gz",
+        "raw_sha256": "6e79aa4689a7989af2e6860348f460e3a7242b4addbbc53711d6431ac84f023c",
+        "raw_bytes": 13018607,
+        "gzip_sha256": "4ea5623ab207f0eaabe13eb56bd76d14c57d3540ac6832dff7419f71b8f7a477",
+        "gzip_bytes": 986950
+      },
+      "retained_source_build_files": {
+        "velocity_solver.rs": {
+          "sha256": "6b69da9335f2c022792cec8deb74c0d06e9224507ccab2c773f8a82278b6c2ae",
+          "bytes": 2928
+        },
+        "rigid_body_components.rs": {
+          "sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+          "bytes": 63609
+        },
+        "worker.rs": {
+          "sha256": "c7564d07561f57520ab9f6bdca810e66289e6cbe071557ea97f09bb5f384d9b0",
+          "bytes": 57738
+        },
+        "build.log": {
+          "sha256": "d4237a48531cf7248a532dd50facdd01f4e12c1492603f8e791502c22b5e5e1c",
+          "bytes": 268
+        },
+        "rigid_body.rs.gz": {
+          "sha256": "57e986489c81dec6dc33778fec3b59aee49d54065282d64c4f9d31a703ca1e22",
+          "bytes": 19429,
+          "decoded_name": "rigid_body.rs",
+          "decoded_sha256": "79dd6cc706b40ab120706a97b8b4e4f10d1bf459a622c85b078eb173d03ff067",
+          "decoded_bytes": 90878,
+          "reason": "Lossless source archive preserves authenticated upstream trailing whitespace without treating an evidence snapshot as newly authored code."
+        }
+      }
+    },
+    {
+      "id": "state-extended-v2",
+      "base_native_source": "state-hardened-original",
+      "source_directory": "state-extended-cohort",
+      "summary": "state-extended-v2/summary.json",
+      "checks": 150,
+      "failed_checks": 33,
+      "scenarios": 26,
+      "trajectories": {
+        "path": "state-extended-v2/trajectories.jsonl.gz",
+        "raw_sha256": "8b01e891523d0540b1722e02824a43adfbfbca5d9eac689d24defb7839501319",
+        "raw_bytes": 18902999,
+        "gzip_sha256": "e067677c61e2495529b10debb0a5df9eac6a42fc7896447e1f567c219fa716bf",
+        "gzip_bytes": 5147927
+      },
+      "retained_source_build_files": {
+        "main.rs": {
+          "sha256": "602b8236e5464132ba499b8d987dab05dfd935479aeeff3f58b1b8c571e11270",
+          "bytes": 42895
+        },
+        "Cargo.toml": {
+          "sha256": "fee813867e36b514df4fb97014ac33804e230882060f83fed54a15bd3eb5dbb3",
+          "bytes": 1077
+        },
+        "Cargo.lock": {
+          "sha256": "5ebefb38cecc53e5d9d9277c3f02a19b3488b3373890021232ca14f09d125ee7",
+          "bytes": 16519
+        },
+        "build.log": {
+          "sha256": "e4c4ecea3a4b578053cad79142de1ca5813403326636e5b58fd5e37ebf785a6b",
+          "bytes": 1418
+        }
+      }
+    },
+    {
+      "id": "state-lifecycle",
+      "base_native_source": "state-hardened-original",
+      "source_directory": "state-lifecycle-cohort",
+      "summary": "state-lifecycle/summary.json",
+      "checks": 42,
+      "failed_checks": 1,
+      "scenarios": 10,
+      "trajectories": {
+        "path": "state-lifecycle/trajectories.jsonl.gz",
+        "raw_sha256": "f5680d4937b563650bb704c36708473b71e66d6feea210d198c9dcf3efcb05a1",
+        "raw_bytes": 3412658,
+        "gzip_sha256": "528aa7006b7f8e4ad1af28141e7442bbc7c9cd7bf4489977ead63b160c553e2c",
+        "gzip_bytes": 497415
+      },
+      "retained_source_build_files": {
+        "main.rs": {
+          "sha256": "a12363076c132443e12813462674c4aafb7a7c53506fda6f78b8742e1f86e591",
+          "bytes": 31446
+        },
+        "Cargo.toml": {
+          "sha256": "4f816b015ee6c3542c588c89e3c29e7a815b0ef3c7b0802ac1271a98ab76dd7c",
+          "bytes": 1078
+        },
+        "Cargo.lock": {
+          "sha256": "46af85b27c15fbec071ca8070f48131a81f99952439ae81f5959196592d0715d",
+          "bytes": 16520
+        },
+        "build.log": {
+          "sha256": "aa248d81b2389f8cd7b7dfa17ad42554fdfda1007a0631fdc5166a366956001a",
+          "bytes": 1738
+        }
+      }
+    },
+    {
+      "id": "planar-joint-control",
+      "base_native_source": "separate2Dfeatureunion",
+      "source_directory": "planar-joints-control",
+      "summary": "planar-joint-control/summary.json",
+      "checks": 20,
+      "failed_checks": 5,
+      "scenarios": 4,
+      "trajectories": {
+        "path": "planar-joint-control/trajectories.jsonl.gz",
+        "raw_sha256": "551cd0fcea069433e34a3252ed8d358f38bd683ad6dafe758419f7bfdea0837f",
+        "raw_bytes": 8375271,
+        "gzip_sha256": "8560cd9cf2715eba6db971a40b520bfdabd27be4001b6521e72fddcb12b81264",
+        "gzip_bytes": 1851235
+      },
+      "retained_source_build_files": {
+        "build.log": {
+          "sha256": "ff9ab2ff6e63a054aa12e7fedbae3d8cce3486b9dbe3216bf1d856691f06cfc3",
+          "bytes": 261
+        }
+      }
+    },
+    {
+      "id": "planar-joint-corrected",
+      "base_native_source": "separate2Dfeatureunion",
+      "source_directory": "planar-joints",
+      "summary": "planar-joint-corrected/summary.json",
+      "checks": 20,
+      "failed_checks": 2,
+      "scenarios": 4,
+      "trajectories": {
+        "path": "planar-joint-corrected/trajectories.jsonl.gz",
+        "raw_sha256": "27dc9044d41fe2653619271df92ac852d5dfda4fdbb7d9dbffedf84a790fc0d1",
+        "raw_bytes": 8375293,
+        "gzip_sha256": "82d8c98d75924e6b208ac694168ac28efad914ee235bff19638454779ed8e3c6",
+        "gzip_bytes": 1844508
+      },
+      "retained_source_build_files": {
+        "joint_constraint_helper.rs": {
+          "sha256": "24ae5229f1184722b10570d394d4b9aca3dd2c19327e4873632b47793f2ddfe1",
+          "bytes": 32133
+        },
+        "main.rs": {
+          "sha256": "8a7fb4adfdf3323a8a51bf4cecf9ee3d6d78eeca6fcef2abf409ed168dcf8458",
+          "bytes": 4732
+        },
+        "solve.rs": {
+          "sha256": "be3bf83fad6e83ca8077aff62bb8a1d3de8783862e8298670ac1d28186b12776",
+          "bytes": 21806
+        },
+        "joint_constraint_builder.rs": {
+          "sha256": "e18119de20ee44990a5d6e99ef2e8b332238230f621fe1484a5d19da14ceeb6e",
+          "bytes": 19055
+        },
+        "joint_velocity_constraint.rs": {
+          "sha256": "4319d48d1f4f2ddf297196fc792056c931ae68be87e79c826443c654cacd8dd0",
+          "bytes": 18938
+        },
+        "Cargo.toml": {
+          "sha256": "f0fe9e0f419fea5ba6e5f13787c9a089321cd2f90f9eca60bfede1489161c05a",
+          "bytes": 1072
+        },
+        "Cargo.lock": {
+          "sha256": "9f1ca0933481f8b6804369407385f16deee69f2066847206d88f0eb72d9db078",
+          "bytes": 15366
+        },
+        "features.json": {
+          "sha256": "fcb1810898f37db716fd4e2296848d3df0b4e4c2cfd153bb7bf7ffd0eb67bc28",
+          "bytes": 1199
+        },
+        "momentum-patch.json": {
+          "sha256": "6b65747a83d163c4b6aadc1ac3f4b1208f5101465827e39202b19191dea6c74e",
+          "bytes": 4240
+        },
+        "build.log": {
+          "sha256": "adfd77184ae08e467f6db0653bf84222da597513ed55c39d2b8d9155c9b446d5",
+          "bytes": 1159
+        }
+      }
+    }
+  ]
+}

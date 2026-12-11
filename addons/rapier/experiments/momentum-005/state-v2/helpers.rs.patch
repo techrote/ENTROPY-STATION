@@ -1,0 +1,20 @@
+--- a/src/dynamics/solver/staged_island_solver/helpers.rs
++++ b/src/dynamics/solver/staged_island_solver/helpers.rs
+@@ -72,6 +72,17 @@
+         self.solver_vels_increment.clear();
+         self.solver_vels_increment
+             .resize(aligned_solver_bodies_len, SolverVel::zero());
++
++        // Multibody, soft and padding slots retain the original integrators.
++        self.solver_translation.clear();
++        self.solver_translation.resize(aligned_solver_bodies_len,
++            crate::dynamics::solver::velocity_solver::TranslationParams::default());
++        #[cfg(feature = "dim2")]
++        {
++            self.solver_planar.clear();
++            self.solver_planar.resize(aligned_solver_bodies_len,
++                crate::dynamics::solver::velocity_solver::PlanarParams::default());
++        }
+ 
+         // Reset every step so multibody/padding slots (which the body-copy stage
+         // skips) read as gyro-disabled.

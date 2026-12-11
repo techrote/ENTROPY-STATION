@@ -1,0 +1,23 @@
+{
+  "status": "HARNESS_CORRECTED",
+  "initial_error": "Authentication parser expected incorrect ES_PHYSICAL_EXPORT_RESULT marker; actual fixture emits ES_EXPORTED_RESULT",
+  "actual_export_process_returncode": 0,
+  "actual_export_result": {
+    "actor_authorities": 1,
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 6,
+    "engine": "4.7.2-stable (official)",
+    "failures": 0,
+    "is_exported": true,
+    "physical_dock": true,
+    "rapier_version_2d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+    "rapier_version_3d": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-cooperative-join",
+    "scene_initialized": true,
+    "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+    "suite": "export"
+  },
+  "initial_log_sha256": "baf33cbda96b6f504fb6b8a29dd07dc3d1a1ccafba6ac92a2e60670c44fa69f6",
+  "correction": "Read exact original ES_EXPORTED_RESULT protocol; do not modify fixture or acceptance bounds",
+  "current_log_matches_initial_sha256": true
+}

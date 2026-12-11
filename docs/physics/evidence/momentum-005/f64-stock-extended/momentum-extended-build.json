@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "experiment": "native-momentum-005-extended",
+  "status": "BUILT_NOT_PHYSICS_QUALIFIED",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "mode": "stock",
+  "precision": "f64",
+  "base_receipt_sha256": "a2fd1c34bb1ba7e467a0f55f54a2248be26b58101a66559a9b2361528f580a81",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "metadata",
+        "--offline",
+        "--format-version=1"
+      ],
+      "working_directory": "/workspace/scratch/9e5d3d50aae9/momentum-native-005-f64-stock/extended-probe-e943aca3766f",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.10364473200024804,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "extended-metadata.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--locked",
+        "--offline"
+      ],
+      "working_directory": "/workspace/scratch/9e5d3d50aae9/momentum-native-005-f64-stock/extended-probe-e943aca3766f",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 1.3984335939999255,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "compile-extended.log"
+    }
+  ],
+  "original_probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+  "extension_sha256": "e943aca3766f8ee136df06dbcf740426dfb60a886de1a45d4f9a7c9d308e63c1",
+  "generated_source_sha256": "0fb7e78b67cb46b3cf9e978857e540551887a71f5b6de7f812b926c9d73f301a",
+  "source_generation": "rename historical fn main to historical_main; append exact extension",
+  "selected_backend_changed": false,
+  "historical_executable_preserved": true,
+  "executable": "/workspace/scratch/9e5d3d50aae9/momentum-native-005-f64-stock/e943aca3766f-entropy-native-momentum-causal",
+  "executable_sha256": "956671d41096117775f5592ae4b5e40e351abb920a700db612448623a7d61a7e"
+}

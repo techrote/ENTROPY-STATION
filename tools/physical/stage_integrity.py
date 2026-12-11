@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 from typing import Any
+from native_candidate import verify_native_override
 
 EXECUTABLE_SOURCE_SUFFIXES = {".gd", ".gdshader", ".tscn", ".tres", ".gdextension", ".scn", ".res"}
 GENERATED_DIRECTORIES = {".godot", "__pycache__", ".pytest_cache", ".mypy_cache", "artifacts"}
@@ -277,6 +278,11 @@ def verify_stage(stage: Path | str) -> dict:
         if relative in expected_files:
             raise StageIntegrityError("Duplicate installed dependency path: " + relative)
         expected_files[relative] = _digest(row.get("sha256"), relative)
+    try:
+        native_replacements = verify_native_override(root, receipt)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        raise StageIntegrityError("Native candidate provenance failed: " + str(exc)) from exc
+    expected_files.update(native_replacements)
     layouts = []
     if (root / "export-library-layout.json").exists():
         layouts = _json(_file(root, "export-library-layout.json"))
@@ -365,6 +371,8 @@ def verify_stage(stage: Path | str) -> dict:
         "source_files_verified": len(manifest), "generated_project_verified": project_layout is not None,
         "engine_binary": {"path": str(engine), "sha256": engine_actual},
         "dependency_files_verified": len(expected_files), "native_libraries_renamed": native_count,
+        "native_candidate_libraries_verified": len(native_replacements),
+        "native_candidate": receipt.get("native_candidate"),
         "extension_descriptors_transformed": descriptor_count,
         "texture_import_metadata_transformed": len(import_transformations),
         "texture_import_metadata": import_evidence,

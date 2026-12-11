@@ -1,0 +1,14 @@
+Initialize godot-rust (API v4.8.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Initialize godot-rust (API v4.8.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.36.1-es-api-custom-4-8-005[39m[0m
+[92mPHYSICS ENGINE 3D: Rapier3D v0.36.1-es-api-custom-4-8-005[39m[0m
+WARNING: An input event object is being parsed more than once in the same frame, which is unsafe.
+If you are generating events in a script, you have to instantiate a new event instead of sending the same one more than once, unless the original one was sent on an earlier frame.
+You can call duplicate() on the event to get a new instance with identical values.
+     at: parse_input_event (core/input/input.cpp:1646)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/physical/actors_lab_smoke.gd:43)
+         [1] _step (res://tests/physical/actors_lab_smoke.gd:22)
+ES_PHYSICAL_RESULT {"backend_2d":"RapierPhysicsServer2D","backend_3d":"RapierPhysicsServer3D","checks":15,"evidence_class":"headless_functional_no_visual_or_hardware_acceptance","failures":0,"retained_failures":[],"suite":"actors_lab"}

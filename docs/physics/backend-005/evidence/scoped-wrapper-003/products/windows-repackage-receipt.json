@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "PRODUCT_REPACK_AND_LAUNCH_PASS",
+  "platform": "windows",
+  "upstream": {
+    "run_id": 48858806038,
+    "source_commit": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+    "physical_source": "acad51dde37f5440f823df06dad2811389b353e2",
+    "retained_collision_failures": 2,
+    "global_physics_qualified": false,
+    "owner_hardware_acceptance": "NOT_RUN",
+    "campaign": "D047",
+    "qualification_scope": "Draft/HOLD scoped reciprocal-support evaluator with capsule-only contact corrections; no global physical acceptance. This operation authenticates and repackages existing payload bytes, then checks the actual reciprocal launcher headlessly.",
+    "additional_scientific_limits": "The full 3737-check application population retains two angular-momentum failures. Advanced native operational and common-frame populations remain adverse; consult the separate exact-source OS evidence. Headless launch does not establish GUI/rendering or owner-hardware acceptance.",
+    "supplementary_scientific_evidence": [
+      {
+        "kind": "checkout_to_physical_source_equality",
+        "url": "https://github.com/techrote/ENTROPY-STATION/blob/bd4bf49b33c7f04b13cbdd7ba9c8c5fe23dc31c0/docs/physics/backend-005/evidence/scoped-wrapper-003/checkout-physical-source-equality.json"
+      },
+      {
+        "kind": "independent_linux_advanced_audit",
+        "source_commit": "d198cfc6c6f5b913d0349b71e1bf303005cd1e26",
+        "url": "https://github.com/techrote/ENTROPY-STATION/blob/d198cfc6c6f5b913d0349b71e1bf303005cd1e26/docs/physics/evidence/collision-completion-002/d047-linux-audit/receipt.json"
+      }
+    ],
+    "artifact_id": 16562913011,
+    "sha256": "4341344e9daab9f7f2b3b7a6fbc54d58509deeb3412092c38bb7fb0066370456",
+    "bytes": 112177277,
+    "science_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48858806038/artifacts/16562913011"
+  },
+  "product_manifest_sha256": "47bd4196d1227f4bc2304771b310f92f1b4b8495389e96c88d0bf51cc112a7b9",
+  "payload_files": 510,
+  "source_payload_files": 507,
+  "source_payload_bytes_changed": false,
+  "reciprocal_launcher": "PLAY-RECIPROCAL-SUPPORT.bat",
+  "launch_command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "PLAY-RECIPROCAL-SUPPORT.bat",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "--log-file",
+    "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\product-evidence\\windows\\product-engine.log",
+    "--",
+    "--physical-export-smoke"
+  ],
+  "launch_result": {
+    "actor_authorities": 1,
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 7,
+    "engine": "4.7.2-stable (official)",
+    "failures": 0,
+    "is_exported": true,
+    "physical_dock": true,
+    "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d",
+    "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d",
+    "reciprocal_support_active": true,
+    "reciprocal_support_requested": true,
+    "scene_initialized": true,
+    "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+    "suite": "export"
+  },
+  "returncode": 0,
+  "headless": true,
+  "actual_reciprocal_launcher_used": true,
+  "ordinary_launcher_freshly_executed": false,
+  "gui_rendering_observation": "NOT_RUN",
+  "owner_hardware_acceptance": "NOT_RUN",
+  "launch_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine_log_sha256": "b33b94ee41f3fd764e5276f18ed94f05e2a8e364a0d96e72692684f231b14232",
+  "qualification_scope": "Packaging layout and unchanged launcher only; no new physics qualification"
+}

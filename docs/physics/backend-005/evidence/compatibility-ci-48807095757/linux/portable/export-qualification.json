@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "platform": "linux",
+  "engine": "4.8-stable",
+  "source": {
+    "commit": "c48a96d7c0fff5b4e81d298d2aa439a4a286e0e3",
+    "tree": "9d6f4544a78fc3346cabc8e68b318a77d85f35c9",
+    "dirty": false,
+    "content_sha256": "5ba97adf4c673e6b1517821335130d2dc0616a08175a68c7220607142fa66178",
+    "file_count": 243
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "hardware_acceptance": false,
+  "checks": [
+    {
+      "command": [
+        "/home/runner/work/_temp/es-compat-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/_temp/es-48-export-stage",
+        "--editor",
+        "--import"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 2.418915255999991,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "import.log"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/es-compat-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/_temp/es-48-export-stage",
+        "--script",
+        "res://tools/physical/prepare_export.gd"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.16420427299999574,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "stage_settings.log"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/es-compat-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/_temp/es-48-export-stage",
+        "--script",
+        "res://tools/physical/write_engine_notices.gd"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.16432092900004136,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "engine_notices.log"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/es-compat-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/_temp/es-48-export-stage",
+        "--editor",
+        "--export-release",
+        "Physical Linux",
+        "/tmp/entropy-portable-build-ssrl_pzo/EntropyStation/EntropyStation.x86_64"
+      ],
+      "working_directory": null,
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 2.704355082999996,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "export.log"
+    },
+    {
+      "command": [
+        "/tmp/entropy extracted portable y9rof2kh/EntropyStation/EntropyStation.x86_64",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--",
+        "--physical-export-smoke"
+      ],
+      "working_directory": "/tmp/entropy extracted portable y9rof2kh/EntropyStation",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.2646669480000128,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "extracted-export.log",
+      "timing_mode": "accelerated_fixed_fps_60_export_startup_only",
+      "hardware_performance_accepted": false
+    }
+  ],
+  "failures": [],
+  "stage_integrity_before_export": {
+    "schema_version": 2,
+    "accepted": true,
+    "evidence_class": "stage_byte_integrity",
+    "stage_schema_version": 2,
+    "generated_configuration": {
+      "status": "generated_configuration_verified",
+      "files_verified": 2,
+      "stage_schema_version": 2,
+      "sha256": {
+        "override.cfg": "4148207844392208135313c1662940bb674d92e2999f161bf08ab105cb396fbc",
+        ".godot/extension_list.cfg": "226859dd94bdde44d3a5f21e9935af46feb31a2bca6e91e150b2cbdc922034d6"
+      },
+      "override_removed_for_export": false,
+      "removed_override_sha256": null,
+      "project_generator_source": null,
+      "extension_registry_regenerated": false,
+      "registered_extension_paths": [
+        "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+        "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+      ],
+      "extension_registry_layout": null
+    },
+    "source": {
+      "commit": "c48a96d7c0fff5b4e81d298d2aa439a4a286e0e3",
+      "tree": "9d6f4544a78fc3346cabc8e68b318a77d85f35c9",
+      "dirty": false,
+      "content_sha256": "5ba97adf4c673e6b1517821335130d2dc0616a08175a68c7220607142fa66178",
+      "file_count": 243
+    },
+    "source_manifest_sha256": "5ba97adf4c673e6b1517821335130d2dc0616a08175a68c7220607142fa66178",
+    "source_files_verified": 243,
+    "generated_project_verified": false,
+    "engine_binary": {
+      "path": "/home/runner/work/_temp/es-compat-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+      "sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+    },
+    "dependency_files_verified": 104,
+    "native_libraries_renamed": 0,
+    "native_candidate_libraries_verified": 4,
+    "native_candidate": {
+      "schema_version": 1,
+      "candidate_id": "es-api-custom-4-8-005",
+      "manifest_path": "native-candidate.json",
+      "manifest_sha256": "1e137a64e4caa4a5d5f9883913074561c623dba19b91eb1a808feeebb79b0b29",
+      "build_receipt_path": "native-candidate-build.json",
+      "build_receipt_sha256": "c7f8b5293e5aa299a746fc87f974136e392e9839f1a68b6a6f1fcc8a896b4f23",
+      "files": [
+        {
+          "path": "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "2d",
+          "role": "runtime",
+          "stock_sha256": "f07d1c47f36004d717d62fc59052f520e4fee5a17f9ae410615e364f0d402b3a",
+          "sha256": "e1cfb8d96029657efefaf19ea6152487b32c35a7a3cf6efe5040f13c34a24343",
+          "bytes": 11673056
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "2d",
+          "role": "editor",
+          "stock_sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+          "sha256": "20a5745f8b65cc85814223e5e5fb750569fb75f26e90247264d87f6787d3b188",
+          "bytes": 11750080
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "3d",
+          "role": "runtime",
+          "stock_sha256": "d6e52548e65b27a2d34752de885a46e7ba1525f84172ae053f6c25e0a8475809",
+          "sha256": "3047bcee779248b226aab874e62a14d0e78f726fc9d83f462d5270207f1056d4",
+          "bytes": 12951224
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "3d",
+          "role": "editor",
+          "stock_sha256": "6a15133604f0aec2b3771c1e2ba951d95289ab901a11ecabe41cec9c65f63914",
+          "sha256": "ea7a340a2108af9ca199869e04563498e6b154d2115407842fd1fcb3cc5fa2b0",
+          "bytes": 13029264
+        }
+      ],
+      "source_files": [
+        {
+          "path": "native-candidate-sources/Cargo.candidate.toml",
+          "sha256": "33c499ea36d30b3f6fa9843d1c58f16be41c49de5822279f63ad4f3f65d12a80",
+          "bytes": 3366
+        },
+        {
+          "path": "native-candidate-sources/Cargo.original.lock",
+          "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+          "bytes": 30467
+        },
+        {
+          "path": "native-candidate-sources/Cargo.original.toml",
+          "sha256": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb",
+          "bytes": 3344
+        },
+        {
+          "path": "native-candidate-sources/Cargo.resolved.lock",
+          "sha256": "5e3ec5b9f8c96725267850c6901f8cc340e67cd206c52d56c5225bdad5d6da1f",
+          "bytes": 30489
+        },
+        {
+          "path": "native-candidate-sources/generated-api/extension_api.json",
+          "sha256": "c0be5e2f1eaf3243e32acaf7bce04c591bcae6a6cab1246c446db9c6e3e81af5",
+          "bytes": 7116095
+        },
+        {
+          "path": "native-candidate-sources/generated-api/gdextension_interface.h",
+          "sha256": "c312ed1dfe6bba973018f0937b38220069467c000ee2aa3f23c34997b56f299a",
+          "bytes": 142494
+        },
+        {
+          "path": "native-candidate-sources/godot-48-required-6dof-contract.json",
+          "sha256": "3f35d23e8e0bd6963f2739a4ea921d56f53db2b136331a79bd0f6e9b29247c67",
+          "bytes": 2952
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/COPYRIGHT-library.html",
+          "sha256": "af70aaabed1b73e872f14f9130db37e09f3f4d73a5f7c598b9173697a5d2729f",
+          "bytes": 425661
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/Apache-2.0.txt",
+          "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+          "bytes": 10280
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/BSD-2-Clause.txt",
+          "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+          "bytes": 1267
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/CC-BY-SA-4.0.txt",
+          "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+          "bytes": 20137
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/GCC-exception-3.1.txt",
+          "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54",
+          "bytes": 3320
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/GPL-2.0-only.txt",
+          "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af",
+          "bytes": 17642
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/GPL-3.0-or-later.txt",
+          "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2",
+          "bytes": 34795
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/ISC.txt",
+          "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381",
+          "bytes": 730
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/LLVM-exception.txt",
+          "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+          "bytes": 919
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/MIT.txt",
+          "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+          "bytes": 1078
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/NCSA.txt",
+          "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630",
+          "bytes": 1676
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/OFL-1.1.txt",
+          "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+          "bytes": 4016
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/Unicode-3.0.txt",
+          "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+          "bytes": 1995
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/notice-manifest.json",
+          "sha256": "12ff2404b151001e07d91ee3df0ad9557794e41a75b3f57b351d01a7c4c6e5b1",
+          "bytes": 2266
+        },
+        {
+          "path": "native-candidate-sources/wrapper-LICENSE",
+          "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+          "bytes": 1102
+        },
+        {
+          "path": "native-candidate-sources/wrapper-candidate/src/servers/rapier_physics_server_3d.rs",
+          "sha256": "b1dc3f7fa14e49b0de6c56924699dea733abadbc7c394bb92081ef11ab2370d4",
+          "bytes": 30965
+        },
+        {
+          "path": "native-candidate-sources/wrapper-compatibility.patch",
+          "sha256": "b7663c9bc59f9c9986125c5dfb122fbfd360a09e662e707d3a195a559d062dd2",
+          "bytes": 1217
+        },
+        {
+          "path": "native-candidate-sources/wrapper-original/src/servers/rapier_physics_server_3d.rs",
+          "sha256": "1783ae75113ad64fbaad550cc5b27e39124cf5586403fde48ea4611041d2c6f5",
+          "bytes": 29997
+        },
+        {
+          "path": "native-candidate-sources/wrapper.patch",
+          "sha256": "dd1e0c6ce88fee5ac1296edd365ffd4a043af05c06d78c45b4eb23536f4c83d5",
+          "bytes": 551
+        }
+      ],
+      "qualification": "IDENTITY_ONLY_NOT_PHYSICAL_ADMISSION"
+    },
+    "extension_descriptors_transformed": 0,
+    "texture_import_metadata_transformed": 0,
+    "texture_import_metadata": [],
+    "executable_source_files_inventoried": 107
+  },
+  "derived_notice_audit": {
+    "status": "PASS",
+    "manifest_sha256": "5cf10566287c60dec528b6c81a24622aadd31daf0c673dd27d0e129efcd4844a",
+    "registry_crates": 121,
+    "file_count": 351,
+    "wrapper_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "scope": "Conservative Cargo.lock source and notice coverage, not an independently reproduced native binary linkage inventory",
+    "manifest_relative_path": "addons/rapier/licenses/license-audit.json"
+  },
+  "native_library_layout": [
+    {
+      "dimension": "2d",
+      "upstream_path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "export_path": "addons/godot-rapier2d/bin/editor/libgodot_rapier2d.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "20a5745f8b65cc85814223e5e5fb750569fb75f26e90247264d87f6787d3b188",
+      "native_bytes_changed": false
+    },
+    {
+      "dimension": "2d",
+      "upstream_path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "export_path": "addons/godot-rapier2d/bin/editor/libgodot_rapier2d.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "a58cf939f87e6f10ca5a7a56f5e0d4d2d6b10603afed209acf3a98b710201fb7",
+      "native_bytes_changed": false
+    },
+    {
+      "dimension": "2d",
+      "upstream_path": "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "export_path": "addons/godot-rapier2d/bin/libgodot_rapier2d.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "e1cfb8d96029657efefaf19ea6152487b32c35a7a3cf6efe5040f13c34a24343",
+      "native_bytes_changed": false
+    },
+    {
+      "dimension": "2d",
+      "upstream_path": "addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "export_path": "addons/godot-rapier2d/bin/libgodot_rapier2d.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "8f5888da4b02af0f2266f5340d7de231a2ef5c5b3f8a04192e8490018fe43188",
+      "native_bytes_changed": false
+    },
+    {
+      "dimension": "2d",
+      "upstream_path": "addons/godot-rapier2d/godot-rapier2d.gdextension",
+      "export_path": "addons/godot-rapier2d/godot-rapier2d.gdextension",
+      "upstream_sha256": "fb9afa837b79fa97cd83a0e58236cd5001a2cc456b54a009a91b75c3082b62fa",
+      "sha256": "4a33dce60a9d9cbefecf73af823c63ceb4e096e5ff41d78006f44beef77c6d7b",
+      "transformation": "dimension-specific native library paths"
+    },
+    {
+      "dimension": "3d",
+      "upstream_path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "export_path": "addons/godot-rapier3d/bin/editor/libgodot_rapier3d.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "ea7a340a2108af9ca199869e04563498e6b154d2115407842fd1fcb3cc5fa2b0",
+      "native_bytes_changed": false
+    },
+    {
+      "dimension": "3d",
+      "upstream_path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "export_path": "addons/godot-rapier3d/bin/editor/libgodot_rapier3d.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "5e865d9cb5f7c49550a78554d840b4edc1bb8fd729b95737896e594c9a17bc87",
+      "native_bytes_changed": false
+    },
+    {
+      "dimension": "3d",
+      "upstream_path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "export_path": "addons/godot-rapier3d/bin/libgodot_rapier3d.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "3047bcee779248b226aab874e62a14d0e78f726fc9d83f462d5270207f1056d4",
+      "native_bytes_changed": false
+    },
+    {
+      "dimension": "3d",
+      "upstream_path": "addons/godot-rapier3d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "export_path": "addons/godot-rapier3d/bin/libgodot_rapier3d.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "3285559bedaed8932e4b8f8df3f317a9fae467a35d4b06a600c2bf0d95c83ffd",
+      "native_bytes_changed": false
+    },
+    {
+      "dimension": "3d",
+      "upstream_path": "addons/godot-rapier3d/godot-rapier3d.gdextension",
+      "export_path": "addons/godot-rapier3d/godot-rapier3d.gdextension",
+      "upstream_sha256": "f3b4df61f4f43fe96f2c93ecbbface6c584f65993761446b92baf8243f6b7c58",
+      "sha256": "7ae4a35b2709cd7aa5d72fec7c0418e5c91d090027130b27e6ab23d5b494db72",
+      "transformation": "dimension-specific native library paths"
+    }
+  ],
+  "templates": {
+    "archive": {
+      "name": "Godot_v4.8-stable_export_templates.tpz",
+      "url": "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz",
+      "expected_sha256": "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78",
+      "actual_sha256": "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78",
+      "bytes": 1351038273,
+      "reused_verified_cache": false
+    },
+    "installed": [
+      {
+        "path": "/home/runner/work/_temp/es-compat-cache/templates-4.8-stable/linux_debug.x86_64",
+        "sha256": "468475c29585905444a5d2e3bd46eddce28e047f0f1609f2f05a873d8e29616a"
+      },
+      {
+        "path": "/home/runner/work/_temp/es-compat-cache/templates-4.8-stable/linux_release.x86_64",
+        "sha256": "b82e14a8372e07ac58abf333459175bbe2c156e2c66258390dcc7adb4900a535"
+      },
+      {
+        "path": "/home/runner/work/_temp/es-compat-cache/templates-4.8-stable/version.txt",
+        "sha256": "e176cfdca00931c30c1f60a3958fd0003733c662b59e8d60e551c20c71373d4f"
+      }
+    ]
+  },
+  "import_metadata": [
+    {
+      "path": "addons/godot-rapier2d/icons/Fluid2D.svg.import",
+      "upstream_sha256": "f4624fa6418203f7d3f58a65703d450cd80f6900750736b72cd2b1215bdf5e2e",
+      "generated_sha256": "d4cfa5d9cb07d88c1d951bc21407c6003cacd64b9e9aa1b370117eb37038a531",
+      "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+      "transformation": "Godot texture import metadata regeneration"
+    },
+    {
+      "path": "addons/godot-rapier2d/icons/StateManager2D.svg.import",
+      "upstream_sha256": "3b4d1ae5b01aad5f1b62aef26fe06c09d6766d579e9d43bae3859b6686e644a0",
+      "generated_sha256": "ffebc258fa2d34816ece8b37a71198898a59b1a20ec33d18dc47a84273f753af",
+      "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+      "transformation": "Godot texture import metadata regeneration"
+    },
+    {
+      "path": "addons/godot-rapier2d/Radial2D.svg.import",
+      "upstream_sha256": "144414e0a3068759478e69d7af908620b3a396fb075944cf258cb5051d313d82",
+      "generated_sha256": "2d7c79eefdb4b9b8a07928f821113016d6f3245e6c0cb5135301eaa19e86f0e8",
+      "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+      "transformation": "Godot texture import metadata regeneration"
+    },
+    {
+      "path": "addons/godot-rapier2d/logo_square_2d.png.import",
+      "upstream_sha256": "2f5527b8bea78ee1ca403de3de46844b375a8f1fff140994171a75ebd79dfd07",
+      "generated_sha256": "c44a16fc5e1507ef07e7d2d675bef8a45c58827a611738d21f4ffa9f0d03b2f8",
+      "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+      "transformation": "Godot texture import metadata regeneration"
+    },
+    {
+      "path": "addons/godot-rapier3d/icons/Fluid3D.svg.import",
+      "upstream_sha256": "c7c5259a3b74f72a920c2daf18c37ede2e9643fc21126a3e30d5ed49be852d15",
+      "generated_sha256": "95d878e2665b5fe2619bec53fc8accf05430cf337cde55f2e7cccd5c1410df1b",
+      "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+      "transformation": "Godot texture import metadata regeneration"
+    },
+    {
+      "path": "addons/godot-rapier3d/icons/StateManager3D.svg.import",
+      "upstream_sha256": "a7bb62d10838735ae12b6a9186ec071bcec6076a3dac8440da8c810b3721b9d9",
+      "generated_sha256": "95b237e04f62f1a5b3df6c36779c6e6b544f0a513f4f289d2e0a83889879cb98",
+      "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+      "transformation": "Godot texture import metadata regeneration"
+    },
+    {
+      "path": "addons/godot-rapier3d/logo_square_3d.png.import",
+      "upstream_sha256": "c59966fb066ceb0842fe5802e7da628c81d1d8708cde969da6d59dcd86b5f4e1",
+      "generated_sha256": "87a1bae9164e720dfe72aadbe2b30a2edc8165b1d9bd00a42defa7a954421263",
+      "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+      "transformation": "Godot texture import metadata regeneration"
+    }
+  ],
+  "stage_integrity_after_configuration": {
+    "schema_version": 2,
+    "accepted": true,
+    "evidence_class": "stage_byte_integrity",
+    "stage_schema_version": 2,
+    "generated_configuration": {
+      "status": "generated_configuration_verified",
+      "files_verified": 1,
+      "stage_schema_version": 2,
+      "sha256": {
+        ".godot/extension_list.cfg": "226859dd94bdde44d3a5f21e9935af46feb31a2bca6e91e150b2cbdc922034d6"
+      },
+      "override_removed_for_export": true,
+      "removed_override_sha256": "4148207844392208135313c1662940bb674d92e2999f161bf08ab105cb396fbc",
+      "project_generator_source": {
+        "path": "tools/physical/prepare_export.gd",
+        "sha256": "5f52071d73bac3c2bd72e65db165fa42291728084f746581c05ffee45469f7e5"
+      },
+      "extension_registry_regenerated": false,
+      "registered_extension_paths": [
+        "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+        "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+      ],
+      "extension_registry_layout": null
+    },
+    "source": {
+      "commit": "c48a96d7c0fff5b4e81d298d2aa439a4a286e0e3",
+      "tree": "9d6f4544a78fc3346cabc8e68b318a77d85f35c9",
+      "dirty": false,
+      "content_sha256": "5ba97adf4c673e6b1517821335130d2dc0616a08175a68c7220607142fa66178",
+      "file_count": 243
+    },
+    "source_manifest_sha256": "5ba97adf4c673e6b1517821335130d2dc0616a08175a68c7220607142fa66178",
+    "source_files_verified": 243,
+    "generated_project_verified": true,
+    "engine_binary": {
+      "path": "/home/runner/work/_temp/es-compat-cache/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+      "sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+    },
+    "dependency_files_verified": 104,
+    "native_libraries_renamed": 8,
+    "native_candidate_libraries_verified": 4,
+    "native_candidate": {
+      "schema_version": 1,
+      "candidate_id": "es-api-custom-4-8-005",
+      "manifest_path": "native-candidate.json",
+      "manifest_sha256": "1e137a64e4caa4a5d5f9883913074561c623dba19b91eb1a808feeebb79b0b29",
+      "build_receipt_path": "native-candidate-build.json",
+      "build_receipt_sha256": "c7f8b5293e5aa299a746fc87f974136e392e9839f1a68b6a6f1fcc8a896b4f23",
+      "files": [
+        {
+          "path": "addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "2d",
+          "role": "runtime",
+          "stock_sha256": "f07d1c47f36004d717d62fc59052f520e4fee5a17f9ae410615e364f0d402b3a",
+          "sha256": "e1cfb8d96029657efefaf19ea6152487b32c35a7a3cf6efe5040f13c34a24343",
+          "bytes": 11673056
+        },
+        {
+          "path": "addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "2d",
+          "role": "editor",
+          "stock_sha256": "9ac402459932a4c69ecccdbba5e65c7691ddb36edd42acc5a2f130aed65c8d75",
+          "sha256": "20a5745f8b65cc85814223e5e5fb750569fb75f26e90247264d87f6787d3b188",
+          "bytes": 11750080
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "3d",
+          "role": "runtime",
+          "stock_sha256": "d6e52548e65b27a2d34752de885a46e7ba1525f84172ae053f6c25e0a8475809",
+          "sha256": "3047bcee779248b226aab874e62a14d0e78f726fc9d83f462d5270207f1056d4",
+          "bytes": 12951224
+        },
+        {
+          "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "dimension": "3d",
+          "role": "editor",
+          "stock_sha256": "6a15133604f0aec2b3771c1e2ba951d95289ab901a11ecabe41cec9c65f63914",
+          "sha256": "ea7a340a2108af9ca199869e04563498e6b154d2115407842fd1fcb3cc5fa2b0",
+          "bytes": 13029264
+        }
+      ],
+      "source_files": [
+        {
+          "path": "native-candidate-sources/Cargo.candidate.toml",
+          "sha256": "33c499ea36d30b3f6fa9843d1c58f16be41c49de5822279f63ad4f3f65d12a80",
+          "bytes": 3366
+        },
+        {
+          "path": "native-candidate-sources/Cargo.original.lock",
+          "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+          "bytes": 30467
+        },
+        {
+          "path": "native-candidate-sources/Cargo.original.toml",
+          "sha256": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb",
+          "bytes": 3344
+        },
+        {
+          "path": "native-candidate-sources/Cargo.resolved.lock",
+          "sha256": "5e3ec5b9f8c96725267850c6901f8cc340e67cd206c52d56c5225bdad5d6da1f",
+          "bytes": 30489
+        },
+        {
+          "path": "native-candidate-sources/generated-api/extension_api.json",
+          "sha256": "c0be5e2f1eaf3243e32acaf7bce04c591bcae6a6cab1246c446db9c6e3e81af5",
+          "bytes": 7116095
+        },
+        {
+          "path": "native-candidate-sources/generated-api/gdextension_interface.h",
+          "sha256": "c312ed1dfe6bba973018f0937b38220069467c000ee2aa3f23c34997b56f299a",
+          "bytes": 142494
+        },
+        {
+          "path": "native-candidate-sources/godot-48-required-6dof-contract.json",
+          "sha256": "3f35d23e8e0bd6963f2739a4ea921d56f53db2b136331a79bd0f6e9b29247c67",
+          "bytes": 2952
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/COPYRIGHT-library.html",
+          "sha256": "af70aaabed1b73e872f14f9130db37e09f3f4d73a5f7c598b9173697a5d2729f",
+          "bytes": 425661
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/Apache-2.0.txt",
+          "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+          "bytes": 10280
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/BSD-2-Clause.txt",
+          "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+          "bytes": 1267
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/CC-BY-SA-4.0.txt",
+          "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+          "bytes": 20137
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/GCC-exception-3.1.txt",
+          "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54",
+          "bytes": 3320
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/GPL-2.0-only.txt",
+          "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af",
+          "bytes": 17642
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/GPL-3.0-or-later.txt",
+          "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2",
+          "bytes": 34795
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/ISC.txt",
+          "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381",
+          "bytes": 730
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/LLVM-exception.txt",
+          "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+          "bytes": 919
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/MIT.txt",
+          "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+          "bytes": 1078
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/NCSA.txt",
+          "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630",
+          "bytes": 1676
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/OFL-1.1.txt",
+          "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+          "bytes": 4016
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/licenses/Unicode-3.0.txt",
+          "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+          "bytes": 1995
+        },
+        {
+          "path": "native-candidate-sources/toolchain-notices/notice-manifest.json",
+          "sha256": "12ff2404b151001e07d91ee3df0ad9557794e41a75b3f57b351d01a7c4c6e5b1",
+          "bytes": 2266
+        },
+        {
+          "path": "native-candidate-sources/wrapper-LICENSE",
+          "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+          "bytes": 1102
+        },
+        {
+          "path": "native-candidate-sources/wrapper-candidate/src/servers/rapier_physics_server_3d.rs",
+          "sha256": "b1dc3f7fa14e49b0de6c56924699dea733abadbc7c394bb92081ef11ab2370d4",
+          "bytes": 30965
+        },
+        {
+          "path": "native-candidate-sources/wrapper-compatibility.patch",
+          "sha256": "b7663c9bc59f9c9986125c5dfb122fbfd360a09e662e707d3a195a559d062dd2",
+          "bytes": 1217
+        },
+        {
+          "path": "native-candidate-sources/wrapper-original/src/servers/rapier_physics_server_3d.rs",
+          "sha256": "1783ae75113ad64fbaad550cc5b27e39124cf5586403fde48ea4611041d2c6f5",
+          "bytes": 29997
+        },
+        {
+          "path": "native-candidate-sources/wrapper.patch",
+          "sha256": "dd1e0c6ce88fee5ac1296edd365ffd4a043af05c06d78c45b4eb23536f4c83d5",
+          "bytes": 551
+        }
+      ],
+      "qualification": "IDENTITY_ONLY_NOT_PHYSICAL_ADMISSION"
+    },
+    "extension_descriptors_transformed": 2,
+    "texture_import_metadata_transformed": 7,
+    "texture_import_metadata": [
+      {
+        "path": "addons/godot-rapier2d/icons/Fluid2D.svg.import",
+        "upstream_sha256": "f4624fa6418203f7d3f58a65703d450cd80f6900750736b72cd2b1215bdf5e2e",
+        "generated_sha256": "d4cfa5d9cb07d88c1d951bc21407c6003cacd64b9e9aa1b370117eb37038a531",
+        "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+      },
+      {
+        "path": "addons/godot-rapier2d/icons/StateManager2D.svg.import",
+        "upstream_sha256": "3b4d1ae5b01aad5f1b62aef26fe06c09d6766d579e9d43bae3859b6686e644a0",
+        "generated_sha256": "ffebc258fa2d34816ece8b37a71198898a59b1a20ec33d18dc47a84273f753af",
+        "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+      },
+      {
+        "path": "addons/godot-rapier2d/Radial2D.svg.import",
+        "upstream_sha256": "144414e0a3068759478e69d7af908620b3a396fb075944cf258cb5051d313d82",
+        "generated_sha256": "2d7c79eefdb4b9b8a07928f821113016d6f3245e6c0cb5135301eaa19e86f0e8",
+        "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+      },
+      {
+        "path": "addons/godot-rapier2d/logo_square_2d.png.import",
+        "upstream_sha256": "2f5527b8bea78ee1ca403de3de46844b375a8f1fff140994171a75ebd79dfd07",
+        "generated_sha256": "c44a16fc5e1507ef07e7d2d675bef8a45c58827a611738d21f4ffa9f0d03b2f8",
+        "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+      },
+      {
+        "path": "addons/godot-rapier3d/icons/Fluid3D.svg.import",
+        "upstream_sha256": "c7c5259a3b74f72a920c2daf18c37ede2e9643fc21126a3e30d5ed49be852d15",
+        "generated_sha256": "95d878e2665b5fe2619bec53fc8accf05430cf337cde55f2e7cccd5c1410df1b",
+        "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+      },
+      {
+        "path": "addons/godot-rapier3d/icons/StateManager3D.svg.import",
+        "upstream_sha256": "a7bb62d10838735ae12b6a9186ec071bcec6076a3dac8440da8c810b3721b9d9",
+        "generated_sha256": "95b237e04f62f1a5b3df6c36779c6e6b544f0a513f4f289d2e0a83889879cb98",
+        "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+      },
+      {
+        "path": "addons/godot-rapier3d/logo_square_3d.png.import",
+        "upstream_sha256": "c59966fb066ceb0842fe5802e7da628c81d1d8708cde969da6d59dcd86b5f4e1",
+        "generated_sha256": "87a1bae9164e720dfe72aadbe2b30a2edc8165b1d9bd00a42defa7a954421263",
+        "generator_engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+      }
+    ],
+    "executable_source_files_inventoried": 107
+  },
+  "staged_notice_verification": {
+    "status": "PASS",
+    "manifest_sha256": "5cf10566287c60dec528b6c81a24622aadd31daf0c673dd27d0e129efcd4844a",
+    "registry_crates": 121,
+    "file_count": 351,
+    "wrapper_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "scope": "Conservative Cargo.lock source and notice coverage, not an independently reproduced native binary linkage inventory"
+  },
+  "packaged_notice_verification": {
+    "status": "PASS",
+    "manifest_sha256": "5cf10566287c60dec528b6c81a24622aadd31daf0c673dd27d0e129efcd4844a",
+    "registry_crates": 121,
+    "file_count": 351,
+    "wrapper_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "scope": "Conservative Cargo.lock source and notice coverage, not an independently reproduced native binary linkage inventory"
+  },
+  "rust_standard_library_notices": {
+    "schema_version": 1,
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)\nbinary: rustc\ncommit-hash: 4a4ef493e3a1488c6e321570238084b38948f6db\ncommit-date: 2026-03-02\nhost: x86_64-unknown-linux-gnu\nrelease: 1.94.0\nLLVM version: 21.1.8",
+    "scope": "Original compiler-distribution standard-library copyright and conservative license-text inventory; not a linkage map",
+    "files": {
+      "COPYRIGHT-library.html": {
+        "sha256": "af70aaabed1b73e872f14f9130db37e09f3f4d73a5f7c598b9173697a5d2729f",
+        "bytes": 425661
+      },
+      "licenses/Apache-2.0.txt": {
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "bytes": 10280
+      },
+      "licenses/BSD-2-Clause.txt": {
+        "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+        "bytes": 1267
+      },
+      "licenses/CC-BY-SA-4.0.txt": {
+        "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+        "bytes": 20137
+      },
+      "licenses/GCC-exception-3.1.txt": {
+        "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54",
+        "bytes": 3320
+      },
+      "licenses/GPL-2.0-only.txt": {
+        "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af",
+        "bytes": 17642
+      },
+      "licenses/GPL-3.0-or-later.txt": {
+        "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2",
+        "bytes": 34795
+      },
+      "licenses/ISC.txt": {
+        "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381",
+        "bytes": 730
+      },
+      "licenses/LLVM-exception.txt": {
+        "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+        "bytes": 919
+      },
+      "licenses/MIT.txt": {
+        "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+        "bytes": 1078
+      },
+      "licenses/NCSA.txt": {
+        "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630",
+        "bytes": 1676
+      },
+      "licenses/OFL-1.1.txt": {
+        "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+        "bytes": 4016
+      },
+      "licenses/Unicode-3.0.txt": {
+        "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+        "bytes": 1995
+      }
+    }
+  },
+  "exported_result": {
+    "actor_authorities": 1,
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 6,
+    "engine": "4.8-stable (official)",
+    "failures": 0,
+    "is_exported": true,
+    "physical_dock": true,
+    "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+    "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+    "scene_initialized": true,
+    "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+    "suite": "export"
+  },
+  "payload_files_verified": 408,
+  "extracted_from_zip": true,
+  "extracted_path_contains_spaces": true,
+  "archive": {
+    "file": "ENTROPY-STATION-Physical-linux-4.8-stable.zip",
+    "sha256": "6e92ae6adf7c245026bdaa7a047fc7d3561d12071e4e8a2680855bbd72d58ba1",
+    "bytes": 69058492
+  }
+}

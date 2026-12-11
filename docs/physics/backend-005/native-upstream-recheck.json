@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-11",
+  "scope": "Read-only official upstream history; no upstream changes adopted by the compatibility candidate",
+  "checks": {
+    "rapier_recent": {
+      "url": "https://api.github.com/repos/dimforge/rapier/commits?per_page=4",
+      "commits": [
+        {
+          "sha": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+          "date": "2026-10-10T12:08:56Z",
+          "title": "Release bevy_rapier v0.37.0 (#1036)"
+        },
+        {
+          "sha": "56c982eb671a6dbbd47ed2e5f97b8dc6afd63cd8",
+          "date": "2026-10-09T20:41:04Z",
+          "title": "feat: update bevy_rapier to bevy 0.20 (#1034)"
+        },
+        {
+          "sha": "3406750a38286a0d3c7d0f4be2f9d53153e81d90",
+          "date": "2026-10-06T19:12:04Z",
+          "title": "Release v0.36.1 (#1033)"
+        },
+        {
+          "sha": "0867d42eb95de8486a8b54c266aa44184e7c3bf3",
+          "date": "2026-10-06T07:42:38Z",
+          "title": "Add `NarrowPhase::set_query_dispatcher` (#999)"
+        }
+      ]
+    },
+    "parry_recent": {
+      "url": "https://api.github.com/repos/dimforge/parry/commits?per_page=4",
+      "commits": [
+        {
+          "sha": "b3c3584ce9be9bf6edb821fd7548b817087131ff",
+          "date": "2026-10-06T07:44:18Z",
+          "title": "Serialize custom workspaces using a placeholder"
+        },
+        {
+          "sha": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+          "date": "2026-09-18T19:18:43Z",
+          "title": "Release v0.31.1"
+        },
+        {
+          "sha": "e4340dce13dabd41ebc538a5308a4dc621dac1ec",
+          "date": "2026-09-18T19:18:43Z",
+          "title": "feat!: return the part's index from the CompositeShapeRef queries instead of overwriting the result's sub-shape"
+        },
+        {
+          "sha": "a7580ecdc457a3067de8fb8528e02b5635443908",
+          "date": "2026-09-18T15:37:25Z",
+          "title": "Release v0.31.0 (#448)"
+        }
+      ]
+    },
+    "rapier_ccd_history": {
+      "url": "https://api.github.com/repos/dimforge/rapier/commits?path=src/dynamics/ccd/ccd_solver.rs&per_page=6",
+      "commits": [
+        {
+          "sha": "79fd711a97fe42e7bd4a17ef48ef2e4e5e967cf6",
+          "date": "2026-09-24T13:18:00Z",
+          "title": "Fix various CCD and broad-phase related bugs (#1012)"
+        },
+        {
+          "sha": "28d0ba929b460597f0959fe600c7afd65612f6f9",
+          "date": "2026-09-19T19:28:26Z",
+          "title": "feat: add support for soft-bodies (#1010)"
+        },
+        {
+          "sha": "d90dd9569d749414905d05bcab483db7b42d8e4c",
+          "date": "2026-09-13T19:05:08Z",
+          "title": "Fix CCD fixed target cache invalidation (#1003)"
+        },
+        {
+          "sha": "e47f3957b9d84c7b41db32d5186ca594b273dcb8",
+          "date": "2026-08-02T23:11:03Z",
+          "title": "feat: switch to box2d-style CCD"
+        },
+        {
+          "sha": "a14c947143e5f597ac4c040e26015766bd9befb9",
+          "date": "2026-04-15T12:40:48Z",
+          "title": "fix(ccd): honor filter_contact_pair PhysicsHook during CCD (closes #754) (#929)"
+        },
+        {
+          "sha": "87c8cf7c872f26a677fa5d28d42fb82c27d59cf1",
+          "date": "2026-04-12T16:59:05Z",
+          "title": "feat: no-std support (#928)"
+        }
+      ]
+    },
+    "parry_capsule_history": {
+      "url": "https://api.github.com/repos/dimforge/parry/commits?path=src/query/contact_manifolds/contact_manifolds_capsule_capsule.rs&per_page=6",
+      "commits": [
+        {
+          "sha": "72f842d9dab8c3729d45ee9b26efe86fc744d1c1",
+          "date": "2026-01-09T15:40:29Z",
+          "title": "Migrate codebase to glam + release v0.26.0 (#401)"
+        },
+        {
+          "sha": "2fd523d55285a0dc318666e18b01570db2b09838",
+          "date": "2025-03-28T11:38:16Z",
+          "title": "Improve `no_std` compatibility (#330)"
+        },
+        {
+          "sha": "990d421136c1a8027a06ff523df95f2fa6160f37",
+          "date": "2024-06-23T15:07:07Z",
+          "title": "feat: implement concave polylines intersection (#210)"
+        },
+        {
+          "sha": "d1402ff9b3eff2496e2848e0c45c5b90d16d51a1",
+          "date": "2024-03-24T10:10:37Z",
+          "title": "chore: clippy fixes"
+        },
+        {
+          "sha": "6d1405d7bfae40c241ebb05b7b3ecdae7c23c525",
+          "date": "2023-08-05T16:48:06Z",
+          "title": "clippy: Fix needless borrow warnings."
+        },
+        {
+          "sha": "4aabe0647e53a48530c32e5cb200f733203ce6a2",
+          "date": "2022-10-30T10:46:08Z",
+          "title": "Fix 2D build"
+        }
+      ]
+    }
+  },
+  "selected_crate_vcs_metadata": {
+    "rapier3d_0_36_1": {
+      "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "dirty": true
+    },
+    "parry3d_0_31_1": {
+      "sha1": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+      "dirty": true
+    }
+  },
+  "interpretation": "No later upstream CCD or capsule-manifold correction appears in these retrieved file histories. Crate archives remain authenticated by Cargo.lock checksums; dirty=true is retained upstream publication metadata, not silently treated as a clean Git checkout."
+}

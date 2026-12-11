@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "status": "BOTH_DIMENSIONS_MATCHED_SCHEDULING_REGRESSION_PASS",
+  "source_module_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+  "rows": [
+    {
+      "mode": "control",
+      "dimension": "3d",
+      "source": {
+        "commit": "ee1ab7fd2f39ea796dbf1ed486f217dd63621be7",
+        "tree": "231944ff1fb9822a5fe3ef3168ca529002e84e67",
+        "dirty": false
+      },
+      "status": "COMPLETE_ADVERSE_CONTROL",
+      "checks": 4,
+      "passed": 3,
+      "failed": 1,
+      "expected_control_failure": true,
+      "threading_dependencies_equal_wrapper": true,
+      "patches": [
+        {
+          "source": "/workspace/scratch/9e5d3d50aae9/join-wrapper-control3d-work/rapier3d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "52596a5a2cce308f7712669ac55ca66e3d444e4bd476c63cb104750b93771c46",
+          "patch_sha256": "fb5ea25416775990829876921c92b1eff5c0b516c273c0c758134e144cdba534",
+          "test_source_sha256": "c5756bb9b2a77dd38b29762492fbe5c25bf25b74a330755b13d99b8c30f92dc1",
+          "production_behavior_changed": false
+        }
+      ],
+      "test_executable": {
+        "path": "native-join-tests",
+        "sha256": "754eead48e5251e2dc60f86c32859fbff018c4e9666d5bf56ff2c9961b8b8cce",
+        "bytes": 7088880
+      },
+      "test_run": {
+        "command": [
+          "cargo",
+          "+1.94.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--lib",
+          "entropy_join",
+          "--features",
+          "parallel,serde-serialize,enhanced-determinism",
+          "-j",
+          "2",
+          "--",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "working_directory": "/workspace/scratch/9e5d3d50aae9/join-wrapper-control3d-work/rapier3d",
+        "returncode": 101,
+        "process_returncode": 101,
+        "elapsed_s": 64.34611046000009,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "regression.log"
+      },
+      "environment": {
+        "CARGO_TARGET_DIR": "/workspace/scratch/9e5d3d50aae9/collision-join-target",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "elapsed_s": 73.25166420100004,
+      "threading_dependencies": [
+        {
+          "name": "crossbeam-deque",
+          "version": "0.8.8",
+          "sha256": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "crossbeam-epoch",
+          "version": "0.9.21",
+          "sha256": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "crossbeam-utils",
+          "version": "0.8.23",
+          "sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "rayon",
+          "version": "1.12.0",
+          "sha256": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "rayon-core",
+          "version": "1.13.0",
+          "sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+          "source_lock": "wrapper"
+        }
+      ],
+      "full_receipt_sha256": "9a4d1ed55ff9ee48ce1ac81d61952d85f8dfb0002b6e5c85598ff3770b477152"
+    },
+    {
+      "mode": "cooperative",
+      "dimension": "3d",
+      "source": {
+        "commit": "ee1ab7fd2f39ea796dbf1ed486f217dd63621be7",
+        "tree": "231944ff1fb9822a5fe3ef3168ca529002e84e67",
+        "dirty": false
+      },
+      "status": "COMPLETE_BOUNDED_PASS",
+      "checks": 4,
+      "passed": 4,
+      "failed": 0,
+      "expected_control_failure": false,
+      "threading_dependencies_equal_wrapper": true,
+      "patches": [
+        {
+          "source": "/workspace/scratch/9e5d3d50aae9/join-wrapper-candidate3d-work/rapier3d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "82f5f87812cd73fb3ece81f06a4992caf767300f6d3217f09ff6c2ebaafde595",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/workspace/scratch/9e5d3d50aae9/join-wrapper-candidate3d-work/rapier3d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "modified_sha256": "4ef9e84ab741b58d41397c471912c0379df66bbca34ed6b08b3b828739db6763",
+          "patch_sha256": "8aec1cf1a93f71949d281d37c9473e5b2d0190d1c52551f5f31f7a9aa235f4b6",
+          "test_source_sha256": "c5756bb9b2a77dd38b29762492fbe5c25bf25b74a330755b13d99b8c30f92dc1",
+          "production_behavior_changed": false
+        }
+      ],
+      "test_executable": {
+        "path": "native-join-tests",
+        "sha256": "ec499d71c6522beb70a5d4eba3042c873e259e186359fb4ad0de871125bf0ff0",
+        "bytes": 7072320
+      },
+      "test_run": {
+        "command": [
+          "cargo",
+          "+1.94.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--lib",
+          "entropy_join",
+          "--features",
+          "parallel,serde-serialize,enhanced-determinism",
+          "-j",
+          "2",
+          "--",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "working_directory": "/workspace/scratch/9e5d3d50aae9/join-wrapper-candidate3d-work/rapier3d",
+        "returncode": 0,
+        "process_returncode": 0,
+        "elapsed_s": 30.046291092000047,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "regression.log"
+      },
+      "environment": {
+        "CARGO_TARGET_DIR": "/workspace/scratch/9e5d3d50aae9/collision-join-target",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "elapsed_s": 37.91395199800036,
+      "threading_dependencies": [
+        {
+          "name": "crossbeam-deque",
+          "version": "0.8.8",
+          "sha256": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "crossbeam-epoch",
+          "version": "0.9.21",
+          "sha256": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "crossbeam-utils",
+          "version": "0.8.23",
+          "sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "rayon",
+          "version": "1.12.0",
+          "sha256": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "rayon-core",
+          "version": "1.13.0",
+          "sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+          "source_lock": "wrapper"
+        }
+      ],
+      "full_receipt_sha256": "1bd1c2e432d0438445ac42741ffd5aad5f18ddf36707b36abe1ad51407b64eb5"
+    },
+    {
+      "mode": "control",
+      "dimension": "2d",
+      "source": {
+        "commit": "ee1ab7fd2f39ea796dbf1ed486f217dd63621be7",
+        "tree": "231944ff1fb9822a5fe3ef3168ca529002e84e67",
+        "dirty": false
+      },
+      "status": "COMPLETE_ADVERSE_CONTROL",
+      "checks": 4,
+      "passed": 3,
+      "failed": 1,
+      "expected_control_failure": true,
+      "threading_dependencies_equal_wrapper": true,
+      "patches": [
+        {
+          "source": "/workspace/scratch/9e5d3d50aae9/join-wrapper-control2d-work/rapier2d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "52596a5a2cce308f7712669ac55ca66e3d444e4bd476c63cb104750b93771c46",
+          "patch_sha256": "4097b8e12d766b9c0db122e17287d70f9870795afc75c8d2293108dd23706753",
+          "test_source_sha256": "c5756bb9b2a77dd38b29762492fbe5c25bf25b74a330755b13d99b8c30f92dc1",
+          "production_behavior_changed": false
+        }
+      ],
+      "test_executable": {
+        "path": "native-join-tests",
+        "sha256": "f12ec67a3b04f58502c7340018aa9a55b7f9072aa177caed7c7b5e6ec69069bc",
+        "bytes": 6155600
+      },
+      "test_run": {
+        "command": [
+          "cargo",
+          "+1.94.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--lib",
+          "entropy_join",
+          "--features",
+          "parallel,serde-serialize,enhanced-determinism",
+          "-j",
+          "2",
+          "--",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "working_directory": "/workspace/scratch/9e5d3d50aae9/join-wrapper-control2d-work/rapier2d",
+        "returncode": 101,
+        "process_returncode": 101,
+        "elapsed_s": 43.705051251999976,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "regression.log"
+      },
+      "environment": {
+        "CARGO_TARGET_DIR": "/workspace/scratch/9e5d3d50aae9/collision-join-target",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "elapsed_s": 52.25896660199987,
+      "threading_dependencies": [
+        {
+          "name": "crossbeam-deque",
+          "version": "0.8.8",
+          "sha256": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "crossbeam-epoch",
+          "version": "0.9.21",
+          "sha256": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "crossbeam-utils",
+          "version": "0.8.23",
+          "sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "rayon",
+          "version": "1.12.0",
+          "sha256": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "rayon-core",
+          "version": "1.13.0",
+          "sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+          "source_lock": "wrapper"
+        }
+      ],
+      "full_receipt_sha256": "2a762553db1f2c3673a11a830bc22472c148ce5546126f99f0a0ef099fe4bb6c"
+    },
+    {
+      "mode": "cooperative",
+      "dimension": "2d",
+      "source": {
+        "commit": "ee1ab7fd2f39ea796dbf1ed486f217dd63621be7",
+        "tree": "231944ff1fb9822a5fe3ef3168ca529002e84e67",
+        "dirty": false
+      },
+      "status": "COMPLETE_BOUNDED_PASS",
+      "checks": 4,
+      "passed": 4,
+      "failed": 0,
+      "expected_control_failure": false,
+      "threading_dependencies_equal_wrapper": true,
+      "patches": [
+        {
+          "source": "/workspace/scratch/9e5d3d50aae9/join-wrapper-cooperative2d-work/rapier2d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "modified_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "patch_sha256": "ebf88ea45269d79a82f164df94840395cafe64e89acd8850188280fbd69e3469",
+          "fragment_sha256": "fc5504b56dfede7130038930b1b91e29d7b508eadb83045334310a8b6a7fbaf7",
+          "policy": "execute queued Rayon work while awaiting the existing deferred optimizer at its original join point",
+          "optimization_disabled": false,
+          "physical_solver_changed": false,
+          "disposition": "EXPERIMENTAL_HOLD"
+        },
+        {
+          "source": "/workspace/scratch/9e5d3d50aae9/join-wrapper-cooperative2d-work/rapier2d/src/pipeline/physics_pipeline/mod.rs",
+          "original_sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "modified_sha256": "4ef9e84ab741b58d41397c471912c0379df66bbca34ed6b08b3b828739db6763",
+          "patch_sha256": "f1c50f66999df583f2b97063795d5f95569a8dc22a7a6b9fce3960d81aa47799",
+          "test_source_sha256": "c5756bb9b2a77dd38b29762492fbe5c25bf25b74a330755b13d99b8c30f92dc1",
+          "production_behavior_changed": false
+        }
+      ],
+      "test_executable": {
+        "path": "native-join-tests",
+        "sha256": "11d46e884852d7af3c72e8c5863a5299ac47817794bc670bc2d37bf3f296304e",
+        "bytes": 6142360
+      },
+      "test_run": {
+        "command": [
+          "cargo",
+          "+1.94.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--lib",
+          "entropy_join",
+          "--features",
+          "parallel,serde-serialize,enhanced-determinism",
+          "-j",
+          "2",
+          "--",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "working_directory": "/workspace/scratch/9e5d3d50aae9/join-wrapper-cooperative2d-work/rapier2d",
+        "returncode": 0,
+        "process_returncode": 0,
+        "elapsed_s": 22.744468519999828,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "regression.log"
+      },
+      "environment": {
+        "CARGO_TARGET_DIR": "/workspace/scratch/9e5d3d50aae9/collision-join-target",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "elapsed_s": 29.351128858000266,
+      "threading_dependencies": [
+        {
+          "name": "crossbeam-deque",
+          "version": "0.8.8",
+          "sha256": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "crossbeam-epoch",
+          "version": "0.9.21",
+          "sha256": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "crossbeam-utils",
+          "version": "0.8.23",
+          "sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "rayon",
+          "version": "1.12.0",
+          "sha256": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+          "source_lock": "wrapper"
+        },
+        {
+          "name": "rayon-core",
+          "version": "1.13.0",
+          "sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+          "source_lock": "wrapper"
+        }
+      ],
+      "full_receipt_sha256": "5439a21f5fba05a4f3b89251a4d77843859364deefe49e0c8931dce0fc20984f"
+    }
+  ],
+  "raw_archive": {
+    "path": "native-bvh-join-005-raw.zip",
+    "sha256": "a8ebb07427643d637ae7b59831cef72dd11acbffaa1d0a386665b97e1ddf66ce",
+    "bytes": 3815551
+  },
+  "claims": [
+    "The exact native private join cannot progress its queued optimizer when its two-worker peer is occupied",
+    "Cooperative waiting completes the same native optimizer and restores an exactly equal Debug representation of its BVH",
+    "Completed-task, external-caller and disconnected-task controls retain their declared behavior"
+  ],
+  "limits": [
+    "The occupied-peer schedule is deliberately adversarial; normal two-worker executions can complete with the stock join",
+    "This proof does not identify the cause of a particular historical Windows timeout without matching stack or application evidence",
+    "Native role packages, original application scaling and numerical equivalence are separately qualified",
+    "Single observations of join latency are not throughput or frame-time claims"
+  ]
+}

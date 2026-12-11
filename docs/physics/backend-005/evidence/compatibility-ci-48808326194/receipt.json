@@ -1,0 +1,861 @@
+{
+  "schema_version": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "workflow_run": 48808326194,
+  "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194",
+  "source_commit": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+  "source_tree": "2714702845fc1836ee4e7fb6c8aa732f8acea0b7",
+  "scope": "Independent repeat of compatibility qualification; original retained raw reports are losslessly compressed, not reconstructed",
+  "rows": [
+    {
+      "platform": "linux",
+      "source": {
+        "commit": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+        "tree": "2714702845fc1836ee4e7fb6c8aa732f8acea0b7",
+        "dirty": false,
+        "content_sha256": "6ae010a4abf383bece63ac3e5688d9f0a98c8e8accf7eb5c67cd810b8bb9252f",
+        "file_count": 249
+      },
+      "artifact": {
+        "id": 16536357476,
+        "sha256": "6dbb1980f607b56f5a8bf10c5ca5be69424e2604760ec0ba9a33e91a42d5737f",
+        "bytes": 86084842,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16536357476"
+      },
+      "native_manifest_sha256": "f82eaf2cfcfa777494acfef28f3da9e9dc7878c94460e8e575c5e260f1401838",
+      "native_build_sha256": "98c50fed57eb12d8a3a5611cf93d99d2b462a5a23aad29ad4041c2a66fa47f93",
+      "native_files": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/libgodot_rapier.so",
+          "sha256": "e1cfb8d96029657efefaf19ea6152487b32c35a7a3cf6efe5040f13c34a24343",
+          "bytes": 11673056
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/libgodot_rapier.so",
+          "sha256": "20a5745f8b65cc85814223e5e5fb750569fb75f26e90247264d87f6787d3b188",
+          "bytes": 11750080
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "path": "binaries/3d/runtime/libgodot_rapier.so",
+          "sha256": "3047bcee779248b226aab874e62a14d0e78f726fc9d83f462d5270207f1056d4",
+          "bytes": 12951224
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "path": "binaries/3d/editor/libgodot_rapier.so",
+          "sha256": "ea7a340a2108af9ca199869e04563498e6b154d2115407842fd1fcb3cc5fa2b0",
+          "bytes": 13029264
+        }
+      ],
+      "application": {
+        "status": "CORE_PASS",
+        "original_checks": 1633,
+        "additional_compatibility_checks": 43,
+        "failures": [],
+        "timed_out_suites": []
+      },
+      "identity": [
+        {
+          "scope": "editor_registered_extension_classes",
+          "checks": 5,
+          "failures": 0
+        },
+        {
+          "scope": "active_runtime_physics_servers",
+          "checks": 5,
+          "failures": 0
+        }
+      ],
+      "adverse_collision": {
+        "checks": 207,
+        "failures": 32,
+        "suitability": "FAIL"
+      },
+      "export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.8-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+          "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "verified_payload_files": 408,
+        "extracted_path_contains_spaces": true,
+        "archive": {
+          "file": "ENTROPY-STATION-Physical-linux-4.8-stable-es-api-custom-4-8-005-f82eaf2cfcfa.zip",
+          "sha256": "ada2099e3106282e0857b51c3e016f6634ec5794d5f6e55755ef90ddfed4153b",
+          "bytes": 69063044
+        }
+      },
+      "repeat_build_comparison": {
+        "path": "linux/repeat-build-comparison.json",
+        "sha256": "58a978c91c4ad75177caddeced1bc24a6a04bfe4c85d00133f7ebb2f8dc003c5",
+        "all_complete_binaries_equal": true,
+        "all_differences_accounted_for": true
+      },
+      "files": {
+        "candidate/collision-adverse.log": {
+          "stored_path": "linux/candidate/collision-adverse.log.gz",
+          "stored_sha256": "eb4c132fb480c37e519789bb5a95367728a92b84c0cffce03ad087d9f0ad4473",
+          "original_sha256": "e34f7abefdcf61c8d16af114b282b2dcd1f93640630fbef526222f774aa7f710",
+          "original_bytes": 38396,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/dependency-install.json": {
+          "stored_path": "linux/candidate/dependency-install.json.gz",
+          "stored_sha256": "d76d2d189a48230f7254e586769141995d22b777d21edcbe034bed0728dfad6d",
+          "original_sha256": "6e66565179d9eb774b899a983975bcffcafe61689ef2db2e25b75d8d88ef329a",
+          "original_bytes": 21656,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/actors_lab.log": {
+          "stored_path": "linux/candidate/actors_lab.log.gz",
+          "stored_sha256": "a57a386f00e9031090a4bcd5a0417c3cabda302367489ea44e463836edae59d2",
+          "original_sha256": "4a4a6735073b8d9e9815a02739c8e17a9aeaacf1c2001d39d4a6dbd217d8d698",
+          "original_bytes": 1246,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/actors.log": {
+          "stored_path": "linux/candidate/actors.log.gz",
+          "stored_sha256": "d9dcb0e577e480e329e6bbc7461380a989d6835560f7c969cee37c09af77d75e",
+          "original_sha256": "a1ce403752d7a055aa244edd2c27fade815961191f0f9ae166bb1a5a78ed9b6a",
+          "original_bytes": 10507,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/domains.log": {
+          "stored_path": "linux/candidate/domains.log.gz",
+          "stored_sha256": "1f95273109990ca4769201d7ea8432df4d50c338d823ef0e39ce7419f2bedb97",
+          "original_sha256": "e80f882b190d93178bd1ca399bd7dafd3a594ba5a432abd74353e10fd59d7e42",
+          "original_bytes": 48600,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/engine-collision-adverse-result.json": {
+          "stored_path": "linux/candidate/engine-collision-adverse-result.json.gz",
+          "stored_sha256": "87c1bb2073eb390d09f3b534ae4b1d27e448bee5705fe9adb8bca2fe5b379335",
+          "original_sha256": "01c6ee75b1470be059f9102f7f2afe5cbed1822a67e5b9dd40466896501f9f07",
+          "original_bytes": 28870,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/engine-collision-adverse-trajectories.json": {
+          "stored_path": "linux/candidate/engine-collision-adverse-trajectories.json.gz",
+          "stored_sha256": "6164d2aacfac86a23ce7624b7cb9b66a020e733e34d57c02fcad92fba36c8b04",
+          "original_sha256": "e3c09875a974c260fb9b6de9b5f7f580e1a95475fc6b67fecc9d7ad012cb698b",
+          "original_bytes": 328494,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/engine.log": {
+          "stored_path": "linux/candidate/engine.log.gz",
+          "stored_sha256": "275e305bf1ca93f72e71db7b0c9756135ac9eed9c9f1f791c2d7a33093fea02c",
+          "original_sha256": "cbc358574d52084bd5a15b2a04bc228770ae29958ba8e6dd45968e927e517fda",
+          "original_bytes": 3829,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/expedition.log": {
+          "stored_path": "linux/candidate/expedition.log.gz",
+          "stored_sha256": "5311ea0782e47de8578b4a9ae5facf4939d1ec41e2900453bf27cf9f8338c7de",
+          "original_sha256": "164c65d8a77021cced742dbd592715f4fd82608ad1bf67e561e8bfea862fa2dc",
+          "original_bytes": 5355,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/expedition_variants.log": {
+          "stored_path": "linux/candidate/expedition_variants.log.gz",
+          "stored_sha256": "e94030ca1d35de56b8be5f5b572319f23ac34e8cfa91d21c2d7ede2647f687db",
+          "original_sha256": "3281e2f518d11bcb4bb65a12ae31539b11d0088a8ca0dea4f9135498dec17109",
+          "original_bytes": 5884,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/godot48_compatibility.log": {
+          "stored_path": "linux/candidate/godot48_compatibility.log.gz",
+          "stored_sha256": "e4f3d6d4ef189e9f20e43e6cc5c6a17550dca57b0377d1aa68b17b7503d5a6d6",
+          "original_sha256": "bd23a9d207b6aa1452b28d4a9241f85deeb779d48e3a7567890bb0b172ebe5d9",
+          "original_bytes": 4497,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/import-metadata-layout.json": {
+          "stored_path": "linux/candidate/import-metadata-layout.json.gz",
+          "stored_sha256": "bfced225bcbe0ddd9ac283d6e1cc6fe38fb494d33a5ae919542d8ce0c6df060e",
+          "original_sha256": "8cc6377185b60f7a9442b3f5c049ca55a3f0f9633c21d29953b10e771de5a3ba",
+          "original_bytes": 2954,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/import.log": {
+          "stored_path": "linux/candidate/import.log.gz",
+          "stored_sha256": "1bba234eafc779dbb85a905b838b558603d9c2b20d41fd49f6ee86d2bf13e285",
+          "original_sha256": "bee71b189243de8057a2508c03a6d9758124918476517d735099efcad2fb84b8",
+          "original_bytes": 10314,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/interpolation.log": {
+          "stored_path": "linux/candidate/interpolation.log.gz",
+          "stored_sha256": "86a3fc6ccdc7e25197372f7331c63419f8b838acbda220ad9f0007ce37d0a9a1",
+          "original_sha256": "767ef26d884d38ef466183d95b562dc9e7cfe26f4b183737d04e0cf17907e070",
+          "original_bytes": 648,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/native-identity-editor.log": {
+          "stored_path": "linux/candidate/native-identity-editor.log.gz",
+          "stored_sha256": "38cac6147cc7fdbb6bc9b67e8e5b9c4b348e1750fa7705e86f3cd000de3d60d7",
+          "original_sha256": "fd34dbab5ac85fe75aa63ce02e57298ef5925d9108e9e0805284ca4f28dd7a18",
+          "original_bytes": 2471,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/native-identity-runtime.log": {
+          "stored_path": "linux/candidate/native-identity-runtime.log.gz",
+          "stored_sha256": "3282aaaa0440540571999628632f0e406afb52cd5bf6b6f86d9f1ef7c57fd4e6",
+          "original_sha256": "40971adc3b14de8742d0803163605823c02e17521b7a302b0b6ae5a0b3843a64",
+          "original_bytes": 1093,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/physical-stage.json": {
+          "stored_path": "linux/candidate/physical-stage.json.gz",
+          "stored_sha256": "1c86af7b39ec6ca51cdf9e12cd85a7e409c5ce18ec58991d477980b3d11b209e",
+          "original_sha256": "6e6b8d028b011e7e31f2c577ca4c7357994bab4c227a8888dbfc0b8fa88355e3",
+          "original_bytes": 30936,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/qualification-progress.json": {
+          "stored_path": "linux/candidate/qualification-progress.json.gz",
+          "stored_sha256": "4f35ff2e5a6f8fb02c1edece940d1fb05359e9f89750d1dfeaeef18ccfa864da",
+          "original_sha256": "5074e1cd14ebff589fd4acab24a783014d0312fddc7f4c21531797aba4817be9",
+          "original_bytes": 243766,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/physical-source-files.json": {
+          "stored_path": "linux/candidate/physical-source-files.json.gz",
+          "stored_sha256": "d43f561a78afba4d2daab4c765963c9ff8641dadb7d7d7c7c9498473467203e4",
+          "original_sha256": "6ae010a4abf383bece63ac3e5688d9f0a98c8e8accf7eb5c67cd810b8bb9252f",
+          "original_bytes": 28076,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/qualification.json": {
+          "stored_path": "linux/candidate/qualification.json.gz",
+          "stored_sha256": "3fce2e0f55c73410493bc0de8af2bb7f784b79cc27a4047f6d1f248f06e2461e",
+          "original_sha256": "2c1196664b0586b2aa99dbda714b8990bd08e33925a571b88c38673b3d6685aa",
+          "original_bytes": 288235,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft.log": {
+          "stored_path": "linux/candidate/spacecraft.log.gz",
+          "stored_sha256": "5d36df2fb26a43d24abfdbb94baccc927241c182eb8856f523b364e19784337f",
+          "original_sha256": "566d65aca8e32722bf588e7d81ce38422083983a86bd8becc108d5e82a0f4a03",
+          "original_bytes": 1758,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_assembly.log": {
+          "stored_path": "linux/candidate/spacecraft_assembly.log.gz",
+          "stored_sha256": "83e7cc9f352c8d7ea113ba9912cc2626c809bd1a41f0000ec0f2bd64a0d3d906",
+          "original_sha256": "d60b29de6892b107eaae6304773a18a9bdd6cafa953bfe1da5284a2b44891c35",
+          "original_bytes": 1027,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_crew.log": {
+          "stored_path": "linux/candidate/spacecraft_crew.log.gz",
+          "stored_sha256": "9c9e4b9d4a0cdb3caab50b74b88fb87fd72fde38b0dd0fc065cf97e7275616d2",
+          "original_sha256": "605192b3ec20507d671102a845fd7322509a0cf182ff42cb4a0db13896b2feab",
+          "original_bytes": 3395,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_scaling.log": {
+          "stored_path": "linux/candidate/spacecraft_scaling.log.gz",
+          "stored_sha256": "ba50ab42dc03f610e5a8d90c6680cfc7f08f39f36e6e8e25b7502d0218d753d4",
+          "original_sha256": "d86ee69cc91041cfb2c0c20373f1d62d78d8ab240fde9a0096d51e82c72247fe",
+          "original_bytes": 11472,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_state.log": {
+          "stored_path": "linux/candidate/spacecraft_state.log.gz",
+          "stored_sha256": "b95e3639dc35cb7662c4d9791da6206d210d22a3e97e7fbbed66df9917344d6d",
+          "original_sha256": "50a917ddb8ef9ce396959f702a4006c8f397ea9c8d935b4870d947be69cd6d2c",
+          "original_bytes": 876,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_hatch.log": {
+          "stored_path": "linux/candidate/spacecraft_hatch.log.gz",
+          "stored_sha256": "985dec54e254a622c0ff49eecedb2670618366aaec238bd36cb61228df42a007",
+          "original_sha256": "add02d6ca34745b80a28f30fb30fc5a0fb41a1bac56a847d7a514fa6c6a9a41f",
+          "original_bytes": 753,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "compatibility-index.json": {
+          "stored_path": "linux/compatibility-index.json.gz",
+          "stored_sha256": "6444c03911eabf369743293edd36b01cc088ccd149f82641eb9b42a97765c900",
+          "original_sha256": "064a77396077b492201ef38e9e7764e62a0939ab553fdd82bbfff7fb2871c92a",
+          "original_bytes": 770,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "native/native-build.json": {
+          "stored_path": "linux/native/native-build.json.gz",
+          "stored_sha256": "ef8a87ed1237d3f9674d778466a046d57dc2d72cab5eceb91bb8332353a8ed9a",
+          "original_sha256": "98c50fed57eb12d8a3a5611cf93d99d2b462a5a23aad29ad4041c2a66fa47f93",
+          "original_bytes": 39699,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "native/native-candidate.json": {
+          "stored_path": "linux/native/native-candidate.json.gz",
+          "stored_sha256": "603205743b19f56cffc6b7be90e556a4501ebdede69145e863cba61b2592a904",
+          "original_sha256": "f82eaf2cfcfa777494acfef28f3da9e9dc7878c94460e8e575c5e260f1401838",
+          "original_bytes": 5892,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/engine_notices.log": {
+          "stored_path": "linux/portable/engine_notices.log.gz",
+          "stored_sha256": "1d5ad77b1823996783ad6284e620a16e12eb04381b3d5ebba5e5fd777d6b2803",
+          "original_sha256": "b675c51ce5b80b71773d05f1395182a6bce180e546cc7078748345f5e2a058fc",
+          "original_bytes": 503,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/export-qualification.json": {
+          "stored_path": "linux/portable/export-qualification.json.gz",
+          "stored_sha256": "bf0962ab236b69903eb30d1664fa219d24532ab1aae0a3c9df1c9a6e0d0531e4",
+          "original_sha256": "09be5bed36887d9ef9d9ba608936c4de291c6b3c5823b9917de21c100c1a8ea8",
+          "original_bytes": 37931,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/export.log": {
+          "stored_path": "linux/portable/export.log.gz",
+          "stored_sha256": "6ebd730ef45a7e153e57c53d1a22d0913821e4bc85154c192b4334dadc1021f1",
+          "original_sha256": "7d074fbdebcedf50331e43b0611f44ae747eefd4cb43c3e20265e85dccc9c383",
+          "original_bytes": 44531,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/extracted-export.log": {
+          "stored_path": "linux/portable/extracted-export.log.gz",
+          "stored_sha256": "68c27d568376b78c7dbd08c43218ac24f9fd5ade5de0f5910a15d266b4a2e89d",
+          "original_sha256": "59381eafcef7e84c38d11cd59993eb64136122189bbedf5cd2d320506cfe1c51",
+          "original_bytes": 841,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/stage_settings.log": {
+          "stored_path": "linux/portable/stage_settings.log.gz",
+          "stored_sha256": "c1a0b6956bd462bba3acb368dbcfc445a5952b06a749d4545c3670fe5970e238",
+          "original_sha256": "9348335babacd867d6a7973c64f11aee2ab9522982821f76635c8095505841d3",
+          "original_bytes": 479,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/import.log": {
+          "stored_path": "linux/portable/import.log.gz",
+          "stored_sha256": "1bba234eafc779dbb85a905b838b558603d9c2b20d41fd49f6ee86d2bf13e285",
+          "original_sha256": "bee71b189243de8057a2508c03a6d9758124918476517d735099efcad2fb84b8",
+          "original_bytes": 10314,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/import.log": {
+          "stored_path": "linux/stock/import.log.gz",
+          "stored_sha256": "d444bcdb9a83820ede5ba9fe9a537a09f5727776c7d3bee394119aff45f717db",
+          "original_sha256": "8bedc59b1014725e9bf9eaa9879120792f00dee25d1cf96c92cdaf70c0f10ea4",
+          "original_bytes": 11512,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/physical-source-files.json": {
+          "stored_path": "linux/stock/physical-source-files.json.gz",
+          "stored_sha256": "d43f561a78afba4d2daab4c765963c9ff8641dadb7d7d7c7c9498473467203e4",
+          "original_sha256": "6ae010a4abf383bece63ac3e5688d9f0a98c8e8accf7eb5c67cd810b8bb9252f",
+          "original_bytes": 28076,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/dependency-install.json": {
+          "stored_path": "linux/stock/dependency-install.json.gz",
+          "stored_sha256": "eab42c2a8a934a340b00b46ffa6447ad800b26539b891eceb42627233403ae1a",
+          "original_sha256": "3c078775b4b497f87f2083def54953645d69fa736f79b5ad2f5ac6176a787a28",
+          "original_bytes": 21659,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/physical-stage.json": {
+          "stored_path": "linux/stock/physical-stage.json.gz",
+          "stored_sha256": "2c16ced3a2b8624892e1a09c4c9838b18ab922e2296442423f360fc4f172d9f2",
+          "original_sha256": "b6795a6234d45329cafbf1672beaef2c0910a2bed6756f3f87cb199b6edd8b2c",
+          "original_bytes": 23596,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/qualification.json": {
+          "stored_path": "linux/stock/qualification.json.gz",
+          "stored_sha256": "340d8b33892c5ae819296dbcd7c9df18431189a2e7f9cdab8969cc8701c1f7a7",
+          "original_sha256": "dceef79e62af1236b4648b00c7a7ec821ccc57a6ca0eb2962d5e5c1078464c49",
+          "original_bytes": 24929,
+          "compression": "gzip",
+          "round_trip_verified": true
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "source": {
+        "commit": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+        "tree": "2714702845fc1836ee4e7fb6c8aa732f8acea0b7",
+        "dirty": false,
+        "content_sha256": "d43385820ee4d5b2f5b47239f9bb1971b0fde36ae0b605bb8cf9e6b2b99a63cf",
+        "file_count": 249
+      },
+      "artifact": {
+        "id": 16537967387,
+        "sha256": "0deac96d9d4b70cc953ef964e0e025f93b2a15f0c93aa3c883a71d4a541dc99d",
+        "bytes": 92419570,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16537967387"
+      },
+      "native_manifest_sha256": "6d607ccc7bcd4c8ae2ca52929d09f7866d2dc0af797e91824b24df7b4000a772",
+      "native_build_sha256": "f594712f22ea0698b49a7a60f09f5b8591201dd272e18dd97028825b8734c56e",
+      "native_files": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/godot_rapier.dll",
+          "sha256": "8eef5d5fe78f768ab79046447b1d6d3f66bc4e3559c37ae8cc057c319a64a8c6",
+          "bytes": 11464704
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/godot_rapier.dll",
+          "sha256": "f0157d5573c79b9c6e7a94910cf7ac3d71672dd6dc5c300cf8f00e2466bfc987",
+          "bytes": 11539968
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "path": "binaries/3d/runtime/godot_rapier.dll",
+          "sha256": "1f4673e4163cc7e125d46d7f740b672b99a68b0d32acd1c085ab0d3341d6e08a",
+          "bytes": 12719104
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "path": "binaries/3d/editor/godot_rapier.dll",
+          "sha256": "dac3be01850554a251e9adcf0467a3ff5a44e8612b64324a584f35e1139a47ff",
+          "bytes": 12794368
+        }
+      ],
+      "application": {
+        "status": "CORE_PASS",
+        "original_checks": 1633,
+        "additional_compatibility_checks": 43,
+        "failures": [],
+        "timed_out_suites": []
+      },
+      "identity": [
+        {
+          "scope": "editor_registered_extension_classes",
+          "checks": 5,
+          "failures": 0
+        },
+        {
+          "scope": "active_runtime_physics_servers",
+          "checks": 5,
+          "failures": 0
+        }
+      ],
+      "adverse_collision": {
+        "checks": 207,
+        "failures": 32,
+        "suitability": "FAIL"
+      },
+      "export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.8-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+          "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "verified_payload_files": 410,
+        "extracted_path_contains_spaces": true,
+        "archive": {
+          "file": "ENTROPY-STATION-Physical-windows-4.8-stable-es-api-custom-4-8-005-6d607ccc7bcd.zip",
+          "sha256": "4f1ef689f74a9942e1b5db37e0378b202e8c2028d42bf5714ab9b0752cd9847d",
+          "bytes": 76001253
+        }
+      },
+      "repeat_build_comparison": {
+        "path": "windows/repeat-build-comparison.json",
+        "sha256": "925e280cfb7b4688c0b55be99f182f991a69b0354fa9eee7199d36694e4ebc49",
+        "all_complete_binaries_equal": false,
+        "all_differences_accounted_for": true
+      },
+      "files": {
+        "candidate/actors.log": {
+          "stored_path": "windows/candidate/actors.log.gz",
+          "stored_sha256": "161aba54edfd0ecd4cf6d8864f56d205009bceb8b1660723ccd55b526a10bd9f",
+          "original_sha256": "ab45866d878e1e758deba522619e221c1e33f4058447f4abf73f6c79ec8fd4c8",
+          "original_bytes": 10549,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/actors_lab.log": {
+          "stored_path": "windows/candidate/actors_lab.log.gz",
+          "stored_sha256": "90d69ca4662ea50099a978540157a36ec87f0d203a1a9722632ef5a1797c5f8d",
+          "original_sha256": "83099f0e68de22428a31a5c7750493edb63f0a7d3c764463bc5419f6c0214034",
+          "original_bytes": 1250,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/collision-adverse.log": {
+          "stored_path": "windows/candidate/collision-adverse.log.gz",
+          "stored_sha256": "7016666cb8fd20bb3208e824767f9420e1d04de8e1cbacc9b0a4897eb05ed8e9",
+          "original_sha256": "15c097b6e13c8d2fa3c7b413b2a8a1ba713564d9eae17e93f674df56e8d3edca",
+          "original_bytes": 38627,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/dependency-install.json": {
+          "stored_path": "windows/candidate/dependency-install.json.gz",
+          "stored_sha256": "beebdb6c6c9e1033bc09d6761e5cec791bc1d6a99062b96a2cefe992c1929c6b",
+          "original_sha256": "2f635a423059d60ca0fb49675bc1882857cc4beb83c5e8e94a0918b64fea2a62",
+          "original_bytes": 22206,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/domains.log": {
+          "stored_path": "windows/candidate/domains.log.gz",
+          "stored_sha256": "6cd2f979f7792ac8a5fca52b5daf934f564030174948fd0b5ea2e7e5977e726c",
+          "original_sha256": "8065df34b566b635db897137d47729d6f7d5638e23f83af5026c20b70073d040",
+          "original_bytes": 48605,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/engine-collision-adverse-result.json": {
+          "stored_path": "windows/candidate/engine-collision-adverse-result.json.gz",
+          "stored_sha256": "dcc2c51a0ce5e6fa5df03e6196edef7b16f488a1fd8b8fb9c806f66635f175cb",
+          "original_sha256": "f868528e2a2c3cfa00095b098b751f74060376c24efcf4bbd9011628e2bb07d5",
+          "original_bytes": 28872,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/engine-collision-adverse-trajectories.json": {
+          "stored_path": "windows/candidate/engine-collision-adverse-trajectories.json.gz",
+          "stored_sha256": "2dc4b135e26ac94fc60143b0bad282d88ece592cf408619460d85c27f016f8fa",
+          "original_sha256": "1898cd436b5afc4a7894b496decd2a98bb1fc51be350bb071a89a15b4ce1fcdf",
+          "original_bytes": 328528,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/engine.log": {
+          "stored_path": "windows/candidate/engine.log.gz",
+          "stored_sha256": "c8eec3f73f29ad5603dfee904c76bb14ddae9b9409329a7c028c2c894b2b3990",
+          "original_sha256": "0727b82d248171f4a29947c9d8208aaa714a6379724231d09ec865c2ffe80f09",
+          "original_bytes": 3835,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/expedition.log": {
+          "stored_path": "windows/candidate/expedition.log.gz",
+          "stored_sha256": "19b0278a985ba5ae5e7b308f159b7522baffd02ddd7717ee1b3fe7cf44f4cf56",
+          "original_sha256": "ecd7003bdac6b3e5b19e8b733c0b4d723cd908a16cb7a46183aa1c5e32a79596",
+          "original_bytes": 5383,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/expedition_variants.log": {
+          "stored_path": "windows/candidate/expedition_variants.log.gz",
+          "stored_sha256": "7ba7fa391f35738b20f9ff7e0519e1fa1e8eb9cc0b88b5964a86d16d97231e82",
+          "original_sha256": "7c315d3d2943dbb6e4478d30a1ffcbe66544568c3dd4c134d6a20855d4ea7a5b",
+          "original_bytes": 6044,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/godot48_compatibility.log": {
+          "stored_path": "windows/candidate/godot48_compatibility.log.gz",
+          "stored_sha256": "708756302335f8c20ac3fc058a667b1746cb9dfa7fe121e126dfce1cd2c784ad",
+          "original_sha256": "e8a2c4706754f82cb7bffe8b70244bca16db2d821337795be8fab4b97b616eb3",
+          "original_bytes": 4499,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/import-metadata-layout.json": {
+          "stored_path": "windows/candidate/import-metadata-layout.json.gz",
+          "stored_sha256": "3cdbce58a948c2b95e77551e87837979e15949b9cde77dc2a8372cfab2597e2f",
+          "original_sha256": "f0356d0333c94cb2198d4ffe8cacc38fffc38f97c38734ba326eac90a91e2e31",
+          "original_bytes": 3005,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/import.log": {
+          "stored_path": "windows/candidate/import.log.gz",
+          "stored_sha256": "d6cb09cd6202a3d5a13cad8269c1465c7f074f0c5fa6e3e386f0a690a0d3a6e4",
+          "original_sha256": "75f4522bee7da488862cf355d2f472973ab69e0f24c178dce390806d1257f3c9",
+          "original_bytes": 10469,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/interpolation.log": {
+          "stored_path": "windows/candidate/interpolation.log.gz",
+          "stored_sha256": "31eb38209db31f52ca54d491ec25b526debe75346a80b9211a1f1dd043f0beee",
+          "original_sha256": "e9959ccca65d6116d14d25b9bf49c7e8ed8f59b8eb95bead983f1b2ac4a9cacd",
+          "original_bytes": 653,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/native-identity-editor.log": {
+          "stored_path": "windows/candidate/native-identity-editor.log.gz",
+          "stored_sha256": "9e5ba441ac79e21d2ba96d5bc26321fbabbb826d94c16c0e637f9ed97682a542",
+          "original_sha256": "928e18eb5c693ef182982758706f975d57ae6f195f3e2e4a888b9ef7ffefe902",
+          "original_bytes": 2491,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/native-identity-runtime.log": {
+          "stored_path": "windows/candidate/native-identity-runtime.log.gz",
+          "stored_sha256": "b3714a438b2ab5f9805f9041198e33e14122457c762d683fc27c47c7c1a3b975",
+          "original_sha256": "57d2293b7a16a03465fdc6b02a0922d8b6838fb7bd11542718672e71356bd34e",
+          "original_bytes": 1098,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/physical-source-files.json": {
+          "stored_path": "windows/candidate/physical-source-files.json.gz",
+          "stored_sha256": "1ac7d28f7560a81219307754fba128751065f42dc372550585130d331a2404c3",
+          "original_sha256": "d43385820ee4d5b2f5b47239f9bb1971b0fde36ae0b605bb8cf9e6b2b99a63cf",
+          "original_bytes": 28076,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/physical-stage.json": {
+          "stored_path": "windows/candidate/physical-stage.json.gz",
+          "stored_sha256": "36ad9067b5ceaec832b24165eaab611c0e60352878f5b1c2fcd4e29d9894fba9",
+          "original_sha256": "f5345f948c48f4950dcc86ff86b9947f7ef77686b406560b688c14b43811e144",
+          "original_bytes": 31683,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/qualification-progress.json": {
+          "stored_path": "windows/candidate/qualification-progress.json.gz",
+          "stored_sha256": "fe6dc80ea77c574bb689d0c53183adb3431b1a48c26180717778c6174d90ebc9",
+          "original_sha256": "e0b8ac1a8f0c78020bd3c49e07507fffce1266ff94d50909d5db542d0c3cc2fd",
+          "original_bytes": 251156,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/qualification.json": {
+          "stored_path": "windows/candidate/qualification.json.gz",
+          "stored_sha256": "8d320ec733b0e1975219c95eb7d7bc0234436793abcec7c01b26886a00003812",
+          "original_sha256": "3f30413fe9893b9b9e75125cacfa3c9d6f1e79971d350df2f204869ccffd9311",
+          "original_bytes": 297115,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft.log": {
+          "stored_path": "windows/candidate/spacecraft.log.gz",
+          "stored_sha256": "48ac05a016a5a55c0fb1a807da9d80e9c080ce599f85109a761b4eb8c9ed8280",
+          "original_sha256": "23ea74c4e7516abb55934e79e2d76aa68c9194d31f8a81a3b88924cd244fd41a",
+          "original_bytes": 1765,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_assembly.log": {
+          "stored_path": "windows/candidate/spacecraft_assembly.log.gz",
+          "stored_sha256": "bdf8b711434f0461629da9a8ae48fbaf0229fd25af0790e87301b627c5ebf62b",
+          "original_sha256": "fcf8a80e340be0a3912d77eb934e1482b0d33460308b59ac7c08546026631b27",
+          "original_bytes": 1033,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_crew.log": {
+          "stored_path": "windows/candidate/spacecraft_crew.log.gz",
+          "stored_sha256": "a7684b706148e375632512a451facce194560b18a2a24c6f43fa48639fab37b8",
+          "original_sha256": "4994bae3c0a7bc2218477a705de39b5ea6908686061bb8dc34cac7bf83a8e689",
+          "original_bytes": 3388,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_hatch.log": {
+          "stored_path": "windows/candidate/spacecraft_hatch.log.gz",
+          "stored_sha256": "e702306991e2a1731a2cde7f6be5b3e62c568ef3e99abd395764aecfdb114d8a",
+          "original_sha256": "48367303022d1159e0f2163372c88c102aa601023f7a0a39f45b5bf19a3a4f8a",
+          "original_bytes": 758,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_scaling.log": {
+          "stored_path": "windows/candidate/spacecraft_scaling.log.gz",
+          "stored_sha256": "3bfa436f5d81807ca91ba46973161b7c36873035303d4a912475b6b521108e12",
+          "original_sha256": "07d881a3807445f0ad9c7719e10136d07922c05ccd6b579e5e55951063b4813a",
+          "original_bytes": 11573,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "candidate/spacecraft_state.log": {
+          "stored_path": "windows/candidate/spacecraft_state.log.gz",
+          "stored_sha256": "d25d017a13efdea22c40aea61193e4c00606cbff94e9ab71464e6fa319bb8efd",
+          "original_sha256": "e4ec0797e71fc2d8c37854d10a1ada19b1a5c4fc8726fb065683dde23524b219",
+          "original_bytes": 881,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "compatibility-index.json": {
+          "stored_path": "windows/compatibility-index.json.gz",
+          "stored_sha256": "94a14cb9ec2cd0ed1a8904c0b77368f4f8de334fea0842f4dbe1df496e8c6c45",
+          "original_sha256": "0cfc9db4f183fffbcfe1e373094270966a6c0e475bc87dec1c0ed79db1f2c53d",
+          "original_bytes": 803,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "native/native-build.json": {
+          "stored_path": "windows/native/native-build.json.gz",
+          "stored_sha256": "4d55eca4decf2273d263c52ede447a4adfece3766c0da9c9fb5d8fe18281e420",
+          "original_sha256": "f594712f22ea0698b49a7a60f09f5b8591201dd272e18dd97028825b8734c56e",
+          "original_bytes": 40765,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "native/native-candidate.json": {
+          "stored_path": "windows/native/native-candidate.json.gz",
+          "stored_sha256": "fc6ba48fa07f4d30948fde378f5998ced0b2f004c7efdb29bcceec2b9bbde7c8",
+          "original_sha256": "6d607ccc7bcd4c8ae2ca52929d09f7866d2dc0af797e91824b24df7b4000a772",
+          "original_bytes": 6063,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/engine_notices.log": {
+          "stored_path": "windows/portable/engine_notices.log.gz",
+          "stored_sha256": "2833b9372f95d6b0f5b764ab0fc0f9ad20771402e82f517029c9271230843ad6",
+          "original_sha256": "0d802dbf52701cf7642feb276a142dab513310e6a1c14218002f82449c113dd6",
+          "original_bytes": 508,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/export-qualification.json": {
+          "stored_path": "windows/portable/export-qualification.json.gz",
+          "stored_sha256": "a76ff5aea481591b138987962981862f5b904a6cc5b0f70633a3c2bc9ca6368d",
+          "original_sha256": "8a0de3ef3fd308281c0ade7942928408b328ffce0c6009c2db3722a7b289aa51",
+          "original_bytes": 39274,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/export.log": {
+          "stored_path": "windows/portable/export.log.gz",
+          "stored_sha256": "7f9fa882867143c433b005c4066fba0d9a8ebf7a073736e7ea6aee24bb412ceb",
+          "original_sha256": "228333b869055c30edfda61a0a27341658a4fbc0184122d4791d153f6b5053ab",
+          "original_bytes": 44931,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/extracted-export.log": {
+          "stored_path": "windows/portable/extracted-export.log.gz",
+          "stored_sha256": "9c72ed3edafd3954f48679bd9868da3adb4d6e07d0b3c6c814b3b71708423503",
+          "original_sha256": "ebdaf35875085f8d7eadad9585c915a81c11d510abb00a8412ff57db01b8ebe4",
+          "original_bytes": 846,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/import.log": {
+          "stored_path": "windows/portable/import.log.gz",
+          "stored_sha256": "d6cb09cd6202a3d5a13cad8269c1465c7f074f0c5fa6e3e386f0a690a0d3a6e4",
+          "original_sha256": "75f4522bee7da488862cf355d2f472973ab69e0f24c178dce390806d1257f3c9",
+          "original_bytes": 10469,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "portable/stage_settings.log": {
+          "stored_path": "windows/portable/stage_settings.log.gz",
+          "stored_sha256": "f9cbcead7e19863ec6414d8533360a47842884f72ceed4d07889b21b4510a8ab",
+          "original_sha256": "083271f3bea310bf388338ba4bb336fe7fffe347dee56828b187e0a01c635592",
+          "original_bytes": 484,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/dependency-install.json": {
+          "stored_path": "windows/stock/dependency-install.json.gz",
+          "stored_sha256": "b0067537ec28897558662ba76f1489b5a2c4f6c82121cc8302de4bc0adcd355a",
+          "original_sha256": "5d847e94110058830e58063c5921ba94b3d5f1e42a736b3a1a0cf44dcc76d91d",
+          "original_bytes": 22209,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/import.log": {
+          "stored_path": "windows/stock/import.log.gz",
+          "stored_sha256": "bb2e85b29e3a220af9e56a69584fb65c77f0ddb68cb0aedb1ff2d0fed411e67a",
+          "original_sha256": "5fedd3bc8f1e5b42b835270f7c8990100aee308942532ebbdc1b5c7199b575b8",
+          "original_bytes": 11711,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/physical-source-files.json": {
+          "stored_path": "windows/stock/physical-source-files.json.gz",
+          "stored_sha256": "1ac7d28f7560a81219307754fba128751065f42dc372550585130d331a2404c3",
+          "original_sha256": "d43385820ee4d5b2f5b47239f9bb1971b0fde36ae0b605bb8cf9e6b2b99a63cf",
+          "original_bytes": 28076,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/physical-stage.json": {
+          "stored_path": "windows/stock/physical-stage.json.gz",
+          "stored_sha256": "bd858cb0964864f44980cb03f7033d5564719b4f014d872589dc61dc637c4e13",
+          "original_sha256": "b15335892e273b947e1e160db4985d8a9c855cc2cebdf2ea631cef82b1289947",
+          "original_bytes": 24165,
+          "compression": "gzip",
+          "round_trip_verified": true
+        },
+        "stock/qualification.json": {
+          "stored_path": "windows/stock/qualification.json.gz",
+          "stored_sha256": "705049f77a8bbdb3f694f295dddb25a2bf010011b7f2315c984eedb3323f348f",
+          "original_sha256": "66160ab640842a9ab00e7189241862897c180bc8f10d98067fa92933e780d971",
+          "original_bytes": 25551,
+          "compression": "gzip",
+          "round_trip_verified": true
+        }
+      }
+    }
+  ]
+}

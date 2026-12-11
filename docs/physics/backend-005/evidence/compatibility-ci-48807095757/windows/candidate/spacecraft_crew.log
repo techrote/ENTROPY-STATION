@@ -1,0 +1,23 @@
+Initialize godot-rust (API v4.8.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Initialize godot-rust (API v4.8.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.36.1-es-api-custom-4-8-005[39m[0m
+[92mPHYSICS ENGINE 3D: Rapier3D v0.36.1-es-api-custom-4-8-005[39m[0m
+WARNING: PARAM_LINEAR_MOTOR_FORCE_LIMIT is deprecated and will be removed in a future release. Use PARAM_LINEAR_DRIVE_FORCE_LIMIT, which applies in both spring and motor modes.
+   at: _warn_if_deprecated_param (scene/3d/physics/joints/generic_6dof_joint_3d.cpp:286)
+   GDScript backtrace (most recent call first):
+       [0] _refresh_body_joints (res://gameplay/spacecraft/mechanical_links.gd:102)
+       [1] _apply_mass_properties (res://gameplay/spacecraft/spacecraft_body_3d.gd:121)
+       [2] board (res://gameplay/spacecraft/spacecraft_body_3d.gd:240)
+       [3] docked_frame_test (res://tests/physical/spacecraft_crew_test.gd:247)
+       [4] ticks (res://tests/physical/spacecraft_crew_test.gd:28)
+WARNING: PARAM_ANGULAR_MOTOR_FORCE_LIMIT is deprecated and will be removed in a future release. Use PARAM_ANGULAR_DRIVE_TORQUE_LIMIT, which applies in both spring and motor modes.
+   at: _warn_if_deprecated_param (scene/3d/physics/joints/generic_6dof_joint_3d.cpp:288)
+   GDScript backtrace (most recent call first):
+       [0] _refresh_body_joints (res://gameplay/spacecraft/mechanical_links.gd:102)
+       [1] _apply_mass_properties (res://gameplay/spacecraft/spacecraft_body_3d.gd:121)
+       [2] board (res://gameplay/spacecraft/spacecraft_body_3d.gd:240)
+       [3] docked_frame_test (res://tests/physical/spacecraft_crew_test.gd:247)
+       [4] ticks (res://tests/physical/spacecraft_crew_test.gd:28)
+ES_PHYSICAL_RESULT {"backend_2d":"RapierPhysicsServer2D","backend_3d":"RapierPhysicsServer3D","checks":127,"evidence_class":"reconstructed_source_runtime_qualification_required","failures":0,"metrics":{"2d:cached_vs_native_spin_before_publication_rad_s":0.0,"2d:capture_angular_momentum_error_kg_m2_s":0.0,"2d:capture_linear_momentum_error_kg_m_s":0.0,"2d:native_crew_mass_impulse_velocity_m_s":1.0,"2d:publication_native_angular_delta_rad_s":0.0,"2d:publication_native_linear_delta_m_s":0.0,"2d:same_tick_departed_angular_error_rad_s":0.000000000931322574615479,"2d:same_tick_departed_linear_velocity_m_s":1.0,"2d:same_tick_occupied_angular_error_rad_s":0.0,"2d:same_tick_occupied_linear_velocity_m_s":1.0,"2d:separation_angular_momentum_error_kg_m2_s":0.0,"2d:separation_linear_momentum_error_kg_m_s":0.0,"3d:cached_vs_native_spin_before_publication_rad_s":0.0000424139252572786,"3d:capture_angular_momentum_error_kg_m2_s":0.00146484375,"3d:capture_linear_momentum_error_kg_m_s":0.00006103515625,"3d:native_crew_mass_impulse_velocity_m_s":1.0,"3d:publication_native_angular_delta_rad_s":0.0,"3d:publication_native_linear_delta_m_s":0.0,"3d:same_tick_departed_angular_error_rad_s":0.0,"3d:same_tick_departed_linear_velocity_m_s":1.0,"3d:same_tick_occupied_angular_error_rad_s":0.0000000010412538609117,"3d:same_tick_occupied_linear_velocity_m_s":1.0,"3d:separation_angular_momentum_error_kg_m2_s":0.0,"3d:separation_linear_momentum_error_kg_m_s":0.0,"docked_mass_frame_change_drift_m":0.0},"retained_failures":[],"suite":"spacecraft_crew"}

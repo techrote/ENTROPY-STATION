@@ -1,0 +1,17 @@
+[package]
+name="entropy-native-momentum-causal"
+version="0.0.1"
+edition="2024"
+rust-version="1.94"
+publish=false
+
+[dependencies]
+rapier3d={package="rapier3d-f64",path="/workspace/scratch/9e5d3d50aae9/momentum-native-005-f64/rapier3d-f64",default-features=false,features=["alloc", "dim3", "enhanced-determinism", "f64", "parallel", "serde-serialize", "std"]}
+parry3d={package="parry3d-f64",version="=0.31.1",default-features=false,features=["alloc", "default", "dim3", "ena", "enhanced-determinism", "f64", "hashbrown", "indexmap", "parallel", "rayon", "required-features", "serde", "serde-serialize", "serde_arrays", "slab", "spade", "std"]}
+glamx={version="=0.3.1",default-features=false,features=["all-types", "approx", "default", "f64", "float-types", "glamx-serde", "i16", "i32", "i64", "i8", "integer-types", "isize", "libm", "nalgebra", "nostd-libm", "scalar-math", "serde", "size-types", "std", "u16", "u32", "u64", "u8", "usize"]}
+serde_json={version="=1.0.154",default-features=false,features=["default", "std"]}
+
+[profile.dev]
+opt-level=1
+debug=0
+incremental=false

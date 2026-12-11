@@ -1,0 +1,49 @@
+name: ES-PHYSICAL-005 native worker symbol diagnosis
+on:
+  push:
+    branches: [renaissance/physical-backend-005]
+    paths:
+      - .github/workflows/physical-stall-symbols-005.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  CARGO_INCREMENTAL: "0"
+jobs:
+  symbols:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install exact compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Select Windows binding generator
+        shell: pwsh
+        run: |
+          $clangPath = Join-Path $env:ProgramFiles 'LLVM/bin'
+          if (-not (Test-Path (Join-Path $clangPath 'libclang.dll'))) { throw 'Hosted libclang.dll absent' }
+          "LIBCLANG_PATH=$clangPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Build stock physics with matching symbols and distinct binary identity
+        run: python tools/physical/native_collision_build_005.py --mode stock-rebuild --symbols --engine 4.7.2-stable --work "${{ runner.temp }}/es-symbol-build" --cache "${{ runner.temp }}/es-symbol-cache" --output artifacts/diagnostic/native --jobs 2 --profile release
+      - name: Reproduce bounded worker controls and capture matching symbolic stacks
+        shell: python
+        env:
+          ES_DIAGNOSTIC_STAGE: ${{ runner.temp }}/es-symbol-stage
+          ES_DIAGNOSTIC_CACHE: ${{ runner.temp }}/es-symbol-cache
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          root=Path('artifacts/diagnostic/native').resolve()
+          symbols=';'.join(str(p) for p in sorted((root/'symbols').glob('*/*')) if p.is_dir())
+          if not symbols:raise RuntimeError('Matching native PDB directories absent')
+          subprocess.run([sys.executable,'tools/physical/native_startup_diagnostic_005.py','--native-candidate',str(root/'native-candidate.json'),'--symbol-path',symbols,'--stage',os.environ['ES_DIAGNOSTIC_STAGE'],'--cache',os.environ['ES_DIAGNOSTIC_CACHE'],'--output','artifacts/diagnostic/observations','--attempts','3','--diagnostic-deadline','90'],check=True)
+      - name: Preserve exact binary-symbol pairs and every failed process
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical005-windows-native-symbol-diagnosis
+          path: artifacts/diagnostic
+          if-no-files-found: error
+          retention-days: 30

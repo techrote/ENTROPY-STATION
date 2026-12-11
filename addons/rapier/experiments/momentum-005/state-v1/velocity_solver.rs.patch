@@ -1,0 +1,12 @@
+--- a/src/dynamics/solver/velocity_solver.rs
++++ b/src/dynamics/solver/velocity_solver.rs
+@@ -22,0 +23,4 @@
++    pub transport: bool,
++    pub torque_impulse: na::Vector3<f64>,
++    pub world_momentum: na::Vector3<f64>,
++    pub reference_angular: AngVector,
+@@ -32,0 +37,4 @@
++            transport: false,
++            torque_impulse: na::Vector3::zeros(),
++            world_momentum: na::Vector3::zeros(),
++            reference_angular: AngVector::ZERO,

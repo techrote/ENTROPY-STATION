@@ -4,6 +4,11 @@
 *.tres text eol=lf
 *.json text eol=lf
 *.py text eol=lf
+*.rs text eol=lf
+*.inc text eol=lf
+*.patch text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
 *.yml text eol=lf
 *.md text eol=lf
 *.png binary
@@ -11,3 +16,6 @@
 *.exr binary
 *.glb binary
 *.blend binary
+# Numerical receipts and original source snapshots are byte evidence on every OS.
+docs/physics/evidence/** -text
+docs/physics/backend-005/evidence/** -text

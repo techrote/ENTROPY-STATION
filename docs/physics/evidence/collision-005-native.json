@@ -1,0 +1,2476 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+  "disposition": "EXPERIMENTAL_HOLD",
+  "captured_utc": "2026-12-11",
+  "selected_backend_changed": false,
+  "owner_hardware_qualified": false,
+  "baseline_commit": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+  "recovered_experiment_commit": "117959308538c42655174e1b36933e6f851061e1",
+  "reference_archive": {
+    "artifact_id": 16478664908,
+    "sha256": "9ee023c6220212b271aa6e8c904664d8b118c43620143af776062946af505f8f"
+  },
+  "native_probe_archive": {
+    "artifact_id": 16481612344,
+    "sha256": "4a4aade4e206355023a9de2eb2d650f0d96683da3bac379924987f09f362d75c"
+  },
+  "native_patch_source_commits": [
+    "c021c191b5d7ceee55f441390be56b38051b16c5",
+    "21ba05aa8fd3ea57414a419011a180f7e0da583b"
+  ],
+  "instrument_source_files": {
+    "tools/physical/native_collision_005.rs": "7c04b91587e810b4218369753e218207fa306b5a6b5a0f3ab602fe799b42465c",
+    "tools/physical/native_collision_index_005_2d.rs": "25b4ba6dacf069b7ea23ca1b4593b7ac8d48fca1dd7d14ed399560363dd1b78e",
+    "tools/physical/analyze_collision_005.py": "dfe258ac652db5b6bc34fb3d54b90bd005a90d967bf4268129038f6a1300e9af"
+  },
+  "original_native_probe_reproduction": {
+    "scenarios": 20,
+    "checks": 120,
+    "failures": 16,
+    "raw_matches_final_rebuild": true
+  },
+  "capsule_comparison": {
+    "schema_version": 1,
+    "disposition": "EXPERIMENTAL_HOLD",
+    "native_scenarios_each": 20,
+    "reference_log_sha256": "41f6259df893c45b297413b6f69b7d74913e22f68b6b907ab4e9b28145d0d832",
+    "candidate_log_sha256": "13c411e31f04c1aa294087aea404673622b9fe9e3bdc0a3f3510ec7a9194464a",
+    "reference_failed_native_checks": 16,
+    "candidate_failed_native_checks": 16,
+    "unaffected_scenarios": {
+      "capsule_60hz_free": true,
+      "capsule_120hz_free": true,
+      "capsule_240hz_free": true,
+      "utility_60hz_head_on": true,
+      "utility_60hz_free": true,
+      "utility_120hz_head_on": true,
+      "utility_120hz_free": true,
+      "utility_240hz_head_on": true,
+      "utility_240hz_free": true,
+      "cutter_60hz_head_on": true,
+      "cutter_60hz_free": true,
+      "cutter_120hz_head_on": true,
+      "cutter_120hz_free": true,
+      "cutter_240hz_head_on": true,
+      "cutter_240hz_free": true,
+      "cutter_60hz_free_rotor_gyro_on": true,
+      "cutter_60hz_free_rotor_gyro_off": true
+    },
+    "capsules": [
+      {
+        "reference": {
+          "case": "capsule_60hz_head_on",
+          "physics_hz": 60,
+          "samples": 60,
+          "peak_sampled_overlap_m": 0.0465047594159842,
+          "final_sampled_overlap_m": 0.007337639801575757,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": false,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -4.126942157745361
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 2.581073486954133e-06,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.01666666753590107,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        },
+        "candidate": {
+          "case": "capsule_60hz_head_on",
+          "physics_hz": 60,
+          "samples": 60,
+          "peak_sampled_overlap_m": 9.406903845954329e-05,
+          "final_sampled_overlap_m": 5.682162009801317e-07,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": true,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -0.0009141277405433357
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 0.0,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.01666666753590107,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        }
+      },
+      {
+        "reference": {
+          "case": "capsule_120hz_head_on",
+          "physics_hz": 120,
+          "samples": 120,
+          "peak_sampled_overlap_m": 0.04650492921471594,
+          "final_sampled_overlap_m": 0.00772457782396041,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": false,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -4.126964569091797
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 8.708742130346392e-06,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.008333333767950535,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        },
+        "candidate": {
+          "case": "capsule_120hz_head_on",
+          "physics_hz": 120,
+          "samples": 120,
+          "peak_sampled_overlap_m": 9.406907221998217e-05,
+          "final_sampled_overlap_m": 5.72991557423741e-07,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": true,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -0.0009141277405433357
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 0.0,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.008333333767950535,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        }
+      },
+      {
+        "reference": {
+          "case": "capsule_240hz_head_on",
+          "physics_hz": 240,
+          "samples": 240,
+          "peak_sampled_overlap_m": 0.06091014672070749,
+          "final_sampled_overlap_m": 0.03209864152594932,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": false,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -4.129229545593262
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 3.5347085820813806e-07,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.004166666883975267,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        },
+        "candidate": {
+          "case": "capsule_240hz_head_on",
+          "physics_hz": 240,
+          "samples": 240,
+          "peak_sampled_overlap_m": 6.987767323152205e-05,
+          "final_sampled_overlap_m": 0.0,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": true,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -0.00018939911387860775
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 0.0,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.004166666883975267,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        }
+      }
+    ]
+  },
+  "direct_3d_oracle": {
+    "checks": 191,
+    "failures": 0,
+    "checks_rows": [
+      {
+        "name": "manifold_count_parallel",
+        "observed": {
+          "count": 2,
+          "expected": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_parallel",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_parallel",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_antiparallel",
+        "observed": {
+          "count": 2,
+          "expected": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_antiparallel",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_antiparallel",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_partial_interval",
+        "observed": {
+          "count": 2,
+          "expected": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_partial_interval",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_partial_interval",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_endpoint_only",
+        "observed": {
+          "count": 1,
+          "expected": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_endpoint_only",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_endpoint_only",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_near_parallel_outside",
+        "observed": {
+          "count": 1,
+          "expected": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_near_parallel_outside",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_near_parallel_outside",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_near_parallel_inside_float_tolerance",
+        "observed": {
+          "count": 2,
+          "expected": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_near_parallel_inside_float_tolerance",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_near_parallel_inside_float_tolerance",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_near_parallel_just_outside",
+        "observed": {
+          "count": 1,
+          "expected": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_near_parallel_just_outside",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_near_parallel_just_outside",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_skew",
+        "observed": {
+          "count": 1,
+          "expected": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_skew",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_skew",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_zero_segment",
+        "observed": {
+          "count": 1,
+          "expected": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_zero_segment",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_zero_segment",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_short_segment",
+        "observed": {
+          "count": 2,
+          "expected": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_short_segment",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_short_segment",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_unequal_radius_length",
+        "observed": {
+          "count": 2,
+          "expected": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_unequal_radius_length",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_unequal_radius_length",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_outside_prediction",
+        "observed": {
+          "count": 0,
+          "expected": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_outside_prediction",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_outside_prediction",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "manifold_count_tight_positive_separation",
+        "observed": {
+          "count": 2,
+          "expected": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "finite_geometry_tight_positive_separation",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "surface_witness_tight_positive_separation",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_0",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_0",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_1",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_1",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_2",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_2",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_3",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_3",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_4",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_4",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_5",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_5",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_6",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0010001063346862793,
+            -0.0010001063346862793
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_6",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_7",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009998679161071777,
+            -0.0009998679161071777
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_7",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_8",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0010001063346862793,
+            -0.0010001063346862793
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_8",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_9",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_9",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_10",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_10",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_11",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_11",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_12",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_12",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_13",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009998083114624023,
+            -0.0009998679161071777
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_13",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_14",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_14",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_15",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009998679161071777,
+            -0.0009998679161071777
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_15",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_16",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0010001063346862793,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_16",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_17",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_17",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_18",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_18",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_19",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_19",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_20",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_20",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_21",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_21",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_22",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_22",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_23",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009998679161071777
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_23",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_24",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_24",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_25",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_25",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_26",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_26",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_27",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_27",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_28",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_28",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_29",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_29",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_30",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_30",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_31",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_31",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_32",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_32",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_33",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_33",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_34",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_34",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_35",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_35",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_36",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_36",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_37",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_37",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_38",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_38",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_39",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_39",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_40",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.001000046730041504
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_40",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_41",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999871253967285,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_41",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_42",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009998679161071777,
+            -0.0009998679161071777
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_42",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_43",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.001000046730041504,
+            -0.0009999871253967285
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_43",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_44",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_44",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_45",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_45",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_46",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_46",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "rotated_line_47",
+        "observed": {
+          "count": 2,
+          "distances": [
+            -0.0009999275207519531,
+            -0.0009999275207519531
+          ]
+        },
+        "pass": true
+      },
+      {
+        "name": "swapped_line_47",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "persistent_two_endpoint_data",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "line_to_point_retires_unmatched_impulse",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "retired_contact_has_no_stale_point",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_sparse_0",
+        "observed": {
+          "bodies": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_sparse_0",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_sparse_1",
+        "observed": {
+          "bodies": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_sparse_1",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_sparse_2",
+        "observed": {
+          "bodies": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_sparse_2",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_sparse_32",
+        "observed": {
+          "bodies": 32
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_sparse_32",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_sparse_128",
+        "observed": {
+          "bodies": 128
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_sparse_128",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_sparse_512",
+        "observed": {
+          "bodies": 512
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_sparse_512",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_sparse_2048",
+        "observed": {
+          "bodies": 2048
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_sparse_2048",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_dense_0",
+        "observed": {
+          "bodies": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_dense_0",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_dense_1",
+        "observed": {
+          "bodies": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_dense_1",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_dense_2",
+        "observed": {
+          "bodies": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_dense_2",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_dense_32",
+        "observed": {
+          "bodies": 32
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_dense_32",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_dense_128",
+        "observed": {
+          "bodies": 128
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_dense_128",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_dense_512",
+        "observed": {
+          "bodies": 512
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_dense_512",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_dense_2048",
+        "observed": {
+          "bodies": 2048
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_dense_2048",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_opposing_sweeps_0",
+        "observed": {
+          "bodies": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_opposing_sweeps_0",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_opposing_sweeps_1",
+        "observed": {
+          "bodies": 1
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_opposing_sweeps_1",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_opposing_sweeps_2",
+        "observed": {
+          "bodies": 2
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_opposing_sweeps_2",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_opposing_sweeps_32",
+        "observed": {
+          "bodies": 32
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_opposing_sweeps_32",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_opposing_sweeps_128",
+        "observed": {
+          "bodies": 128
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_opposing_sweeps_128",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_opposing_sweeps_512",
+        "observed": {
+          "bodies": 512
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_opposing_sweeps_512",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_exhaustive_opposing_sweeps_2048",
+        "observed": {
+          "bodies": 2048
+        },
+        "pass": true
+      },
+      {
+        "name": "bvh_no_missed_physical_hit_opposing_sweeps_2048",
+        "observed": {
+          "missed": 0
+        },
+        "pass": true
+      },
+      {
+        "name": "native_scope_finite_idle",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_scope_finite_masked",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_noncontact_velocity_masked",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_scope_finite_sensors",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_noncontact_velocity_sensors",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_scope_finite_compound",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_scope_finite_rotating",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_scope_finite_ordinary_convex",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_scope_finite_near_miss_025mm",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_noncontact_velocity_near_miss_025mm",
+        "observed": null,
+        "pass": true
+      },
+      {
+        "name": "native_scope_finite_retire_reuse",
+        "observed": null,
+        "pass": true
+      }
+    ]
+  },
+  "direct_2d_index_oracle": {
+    "checks": 42,
+    "disposition": "EXPERIMENTAL_HOLD",
+    "failed_scenarios": 0,
+    "rows": [
+      {
+        "build_ns": 3315,
+        "candidate_pairs": 0,
+        "colliders": 0,
+        "exhaustive_bounds_queries_ns": 130,
+        "false_positive_pairs": 0,
+        "layout": "sparse",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 60
+      },
+      {
+        "build_ns": 1112,
+        "candidate_pairs": 0,
+        "colliders": 1,
+        "exhaustive_bounds_queries_ns": 220,
+        "false_positive_pairs": 0,
+        "layout": "sparse",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 1001
+      },
+      {
+        "build_ns": 261,
+        "candidate_pairs": 0,
+        "colliders": 2,
+        "exhaustive_bounds_queries_ns": 160,
+        "false_positive_pairs": 0,
+        "layout": "sparse",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 300
+      },
+      {
+        "build_ns": 7831,
+        "candidate_pairs": 1,
+        "colliders": 32,
+        "exhaustive_bounds_queries_ns": 5408,
+        "false_positive_pairs": 1,
+        "layout": "sparse",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 4477
+      },
+      {
+        "build_ns": 85888,
+        "candidate_pairs": 2,
+        "colliders": 128,
+        "exhaustive_bounds_queries_ns": 37196,
+        "false_positive_pairs": 1,
+        "layout": "sparse",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 1,
+        "query_ns": 16785
+      },
+      {
+        "build_ns": 251185,
+        "candidate_pairs": 15,
+        "colliders": 512,
+        "exhaustive_bounds_queries_ns": 486705,
+        "false_positive_pairs": 4,
+        "layout": "sparse",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 11,
+        "query_ns": 67821
+      },
+      {
+        "build_ns": 496650,
+        "candidate_pairs": 54,
+        "colliders": 2048,
+        "exhaustive_bounds_queries_ns": 6516373,
+        "false_positive_pairs": 13,
+        "layout": "sparse",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 41,
+        "query_ns": 306246
+      },
+      {
+        "build_ns": 471,
+        "candidate_pairs": 0,
+        "colliders": 0,
+        "exhaustive_bounds_queries_ns": 70,
+        "false_positive_pairs": 0,
+        "layout": "dense",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 40
+      },
+      {
+        "build_ns": 441,
+        "candidate_pairs": 0,
+        "colliders": 1,
+        "exhaustive_bounds_queries_ns": 80,
+        "false_positive_pairs": 0,
+        "layout": "dense",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 291
+      },
+      {
+        "build_ns": 240,
+        "candidate_pairs": 0,
+        "colliders": 2,
+        "exhaustive_bounds_queries_ns": 191,
+        "false_positive_pairs": 0,
+        "layout": "dense",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 200
+      },
+      {
+        "build_ns": 6229,
+        "candidate_pairs": 163,
+        "colliders": 32,
+        "exhaustive_bounds_queries_ns": 9294,
+        "false_positive_pairs": 36,
+        "layout": "dense",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 127,
+        "query_ns": 17296
+      },
+      {
+        "build_ns": 23825,
+        "candidate_pairs": 2461,
+        "colliders": 128,
+        "exhaustive_bounds_queries_ns": 98967,
+        "false_positive_pairs": 557,
+        "layout": "dense",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 1904,
+        "query_ns": 160810
+      },
+      {
+        "build_ns": 101942,
+        "candidate_pairs": 43284,
+        "colliders": 512,
+        "exhaustive_bounds_queries_ns": 1590471,
+        "false_positive_pairs": 9841,
+        "layout": "dense",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 33443,
+        "query_ns": 2411594
+      },
+      {
+        "build_ns": 569188,
+        "candidate_pairs": 702791,
+        "colliders": 2048,
+        "exhaustive_bounds_queries_ns": 28361667,
+        "false_positive_pairs": 162154,
+        "layout": "dense",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 540637,
+        "query_ns": 81363002
+      },
+      {
+        "build_ns": 2283,
+        "candidate_pairs": 0,
+        "colliders": 0,
+        "exhaustive_bounds_queries_ns": 340,
+        "false_positive_pairs": 0,
+        "layout": "opposing_sweeps",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 50
+      },
+      {
+        "build_ns": 1612,
+        "candidate_pairs": 0,
+        "colliders": 1,
+        "exhaustive_bounds_queries_ns": 220,
+        "false_positive_pairs": 0,
+        "layout": "opposing_sweeps",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 972
+      },
+      {
+        "build_ns": 520,
+        "candidate_pairs": 0,
+        "colliders": 2,
+        "exhaustive_bounds_queries_ns": 190,
+        "false_positive_pairs": 0,
+        "layout": "opposing_sweeps",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 0,
+        "query_ns": 301
+      },
+      {
+        "build_ns": 8162,
+        "candidate_pairs": 10,
+        "colliders": 32,
+        "exhaustive_bounds_queries_ns": 7762,
+        "false_positive_pairs": 6,
+        "layout": "opposing_sweeps",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 4,
+        "query_ns": 8723
+      },
+      {
+        "build_ns": 24807,
+        "candidate_pairs": 104,
+        "colliders": 128,
+        "exhaustive_bounds_queries_ns": 62263,
+        "false_positive_pairs": 63,
+        "layout": "opposing_sweeps",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 41,
+        "query_ns": 42383
+      },
+      {
+        "build_ns": 103515,
+        "candidate_pairs": 825,
+        "colliders": 512,
+        "exhaustive_bounds_queries_ns": 872811,
+        "false_positive_pairs": 554,
+        "layout": "opposing_sweeps",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 271,
+        "query_ns": 250213
+      },
+      {
+        "build_ns": 457602,
+        "candidate_pairs": 6765,
+        "colliders": 2048,
+        "exhaustive_bounds_queries_ns": 15929925,
+        "false_positive_pairs": 4455,
+        "layout": "opposing_sweeps",
+        "missed_physical_ball_hits": 0,
+        "ordered_oracle_match": true,
+        "pass": true,
+        "physical_ball_hits": 2310,
+        "query_ns": 2041463
+      }
+    ],
+    "scope": "exact native index core; ordered exhaustive AABBs and independent relative translating circle oracle"
+  },
+  "discovery_3d": [
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 0,
+      "build_ns": 6740,
+      "candidate_pairs": 0,
+      "colliders": 0,
+      "exhaustive_bounds_queries_ns": 270,
+      "exhaustive_geometry_oracle_ns": 130,
+      "layout": "sparse",
+      "physical_ball_hits": 0,
+      "query_ns": 29114,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 0,
+      "build_ns": 7982,
+      "candidate_pairs": 0,
+      "colliders": 1,
+      "exhaustive_bounds_queries_ns": 210,
+      "exhaustive_geometry_oracle_ns": 40,
+      "layout": "sparse",
+      "physical_ball_hits": 0,
+      "query_ns": 1112,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 1,
+      "build_ns": 420,
+      "candidate_pairs": 0,
+      "colliders": 2,
+      "exhaustive_bounds_queries_ns": 160,
+      "exhaustive_geometry_oracle_ns": 4417,
+      "layout": "sparse",
+      "physical_ball_hits": 0,
+      "query_ns": 301,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 496,
+      "build_ns": 13871,
+      "candidate_pairs": 0,
+      "colliders": 32,
+      "exhaustive_bounds_queries_ns": 2624,
+      "exhaustive_geometry_oracle_ns": 2654,
+      "layout": "sparse",
+      "physical_ball_hits": 0,
+      "query_ns": 3615,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 8128,
+      "build_ns": 120680,
+      "candidate_pairs": 0,
+      "colliders": 128,
+      "exhaustive_bounds_queries_ns": 27321,
+      "exhaustive_geometry_oracle_ns": 113058,
+      "layout": "sparse",
+      "physical_ball_hits": 0,
+      "query_ns": 15093,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 3,
+      "all_unordered_pairs": 130816,
+      "build_ns": 281981,
+      "candidate_pairs": 5,
+      "colliders": 512,
+      "exhaustive_bounds_queries_ns": 267449,
+      "exhaustive_geometry_oracle_ns": 652252,
+      "layout": "sparse",
+      "physical_ball_hits": 2,
+      "query_ns": 70054,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 7,
+      "all_unordered_pairs": 2096128,
+      "build_ns": 1137686,
+      "candidate_pairs": 16,
+      "colliders": 2048,
+      "exhaustive_bounds_queries_ns": 4043498,
+      "exhaustive_geometry_oracle_ns": 11534695,
+      "layout": "sparse",
+      "physical_ball_hits": 9,
+      "query_ns": 321950,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 0,
+      "build_ns": 1482,
+      "candidate_pairs": 0,
+      "colliders": 0,
+      "exhaustive_bounds_queries_ns": 60,
+      "exhaustive_geometry_oracle_ns": 30,
+      "layout": "dense",
+      "physical_ball_hits": 0,
+      "query_ns": 210,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 0,
+      "build_ns": 1442,
+      "candidate_pairs": 0,
+      "colliders": 1,
+      "exhaustive_bounds_queries_ns": 150,
+      "exhaustive_geometry_oracle_ns": 20,
+      "layout": "dense",
+      "physical_ball_hits": 0,
+      "query_ns": 401,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 1,
+      "build_ns": 341,
+      "candidate_pairs": 1,
+      "colliders": 2,
+      "exhaustive_bounds_queries_ns": 141,
+      "exhaustive_geometry_oracle_ns": 90,
+      "layout": "dense",
+      "physical_ball_hits": 1,
+      "query_ns": 460,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 58,
+      "all_unordered_pairs": 496,
+      "build_ns": 7421,
+      "candidate_pairs": 134,
+      "colliders": 32,
+      "exhaustive_bounds_queries_ns": 8282,
+      "exhaustive_geometry_oracle_ns": 6890,
+      "layout": "dense",
+      "physical_ball_hits": 76,
+      "query_ns": 30295,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 743,
+      "all_unordered_pairs": 8128,
+      "build_ns": 25728,
+      "candidate_pairs": 1664,
+      "colliders": 128,
+      "exhaustive_bounds_queries_ns": 105668,
+      "exhaustive_geometry_oracle_ns": 110976,
+      "layout": "dense",
+      "physical_ball_hits": 921,
+      "query_ns": 144105,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 11926,
+      "all_unordered_pairs": 130816,
+      "build_ns": 111446,
+      "candidate_pairs": 26254,
+      "colliders": 512,
+      "exhaustive_bounds_queries_ns": 1867684,
+      "exhaustive_geometry_oracle_ns": 1806733,
+      "layout": "dense",
+      "physical_ball_hits": 14328,
+      "query_ns": 1841646,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 194832,
+      "all_unordered_pairs": 2096128,
+      "build_ns": 506344,
+      "candidate_pairs": 423422,
+      "colliders": 2048,
+      "exhaustive_bounds_queries_ns": 26716027,
+      "exhaustive_geometry_oracle_ns": 35538790,
+      "layout": "dense",
+      "physical_ball_hits": 228590,
+      "query_ns": 31791424,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 0,
+      "build_ns": 3996,
+      "candidate_pairs": 0,
+      "colliders": 0,
+      "exhaustive_bounds_queries_ns": 521,
+      "exhaustive_geometry_oracle_ns": 30,
+      "layout": "opposing_sweeps",
+      "physical_ball_hits": 0,
+      "query_ns": 541,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 0,
+      "build_ns": 2564,
+      "candidate_pairs": 0,
+      "colliders": 1,
+      "exhaustive_bounds_queries_ns": 241,
+      "exhaustive_geometry_oracle_ns": 40,
+      "layout": "opposing_sweeps",
+      "physical_ball_hits": 0,
+      "query_ns": 1722,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 1,
+      "build_ns": 420,
+      "candidate_pairs": 0,
+      "colliders": 2,
+      "exhaustive_bounds_queries_ns": 180,
+      "exhaustive_geometry_oracle_ns": 70,
+      "layout": "opposing_sweeps",
+      "physical_ball_hits": 0,
+      "query_ns": 201,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 0,
+      "all_unordered_pairs": 496,
+      "build_ns": 9754,
+      "candidate_pairs": 0,
+      "colliders": 32,
+      "exhaustive_bounds_queries_ns": 4717,
+      "exhaustive_geometry_oracle_ns": 2664,
+      "layout": "opposing_sweeps",
+      "physical_ball_hits": 0,
+      "query_ns": 6079,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 12,
+      "all_unordered_pairs": 8128,
+      "build_ns": 26269,
+      "candidate_pairs": 14,
+      "colliders": 128,
+      "exhaustive_bounds_queries_ns": 28903,
+      "exhaustive_geometry_oracle_ns": 38197,
+      "layout": "opposing_sweeps",
+      "physical_ball_hits": 2,
+      "query_ns": 32118,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 48,
+      "all_unordered_pairs": 130816,
+      "build_ns": 111176,
+      "candidate_pairs": 62,
+      "colliders": 512,
+      "exhaustive_bounds_queries_ns": 328190,
+      "exhaustive_geometry_oracle_ns": 604431,
+      "layout": "opposing_sweeps",
+      "physical_ball_hits": 14,
+      "query_ns": 216072,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    },
+    {
+      "aabb_false_positive_pairs": 276,
+      "all_unordered_pairs": 2096128,
+      "build_ns": 490371,
+      "candidate_pairs": 396,
+      "colliders": 2048,
+      "exhaustive_bounds_queries_ns": 4746776,
+      "exhaustive_geometry_oracle_ns": 10381166,
+      "layout": "opposing_sweeps",
+      "physical_ball_hits": 120,
+      "query_ns": 1152378,
+      "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+    }
+  ],
+  "index_native_equivalence": {
+    "scenarios": 8,
+    "completed_steps": 512,
+    "all_native_state_contact_traces_exactly_equal": true,
+    "scenarios_named": [
+      "idle",
+      "masked",
+      "sensors",
+      "compound",
+      "rotating",
+      "ordinary_convex",
+      "near_miss_025mm",
+      "retire_reuse"
+    ]
+  },
+  "nonparallel_manifold_equivalence": {
+    "cases": 128,
+    "original_parry_geometry_exactly_equal": true
+  },
+  "original_parry_new_line_oracle": {
+    "checks": 191,
+    "failures": 56,
+    "meaning": "New line-contact expectations intentionally fail on original one-point manifold; not a change to historical acceptance thresholds"
+  },
+  "raw_archive": {
+    "path": "docs/physics/evidence/collision-005-native-observations.zip",
+    "sha256": "9ec84c0241ef9aa5b1c5242f0e4bc24eb2f548504ed5ce713e97a17dffc89c3e",
+    "bytes": 1970644,
+    "raw_members": {
+      "original-raw.log": {
+        "sha256": "41f6259df893c45b297413b6f69b7d74913e22f68b6b907ab4e9b28145d0d832",
+        "bytes": 12910067
+      },
+      "capsule-final-raw.log": {
+        "sha256": "13c411e31f04c1aa294087aea404673622b9fe9e3bdc0a3f3510ec7a9194464a",
+        "bytes": 12703934
+      },
+      "oracles-final-raw.log": {
+        "sha256": "cdf43c2cb9196f6304239b46b7d8b52ea6fd06aa73f7c8c40b8d703c3f123cd0",
+        "bytes": 316441
+      },
+      "oracles-exhaustive-raw.log": {
+        "sha256": "c08a43fa07cd59a3a4c13ed211a1b30c6c96c00cbdbcfeb73e3e9520f81d4827",
+        "bytes": 316442
+      },
+      "oracles-stockparry-raw.log": {
+        "sha256": "5a51fa097c9fdac6caec41756413d8f4d0fd89acb7984f0a8bbb8cfc0f752019",
+        "bytes": 315400
+      },
+      "index2d-raw.log": {
+        "sha256": "05ec7892fcab7ea75f85e01206d2d73b770431f0548cb2d33791b9631fb1a06b",
+        "bytes": 5423
+      },
+      "capsule-comparison.json": {
+        "sha256": "8764a6a625b7e394becc9e5e22343b6330a0543cbb30b705d5287b2a7359a4e2",
+        "bytes": 17841
+      },
+      "final-index-source-sha256.json": {
+        "sha256": "a03a4dbc398083b4db8401f416f9a9890781b488ee60ee82e5acc0a08cc2044b",
+        "bytes": 759
+      }
+    }
+  },
+  "limits": [
+    "Native f32 Linux diagnostic, dev opt-level1 with exact original wrapper feature union before the separate2D index binary",
+    "Original sixteen hull/free-rotor angular failures remain; capsule correction is not angular closure",
+    "Capsule5mm result is sampled true segment geometry, not continuous between-sample hull proof",
+    "Direct index ball casts and exact bounds oracle do not qualify arbitrary rotating or compound contacts",
+    "One-shot candidate discovery times are structural observations under concurrent compilation, not accepted performance or total game FPS",
+    "Godot wrapper and Windows numerical/application qualification are separate and pending in this receipt"
+  ]
+}

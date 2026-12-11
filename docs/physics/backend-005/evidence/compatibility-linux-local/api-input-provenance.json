@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "status": "GENERATED_INPUTS_MATCH",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "capture_tool_sha256": "bc904b192b9bb4292ecf2b16fda45cc1d3e551d6c97d9973469de3c97d5c72c5",
+  "physical_qualification": false,
+  "native_binaries_modified": false,
+  "engine_binary_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "engine_dump_command": [
+    "/workspace/scratch/9e5d3d50aae9/native-toolchain/engine-4.8-stable-linux/Godot_v4.8-stable_linux.x86_64",
+    "--headless",
+    "--dump-extension-api-with-docs",
+    "--dump-gdextension-interface-json"
+  ],
+  "header": {
+    "version_major": 4,
+    "version_minor": 8,
+    "version_patch": 0,
+    "version_status": "stable",
+    "version_build": "official",
+    "version_full_name": "Godot Engine v4.8.stable.official",
+    "precision": "single"
+  },
+  "cargo_target": "x86_64-unknown-linux-gnu",
+  "cargo_profile": "release",
+  "class_api_with_documentation_sha256": "a99469724c000c957c2f240e10ca4545c31885f9a8270364a52a06d1093850b9",
+  "selected_interface_sha256": "24bf12720a6fdef3f9d270c792c5abe9ef5f645d67335615383d7e42d77143f3",
+  "engine_interface_sha256": "24bf12720a6fdef3f9d270c792c5abe9ef5f645d67335615383d7e42d77143f3",
+  "prebuilt_maximum_minor": 7,
+  "selected_interface_kind": "actual_engine_dump",
+  "prebuilt_interface_source": {
+    "crate": "gdextension-api",
+    "version": "0.5.1",
+    "archive_sha256": "3489a9e7463353467db3cfe3eb12de31c9b6200e4f928bde4959bf5db5b31d2f",
+    "member": "src/gdextension_interface.json",
+    "member_sha256": "7d8c0a039d9743eb8ebf88681ae0c641d8d3aa5ffca11081745a84da803e09a1",
+    "bytes": 328021
+  },
+  "pinned_selector_source": {
+    "crate": "godot-bindings",
+    "version": "0.5.5",
+    "archive_sha256": "7ce6fed360f27cc44ee188246880bb842cdb96bf13aec1d0ec31cccfa50b1cf6",
+    "member": "src/godot_exe.rs",
+    "member_sha256": "2bf224f938ebff3bbce0a6946f1dac35b896bcf4f52f76fb725a00f4cfa5db56",
+    "bytes": 8641
+  },
+  "actual_cargo_input_witnesses": [
+    {
+      "path": "x86_64-unknown-linux-gnu/release/build/godot-core-0f967153d2ca1931/out/extension_api.json",
+      "sha256": "a99469724c000c957c2f240e10ca4545c31885f9a8270364a52a06d1093850b9",
+      "kind": "class_api_with_documentation"
+    },
+    {
+      "path": "x86_64-unknown-linux-gnu/release/build/godot-core-2866b6e236eafedc/out/extension_api.json",
+      "sha256": "a99469724c000c957c2f240e10ca4545c31885f9a8270364a52a06d1093850b9",
+      "kind": "class_api_with_documentation"
+    },
+    {
+      "path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/extension_api.json",
+      "sha256": "a99469724c000c957c2f240e10ca4545c31885f9a8270364a52a06d1093850b9",
+      "kind": "class_api_with_documentation"
+    },
+    {
+      "path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/gdextension_interface.json",
+      "sha256": "24bf12720a6fdef3f9d270c792c5abe9ef5f645d67335615383d7e42d77143f3",
+      "kind": "ffi_interface"
+    }
+  ],
+  "retained_generated_rust": [
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/central.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/central.rs",
+      "sha256": "76f204577a0d3105e1b6fe2430ae8d6fa3ab7000eaad06e616f0787c8fdf84f1"
+    },
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/gdextension_interface.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/gdextension_interface.rs",
+      "sha256": "3f3370dc6e2a46cb7d49d57bd2c1719dfe0343d3e7001f932107a712e940f417"
+    },
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/mod.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/mod.rs",
+      "sha256": "2c2da6484a413ec9f5f3695defee43dece3b34670d6918dd10e2cb655d621b56"
+    },
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/table_builtins.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/table_builtins.rs",
+      "sha256": "58920ec84561686e65792499e8d66e66f695d4c255c69f26f481922ca4171a16"
+    },
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/table_builtins_lifecycle.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/table_builtins_lifecycle.rs",
+      "sha256": "ccd8d487132009d64da0d0c733f127cbedceaf8be458e2628b836bb14f34d721"
+    },
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/table_core_classes.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/table_core_classes.rs",
+      "sha256": "d64db4b28c80e88fc4d749ecf92a09a1e7457fb3809eaf1804dbce06fe8bc8c5"
+    },
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/table_editor_classes.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/table_editor_classes.rs",
+      "sha256": "307739d4b730106247d6f67a234bb54e01695922bf0850e3b5f845907c3a97f5"
+    },
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/table_scene_classes.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/table_scene_classes.rs",
+      "sha256": "a62bb46d93cb0f634d4d6ed9c0c7dcb6d71b726ef60e82c0e8aca9c87d0c5302"
+    },
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/table_servers_classes.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/table_servers_classes.rs",
+      "sha256": "79080aa8ad9412e4ca5ef67c7e4cdf2478eaf53ce098296093755fa35668522d"
+    },
+    {
+      "cargo_path": "x86_64-unknown-linux-gnu/release/build/godot-ffi-df77ba58d12ddad9/out/table_utilities.rs",
+      "retained_path": "cargo-generated/godot-ffi-df77ba58d12ddad9/table_utilities.rs",
+      "sha256": "482c745638ae485c51a3efea4e6f767555345e8444d6bbcdc3f992f11483a5e2"
+    }
+  ],
+  "scope": "Exact generated API inputs and FFI tables; source/identity evidence, not physical qualification",
+  "files": {
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/central.rs": {
+      "sha256": "76f204577a0d3105e1b6fe2430ae8d6fa3ab7000eaad06e616f0787c8fdf84f1",
+      "bytes": 18167
+    },
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/gdextension_interface.rs": {
+      "sha256": "3f3370dc6e2a46cb7d49d57bd2c1719dfe0343d3e7001f932107a712e940f417",
+      "bytes": 220267
+    },
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/mod.rs": {
+      "sha256": "2c2da6484a413ec9f5f3695defee43dece3b34670d6918dd10e2cb655d621b56",
+      "bytes": 249
+    },
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/table_builtins.rs": {
+      "sha256": "58920ec84561686e65792499e8d66e66f695d4c255c69f26f481922ca4171a16",
+      "bytes": 225751
+    },
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/table_builtins_lifecycle.rs": {
+      "sha256": "ccd8d487132009d64da0d0c733f127cbedceaf8be458e2628b836bb14f34d721",
+      "bytes": 113892
+    },
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/table_core_classes.rs": {
+      "sha256": "d64db4b28c80e88fc4d749ecf92a09a1e7457fb3809eaf1804dbce06fe8bc8c5",
+      "bytes": 45698
+    },
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/table_editor_classes.rs": {
+      "sha256": "307739d4b730106247d6f67a234bb54e01695922bf0850e3b5f845907c3a97f5",
+      "bytes": 106391
+    },
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/table_scene_classes.rs": {
+      "sha256": "a62bb46d93cb0f634d4d6ed9c0c7dcb6d71b726ef60e82c0e8aca9c87d0c5302",
+      "bytes": 2240293
+    },
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/table_servers_classes.rs": {
+      "sha256": "79080aa8ad9412e4ca5ef67c7e4cdf2478eaf53ce098296093755fa35668522d",
+      "bytes": 248883
+    },
+    "cargo-generated/godot-ffi-df77ba58d12ddad9/table_utilities.rs": {
+      "sha256": "482c745638ae485c51a3efea4e6f767555345e8444d6bbcdc3f992f11483a5e2",
+      "bytes": 16367
+    },
+    "engine-dump/extension_api.json": {
+      "sha256": "a99469724c000c957c2f240e10ca4545c31885f9a8270364a52a06d1093850b9",
+      "bytes": 12144252
+    },
+    "engine-dump/gdextension_interface.json": {
+      "sha256": "24bf12720a6fdef3f9d270c792c5abe9ef5f645d67335615383d7e42d77143f3",
+      "bytes": 328092
+    },
+    "engine-dump.log": {
+      "sha256": "7549225b5ee4407efdb1b17cddcefe84dbd6fbd60cc05adcca744da789848b91",
+      "bytes": 157
+    },
+    "pinned-godot-bindings-godot_exe.rs": {
+      "sha256": "2bf224f938ebff3bbce0a6946f1dac35b896bcf4f52f76fb725a00f4cfa5db56",
+      "bytes": 8641
+    },
+    "selected-gdextension-interface.json": {
+      "sha256": "24bf12720a6fdef3f9d270c792c5abe9ef5f645d67335615383d7e42d77143f3",
+      "bytes": 328092
+    }
+  }
+}

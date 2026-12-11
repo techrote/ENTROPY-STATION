@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+  "candidate": "D",
+  "candidate_id": "es-api-custom-4-8-005",
+  "native_version": "0.36.1-es-api-custom-4-8-005",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "selected_reference": {
+    "commit": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+    "tree": "2ee8ad6636bf8766c001bd63aed931f2b9ddea06",
+    "engine": "4.7.2-stable",
+    "wrapper": "7bd25b62de20078419f059e6a157df5ded350902",
+    "rapier": "0.36.1"
+  },
+  "correction_scope": {
+    "generated_api": "api-custom from authenticated official Godot 4.8 binary",
+    "mandatory_wrapper_interface": "Explicit documented non-Jolt quaternion 6DOF setter/getter behavior",
+    "native_solver_changed": false,
+    "editor_features_disabled": false,
+    "legacy_joint_api_preserved": true,
+    "script_control_changed": false,
+    "panics_masked": false,
+    "new_quaternion_drive_supported": false
+  },
+  "causal_controls": [
+    {
+      "variant": "unchanged stock editor under 4.8",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "outcome": "FAIL_MISSING_METHOD_BINDING",
+      "cause": "Eager API 4.7 editor table requests removed GDScriptTextDocument methods with hash 3877611628",
+      "evidence": "evidence/compatibility-ci-48807095757/receipt.json"
+    },
+    {
+      "variant": "api-custom only",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "outcome": "FAIL_3D_COMPILATION",
+      "cause": "New required IPhysicsServer3DExtension quaternion 6DOF setter/getter implementations absent",
+      "evidence": "evidence/compatibility-api-only-48803288114/receipt.json"
+    },
+    {
+      "variant": "api-custom plus documented non-Jolt contract",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "outcome": "PASS_EDITOR_GAME_EXPORT_COMPATIBILITY",
+      "evidence": "evidence/compatibility-ci-48807095757/receipt.json"
+    }
+  ],
+  "qualification": [
+    {
+      "platform": "linux",
+      "workflow_run": 48807095757,
+      "application_source": {
+        "commit": "c48a96d7c0fff5b4e81d298d2aa439a4a286e0e3",
+        "tree": "9d6f4544a78fc3346cabc8e68b318a77d85f35c9",
+        "dirty": false,
+        "content_sha256": "5ba97adf4c673e6b1517821335130d2dc0616a08175a68c7220607142fa66178",
+        "file_count": 243
+      },
+      "artifact": {
+        "id": 16535752626,
+        "sha256": "037b7f63fde6d58244bb19ed7827537d244b8690f4388ccd242f3e23f6514a3a",
+        "bytes": 86077199,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48807095757/artifacts/16535752626"
+      },
+      "native_manifest_sha256": "1e137a64e4caa4a5d5f9883913074561c623dba19b91eb1a808feeebb79b0b29",
+      "native_build_sha256": "c7f8b5293e5aa299a746fc87f974136e392e9839f1a68b6a6f1fcc8a896b4f23",
+      "editor_and_game_identity": [
+        {
+          "scope": "editor_registered_extension_classes",
+          "checks": 5,
+          "failures": 0
+        },
+        {
+          "scope": "active_runtime_physics_servers",
+          "checks": 5,
+          "failures": 0
+        }
+      ],
+      "application": {
+        "status": "CORE_PASS",
+        "original_checks": 1633,
+        "additional_compatibility_checks": 43,
+        "failures": [],
+        "timed_out_suites": []
+      },
+      "export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.8-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+          "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "verified_payload_files": 408,
+        "extracted_path_contains_spaces": true,
+        "archive": {
+          "file": "ENTROPY-STATION-Physical-linux-4.8-stable.zip",
+          "sha256": "6e92ae6adf7c245026bdaa7a047fc7d3561d12071e4e8a2680855bbd72d58ba1",
+          "bytes": 69058492
+        }
+      },
+      "adverse_collision": {
+        "checks": 207,
+        "failures": 32,
+        "suitability": "FAIL"
+      }
+    },
+    {
+      "platform": "windows",
+      "workflow_run": 48807095757,
+      "application_source": {
+        "commit": "c48a96d7c0fff5b4e81d298d2aa439a4a286e0e3",
+        "tree": "9d6f4544a78fc3346cabc8e68b318a77d85f35c9",
+        "dirty": false,
+        "content_sha256": "93e568259ed0d96ee80981d8330d09a9e74dcefd81d2bbfe783ea56a9d771728",
+        "file_count": 243
+      },
+      "artifact": {
+        "id": 16536618834,
+        "sha256": "47a8f3ef23d7e401b222730ce3967338d36a6f255e4a829209737d92249330d2",
+        "bytes": 92413506,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48807095757/artifacts/16536618834"
+      },
+      "native_manifest_sha256": "3fcefef7fb4ef66f480b706b999328caa73b12bd2ea7179b055b9d84b6c1e35c",
+      "native_build_sha256": "6394ccfeb63e98995b333e9ba5ab0882e2f450397c0b78f0f32b32b95f6ef065",
+      "editor_and_game_identity": [
+        {
+          "scope": "editor_registered_extension_classes",
+          "checks": 5,
+          "failures": 0
+        },
+        {
+          "scope": "active_runtime_physics_servers",
+          "checks": 5,
+          "failures": 0
+        }
+      ],
+      "application": {
+        "status": "CORE_PASS",
+        "original_checks": 1633,
+        "additional_compatibility_checks": 43,
+        "failures": [],
+        "timed_out_suites": []
+      },
+      "export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.8-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+          "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "verified_payload_files": 410,
+        "extracted_path_contains_spaces": true,
+        "archive": {
+          "file": "ENTROPY-STATION-Physical-windows-4.8-stable.zip",
+          "sha256": "b0716bd66dd91b574c981c84b637493dde250cdfa7b2645aaf72dba71eb07d8e",
+          "bytes": 75995969
+        }
+      },
+      "adverse_collision": {
+        "checks": 207,
+        "failures": 32,
+        "suitability": "FAIL"
+      }
+    }
+  ],
+  "local_actual_api_input_witness": {
+    "scope": "Exact completed local package only; separate immutable provenance supplement",
+    "native_manifest_sha256": "24836fc025ad6279e68ad1708d72a95a5e38a687db5b491658b184cddffaf79c",
+    "input_provenance": "evidence/compatibility-linux-local/api-input-provenance.json",
+    "supplement": "evidence/compatibility-linux-local/native-api-supplement.json",
+    "class_json_sha256": "a99469724c000c957c2f240e10ca4545c31885f9a8270364a52a06d1093850b9",
+    "interface_json_sha256": "24bf12720a6fdef3f9d270c792c5abe9ef5f645d67335615383d7e42d77143f3",
+    "cargo_json_witnesses": 4,
+    "hosted_historical_out_dir_witnessed": false
+  },
+  "callback_comparison": {
+    "receipt": "evidence/compatibility-callback-abab/receipt.json",
+    "order": [
+      "A",
+      "B",
+      "A",
+      "B"
+    ],
+    "original_checks_per_run": 130,
+    "all_pass": true,
+    "native_solver_cost_measured": false,
+    "renderer_cost_measured": false,
+    "engine_speedup_established": false
+  },
+  "unresolved": {
+    "original_adverse_collision": "FAIL 32/207 on each hosted OS",
+    "native_momentum": "No correction claimed by candidate D",
+    "dynamic_support": "No correction claimed by candidate D",
+    "windows_worker_stall": "No scheduling correction in candidate D; separate investigation",
+    "owner_hardware_rendered_acceptance": "NOT_RUN"
+  },
+  "integration": {
+    "native_manifest_selector": "--native-candidate /absolute/package/native-candidate.json",
+    "engine_selector": "--engine 4.8-stable",
+    "selected_predecessor_modified": false,
+    "mission004_active_dependencies_modified": false,
+    "combinations_require_distinct_native_identity_and_qualification": true
+  },
+  "latest_independent_repeat": {
+    "receipt": "evidence/compatibility-ci-48808326194/receipt.json",
+    "source_commit": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+    "source_tree": "2714702845fc1836ee4e7fb6c8aa732f8acea0b7",
+    "workflow_run": 48808326194,
+    "qualification": [
+      {
+        "platform": "linux",
+        "artifact": {
+          "id": 16536357476,
+          "sha256": "6dbb1980f607b56f5a8bf10c5ca5be69424e2604760ec0ba9a33e91a42d5737f",
+          "bytes": 86084842,
+          "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16536357476"
+        },
+        "native_manifest_sha256": "f82eaf2cfcfa777494acfef28f3da9e9dc7878c94460e8e575c5e260f1401838",
+        "native_build_sha256": "98c50fed57eb12d8a3a5611cf93d99d2b462a5a23aad29ad4041c2a66fa47f93",
+        "application": {
+          "status": "CORE_PASS",
+          "original_checks": 1633,
+          "additional_compatibility_checks": 43,
+          "failures": [],
+          "timed_out_suites": []
+        },
+        "identity": [
+          {
+            "scope": "editor_registered_extension_classes",
+            "checks": 5,
+            "failures": 0
+          },
+          {
+            "scope": "active_runtime_physics_servers",
+            "checks": 5,
+            "failures": 0
+          }
+        ],
+        "adverse_collision": {
+          "checks": 207,
+          "failures": 32,
+          "suitability": "FAIL"
+        },
+        "export": {
+          "status": "PASS",
+          "result": {
+            "actor_authorities": 1,
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 6,
+            "engine": "4.8-stable (official)",
+            "failures": 0,
+            "is_exported": true,
+            "physical_dock": true,
+            "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+            "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+            "scene_initialized": true,
+            "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+            "suite": "export"
+          },
+          "verified_payload_files": 408,
+          "extracted_path_contains_spaces": true,
+          "archive": {
+            "file": "ENTROPY-STATION-Physical-linux-4.8-stable-es-api-custom-4-8-005-f82eaf2cfcfa.zip",
+            "sha256": "ada2099e3106282e0857b51c3e016f6634ec5794d5f6e55755ef90ddfed4153b",
+            "bytes": 69063044
+          }
+        },
+        "repeat_build_comparison": {
+          "path": "linux/repeat-build-comparison.json",
+          "sha256": "58a978c91c4ad75177caddeced1bc24a6a04bfe4c85d00133f7ebb2f8dc003c5",
+          "all_complete_binaries_equal": true,
+          "all_differences_accounted_for": true
+        }
+      },
+      {
+        "platform": "windows",
+        "artifact": {
+          "id": 16537967387,
+          "sha256": "0deac96d9d4b70cc953ef964e0e025f93b2a15f0c93aa3c883a71d4a541dc99d",
+          "bytes": 92419570,
+          "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16537967387"
+        },
+        "native_manifest_sha256": "6d607ccc7bcd4c8ae2ca52929d09f7866d2dc0af797e91824b24df7b4000a772",
+        "native_build_sha256": "f594712f22ea0698b49a7a60f09f5b8591201dd272e18dd97028825b8734c56e",
+        "application": {
+          "status": "CORE_PASS",
+          "original_checks": 1633,
+          "additional_compatibility_checks": 43,
+          "failures": [],
+          "timed_out_suites": []
+        },
+        "identity": [
+          {
+            "scope": "editor_registered_extension_classes",
+            "checks": 5,
+            "failures": 0
+          },
+          {
+            "scope": "active_runtime_physics_servers",
+            "checks": 5,
+            "failures": 0
+          }
+        ],
+        "adverse_collision": {
+          "checks": 207,
+          "failures": 32,
+          "suitability": "FAIL"
+        },
+        "export": {
+          "status": "PASS",
+          "result": {
+            "actor_authorities": 1,
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 6,
+            "engine": "4.8-stable (official)",
+            "failures": 0,
+            "is_exported": true,
+            "physical_dock": true,
+            "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+            "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+            "scene_initialized": true,
+            "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+            "suite": "export"
+          },
+          "verified_payload_files": 410,
+          "extracted_path_contains_spaces": true,
+          "archive": {
+            "file": "ENTROPY-STATION-Physical-windows-4.8-stable-es-api-custom-4-8-005-6d607ccc7bcd.zip",
+            "sha256": "4f1ef689f74a9942e1b5db37e0378b202e8c2028d42bf5714ab9b0752cd9847d",
+            "bytes": 76001253
+          }
+        },
+        "repeat_build_comparison": {
+          "path": "windows/repeat-build-comparison.json",
+          "sha256": "925e280cfb7b4688c0b55be99f182f991a69b0354fa9eee7199d36694e4ebc49",
+          "all_complete_binaries_equal": false,
+          "all_differences_accounted_for": true
+        }
+      }
+    ]
+  }
+}

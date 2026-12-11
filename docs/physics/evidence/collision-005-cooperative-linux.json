@@ -1,0 +1,976 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "selected_predecessor_changed": false,
+  "owner_hardware_qualified": false,
+  "archive": {
+    "path": "collision-005-cooperative-linux-raw.zip",
+    "sha256": "4977bb841c8356e921b1e2c2aa490af1cbc7f93606e088f35d93141d8002b5ad",
+    "bytes": 22215394,
+    "files": 440
+  },
+  "native_candidate": {
+    "manifest_sha256": "8ba096b0fe54fcb504e4593d711515306a6881130c1163dd88022a9a9c29d44f",
+    "manifest": {
+      "schema_version": 1,
+      "candidate_id": "es-collision-capsule-bvh-005-cooperative-join-godot4-7-2",
+      "engine_version": "4.7.2-stable",
+      "platform": "linux",
+      "runtime_version": "0.36.1-es-collision-capsule-bvh-005-cooperative-join-godot4-7-2",
+      "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+      "status": "BUILT_NOT_QUALIFIED",
+      "native_physics_source_changed": true,
+      "wrapper_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+      "native_scheduling_changed": true,
+      "build_receipt": {
+        "path": "native-build.json",
+        "sha256": "0b42fbe60d298dca0029cbf80890f7f812938adf11d0943da2309c077ace599b"
+      },
+      "files": [
+        {
+          "dimension": "2d",
+          "role": "runtime",
+          "path": "binaries/2d/runtime/libgodot_rapier.so",
+          "sha256": "17faba83f46d766a0b7a1996c9d45a034672d93716f03c1da6a5e5a4a59eccd8",
+          "bytes": 11619848
+        },
+        {
+          "dimension": "2d",
+          "role": "editor",
+          "path": "binaries/2d/editor/libgodot_rapier.so",
+          "sha256": "3966f6826b9f2c6a9abac54bc6d8e936b1af951ef2808557af91a22eb81e03cb",
+          "bytes": 11698376
+        },
+        {
+          "dimension": "3d",
+          "role": "runtime",
+          "path": "binaries/3d/runtime/libgodot_rapier.so",
+          "sha256": "db751eab2c7931de4af8e3e41f564fec2ab7fb2c9f6fea6922ddcdb357fab49f",
+          "bytes": 12903792
+        },
+        {
+          "dimension": "3d",
+          "role": "editor",
+          "path": "binaries/3d/editor/libgodot_rapier.so",
+          "sha256": "4cf233ab186726cf1a2e917fb57b3e4cf1781acddfd3959ff8af4d005afcbe61",
+          "bytes": 12980664
+        }
+      ],
+      "source_files": [
+        {
+          "path": "033e2edc815d61ab-rapier3d-0.36.1.crate",
+          "sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+          "bytes": 872641
+        },
+        {
+          "path": "7b626edc0b497dba-parry3d-0.31.1.crate",
+          "sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+          "bytes": 681886
+        },
+        {
+          "path": "Cargo.candidate.toml",
+          "sha256": "44f7c1388f6a1aa050bb76dfb2ddb6d47cc6311772898a31e971fb5b24e5c0cb",
+          "bytes": 3721
+        },
+        {
+          "path": "Cargo.original.lock",
+          "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+          "bytes": 30467
+        },
+        {
+          "path": "Cargo.original.toml",
+          "sha256": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb",
+          "bytes": 3344
+        },
+        {
+          "path": "Cargo.resolved.lock",
+          "sha256": "777faba87f98548964b3dfcddbfa5c319657082f9dee02dce8c46ef1156bcd1f",
+          "bytes": 30095
+        },
+        {
+          "path": "b73d84c8e78f4fbd-rapier2d-0.36.1.crate",
+          "sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+          "bytes": 796697
+        },
+        {
+          "path": "generated-api/extension_api.json",
+          "sha256": "d0e4c08c03b165156dabe6bfb6a906baf0069189f62035341230a246c86d6986",
+          "bytes": 6965057
+        },
+        {
+          "path": "generated-api/gdextension_interface.h",
+          "sha256": "640b48188708ba0016f8d7ace9e0e1d3279a41fa1226c59ff3193b15538bd254",
+          "bytes": 142425
+        },
+        {
+          "path": "parry3d-capsule-parallel.modified.rs",
+          "sha256": "313e91a5400a39b71b36b8a980e429701cd68a6e603a8043bf7d73539a2a751c",
+          "bytes": 9221
+        },
+        {
+          "path": "parry3d-capsule-parallel.original.rs",
+          "sha256": "0b04715a1315ec2b0aeedde5e0a5d5c6447d13f68ad5c50d9dbcf0e837a56915",
+          "bytes": 6501
+        },
+        {
+          "path": "parry3d-capsule-parallel.patch",
+          "sha256": "496049b7268d2faf07442f4bea760ae2e560f23b4b446985d0bb9ac2b1735de6",
+          "bytes": 4882
+        },
+        {
+          "path": "parry3d-source-Cargo.toml",
+          "sha256": "b60e242a499632ce2a7f51d1d730402914cc6cee202d20822ddb6b33f9810f84",
+          "bytes": 10870
+        },
+        {
+          "path": "rapier2d-ccd_solver-modified.rs",
+          "sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+          "bytes": 15647
+        },
+        {
+          "path": "rapier2d-ccd_solver.patch",
+          "sha256": "0fc8a99067279fc9b119ea36b48f375dc301034a9ce427d465b42b18ac1365fb",
+          "bytes": 650
+        },
+        {
+          "path": "rapier2d-cooperative-bvh-join.modified.rs",
+          "sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "bytes": 14369
+        },
+        {
+          "path": "rapier2d-cooperative-bvh-join.original.rs",
+          "sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "bytes": 13494
+        },
+        {
+          "path": "rapier2d-cooperative-bvh-join.patch",
+          "sha256": "ebf88ea45269d79a82f164df94840395cafe64e89acd8850188280fbd69e3469",
+          "bytes": 1448
+        },
+        {
+          "path": "rapier2d-predecessor-sweeps.patch",
+          "sha256": "60f441803ac803ffe994b7a3df9f249114a2d5d74a1d6198373847667537e065",
+          "bytes": 6587
+        },
+        {
+          "path": "rapier2d-source-Cargo.toml",
+          "sha256": "e9a9a737865ac4d3fd7f1aebc7207e1b9390f58206d1df7fa99dd9963754c807",
+          "bytes": 8097
+        },
+        {
+          "path": "rapier2d-substep-modified.rs",
+          "sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0",
+          "bytes": 30523
+        },
+        {
+          "path": "rapier2d-substep.patch",
+          "sha256": "7a366fcc11573d05d7a0efaabe6d3cc8cdf0b27c07d579e91bcc1ef16f122488",
+          "bytes": 1618
+        },
+        {
+          "path": "rapier2d-swept-index-phase.modified.rs",
+          "sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+          "bytes": 16194
+        },
+        {
+          "path": "rapier2d-swept-index-phase.original.rs",
+          "sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+          "bytes": 15647
+        },
+        {
+          "path": "rapier2d-swept-index-phase.patch",
+          "sha256": "c73a6f0d0f78702855d4ba1e8dc492cd5e438ad16e36a544ac476cadcba59d37",
+          "bytes": 2358
+        },
+        {
+          "path": "rapier2d-swept-index.modified.rs",
+          "sha256": "2d12706d01ad63921c2823c640e01eb99f218f05b1fa4768655f2208ae34d480",
+          "bytes": 35427
+        },
+        {
+          "path": "rapier2d-swept-index.original.rs",
+          "sha256": "1be25a13398bd432608b5eb4be3e775266c786a4d4165983dd93ef4ff27f3cae",
+          "bytes": 32554
+        },
+        {
+          "path": "rapier2d-swept-index.patch",
+          "sha256": "ce0789514292cd5d7977b8a3d7892a75cd80d24e900daa7847ab7af8627f9fa5",
+          "bytes": 4897
+        },
+        {
+          "path": "rapier3d-ccd_solver-modified.rs",
+          "sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+          "bytes": 15647
+        },
+        {
+          "path": "rapier3d-ccd_solver.patch",
+          "sha256": "0fc8a99067279fc9b119ea36b48f375dc301034a9ce427d465b42b18ac1365fb",
+          "bytes": 650
+        },
+        {
+          "path": "rapier3d-cooperative-bvh-join.modified.rs",
+          "sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+          "bytes": 14369
+        },
+        {
+          "path": "rapier3d-cooperative-bvh-join.original.rs",
+          "sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+          "bytes": 13494
+        },
+        {
+          "path": "rapier3d-cooperative-bvh-join.patch",
+          "sha256": "82f5f87812cd73fb3ece81f06a4992caf767300f6d3217f09ff6c2ebaafde595",
+          "bytes": 1448
+        },
+        {
+          "path": "rapier3d-predecessor-sweeps.patch",
+          "sha256": "60f441803ac803ffe994b7a3df9f249114a2d5d74a1d6198373847667537e065",
+          "bytes": 6587
+        },
+        {
+          "path": "rapier3d-source-Cargo.toml",
+          "sha256": "7eb35b3528eb76b1407bd57412d39eaa1955a1bad26421a01d3b255a159ae62d",
+          "bytes": 11236
+        },
+        {
+          "path": "rapier3d-substep-modified.rs",
+          "sha256": "1a73b61361a8c7a3908bdee9b54669b156ea592e3a25dc7b2a01cbf216c06cc0",
+          "bytes": 30523
+        },
+        {
+          "path": "rapier3d-substep.patch",
+          "sha256": "7a366fcc11573d05d7a0efaabe6d3cc8cdf0b27c07d579e91bcc1ef16f122488",
+          "bytes": 1618
+        },
+        {
+          "path": "rapier3d-swept-index-phase.modified.rs",
+          "sha256": "1bcd67ad1fff613b25444083d6f13b7fcf32a1951217bee409b369bbe13d5225",
+          "bytes": 16194
+        },
+        {
+          "path": "rapier3d-swept-index-phase.original.rs",
+          "sha256": "648fc8687792542c3db09b6df1ba96e27845b45151cf46e01fbd0334f5c8ee0a",
+          "bytes": 15647
+        },
+        {
+          "path": "rapier3d-swept-index-phase.patch",
+          "sha256": "1c36c2163940dc49ac98761b63dababa998e2638f9568ba5b9d962a477f66f91",
+          "bytes": 2358
+        },
+        {
+          "path": "rapier3d-swept-index.modified.rs",
+          "sha256": "2d12706d01ad63921c2823c640e01eb99f218f05b1fa4768655f2208ae34d480",
+          "bytes": 35427
+        },
+        {
+          "path": "rapier3d-swept-index.original.rs",
+          "sha256": "1be25a13398bd432608b5eb4be3e775266c786a4d4165983dd93ef4ff27f3cae",
+          "bytes": 32554
+        },
+        {
+          "path": "rapier3d-swept-index.patch",
+          "sha256": "3abd2fa4c8f7a609932865581386a7076f7ac1d29aca215e412f079b35d558e6",
+          "bytes": 4897
+        },
+        {
+          "path": "wrapper-LICENSE",
+          "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+          "bytes": 1102
+        },
+        {
+          "path": "wrapper.patch",
+          "sha256": "aa4b62d8a40b4b7d2a207b364c10060291e03d1f6ec429ac6ad2f181d99ad648",
+          "bytes": 1866
+        }
+      ]
+    }
+  },
+  "application": {
+    "source": {
+      "commit": "a517dd5eb683c1502a8751bc6f005d381011f9ac",
+      "tree": "4e6cb257feb7606cef50416ddf4724b274ae9926",
+      "dirty": false,
+      "content_sha256": "f53c63148be009b20edeee314be8073a9a389bfdcc7693b1618896c98776cdc1",
+      "file_count": 215
+    },
+    "original_checks": 1633,
+    "failures": 0,
+    "suites": [
+      {
+        "suite": "actors",
+        "checks": 473,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 18.675157194999883
+      },
+      {
+        "suite": "actors_lab",
+        "checks": 15,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 0.9019581579996157
+      },
+      {
+        "suite": "domains",
+        "checks": 275,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 1.5726859699998386
+      },
+      {
+        "suite": "engine",
+        "checks": 26,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 6.671832525999889
+      },
+      {
+        "suite": "expedition",
+        "checks": 38,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 23.886926739000046
+      },
+      {
+        "suite": "expedition_variants",
+        "checks": 183,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 4.099439868000445
+      },
+      {
+        "suite": "interpolation",
+        "checks": 41,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 0.1641589760001807
+      },
+      {
+        "suite": "spacecraft",
+        "checks": 71,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 5.025464741000178
+      },
+      {
+        "suite": "spacecraft_assembly",
+        "checks": 66,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 0.6180595659998289
+      },
+      {
+        "suite": "spacecraft_crew",
+        "checks": 127,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 1.3752874950005207
+      },
+      {
+        "suite": "spacecraft_hatch",
+        "checks": 14,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 9.559508876000109
+      },
+      {
+        "suite": "spacecraft_scaling",
+        "checks": 130,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 29.07282384300015
+      },
+      {
+        "suite": "spacecraft_state",
+        "checks": 174,
+        "failures": 0,
+        "timed_out": false,
+        "elapsed_s": 0.3736454939999021
+      }
+    ],
+    "normal_timing": true,
+    "original_receipt_status": "CORE_FAIL",
+    "original_receipt_failures": [
+      "native_identity_editor"
+    ],
+    "qualification_sha256": "ddc2611a8382f17a6afa808e83651a805a8c91c458c56fd3e890727791f6d8ac",
+    "editor_instrument_correction": "The first harness ran SceneTree through --editor --script and incorrectly required gameplay PhysicsServer singletons. Its four failed identity assertions and CORE_FAIL receipt are retained unmodified. The separate authenticated EditorPlugin observes real registered extension classes, both custom versions, and normal editor shutdown; it does not claim active editor gameplay solvers.",
+    "runtime_identity": [
+      {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 5,
+        "editor_hint": false,
+        "engine": {
+          "build": "official",
+          "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+          "hex": 263938,
+          "major": 4,
+          "minor": 7,
+          "patch": 2,
+          "status": "stable",
+          "string": "4.7.2-stable (official)",
+          "timestamp": 0
+        },
+        "expected": "0.36.1-es-collision-capsule-bvh-005-cooperative-join-godot4-7-2",
+        "failures": 0,
+        "version_2d": "0.36.1-es-collision-capsule-bvh-005-cooperative-join-godot4-7-2",
+        "version_3d": "0.36.1-es-collision-capsule-bvh-005-cooperative-join-godot4-7-2"
+      }
+    ],
+    "editor_identity": [
+      {
+        "backend_2d": "PhysicsServer2D",
+        "backend_3d": "PhysicsServer3D",
+        "checks": 5,
+        "configured_2d": "DEFAULT",
+        "configured_3d": "DEFAULT",
+        "editor_hint": true,
+        "engine": {
+          "build": "official",
+          "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+          "hex": 263938,
+          "major": 4,
+          "minor": 7,
+          "patch": 2,
+          "status": "stable",
+          "string": "4.7.2-stable (official)",
+          "timestamp": 0
+        },
+        "expected": "0.36.1-es-collision-capsule-bvh-005-cooperative-join-godot4-7-2",
+        "extensions": [
+          "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+          "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+        ],
+        "failures": 0,
+        "identity_scope": "editor_registered_extension_classes",
+        "registered_2d": true,
+        "registered_3d": true,
+        "version_2d": "0.36.1-es-collision-capsule-bvh-005-cooperative-join-godot4-7-2",
+        "version_3d": "0.36.1-es-collision-capsule-bvh-005-cooperative-join-godot4-7-2"
+      }
+    ],
+    "editor_plugin_exits": 1,
+    "editor_stage_before_after_verified": true,
+    "editor_report_sha256": "ca65c6301f3637a0390183fa8584888b23f2d4c583e2185652529acf98823a61"
+  },
+  "historical_collision": {
+    "source": {
+      "commit": "a517dd5eb683c1502a8751bc6f005d381011f9ac",
+      "tree": "4e6cb257feb7606cef50416ddf4724b274ae9926",
+      "dirty": false,
+      "content_sha256": "f53c63148be009b20edeee314be8073a9a389bfdcc7693b1618896c98776cdc1",
+      "file_count": 215
+    },
+    "checks": 3737,
+    "failures": 6,
+    "incoming_velocity_failures": 0,
+    "status": "COMPLETE_ADVERSE",
+    "report_sha256": "7d9d8ffe80d517c30d34c31aea01cd32fdddfc7ee92c0332e279cde7be58a751",
+    "retained_failures": "Six original utility/cutter final angular-momentum failures. Original 5mm capsule depth bound remains unchanged."
+  },
+  "native_cooperative_equivalence": {
+    "schema_version": 1,
+    "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+    "reference_mode": "capsule-bvh",
+    "candidate_mode": "capsule-bvh",
+    "reference_build_sha256": "6363350c8da6a1aef31223165afed945aa92d06be68264c1b37739479bd14cc4",
+    "candidate_build_sha256": "353e539f13cf7abc03afccdf8df19c92566d94bae4f016c21b92b0c60d09679f",
+    "unaffected_trajectories_equal": {
+      "capsule_60hz_free": true,
+      "capsule_120hz_free": true,
+      "capsule_240hz_free": true,
+      "utility_60hz_head_on": true,
+      "utility_60hz_free": true,
+      "utility_120hz_head_on": true,
+      "utility_120hz_free": true,
+      "utility_240hz_head_on": true,
+      "utility_240hz_free": true,
+      "cutter_60hz_head_on": true,
+      "cutter_60hz_free": true,
+      "cutter_120hz_head_on": true,
+      "cutter_120hz_free": true,
+      "cutter_240hz_head_on": true,
+      "cutter_240hz_free": true,
+      "cutter_60hz_free_rotor_gyro_on": true,
+      "cutter_60hz_free_rotor_gyro_off": true
+    },
+    "all_20_native_scenarios_equal": true,
+    "nonparallel_geometry_128_equal": true,
+    "scope_512_steps_equal": true,
+    "capsules": [
+      {
+        "reference": {
+          "case": "capsule_60hz_head_on",
+          "physics_hz": 60,
+          "samples": 60,
+          "peak_sampled_overlap_m": 9.406903845954329e-05,
+          "final_sampled_overlap_m": 5.682162009801317e-07,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": true,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -0.0009141277405433357
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 0.0,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.01666666753590107,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        },
+        "candidate": {
+          "case": "capsule_60hz_head_on",
+          "physics_hz": 60,
+          "samples": 60,
+          "peak_sampled_overlap_m": 9.406903845954329e-05,
+          "final_sampled_overlap_m": 5.682162009801317e-07,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": true,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -0.0009141277405433357
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 0.0,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.01666666753590107,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        }
+      },
+      {
+        "reference": {
+          "case": "capsule_120hz_head_on",
+          "physics_hz": 120,
+          "samples": 120,
+          "peak_sampled_overlap_m": 9.406907221998217e-05,
+          "final_sampled_overlap_m": 5.72991557423741e-07,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": true,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -0.0009141277405433357
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 0.0,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.008333333767950535,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        },
+        "candidate": {
+          "case": "capsule_120hz_head_on",
+          "physics_hz": 120,
+          "samples": 120,
+          "peak_sampled_overlap_m": 9.406907221998217e-05,
+          "final_sampled_overlap_m": 5.72991557423741e-07,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": true,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -0.0009141277405433357
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 0.0,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.008333333767950535,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        }
+      },
+      {
+        "reference": {
+          "case": "capsule_240hz_head_on",
+          "physics_hz": 240,
+          "samples": 240,
+          "peak_sampled_overlap_m": 6.987767323152205e-05,
+          "final_sampled_overlap_m": 0.0,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": true,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -0.00018939911387860775
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 0.0,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.004166666883975267,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        },
+        "candidate": {
+          "case": "capsule_240hz_head_on",
+          "physics_hz": 240,
+          "samples": 240,
+          "peak_sampled_overlap_m": 6.987767323152205e-05,
+          "final_sampled_overlap_m": 0.0,
+          "original_overlap_limit_m": 0.005,
+          "passes_original_sampled_overlap_bound": true,
+          "first_contact_angular_velocity_a_rad_s": [
+            0.0,
+            0.0,
+            -0.00018939911387860775
+          ],
+          "requested_each_speed_m_s": 4.5,
+          "measured_initial_velocity_a_m_s": [
+            4.5,
+            0.0,
+            0.0
+          ],
+          "measured_initial_velocity_b_m_s": [
+            -4.5,
+            0.0,
+            0.0
+          ],
+          "final_angular_error_kg_m2_s": 0.0,
+          "original_angular_limit_kg_m2_s": 0.001,
+          "original_native_checks": {
+            "final_linear_momentum": true,
+            "final_native_effective_angular_momentum": true,
+            "final_no_energy_creation": true,
+            "final_physical_angular_momentum": true,
+            "finite_native_states": true,
+            "free_control_has_no_contacts": true
+          },
+          "settings": {
+            "active_hooks": "empty; ordinary fixture has no exceptions/one-way/conveyor",
+            "all_other_integration_fields": "pinned Rapier 0.36.1 default",
+            "allowed_linear_error_m": 0.004999999888241291,
+            "collision_group_test": "Or, membership1, mask1 for colliding or mask0 for free",
+            "contact_clustering": true,
+            "contact_damping_ratio": 10.0,
+            "contact_events": "CONTACT_FORCE_EVENTS; no-op event handler",
+            "contact_natural_frequency_hz": 30.0,
+            "contact_recycling": true,
+            "contact_skin_m": 0.0,
+            "density": 0.0,
+            "dt_s": 0.004166666883975267,
+            "friction": 0.0,
+            "friction_combine_rule": "Min",
+            "gyroscopic_forces": "actual per-body flag read each sample; nominal scenarios keep pinned builder default",
+            "internal_pgs_iterations": 1,
+            "internal_stabilization_iterations": 1,
+            "length_unit_m": 1.0,
+            "max_ccd_substeps": 8,
+            "max_corrective_velocity_m_s": 3.0,
+            "max_linear_velocity_m_s": 400.0,
+            "min_ccd_dt_s": 0.00016666667943354696,
+            "normalized_contact_recycle_distance": 0.05000000074505806,
+            "prediction_distance_m": 0.019999999552965164,
+            "restitution": 0.0,
+            "restitution_combine_rule": "ClampedSum",
+            "solver_groups": "Or, membership1, mask1",
+            "solver_iterations": 4,
+            "thread_count": 2,
+            "warmstart_joints": true
+          },
+          "scope": "actual capsule segment surface distance at completed native steps; continuous between-sample capsule nonpenetration is not certified"
+        }
+      }
+    ],
+    "historical_failures": [
+      16,
+      16
+    ],
+    "discovery_equivalence_required": true,
+    "scope": "exact serialized native trajectory and contact-impulse comparisons; timing fields are excluded",
+    "status": "BOUNDED_COMPARISON_PASS"
+  },
+  "api_input_supplement": {
+    "schema_version": 1,
+    "scope": "Separate derivation supplement; original manifest/build/native bytes remain unchanged",
+    "candidate_id": "es-collision-capsule-bvh-005-cooperative-join-godot4-7-2",
+    "original_manifest_sha256": "8ba096b0fe54fcb504e4593d711515306a6881130c1163dd88022a9a9c29d44f",
+    "original_build_sha256": "0b42fbe60d298dca0029cbf80890f7f812938adf11d0943da2309c077ace599b",
+    "native_files": [
+      {
+        "dimension": "2d",
+        "role": "runtime",
+        "path": "binaries/2d/runtime/libgodot_rapier.so",
+        "sha256": "17faba83f46d766a0b7a1996c9d45a034672d93716f03c1da6a5e5a4a59eccd8",
+        "bytes": 11619848
+      },
+      {
+        "dimension": "2d",
+        "role": "editor",
+        "path": "binaries/2d/editor/libgodot_rapier.so",
+        "sha256": "3966f6826b9f2c6a9abac54bc6d8e936b1af951ef2808557af91a22eb81e03cb",
+        "bytes": 11698376
+      },
+      {
+        "dimension": "3d",
+        "role": "runtime",
+        "path": "binaries/3d/runtime/libgodot_rapier.so",
+        "sha256": "db751eab2c7931de4af8e3e41f564fec2ab7fb2c9f6fea6922ddcdb357fab49f",
+        "bytes": 12903792
+      },
+      {
+        "dimension": "3d",
+        "role": "editor",
+        "path": "binaries/3d/editor/libgodot_rapier.so",
+        "sha256": "4cf233ab186726cf1a2e917fb57b3e4cf1781acddfd3959ff8af4d005afcbe61",
+        "bytes": 12980664
+      }
+    ],
+    "api_input_provenance_sha256": "07f7c2ff69bdc0d2f0c59c6a44726af83ab8050e7ec1ce79af21d2c19d47b058",
+    "source": {
+      "commit": "ee1ab7fd2f39ea796dbf1ed486f217dd63621be7",
+      "tree": "231944ff1fb9822a5fe3ef3168ca529002e84e67",
+      "dirty": false
+    },
+    "status": "GENERATED_INPUTS_MATCH"
+  },
+  "limits": [
+    "Linux headless and standalone native evidence only in this receipt; Windows and extracted evaluators belong to their separate CI receipts.",
+    "The original native 120-check instrument still has 16 adverse checks; no native angular conservation closure claimed.",
+    "All pipeline/concurrency comparisons retain the exact full native trajectories and raw source/lock identities.",
+    "Contact/CCD correction remains limited to the declared translated convex-pair scope; rotating discovery is not qualified by this package."
+  ]
+}

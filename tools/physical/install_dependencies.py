@@ -7,6 +7,8 @@ dimension packages retain separate paths and unmodified native binaries.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import errno
 import hashlib
 import json
 import os
@@ -38,17 +40,71 @@ def sha256(path):
     return digest.hexdigest()
 
 
+@contextmanager
+def cache_publication_lock(path, timeout=120):
+    """Serialize cache publication across threads and processes on both hosts.
+
+    Atomic replacement alone is insufficient on Windows: another installer can
+    be reading the old destination while replacement and its verification both
+    receive sharing violations. The OS releases this advisory lock if an
+    installer dies; an abandoned lock file does not block the next installer.
+    Keep the lock outside the extracted tree so it is never part of a package.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+b") as stream:
+        if os.name == "nt":
+            import msvcrt
+            def lock():
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            def unlock():
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            def lock():
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            def unlock():
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+        deadline = time.monotonic() + timeout
+        while True:
+            try:
+                lock()
+                break
+            except OSError as exc:
+                if exc.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                    raise
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("Dependency cache publication lock: " + str(path)) from exc
+                time.sleep(0.025)
+        try:
+            yield
+        finally:
+            unlock()
+
+
 def acquire(asset, cache_dir):
     """Return (archive_path, immutable-byte verification receipt)."""
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     # Digest namespace prevents same-name SHA512 files or a changed asset colliding.
     target = cache_dir / (asset["sha256"][:16] + "-" + asset["name"])
+    with cache_publication_lock(target.with_name(target.name + ".lock")):
+        return _acquire_locked(asset, target)
+
+
+def _acquire_locked(asset, target):
+    cache_dir = target.parent
     reused = target.is_file() and sha256(target) == asset["sha256"]
     if not reused:
-        temporary = target.with_suffix(target.suffix + ".part")
         last_error = None
         for attempt in range(3):
+            # Independent stages may share an authenticated archive cache. A
+            # fixed .part name lets one downloader truncate another's bytes.
+            handle, name = tempfile.mkstemp(prefix=target.name + ".", suffix=".part", dir=cache_dir)
+            os.close(handle)
+            temporary = Path(name)
             try:
                 request = urllib.request.Request(
                     asset["url"], headers={"User-Agent": "EntropyStation-PhysicalQualification/1"}
@@ -65,11 +121,11 @@ def acquire(asset, cache_dir):
                 break
             except (urllib.error.URLError, OSError) as exc:
                 last_error = exc
-                if temporary.exists():
-                    temporary.unlink()
                 if attempt == 2:
                     raise RuntimeError(f"Dependency acquisition failed: {asset['name']}") from last_error
                 time.sleep(1 + attempt)
+            finally:
+                temporary.unlink(missing_ok=True)
     return target, {
         "name": asset["name"], "url": asset["url"],
         "expected_sha256": asset["sha256"], "actual_sha256": sha256(target),
@@ -92,8 +148,21 @@ def safe_member(info, destination):
 
 
 def extract_archive(archive, destination):
+    """Publish complete members atomically, preserving an identical live engine.
+
+    Opening an existing executable for writing fails with ETXTBSY on Linux and
+    can break concurrent launches elsewhere. Compare against the authenticated
+    archive, then replace only different bytes through a unique sibling file.
+    ZIP CRC validation completes before a replacement becomes visible.
+    """
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
+    lock_path = destination.parent / ("." + destination.name + ".extract.lock")
+    with cache_publication_lock(lock_path):
+        return _extract_archive_locked(archive, destination)
+
+
+def _extract_archive_locked(archive, destination):
     with zipfile.ZipFile(archive) as z:
         for info in z.infolist():
             target = safe_member(info, destination)
@@ -101,8 +170,33 @@ def extract_archive(archive, destination):
                 target.mkdir(parents=True, exist_ok=True)
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
-            with z.open(info) as source, target.open("wb") as out:
-                shutil.copyfileobj(source, out)
+            if target.is_file() and target.stat().st_size == info.file_size:
+                with z.open(info) as source, target.open("rb") as existing:
+                    identical = True
+                    while chunk := source.read(1024 * 1024):
+                        if existing.read(len(chunk)) != chunk:
+                            identical = False
+                            break
+                if identical:
+                    continue
+            handle, name = tempfile.mkstemp(prefix=target.name + ".", suffix=".extracting", dir=target.parent)
+            temporary = Path(name)
+            try:
+                with os.fdopen(handle, "wb") as out, z.open(info) as source:
+                    shutil.copyfileobj(source, out)
+                # Preserve ordinary executable permissions without carrying
+                # privileged archive bits into an extracted dependency.
+                mode = ((info.external_attr >> 16) & 0o777) or 0o644
+                temporary.chmod(mode)
+                try:
+                    temporary.replace(target)
+                except PermissionError:
+                    # On Windows another installer may already have published
+                    # and started these exact bytes since the initial check.
+                    if not target.is_file() or sha256(target) != sha256(temporary):
+                        raise
+            finally:
+                temporary.unlink(missing_ok=True)
     return destination
 
 

@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "selected_predecessor": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+  "protected_branch": "renaissance/physical-foundation-001",
+  "assigned_pr": 4,
+  "merge_authorized": false,
+  "owner_hardware_acceptance": "NOT_RUN",
+  "default_engine": "4.7.2-stable",
+  "preservation_receipt": "evidence/scoped-wrapper-003/preservation.json",
+  "donors": [
+    {
+      "id": "cooperative-stock",
+      "source": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "stock-rebuild",
+        "--cooperative-bvh-join"
+      ],
+      "acceptance": "D018_SCHEDULING_SCOPE_ONLY",
+      "adverse": "32/207 and474/3737 application collision failures",
+      "run": 48810539056,
+      "windows_artifact": 16540502392,
+      "linux_artifact": 16538990104,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16540502392",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16538990104"
+    },
+    {
+      "id": "cooperative-historical-capsule",
+      "source": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--cooperative-bvh-join"
+      ],
+      "acceptance": "D018_SCHEDULING_AND_ORIGINAL207_SCOPE_ONLY",
+      "adverse": "6/3737 full application collision failures",
+      "run": 48810539056,
+      "windows_artifact": 16539119291,
+      "linux_artifact": 16536089855,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16539119291",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48810539056/artifacts/16536089855"
+    },
+    {
+      "id": "isolated-godot48",
+      "source": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+      "engine": "4.8-stable",
+      "builder": "tools/physical/native_compatibility_005.py",
+      "flags": [
+        "--engine",
+        "4.8-stable"
+      ],
+      "acceptance": "D018_ISOLATED_COMPATIBILITY_SCOPE_ONLY",
+      "adverse": "32/207 application collision failures; contains no cooperative or momentum correction",
+      "run": 48808326194,
+      "windows_artifact": 16537967387,
+      "linux_artifact": 16536357476,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16537967387",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48808326194/artifacts/16536357476"
+    },
+    {
+      "id": "capsule-state-joints-v1-reference",
+      "source": "d2fa5265c9804dd8f65190442d517483e330e48f",
+      "complete_recovery_source": "96976a5798c1ade2e59720a8780e61edd1bf3663",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--momentum-mode",
+        "state-joints-v1",
+        "--cooperative-bvh-join"
+      ],
+      "acceptance": "REFERENCE_NOT_GLOBALLY_QUALIFIED",
+      "adverse": "1/3737 collision and2/148 candidate support failures",
+      "run": 48826654084,
+      "windows_artifact": 16550200877,
+      "linux_artifact": 16546692434,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48826654084/artifacts/16550200877",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48826654084/artifacts/16546692434"
+    },
+    {
+      "id": "d021-scoped-support",
+      "source": "783194e1d51a4d90044822ea941452f90aaadaa8",
+      "physical_source": "bf0f6e15d832aac19f76c39a9f5760a8ac40b807",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--momentum-mode",
+        "state-joints-v2",
+        "--cooperative-bvh-join"
+      ],
+      "required_absent_flags": [
+        "--empty-contact-recycle",
+        "--relative-rotation",
+        "--gap-continuation",
+        "--capsule-support"
+      ],
+      "acceptance": "D020_SUPPORT_1910_AND_EXACT_MOMENTUM120_SCOPE_ONLY_GLOBAL_REJECTED_D031",
+      "adverse": "2/3737 full application collision failures, one new and existing cutter failure worsened; actual exact-source advanced198/990 retains54 failures on both OS",
+      "run": 48835327565,
+      "windows_artifact": 16552944136,
+      "linux_artifact": 16553185692,
+      "reciprocal_windows_launcher": "PLAY-RECIPROCAL-SUPPORT.bat",
+      "reciprocal_linux_launcher": "play-reciprocal-support.sh",
+      "application_argument": "--es-reciprocal-support",
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48835327565/artifacts/16552944136",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48835327565/artifacts/16553185692",
+      "advanced_receipt": "evidence/delegated-completion-002-cumulative-ci/advanced990-receipt.json",
+      "advanced_raw_sha256": "33d471f7d50ec7d0913a234076482e9821ab9152745107d30bf8341509be0c55",
+      "product_only": {
+        "run": 48850854296,
+        "packaging_source": "42a4263d320c0e1f2e2beeb52414b7b27ef1f699",
+        "windows_artifact": 16558385948,
+        "linux_artifact": 16559060683,
+        "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48850854296/artifacts/16558385948",
+        "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48850854296/artifacts/16559060683",
+        "guide": "delegated-completion-002-products.md",
+        "payload_bytes_unchanged": true,
+        "linux_permission_restore_required": true
+      }
+    },
+    {
+      "id": "narrowed-capsule-source",
+      "source": "940f0587c22e2feaee2da6a50d8003c2095ab6be",
+      "evidence_source": "5aaba6ad33801a3c205aafad9876bdccf7bf5cc7",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--empty-contact-recycle",
+        "--capsule-support",
+        "--cooperative-bvh-join"
+      ],
+      "required_absent_flags": [
+        "--relative-rotation",
+        "--gap-continuation"
+      ],
+      "acceptance": "HISTORICAL_SCOPED_NATIVE_EVIDENCE_ONLY_LATER_BROAD_EMPTY_COMPOSITION_REJECTED_D043",
+      "adverse": "Original198/990 retains45 failures in its legacy standalone configuration; do not transfer to actual D021 source",
+      "composition_note": "Native momentum module at this donor has v1 modes. v2 is a separate authenticated module/source union and requires new complete qualification; no qualified v2 composition inferred.",
+      "receipt": "docs/physics/evidence/collision-completion-002/ci-narrowed/receipt.json",
+      "later_adversity": "Broad empty recycling inside this route worsened common-frame Wren penetration70.287→82.837mm. Current D047 uses capsule-empty-scope to restore original noncapsule/2D caching from those rejected variants, preserving D021 behavior."
+    },
+    {
+      "id": "d047-scoped-selected",
+      "decision": "D055",
+      "physical_source": "acad51dde37f5440f823df06dad2811389b353e2",
+      "source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+      "engine": "4.7.2-stable",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "flags": [
+        "--mode",
+        "capsule-bvh",
+        "--momentum-mode",
+        "state-joints-v2",
+        "--cooperative-bvh-join",
+        "--empty-contact-recycle",
+        "--capsule-support",
+        "--capsule-empty-scope",
+        "--ccd-spin-transport"
+      ],
+      "required_absent_flags": [
+        "--relative-rotation",
+        "--gap-continuation"
+      ],
+      "excluded_research": "No normal refresh, conservative/safe/plane continuation or harder rotational experiment included",
+      "acceptance": "D055_COMPARABLE_SCOPED_PAIR_GLOBAL_HOLD",
+      "adverse": "Same2/3737 application angular failures asD021;44/990 operational;57/960 common-frame; all retained",
+      "run": 48858806038,
+      "windows_artifact": 16562913011,
+      "linux_artifact": 16563596592,
+      "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48858806038/artifacts/16562913011",
+      "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48858806038/artifacts/16563596592",
+      "windows_downstream_replay": {
+        "source": "aaa60e693c9ba8240266d3fe72b3e1142b064b88",
+        "run": 48866772943,
+        "artifact": 16564439948,
+        "scope": "Canonical inventory order only; same completed source/libraries, no wrapper rebuild"
+      },
+      "product_only": {
+        "source": "afeb3bf614a47ba572b374756bf3ef78eb1f9960",
+        "run": 48866232841,
+        "windows_artifact": 16564623837,
+        "linux_artifact": 16565243888,
+        "windows_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48866232841/artifacts/16564623837",
+        "linux_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48866232841/artifacts/16565243888",
+        "payload_bytes_unchanged": true,
+        "linux_permission_restore_required": true
+      },
+      "reciprocal_windows_launcher": "PLAY-RECIPROCAL-SUPPORT.bat",
+      "reciprocal_linux_launcher": "play-reciprocal-support.sh",
+      "receipt": "evidence/scoped-wrapper-003/director-pair-review.json"
+    }
+  ],
+  "current_selected_pair": {
+    "decision": "D055",
+    "source": "acad51dde37f5440f823df06dad2811389b353e2",
+    "actual_checkout": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+    "receipt": "evidence/scoped-wrapper-003/director-pair-review.json",
+    "global_physics_qualified": false,
+    "product_guide": "delegated-completion-002-products.md",
+    "later_diagnostics": {
+      "status": "D063_COMPLETE_LINUX_STANDALONE_ADVERSITY_AND_API_BOUNDARY_RETAINED",
+      "platform": "Linux standalone native only",
+      "source": "dbf87575a4bbe18a1dbacfd55751e16096fca32a",
+      "native_source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+      "run": 48881497307,
+      "artifact": 16571687924,
+      "artifact_sha256": "c93ce6609be19a57f3449659b6f2d466e93fdc0b0b580d0d029643a7864ee0f1",
+      "receipt": {
+        "source": "ee58a5c1323e5b2919a6663090be1521dfcf683d",
+        "path": "docs/physics/evidence/collision-completion-002/d047-diagnostics-013/director-receipt.json"
+      },
+      "peer": {
+        "source": "d381896b679f76340e2aad5a16e1ef27ec0cdb56",
+        "path": "docs/physics/evidence/momentum-completion-002/d047-diagnostics-peer/director-review.json",
+        "read_only": true
+      },
+      "progress": {
+        "cases": 72,
+        "checks": 504,
+        "pass": 486,
+        "adverse": 18,
+        "depth_adverse": 9,
+        "near_miss_reaction_adverse": 9,
+        "added_motion_checks_pass": 144,
+        "maximum_detected_stall_ticks": 0,
+        "incoming_control_failures": 0,
+        "collision_enabled_peak_m": 0.23661276337260095,
+        "collision_enabled_peak_case": "progress0_wren_yaw15_60hz",
+        "overall_masked_control_overlap_peak_m": 1.9999999999999998,
+        "masked_control_native_query_peak_m": 2,
+        "masked_control_cases": 9,
+        "masked_control_scope": "Collisions deliberately disabled; no reaction; response/depth gate explicitly exempt. Exact case labels and raw scoped metrics are in pair/director receipts."
+      },
+      "query_contract": {
+        "status": "INSTRUMENT_API_INCOMPATIBLE",
+        "planned_cases": 54,
+        "planned_checks": 216,
+        "executed_cases": 0,
+        "executed_checks": 0,
+        "compile_exit": 101,
+        "error_codes": [
+          "E0599",
+          "E0599",
+          "E0599",
+          "E0282",
+          "E0282"
+        ],
+        "physical_failure_count": null,
+        "native_api_added": false
+      },
+      "source_edits": 0,
+      "wrapper_builds": 0,
+      "original120_990_and_Godot_populations_rerun": false,
+      "D055_scope_expanded": false
+    }
+  },
+  "selectable_source_configurations": [
+    {
+      "id": "cooperative-join",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "source": "53cca18143443ed4c56d27b8d4ab36be4105208c",
+      "selector": [
+        "--cooperative-bvh-join"
+      ],
+      "applicable_modes": [
+        "stock-rebuild",
+        "capsule-bvh"
+      ],
+      "separate_packages": [
+        "cooperative-stock",
+        "cooperative-historical-capsule"
+      ],
+      "scope": "Historical scheduling qualification; D047 also composes it. Do not transfer physical qualification across other combinations."
+    },
+    {
+      "id": "isolated-godot48",
+      "builder": "tools/physical/native_compatibility_005.py",
+      "source": "e0f607c06aef6bd5f31b8c08a3217dd31730e281",
+      "selector": [
+        "--engine",
+        "4.8-stable"
+      ],
+      "separate_packages": [
+        "isolated-godot48"
+      ],
+      "scope": "Isolated4.8 source/runtime/editor/export only; no cooperative or momentum correction; D047/4.8 unqualified."
+    },
+    {
+      "id": "state-joints-v2",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "module": "tools/physical/native_momentum_005.py",
+      "source": "ef99e48adfb7f1d4c89473465620fe3ad585b609",
+      "selector": [
+        "--momentum-mode",
+        "state-joints-v2"
+      ],
+      "packaged_compositions": [
+        "d021-scoped-support",
+        "d047-scoped-selected"
+      ],
+      "scope": "Actual support1910 scoped acceptance. Stock-v2 and D021 global rejections remain; not an all-modes physical claim."
+    },
+    {
+      "id": "capsule-geometry-and-empty-scope",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "source": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+      "selector": [
+        "--mode",
+        "capsule-bvh",
+        "--empty-contact-recycle",
+        "--capsule-support",
+        "--capsule-empty-scope"
+      ],
+      "qualified_native_baseline_selectors": [
+        "--momentum-mode",
+        "state-joints-v2",
+        "--cooperative-bvh-join"
+      ],
+      "native_control_run": 48855591582,
+      "native_geometry_artifact": 16560665861,
+      "native_spin_artifact": 16559434314,
+      "packaged_compositions": [
+        "d047-scoped-selected"
+      ],
+      "scope": "Independent native geometry/index/phase/support and no-regression qualification; exported D047 composition only. Preserves the original2D and noncapsule caching policy relative to D021; restores it from rejected broad-empty variants."
+    },
+    {
+      "id": "internal-ccd-spin-transport",
+      "builder": "tools/physical/native_collision_build_005.py",
+      "source": "d52c057d542b1ec92da293e3707c9649973f94bb",
+      "selector": [
+        "--ccd-spin-transport"
+      ],
+      "required_native_angular_modes": [
+        "state-v1",
+        "state-joints-v1",
+        "state-v2",
+        "state-joints-v2"
+      ],
+      "packaged_compositions": [
+        "d047-scoped-selected"
+      ],
+      "separate_standalone_export_package": false,
+      "scope": "Validated per-body world-spin transport on internal dynamic CCD clamps; reviewed source-hash guards. No pair/orbital repair or authored transform change. D021 original20 records unchanged; lifecycle41/42 unchanged adversity retained."
+    }
+  ],
+  "evidence_archives": [
+    {
+      "commit": "e3c38c1c164b568df4b785d38e37a4eafa0591c8",
+      "manifest": "docs/physics/evidence/collision-completion-002/ci-completion004007-raw-archive.json",
+      "scope": "Original campaigns004–007, source/scoped receipt unchanged",
+      "parts": 55,
+      "archive_bytes_approx": 108900000,
+      "original_artifact_paths": 805,
+      "unique_content_hashes": 378,
+      "preservation": "Pointer only; no duplicate bulk archive in assigned PR"
+    },
+    {
+      "commit": "4c52a722464d97f000eb84f49d4f8c384c9baa47",
+      "manifest": "docs/physics/evidence/collision-completion-002/ci-completion008010-raw-archive.json",
+      "archive_bytes": 84025884,
+      "sha256": "0cf130aa6ded5ccd3aaefe71a2e6e0f0395ce945d2b60ef75d0f30d3363059d5",
+      "parts": 43,
+      "original_artifact_paths": 1105,
+      "unique_content_hashes": 469,
+      "input_artifacts": 14,
+      "compiled_executable_members_not_in_archive": 52,
+      "verification": "Each remote part Gitblob equals local bytes; immutable source archive and final manifest verified. No full remote re-download claimed.",
+      "limit": "52 compiled executable members retain hashes/index and original Actions locations; their bytes are not in this source/scientific archive.",
+      "preservation": "Pointer only; no duplicate bulk archive in assigned PR"
+    },
+    {
+      "commit": "047031bd393d35cbb73946b0ce4d43bc3c8b072e",
+      "manifest": "docs/physics/evidence/collision-completion-002/ci-completion011012-raw-archive.json",
+      "archive_bytes": 20478192,
+      "sha256": "d5eb8151a8b528347e27d3609023bc0327d083baf4223a0bd5a56f2bce3f0a15",
+      "parts": 11,
+      "original_artifact_paths": 482,
+      "unique_content_hashes": 179,
+      "input_artifacts": 5,
+      "compiled_executable_members_not_in_archive": 27,
+      "verification": "Archive source hash, every remote part Git identity and final manifest verified",
+      "limit": "Compiled executable entries are indexed/hashed; their bytes remain only in original Actions artifacts",
+      "preservation": "Independent evidence branch; pointer only on assigned PR"
+    },
+    {
+      "commit": "6f1cc7af7c73de3d7811fe2f44fc5a16283750f0",
+      "manifest": "docs/physics/evidence/collision-completion-002/ci-d047013-raw-archive.json",
+      "archive_bytes": 5858864,
+      "sha256": "3a0045d024401f340766b0b281cd3e1f4c238e905b52d6fe3b8c27fcd6d5293b",
+      "parts": 3,
+      "original_artifact_paths": 28,
+      "unique_content_hashes": 27,
+      "input_artifacts": 1,
+      "compiled_executable_members_not_in_archive": 1,
+      "verification": "Source archive hash, every remote part Git identity and final manifest verified",
+      "limit": "One compiled executable is indexed/hashed here; its bytes remain in original Actions artifact16571687924",
+      "preservation": "Separate evidence branch, pointer only on assigned PR"
+    }
+  ],
+  "post_selection_research": {
+    "D055_products_unchanged": true,
+    "A": "D057_REJECTED",
+    "B_and_AB": "D058_REJECTED",
+    "C": {
+      "status": "CLOSED_D061_D062_REJECTED_FULL_SCIENCE_AND_COST_PUBLISHED",
+      "source": "f5c98f33856c180514333be5ce82432f26acb001",
+      "run": 48876415279,
+      "routes": [
+        "B+C",
+        "A+B+C"
+      ],
+      "static_peer": "c27041544fbe91c6293f5de5d58d74c25f4ccde6",
+      "physical_selection": false,
+      "wrapper_authorized": false,
+      "PR_integrated": false,
+      "D055_unchanged": true,
+      "ABC": {
+        "artifact": 16570721574,
+        "decision": "D061_REJECTED",
+        "progress_failures": 50,
+        "progress_checks": 504,
+        "selected_complete_stall_ticks": 239,
+        "native990_failures": 12,
+        "common_frame960_failures": 28,
+        "cost_status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "wrapper_authorized": false,
+        "matched_cost": {
+          "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+          "final_artifact": {
+            "artifact_id": 16571685145,
+            "bytes": 25682498,
+            "sha256": "87af2aff91b609bc22e49a64ff187c29305aac0d3ff72dd731c5e35ebdc9f3cb"
+          },
+          "science_members_identical": 121,
+          "medians_s": {
+            "baseline": 1.5319872090000217,
+            "candidate": 68.24998795799999
+          },
+          "candidate_to_baseline_median_ratio": 44.54997245215186,
+          "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+          "receipt": "A+B+C-matched-native-cost.json"
+        }
+      },
+      "BC": {
+        "artifact": 16570921834,
+        "artifact_sha256": "f3a43da5e1e8aab5e906d1dc69b559ad8e529be026d8bd035a03c08e1c3d1b79",
+        "decision": "D062_REJECTED",
+        "progress_failures": 50,
+        "progress_checks": 504,
+        "maximum_stall_ticks": 240,
+        "progress72_raw_equal_ABC": true,
+        "native990_failures": 13,
+        "common_frame960_failures": 29,
+        "query_contract_failures": 6,
+        "query_contract_checks": 216,
+        "cost_status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "wrapper_authorized": false,
+        "matched_cost": {
+          "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+          "final_artifact": {
+            "artifact_id": 16570937029,
+            "bytes": 25599469,
+            "sha256": "e4bb265feb033dfb888fe25c786818baa24fe1d4d7646089f24e6c989936be8c"
+          },
+          "science_members_identical": 111,
+          "medians_s": {
+            "baseline": 2.6863030225000557,
+            "candidate": 91.35352288850004
+          },
+          "candidate_to_baseline_median_ratio": 34.00715486054148,
+          "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+          "receipt": "B+C-matched-native-cost.json"
+        }
+      },
+      "independent_native_review": {
+        "source": "416fba03ceef87c1f708539928b0ed3701bfe2de",
+        "path": "docs/physics/evidence/momentum-completion-002/geometry-axis-native-review/director-review.json",
+        "files_published": 49,
+        "source_bound": true,
+        "original120_positive_pass_each": 114,
+        "gyro_disabled_each": {
+          "pass": 4,
+          "expected_fail": 2
+        },
+        "query_failures_each": 6,
+        "query_checks_each": 216,
+        "progress_failures_each": 50,
+        "progress_checks_each": 504,
+        "cost_limit": "Completed matched native fixture timing is published in8d5506ac; same-worker D047 comparisons only, not app/frame time or inter-variant ranking."
+      },
+      "final_collision_receipt": {
+        "source": "8d5506acd6401c696861c7f249c002edf8af2792",
+        "path": "docs/physics/evidence/collision-completion-002/ci-geometry-axis-012/director-receipt.json"
+      }
+    },
+    "receipt_guide": "delegated-completion-002-recovery.json",
+    "new_wrapper_authorized": false,
+    "D063": {
+      "status": "D063_COMPLETE_LINUX_STANDALONE_ADVERSITY_AND_API_BOUNDARY_RETAINED",
+      "platform": "Linux standalone native only",
+      "source": "dbf87575a4bbe18a1dbacfd55751e16096fca32a",
+      "native_source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+      "run": 48881497307,
+      "artifact": 16571687924,
+      "artifact_sha256": "c93ce6609be19a57f3449659b6f2d466e93fdc0b0b580d0d029643a7864ee0f1",
+      "receipt": {
+        "source": "ee58a5c1323e5b2919a6663090be1521dfcf683d",
+        "path": "docs/physics/evidence/collision-completion-002/d047-diagnostics-013/director-receipt.json"
+      },
+      "peer": {
+        "source": "d381896b679f76340e2aad5a16e1ef27ec0cdb56",
+        "path": "docs/physics/evidence/momentum-completion-002/d047-diagnostics-peer/director-review.json",
+        "read_only": true
+      },
+      "progress": {
+        "cases": 72,
+        "checks": 504,
+        "pass": 486,
+        "adverse": 18,
+        "depth_adverse": 9,
+        "near_miss_reaction_adverse": 9,
+        "added_motion_checks_pass": 144,
+        "maximum_detected_stall_ticks": 0,
+        "incoming_control_failures": 0,
+        "collision_enabled_peak_m": 0.23661276337260095,
+        "collision_enabled_peak_case": "progress0_wren_yaw15_60hz",
+        "overall_masked_control_overlap_peak_m": 1.9999999999999998,
+        "masked_control_native_query_peak_m": 2,
+        "masked_control_cases": 9,
+        "masked_control_scope": "Collisions deliberately disabled; no reaction; response/depth gate explicitly exempt. Exact case labels and raw scoped metrics are in pair/director receipts."
+      },
+      "query_contract": {
+        "status": "INSTRUMENT_API_INCOMPATIBLE",
+        "planned_cases": 54,
+        "planned_checks": 216,
+        "executed_cases": 0,
+        "executed_checks": 0,
+        "compile_exit": 101,
+        "error_codes": [
+          "E0599",
+          "E0599",
+          "E0599",
+          "E0282",
+          "E0282"
+        ],
+        "physical_failure_count": null,
+        "native_api_added": false
+      },
+      "source_edits": 0,
+      "wrapper_builds": 0,
+      "original120_990_and_Godot_populations_rerun": false,
+      "D055_scope_expanded": false
+    },
+    "status": "CLOSED_NO_NEW_VARIANT_AUTHORISED"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "original_native_probe": {
+    "artifact_id": 16481612344,
+    "artifact_sha256": "4a4aade4e206355023a9de2eb2d650f0d96683da3bac379924987f09f362d75c",
+    "source_commit": "117959308538c42655174e1b36933e6f851061e1",
+    "wrapper_source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+    "original_checks": 120,
+    "original_failed_checks": 16,
+    "fresh_original_reproduction": "original-f32-reproduction.json",
+    "fresh_original_failures": 16
+  },
+  "original_H_bound_kg_m2_s": 0.001,
+  "original_oracles_unchanged": true,
+  "selected_native_precision_changed": false,
+  "results": [
+    {
+      "label": "f32-coupled",
+      "precision": "f32",
+      "mode": "coupled",
+      "cohort": "original",
+      "checks": 120,
+      "failed_checks": 7,
+      "failed_scenarios": 5,
+      "qualification": "f32-coupled/momentum-qualification.json",
+      "qualification_sha256": "3ed71ff09133e3a6076b8bc725d1e0d0d3d5af4a8a52f8d4ef6abb925c03311a",
+      "build_receipt": "f32-coupled/momentum-build.json",
+      "build_receipt_sha256": "fc2db0b83f3f4d6243cf9bc632e88a33d57709779497056d17482a0c6d98179f",
+      "raw_trajectories": {
+        "path": "f32-coupled/trajectories.jsonl.gz",
+        "compressed_sha256": "1c7cb37aab9b0c244f4858f48f9936120d3fd19b4f765058b180321dd9dc8c80",
+        "compressed_bytes": 951811,
+        "uncompressed_sha256": "d05617f9f63586c4d5c6f759cc845d69fe567d64a0bc0956f514e462474d2e4c",
+        "uncompressed_bytes": 12938507
+      }
+    },
+    {
+      "label": "f64-stock",
+      "precision": "f64",
+      "mode": "stock",
+      "cohort": "original",
+      "checks": 120,
+      "failed_checks": 16,
+      "failed_scenarios": 8,
+      "qualification": "f64-stock/momentum-qualification.json",
+      "qualification_sha256": "111122a983c2dab2c13676b39925b1b70dd70afdef67a1a5f8d6fb05b608d563",
+      "build_receipt": "f64-stock/momentum-build.json",
+      "build_receipt_sha256": "a2fd1c34bb1ba7e467a0f55f54a2248be26b58101a66559a9b2361528f580a81",
+      "raw_trajectories": {
+        "path": "f64-stock/trajectories.jsonl.gz",
+        "compressed_sha256": "b66237e6223795dc684a611e0795277744bcc7623eb473ecdbe4c8798849b5a6",
+        "compressed_bytes": 908892,
+        "uncompressed_sha256": "d9716e1a5eb05eaa3feebdf0b8ae7655a867d397efca95e986c0da78558af737",
+        "uncompressed_bytes": 12744725
+      }
+    },
+    {
+      "label": "f64-coupled",
+      "precision": "f64",
+      "mode": "coupled",
+      "cohort": "original",
+      "checks": 120,
+      "failed_checks": 2,
+      "failed_scenarios": 1,
+      "qualification": "f64-coupled/momentum-qualification.json",
+      "qualification_sha256": "af3d25938ade515327ca9ebb66274200b8ac64b60c05efaf4b47ac84e9fa2fb5",
+      "build_receipt": "f64-coupled/momentum-build.json",
+      "build_receipt_sha256": "521e11c4c97ba6edc9d5ac0c2047462dffc9891bd5ffc5359fe7c215fccfdeaf",
+      "raw_trajectories": {
+        "path": "f64-coupled/trajectories.jsonl.gz",
+        "compressed_sha256": "8da0f10646fd3a59851d4b629c2ff52e1f3d4b22711e67655d571dcd435ca04f",
+        "compressed_bytes": 921020,
+        "uncompressed_sha256": "0bf25ff8bcc504bd7d5afb9372a5689b630af372abc9d41b0e6f0dbccf75fe74",
+        "uncompressed_bytes": 12791750
+      }
+    },
+    {
+      "label": "f64-stock-extended",
+      "precision": "f64",
+      "mode": "stock",
+      "cohort": "extended",
+      "checks": 114,
+      "failed_checks": 36,
+      "failed_scenarios": 18,
+      "qualification": "f64-stock-extended/momentum-extended-qualification.json",
+      "qualification_sha256": "49647ec8b152a1011403981f2a36ef9bf0bb1ed62dcae25f71ac14ae0a7b83eb",
+      "build_receipt": "f64-stock-extended/momentum-extended-build.json",
+      "build_receipt_sha256": "4707dcdc24222b90bdba38badd19c3a18345cf927e036c1db8c4950c6dc31803",
+      "raw_trajectories": {
+        "path": "f64-stock-extended/trajectories.jsonl.gz",
+        "compressed_sha256": "168394ef4206dc668ce58b20082c00f0f38563c11e173d434b2ca8922f048d3a",
+        "compressed_bytes": 1036308,
+        "uncompressed_sha256": "9c97482e6f20228c1f56af1f4188019affa13340b0eb1064f068f57b1af3815e",
+        "uncompressed_bytes": 4929678
+      }
+    },
+    {
+      "label": "f64-coupled-extended",
+      "precision": "f64",
+      "mode": "coupled",
+      "cohort": "extended",
+      "checks": 114,
+      "failed_checks": 6,
+      "failed_scenarios": 3,
+      "qualification": "f64-coupled-extended/momentum-extended-qualification.json",
+      "qualification_sha256": "30e7aede779adebad19e2b5149800aa85b9103f52bd3a80746d8916035ed67fe",
+      "build_receipt": "f64-coupled-extended/momentum-extended-build.json",
+      "build_receipt_sha256": "f57d46000821ae4c82dcdaee2109adf13527f55a6462e1676d2137722e8be9ba",
+      "raw_trajectories": {
+        "path": "f64-coupled-extended/trajectories.jsonl.gz",
+        "compressed_sha256": "fae8fc92600e6111e3451fc2814348b70ec13028369ca3ead84ed025b870e100",
+        "compressed_bytes": 946796,
+        "uncompressed_sha256": "e30f26d19e692b1b5e58bb875869d11e76ba5dab093c2693f9375d024cfbff10",
+        "uncompressed_bytes": 4932341
+      }
+    }
+  ],
+  "interpretation": [
+    "f32 coupled remains unqualified with seven original failed checks; all six hull physical oracles pass, but three effective-inertia checks and both gyro control scenarios retain failures.",
+    "f64 precision control does not constitute Godot migration or f32 qualification. Both f64 stock and coupled builds use the explicitly matched scalar contact solver feature selection.",
+    "The coupled f64 original cohort retains two failures exclusively in the original gyro-disabled negative control.",
+    "The extended 114 checks are a separate cohort. Native angular-cap loss is kept distinct from numerical contact and free-rotation error.",
+    "Fixed-joint and tether relaxation follow-up is a separately versioned successor. The first coupled patch does not include it."
+  ],
+  "platform": "Linux x86_64 headless native CPU",
+  "owner_hardware_qualified": false
+}

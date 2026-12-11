@@ -1,0 +1,3680 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "selected_default_changed": false,
+  "opt_in_user_argument": "--es-reciprocal-support",
+  "source": {
+    "selected_baseline_commit": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+    "selected_baseline_tree": "2ee8ad6636bf8766c001bd63aed931f2b9ddea06",
+    "qualification_source_state": "uncommitted candidate; exact file SHA256s below; delivery commit recorded by parent index",
+    "files": {
+      "gameplay/actors/astronaut_2d.gd": "2104417ae15cbf904ac7580212ee1dadd5a6e56a654e00d90b61a96f285bcd7d",
+      "gameplay/actors/astronaut_3d.gd": "a55f0e136bb834e43dc0d0c2e0e6cf0963864841e672b56603f19a0ec0c26174",
+      "gameplay/actors/support_exchange.gd": "3b7714e72dec718e9295dafe13c0dcd42d7894eb694fe5b4b0b945b1a9ec4f89"
+    }
+  },
+  "environment": {
+    "engine": "Godot4.7.2 stable official ed1daf0bf",
+    "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+    "native": "official stock GodotRapier0.36.1 bothdimensions",
+    "platform": "Linux x86_64 headless CPU",
+    "timing": "--fixed-fps 60 accelerated fixture execution",
+    "owner_hardware_accepted": false
+  },
+  "original_support_fixture": {
+    "checks": 6,
+    "stock": {
+      "backend_2d": "RapierPhysicsServer2D",
+      "backend_3d": "RapierPhysicsServer3D",
+      "checks": 6,
+      "failures": 3,
+      "metrics": {
+        "dynamic_support_angular_momentum_kg_m2_s": [
+          384.104643946519,
+          374.841491699219
+        ],
+        "dynamic_support_momentum_kg_m_s": [
+          23.3165645599365,
+          23.3279876708984
+        ]
+      },
+      "retained_failures": [
+        "locomotion exchanges linear momentum with dynamic support",
+        "planar support motor closes force and torque couple within 2 kg m2/s",
+        "volumetric support motor closes force and torque couple within 2 kg m2/s"
+      ],
+      "suite": "actors_support_momentum"
+    },
+    "paired_candidate": {
+      "backend_2d": "RapierPhysicsServer2D",
+      "backend_3d": "RapierPhysicsServer3D",
+      "checks": 6,
+      "failures": 2,
+      "metrics": {
+        "dynamic_support_angular_momentum_kg_m2_s": [
+          9.87144820140912,
+          9.88949584960938
+        ],
+        "dynamic_support_momentum_kg_m_s": [
+          0.000460240495158359,
+          0.000427485501859337
+        ]
+      },
+      "retained_failures": [
+        "planar support motor closes force and torque couple within 2 kg m2/s",
+        "volumetric support motor closes force and torque couple within 2 kg m2/s"
+      ],
+      "suite": "actors_support_momentum"
+    },
+    "original_requirements_unchanged": true
+  },
+  "original_isolated_experiments": {
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 148,
+    "failures": 18,
+    "metrics": {
+      "actor_first": {
+        "actual_ticks": 138,
+        "diagnostics": {
+          "max_declared_server_inertia_relative_error": [
+            4.11091337532243e-08,
+            0.0
+          ],
+          "max_node_server_position_error_m": [
+            0.0,
+            0.0
+          ],
+          "missing_direct_states": [
+            0,
+            0
+          ],
+          "phase_trace_2d": [
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                0.0,
+                -1400.0,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 0.0,
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 1,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 144
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                0.0,
+                -1399.900390625,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 0.0,
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                -7.40692428280454e-07,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 2,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 145
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                0.0,
+                -1399.81396484375,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 0.0,
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                3.82715342084339e-07,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 3,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 146
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                261.151031494141,
+                -1397.64038085938,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 7.96609717664381,
+              "phase_linear_momentum_kg_m_s": [
+                4.57763671875e-05,
+                -2.50339508056641e-06,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 30,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 173
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                16.0985527038574,
+                -1398.39440917969,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 10.110475395535,
+              "phase_linear_momentum_kg_m_s": [
+                -0.0001220703125,
+                6.19888305664062e-06,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 60,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 203
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                19.9109382629395,
+                -1398.43395996094,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 10.0162515608662,
+              "phase_linear_momentum_kg_m_s": [
+                -0.00030517578125,
+                -9.5367431640625e-07,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                1.9073486328125e-06
+              ],
+              "sample": 90,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 233
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                28.0647716522217,
+                -1398.44982910156,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 9.92519234499508,
+              "phase_linear_momentum_kg_m_s": [
+                -0.0001220703125,
+                4.76837158203125e-06,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                -3.814697265625e-06
+              ],
+              "sample": 120,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 263
+            }
+          ],
+          "phase_trace_3d": [
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                0.0,
+                -1400.0,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 1,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 144
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                0.0,
+                -1399.99438476562,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                4.88958562527841e-07,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 2,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 145
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                0.0,
+                -1399.98937988281,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                4.42850023318897e-07,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 3,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 146
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                261.152709960938,
+                -1398.32885742188,
+                8.15812745713629e-05
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                6.20048012933694e-08,
+                2.12241275221459e-07,
+                7.96340942382812
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                -4.57763671875e-05,
+                3.93390655517578e-06,
+                1.81898940354586e-12
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                4.54747350886464e-13,
+                0.0
+              ],
+              "sample": 30,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 173
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                16.1065101623535,
+                -1399.05834960938,
+                0.000181584677193314
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                1.50997948367149e-07,
+                2.12596205528826e-07,
+                10.1136169433594
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                2.57492065429688e-05,
+                1.45519152283669e-11
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 60,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 203
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                19.9231586456299,
+                -1398.99731445312,
+                -0.000151380765601061
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                1.46049387694802e-07,
+                3.68556356988847e-07,
+                10.0258483886719
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                -0.00018310546875,
+                2.288818359375e-05,
+                4.18367562815547e-11
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 90,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 233
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                28.0806865692139,
+                -1398.87451171875,
+                0.000254244572715834
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                1.47087121149525e-07,
+                3.57220415025949e-07,
+                9.9378662109375
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                -6.103515625e-05,
+                5.7220458984375e-05,
+                5.27506927028298e-11
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                -4.54747350886464e-13,
+                -1.9073486328125e-06
+              ],
+              "sample": 120,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 263
+            }
+          ],
+          "predicted_unclosed_angular_impulse_nms": [
+            [
+              0.0,
+              0.0,
+              2.79744494946499e-06
+            ],
+            [
+              2.98617445874949e-12,
+              5.21064811239455e-15,
+              -6.45319551040302e-06
+            ]
+          ]
+        },
+        "flushed": {
+          "angular_momentum_kg_m2_s": [
+            9.81504970217236,
+            9.88629150390625
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            9.80452300641417,
+            9.88299560546875
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.000214039871934801,
+            0.000251424789894372
+          ],
+          "linear_momentum_kg_m_s": [
+            0.000244505441514775,
+            0.000192124556633644
+          ]
+        },
+        "initial": {
+          "angular_momentum_kg_m2_s": [
+            0.0,
+            0.0
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            0.0,
+            0.0
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            2.63680703938007e-06,
+            2.54976811220331e-07
+          ],
+          "linear_momentum_kg_m_s": [
+            2.2409949451685e-06,
+            1.98043608179432e-06
+          ]
+        },
+        "loaded": {
+          "angular_momentum_kg_m2_s": [
+            9.89306645702828,
+            9.90667724609375
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            9.89024655103913,
+            9.90380859375
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.000213795399758965,
+            8.23700829641894e-05
+          ],
+          "linear_momentum_kg_m_s": [
+            0.000213835810427554,
+            5.05447387695312e-05
+          ]
+        },
+        "max_publication_delay_ticks": [
+          0,
+          0
+        ],
+        "support_exchange_samples": [
+          131,
+          131
+        ]
+      },
+      "contact_free_actor_first": {
+        "actor_callbacks_present": false,
+        "applied_seconds": 2.0,
+        "applied_ticks": 120,
+        "contacts_enabled": false,
+        "flushed": {
+          "angular_momentum_kg_m2_s": [
+            0.00790861520317776,
+            0.131103515625
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            0.00792797650319699,
+            0.132568359375
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.00390625,
+            0.00390625
+          ],
+          "linear_momentum_kg_m_s": [
+            0.003662109375,
+            0.003662109375
+          ]
+        },
+        "force_n": [
+          1400.0,
+          0.0,
+          0.0
+        ],
+        "initial": {
+          "angular_momentum_kg_m2_s": [
+            0.0,
+            0.0
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            0.0,
+            0.0
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.0,
+            0.0
+          ],
+          "linear_momentum_kg_m_s": [
+            0.0,
+            0.0
+          ]
+        },
+        "loaded": {
+          "angular_momentum_kg_m2_s": [
+            0.00772562565225599,
+            0.121826171875
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            0.00792797650319699,
+            0.123291015625
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.00390625,
+            0.00390625
+          ],
+          "linear_momentum_kg_m_s": [
+            0.003662109375,
+            0.003662109375
+          ]
+        },
+        "own_torque_nm": [
+          0.0,
+          0.0,
+          18.0
+        ]
+      },
+      "contact_free_support_first": {
+        "actor_callbacks_present": false,
+        "applied_seconds": 2.0,
+        "applied_ticks": 120,
+        "contacts_enabled": false,
+        "flushed": {
+          "angular_momentum_kg_m2_s": [
+            0.00790861520317776,
+            0.131103515625
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            0.00792797650319699,
+            0.132568359375
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.00390625,
+            0.00390625
+          ],
+          "linear_momentum_kg_m_s": [
+            0.003662109375,
+            0.003662109375
+          ]
+        },
+        "force_n": [
+          1400.0,
+          0.0,
+          0.0
+        ],
+        "initial": {
+          "angular_momentum_kg_m2_s": [
+            0.0,
+            0.0
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            0.0,
+            0.0
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.0,
+            0.0
+          ],
+          "linear_momentum_kg_m_s": [
+            0.0,
+            0.0
+          ]
+        },
+        "loaded": {
+          "angular_momentum_kg_m2_s": [
+            0.00772562565225599,
+            0.121826171875
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            0.00792797650319699,
+            0.123291015625
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.00390625,
+            0.00390625
+          ],
+          "linear_momentum_kg_m_s": [
+            0.003662109375,
+            0.003662109375
+          ]
+        },
+        "own_torque_nm": [
+          0.0,
+          0.0,
+          18.0
+        ]
+      },
+      "equal_duration_contact_sweep": [
+        {
+          "actor_callbacks_present": false,
+          "applied_seconds": 2.0,
+          "applied_ticks": 60,
+          "contacts_enabled": false,
+          "flush_ticks": 3,
+          "flushed": {
+            "angular_momentum_kg_m2_s": [
+              0.00350219269603258,
+              0.00750732421875
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.003932454443202,
+              0.007080078125
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.00122679141350091,
+              0.00122679141350091
+            ],
+            "linear_momentum_kg_m_s": [
+              0.000984162325039506,
+              0.000984162325039506
+            ]
+          },
+          "force_n": [
+            400.0,
+            -1400.0,
+            0.0
+          ],
+          "initial": {
+            "angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ],
+            "linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "label": "force_30hz_contact_off",
+          "loaded": {
+            "angular_momentum_kg_m2_s": [
+              0.00392943878978258,
+              0.0059814453125
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.004420735693202,
+              0.0054931640625
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.00122679141350091,
+              0.00122679141350091
+            ],
+            "linear_momentum_kg_m_s": [
+              0.000984162325039506,
+              0.000984162325039506
+            ]
+          },
+          "maximum_immediate_pair_error_p2_p3_h2_h3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maximum_reported_contacts": [
+            0,
+            0
+          ],
+          "native_state_failures": 0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "own_torque_nm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication": "force",
+          "tick_rate_hz": 30
+        },
+        {
+          "actor_callbacks_present": false,
+          "applied_seconds": 2.0,
+          "applied_ticks": 60,
+          "contacts_enabled": true,
+          "flush_ticks": 3,
+          "flushed": {
+            "angular_momentum_kg_m2_s": [
+              7.40004928946109,
+              7.45977783203125
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              7.40004380987057,
+              7.45977783203125
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.000122605575597845,
+              0.000152695138240233
+            ],
+            "linear_momentum_kg_m_s": [
+              9.22652179724537e-05,
+              0.000122204350191168
+            ]
+          },
+          "force_n": [
+            400.0,
+            -1400.0,
+            0.0
+          ],
+          "initial": {
+            "angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ],
+            "linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "label": "force_30hz_contact_on",
+          "loaded": {
+            "angular_momentum_kg_m2_s": [
+              7.4000469052753,
+              7.45819091796875
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              7.40004142568478,
+              7.45819091796875
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.000122605575597845,
+              0.000152695138240233
+            ],
+            "linear_momentum_kg_m_s": [
+              9.22652179724537e-05,
+              0.000122204350191168
+            ]
+          },
+          "maximum_immediate_pair_error_p2_p3_h2_h3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maximum_reported_contacts": [
+            1,
+            2
+          ],
+          "native_state_failures": 0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "own_torque_nm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication": "force",
+          "tick_rate_hz": 30
+        },
+        {
+          "actor_callbacks_present": false,
+          "applied_seconds": 2.0,
+          "applied_ticks": 120,
+          "contacts_enabled": false,
+          "flush_ticks": 6,
+          "flushed": {
+            "angular_momentum_kg_m2_s": [
+              0.0429462197498651,
+              0.0009765625
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0427081104169247,
+              0.001220703125
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.00390815688297153,
+              0.00390815688297153
+            ],
+            "linear_momentum_kg_m_s": [
+              0.00366414338350296,
+              0.00366414338350296
+            ]
+          },
+          "force_n": [
+            400.0,
+            -1400.0,
+            0.0
+          ],
+          "initial": {
+            "angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ],
+            "linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "label": "force_60hz_contact_off",
+          "loaded": {
+            "angular_momentum_kg_m2_s": [
+              0.0141376259998651,
+              0.02490234375
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0138995166669247,
+              0.025146484375
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.00390815688297153,
+              0.00390815688297153
+            ],
+            "linear_momentum_kg_m_s": [
+              0.00366414338350296,
+              0.00366414338350296
+            ]
+          },
+          "maximum_immediate_pair_error_p2_p3_h2_h3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maximum_reported_contacts": [
+            0,
+            0
+          ],
+          "native_state_failures": 0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "own_torque_nm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication": "force",
+          "tick_rate_hz": 60
+        },
+        {
+          "actor_callbacks_present": false,
+          "applied_seconds": 2.0,
+          "applied_ticks": 120,
+          "contacts_enabled": true,
+          "flush_ticks": 6,
+          "flushed": {
+            "angular_momentum_kg_m2_s": [
+              28.9927547152154,
+              29.86376953125
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              28.9927480944878,
+              29.86376953125
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.000276453705737367,
+              0.000235925996094011
+            ],
+            "linear_momentum_kg_m_s": [
+              0.000330120121361688,
+              0.000189510232303292
+            ]
+          },
+          "force_n": [
+            400.0,
+            -1400.0,
+            0.0
+          ],
+          "initial": {
+            "angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ],
+            "linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "label": "force_60hz_contact_on",
+          "loaded": {
+            "angular_momentum_kg_m2_s": [
+              29.2737822096623,
+              29.9266357421875
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              29.2737754923595,
+              29.9266357421875
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.000215926687815227,
+              0.000283932400634512
+            ],
+            "linear_momentum_kg_m_s": [
+              0.000268035073531792,
+              0.0002311908028787
+            ]
+          },
+          "maximum_immediate_pair_error_p2_p3_h2_h3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maximum_reported_contacts": [
+            2,
+            3
+          ],
+          "native_state_failures": 0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "own_torque_nm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication": "force",
+          "tick_rate_hz": 60
+        },
+        {
+          "actor_callbacks_present": false,
+          "applied_seconds": 2.0,
+          "applied_ticks": 240,
+          "contacts_enabled": false,
+          "flush_ticks": 12,
+          "flushed": {
+            "angular_momentum_kg_m2_s": [
+              0.101244148158003,
+              0.072021484375
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.109068710615247,
+              0.064453125
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0068370271474123,
+              0.0068370271474123
+            ],
+            "linear_momentum_kg_m_s": [
+              0.00732523575425148,
+              0.00732523575425148
+            ]
+          },
+          "force_n": [
+            400.0,
+            -1400.0,
+            0.0
+          ],
+          "initial": {
+            "angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ],
+            "linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "label": "force_120hz_contact_off",
+          "loaded": {
+            "angular_momentum_kg_m2_s": [
+              0.0914785231580026,
+              0.064208984375
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0993030856152473,
+              0.056396484375
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0068370271474123,
+              0.0068370271474123
+            ],
+            "linear_momentum_kg_m_s": [
+              0.00732523575425148,
+              0.00732523575425148
+            ]
+          },
+          "maximum_immediate_pair_error_p2_p3_h2_h3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maximum_reported_contacts": [
+            0,
+            0
+          ],
+          "native_state_failures": 0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "own_torque_nm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication": "force",
+          "tick_rate_hz": 120
+        },
+        {
+          "actor_callbacks_present": false,
+          "applied_seconds": 2.0,
+          "applied_ticks": 240,
+          "contacts_enabled": true,
+          "flush_ticks": 12,
+          "flushed": {
+            "angular_momentum_kg_m2_s": [
+              50.0396729301556,
+              40.5439453125
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              50.0398208243951,
+              40.5458984375
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.00062243890715763,
+              0.000781631388235837
+            ],
+            "linear_momentum_kg_m_s": [
+              0.000503308780025691,
+              0.000781631388235837
+            ]
+          },
+          "force_n": [
+            400.0,
+            -1400.0,
+            0.0
+          ],
+          "initial": {
+            "angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ],
+            "linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "label": "force_120hz_contact_on",
+          "loaded": {
+            "angular_momentum_kg_m2_s": [
+              50.0180664848431,
+              40.4296875
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              50.0180923087701,
+              40.4296875
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.00062243890715763,
+              0.000781631388235837
+            ],
+            "linear_momentum_kg_m_s": [
+              0.000503308780025691,
+              0.000781631388235837
+            ]
+          },
+          "maximum_immediate_pair_error_p2_p3_h2_h3": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maximum_reported_contacts": [
+            2,
+            4
+          ],
+          "native_state_failures": 0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "own_torque_nm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication": "force",
+          "tick_rate_hz": 120
+        },
+        {
+          "actor_callbacks_present": false,
+          "applied_seconds": 2.0,
+          "applied_ticks": 120,
+          "contacts_enabled": false,
+          "flush_ticks": 6,
+          "flushed": {
+            "angular_momentum_kg_m2_s": [
+              0.0431951933278469,
+              0.0003662109375
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0429570839937696,
+              0.0006103515625
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.00390815688297153,
+              0.00390815688297153
+            ],
+            "linear_momentum_kg_m_s": [
+              0.00366414338350296,
+              0.00366414338350296
+            ]
+          },
+          "force_n": [
+            400.0,
+            -1400.0,
+            0.0
+          ],
+          "initial": {
+            "angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ],
+            "linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "label": "impulse_60hz_contact_off",
+          "loaded": {
+            "angular_momentum_kg_m2_s": [
+              0.0143865995778469,
+              0.0244140625
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0141484902437696,
+              0.024658203125
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.00390815688297153,
+              0.00390815688297153
+            ],
+            "linear_momentum_kg_m_s": [
+              0.00366414338350296,
+              0.00366414338350296
+            ]
+          },
+          "maximum_immediate_pair_error_p2_p3_h2_h3": [
+            0.000251654390012845,
+            0.000251654390012845,
+            0.00335367769002914,
+            0.0032958984375
+          ],
+          "maximum_reported_contacts": [
+            0,
+            0
+          ],
+          "native_state_failures": 0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "own_torque_nm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication": "impulse",
+          "tick_rate_hz": 60
+        },
+        {
+          "actor_callbacks_present": false,
+          "applied_seconds": 2.0,
+          "applied_ticks": 120,
+          "contacts_enabled": true,
+          "flush_ticks": 6,
+          "flushed": {
+            "angular_momentum_kg_m2_s": [
+              28.9917912085003,
+              29.86376953125
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              28.9918494376319,
+              29.86376953125
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.000123551450087689,
+              0.000627329281996936
+            ],
+            "linear_momentum_kg_m_s": [
+              0.000123020290629938,
+              0.000567159673664719
+            ]
+          },
+          "force_n": [
+            400.0,
+            -1400.0,
+            0.0
+          ],
+          "initial": {
+            "angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              0.0,
+              0.0
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ],
+            "linear_momentum_kg_m_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "label": "impulse_60hz_contact_on",
+          "loaded": {
+            "angular_momentum_kg_m2_s": [
+              29.2732485735105,
+              29.9266357421875
+            ],
+            "direct_server_angular_momentum_kg_m2_s": [
+              29.2732418562131,
+              29.926513671875
+            ],
+            "direct_server_available": true,
+            "direct_server_linear_momentum_kg_m_s": [
+              6.20987702859566e-05,
+              0.000632009119726717
+            ],
+            "linear_momentum_kg_m_s": [
+              1.1444091796875e-05,
+              0.00057220458984375
+            ]
+          },
+          "maximum_immediate_pair_error_p2_p3_h2_h3": [
+            6.82393801980652e-05,
+            6.29135975032113e-05,
+            0.000186920166015625,
+            0.0003662109375
+          ],
+          "maximum_reported_contacts": [
+            2,
+            3
+          ],
+          "native_state_failures": 0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "own_torque_nm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "publication": "impulse",
+          "tick_rate_hz": 60
+        }
+      ],
+      "free_rotation": {
+        "actual_ticks": 600,
+        "angular_momentum_drift_kg_m2_s": [
+          0.0,
+          0.0160140935331583
+        ],
+        "contacts_enabled": false,
+        "external_torques": false,
+        "final": {
+          "angular_2d_kg_m2_s": 21.2893333624204,
+          "angular_3d_kg_m2_s": [
+            11.8231678009033,
+            3.57418775558472,
+            5.92462873458862
+          ],
+          "kinetic_3d_j": 4.19851160049438,
+          "server_angular_3d_kg_m2_s": [
+            11.8227071762085,
+            3.57402920722961,
+            5.9243278503418
+          ],
+          "server_available": true
+        },
+        "initial": {
+          "angular_2d_kg_m2_s": 21.2893333624204,
+          "angular_3d_kg_m2_s": [
+            11.8240003585815,
+            3.58399987220764,
+            5.91200017929077
+          ],
+          "kinetic_3d_j": 4.21040010452271,
+          "server_angular_3d_kg_m2_s": [
+            11.823992729187,
+            3.58408331871033,
+            5.91199588775635
+          ],
+          "server_available": true
+        },
+        "kinetic_energy_relative_change": 0.00282360434476286,
+        "seconds": 10.0
+      },
+      "snapshot_mass_publication": [
+        {
+          "angular_impulse_error_nms": 8.03118382464163e-07,
+          "axes_error": 2.38418579323607e-08,
+          "candidate": false,
+          "domain": "2d",
+          "label": "selected_baseline_snapshot_mass_2d_200.0",
+          "mass_kg": 200.0,
+          "native_available": true,
+          "pose_error_m": 0.0,
+          "publication": {},
+          "unit_velocity_increment_error_m_s": 0.0
+        },
+        {
+          "angular_impulse_error_nms": 1.33857156470185e-07,
+          "axes_error": 2.38418579323607e-08,
+          "candidate": false,
+          "domain": "2d",
+          "label": "selected_baseline_snapshot_mass_2d_60.0",
+          "mass_kg": 60.0,
+          "native_available": true,
+          "pose_error_m": 0.0,
+          "publication": {},
+          "unit_velocity_increment_error_m_s": 0.0
+        },
+        {
+          "angular_impulse_error_nms": 3.57627868652344e-07,
+          "axes_error": 2.98023223876953e-08,
+          "candidate": false,
+          "domain": "3d",
+          "label": "selected_baseline_snapshot_mass_3d_200.0",
+          "mass_kg": 200.0,
+          "native_available": true,
+          "pose_error_m": 0.0,
+          "publication": {},
+          "unit_velocity_increment_error_m_s": 0.0
+        },
+        {
+          "angular_impulse_error_nms": 6.33606077826698e-07,
+          "axes_error": 2.98023223876953e-08,
+          "candidate": false,
+          "domain": "3d",
+          "label": "selected_baseline_snapshot_mass_3d_60.0",
+          "mass_kg": 60.0,
+          "native_available": true,
+          "pose_error_m": 0.0,
+          "publication": {},
+          "unit_velocity_increment_error_m_s": 0.0
+        },
+        {
+          "angular_impulse_error_nms": 8.03118382464163e-07,
+          "axes_error": 2.38418579323607e-08,
+          "candidate": true,
+          "domain": "2d",
+          "label": "candidate_snapshot_mass_2d_200.0",
+          "mass_kg": 200.0,
+          "native_available": true,
+          "pose_error_m": 0.0,
+          "publication": {
+            "native_available": true,
+            "zero_impulse_spin_delta": 0.0,
+            "zero_impulse_velocity_delta": 0.0
+          },
+          "unit_velocity_increment_error_m_s": 0.0
+        },
+        {
+          "angular_impulse_error_nms": 1.33857156470185e-07,
+          "axes_error": 2.38418579323607e-08,
+          "candidate": true,
+          "domain": "2d",
+          "label": "candidate_snapshot_mass_2d_60.0",
+          "mass_kg": 60.0,
+          "native_available": true,
+          "pose_error_m": 0.0,
+          "publication": {
+            "native_available": true,
+            "zero_impulse_spin_delta": 0.0,
+            "zero_impulse_velocity_delta": 0.0
+          },
+          "unit_velocity_increment_error_m_s": 0.0
+        },
+        {
+          "angular_impulse_error_nms": 3.57627868652344e-07,
+          "axes_error": 2.98023223876953e-08,
+          "candidate": true,
+          "domain": "3d",
+          "label": "candidate_snapshot_mass_3d_200.0",
+          "mass_kg": 200.0,
+          "native_available": true,
+          "pose_error_m": 0.0,
+          "publication": {
+            "native_available": true,
+            "zero_impulse_spin_delta": 0.0,
+            "zero_impulse_velocity_delta": 0.0
+          },
+          "unit_velocity_increment_error_m_s": 0.0
+        },
+        {
+          "angular_impulse_error_nms": 6.33606077826698e-07,
+          "axes_error": 2.98023223876953e-08,
+          "candidate": true,
+          "domain": "3d",
+          "label": "candidate_snapshot_mass_3d_60.0",
+          "mass_kg": 60.0,
+          "native_available": true,
+          "pose_error_m": 0.0,
+          "publication": {
+            "native_available": true,
+            "zero_impulse_spin_delta": 0.0,
+            "zero_impulse_velocity_delta": 0.0
+          },
+          "unit_velocity_increment_error_m_s": 0.0
+        }
+      ],
+      "support_first": {
+        "actual_ticks": 138,
+        "diagnostics": {
+          "max_declared_server_inertia_relative_error": [
+            4.11091337532243e-08,
+            0.0
+          ],
+          "max_node_server_position_error_m": [
+            0.0,
+            0.0
+          ],
+          "missing_direct_states": [
+            0,
+            0
+          ],
+          "phase_trace_2d": [
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                0.0,
+                -1400.0,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 0.0,
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 1,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 2
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                0.0,
+                -1399.900390625,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 0.0,
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                -7.40692428280454e-07,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 2,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 3
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                0.0,
+                -1399.81396484375,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 0.0,
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                3.82715342084339e-07,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 3,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 4
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                299.290100097656,
+                -1398.08569335938,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 6.88535328037739,
+              "phase_linear_momentum_kg_m_s": [
+                0.0001373291015625,
+                1.23977661132812e-05,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 30,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 31
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                16.8306617736816,
+                -1398.42333984375,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 10.0919860929121,
+              "phase_linear_momentum_kg_m_s": [
+                0.000335693359375,
+                5.7220458984375e-06,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                9.5367431640625e-07
+              ],
+              "sample": 60,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 61
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                19.6425304412842,
+                -1398.48608398438,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 9.99787263544471,
+              "phase_linear_momentum_kg_m_s": [
+                0.0003662109375,
+                7.62939453125e-06,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 90,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 91
+            },
+            {
+              "declared_inertia_kg_m2": [
+                30.4133338928223,
+                33416.66796875
+              ],
+              "force_n": [
+                27.781343460083,
+                -1398.51440429688,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": 9.90608577538467,
+              "phase_linear_momentum_kg_m_s": [
+                0.000274658203125,
+                -5.7220458984375e-06,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                -1.9073486328125e-06
+              ],
+              "sample": 120,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                30.4133351430881,
+                33416.6677894386
+              ],
+              "tick": 121
+            }
+          ],
+          "phase_trace_3d": [
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                0.0,
+                -1400.0,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 1,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 2
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                0.0,
+                -1399.99438476562,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                4.88958562527841e-07,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 2,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 3
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                0.0,
+                -1399.98937988281,
+                0.0
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                4.42850023318897e-07,
+                0.0
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 3,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 4
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                299.2900390625,
+                -1398.77416992188,
+                1.42594231533621e-07
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                9.12834252631001e-11,
+                5.41059197445293e-10,
+                6.88345336914062
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                0.0,
+                1.60932540893555e-06,
+                1.77635683940025e-15
+              ],
+              "predicted_torque_residual_nm": [
+                -1.13686837721616e-13,
+                -2.8421709430404e-14,
+                0.0
+              ],
+              "sample": 30,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 31
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                16.8390312194824,
+                -1399.083984375,
+                6.81254605296999e-05
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                -3.59250407200307e-10,
+                -1.42463250085711e-08,
+                10.0972595214844
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                -0.00018310546875,
+                3.33786010742188e-06,
+                -3.63797880709171e-12
+              ],
+              "predicted_torque_residual_nm": [
+                -7.27595761418343e-12,
+                0.0,
+                0.0
+              ],
+              "sample": 60,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 61
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                19.6557655334473,
+                -1399.05444335938,
+                0.000107076673884876
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                -1.68802216649055e-09,
+                2.6695488486439e-08,
+                10.008544921875
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                -0.000274658203125,
+                -1.1444091796875e-05,
+                9.09494701772928e-12
+              ],
+              "predicted_torque_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sample": 90,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 91
+            },
+            {
+              "declared_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "force_n": [
+                27.7979431152344,
+                -1398.94580078125,
+                -3.05030134768458e-05
+              ],
+              "node_server_position_error_m": [
+                0.0,
+                0.0
+              ],
+              "phase_angular_momentum_kg_m2_s": [
+                -3.53179530065972e-09,
+                1.03464117273688e-07,
+                9.92269897460938
+              ],
+              "phase_linear_momentum_kg_m_s": [
+                -0.00030517578125,
+                -1.9073486328125e-06,
+                7.50333128962666e-12
+              ],
+              "predicted_torque_residual_nm": [
+                3.63797880709171e-12,
+                0.0,
+                1.9073486328125e-06
+              ],
+              "sample": 120,
+              "server_com_offsets_m": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "server_inertia_kg_m2": [
+                [
+                  29.5599994659424,
+                  5.11999988555908,
+                  29.5599994659424
+                ],
+                [
+                  1416.66662597656,
+                  34666.66796875,
+                  33416.66796875
+                ]
+              ],
+              "tick": 121
+            }
+          ],
+          "predicted_unclosed_angular_impulse_nms": [
+            [
+              0.0,
+              0.0,
+              2.24113477997889e-06
+            ],
+            [
+              -6.12487870751272e-13,
+              9.89578766695011e-15,
+              -2.67028826783644e-06
+            ]
+          ]
+        },
+        "flushed": {
+          "angular_momentum_kg_m2_s": [
+            9.79322525623047,
+            9.8687744140625
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            9.78272236031967,
+            9.86550903320312
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.000335759745212272,
+            0.000122252720757388
+          ],
+          "linear_momentum_kg_m_s": [
+            0.000335742137394845,
+            0.000183264346560463
+          ]
+        },
+        "initial": {
+          "angular_momentum_kg_m2_s": [
+            0.0,
+            0.0
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            0.0,
+            0.0
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            4.07453626394272e-08,
+            9.08846629954496e-07
+          ],
+          "linear_momentum_kg_m_s": [
+            2.63680703938007e-06,
+            2.5497683964204e-07
+          ]
+        },
+        "loaded": {
+          "angular_momentum_kg_m2_s": [
+            9.87127410524846,
+            9.88912963867188
+          ],
+          "direct_server_angular_momentum_kg_m2_s": [
+            9.86847295939367,
+            9.88644409179688
+          ],
+          "direct_server_available": true,
+          "direct_server_linear_momentum_kg_m_s": [
+            0.000366290390957147,
+            0.000488314777612686
+          ],
+          "linear_momentum_kg_m_s": [
+            0.000366230815416202,
+            0.000518802320584655
+          ]
+        },
+        "max_publication_delay_ticks": [
+          0,
+          0
+        ],
+        "support_exchange_samples": [
+          132,
+          132
+        ]
+      }
+    },
+    "retained_failures": [
+      "support_first pair force/torque closure within 2 kg m2/s",
+      "support_first no-force flush retains angular closure",
+      "actor_first pair force/torque closure within 2 kg m2/s",
+      "actor_first no-force flush retains angular closure",
+      "contact_free_support_first loaded torque closes within 0.05 kg m2/s",
+      "contact_free_support_first no-force angular momentum remains closed",
+      "contact_free_actor_first loaded torque closes within 0.05 kg m2/s",
+      "contact_free_actor_first no-force angular momentum remains closed",
+      "force_30hz_contact_on loaded angular closure within unchanged limit",
+      "force_30hz_contact_on flushed angular closure within unchanged limit",
+      "force_60hz_contact_on loaded angular closure within unchanged limit",
+      "force_60hz_contact_on flushed angular closure within unchanged limit",
+      "force_120hz_contact_off loaded angular closure within unchanged limit",
+      "force_120hz_contact_off flushed angular closure within unchanged limit",
+      "force_120hz_contact_on loaded angular closure within unchanged limit",
+      "force_120hz_contact_on flushed angular closure within unchanged limit",
+      "impulse_60hz_contact_on loaded angular closure within unchanged limit",
+      "impulse_60hz_contact_on flushed angular closure within unchanged limit"
+    ],
+    "status": "isolated_candidate_not_selected_actor",
+    "suite": "actors_support_exchange_experiment"
+  },
+  "new_actuator_and_lifecycle_fixture": {
+    "checks": 102,
+    "failures": 0,
+    "metrics": {
+      "2d_force_native_step": {
+        "momentum_errors": [
+          0.0,
+          2.86102294921875e-06
+        ],
+        "receipt": {
+          "last_rejection": "",
+          "maximum_delay_ticks": 0,
+          "pending": false,
+          "published": 1,
+          "rejected": 0,
+          "scope": "paired_application_wrench_only"
+        }
+      },
+      "2d_origin_0.0": {
+        "immediate_errors": [
+          0.0,
+          4.76837158203125e-06
+        ],
+        "receipt": {
+          "last_rejection": "",
+          "maximum_delay_ticks": 0,
+          "pending": false,
+          "published": 1,
+          "rejected": 0,
+          "scope": "paired_application_wrench_only"
+        }
+      },
+      "2d_origin_500.0": {
+        "immediate_errors": [
+          0.0,
+          4.76837158203125e-06
+        ],
+        "receipt": {
+          "last_rejection": "",
+          "maximum_delay_ticks": 0,
+          "pending": false,
+          "published": 1,
+          "rejected": 0,
+          "scope": "paired_application_wrench_only"
+        }
+      },
+      "3d_force_native_step": {
+        "momentum_errors": [
+          0.0,
+          1.23977661132812e-05
+        ],
+        "receipt": {
+          "last_rejection": "",
+          "maximum_delay_ticks": 0,
+          "pending": false,
+          "published": 1,
+          "rejected": 0,
+          "scope": "paired_application_wrench_only"
+        }
+      },
+      "3d_origin_0.0": {
+        "immediate_errors": [
+          0.0,
+          7.62939453125e-06
+        ],
+        "receipt": {
+          "last_rejection": "",
+          "maximum_delay_ticks": 0,
+          "pending": false,
+          "published": 1,
+          "rejected": 0,
+          "scope": "paired_application_wrench_only"
+        }
+      },
+      "3d_origin_500.0": {
+        "immediate_errors": [
+          0.0,
+          7.62939453125e-06
+        ],
+        "receipt": {
+          "last_rejection": "",
+          "maximum_delay_ticks": 0,
+          "pending": false,
+          "published": 1,
+          "rejected": 0,
+          "scope": "paired_application_wrench_only"
+        }
+      }
+    },
+    "retained_failures": [],
+    "scope": "immediate_native_wrench_response_and_authority_fences_not_later_contact_conservation",
+    "suite": "support_exchange_005"
+  },
+  "core": {
+    "checks": 1633,
+    "failures": 0,
+    "process_failures": 0,
+    "suites": [
+      {
+        "suite": "actors",
+        "checks": 473,
+        "failures": 0,
+        "elapsed_s": 2.320591006000086,
+        "raw_log_sha256": "798af5fa06f1c9eac995c4efeb0f7aaf3178e83b73708c2f4a0a041b3f7cda5b"
+      },
+      {
+        "suite": "actors_lab",
+        "checks": 15,
+        "failures": 0,
+        "elapsed_s": 0.5019755420003094,
+        "raw_log_sha256": "2318d7f4249973b603335fe3b243482fea9cd71b6fb05ab97e5f305f241d9d1e"
+      },
+      {
+        "suite": "domains",
+        "checks": 275,
+        "failures": 0,
+        "elapsed_s": 0.6198380860000725,
+        "raw_log_sha256": "6423fbcd09c6888ee32ff9fb541aaf0f53420c5d7a23b044f4367cfdd53b1448"
+      },
+      {
+        "suite": "engine",
+        "checks": 26,
+        "failures": 0,
+        "elapsed_s": 0.5034094640000149,
+        "raw_log_sha256": "37646126784361f1648704fba7a2cea4e8b8991b3f544d9cae45bad7e97a665e"
+      },
+      {
+        "suite": "expedition",
+        "checks": 38,
+        "failures": 0,
+        "elapsed_s": 4.394555359999686,
+        "raw_log_sha256": "6b5fa0d4e59b223d0229094e3ff6741d3262618f2027631b412f35cd9e96ac2e"
+      },
+      {
+        "suite": "expedition_variants",
+        "checks": 183,
+        "failures": 0,
+        "elapsed_s": 1.440382449000026,
+        "raw_log_sha256": "241844b71c4937e31d2bb9930e8d2a3d2fd82b3138b6bd53fb7d97e62a2f4e80"
+      },
+      {
+        "suite": "interpolation",
+        "checks": 41,
+        "failures": 0,
+        "elapsed_s": 0.3170156220003264,
+        "raw_log_sha256": "0d1e02b5a4f5769fa98309dc42344788f221020c3845a65377d0164fbfc3fb4f"
+      },
+      {
+        "suite": "spacecraft",
+        "checks": 71,
+        "failures": 0,
+        "elapsed_s": 0.9470129269998324,
+        "raw_log_sha256": "1119123a46fea797d29ebdf794febd3ba46bc14a5579baa4474d350ed929267a"
+      },
+      {
+        "suite": "spacecraft_assembly",
+        "checks": 66,
+        "failures": 0,
+        "elapsed_s": 0.5093089649999456,
+        "raw_log_sha256": "48109066cb4a948dcbbe7ce378e00a73d0e5f58e00f7b16985e59b1111ec3c73"
+      },
+      {
+        "suite": "spacecraft_crew",
+        "checks": 127,
+        "failures": 0,
+        "elapsed_s": 0.5014333480003188,
+        "raw_log_sha256": "a066e6f2bb5e25a897a9ecf4b5d05c5af658357245c5dc309e0e9bdc7e2707c0"
+      },
+      {
+        "suite": "spacecraft_hatch",
+        "checks": 14,
+        "failures": 0,
+        "elapsed_s": 0.5094005949999882,
+        "raw_log_sha256": "07dc26bc11c7fd53c8d678b5a883795d96ccef5a847eccbbcb237435c0311863"
+      },
+      {
+        "suite": "spacecraft_scaling",
+        "checks": 130,
+        "failures": 0,
+        "elapsed_s": 14.2400468740002,
+        "raw_log_sha256": "64aa018b96108a1506c2065508725ec468562ef66f3b1157909008485480aa87"
+      },
+      {
+        "suite": "spacecraft_state",
+        "checks": 174,
+        "failures": 0,
+        "elapsed_s": 0.4048422790001496,
+        "raw_log_sha256": "6a2b81f8edd698a10cb146297f0ef3523898fbc1adf3940916d683f837061b3b"
+      }
+    ]
+  },
+  "actor_soak": {
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 21,
+    "failures": 0,
+    "metrics": {
+      "actual_total_ticks": 43430,
+      "evidence_class": "headless_functional_and_host_loop_cost_only_not_hardware_rendered_throughput",
+      "fixed_rate_hz": 60,
+      "moving_support": {
+        "actual_ticks": 36000,
+        "angular_rate_rad_s": 0.08,
+        "attached_samples": [
+          35880,
+          35880
+        ],
+        "linear_amplitude_m": 2.0,
+        "maximum_published_support_pose_error_m": 0.0,
+        "maximum_relative_offset_m": [
+          0.0305775068700314,
+          0.0110779516398907
+        ],
+        "maximum_relative_tilt_rad": [
+          3.07559967041016e-05,
+          0.00248975626494292
+        ],
+        "observations": [
+          {
+            "local_x_m": [
+              0.0035552978515625,
+              0.00152587890625
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00276732444763184,
+            "support_force_tangent_3d_n": -2.01258659362793,
+            "tick": 600
+          },
+          {
+            "local_x_m": [
+              0.0022125244140625,
+              0.000275611877441406
+            ],
+            "relative_tangent_speed_3d_m_s": -0.000509151723235846,
+            "support_force_tangent_3d_n": -0.361499190330505,
+            "tick": 1200
+          },
+          {
+            "local_x_m": [
+              0.0041351318359375,
+              -0.00244140625
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00174766778945923,
+            "support_force_tangent_3d_n": 5.25069236755371,
+            "tick": 1800
+          },
+          {
+            "local_x_m": [
+              0.004852294921875,
+              0.004364013671875
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00258150231093168,
+            "support_force_tangent_3d_n": -9.86492037773132,
+            "tick": 2400
+          },
+          {
+            "local_x_m": [
+              0.001312255859375,
+              -0.0033416748046875
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00200391560792923,
+            "support_force_tangent_3d_n": 7.57913589477539,
+            "tick": 3000
+          },
+          {
+            "local_x_m": [
+              0.0041961669921875,
+              0.000291824340820312
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00153653137385845,
+            "support_force_tangent_3d_n": 0.370752811431885,
+            "tick": 3600
+          },
+          {
+            "local_x_m": [
+              0.0070037841796875,
+              0.0056304931640625
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00341798365116119,
+            "support_force_tangent_3d_n": -12.6683712005615,
+            "tick": 4200
+          },
+          {
+            "local_x_m": [
+              -0.005584716796875,
+              -0.005706787109375
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00398371741175652,
+            "support_force_tangent_3d_n": 12.3501420021057,
+            "tick": 4800
+          },
+          {
+            "local_x_m": [
+              0.0099334716796875,
+              0.00543212890625
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00336077809333801,
+            "support_force_tangent_3d_n": -12.1155738830566,
+            "tick": 5400
+          },
+          {
+            "local_x_m": [
+              0.00259780883789062,
+              0.00133132934570312
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000405486673116684,
+            "support_force_tangent_3d_n": -3.90622615814209,
+            "tick": 6000
+          },
+          {
+            "local_x_m": [
+              0.003753662109375,
+              -0.0054779052734375
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00203301012516022,
+            "support_force_tangent_3d_n": 13.2723808288574,
+            "tick": 6600
+          },
+          {
+            "local_x_m": [
+              0.008544921875,
+              0.00701904296875
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00151120871305466,
+            "support_force_tangent_3d_n": -17.7750825881958,
+            "tick": 7200
+          },
+          {
+            "local_x_m": [
+              0.0005645751953125,
+              -0.0036468505859375
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00080312043428421,
+            "support_force_tangent_3d_n": 9.26899909973145,
+            "tick": 7800
+          },
+          {
+            "local_x_m": [
+              0.00435256958007812,
+              0.000125885009765625
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00216584280133247,
+            "support_force_tangent_3d_n": 1.27286911010742,
+            "tick": 8400
+          },
+          {
+            "local_x_m": [
+              0.007232666015625,
+              0.0065460205078125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00323066860437393,
+            "support_force_tangent_3d_n": -15.235424041748,
+            "tick": 9000
+          },
+          {
+            "local_x_m": [
+              -0.001922607421875,
+              -0.003143310546875
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00215902552008629,
+            "support_force_tangent_3d_n": 10.0854873657227,
+            "tick": 9600
+          },
+          {
+            "local_x_m": [
+              0.0051116943359375,
+              0.002960205078125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00106975436210632,
+            "support_force_tangent_3d_n": -7.19795227050781,
+            "tick": 10200
+          },
+          {
+            "local_x_m": [
+              0.0022430419921875,
+              0.001495361328125
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000236108899116516,
+            "support_force_tangent_3d_n": -4.20541763305664,
+            "tick": 10800
+          },
+          {
+            "local_x_m": [
+              3.0517578125e-05,
+              -0.002105712890625
+            ],
+            "relative_tangent_speed_3d_m_s": -0.000913165509700775,
+            "support_force_tangent_3d_n": 6.36706352233887,
+            "tick": 11400
+          },
+          {
+            "local_x_m": [
+              0.00445556640625,
+              0.001739501953125
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00116754323244095,
+            "support_force_tangent_3d_n": -5.59301376342773,
+            "tick": 12000
+          },
+          {
+            "local_x_m": [
+              0.001708984375,
+              9.1552734375e-05
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00154591351747513,
+            "support_force_tangent_3d_n": 0.937938690185547,
+            "tick": 12600
+          },
+          {
+            "local_x_m": [
+              0.00492095947265625,
+              0.00051116943359375
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000547610223293304,
+            "support_force_tangent_3d_n": -1.7728328704834,
+            "tick": 13200
+          },
+          {
+            "local_x_m": [
+              0.00103759765625,
+              0.0001220703125
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00334784388542175,
+            "support_force_tangent_3d_n": -2.81744003295898,
+            "tick": 13800
+          },
+          {
+            "local_x_m": [
+              0.005279541015625,
+              0.005035400390625
+            ],
+            "relative_tangent_speed_3d_m_s": 0.001506008207798,
+            "support_force_tangent_3d_n": -14.7139072418213,
+            "tick": 14400
+          },
+          {
+            "local_x_m": [
+              0.00368499755859375,
+              -0.000762939453125
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00235437601804733,
+            "support_force_tangent_3d_n": 0.267744064331055,
+            "tick": 15000
+          },
+          {
+            "local_x_m": [
+              -0.00054168701171875,
+              -0.00128936767578125
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00104854255914688,
+            "support_force_tangent_3d_n": 2.67510414123535,
+            "tick": 15600
+          },
+          {
+            "local_x_m": [
+              0.00543212890625,
+              0.004974365234375
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00219506025314331,
+            "support_force_tangent_3d_n": -11.789083480835,
+            "tick": 16200
+          },
+          {
+            "local_x_m": [
+              -0.003204345703125,
+              -0.0048828125
+            ],
+            "relative_tangent_speed_3d_m_s": 0.0029037818312645,
+            "support_force_tangent_3d_n": 11.0050201416016,
+            "tick": 16800
+          },
+          {
+            "local_x_m": [
+              0.004852294921875,
+              0.00250244140625
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00121011584997177,
+            "support_force_tangent_3d_n": -5.83086013793945,
+            "tick": 17400
+          },
+          {
+            "local_x_m": [
+              0.0041961669921875,
+              0.00359344482421875
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00167252123355865,
+            "support_force_tangent_3d_n": -8.43992233276367,
+            "tick": 18000
+          },
+          {
+            "local_x_m": [
+              -0.00537109375,
+              -0.005401611328125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.000919811427593231,
+            "support_force_tangent_3d_n": 15.241813659668,
+            "tick": 18600
+          },
+          {
+            "local_x_m": [
+              0.009124755859375,
+              0.008544921875
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00843268632888794,
+            "support_force_tangent_3d_n": -16.7449951171875,
+            "tick": 19200
+          },
+          {
+            "local_x_m": [
+              0.00052642822265625,
+              -0.00145721435546875
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000747457146644592,
+            "support_force_tangent_3d_n": 3.37681770324707,
+            "tick": 19800
+          },
+          {
+            "local_x_m": [
+              -0.001312255859375,
+              -0.0028839111328125
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000316143035888672,
+            "support_force_tangent_3d_n": 7.54818916320801,
+            "tick": 20400
+          },
+          {
+            "local_x_m": [
+              0.00738525390625,
+              0.006591796875
+            ],
+            "relative_tangent_speed_3d_m_s": -0.000668581575155258,
+            "support_force_tangent_3d_n": -17.2354221343994,
+            "tick": 21000
+          },
+          {
+            "local_x_m": [
+              -0.00341796875,
+              -0.00537109375
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000352948904037476,
+            "support_force_tangent_3d_n": 14.136266708374,
+            "tick": 21600
+          },
+          {
+            "local_x_m": [
+              0.0032958984375,
+              0.00183868408203125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.000933632254600525,
+            "support_force_tangent_3d_n": -4.27160263061523,
+            "tick": 22200
+          },
+          {
+            "local_x_m": [
+              0.004852294921875,
+              0.003326416015625
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000850535929203033,
+            "support_force_tangent_3d_n": -9.61089134216309,
+            "tick": 22800
+          },
+          {
+            "local_x_m": [
+              -0.002044677734375,
+              -0.0020751953125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00237471610307693,
+            "support_force_tangent_3d_n": 7.43758678436279,
+            "tick": 23400
+          },
+          {
+            "local_x_m": [
+              0.0089263916015625,
+              0.0050506591796875
+            ],
+            "relative_tangent_speed_3d_m_s": 0.0013655349612236,
+            "support_force_tangent_3d_n": -14.673900604248,
+            "tick": 24000
+          },
+          {
+            "local_x_m": [
+              0.0015411376953125,
+              0.000518798828125
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000405825674533844,
+            "support_force_tangent_3d_n": -1.70133113861084,
+            "tick": 24600
+          },
+          {
+            "local_x_m": [
+              0.000885009765625,
+              -0.0007476806640625
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00126441568136215,
+            "support_force_tangent_3d_n": 2.94680595397949,
+            "tick": 25200
+          },
+          {
+            "local_x_m": [
+              0.001708984375,
+              0.0008544921875
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00212543830275536,
+            "support_force_tangent_3d_n": -3.85465621948242,
+            "tick": 25800
+          },
+          {
+            "local_x_m": [
+              0.0025634765625,
+              0.000701904296875
+            ],
+            "relative_tangent_speed_3d_m_s": -0.000503964722156525,
+            "support_force_tangent_3d_n": -1.5528678894043,
+            "tick": 26400
+          },
+          {
+            "local_x_m": [
+              0.00293731689453125,
+              0.000141143798828125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.000838961452245712,
+            "support_force_tangent_3d_n": 0.258266925811768,
+            "tick": 27000
+          },
+          {
+            "local_x_m": [
+              -9.1552734375e-05,
+              -0.0006103515625
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00217638909816742,
+            "support_force_tangent_3d_n": 0.0372886657714844,
+            "tick": 27600
+          },
+          {
+            "local_x_m": [
+              0.0040283203125,
+              0.0040283203125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.0051497109234333,
+            "support_force_tangent_3d_n": -7.0713996887207,
+            "tick": 28200
+          },
+          {
+            "local_x_m": [
+              0.0017242431640625,
+              -0.000335693359375
+            ],
+            "relative_tangent_speed_3d_m_s": 0.0171704068779945,
+            "support_force_tangent_3d_n": -12.0084762573242,
+            "tick": 28800
+          },
+          {
+            "local_x_m": [
+              0.00387191772460938,
+              0.000728607177734375
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00128107517957687,
+            "support_force_tangent_3d_n": -1.00979804992676,
+            "tick": 29400
+          },
+          {
+            "local_x_m": [
+              0.0061492919921875,
+              0.0038604736328125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00107541680335999,
+            "support_force_tangent_3d_n": -9.59463119506836,
+            "tick": 30000
+          },
+          {
+            "local_x_m": [
+              0.0020751953125,
+              -0.00579833984375
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00152426026761532,
+            "support_force_tangent_3d_n": 14.607161283493,
+            "tick": 30600
+          },
+          {
+            "local_x_m": [
+              0.011138916015625,
+              0.0049591064453125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.0024041160941124,
+            "support_force_tangent_3d_n": -11.6076469421387,
+            "tick": 31200
+          },
+          {
+            "local_x_m": [
+              0.000950098037719727,
+              0.000307559967041016
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000331744784489274,
+            "support_force_tangent_3d_n": -1.07917338609695,
+            "tick": 31800
+          },
+          {
+            "local_x_m": [
+              -0.0010833740234375,
+              -0.003509521484375
+            ],
+            "relative_tangent_speed_3d_m_s": -0.000561982393264771,
+            "support_force_tangent_3d_n": 9.90309715270996,
+            "tick": 32400
+          },
+          {
+            "local_x_m": [
+              0.008819580078125,
+              0.0087890625
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00446655880659819,
+            "support_force_tangent_3d_n": -20.3837558627129,
+            "tick": 33000
+          },
+          {
+            "local_x_m": [
+              0.00067138671875,
+              -0.0039825439453125
+            ],
+            "relative_tangent_speed_3d_m_s": -0.00248384475708008,
+            "support_force_tangent_3d_n": 12.5880241394043,
+            "tick": 33600
+          },
+          {
+            "local_x_m": [
+              0.000948905944824219,
+              0.000248908996582031
+            ],
+            "relative_tangent_speed_3d_m_s": -0.000793854705989361,
+            "support_force_tangent_3d_n": -0.0747561454772949,
+            "tick": 34200
+          },
+          {
+            "local_x_m": [
+              0.0095672607421875,
+              0.0048065185546875
+            ],
+            "relative_tangent_speed_3d_m_s": 0.000221177935600281,
+            "support_force_tangent_3d_n": -13.1367683410645,
+            "tick": 34800
+          },
+          {
+            "local_x_m": [
+              -0.0037841796875,
+              -0.00567626953125
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00059596449136734,
+            "support_force_tangent_3d_n": 14.9226784706116,
+            "tick": 35400
+          },
+          {
+            "local_x_m": [
+              0.008544921875,
+              0.00384521484375
+            ],
+            "relative_tangent_speed_3d_m_s": 0.00023844838142395,
+            "support_force_tangent_3d_n": -10.5794429779053,
+            "tick": 36000
+          }
+        ],
+        "sampled_fixed_ticks": 35880,
+        "simulated_seconds": 599.999999999783
+      },
+      "repeated_tethers": {
+        "actual_ticks": 5403,
+        "cycles_per_domain": 120,
+        "max_kinetic_energy_j": [
+          0.157500003697351,
+          0.157500003697351
+        ],
+        "max_pair_momentum_kg_m_s": [
+          2.74181365966797e-06,
+          2.74181365966797e-06
+        ],
+        "max_tension_n": [
+          29.0925578475002,
+          29.0925578475002
+        ]
+      },
+      "scaling": [
+        {
+          "actual_ticks": 600,
+          "elapsed_wall_us": 749306,
+          "headless_whole_loop_wall_us_per_tick": 1248.84333333333,
+          "start_tick": 41562,
+          "suits_per_domain": 4,
+          "total_active_suits": 8
+        },
+        {
+          "actual_ticks": 600,
+          "elapsed_wall_us": 1833707,
+          "headless_whole_loop_wall_us_per_tick": 3056.17833333333,
+          "start_tick": 42195,
+          "suits_per_domain": 16,
+          "total_active_suits": 32
+        },
+        {
+          "actual_ticks": 600,
+          "elapsed_wall_us": 4272836,
+          "headless_whole_loop_wall_us_per_tick": 7121.39333333333,
+          "start_tick": 42828,
+          "suits_per_domain": 64,
+          "total_active_suits": 128
+        }
+      ],
+      "simulated_seconds": 723.833333333333
+    },
+    "retained_failures": [],
+    "suite": "actors_soak"
+  },
+  "scope": [
+    "Common-phase paired internal actuator forces and torques, including jump impulses",
+    "Real finite-mass rigid bodies in2Dand3D; no post-step position or velocity replacement",
+    "Actor/support generation, authority, release, filter, freeze, expiry and retirement fences",
+    "Static and kinematic supports use unchanged selected controller path"
+  ],
+  "retained_failure": "Unmodified dynamic support fixture retains both angular momentum failures at approximately9.88kg m2/s on stock native backend; original2kgm2/s bound remains. This is not full dynamic magnetic support qualification.",
+  "artifact_hashes": {
+    "support-actors_soak.log": "bec06db4ae00b43c55390e1cd1eeee48350e3dad9f9fdb3de6a5c702d9a22664",
+    "support-exchange-005.log": "19e3759fc2a43564a0eb9657e548ff7bfc9e6face741677afe87083dd8d46cfa",
+    "support-original-experiment.log": "ef6a1536bf3734975b066d91be515a8ec796792df1b7d3b860048ea96e1dc216",
+    "support-paired.log": "59c098ff0e7b856625bf23957b5e325d3c52c64011ac67655ff435c4a543ff12",
+    "support-stock.log": "7bc0636df171d444ae2d3d7b3914ff2f9aff440fca015b437bb9d9a6ee825286"
+  }
+}

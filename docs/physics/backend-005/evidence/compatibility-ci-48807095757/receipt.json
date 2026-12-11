@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "candidate_id": "es-api-custom-4-8-005",
+  "workflow_run": 48807095757,
+  "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48807095757",
+  "source_commit": "c48a96d7c0fff5b4e81d298d2aa439a4a286e0e3",
+  "scope": "Independent Windows and Linux editor/game headless application and real extracted portable-export compatibility; physics and owner-hardware acceptance remain separate",
+  "actual_cargo_out_dir_capture": "Not retained by this historical hosted workflow; local same-source generated-input supplement has separate binary identities and is not retroactively attributed to these hosted builds",
+  "rows": [
+    {
+      "platform": "linux",
+      "source": {
+        "commit": "c48a96d7c0fff5b4e81d298d2aa439a4a286e0e3",
+        "tree": "9d6f4544a78fc3346cabc8e68b318a77d85f35c9",
+        "dirty": false,
+        "content_sha256": "5ba97adf4c673e6b1517821335130d2dc0616a08175a68c7220607142fa66178",
+        "file_count": 243
+      },
+      "artifact": {
+        "id": 16535752626,
+        "sha256": "037b7f63fde6d58244bb19ed7827537d244b8690f4388ccd242f3e23f6514a3a",
+        "bytes": 86077199,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48807095757/artifacts/16535752626"
+      },
+      "native_manifest_sha256": "1e137a64e4caa4a5d5f9883913074561c623dba19b91eb1a808feeebb79b0b29",
+      "native_build_sha256": "c7f8b5293e5aa299a746fc87f974136e392e9839f1a68b6a6f1fcc8a896b4f23",
+      "application": {
+        "status": "CORE_PASS",
+        "original_checks": 1633,
+        "additional_compatibility_checks": 43,
+        "failures": [],
+        "timed_out_suites": []
+      },
+      "identity": [
+        {
+          "scope": "editor_registered_extension_classes",
+          "checks": 5,
+          "failures": 0
+        },
+        {
+          "scope": "active_runtime_physics_servers",
+          "checks": 5,
+          "failures": 0
+        }
+      ],
+      "adverse_collision": {
+        "checks": 207,
+        "failures": 32,
+        "suitability": "FAIL"
+      },
+      "export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.8-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+          "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "verified_payload_files": 408,
+        "extracted_path_contains_spaces": true,
+        "archive": {
+          "file": "ENTROPY-STATION-Physical-linux-4.8-stable.zip",
+          "sha256": "6e92ae6adf7c245026bdaa7a047fc7d3561d12071e4e8a2680855bbd72d58ba1",
+          "bytes": 69058492
+        }
+      },
+      "files": {
+        "candidate/actors.log": {
+          "sha256": "dd0ca5b7a44ca70a823fa83f64e6e9dcfa6eb51912112e5a13a3b2f744f3b023",
+          "bytes": 10507
+        },
+        "candidate/actors_lab.log": {
+          "sha256": "4a4a6735073b8d9e9815a02739c8e17a9aeaacf1c2001d39d4a6dbd217d8d698",
+          "bytes": 1246
+        },
+        "candidate/collision-adverse.log": {
+          "sha256": "e34f7abefdcf61c8d16af114b282b2dcd1f93640630fbef526222f774aa7f710",
+          "bytes": 38396
+        },
+        "candidate/dependency-install.json": {
+          "sha256": "6e66565179d9eb774b899a983975bcffcafe61689ef2db2e25b75d8d88ef329a",
+          "bytes": 21656
+        },
+        "candidate/domains.log": {
+          "sha256": "e80f882b190d93178bd1ca399bd7dafd3a594ba5a432abd74353e10fd59d7e42",
+          "bytes": 48600
+        },
+        "candidate/engine-collision-adverse-trajectories.json": {
+          "sha256": "1c6e48c30ccb524965b5ac497f4ae2a864d2f7800977b4e327312263f5a4dcc4",
+          "bytes": 328494
+        },
+        "candidate/engine-collision-adverse-result.json": {
+          "sha256": "01c6ee75b1470be059f9102f7f2afe5cbed1822a67e5b9dd40466896501f9f07",
+          "bytes": 28870
+        },
+        "candidate/engine.log": {
+          "sha256": "85ee8cc5ed9404f139e16fcaa73527f17bd0082f15538d9988928f25f543181e",
+          "bytes": 3829
+        },
+        "candidate/expedition.log": {
+          "sha256": "164c65d8a77021cced742dbd592715f4fd82608ad1bf67e561e8bfea862fa2dc",
+          "bytes": 5355
+        },
+        "candidate/expedition_variants.log": {
+          "sha256": "7d2d76148632a315c0b74a981db7a48b2f755ee8d6034f2279a2a2b8ea59f813",
+          "bytes": 5884
+        },
+        "candidate/godot48_compatibility.log": {
+          "sha256": "bd23a9d207b6aa1452b28d4a9241f85deeb779d48e3a7567890bb0b172ebe5d9",
+          "bytes": 4497
+        },
+        "candidate/import-metadata-layout.json": {
+          "sha256": "8cc6377185b60f7a9442b3f5c049ca55a3f0f9633c21d29953b10e771de5a3ba",
+          "bytes": 2954
+        },
+        "candidate/import.log": {
+          "sha256": "bee71b189243de8057a2508c03a6d9758124918476517d735099efcad2fb84b8",
+          "bytes": 10314
+        },
+        "candidate/interpolation.log": {
+          "sha256": "767ef26d884d38ef466183d95b562dc9e7cfe26f4b183737d04e0cf17907e070",
+          "bytes": 648
+        },
+        "candidate/native-identity-editor.log": {
+          "sha256": "fd34dbab5ac85fe75aa63ce02e57298ef5925d9108e9e0805284ca4f28dd7a18",
+          "bytes": 2471
+        },
+        "candidate/native-identity-runtime.log": {
+          "sha256": "40971adc3b14de8742d0803163605823c02e17521b7a302b0b6ae5a0b3843a64",
+          "bytes": 1093
+        },
+        "candidate/physical-source-files.json": {
+          "sha256": "5ba97adf4c673e6b1517821335130d2dc0616a08175a68c7220607142fa66178",
+          "bytes": 27361
+        },
+        "candidate/physical-stage.json": {
+          "sha256": "b80898ba3bdfeeabbd60a994c80fac6891c9e9ada906f3d6fbf7b869042f706a",
+          "bytes": 30936
+        },
+        "candidate/qualification-progress.json": {
+          "sha256": "34c3a13dfa298c25605bf7bb2fba9d834e00e35afeb1b4ae62d50c72bdc4992f",
+          "bytes": 243778
+        },
+        "candidate/qualification.json": {
+          "sha256": "c451e3f2d234c6f46ecc786c33bdbb6670b8459ef7010c16814278a09b3a2496",
+          "bytes": 288247
+        },
+        "candidate/spacecraft.log": {
+          "sha256": "28fa9bf46a4931c6835f41d69550cadf1c242db8eaf0c9896cf4eda08133356a",
+          "bytes": 1758
+        },
+        "candidate/spacecraft_assembly.log": {
+          "sha256": "65c40b6475310a76e77164db1bc4b138b23829307bbff6333656a2914e92177b",
+          "bytes": 1027
+        },
+        "candidate/spacecraft_crew.log": {
+          "sha256": "605192b3ec20507d671102a845fd7322509a0cf182ff42cb4a0db13896b2feab",
+          "bytes": 3395
+        },
+        "candidate/spacecraft_hatch.log": {
+          "sha256": "add02d6ca34745b80a28f30fb30fc5a0fb41a1bac56a847d7a514fa6c6a9a41f",
+          "bytes": 753
+        },
+        "candidate/spacecraft_scaling.log": {
+          "sha256": "85079ab2d1d80fc93adfb344d02ac175bd38e6c5c70a3d36cde67aef589ff1ad",
+          "bytes": 11483
+        },
+        "candidate/spacecraft_state.log": {
+          "sha256": "50a917ddb8ef9ce396959f702a4006c8f397ea9c8d935b4870d947be69cd6d2c",
+          "bytes": 876
+        },
+        "compatibility-index.json": {
+          "sha256": "76cc27f1aa9ebdb5bbfcff32135c223c3a369ada43f7b064c110a5dc09288881",
+          "bytes": 770
+        },
+        "native/Cargo.original.lock": {
+          "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+          "bytes": 30467
+        },
+        "native/Cargo.resolved.lock": {
+          "sha256": "5e3ec5b9f8c96725267850c6901f8cc340e67cd206c52d56c5225bdad5d6da1f",
+          "bytes": 30489
+        },
+        "native/native-build.json": {
+          "sha256": "c7f8b5293e5aa299a746fc87f974136e392e9839f1a68b6a6f1fcc8a896b4f23",
+          "bytes": 39694
+        },
+        "native/native-candidate.json": {
+          "sha256": "1e137a64e4caa4a5d5f9883913074561c623dba19b91eb1a808feeebb79b0b29",
+          "bytes": 5892
+        },
+        "portable/engine_notices.log": {
+          "sha256": "b675c51ce5b80b71773d05f1395182a6bce180e546cc7078748345f5e2a058fc",
+          "bytes": 503
+        },
+        "portable/export-qualification.json": {
+          "sha256": "08e8382a183e8e02d595c390d22caa0dd050b3d2193f082a29ce77cc29bf5574",
+          "bytes": 37898
+        },
+        "portable/export.log": {
+          "sha256": "842843c7481ae05901505a866fcf88c82442659f04748d6ef62256a3df44a1ef",
+          "bytes": 44405
+        },
+        "portable/extracted-export.log": {
+          "sha256": "59381eafcef7e84c38d11cd59993eb64136122189bbedf5cd2d320506cfe1c51",
+          "bytes": 841
+        },
+        "portable/import.log": {
+          "sha256": "bee71b189243de8057a2508c03a6d9758124918476517d735099efcad2fb84b8",
+          "bytes": 10314
+        },
+        "portable/stage_settings.log": {
+          "sha256": "9348335babacd867d6a7973c64f11aee2ab9522982821f76635c8095505841d3",
+          "bytes": 479
+        },
+        "stock/dependency-install.json": {
+          "sha256": "3c078775b4b497f87f2083def54953645d69fa736f79b5ad2f5ac6176a787a28",
+          "bytes": 21659
+        },
+        "stock/import.log": {
+          "sha256": "8bedc59b1014725e9bf9eaa9879120792f00dee25d1cf96c92cdaf70c0f10ea4",
+          "bytes": 11512
+        },
+        "stock/physical-source-files.json": {
+          "sha256": "5ba97adf4c673e6b1517821335130d2dc0616a08175a68c7220607142fa66178",
+          "bytes": 27361
+        },
+        "stock/physical-stage.json": {
+          "sha256": "be812ff04d10713daee4e5eecd24db574286d3c38f51b7bfdefbc6fdfb8b5b74",
+          "bytes": 23596
+        },
+        "stock/qualification.json": {
+          "sha256": "aa81135263d50067910c1aa993eb14a699902cd039da4486a13ef726df977d02",
+          "bytes": 24929
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "source": {
+        "commit": "c48a96d7c0fff5b4e81d298d2aa439a4a286e0e3",
+        "tree": "9d6f4544a78fc3346cabc8e68b318a77d85f35c9",
+        "dirty": false,
+        "content_sha256": "93e568259ed0d96ee80981d8330d09a9e74dcefd81d2bbfe783ea56a9d771728",
+        "file_count": 243
+      },
+      "artifact": {
+        "id": 16536618834,
+        "sha256": "47a8f3ef23d7e401b222730ce3967338d36a6f255e4a829209737d92249330d2",
+        "bytes": 92413506,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48807095757/artifacts/16536618834"
+      },
+      "native_manifest_sha256": "3fcefef7fb4ef66f480b706b999328caa73b12bd2ea7179b055b9d84b6c1e35c",
+      "native_build_sha256": "6394ccfeb63e98995b333e9ba5ab0882e2f450397c0b78f0f32b32b95f6ef065",
+      "application": {
+        "status": "CORE_PASS",
+        "original_checks": 1633,
+        "additional_compatibility_checks": 43,
+        "failures": [],
+        "timed_out_suites": []
+      },
+      "identity": [
+        {
+          "scope": "editor_registered_extension_classes",
+          "checks": 5,
+          "failures": 0
+        },
+        {
+          "scope": "active_runtime_physics_servers",
+          "checks": 5,
+          "failures": 0
+        }
+      ],
+      "adverse_collision": {
+        "checks": 207,
+        "failures": 32,
+        "suitability": "FAIL"
+      },
+      "export": {
+        "status": "PASS",
+        "result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 6,
+          "engine": "4.8-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-api-custom-4-8-005",
+          "rapier_version_3d": "0.36.1-es-api-custom-4-8-005",
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "verified_payload_files": 410,
+        "extracted_path_contains_spaces": true,
+        "archive": {
+          "file": "ENTROPY-STATION-Physical-windows-4.8-stable.zip",
+          "sha256": "b0716bd66dd91b574c981c84b637493dde250cdfa7b2645aaf72dba71eb07d8e",
+          "bytes": 75995969
+        }
+      },
+      "files": {
+        "candidate/actors.log": {
+          "sha256": "9b8915ffdd0bbe9d9e3aec025f2f4347ad3806322a0689fe9636f798b16c6181",
+          "bytes": 10549
+        },
+        "candidate/actors_lab.log": {
+          "sha256": "83099f0e68de22428a31a5c7750493edb63f0a7d3c764463bc5419f6c0214034",
+          "bytes": 1250
+        },
+        "candidate/collision-adverse.log": {
+          "sha256": "15c097b6e13c8d2fa3c7b413b2a8a1ba713564d9eae17e93f674df56e8d3edca",
+          "bytes": 38627
+        },
+        "candidate/dependency-install.json": {
+          "sha256": "2f635a423059d60ca0fb49675bc1882857cc4beb83c5e8e94a0918b64fea2a62",
+          "bytes": 22206
+        },
+        "candidate/domains.log": {
+          "sha256": "8065df34b566b635db897137d47729d6f7d5638e23f83af5026c20b70073d040",
+          "bytes": 48605
+        },
+        "candidate/engine-collision-adverse-result.json": {
+          "sha256": "f868528e2a2c3cfa00095b098b751f74060376c24efcf4bbd9011628e2bb07d5",
+          "bytes": 28872
+        },
+        "candidate/engine-collision-adverse-trajectories.json": {
+          "sha256": "43ebb3250b5d466dcf78e3acf0c3ba977807560b5493cdf037f57e91a9787b50",
+          "bytes": 328528
+        },
+        "candidate/engine.log": {
+          "sha256": "beea7446fff1307ba60112fc38670cefc6b038f4e82634bb3a3b9303fa81514b",
+          "bytes": 3836
+        },
+        "candidate/expedition.log": {
+          "sha256": "ecd7003bdac6b3e5b19e8b733c0b4d723cd908a16cb7a46183aa1c5e32a79596",
+          "bytes": 5383
+        },
+        "candidate/expedition_variants.log": {
+          "sha256": "83dcaa32a7e0b17aa09ee13a44e49bfe81c8da94e87d277af3e291b55567a4fa",
+          "bytes": 6048
+        },
+        "candidate/godot48_compatibility.log": {
+          "sha256": "e8a2c4706754f82cb7bffe8b70244bca16db2d821337795be8fab4b97b616eb3",
+          "bytes": 4499
+        },
+        "candidate/import-metadata-layout.json": {
+          "sha256": "f0356d0333c94cb2198d4ffe8cacc38fffc38f97c38734ba326eac90a91e2e31",
+          "bytes": 3005
+        },
+        "candidate/import.log": {
+          "sha256": "75f4522bee7da488862cf355d2f472973ab69e0f24c178dce390806d1257f3c9",
+          "bytes": 10469
+        },
+        "candidate/interpolation.log": {
+          "sha256": "e9959ccca65d6116d14d25b9bf49c7e8ed8f59b8eb95bead983f1b2ac4a9cacd",
+          "bytes": 653
+        },
+        "candidate/native-identity-editor.log": {
+          "sha256": "928e18eb5c693ef182982758706f975d57ae6f195f3e2e4a888b9ef7ffefe902",
+          "bytes": 2491
+        },
+        "candidate/native-identity-runtime.log": {
+          "sha256": "57d2293b7a16a03465fdc6b02a0922d8b6838fb7bd11542718672e71356bd34e",
+          "bytes": 1098
+        },
+        "candidate/physical-source-files.json": {
+          "sha256": "93e568259ed0d96ee80981d8330d09a9e74dcefd81d2bbfe783ea56a9d771728",
+          "bytes": 27361
+        },
+        "candidate/physical-stage.json": {
+          "sha256": "bab486862ac11f50e1360d9c24967f11e88864f29a21da45da36e1876b6ebfd7",
+          "bytes": 31684
+        },
+        "candidate/qualification-progress.json": {
+          "sha256": "ebfa04a7f76cff816090751db7f44998f27debd4c1c5fc0b7f9d6827f80f1378",
+          "bytes": 251166
+        },
+        "candidate/qualification.json": {
+          "sha256": "52459741d1772de528edef053a77fc6ee36269cffbba2b5eec3f056c45bda6af",
+          "bytes": 297124
+        },
+        "candidate/spacecraft.log": {
+          "sha256": "e593e040d37a6b832e776fe110d91115b36aaebe9e8e20733ce40d915c819cd6",
+          "bytes": 1765
+        },
+        "candidate/spacecraft_assembly.log": {
+          "sha256": "c6936920cdcfbaa605885fc0cf885ac990a7c581479eba60bdcf4597f2bca7f7",
+          "bytes": 1033
+        },
+        "candidate/spacecraft_crew.log": {
+          "sha256": "4994bae3c0a7bc2218477a705de39b5ea6908686061bb8dc34cac7bf83a8e689",
+          "bytes": 3388
+        },
+        "candidate/spacecraft_hatch.log": {
+          "sha256": "48367303022d1159e0f2163372c88c102aa601023f7a0a39f45b5bf19a3a4f8a",
+          "bytes": 758
+        },
+        "candidate/spacecraft_scaling.log": {
+          "sha256": "15fca6f96765e3fd61da7a6307aa7d576b5930f4181766955485c1c289bb46dd",
+          "bytes": 11581
+        },
+        "candidate/spacecraft_state.log": {
+          "sha256": "e4ec0797e71fc2d8c37854d10a1ada19b1a5c4fc8726fb065683dde23524b219",
+          "bytes": 881
+        },
+        "compatibility-index.json": {
+          "sha256": "97bbcd48c129d437c459a5d91d7c407f2b0114afcc2d59710a5b787be79fc265",
+          "bytes": 803
+        },
+        "native/Cargo.original.lock": {
+          "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+          "bytes": 30467
+        },
+        "native/Cargo.resolved.lock": {
+          "sha256": "5e3ec5b9f8c96725267850c6901f8cc340e67cd206c52d56c5225bdad5d6da1f",
+          "bytes": 30489
+        },
+        "native/native-build.json": {
+          "sha256": "6394ccfeb63e98995b333e9ba5ab0882e2f450397c0b78f0f32b32b95f6ef065",
+          "bytes": 40826
+        },
+        "native/native-candidate.json": {
+          "sha256": "3fcefef7fb4ef66f480b706b999328caa73b12bd2ea7179b055b9d84b6c1e35c",
+          "bytes": 6063
+        },
+        "portable/engine_notices.log": {
+          "sha256": "0d802dbf52701cf7642feb276a142dab513310e6a1c14218002f82449c113dd6",
+          "bytes": 508
+        },
+        "portable/export-qualification.json": {
+          "sha256": "f552a984d495656b1ff5afdc171706f4cee559c8e42b187524d159a6c8ac4d60",
+          "bytes": 39239
+        },
+        "portable/export.log": {
+          "sha256": "82a07b679593ffb99485ce928389f75f42c46f8e8ca8df3fa94471ad051f4092",
+          "bytes": 44804
+        },
+        "portable/extracted-export.log": {
+          "sha256": "ebdaf35875085f8d7eadad9585c915a81c11d510abb00a8412ff57db01b8ebe4",
+          "bytes": 846
+        },
+        "portable/import.log": {
+          "sha256": "75f4522bee7da488862cf355d2f472973ab69e0f24c178dce390806d1257f3c9",
+          "bytes": 10469
+        },
+        "portable/stage_settings.log": {
+          "sha256": "083271f3bea310bf388338ba4bb336fe7fffe347dee56828b187e0a01c635592",
+          "bytes": 484
+        },
+        "stock/dependency-install.json": {
+          "sha256": "5d847e94110058830e58063c5921ba94b3d5f1e42a736b3a1a0cf44dcc76d91d",
+          "bytes": 22209
+        },
+        "stock/import.log": {
+          "sha256": "5fedd3bc8f1e5b42b835270f7c8990100aee308942532ebbdc1b5c7199b575b8",
+          "bytes": 11711
+        },
+        "stock/physical-source-files.json": {
+          "sha256": "93e568259ed0d96ee80981d8330d09a9e74dcefd81d2bbfe783ea56a9d771728",
+          "bytes": 27361
+        },
+        "stock/physical-stage.json": {
+          "sha256": "97ec0b7789d6d1bbee9dcc546f02add7b0ed92f7c9f3dc32ec0b1af1a16df73c",
+          "bytes": 24164
+        },
+        "stock/qualification.json": {
+          "sha256": "c5a6200155b4372cc22ecf4a70a4ba0074b2bbc064cfb73c4d5893a8df26f53d",
+          "bytes": 25552
+        }
+      }
+    }
+  ]
+}

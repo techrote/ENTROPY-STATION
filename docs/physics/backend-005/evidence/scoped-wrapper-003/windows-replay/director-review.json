@@ -1,0 +1,142 @@
+{
+  "status": "COMPLETE_ADVERSE",
+  "operation": "D048_METADATA_ONLY_REPLAY_NO_WRAPPER_REBUILD",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "replay_checkout": "aaa60e693c9ba8240266d3fe72b3e1142b064b88",
+  "original_oracles_changed": false,
+  "native_selectors_reapplied": false,
+  "source_files_verified": 1039,
+  "canonical_order_difference_only": {
+    "godot-rapier-wrapper": {
+      "original_order_equal": true,
+      "canonical_identity_equal": true
+    },
+    "parry3d": {
+      "original_order_equal": false,
+      "canonical_identity_equal": true
+    },
+    "rapier2d": {
+      "original_order_equal": true,
+      "canonical_identity_equal": true
+    },
+    "rapier3d": {
+      "original_order_equal": true,
+      "canonical_identity_equal": true
+    }
+  },
+  "corrected_driver_sha256": "57f7173a93d3ee522ea76e6f9f16aa39669ef3cccee15a96d52978ae458411ae",
+  "operational": {
+    "status": "COMPLETE_ADVERSE",
+    "scenario_count": 198,
+    "checks": 990,
+    "failures": 44,
+    "incoming_control_failures": 0
+  },
+  "additional": [
+    {
+      "test_name": "original216-scenario phase/prediction-boundary collision cohort",
+      "cohort": "phase",
+      "status": "COMPLETE_BOUNDED_PASS",
+      "scenario_count": 216,
+      "checks": 1080,
+      "failures": 0,
+      "incoming_control_failures": 0,
+      "raw_sha256": "bb86b476183ca03076ae22c836607e9df185f02fb240986ed65320ec9216fb69",
+      "binary_sha256": "17d18f2c0a5ade3c84681f963bfca74c544c2fcc91a20b66840d8d1f3763bfbb",
+      "actual_native_source_inventory_sha256": "3b529e790cf79143b104761cc06a71f6e2a25b5533190ebf20315c6493ae277b"
+    },
+    {
+      "test_name": "additional144-scenario reciprocal capsule support cohort",
+      "cohort": "support",
+      "status": "COMPLETE_BOUNDED_PASS",
+      "scenario_count": 144,
+      "checks": 720,
+      "failures": 0,
+      "incoming_control_failures": 0,
+      "raw_sha256": "f1a9f281f53c1c0ea193cbe99dfc2d9ed7602522f8872b55a1803069706f9975",
+      "binary_sha256": "17d18f2c0a5ade3c84681f963bfca74c544c2fcc91a20b66840d8d1f3763bfbb",
+      "actual_native_source_inventory_sha256": "3b529e790cf79143b104761cc06a71f6e2a25b5533190ebf20315c6493ae277b"
+    },
+    {
+      "test_name": "additional192-scenario simultaneous rigid-frame collision cohort",
+      "cohort": "frame",
+      "status": "COMPLETE_ADVERSE",
+      "scenario_count": 192,
+      "checks": 960,
+      "failures": 57,
+      "incoming_control_failures": 0,
+      "raw_sha256": "de198a80985a864109138078f5c638a4d80c6499a67765883b35305aba20c03c",
+      "binary_sha256": "17d18f2c0a5ade3c84681f963bfca74c544c2fcc91a20b66840d8d1f3763bfbb",
+      "actual_native_source_inventory_sha256": "3b529e790cf79143b104761cc06a71f6e2a25b5533190ebf20315c6493ae277b"
+    }
+  ],
+  "geometry": [
+    {
+      "test_name": "original191 native geometry/index/scope",
+      "checks": 191,
+      "failures": 0,
+      "raw_sha256": "3ea845b14d6c34c17d467f58c071efd54d5692a19f277d2585068b9fcbd9bce6",
+      "build_receipt_sha256": "8e7e379fd032cc77abd0ec35d16d7fdfb16793a52bf6e72a68e9b4b2a8e86991",
+      "actual_native_source_inventory_sha256": "3b529e790cf79143b104761cc06a71f6e2a25b5533190ebf20315c6493ae277b"
+    },
+    {
+      "test_name": "original42 2D indexed candidate discovery",
+      "checks": 42,
+      "failures": 0,
+      "raw_sha256": "dbea65bd2b4e70dd0c70f2506970a089f56eaa6546138e34aec675ee10f65ca4",
+      "build_receipt_sha256": "8e7e379fd032cc77abd0ec35d16d7fdfb16793a52bf6e72a68e9b4b2a8e86991",
+      "actual_native_source_inventory_sha256": "3b529e790cf79143b104761cc06a71f6e2a25b5533190ebf20315c6493ae277b"
+    },
+    {
+      "test_name": "additional298 reciprocal capsule geometry",
+      "checks": 298,
+      "failures": 0,
+      "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+      "build_receipt_sha256": "8e7e379fd032cc77abd0ec35d16d7fdfb16793a52bf6e72a68e9b4b2a8e86991",
+      "actual_native_source_inventory_sha256": "3b529e790cf79143b104761cc06a71f6e2a25b5533190ebf20315c6493ae277b"
+    }
+  ],
+  "cross_os_raw_equality": {
+    "operational": {
+      "sha256": "0149a6b68dfa1ed0d02610ee4726b10e2474904985ec3e510bfca377cb72bce8",
+      "linux_sha256": "0149a6b68dfa1ed0d02610ee4726b10e2474904985ec3e510bfca377cb72bce8",
+      "equal": true
+    },
+    "phase": {
+      "sha256": "bb86b476183ca03076ae22c836607e9df185f02fb240986ed65320ec9216fb69",
+      "linux_sha256": "bb86b476183ca03076ae22c836607e9df185f02fb240986ed65320ec9216fb69",
+      "equal": true
+    },
+    "support": {
+      "sha256": "f1a9f281f53c1c0ea193cbe99dfc2d9ed7602522f8872b55a1803069706f9975",
+      "linux_sha256": "f1a9f281f53c1c0ea193cbe99dfc2d9ed7602522f8872b55a1803069706f9975",
+      "equal": true
+    },
+    "frame": {
+      "sha256": "de198a80985a864109138078f5c638a4d80c6499a67765883b35305aba20c03c",
+      "linux_sha256": "de198a80985a864109138078f5c638a4d80c6499a67765883b35305aba20c03c",
+      "equal": true
+    },
+    "capsule298": {
+      "sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+      "linux_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+      "equal": true
+    }
+  },
+  "upstream_authenticated_unchanged_after": true,
+  "artifact": {
+    "id": 16564439948,
+    "run": 48866772943,
+    "bytes": 22254900,
+    "sha256": "21d9ab0b5eb630c3aa863dd05a746c71318fd88fd8646906154abf7c1b7d6aa5"
+  },
+  "original_failure": {
+    "run": 48858806038,
+    "job": 150243804211,
+    "artifact": 16562913011,
+    "error": "Native source changed during exact-source operational build: parry3d",
+    "cause": "Host Path ordering differs; canonical identities unchanged",
+    "original_evidence_retained": true
+  },
+  "scope": "Scientific adversity retained; no new physical source, no wrapper rebuild, no global acceptance"
+}

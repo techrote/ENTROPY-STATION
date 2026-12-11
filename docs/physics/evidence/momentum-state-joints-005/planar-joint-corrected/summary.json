@@ -1,0 +1,102 @@
+{
+  "returncode": 1,
+  "executable_sha256": "9e9b42400753a2369f954e30d79aea170000ce3d24c2c4ed0b3ed70dd70c9a1b",
+  "scenarios": [
+    {
+      "angular_bound_kg_m2_s": 0.001,
+      "body_count": 2,
+      "case": "fixed_pair",
+      "checks": {
+        "angular_ledger": true,
+        "complete_joints": true,
+        "finite": true,
+        "linear_ledger": true,
+        "no_energy_creation": true
+      },
+      "cohort": "native-planar-joints-005-not-historical",
+      "final_H_error": 7.969767432314256e-05,
+      "final_P_error": 0.0,
+      "hz": 60,
+      "joint_count": 1,
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.00023254459887311896,
+      "peak_P_error": 0.0,
+      "peak_energy_ratio": 1.0,
+      "precision": 32,
+      "steps": 120
+    },
+    {
+      "angular_bound_kg_m2_s": 0.001,
+      "body_count": 2,
+      "case": "fixed_pair_long",
+      "checks": {
+        "angular_ledger": true,
+        "complete_joints": true,
+        "finite": true,
+        "linear_ledger": true,
+        "no_energy_creation": true
+      },
+      "cohort": "native-planar-joints-005-not-historical",
+      "final_H_error": 0.0005322907344975647,
+      "final_P_error": 0.0,
+      "hz": 60,
+      "joint_count": 1,
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 0.0005704648129380985,
+      "peak_P_error": 0.0,
+      "peak_energy_ratio": 1.000000226230934,
+      "precision": 32,
+      "steps": 600
+    },
+    {
+      "angular_bound_kg_m2_s": 0.001,
+      "body_count": 2,
+      "case": "offcentre_rope",
+      "checks": {
+        "angular_ledger": true,
+        "complete_joints": true,
+        "finite": true,
+        "linear_ledger": true,
+        "no_energy_creation": true
+      },
+      "cohort": "native-planar-joints-005-not-historical",
+      "final_H_error": 2.341347652645709e-06,
+      "final_P_error": 0.0,
+      "hz": 60,
+      "joint_count": 1,
+      "linear_bound_kg_m_s": 0.001,
+      "pass": true,
+      "peak_H_error": 4.0951825347690374e-05,
+      "peak_P_error": 0.0,
+      "peak_energy_ratio": 1.0,
+      "precision": 32,
+      "steps": 120
+    },
+    {
+      "angular_bound_kg_m2_s": 0.001,
+      "body_count": 256,
+      "case": "fixed_chain_256",
+      "checks": {
+        "angular_ledger": false,
+        "complete_joints": true,
+        "finite": true,
+        "linear_ledger": false,
+        "no_energy_creation": true
+      },
+      "cohort": "native-planar-joints-005-not-historical",
+      "final_H_error": 0.06703425431624055,
+      "final_P_error": 0.00398913246971446,
+      "hz": 60,
+      "joint_count": 255,
+      "linear_bound_kg_m_s": 0.001,
+      "pass": false,
+      "peak_H_error": 0.10508913220837712,
+      "peak_P_error": 0.005675710352226181,
+      "peak_energy_ratio": 1.0,
+      "precision": 32,
+      "steps": 120
+    }
+  ]
+}
