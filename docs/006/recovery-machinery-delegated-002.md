@@ -1,0 +1,28 @@
+# ES-006 delegated machinery recovery
+
+Status: recovered source published for integration; Draft/HOLD.
+
+## Custody
+
+- Authenticated principal remote at intake: `03616efe82f27307c16a8f7b89ce8453dd21e71e`.
+- Preserved committed recovery chain: `03616efe` → `d8a7d9e` → `8918dbe0c4df1310ac271af71fb867b6c5b2d3c9`.
+- Selected visual predecessor: `5bfd274c4b246b636493f83805b0adccfd10a3c1`.
+- This workstream recovered the dirty authority correction and two untracked regression scripts from the retained second completion workspace. Originals were not modified.
+- Workstream branch: `recovery/es006-machinery-delegated-002`.
+
+## Recovered correction
+
+`lab_fixture_authority.gd` fences replacement fixture lifetimes using a process-local generation high-water mark. Unsafe pressure blocks membrane passage even when a restored pose is open; restoring data never trusts a saved passable flag. A fresh snapshot after restoration contains derived passability and advances generation.
+
+`tests/machinery006_persistence.gd` covers seven mechanism packages, interrupted motion, replacement lifetimes, delayed commands, corrupt targets and pressure restoration. `tests/machinery006_passage_restore.gd` covers an actual actor saved within the open Low-Bell curtain passage, live closure, subsequent restoration, physical traversal and rejection of a forged open flag. The latter requires the independently recovered traversal/session staging changes from Specialist 3.
+
+## Integration contract
+
+The established `snapshot_ready(machine_id, envelope)` signal remains the only state publication contract. Consumers derive collision enablement and passage admission from accepted completed state. Actor validation during session restoration must use the staged saved machinery state, not the old live world's state. Machinery remains an explicitly labelled evaluation fixture; integration 007 connects authoritative physical/habitat producers. No claim of production physics or owner hardware performance is made.
+
+## Qualification
+
+Fresh qualification is recorded below; historical receipt files remain separate.
+
+- Fresh Godot `4.7.2.stable.official.ed1daf0bf`: recovered persistence suite **199/199 PASS**. Command: `godot --headless --path . --script tests/machinery006_persistence.gd -- --output=res://out/es006-machinery-delegated-002/persistence-first.json`. Receipt: `docs/evidence/es006-machinery-delegated-002/persistence-recovered.json`.
+- Passage restoration qualification awaits the staged spatial/session integration.

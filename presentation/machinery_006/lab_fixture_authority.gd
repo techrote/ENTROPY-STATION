@@ -9,6 +9,13 @@ const STEP_S: float = 1.0 / 60.0
 const FIXTURE_KINDS := ["generic", "curtain", "divider", "crane", "mirror", "membrane", "frost", "insert", "glass"]
 const COMMANDS := ["toggle", "activate", "set_position", "set_angle", "toggle_power", "set_power", "repair", "damage", "remove", "install", "cycle_insert", "set_frost", "set_pressure_boundary", "equalize"]
 
+# A restored location uses a new Fixture instance. A per-instance generation
+# increment alone can therefore reuse the prior lifetime's generation and admit
+# a delayed command. This process-local high-water mark fences every successful
+# configure/restore, including replacement instances and dormant validation probes.
+# External production authorities own their own persisted generation contract.
+static var _lifetime_generation: int = 0
+
 var _environment_id: String = ""
 var _machines: Dictionary = {}
 var _tick: int = 0
@@ -82,6 +89,15 @@ func configure(package: Dictionary) -> Dictionary:
 			"generation": int(minimum_generation), "sequence": 0,
 			"targets": {"position_fraction": initial.position_fraction, "angle_rad": initial.angle_rad, "frost_fraction": initial.frost_fraction},
 			"seconds": float(seconds)}
+	var generation: int = _lifetime_generation
+	for machine_id: String in staged:
+		generation = maxi(generation, int(staged[machine_id].generation))
+	if generation >= Gate.MAX_COUNTER - 1:
+		return _reject("Laboratory generation space is exhausted.")
+	generation += 1
+	for machine_id: String in staged:
+		staged[machine_id].generation = generation
+	_lifetime_generation = generation
 	_machines = staged
 	_environment_id = str(package.environment_id)
 	_tick = 0
@@ -239,12 +255,13 @@ func restore_state(saved: Dictionary) -> Dictionary:
 			var bounds: Array = Gate.NUMERIC_FIELDS[field]
 			if float(data.targets[field]) < float(bounds[0]) or float(data.targets[field]) > float(bounds[1]):
 				return _reject("Saved fixture target is out of bounds.")
-		var generation: int = maxi(int(data.generation), int(_machines[machine_id].generation)) + 1
+		var generation: int = maxi(maxi(int(data.generation), int(_machines[machine_id].generation)), _lifetime_generation) + 1
 		if generation >= Gate.MAX_COUNTER:
 			return _reject("Saved fixture generation cannot safely advance.")
 		staged[machine_id] = {"generation": generation, "state": data.state.duplicate(true), "targets": data.targets.duplicate(true)}
 	for machine_id: String in staged:
 		_machines[machine_id].generation = staged[machine_id].generation
+		_lifetime_generation = maxi(_lifetime_generation, int(staged[machine_id].generation))
 		_machines[machine_id].state = staged[machine_id].state
 		_machines[machine_id].targets = staged[machine_id].targets
 		_machines[machine_id].sequence = 0
@@ -285,7 +302,10 @@ func _derive(machine_id: String) -> void:
 					state.pressure_boundary = "unknown"
 			state.pose = "retracted" if float(state.position_fraction) >= 0.999 else "extended"
 			state.illumination_fraction = 1.0 if state.pressure_boundary == "sealed" else 0.0
-			state.passable = not state.installed or state.pressure_boundary == "open"
+			# An open image is not traversal admission. Restored state can legitimately
+			# be open under unsafe pressure; retain that visible fault while refusing
+			# actor entry until the laboratory boundary is equalized.
+			state.passable = (not state.installed or state.pressure_boundary == "open") and float(state.pressure_delta_pa) <= 3000.0
 		"crane": state.pose = "folded" if float(state.position_fraction) >= 0.999 else "deployed"
 		"insert", "glass": state.sensor_accessible = state.installed and state.insert_state == "clear"
 
