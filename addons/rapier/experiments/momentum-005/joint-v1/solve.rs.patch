@@ -1,0 +1,14 @@
+--- a/src/dynamics/solver/staged_island_solver/solve.rs
++++ b/src/dynamics/solver/staged_island_solver/solve.rs
+@@ -108,0 +109,5 @@
++        if wo_bias {
++            let JointConstraintsSet {velocity_constraints_builder, velocity_constraints, ..} = joints;
++            velocity_constraints_builder[joint_id].update(params,1,Some(1.0),
++                &vs.solver_bodies,velocity_constraints);
++        }
+@@ -125,0 +131,5 @@
++        if wo_bias {
++            let JointConstraintsSet {simd_velocity_constraints_builder, simd_velocity_constraints, ..} = joints;
++            simd_velocity_constraints_builder[chunk_id].update(params,1,Some(1.0),
++                &vs.solver_bodies,simd_velocity_constraints);
++        }

@@ -22,13 +22,14 @@ from native_ccd_experiment import (
     apply_explicit_ccd_activation, extract_crate,
 )
 from native_collision_005 import apply_capsule_parallel_patch, apply_swept_index_patch
+from native_lazy_index_005 import apply_lazy_swept_index_patch
 from native_compatibility_005 import command, acquire_engine, write_json, apply_godot48_contract
 from native_candidate import collect_rust_runtime_notices
 from native_api_provenance import capture_api_inputs
 from native_momentum_005 import apply_momentum_patch, MODES as MOMENTUM_MODES
 from run_lab import ROOT, source_identity
 
-MODES = ("stock-rebuild", "hit-gap-all", "capsule", "capsule-bvh")
+MODES = ("stock-rebuild", "hit-gap-all", "capsule", "capsule-bvh", "capsule-bvh-lazy")
 PARRY3D = "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e"
 
 
@@ -70,8 +71,10 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
                 before.splitlines(True),after.splitlines(True),fromfile="stock/sweeps.rs",tofile="hit-gap-all/sweeps.rs")))
             derivation["patches"].append({"predecessor_fragment_sha256":sha256(fragment),
                                         "activation":apply_explicit_ccd_activation(source,dimension,output)})
-            if mode == "capsule-bvh":
+            if mode in ("capsule-bvh", "capsule-bvh-lazy"):
                 derivation["patches"].append(apply_swept_index_patch(source,output,dimension))
+                if mode == "capsule-bvh-lazy":
+                    derivation["patches"].append(apply_lazy_swept_index_patch(source,output,dimension))
         if momentum_mode != "stock":
             derivation["patches"].append(apply_momentum_patch(source, momentum_mode, output / (name+"-momentum")))
         if cooperative_bvh_join:
@@ -79,7 +82,7 @@ def prepare_sources(work: Path, output: Path, cache: Path, mode: str,
             derivation["patches"].append(apply_cooperative_bvh_join(source, output, dimension))
         sources[name] = source
         derivations.append(derivation)
-    if mode in ("capsule", "capsule-bvh"):
+    if mode in ("capsule", "capsule-bvh", "capsule-bvh-lazy"):
         archive, acquired = acquire({"name":"parry3d-0.31.1.crate", "sha256":PARRY3D,
             "url":"https://static.crates.io/crates/parry3d/parry3d-0.31.1.crate"},cache/"native-crates")
         source = work/"sources/parry3d"

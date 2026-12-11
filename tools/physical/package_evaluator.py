@@ -56,7 +56,8 @@ def write_zip(source: Path, target: Path) -> None:
             if path.is_file(): archive.write(path,"EntropyStation/"+path.relative_to(source).as_posix())
 
 
-def valid_exported_result(result: dict, engine_version: str, native_version: str|None = None) -> bool:
+def valid_exported_result(result: dict, engine_version: str, native_version: str|None = None,
+                          reciprocal_support: bool|None = None) -> bool:
     # Engine.get_version_info().string uses the API form "4.7.2-stable
     # (official)"; the startup banner uses "4.7.2.stable.official". Comparing
     # those different representations rejected a real, clean exported run.
@@ -74,6 +75,8 @@ def valid_exported_result(result: dict, engine_version: str, native_version: str
         and result.get("backend_3d")=="RapierPhysicsServer3D"
         and result.get("engine")==expected_version
         and (native_version is None or (result.get("rapier_version_2d")==native_version and result.get("rapier_version_3d")==native_version))
+        and (reciprocal_support is None or (result.get("reciprocal_support_requested") is reciprocal_support
+             and result.get("reciprocal_support_active") is reciprocal_support))
     )
 
 def main() -> int:
@@ -82,6 +85,8 @@ def main() -> int:
     parser.add_argument("--stage",type=Path)
     parser.add_argument("--cache",type=Path)
     parser.add_argument("--native-candidate",type=Path,help="Explicit separately built research native manifest")
+    parser.add_argument("--include-reciprocal-support",action="store_true",
+                        help="Add a separate optional support launcher and verify both modes in the extracted program")
     parser.add_argument("--output",type=Path,default=ROOT/"artifacts/portable")
     args=parser.parse_args()
     target={"Linux":"linux","Windows":"windows"}.get(platform.system())
@@ -102,7 +107,8 @@ def main() -> int:
         staged=prepared["receipt"]
         engine=prepared["engine"]
     report={"schema_version":1,"status":"RUNNING","platform":target,"engine":args.engine,"source":staged["source"],
-            "disposition":"EXPERIMENTAL_DRAFT_HOLD","hardware_acceptance":False,"checks":[],"failures":[]}
+            "disposition":"EXPERIMENTAL_DRAFT_HOLD","hardware_acceptance":False,"checks":[],"failures":[],
+            "reciprocal_support_launcher_included":args.include_reciprocal_support}
     candidate=json.loads((stage/"native-candidate.json").read_text(encoding="utf-8")) if staged.get("native_candidate") else None
     candidate_suffix=""
     candidate_intro="Build identity: Godot "+args.engine+" with the selected stock Rapier archive.\n\n"
@@ -155,7 +161,7 @@ def main() -> int:
         debug=templates/("windows_debug_x86_64.exe" if target=="windows" else "linux_debug.x86_64")
         preset=('[preset.0]\nname='+json.dumps(name)+'\nplatform='+json.dumps(engine_platform)+
                 '\nrunnable=true\nadvanced_options=true\nexport_filter="all_resources"\ninclude_filter="*.json,*.md,*.txt"\n'+
-                'exclude_filter="artifacts/*,tools/*"\nexport_path=""\nscript_export_mode=2\n\n[preset.0.options]\n'+
+                'exclude_filter="artifacts/*,tools/*,docs/physics/evidence/*,docs/physics/backend-005/evidence/*,native-candidate-sources/*,native-candidate-build.json,native-candidate.json,physical-source-files.json,physical-stage.json,export-library-layout.json,export-project-layout.json"\nexport_path=""\nscript_export_mode=2\n\n[preset.0.options]\n'+
                 'custom_template/debug='+json.dumps(debug.as_posix())+'\ncustom_template/release='+json.dumps(release.as_posix())+
                 '\nbinary_format/architecture="x86_64"\nbinary_format/embed_pck=false\ntexture_format/s3tc_bptc=true\n'+
                 'texture_format/etc2_astc=false\ndebug/export_console_wrapper=2\ncodesign/enable=false\napplication/modify_resources=false\n')
@@ -210,18 +216,25 @@ def main() -> int:
         if target=="windows":
             (product/"000PLAY.bat").write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nstart "" /wait "%~dp0EntropyStation.exe" %*\r\n')
             (product/"PLAY-COMPATIBILITY.bat").write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nstart "" /wait "%~dp0EntropyStation.exe" --rendering-method gl_compatibility %*\r\n')
+            if args.include_reciprocal_support:
+                (product/"PLAY-RECIPROCAL-SUPPORT.bat").write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nstart "" /wait "%~dp0EntropyStation.exe" %* -- --es-reciprocal-support\r\n')
         else:
             launcher=product/"play.sh"
             launcher.write_text('#!/bin/sh\ncd -- "$(dirname -- "$0")" || exit 1\nexec ./EntropyStation.x86_64 "$@"\n',encoding="utf-8")
             launcher.chmod(0o755)
+            if args.include_reciprocal_support:
+                optional=product/"play-reciprocal-support.sh"
+                optional.write_text('#!/bin/sh\ncd -- "$(dirname -- "$0")" || exit 1\nexec ./EntropyStation.x86_64 "$@" -- --es-reciprocal-support\n',encoding="utf-8")
+                optional.chmod(0o755)
+        support_intro=("Optional support comparison: PLAY-RECIPROCAL-SUPPORT.bat on Windows or ./play-reciprocal-support.sh on Linux enables the reciprocal dynamic-support experiment. The normal launcher retains the reference controller. Both startup modes were checked in this exported program; conservation and control-feel acceptance remain separate.\n\n" if args.include_reciprocal_support else "")
         (product/"START-HERE.md").write_text(
             "# ENTROPY STATION — physical evaluator\n\nExperimental / Draft / HOLD.\n\n"
-            +candidate_intro+
+            +candidate_intro+support_intro+
             "Extract the whole folder. Windows: run 000PLAY.bat. Linux: if extraction loses executable permissions, run chmod +x play.sh EntropyStation.x86_64, then ./play.sh. Keep all files together; no engine installation is required.\n\n"
             "Walk right, jump over training cargo and steps, then E at the amber airlock. C releases the berth. WASD translates, Space/Ctrl moves vertically, arrows or held RMB look, Q/Z rolls. Shift brakes, F changes assistance. N guides approach to the salvage berth; C captures a suitable aligned berth. E disembarks at low speed. B arms boots, T attaches a tether, R retracts, G grips the survey core. Carry it toward the vessel and release equipment before boarding. F1 lists all controls; F5 restarts. F6 records 60 seconds of normal gameplay; Open captures reveals its timing report.\n\n"
             "The left panel retains vessel selection, assistance, gravity, pitch inversion and sensitivity. Controller: left/right sticks, A/LB vertical, X interact, B dock, Y boots, RB brake, D-pad equipment.\n\n"
             "Default renderer: Forward+. The Windows compatibility launcher is an explicit diagnostic alternative. Hosted headless and software-rendered evidence does not establish TITAN RTX throughput or owner control feel.\n\n"
-            "Opposing dynamic contacts remain unqualified, including tested normal EVA and vessel speeds; see the retained capsule-depth and hull-momentum failures. This is original diagnostic laboratory geometry, not the final layered artwork. See OWNER-GUIDE.md, PROVENANCE.json, EXPORT-QUALIFICATION.json, MANIFEST.json and notices. No public project license or production release is implied.\n",encoding="utf-8")
+            "Physical acceptance remains HOLD. Consult the qualification index for this exact native candidate: collision, angular momentum and dynamic-support results differ between alternatives, and export startup alone does not qualify those mechanisms. This evaluator uses the original diagnostic laboratory geometry. See OWNER-GUIDE.md, PROVENANCE.json, EXPORT-QUALIFICATION.json, MANIFEST.json and notices.\n",encoding="utf-8")
         shutil.copy2(stage/"docs/physics/owner-evaluation.md",product/"OWNER-GUIDE.md")
         payload={p.relative_to(product).as_posix():{"sha256":sha256(p),"bytes":p.stat().st_size} for p in sorted(product.rglob("*")) if p.is_file()}
         (product/"MANIFEST.json").write_text(json.dumps({"source":staged["source"],"files":payload},indent=2)+"\n",encoding="utf-8")
@@ -249,8 +262,21 @@ def main() -> int:
         native_version=None
         if staged.get("native_candidate"):
             native_version=json.loads((stage/"native-candidate.json").read_text(encoding="utf-8"))["runtime_version"]
-        valid=valid_exported_result(result,args.engine,native_version)
+        valid=valid_exported_result(result,args.engine,native_version,False)
         if smoke["returncode"] or smoke["script_errors"] or not valid: raise RuntimeError("Actual extracted main-scene qualification failed: "+log[-4000:])
+        if args.include_reciprocal_support:
+            paired=run_logged([str(extracted_executable),"--headless","--fixed-fps","60","--",
+                "--physical-export-smoke","--es-reciprocal-support"],args.output/"extracted-reciprocal-export.log",
+                timeout=120,cwd=extracted,abort_on_script_error=True)
+            paired["timing_mode"]="accelerated_fixed_fps_60_export_startup_only"
+            paired["hardware_performance_accepted"]=False
+            report["checks"].append(paired)
+            paired_log=(args.output/"extracted-reciprocal-export.log").read_text(encoding="utf-8",errors="replace")
+            markers=[line.split("ES_EXPORTED_RESULT ",1)[1] for line in paired_log.splitlines() if "ES_EXPORTED_RESULT " in line]
+            if len(markers)!=1:raise RuntimeError("Expected one reciprocal-support exported-main marker")
+            paired_result=json.loads(markers[0]);report["reciprocal_exported_result"]=paired_result
+            if paired["returncode"] or paired["script_errors"] or not valid_exported_result(paired_result,args.engine,native_version,True):
+                raise RuntimeError("Reciprocal support was not active in the actual extracted program: "+paired_log[-4000:])
         report.update(payload_files_verified=len(payload),extracted_from_zip=True,extracted_path_contains_spaces=True,status="PASS")
         (product/"EXPORT-QUALIFICATION.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
         payload["EXPORT-QUALIFICATION.json"]={"sha256":sha256(product/"EXPORT-QUALIFICATION.json"),"bytes":(product/"EXPORT-QUALIFICATION.json").stat().st_size}

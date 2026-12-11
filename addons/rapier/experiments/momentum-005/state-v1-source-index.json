@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "experiment": "native-momentum-005-state-v1",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "rapier_version": "0.36.1",
+  "sources": {
+    "src/dynamics/rigid_body.rs": {
+      "original_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+      "modified_sha256": "79dd6cc706b40ab120706a97b8b4e4f10d1bf459a622c85b078eb173d03ff067",
+      "patch": "state-v1/rigid_body.rs.patch",
+      "patch_sha256": "d2316be1359ac09206e6c5d74143f4837c69df0f50a891455bc1444cbc1c8c7c"
+    },
+    "src/dynamics/rigid_body_components.rs": {
+      "original_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+      "modified_sha256": "89b14710e2ad401279276ac148fc10b4760004a0770b823b3ac47b324c454df3",
+      "patch": "state-v1/rigid_body_components.rs.patch",
+      "patch_sha256": "7048a531ba04f3cdac87d0b7bdc7b3033938d1ee8c02df0143a97efb740c61e9"
+    },
+    "src/dynamics/solver/velocity_solver.rs": {
+      "original_sha256": "d95803cafe7f6a9ea063f0c5918e952eebeab2c7fdc31d5f65716d0c5ca13bb4",
+      "modified_sha256": "6b69da9335f2c022792cec8deb74c0d06e9224507ccab2c773f8a82278b6c2ae",
+      "patch": "state-v1/velocity_solver.rs.patch",
+      "patch_sha256": "c7e6182f5723016dc957120f7cea9363c101fd4fb563ae1b3e33391b13b2bcdc"
+    },
+    "src/dynamics/solver/staged_island_solver/worker.rs": {
+      "original_sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+      "modified_sha256": "c7564d07561f57520ab9f6bdca810e66289e6cbe071557ea97f09bb5f384d9b0",
+      "patch": "state-v1/worker.rs.patch",
+      "patch_sha256": "5ec5689a70d37cd631ec08eb9fcd72ce1ae07ef3a61753f3f0b213df9be0c251"
+    }
+  }
+}

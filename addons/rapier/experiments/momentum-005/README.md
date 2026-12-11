@@ -14,6 +14,10 @@ reports=None)` accepts an isolated unpacked crate and selects:
 | `contacts` | Refresh common-point normal/friction Jacobians, effective masses and block coupling at current substep poses for finite dynamic pairs. |
 | `transport` | Integrate world angular momentum through a Lie midpoint orientation step; derive angular velocity from the new inertia and apply external torque at the current pose. |
 | `coupled` | Apply both corrections. |
+| `joints-v1` | Current-phase finite-pair rigid joint Jacobians, common reaction point and current SIMD inertia. |
+| `coupled-joints-v1` | First coupled correction plus independent joint correction. |
+| `state-v1` | Current contact correction plus persistent native angular momentum and accurate current inertia arithmetic. |
+| `state-joints-v1` | State correction plus independent joint correction. |
 
 Transport uses f64 arithmetic internally but returns the original native
 `Real` state. It does not change a crate's precision, remove damping, replace
@@ -41,3 +45,9 @@ hunk context and every modified hash before changing any file. It does not
 touch CCD, Parry geometry, wrapper APIs, application dependencies or tools from
 the original probe. Patch receipts list all changes. Use the original native
 probe with the same feature union and solver settings for before/after tests.
+
+The versioned state/joint successors have distinct source indexes and patch
+files; no first-coupled patch bytes were changed. State-v1 passes all original
+nominal and gyro-on cases in f32, with the gyro-off negative retained, but wider
+contact/readout and high-spin energy failures remain. See
+`docs/physics/native-momentum-state-joints-005.md` and its machine-readable index.

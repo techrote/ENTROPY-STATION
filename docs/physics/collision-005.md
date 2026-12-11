@@ -162,3 +162,15 @@ The completed Godot matrix is indexed separately in
 Its clean-source repetition also retains the preceding interrupted ENOSPC
 attempt as incomplete infrastructure evidence. The result index never treats
 that interrupted attempt as a completed physical qualification.
+
+The first immutable package also has a separately bound
+[actual generated API input supplement](evidence/collision-005-api-inputs.zip).
+It records the docs-bearing class API actually found in Cargo's codegen outputs,
+the authenticated `gdextension-api` 0.5.1 JSON selected for FFI, and ten generated
+Rust FFI/table files. The source/build/binary hashes bind that supplement to the
+original package without rewriting its manifest. The hand-dumped C header is
+not misidentified as the FFI generator's actual input.
+
+The independently selectable [cooperative deferred-BVH join](native-bvh-join-005.md)
+addresses a separate scheduling boundary; its numerical and application
+qualification is distinct from the capsule and candidate-discovery results.

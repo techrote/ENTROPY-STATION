@@ -1,0 +1,84 @@
+--- a/src/dynamics/rigid_body.rs
++++ b/src/dynamics/rigid_body.rs
+@@ -19,0 +20,38 @@
++
++// ES005 experimental native integration state. Derived public angular velocity
++// is quantized to Real, while the integrator retains world momentum between
++// steps. Authored state changes invalidate the cache; serialization omits it.
++#[cfg(feature = "dim3")]
++#[derive(Debug, Copy, Clone)]
++pub(crate) struct AngularMomentumState {
++    pub world: na::Vector3<f64>,
++    pub angular: AngVector,
++    pub rotation: Rotation,
++    pub principal: AngVector,
++    pub frame: Rotation,
++}
++
++#[cfg(feature = "dim3")]
++pub(crate) fn angular_inertia_f64(frame: Rotation, inertia: AngVector) -> na::Matrix3<f64> {
++    let axes = [frame * Vector::X, frame * Vector::Y, frame * Vector::Z];
++    let r = na::Matrix3::from_columns(&axes.map(|v| angular_vector_f64(v)));
++    r * na::Matrix3::from_diagonal(&angular_vector_f64(inertia)) * r.transpose()
++}
++
++#[cfg(feature = "dim3")]
++pub(crate) fn angular_inverse_inertia_real(frame: Rotation, inertia: AngVector) -> Option<crate::math::AngularInertia> {
++    angular_inertia_f64(frame, inertia).try_inverse().map(|m| {
++        let cols = core::array::from_fn::<_,3,_>(|j| Vector::new(m[(0,j)] as Real,m[(1,j)] as Real,m[(2,j)] as Real));
++        crate::math::AngularInertia::from_sdp_matrix(crate::math::Matrix::from_cols(cols[0],cols[1],cols[2]))
++    })
++}
++
++#[cfg(feature = "dim3")]
++pub(crate) fn angular_vector_f64(v: AngVector) -> na::Vector3<f64> {
++    na::Vector3::new(v.x as f64, v.y as f64, v.z as f64)
++}
++
++#[cfg(feature = "dim3")]
++pub(crate) fn angular_vector_real(v: na::Vector3<f64>) -> AngVector {
++    AngVector::new(v.x as Real, v.y as Real, v.z as Real)
++}
+@@ -53,0 +92,3 @@
++    #[cfg(feature = "dim3")]
++    #[cfg_attr(feature = "serde-serialize", serde(skip))]
++    pub(crate) angular_momentum: Option<AngularMomentumState>,
+@@ -106,0 +148,2 @@
++            #[cfg(feature = "dim3")]
++            angular_momentum: None,
+@@ -123,0 +167,18 @@
++    #[cfg(feature = "dim3")]
++    pub(crate) fn native_angular_momentum(&self) -> Option<AngularMomentumState> {
++        if !self.is_dynamic() || !self.forces.gyroscopic_forces_enabled
++            || self.is_rotation_locked() != [false; 3]
++            || self.mprops.local_mprops.inv_principal_inertia.min_element() <= 0.0 { return None; }
++        let principal = self.mprops.local_mprops.principal_inertia();
++        let frame = self.mprops.local_mprops.principal_inertia_local_frame;
++        if let Some(state) = self.angular_momentum {
++            if state.angular == self.vels.angvel && state.rotation == self.pos.position.rotation
++                && state.principal == principal && state.frame == frame { return Some(state); }
++        }
++        Some(AngularMomentumState {
++            world: angular_inertia_f64(self.pos.position.rotation * frame, principal)
++                * angular_vector_f64(self.vels.angvel),
++            angular: self.vels.angvel, rotation: self.pos.position.rotation, principal, frame,
++        })
++    }
++
+@@ -128,0 +190,2 @@
++        #[cfg(feature = "dim3")]
++        { self.angular_momentum = None; }
+@@ -156,0 +220,2 @@
++            #[cfg(feature = "dim3")]
++            angular_momentum: _angular_momentum,
+@@ -178,0 +244,2 @@
++        #[cfg(feature = "dim3")]
++        { self.angular_momentum = None; }
+@@ -1483,0 +1551 @@
++            let native_momentum = self.native_angular_momentum();
+@@ -1484,0 +1553,5 @@
++            self.angular_momentum = native_momentum.map(|mut state| {
++                state.world += angular_vector_f64(torque_impulse);
++                state.angular = self.vels.angvel;
++                state
++            });

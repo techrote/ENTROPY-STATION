@@ -19,10 +19,15 @@ import traceback
 from install_dependencies import acquire, sha256
 from native_ccd_experiment import CRATES, RUST_TOOLCHAIN, apply_pair_patch, apply_explicit_ccd_activation, extract_crate
 from native_collision_005 import apply_capsule_parallel_patch, apply_swept_index_patch, PARRY3D_ARCHIVE_SHA256
+from native_bvh_join_005 import apply_cooperative_bvh_join
+from native_lazy_index_005 import apply_lazy_swept_index_patch
+from native_momentum_005 import apply_momentum_patch, MODES as MOMENTUM_MODES
 from native_momentum_probe import fetch_seed, metadata, resolved_features, registry_rows, SEED_BLOBS
 from run_lab import ROOT, run_logged, source_identity
 
-MODES = ("stock", "prior-exhaustive", "capsule-exhaustive", "capsule-index")
+MODES = ("stock", "prior-exhaustive", "capsule-exhaustive", "capsule-index", "capsule-lazy-index")
+WORKLOADS = ("sparse_astronauts", "sparse_vessels", "astronaut_pressure_contacts",
+             "vessel_pressure_contacts", "docked_vessels", "towed_vessels", "moving_machinery")
 
 
 def write_json(path, value):
@@ -48,7 +53,9 @@ def build(args):
     receipt = {"schema_version": 1, "mission": "ES-PHYSICAL-BACKEND-RENAISSANCE-005",
         "instrument": "native representative workloads", "source": source_identity(ROOT),
         "host": platform.platform(), "disposition": "EXPERIMENTAL_DRAFT_HOLD",
-        "mode": args.mode, "status": "BUILDING", "profile": "release opt-level=3 lto=false codegen-units=16",
+        "mode": args.mode, "momentum_mode": args.momentum_mode,
+        "cooperative_bvh_join": args.cooperative_bvh_join,
+        "status": "BUILDING", "profile": "release opt-level=3 lto=false codegen-units=16",
         "owner_hardware_acceptance": "NOT_RUN", "selected_backend_changed": False}
     start = time.monotonic()
     try:
@@ -81,8 +88,14 @@ def build(args):
             archive, ar = acquire(asset, cache); parry = work / "parry3d"; extract_crate(archive, parry, "parry3d-0.31.1")
             receipt["parry_archive"] = ar
             receipt["patches"].append(apply_capsule_parallel_patch(parry, patches))
-        if args.mode == "capsule-index":
+        if args.mode in ("capsule-index", "capsule-lazy-index"):
             receipt["patches"].append(apply_swept_index_patch(rapier, patches, "3d"))
+            if args.mode == "capsule-lazy-index":
+                receipt["patches"].append(apply_lazy_swept_index_patch(rapier,patches,"3d"))
+        if args.momentum_mode != "stock":
+            receipt["patches"].append(apply_momentum_patch(rapier,args.momentum_mode,patches/"momentum"))
+        if args.cooperative_bvh_join:
+            receipt["patches"].append(apply_cooperative_bvh_join(rapier,patches,"3d"))
         project = work / "probe"; (project / "src").mkdir(parents=True)
         source = ROOT / "tools/physical/native_workloads_005.rs"
         shutil.copy2(source, project / "src/main.rs"); shutil.copy2(source, output / source.name)
@@ -114,7 +127,8 @@ def build(args):
         for name in SEED_BLOBS: shutil.copy2(seed / name, output / ("original-" + name))
         for name in ("Cargo.toml", "Cargo.lock"): shutil.copy2(project / name, output / ("resolved-" + name))
         target = args.target.resolve(); target.mkdir(parents=True, exist_ok=True)
-        os.environ["CARGO_TARGET_DIR"] = str(target)
+        os.environ.update(CARGO_TARGET_DIR=str(target),CARGO_INCREMENTAL="0")
+        receipt["environment"]={key:os.environ.get(key) for key in ("CARGO_TARGET_DIR","CARGO_INCREMENTAL","RUSTFLAGS")}
         command(["cargo", "+" + RUST_TOOLCHAIN, "build", "--release", "--offline", "--locked", "-j", str(args.jobs)], project, output, "build", receipt, 1800)
         binary = target / "release" / ("entropy-native-workloads.exe" if os.name == "nt" else "entropy-native-workloads")
         saved = output / binary.name; shutil.copy2(binary, saved)
@@ -137,15 +151,39 @@ def measure(args):
     if receipt["status"] != "BUILT_NOT_PHYSICS_QUALIFIED": raise RuntimeError("Native build incomplete")
     binary = Path(receipt["executable"])
     if sha256(binary) != receipt["executable_sha256"]: raise RuntimeError("Benchmark executable changed")
+    if args.output.exists() and any(args.output.iterdir()):
+        raise ValueError("Use a fresh measurement output; previous failures remain immutable")
     args.output.mkdir(parents=True, exist_ok=True)
+    if len(args.case)>3 or (args.case and args.case[0] not in WORKLOADS):
+        raise ValueError("Expected workload name, optional body count and optional step count")
+    selected=WORKLOADS if not args.case else (args.case[0],)
+    requested_count=int(args.case[1]) if len(args.case)>1 else None
+    requested_steps=int(args.case[2]) if len(args.case)>2 else 240
+    counts=(16,64,256) if requested_count is None else (requested_count,)
+    if requested_steps<=0 or any(n not in (16,64,256,1024) for n in counts):
+        raise ValueError("Unsupported workload count or step count")
+    expected={(kind,n) for kind in selected for n in counts if n!=1024 or kind.startswith("sparse_")}
+    if not expected:raise ValueError("1024 bodies are only implemented for sparse workloads")
+    host_load_before=list(os.getloadavg()) if hasattr(os,"getloadavg") else None
     start = time.monotonic()
     row = run_logged([str(binary)] + args.case, args.output / "raw.log", timeout=900)
     cases = [json.loads(line.split("ES_NATIVE_WORKLOAD ", 1)[1]) for line in (args.output / "raw.log").read_text().splitlines() if line.startswith("ES_NATIVE_WORKLOAD ")]
+    observed={(c["workload"],c["dynamic_bodies"]) for c in cases}
+    complete=(not row["returncode"] and observed==expected and len(cases)==len(expected)
+              and all(c["all_sampled_states_finite"] and c["measured_steps"]==requested_steps
+                      and len(c["raw_native_step_ns"])==requested_steps
+                      and len(c["raw_force_submission_ns"])==requested_steps for c in cases))
     result = {"schema_version": 1, "mode": receipt["mode"], "source": receipt["source"],
+        "momentum_mode":receipt.get("momentum_mode","stock"),
+        "cooperative_bvh_join":receipt.get("cooperative_bvh_join",False),
         "build_receipt_sha256": sha256(args.package / "build.json"), "instrument_sha256": receipt["instrument_sha256"],
         "executable_sha256": receipt["executable_sha256"], "host": platform.platform(),
+        "host_cpu_count":os.cpu_count(),"host_processor":platform.processor(),
+        "host_load_before":host_load_before,"host_load_after":list(os.getloadavg()) if hasattr(os,"getloadavg") else None,
+        "cpu_affinity":sorted(os.sched_getaffinity(0)) if hasattr(os,"sched_getaffinity") else None,
+        "expected_cases":[{"workload":k,"dynamic_bodies":n} for k,n in sorted(expected)],
         "process": row, "elapsed_s": time.monotonic() - start, "cases": cases,
-        "status": "COMPLETE" if not row["returncode"] and cases and all(c["all_sampled_states_finite"] for c in cases) else "INCOMPLETE",
+        "status": "COMPLETE" if complete else "INCOMPLETE",
         "scope": "3D native pipeline; no gameplay FPS, wrapper callback, rendering or owner acceptance claim",
         "disposition": "EXPERIMENTAL_DRAFT_HOLD"}
     write_json(args.output / "measurements.json", result)
@@ -158,6 +196,8 @@ def main():
     b = sub.add_parser("build"); b.add_argument("--mode", choices=MODES, required=True)
     for flag in ("work", "output", "cache", "target"): b.add_argument("--" + flag, type=Path, required=True)
     b.add_argument("--jobs", type=int, default=2)
+    b.add_argument("--cooperative-bvh-join",action="store_true")
+    b.add_argument("--momentum-mode",choices=MOMENTUM_MODES,default="stock")
     m = sub.add_parser("measure"); m.add_argument("--package", type=Path, required=True); m.add_argument("--output", type=Path, required=True)
     m.add_argument("case", nargs="*")
     args = p.parse_args(); return build(args) if args.command == "build" else measure(args)

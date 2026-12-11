@@ -15,6 +15,7 @@ func _run() -> void:
 		await _authority_fences(dimension)
 	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "support_exchange_005", "checks": checks,
 		"failures": failures, "retained_failures": retained_failures, "metrics": metrics,
+		"backend_2d": PhysicsServer2D.get_class(), "backend_3d": PhysicsServer3D.get_class(),
 		"scope": "immediate_native_wrench_response_and_authority_fences_not_later_contact_conservation"}))
 	world.queue_free()
 	await process_frame

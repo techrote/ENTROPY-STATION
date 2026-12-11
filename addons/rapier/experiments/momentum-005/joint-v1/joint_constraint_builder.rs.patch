@@ -1,0 +1,77 @@
+--- a/src/dynamics/solver/joint_constraint/joint_constraint_builder.rs
++++ b/src/dynamics/solver/joint_constraint/joint_constraint_builder.rs
+@@ -206,7 +206 @@
+-    /// The bodies' effective inverse masses/angular inertias, cached by the substep-0 update.
+-    /// Step-constant (solver-body mass properties are updated once per step), so later substeps
+-    /// only gather the transform part of the solver poses — about half the transposition work.
+-    im1: <SimdReal as ScalarType>::Vector,
+-    ii1: <SimdReal as ScalarType>::AngInertia,
+-    im2: <SimdReal as ScalarType>::Vector,
+-    ii2: <SimdReal as ScalarType>::AngInertia,
++
+@@ -327,4 +320,0 @@
+-            im1: Default::default(),
+-            ii1: Default::default(),
+-            im2: Default::default(),
+-            ii2: Default::default(),
+@@ -370,48 +360,12 @@
+-        let (frame1, frame2, joint_body1, joint_body2);
+-        if substep_id == 0 {
+-            let rb1 = bodies.gather_poses(self.body1);
+-            let rb2 = bodies.gather_poses(self.body2);
+-            frame1 = rb1.pose() * self.local_frame1;
+-            frame2 = rb2.pose() * self.local_frame2;
+-
+-            // Cache the step-constant mass properties for the later substeps.
+-            self.im1 = rb1.im;
+-            self.ii1 = rb1.ii;
+-            self.im2 = rb2.im;
+-            self.ii2 = rb2.ii;
+-
+-            joint_body1 = JointSolverBody {
+-                im: rb1.im,
+-                ii: rb1.ii,
+-                world_com: rb1.translation,
+-                solver_vel: self.body1,
+-            };
+-            joint_body2 = JointSolverBody {
+-                im: rb2.im,
+-                ii: rb2.ii,
+-                world_com: rb2.translation,
+-                solver_vel: self.body2,
+-            };
+-        } else {
+-            // Only the transform part of the poses changes across substeps: this
+-            // gather does about half the transposition work of a full pose gather.
+-            let t1 = bodies.gather_transforms(self.body1);
+-            let t2 = bodies.gather_transforms(self.body2);
+-            frame1 = <SimdReal as ScalarType>::Pose::from_parts(t1.translation.into(), t1.rotation)
+-                * self.local_frame1;
+-            frame2 = <SimdReal as ScalarType>::Pose::from_parts(t2.translation.into(), t2.rotation)
+-                * self.local_frame2;
+-
+-            joint_body1 = JointSolverBody {
+-                im: self.im1,
+-                ii: self.ii1,
+-                world_com: t1.translation,
+-                solver_vel: self.body1,
+-            };
+-            joint_body2 = JointSolverBody {
+-                im: self.im2,
+-                ii: self.ii2,
+-                world_com: t2.translation,
+-                solver_vel: self.body2,
+-            };
+-        }
++        // Native ES005 causal control: world inverse inertia follows the
++        // current orientation, including the unbiased post-integration solve.
++        let rb1 = bodies.gather_poses(self.body1);
++        let rb2 = bodies.gather_poses(self.body2);
++        let frame1 = rb1.pose() * self.local_frame1;
++        let frame2 = rb2.pose() * self.local_frame2;
++        let joint_body1 = JointSolverBody {
++            im: rb1.im, ii: rb1.ii, world_com: rb1.translation, solver_vel: self.body1,
++        };
++        let joint_body2 = JointSolverBody {
++            im: rb2.im, ii: rb2.ii, world_com: rb2.translation, solver_vel: self.body2,
++        };
