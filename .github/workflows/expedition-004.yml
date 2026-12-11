@@ -20,10 +20,55 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: es-expedition-004-${{ github.sha }}
   cancel-in-progress: false
 jobs:
+  launcher_history:
+    name: Retain prior Windows launcher-path evidence
+    # One historical retrieval only; future product builds do not depend on
+    # this expiring artifact. The correction commit explicitly requests it.
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ES004-PATH-RECOVERY]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 16540562006
+          run-id: 48816069410
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: recovered-windows
+          merge-multiple: true
+      - name: Retain original startup receipt and failed qualification
+        shell: python
+        run: |
+          import json, pathlib, shutil
+          source=pathlib.Path('recovered-windows')
+          target=pathlib.Path('artifacts/windows-launch-path-history')
+          target.mkdir(parents=True,exist_ok=True)
+          for name in ('fresh-launch.log','qualification.json','source-import-diagnostics.json'):
+              shutil.copy2(source/name,target/name)
+          marker='ES_EXPEDITION_SMOKE='
+          rows=[json.loads(line[len(marker):]) for line in (source/'fresh-launch.log').read_text(encoding='utf-8').splitlines() if line.startswith(marker)]
+          assert len(rows)==1
+          observed=rows[0]
+          summary={'source_artifact':16540562006,'source_run':48816069410,
+              'original_artifact_sha256':'63d53e28ace2bb21681eaaead40a3a29d1cc41ca7ce84ad78ef43ec39a2a4fb0',
+              'source_commit':'d7aaa1ed91ad72ee43851551a3c7b8cbc9558a98',
+              'historical_status':'FAIL','startup_checks':observed.get('checks'),
+              'startup_failures':observed.get('failures'),'reported_project_root':observed.get('project_root'),
+              'arguments':observed.get('user_arguments'),
+              'interpretation':'Historical startup receipt only. Previous path-comparison refusal remains failed; current package must independently pass its actual directory-identity check.'}
+          (target/'recovery-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+          print(json.dumps(summary,indent=2))
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: expedition-004-prior-launcher-evidence-${{ github.sha }}
+          path: artifacts/windows-launch-path-history
+          if-no-files-found: error
+          retention-days: 30
   integrated:
     name: Integrated expedition / ${{ matrix.os }}
     strategy:

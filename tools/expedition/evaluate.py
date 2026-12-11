@@ -159,12 +159,18 @@ def verify_archive(archive, output):
             smoke=inspect_smoke(log)
             if smoke.get('user_arguments')!=['--portable-smoke','--launcher-witness=argument with spaces']:
                 raise RuntimeError('Launcher argument forwarding failed')
-            if Path(smoke.get('project_root','')).resolve()!=product/'project':
-                raise RuntimeError('Launcher selected the wrong project')
+            reported_project=Path(smoke.get('project_root',''))
+            expected_project=product/'project'
+            # Windows TEMP may contain a short 8.3 alias while Godot reports
+            # the long path. Compare the actual directory identity, not one
+            # normalized string against an unnormalized spelling.
+            if not reported_project.is_dir() or not os.path.samefile(reported_project,expected_project):
+                raise RuntimeError('Launcher selected the wrong project: reported='+str(reported_project)+' expected='+str(expected_project))
             receipt={'status':'PASS','platform':platform.system(),'archive_sha256':sha256(archive),
                 'file_count':len(manifest['files']),'path_contains_spaces':True,'unrelated_working_directory':True,
                 'shipped_launcher_executed':True,'elapsed_s':time.monotonic()-begin,'smoke':smoke,
-                'hardware_acceptance':False,'ordinary_rendered_gameplay':'NOT_MEASURED_BY_HEADLESS_PROBE'}
+                'hardware_acceptance':False,'ordinary_rendered_gameplay':'NOT_MEASURED_BY_HEADLESS_PROBE',
+                'project_directory_identity':{'reported':str(reported_project),'expected':str(expected_project),'same_directory':True}}
             write_json(output/'fresh-extraction.json',receipt)
             return receipt
 
@@ -222,9 +228,23 @@ def package(stage, executable, receipt, cache, output, qualification=None):
     files={p.relative_to(product).as_posix():sha256(p) for p in sorted(product.rglob('*')) if p.is_file()}
     write_json(product/'MANIFEST.json',{'schema_version':1,'source':receipt['source'],'files':files})
     archive=output/('ENTROPY-STATION-004-'+platform.system()+'-'+receipt['source']['commit'][:12]+'.zip')
-    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as target:
-        for path in sorted(product.rglob('*')):
-            if path.is_file(): target.write(path,'EntropyStation/'+path.relative_to(product).as_posix())
+    try:
+        with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as target:
+            for path in sorted(product.rglob('*')):
+                if path.is_file(): target.write(path,'EntropyStation/'+path.relative_to(product).as_posix())
+    except Exception:
+        rejected=archive.with_name('REJECTED-'+archive.name)
+        if archive.exists(): archive.rename(rejected)
+        # Only this run's reproducible product copy is removed; the exact
+        # stage, raw logs and partial archive remain available for recovery.
+        shutil.rmtree(product)
+        write_json(output/'rejected-package.json',{'artifact':rejected.name,
+            'source':receipt['source'],'owner_deliverable':False,
+            'reason':'Archive creation failed; partial bytes are not an evaluator'})
+        raise
+    # Fresh extraction needs a second complete product. Retire the generated
+    # packing copy first so both uncompressed copies never coexist.
+    shutil.rmtree(product)
     try:
         fresh=verify_archive(archive,output)
     except Exception:
@@ -239,7 +259,6 @@ def package(stage, executable, receipt, cache, output, qualification=None):
     write_json(output/'delivery-receipt.json',{'source':receipt['source'],'artifact':archive.name,
         'bytes':archive.stat().st_size,'sha256':sha256(archive),'fresh_extraction':fresh,'disposition':DISPOSITION,
         'delivery_decision':qualification.get('delivery_decision') if qualification is not None else None})
-    shutil.rmtree(product)
     return archive
 
 def main():
