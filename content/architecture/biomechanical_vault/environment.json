@@ -244,9 +244,9 @@
     {
       "id": "machinery",
       "position_m": [
-        8,
-        -2,
-        0
+        -10.7,
+        -3.7,
+        -0.15
       ]
     }
   ],
@@ -685,6 +685,61 @@
           "layer_id": "foreground"
         }
       ]
+    },
+    "authoring_metadata": {
+      "revision": "ES-HV-METADATA-1",
+      "tool": "res://art_source/finalize_refinement_selection.py",
+      "tool_sha256": "dda6c26c54156512ea5677ae94330497315941fc942fc0d9ffe4495297e868c2",
+      "rendered_pixels_modified": false,
+      "render_recipe_modified": false,
+      "coordinate_space": "canonical sector XYZ metres; Y up, source camera convention unchanged",
+      "machinery_anchor": {
+        "prior_generic_position_m": [
+          8,
+          -2,
+          0
+        ],
+        "selected_position_m": [
+          -10.7,
+          -3.7,
+          -0.15
+        ],
+        "source": "exact dead_meter origin in the authenticated refinement builder",
+        "meaning": "service-controller authoring anchor; not an authoritative simulated mechanism"
+      },
+      "catwalk_reference": {
+        "source": "build_orbitals.catwalk(group='infrastructure', y=-5.8, z=deck_z, rail=False)",
+        "geometry_space": "nominal authored box dimensions before edge bevel; not reconstructed from the image",
+        "deck_center_m": [
+          0,
+          -5.8,
+          -0.4
+        ],
+        "deck_size_m": [
+          32,
+          0.38,
+          1.2
+        ],
+        "deck_nominal_top_y_m": -5.61,
+        "deck_bevel_m": 0.04,
+        "grating_count": 96,
+        "grating_first_center_m": [
+          -16,
+          -5.58,
+          0.2
+        ],
+        "grating_spacing_x_m": 0.33,
+        "grating_size_m": [
+          0.09,
+          0.07,
+          0.1
+        ],
+        "grating_bevel_m": 0.01,
+        "grating_nominal_top_y_m": -5.545,
+        "visual_mock_floor_y_m": -5.5,
+        "visual_mock_clearance_above_grating_m": 0.045,
+        "collision_status": "authored visual reference only; existing independent proxy remains approximate and unbound to authoritative contact simulation"
+      }
     }
   }
 }
