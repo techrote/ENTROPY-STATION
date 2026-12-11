@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
-  "recorded_utc": "2026-12-11 21:09:09 UTC",
+  "recorded_utc": "2026-12-11 21:18:44 UTC",
   "repository": "techrote/ENTROPY-STATION",
   "pr": {
     "number": 4,
@@ -66,7 +66,10 @@
     "collision_A_rejection": "140645c4885c17835adb7709aa9fda68307cbdb2",
     "momentum_A_rejection": "817650844bcdeb854dd18e8dfaec854e97ec3d40",
     "collision_B_rejection_and_observer_source": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
-    "momentum_bounded_causal_review": "39eebc1f789f909cfa65aa6344ee9448baf4b8fc"
+    "momentum_bounded_causal_review": "39eebc1f789f909cfa65aa6344ee9448baf4b8fc",
+    "collision_D059_final_causal_receipt": "fddc90c5ba2db0c19b813b43df52124bb88ac695",
+    "geometry_axis_C_native_source": "f5c98f33856c180514333be5ce82432f26acb001",
+    "geometry_axis_C_static_peer": "c27041544fbe91c6293f5de5d58d74c25f4ccde6"
   },
   "rejected": [
     "first adaptive gap: tumble regression",
@@ -86,9 +89,9 @@
   ],
   "active_next": [
     "D055 remains selected and delivered; global HOLD unchanged",
-    "D060 one geometry-derived-axis native successor only, separate B+C/A+B+C routes and full preservation/progress/cost gates",
+    "D060 frozen f5c98f33/run48876415279 is native research only; await complete preservation/progress/cost results",
     "No wrapper build or integration authorized for rejected A/B or pending C",
-    "Separate008–010 durable raw archive publication in progress; no duplicate bulk files on PR4"
+    "008–010 raw evidence is durable on independent branch4c52a722; retain executable-byte limitation"
   ],
   "records": {
     "ledger": "delegated-completion-002-decisions.md",
@@ -242,6 +245,38 @@
     "artifact": 16569501328,
     "sha256": "4ab34c6e8bdb08ab792d2b832bf44495c4cee7e5b9f193e8169e73a22d0c3421",
     "four_exact_record_identities_pass": true,
-    "finding": "Non-separating GJK-derived certificate axis and missing invariant box-Y separating plane; arithmetic allowance not causal"
+    "finding": "Non-separating GJK-derived certificate axis and missing invariant box-Y separating plane; arithmetic allowance not causal",
+    "final_causal_receipt": {
+      "source": "fddc90c5ba2db0c19b813b43df52124bb88ac695",
+      "path": "docs/physics/evidence/collision-completion-002/ci-interval-observer-011/director-receipt.json"
+    }
+  },
+  "geometry_axis_D060": {
+    "status": "NATIVE_EXPERIMENT_UNSELECTED",
+    "source": "f5c98f33856c180514333be5ce82432f26acb001",
+    "run": 48876415279,
+    "routes": [
+      "B+C",
+      "A+B+C"
+    ],
+    "static_peer": "c27041544fbe91c6293f5de5d58d74c25f4ccde6",
+    "physical_selection": false,
+    "wrapper_authorized": false,
+    "PR_integrated": false,
+    "D055_unchanged": true
+  },
+  "collision_raw_archive_008_010": {
+    "commit": "4c52a722464d97f000eb84f49d4f8c384c9baa47",
+    "manifest": "docs/physics/evidence/collision-completion-002/ci-completion008010-raw-archive.json",
+    "archive_bytes": 84025884,
+    "sha256": "0cf130aa6ded5ccd3aaefe71a2e6e0f0395ce945d2b60ef75d0f30d3363059d5",
+    "parts": 43,
+    "original_artifact_paths": 1105,
+    "unique_content_hashes": 469,
+    "input_artifacts": 14,
+    "compiled_executable_members_not_in_archive": 52,
+    "verification": "Each remote part Gitblob equals local bytes; immutable source archive and final manifest verified. No full remote re-download claimed.",
+    "limit": "52 compiled executable members retain hashes/index and original Actions locations; their bytes are not in this source/scientific archive.",
+    "preservation": "Pointer only; no duplicate bulk archive in assigned PR"
   }
 }
