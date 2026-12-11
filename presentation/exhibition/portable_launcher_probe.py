@@ -96,10 +96,12 @@ def probe_launcher(package: Path, logfile: Path, *, require_spaced_path: bool = 
     actual_project = invocation.get("project_root", "")
     project_matches = bool(actual_project) and Path(actual_project).resolve() == package / "project"
     engine_arguments = invocation.get("engine_arguments", [])
+    # Godot consumes startup-only flags such as --headless and --path before
+    # OS.get_cmdline_args(). Bind the observed display server and project root
+    # instead; the script selector remains available as an exact argument pair.
     fixed_diagnostic = (
         invocation.get("headless") is True
         and MODE in actual_arguments
-        and "--headless" in engine_arguments
         and "--script" in engine_arguments
         and SCRIPT in engine_arguments
     )

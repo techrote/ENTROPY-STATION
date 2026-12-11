@@ -35,6 +35,11 @@ records launcher path, SHA-256, mode, command, caller cwd, package path, native
 platform and the actual scene payload. Timeout handling stops the owned process
 group/tree rather than leaving a launched engine running.
 
+Godot consumes startup-only flags such as `--headless` and `--path` before its
+script-visible engine-argument list is exposed. The probe therefore verifies
+the actual headless display identity and resolved project root, alongside the
+remaining exact script selector; it does not require a consumed flag to reappear.
+
 The probe retains the evidence boundaries
 `hardware_rendered_acceptance=false` and
 `ordinary_graphical_startup_measured=false`.
