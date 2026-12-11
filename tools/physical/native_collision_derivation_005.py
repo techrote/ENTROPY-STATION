@@ -5,7 +5,7 @@ their own before/after inventory and are never described as those libraries.
 """
 from pathlib import Path
 
-DERIVATIONS = ("none", "normal", "rotation", "normal-rotation", "empty-capsule", "empty-capsule-normal",
+DERIVATIONS = ("none", "normal", "rotation", "normal-rotation", "empty-capsule", "empty-capsule-scoped", "empty-capsule-normal",
                "empty-capsule-normal-rotation", "normal-rotation-continuation",
                "empty-capsule-normal-rotation-continuation", "normal-rotation-continuation-v2",
                "empty-capsule-normal-rotation-continuation-v2")
@@ -22,6 +22,10 @@ def apply_derivation(sources: dict[str, Path], reports: Path, name: str) -> dict
             rows.append(apply_empty_contact_recycle(sources["rapier" + dimension], reports, dimension))
         rows += [apply_capsule_speculative_support(sources["parry3d"], reports),
                  apply_capsule_feature_refresh(sources["rapier3d"], reports)]
+    if name == "empty-capsule-scoped":
+        from native_capsule_empty_scope_005 import apply_capsule_empty_scope
+        for dimension in ("2d", "3d"):
+            rows.append(apply_capsule_empty_scope(sources["rapier" + dimension], reports, dimension))
     if "normal" in name:
         from native_contact_normal_refresh_005 import apply_contact_normal_refresh, expose_normal_refresh_counts
         rows += [apply_contact_normal_refresh(sources["rapier3d"], reports),

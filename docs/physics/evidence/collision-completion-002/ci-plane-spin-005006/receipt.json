@@ -1,0 +1,1229 @@
+{
+  "schema_version": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD_UNSELECTED",
+  "reference": {
+    "artifact_id": 16556482215,
+    "artifact_sha256": "c3415ee189b07e7c235ed51ea919e433aa0ce1561a244ba99b26a56db255edb5",
+    "artifact_bytes": 20454907
+  },
+  "artifacts": [
+    {
+      "artifact_id": 16559435205,
+      "artifact_bytes": 26717059,
+      "artifact_sha256": "1f717c5478ad7a4281b59f7f417299d00ec6e87ade8af83650383867ae21a3ad",
+      "variant": "empty-capsule",
+      "ccd_spin_transport": false,
+      "source_commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+      "workflow_run_id": 48850871359,
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48850871359/artifacts/16559435205",
+      "source": {
+        "commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+        "tree": "13b5d3df63ad8682e39f1df38f305996a4cf8521",
+        "dirty": false
+      },
+      "native_inventory": {
+        "path": "native-source-inventory.json",
+        "sha256": "9e0ce8c4c66878bea450b1b4f83d627851b682a1e1ec45aeb7b9285eebb4b735",
+        "file_count": 1039,
+        "verified_before_and_after_build": true,
+        "scope": "Actual post-patch native Rust sources and Cargo manifests; wrapper feature seed is separately authenticated"
+      },
+      "native_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2968741,
+        "sha256": "0ee9ca29f3cdda3302b5c69a1d8c5f4f00b49ea45ecc0807180fbc1daf4ebfca"
+      },
+      "cohorts": [
+        {
+          "test_name": "original198 advanced collision / 990",
+          "checks": 990,
+          "scenarios": 198,
+          "failures": 43,
+          "incoming_control_failures": 0,
+          "raw_sha256": "c424b58c3116f6ed6e8cc85464c74f2d9bbcc0d79386b190bbf27166e9c188f0",
+          "closed_checks": 11,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "original216 prediction-boundary / 1080",
+          "checks": 1080,
+          "scenarios": 216,
+          "failures": 0,
+          "incoming_control_failures": 0,
+          "raw_sha256": "bb86b476183ca03076ae22c836607e9df185f02fb240986ed65320ec9216fb69",
+          "closed_checks": 0,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional144 reciprocal capsule support / 720",
+          "checks": 720,
+          "scenarios": 144,
+          "failures": 0,
+          "incoming_control_failures": 0,
+          "raw_sha256": "f1a9f281f53c1c0ea193cbe99dfc2d9ed7602522f8872b55a1803069706f9975",
+          "closed_checks": 72,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional192 common rigid-frame / 960",
+          "checks": 960,
+          "scenarios": 192,
+          "failures": 57,
+          "incoming_control_failures": 0,
+          "raw_sha256": "746281b7de36c8dbf685c6a4bff1044e790acc649539b768cda1d0fdf3114934",
+          "closed_checks": 27,
+          "newly_failed_checks": 0
+        }
+      ],
+      "comparisons": {
+        "operational": "empty-capsule-geometry-operational.json",
+        "phase": "empty-capsule-geometry-phase.json",
+        "support": "empty-capsule-geometry-support.json",
+        "frame": "empty-capsule-geometry-frame.json"
+      },
+      "original20_momentum120": {
+        "test_name": "original synchronized native momentum120",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "original_probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+        "build_receipt_sha256": "53a26f5e5ca27a48ef6b2062557badd7db8a5795ec9ca83234cf6a85fca00d92",
+        "raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa"
+      },
+      "geometry_and_discovery": [
+        {
+          "test_name": "original191 native geometry/index/scope",
+          "checks": 191,
+          "failures": 0,
+          "raw_sha256": "ec33754dc268de6bb10b768cd5bc4fa861c8733dd74f8af133eb48764f972a88",
+          "build_receipt_sha256": "74f99967343b9250e02102babe08aee0910d4edeba318b98099b1019d22024c5",
+          "actual_native_source_inventory_sha256": "9e0ce8c4c66878bea450b1b4f83d627851b682a1e1ec45aeb7b9285eebb4b735"
+        },
+        {
+          "test_name": "original42 2D indexed candidate discovery",
+          "checks": 42,
+          "failures": 0,
+          "raw_sha256": "8ffc04a6b56315831f6fde47c48bed73c9e06a0b53668d32978936f2fa87979f",
+          "build_receipt_sha256": "74f99967343b9250e02102babe08aee0910d4edeba318b98099b1019d22024c5",
+          "actual_native_source_inventory_sha256": "9e0ce8c4c66878bea450b1b4f83d627851b682a1e1ec45aeb7b9285eebb4b735"
+        },
+        {
+          "test_name": "additional298 reciprocal capsule geometry",
+          "checks": 298,
+          "failures": 0,
+          "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+          "build_receipt_sha256": "74f99967343b9250e02102babe08aee0910d4edeba318b98099b1019d22024c5",
+          "actual_native_source_inventory_sha256": "9e0ce8c4c66878bea450b1b4f83d627851b682a1e1ec45aeb7b9285eebb4b735"
+        }
+      ],
+      "query_counts": null,
+      "normal_refresh_counts": null,
+      "matched_cost": {
+        "schema_version": 1,
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "baseline_binary_sha256": "8db02bb92e56aa06e69bb74b3e6300cca8c2c9d4524d72f32ab20849308893e3",
+        "candidate_binary_sha256": "aec49cd38c17f02a6651ea7cbad3248ca9da2960d3da615402407dd787e02539",
+        "baseline_source": {
+          "commit": "7a283673f2c8570d5b9ddad6577d542ad00a1ea2",
+          "tree": "4537c5d2cd4d67669573f8606b83317a463b4d62",
+          "dirty": false
+        },
+        "candidate_source": {
+          "commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+          "tree": "13b5d3df63ad8682e39f1df38f305996a4cf8521",
+          "dirty": false
+        },
+        "candidate_derivation": "empty-capsule",
+        "measurements": [
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "baseline",
+            "elapsed_s": 1.6231537409999817,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "candidate",
+            "elapsed_s": 1.5729175480000208,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 1.5822176890000037,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.5805082500000083,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.572143140999998,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 1.5722222560000034,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 1.618142688000006,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.5793297900000027,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.6056711349999944,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 1.596292481000006,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          }
+        ],
+        "medians_s": {
+          "baseline": 1.5799190200000055,
+          "candidate": 1.589255085000005
+        },
+        "candidate_to_baseline_median_ratio": 1.005909204764178
+      }
+    },
+    {
+      "artifact_id": 16558692090,
+      "artifact_bytes": 29927833,
+      "artifact_sha256": "4054920db194fed42f8d5ce18fd192f2b455574f3a46ddeab1a7dbb70fbf2911",
+      "variant": "empty-capsule-normal-rotation-continuation-v2",
+      "ccd_spin_transport": false,
+      "source_commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+      "workflow_run_id": 48850871359,
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48850871359/artifacts/16558692090",
+      "source": {
+        "commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+        "tree": "13b5d3df63ad8682e39f1df38f305996a4cf8521",
+        "dirty": false
+      },
+      "native_inventory": {
+        "path": "native-source-inventory.json",
+        "sha256": "77dcd841ea169b3cd5fc996fb04125ca799ea7edad34657e6a4696635408e4b7",
+        "file_count": 1039,
+        "verified_before_and_after_build": true,
+        "scope": "Actual post-patch native Rust sources and Cargo manifests; wrapper feature seed is separately authenticated"
+      },
+      "native_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2972433,
+        "sha256": "10ee618cc97e694a1538436d746e3f4b1d11812d7ecbc3f89ff96dbbf62f0a94"
+      },
+      "cohorts": [
+        {
+          "test_name": "original198 advanced collision / 990",
+          "checks": 990,
+          "scenarios": 198,
+          "failures": 27,
+          "incoming_control_failures": 0,
+          "raw_sha256": "08ed8a2351db1d402d9ba551e515f8a2e4f6c3cde8ad557cd825a06c2aa63865",
+          "closed_checks": 27,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "original216 prediction-boundary / 1080",
+          "checks": 1080,
+          "scenarios": 216,
+          "failures": 0,
+          "incoming_control_failures": 0,
+          "raw_sha256": "3a7b42afdd8b6d8c2a17e11a9a2977366dd434483b956e546187afeee81503ec",
+          "closed_checks": 0,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional144 reciprocal capsule support / 720",
+          "checks": 720,
+          "scenarios": 144,
+          "failures": 0,
+          "incoming_control_failures": 0,
+          "raw_sha256": "aabd1069eb6b92ff7fa60ad2b2b05ae4bd27e2ccdedacb405c81eab462364d53",
+          "closed_checks": 72,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional192 common rigid-frame / 960",
+          "checks": 960,
+          "scenarios": 192,
+          "failures": 56,
+          "incoming_control_failures": 0,
+          "raw_sha256": "f66054aab854b2946676b40d5bc831af305821d5dd1bcdd4bf58f96d94272ce6",
+          "closed_checks": 28,
+          "newly_failed_checks": 0
+        }
+      ],
+      "comparisons": {
+        "operational": "empty-capsule-normal-rotation-continuation-v2-geometry-operational.json",
+        "phase": "empty-capsule-normal-rotation-continuation-v2-geometry-phase.json",
+        "support": "empty-capsule-normal-rotation-continuation-v2-geometry-support.json",
+        "frame": "empty-capsule-normal-rotation-continuation-v2-geometry-frame.json"
+      },
+      "original20_momentum120": {
+        "test_name": "original synchronized native momentum120",
+        "checks": 120,
+        "failures": 12,
+        "unexpected_failures": [
+          {
+            "case": "utility_60hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "utility_60hz_head_on",
+            "check": "final_physical_angular_momentum"
+          },
+          {
+            "case": "utility_120hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "utility_120hz_head_on",
+            "check": "final_physical_angular_momentum"
+          },
+          {
+            "case": "cutter_60hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "cutter_60hz_head_on",
+            "check": "final_physical_angular_momentum"
+          },
+          {
+            "case": "cutter_120hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "cutter_120hz_head_on",
+            "check": "final_physical_angular_momentum"
+          },
+          {
+            "case": "cutter_240hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "cutter_240hz_head_on",
+            "check": "final_physical_angular_momentum"
+          }
+        ],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "original_probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+        "build_receipt_sha256": "a27ebb3d4813dfa45ededad9fefb6828ee51fb4886f461342c5625c649684e97",
+        "raw_sha256": "a21f667846bf1d8c9f66626fa1021cf7827a2bb55e0ea433f2dd91ab9a45c543"
+      },
+      "geometry_and_discovery": [
+        {
+          "test_name": "original191 native geometry/index/scope",
+          "checks": 191,
+          "failures": 0,
+          "raw_sha256": "4a3ecd0658af15497f12a4000421400f71dcea8a53c636001d3554bc3ba5e8c1",
+          "build_receipt_sha256": "e3c57668ba5c639e810ce2025a5bc3be87969058b7d21b296cb83a83fcc11a15",
+          "actual_native_source_inventory_sha256": "77dcd841ea169b3cd5fc996fb04125ca799ea7edad34657e6a4696635408e4b7"
+        },
+        {
+          "test_name": "original42 2D indexed candidate discovery",
+          "checks": 42,
+          "failures": 0,
+          "raw_sha256": "835c032aa1c8f947132f97f6feb763679dd0b26011f227d9bff461c1ae748859",
+          "build_receipt_sha256": "e3c57668ba5c639e810ce2025a5bc3be87969058b7d21b296cb83a83fcc11a15",
+          "actual_native_source_inventory_sha256": "77dcd841ea169b3cd5fc996fb04125ca799ea7edad34657e6a4696635408e4b7"
+        },
+        {
+          "test_name": "additional298 reciprocal capsule geometry",
+          "checks": 298,
+          "failures": 0,
+          "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+          "build_receipt_sha256": "e3c57668ba5c639e810ce2025a5bc3be87969058b7d21b296cb83a83fcc11a15",
+          "actual_native_source_inventory_sha256": "77dcd841ea169b3cd5fc996fb04125ca799ea7edad34657e6a4696635408e4b7"
+        }
+      ],
+      "query_counts": {
+        "certified_continuations": 110,
+        "closest_point_queries": 2954,
+        "initial_overlap_rejections": 0,
+        "maximum_queries_per_candidate": 96,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "scope": "Independent finite fallback counts; no shell shrink or extra substeps",
+        "zero_time_candidates": 1894
+      },
+      "normal_refresh_counts": {
+        "additional_geometric_refreshes": 5566,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "original_cache_eligible_checks": 9450,
+        "scope": "One finite check per otherwise eligible native cache; refresh and discovery are separate mechanisms"
+      },
+      "matched_cost": {
+        "schema_version": 1,
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "baseline_binary_sha256": "8db02bb92e56aa06e69bb74b3e6300cca8c2c9d4524d72f32ab20849308893e3",
+        "candidate_binary_sha256": "718bd9e0a2fa4e9f8f1eddf5c4151dd09683e60f5897d22b5d8a9685e04aa4a8",
+        "baseline_source": {
+          "commit": "7a283673f2c8570d5b9ddad6577d542ad00a1ea2",
+          "tree": "4537c5d2cd4d67669573f8606b83317a463b4d62",
+          "dirty": false
+        },
+        "candidate_source": {
+          "commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+          "tree": "13b5d3df63ad8682e39f1df38f305996a4cf8521",
+          "dirty": false
+        },
+        "candidate_derivation": "empty-capsule-normal-rotation-continuation-v2",
+        "measurements": [
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "baseline",
+            "elapsed_s": 2.0406197600000127,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "candidate",
+            "elapsed_s": 2.188849503,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.221982238999999,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.9965592730000026,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.000396223999985,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.2338443140000095,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.17795661400001,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.020378696999984,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.0053553059999842,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.266456086000005,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          }
+        ],
+        "medians_s": {
+          "baseline": 2.0028757649999847,
+          "candidate": 2.2279132765000043
+        },
+        "candidate_to_baseline_median_ratio": 1.112357199299389
+      }
+    },
+    {
+      "artifact_id": 16558132703,
+      "artifact_bytes": 31292717,
+      "artifact_sha256": "29176ad4dd936cb0f4702d53eba79a4960077dcbaa8da372b00b719882af77ae",
+      "variant": "normal-rotation-continuation-v2",
+      "ccd_spin_transport": false,
+      "source_commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+      "workflow_run_id": 48850871359,
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48850871359/artifacts/16558132703",
+      "source": {
+        "commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+        "tree": "13b5d3df63ad8682e39f1df38f305996a4cf8521",
+        "dirty": false
+      },
+      "native_inventory": {
+        "path": "native-source-inventory.json",
+        "sha256": "9cf11f62294287e1d722e3172ab7a4fc2d6511dfb802c7e89d09414593eafa10",
+        "file_count": 1039,
+        "verified_before_and_after_build": true,
+        "scope": "Actual post-patch native Rust sources and Cargo manifests; wrapper feature seed is separately authenticated"
+      },
+      "native_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2969386,
+        "sha256": "f7f07dbd5f637f1371ec4e2da9c1108131ca79cdb4b1606297daea2f18a714fd"
+      },
+      "cohorts": [
+        {
+          "test_name": "original198 advanced collision / 990",
+          "checks": 990,
+          "scenarios": 198,
+          "failures": 34,
+          "incoming_control_failures": 0,
+          "raw_sha256": "66f06476b1b45f2d57691012dc141cf70dc95e7f257fef7e6b25578774e45e71",
+          "closed_checks": 20,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "original216 prediction-boundary / 1080",
+          "checks": 1080,
+          "scenarios": 216,
+          "failures": 0,
+          "incoming_control_failures": 0,
+          "raw_sha256": "fd389229d813aa24e5500800b3fe2a9aa7d77eab19f947b21a41f58af7923dfe",
+          "closed_checks": 0,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional144 reciprocal capsule support / 720",
+          "checks": 720,
+          "scenarios": 144,
+          "failures": 37,
+          "incoming_control_failures": 0,
+          "raw_sha256": "b6a0f8530c2a2ab990f5c572a7e7607648aebe5c51e6a7d1f9773a8c5aa2991d",
+          "closed_checks": 35,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional192 common rigid-frame / 960",
+          "checks": 960,
+          "scenarios": 192,
+          "failures": 70,
+          "incoming_control_failures": 0,
+          "raw_sha256": "f2845e0b476c75222a53e1db99e1d47e5749058c5e8de01dc429384be7fe2e2c",
+          "closed_checks": 14,
+          "newly_failed_checks": 0
+        }
+      ],
+      "comparisons": {
+        "operational": "normal-rotation-continuation-v2-geometry-operational.json",
+        "phase": "normal-rotation-continuation-v2-geometry-phase.json",
+        "support": "normal-rotation-continuation-v2-geometry-support.json",
+        "frame": "normal-rotation-continuation-v2-geometry-frame.json"
+      },
+      "original20_momentum120": {
+        "test_name": "original synchronized native momentum120",
+        "checks": 120,
+        "failures": 12,
+        "unexpected_failures": [
+          {
+            "case": "utility_60hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "utility_60hz_head_on",
+            "check": "final_physical_angular_momentum"
+          },
+          {
+            "case": "utility_120hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "utility_120hz_head_on",
+            "check": "final_physical_angular_momentum"
+          },
+          {
+            "case": "cutter_60hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "cutter_60hz_head_on",
+            "check": "final_physical_angular_momentum"
+          },
+          {
+            "case": "cutter_120hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "cutter_120hz_head_on",
+            "check": "final_physical_angular_momentum"
+          },
+          {
+            "case": "cutter_240hz_head_on",
+            "check": "final_native_effective_angular_momentum"
+          },
+          {
+            "case": "cutter_240hz_head_on",
+            "check": "final_physical_angular_momentum"
+          }
+        ],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "original_probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+        "build_receipt_sha256": "480b0914d347b1ef2f960ad544081e4c1bb1331282f77af676478f2250be2760",
+        "raw_sha256": "c7e3980158aa6832bae512a25ab46ecad1ed2149e4af97d2a3ad9602833a88b9"
+      },
+      "geometry_and_discovery": [
+        {
+          "test_name": "original191 native geometry/index/scope",
+          "checks": 191,
+          "failures": 0,
+          "raw_sha256": "f1f0f3b135afc6a3722b5fadd5221e0579303cc4a95053b24ec97e6dc78b4056",
+          "build_receipt_sha256": "f9a6e4c0bdea62662cffdfddadda3946a6472b693423b34d949bbb49915bdbaa",
+          "actual_native_source_inventory_sha256": "9cf11f62294287e1d722e3172ab7a4fc2d6511dfb802c7e89d09414593eafa10"
+        },
+        {
+          "test_name": "original42 2D indexed candidate discovery",
+          "checks": 42,
+          "failures": 0,
+          "raw_sha256": "0ce496981ee0b35e09e3245d5b16d1a18b5cae461035ac9011a801f2a741b766",
+          "build_receipt_sha256": "f9a6e4c0bdea62662cffdfddadda3946a6472b693423b34d949bbb49915bdbaa",
+          "actual_native_source_inventory_sha256": "9cf11f62294287e1d722e3172ab7a4fc2d6511dfb802c7e89d09414593eafa10"
+        },
+        {
+          "test_name": "additional298 reciprocal capsule geometry",
+          "checks": 298,
+          "failures": 290,
+          "raw_sha256": "1e738478ea260be2f415d94ff7c98059f43dd6a59f8845ab7874c012873d67c0",
+          "build_receipt_sha256": "f9a6e4c0bdea62662cffdfddadda3946a6472b693423b34d949bbb49915bdbaa",
+          "actual_native_source_inventory_sha256": "9cf11f62294287e1d722e3172ab7a4fc2d6511dfb802c7e89d09414593eafa10"
+        }
+      ],
+      "query_counts": {
+        "certified_continuations": 113,
+        "closest_point_queries": 3015,
+        "initial_overlap_rejections": 0,
+        "maximum_queries_per_candidate": 96,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "scope": "Independent finite fallback counts; no shell shrink or extra substeps",
+        "zero_time_candidates": 1932
+      },
+      "normal_refresh_counts": {
+        "additional_geometric_refreshes": 5849,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "original_cache_eligible_checks": 9666,
+        "scope": "One finite check per otherwise eligible native cache; refresh and discovery are separate mechanisms"
+      },
+      "matched_cost": {
+        "schema_version": 1,
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "baseline_binary_sha256": "8db02bb92e56aa06e69bb74b3e6300cca8c2c9d4524d72f32ab20849308893e3",
+        "candidate_binary_sha256": "40d14f12e2474eb556bfd27f6d428192444f0072d567efbfa19418adad485801",
+        "baseline_source": {
+          "commit": "7a283673f2c8570d5b9ddad6577d542ad00a1ea2",
+          "tree": "4537c5d2cd4d67669573f8606b83317a463b4d62",
+          "dirty": false
+        },
+        "candidate_source": {
+          "commit": "c3bc6050a58e03a4e949f62a3a42399f3ae3d62c",
+          "tree": "13b5d3df63ad8682e39f1df38f305996a4cf8521",
+          "dirty": false
+        },
+        "candidate_derivation": "normal-rotation-continuation-v2",
+        "measurements": [
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "baseline",
+            "elapsed_s": 2.872201051000019,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "candidate",
+            "elapsed_s": 3.0906212319999895,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 34 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 3.0996295200000077,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 34 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.8613461619999896,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.8326643499999875,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 3.0999948859999904,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 34 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 3.0917414120000046,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 34 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.8194660270000043,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.8669341169999996,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 3.057256549000016,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 34 adverse checks\n"
+          }
+        ],
+        "medians_s": {
+          "baseline": 2.8470052559999885,
+          "candidate": 3.095685466000006
+        },
+        "candidate_to_baseline_median_ratio": 1.0873479982082683
+      }
+    },
+    {
+      "artifact_id": 16559237823,
+      "artifact_bytes": 29990849,
+      "artifact_sha256": "c5f2f6f7655512f1f6663808a954dc9657536493c680d25b0e7671e2cd89488f",
+      "variant": "empty-capsule-normal-rotation-continuation-v2",
+      "ccd_spin_transport": true,
+      "source_commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+      "workflow_run_id": 48851641426,
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48851641426/artifacts/16559237823",
+      "source": {
+        "commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+        "tree": "7b836e58d08202a3ec29be188d20493927ce8246",
+        "dirty": false
+      },
+      "native_inventory": {
+        "path": "native-source-inventory.json",
+        "sha256": "9bbcd29218d4c0f5099c24fb93bcbdcf630722cdc16a9b130cd0b64cd7a21885",
+        "file_count": 1039,
+        "verified_before_and_after_build": true,
+        "scope": "Actual post-patch native Rust sources and Cargo manifests; wrapper feature seed is separately authenticated"
+      },
+      "native_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2972928,
+        "sha256": "5edbfe7c1deeb46bb3d8dbe09479bf6908454bccb8be6f2ff673115e4bac08e2"
+      },
+      "cohorts": [
+        {
+          "test_name": "original198 advanced collision / 990",
+          "checks": 990,
+          "scenarios": 198,
+          "failures": 27,
+          "incoming_control_failures": 0,
+          "raw_sha256": "a431e6c565269ec4236266d1868a2ba361288d17337959f6a79770e631487f54",
+          "closed_checks": 27,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "original216 prediction-boundary / 1080",
+          "checks": 1080,
+          "scenarios": 216,
+          "failures": 0,
+          "incoming_control_failures": 0,
+          "raw_sha256": "491d821491d02149ddad2d75194dbb422f03f8710cce36eb7f7f86141e7de36e",
+          "closed_checks": 0,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional144 reciprocal capsule support / 720",
+          "checks": 720,
+          "scenarios": 144,
+          "failures": 0,
+          "incoming_control_failures": 0,
+          "raw_sha256": "ebfe35f94af0ea27145f5c355bec456c4745cd4697c4c253e4ae0dbc5276b4e4",
+          "closed_checks": 72,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional192 common rigid-frame / 960",
+          "checks": 960,
+          "scenarios": 192,
+          "failures": 56,
+          "incoming_control_failures": 0,
+          "raw_sha256": "a5a8fe2262b918421d15fbb8844d37765aa8022d10255e56a0eb3e046a4baaf9",
+          "closed_checks": 28,
+          "newly_failed_checks": 0
+        }
+      ],
+      "comparisons": {
+        "operational": "empty-capsule-normal-rotation-continuation-v2-spin-operational.json",
+        "phase": "empty-capsule-normal-rotation-continuation-v2-spin-phase.json",
+        "support": "empty-capsule-normal-rotation-continuation-v2-spin-support.json",
+        "frame": "empty-capsule-normal-rotation-continuation-v2-spin-frame.json"
+      },
+      "original20_momentum120": {
+        "test_name": "original synchronized native momentum120",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "original_probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+        "build_receipt_sha256": "3ee49e75e6939ff20bec1cec0a9ef406048e074c759a59d9924474402370042a",
+        "raw_sha256": "c26affa34c25278925f979133d0749bd9fb61bccc655c10fa759de93d964f4e9"
+      },
+      "geometry_and_discovery": [
+        {
+          "test_name": "original191 native geometry/index/scope",
+          "checks": 191,
+          "failures": 0,
+          "raw_sha256": "2f4a05107b05d6c0d2a08547ce63059178f4a186c297a96fa96b9ac7b4426f13",
+          "build_receipt_sha256": "bd7b3883d6aeb9578346bb110e0db987e9dfa04d855f7483055a08801887b845",
+          "actual_native_source_inventory_sha256": "9bbcd29218d4c0f5099c24fb93bcbdcf630722cdc16a9b130cd0b64cd7a21885"
+        },
+        {
+          "test_name": "original42 2D indexed candidate discovery",
+          "checks": 42,
+          "failures": 0,
+          "raw_sha256": "3f01799a7e17bfa285a4aee317fe0f2e3a3b779025fdef2adef4c4ca953b9b86",
+          "build_receipt_sha256": "bd7b3883d6aeb9578346bb110e0db987e9dfa04d855f7483055a08801887b845",
+          "actual_native_source_inventory_sha256": "9bbcd29218d4c0f5099c24fb93bcbdcf630722cdc16a9b130cd0b64cd7a21885"
+        },
+        {
+          "test_name": "additional298 reciprocal capsule geometry",
+          "checks": 298,
+          "failures": 0,
+          "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+          "build_receipt_sha256": "bd7b3883d6aeb9578346bb110e0db987e9dfa04d855f7483055a08801887b845",
+          "actual_native_source_inventory_sha256": "9bbcd29218d4c0f5099c24fb93bcbdcf630722cdc16a9b130cd0b64cd7a21885"
+        }
+      ],
+      "query_counts": {
+        "certified_continuations": 110,
+        "closest_point_queries": 2938,
+        "initial_overlap_rejections": 0,
+        "maximum_queries_per_candidate": 96,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "scope": "Independent finite fallback counts; no shell shrink or extra substeps",
+        "zero_time_candidates": 1880
+      },
+      "normal_refresh_counts": {
+        "additional_geometric_refreshes": 5566,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "original_cache_eligible_checks": 9450,
+        "scope": "One finite check per otherwise eligible native cache; refresh and discovery are separate mechanisms"
+      },
+      "matched_cost": {
+        "schema_version": 1,
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "baseline_binary_sha256": "8db02bb92e56aa06e69bb74b3e6300cca8c2c9d4524d72f32ab20849308893e3",
+        "candidate_binary_sha256": "47b49e5ae2835780684082c4ac713827094f46fbf2242863f839fca33f87d619",
+        "baseline_source": {
+          "commit": "7a283673f2c8570d5b9ddad6577d542ad00a1ea2",
+          "tree": "4537c5d2cd4d67669573f8606b83317a463b4d62",
+          "dirty": false
+        },
+        "candidate_source": {
+          "commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+          "tree": "7b836e58d08202a3ec29be188d20493927ce8246",
+          "dirty": false
+        },
+        "candidate_derivation": "empty-capsule-normal-rotation-continuation-v2",
+        "measurements": [
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "baseline",
+            "elapsed_s": 1.6152164720000144,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "candidate",
+            "elapsed_s": 1.759788164000014,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 1.8465917019999836,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.6547284989999866,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.641811199999978,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 1.769727654999997,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 1.7846926290000056,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.6756302690000098,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 1.6734573880000028,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 1.8073558880000178,
+            "actual_exit": 1,
+            "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 27 adverse checks\n"
+          }
+        ],
+        "medians_s": {
+          "baseline": 1.6640929434999947,
+          "candidate": 1.7960242585000117
+        },
+        "candidate_to_baseline_median_ratio": 1.079281217744084
+      }
+    },
+    {
+      "artifact_id": 16557912356,
+      "artifact_bytes": 26774420,
+      "artifact_sha256": "c9c0b29b4fc90ea56b97392a22e9fc0e8495942912c3a1585adc77a233bde740",
+      "variant": "empty-capsule",
+      "ccd_spin_transport": true,
+      "source_commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+      "workflow_run_id": 48851641426,
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48851641426/artifacts/16557912356",
+      "source": {
+        "commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+        "tree": "7b836e58d08202a3ec29be188d20493927ce8246",
+        "dirty": false
+      },
+      "native_inventory": {
+        "path": "native-source-inventory.json",
+        "sha256": "4e714b5e6d40bef686639a5f6f0a51323e2c66f449984de76651a67955d331a1",
+        "file_count": 1039,
+        "verified_before_and_after_build": true,
+        "scope": "Actual post-patch native Rust sources and Cargo manifests; wrapper feature seed is separately authenticated"
+      },
+      "native_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2969237,
+        "sha256": "459d78abb8a860089799877c341a39de0e07997bafeedba4347e2572ff9cec06"
+      },
+      "cohorts": [
+        {
+          "test_name": "original198 advanced collision / 990",
+          "checks": 990,
+          "scenarios": 198,
+          "failures": 43,
+          "incoming_control_failures": 0,
+          "raw_sha256": "c424b58c3116f6ed6e8cc85464c74f2d9bbcc0d79386b190bbf27166e9c188f0",
+          "closed_checks": 11,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "original216 prediction-boundary / 1080",
+          "checks": 1080,
+          "scenarios": 216,
+          "failures": 0,
+          "incoming_control_failures": 0,
+          "raw_sha256": "bb86b476183ca03076ae22c836607e9df185f02fb240986ed65320ec9216fb69",
+          "closed_checks": 0,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional144 reciprocal capsule support / 720",
+          "checks": 720,
+          "scenarios": 144,
+          "failures": 0,
+          "incoming_control_failures": 0,
+          "raw_sha256": "f1a9f281f53c1c0ea193cbe99dfc2d9ed7602522f8872b55a1803069706f9975",
+          "closed_checks": 72,
+          "newly_failed_checks": 0
+        },
+        {
+          "test_name": "additional192 common rigid-frame / 960",
+          "checks": 960,
+          "scenarios": 192,
+          "failures": 57,
+          "incoming_control_failures": 0,
+          "raw_sha256": "746281b7de36c8dbf685c6a4bff1044e790acc649539b768cda1d0fdf3114934",
+          "closed_checks": 27,
+          "newly_failed_checks": 0
+        }
+      ],
+      "comparisons": {
+        "operational": "empty-capsule-spin-operational.json",
+        "phase": "empty-capsule-spin-phase.json",
+        "support": "empty-capsule-spin-support.json",
+        "frame": "empty-capsule-spin-frame.json"
+      },
+      "original20_momentum120": {
+        "test_name": "original synchronized native momentum120",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "original_probe_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+        "build_receipt_sha256": "4240b7debf4d668865dd43265bba81c0e3a82d05a965913207c8477f715e9597",
+        "raw_sha256": "caedcc05c5120e80c68b3f4cb81a8dcb7f2a10974f3c401c9edf30d23750a5fa"
+      },
+      "geometry_and_discovery": [
+        {
+          "test_name": "original191 native geometry/index/scope",
+          "checks": 191,
+          "failures": 0,
+          "raw_sha256": "a9bef9345942e3daec43d55e038a6c9cf04ba1dab42b854dab15364750e69cb7",
+          "build_receipt_sha256": "a73dae208a590234283125c37a4aa9494e68e2eb27ceb52be7bb070dc28bf574",
+          "actual_native_source_inventory_sha256": "4e714b5e6d40bef686639a5f6f0a51323e2c66f449984de76651a67955d331a1"
+        },
+        {
+          "test_name": "original42 2D indexed candidate discovery",
+          "checks": 42,
+          "failures": 0,
+          "raw_sha256": "797173a310ed7df0bca01c2eb54232f6c81a026eda730fa3eae35f358f18e92e",
+          "build_receipt_sha256": "a73dae208a590234283125c37a4aa9494e68e2eb27ceb52be7bb070dc28bf574",
+          "actual_native_source_inventory_sha256": "4e714b5e6d40bef686639a5f6f0a51323e2c66f449984de76651a67955d331a1"
+        },
+        {
+          "test_name": "additional298 reciprocal capsule geometry",
+          "checks": 298,
+          "failures": 0,
+          "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+          "build_receipt_sha256": "a73dae208a590234283125c37a4aa9494e68e2eb27ceb52be7bb070dc28bf574",
+          "actual_native_source_inventory_sha256": "4e714b5e6d40bef686639a5f6f0a51323e2c66f449984de76651a67955d331a1"
+        }
+      ],
+      "query_counts": null,
+      "normal_refresh_counts": null,
+      "matched_cost": {
+        "schema_version": 1,
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "baseline_binary_sha256": "8db02bb92e56aa06e69bb74b3e6300cca8c2c9d4524d72f32ab20849308893e3",
+        "candidate_binary_sha256": "972d192f34931a753f3105f5a4fc338937caf73fabdf7d8998cc7c95c065962d",
+        "baseline_source": {
+          "commit": "7a283673f2c8570d5b9ddad6577d542ad00a1ea2",
+          "tree": "4537c5d2cd4d67669573f8606b83317a463b4d62",
+          "dirty": false
+        },
+        "candidate_source": {
+          "commit": "7b8b8f59ed473a9ed177a2a805d75dd23be918d0",
+          "tree": "7b836e58d08202a3ec29be188d20493927ce8246",
+          "dirty": false
+        },
+        "candidate_derivation": "empty-capsule",
+        "measurements": [
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "baseline",
+            "elapsed_s": 2.8261231730000134,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 0,
+            "warmup": true,
+            "label": "candidate",
+            "elapsed_s": 2.8669360789999985,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.8884260209999866,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 1,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.878044786999993,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.8471739310000146,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 2,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.790759231999999,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.81323835500001,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          },
+          {
+            "cycle": 3,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.7951729780000107,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "baseline",
+            "elapsed_s": 2.8851551630000074,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 54 adverse checks\n"
+          },
+          {
+            "cycle": 4,
+            "warmup": false,
+            "label": "candidate",
+            "elapsed_s": 2.789442885999989,
+            "actual_exit": 1,
+            "stderr": "operational native geometry: 198 scenarios, 990 checks, 43 adverse checks\n"
+          }
+        ],
+        "medians_s": {
+          "baseline": 2.862609359000004,
+          "candidate": 2.8019987935000046
+        },
+        "candidate_to_baseline_median_ratio": 0.9788268122196133
+      }
+    }
+  ],
+  "director_decision": "D043 rejects both composed variants for global selection: retained per-case penetration regressions. The narrowed variant includes broad empty-manifold recycling; normal refresh alone is not the cause. Capsule-applicable scope isolation is a separate experiment."
+}
