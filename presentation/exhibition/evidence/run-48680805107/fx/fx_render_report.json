@@ -1,0 +1,63 @@
+{
+	"checks": 7,
+	"failures": [
+		"transparent cutout half reveals rear hologram",
+		"front hologram appears ahead of bulkhead"
+	],
+	"fx_statistics": {
+		"accepted_events": 0,
+		"active_transients": 0,
+		"debris_capacity": 12,
+		"dropped_transients": 0,
+		"enabled": true,
+		"environment_id": "test:all_spatial_fx",
+		"fog_capacity": 2,
+		"light_budget": 12,
+		"light_capacity": 6,
+		"node_count": 30,
+		"particle_budget": 6144,
+		"particle_capacity": 720,
+		"quality": "high",
+		"region_count": 11,
+		"rejected_events": 0,
+		"rejection_reasons": {},
+		"retained_pool_slots": 0,
+		"retired_effects": 0,
+		"simulation_authority": false,
+		"tracked_event_sources": 0,
+		"tracked_snapshot_sources": 0
+	},
+	"hardware_performance_acceptance": "NOT_MEASURED_BY_THIS_PROBE",
+	"mean_viewport_rgb_difference": {
+		"behind_opaque_half": 0.0,
+		"behind_open_half": 0.0,
+		"in_front_of_opaque_half": 0.0
+	},
+	"renderer": {
+		"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+		"api_version": "1.4.318",
+		"classification": "software_rendered",
+		"cpu": "Intel(R) Xeon(R) 6975P-C",
+		"cpu_threads": 4,
+		"device_type": 4,
+		"display_server": "X11",
+		"engine_version": {
+			"build": "official",
+			"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+			"hex": 263938,
+			"major": 4,
+			"minor": 7,
+			"patch": 2,
+			"status": "stable",
+			"string": "4.7.2-stable (official)",
+			"timestamp": 0
+		},
+		"hardware_acceptance_claimed": false,
+		"os": "Linux",
+		"rendering_method": "forward_plus",
+		"vendor": "Unknown"
+	},
+	"schema_version": 1,
+	"scope": "Real cutout/depth ordering with rendered hologram; all FX materials exercised in gallery.",
+	"test": "fx_render_probe"
+}
