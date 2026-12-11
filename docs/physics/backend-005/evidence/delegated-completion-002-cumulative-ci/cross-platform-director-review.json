@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "status": "COMPARABLE_SOURCE_SCOPED_PASSES_GLOBAL_PHYSICS_REJECTED_D031",
+  "source": {
+    "commit": "783194e1d51a4d90044822ea941452f90aaadaa8",
+    "tree": "bf109a39a290b4372083fbf82add06d0e35971ba",
+    "dirty": false
+  },
+  "physical_source_equal_to": "bf0f6e15d832aac19f76c39a9f5760a8ac40b807",
+  "source_archive_files": 1137,
+  "byte_identical_files": 1136,
+  "all_rust_files_byte_identical": true,
+  "only_differing_file": "wrapper/Cargo.toml",
+  "differences_limited_to_generated_absolute_dependency_paths": [
+    {
+      "crate": "rapier2d",
+      "linux": "/home/runner/work/_temp/es-cumulative-build/sources/rapier2d",
+      "windows": "D:\\a\\_temp\\es-cumulative-build\\sources\\rapier2d"
+    },
+    {
+      "crate": "rapier3d",
+      "linux": "/home/runner/work/_temp/es-cumulative-build/sources/rapier3d",
+      "windows": "D:\\a\\_temp\\es-cumulative-build\\sources\\rapier3d"
+    },
+    {
+      "crate": "parry3d",
+      "linux": "/home/runner/work/_temp/es-cumulative-build/sources/parry3d",
+      "windows": "D:\\a\\_temp\\es-cumulative-build\\sources\\parry3d"
+    }
+  ],
+  "Cargo_semantics_after_explicit_path_only_mapping_equal": true,
+  "feature_unions_equal": true,
+  "selector_configuration": {
+    "mode": "capsule-bvh",
+    "momentum_mode": "state-joints-v2",
+    "engine_version": "4.7.2-stable",
+    "empty_contact_recycle": false,
+    "relative_rotation_3d": false,
+    "gap_continuation_3d": false,
+    "capsule_support_3d": false,
+    "native_scheduling_changed": true
+  },
+  "artifacts": [
+    {
+      "platform": "linux",
+      "artifact_id": 16553185692,
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48835327565/artifacts/16553185692",
+      "outer_sha256": "6baff83478065321c43ec1cdc9b7bafe59eded9410fb453a87ecbd371a5db92c",
+      "native_manifest_sha256": "b96ae1fdfc6e310cb1f1b8c0901076a66641e725bb12bf62e66cad2e71301924",
+      "actual_required_checks": 1910,
+      "actual_required_failures": 0,
+      "exact_native_positive_checks": 114,
+      "exact_native_positive_failures": 0,
+      "gyro_off_passing_checks": 4,
+      "gyro_off_deliberate_failures": 2,
+      "application_collision_checks": 3737,
+      "application_collision_failures": 2,
+      "actual_failed_checks": [
+        [
+          "cutter-broadside-60",
+          [
+            "ERROR: ES moving CCD: 3d_head_on_28.0_angular_momentum measured=0.00124637316912"
+          ]
+        ],
+        [
+          "cutter-broadside-120",
+          [
+            "ERROR: ES moving CCD: 3d_head_on_28.0_angular_momentum measured=0.00147118780296"
+          ]
+        ]
+      ],
+      "repeated_launches": 12,
+      "repeated_checks": 3618,
+      "timeouts": 0,
+      "portable_payload_files_verified": 483,
+      "ci_ordinary_export": {
+        "actor_authorities": 1,
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 7,
+        "engine": "4.7.2-stable (official)",
+        "failures": 0,
+        "is_exported": true,
+        "physical_dock": true,
+        "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "reciprocal_support_active": false,
+        "reciprocal_support_requested": false,
+        "scene_initialized": true,
+        "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+        "suite": "export"
+      },
+      "ci_reciprocal_export": {
+        "actor_authorities": 1,
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 7,
+        "engine": "4.7.2-stable (official)",
+        "failures": 0,
+        "is_exported": true,
+        "physical_dock": true,
+        "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "reciprocal_support_active": true,
+        "reciprocal_support_requested": true,
+        "scene_initialized": true,
+        "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+        "suite": "export"
+      }
+    },
+    {
+      "platform": "windows",
+      "artifact_id": 16552944136,
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48835327565/artifacts/16552944136",
+      "outer_sha256": "8eb555acb91df2cbbe823aa2b73505ff2731c6944fe4d1d0d31e60ee2e04a456",
+      "native_manifest_sha256": "37f1971da8d8f273c1825b4269c36b0f4a6586b2c0512ca7214b6bf1820f4a29",
+      "actual_required_checks": 1910,
+      "actual_required_failures": 0,
+      "exact_native_positive_checks": 114,
+      "exact_native_positive_failures": 0,
+      "gyro_off_passing_checks": 4,
+      "gyro_off_deliberate_failures": 2,
+      "application_collision_checks": 3737,
+      "application_collision_failures": 2,
+      "actual_failed_checks": [
+        [
+          "cutter-broadside-60",
+          [
+            "ERROR: ES moving CCD: 3d_head_on_28.0_angular_momentum measured=0.00124637316912"
+          ]
+        ],
+        [
+          "cutter-broadside-120",
+          [
+            "ERROR: ES moving CCD: 3d_head_on_28.0_angular_momentum measured=0.00147118780296"
+          ]
+        ]
+      ],
+      "repeated_launches": 12,
+      "repeated_checks": 3618,
+      "timeouts": 0,
+      "portable_payload_files_verified": 485,
+      "ci_ordinary_export": {
+        "actor_authorities": 1,
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 7,
+        "engine": "4.7.2-stable (official)",
+        "failures": 0,
+        "is_exported": true,
+        "physical_dock": true,
+        "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "reciprocal_support_active": false,
+        "reciprocal_support_requested": false,
+        "scene_initialized": true,
+        "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+        "suite": "export"
+      },
+      "ci_reciprocal_export": {
+        "actor_authorities": 1,
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 7,
+        "engine": "4.7.2-stable (official)",
+        "failures": 0,
+        "is_exported": true,
+        "physical_dock": true,
+        "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+        "reciprocal_support_active": true,
+        "reciprocal_support_requested": true,
+        "scene_initialized": true,
+        "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+        "suite": "export"
+      }
+    }
+  ],
+  "owner_hardware_acceptance": "NOT_RUN"
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-12-11T17:42:47.708963+00:00",
+  "recorded_utc": "2026-12-11T17:53:42.248578+00:00",
   "scope": "Fresh byte and provenance authentication of completed CI; CI suite results are not new local replays",
   "disposition": "EXPERIMENTAL_DRAFT_HOLD",
   "owner_hardware_acceptance": "NOT_RUN",
@@ -284,6 +284,294 @@
           "sha256": "de706f92fe70bc996353d2e3731423c0b1db9ae2c580742e3e5bee20453ce1d6",
           "bytes": 68074,
           "retained_gzip": "16553185692/portable__export-qualification.json.gz"
+        }
+      ],
+      "authentication": "PASS"
+    },
+    {
+      "artifact_id": 16552944136,
+      "artifact_name": "cumulative002-state-joints-v2-windows-2025",
+      "artifact_sha256": "8eb555acb91df2cbbe823aa2b73505ff2731c6944fe4d1d0d31e60ee2e04a456",
+      "source_commit": "783194e1d51a4d90044822ea941452f90aaadaa8",
+      "run_id": 48835327565,
+      "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48835327565/artifacts/16552944136",
+      "native_manifest_sha256": "37f1971da8d8f273c1825b4269c36b0f4a6586b2c0512ca7214b6bf1820f4a29",
+      "native_build": {
+        "path": "native/native-build.json",
+        "sha256": "eded9b928d96b19e8f1f7efd105c5d6fd2073e0b3306804fa3c6cd97a9f75ff9",
+        "bytes": 70734
+      },
+      "native_libraries": [
+        {
+          "path": "native/binaries/2d/runtime/godot_rapier.dll",
+          "sha256": "882bbac1f3e67a4934e651c1b4d3dbba67df5d6c248e250d79cf7655d8ca167b",
+          "bytes": 11399168
+        },
+        {
+          "path": "native/binaries/2d/editor/godot_rapier.dll",
+          "sha256": "5fac668f0e3798fb149eb4b58993e1bbe567ccd0d5fea729b6c9ceebdf5ef68b",
+          "bytes": 11474944
+        },
+        {
+          "path": "native/binaries/3d/runtime/godot_rapier.dll",
+          "sha256": "a366b4c46c839aa608baf2f02101c948f7af99341aa4ffd33a193b6596c3d040",
+          "bytes": 12683264
+        },
+        {
+          "path": "native/binaries/3d/editor/godot_rapier.dll",
+          "sha256": "0faecc7ae44a8c4b5bfc391cc6cd86c9fd274cc6e4319bb0f3fd5ec9a4db47aa",
+          "bytes": 12759040
+        }
+      ],
+      "source_witnesses_verified": 99,
+      "candidate": "es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+      "runtime_version": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+      "platform": "windows",
+      "source_tree": "bf109a39a290b4372083fbf82add06d0e35971ba",
+      "core": {
+        "status": "CORE_PASS",
+        "checks": 1633,
+        "failures": 0,
+        "native_identity": [
+          {
+            "backend_2d": "PhysicsServer2D",
+            "backend_3d": "PhysicsServer3D",
+            "checks": 5,
+            "configured_2d": "DEFAULT",
+            "configured_3d": "DEFAULT",
+            "editor_hint": true,
+            "engine": {
+              "build": "official",
+              "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+              "hex": 263938,
+              "major": 4,
+              "minor": 7,
+              "patch": 2,
+              "status": "stable",
+              "string": "4.7.2-stable (official)",
+              "timestamp": 0
+            },
+            "expected": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+            "extensions": [
+              "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+              "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+            ],
+            "failures": 0,
+            "identity_scope": "editor_registered_extension_classes",
+            "registered_2d": true,
+            "registered_3d": true,
+            "version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join"
+          },
+          {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 5,
+            "editor_hint": false,
+            "engine": {
+              "build": "official",
+              "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+              "hex": 263938,
+              "major": 4,
+              "minor": 7,
+              "patch": 2,
+              "status": "stable",
+              "string": "4.7.2-stable (official)",
+              "timestamp": 0
+            },
+            "expected": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+            "extensions": [
+              "res://addons/godot-rapier2d/godot-rapier2d.gdextension",
+              "res://addons/godot-rapier3d/godot-rapier3d.gdextension"
+            ],
+            "failures": 0,
+            "identity_scope": "active_runtime_physics_servers",
+            "registered_2d": true,
+            "registered_3d": true,
+            "version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+            "version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join"
+          }
+        ]
+      },
+      "full_collision": {
+        "checks": 3737,
+        "failures": 2,
+        "incoming_velocity_failures": 0
+      },
+      "native_original120": {
+        "ccd_mode": "exact-built-native-candidate",
+        "checks": 120,
+        "failed_checks": 2,
+        "nominal_cases_pass": true,
+        "gyro_enabled_free_control_pass": true,
+        "gyro_disabled_negative_control_retained": true
+      },
+      "actual_application": {
+        "status": "RUNTIME_REQUIRED_PASS",
+        "required_failures": [],
+        "cases": [
+          {
+            "suite": "actors_support_momentum",
+            "reciprocal": false,
+            "checks": 6,
+            "failures": 3,
+            "required": false
+          },
+          {
+            "suite": "actors_support_momentum",
+            "reciprocal": true,
+            "checks": 6,
+            "failures": 0,
+            "required": true
+          },
+          {
+            "suite": "actors_support_exchange_experiment",
+            "reciprocal": false,
+            "checks": 148,
+            "failures": 0,
+            "required": true
+          },
+          {
+            "suite": "support_exchange_005",
+            "reciprocal": true,
+            "checks": 102,
+            "failures": 0,
+            "required": true
+          },
+          {
+            "suite": "actors_soak",
+            "reciprocal": true,
+            "checks": 21,
+            "failures": 0,
+            "required": true
+          }
+        ]
+      },
+      "portable_archive": {
+        "path": "portable/ENTROPY-STATION-Physical-windows-4.7.2-stable-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-joi-37f1971da8d8.zip",
+        "sha256": "13bc2d4d889b82c7b8d80e1151d2b39ca7772acc1dc37b4c84192e0cba5c248e",
+        "bytes": 80271897
+      },
+      "export_ci": {
+        "status": "PASS",
+        "extracted_from_zip": true,
+        "extracted_path_contains_spaces": true,
+        "exported_result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 7,
+          "engine": "4.7.2-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+          "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+          "reciprocal_support_active": false,
+          "reciprocal_support_requested": false,
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        },
+        "reciprocal_exported_result": {
+          "actor_authorities": 1,
+          "backend_2d": "RapierPhysicsServer2D",
+          "backend_3d": "RapierPhysicsServer3D",
+          "checks": 7,
+          "engine": "4.7.2-stable (official)",
+          "failures": 0,
+          "is_exported": true,
+          "physical_dock": true,
+          "rapier_version_2d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+          "rapier_version_3d": "0.36.1-es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+          "reciprocal_support_active": true,
+          "reciprocal_support_requested": true,
+          "scene_initialized": true,
+          "source_scene": "res://scenes/laboratories/physical/expedition.tscn",
+          "suite": "export"
+        }
+      },
+      "portable_payload_files_verified": 485,
+      "portable_executable_and_libraries": [
+        {
+          "path": "EntropyStation/EntropyStation.console.exe",
+          "sha256": "52bdcae9068e8d23b840e5c63b0c1798ffe2cb66144e5c4bc7af11fb8c8600df",
+          "bytes": 188928
+        },
+        {
+          "path": "EntropyStation/EntropyStation.exe",
+          "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+          "bytes": 109268480
+        },
+        {
+          "path": "EntropyStation/EntropyStation.pck",
+          "sha256": "97e7a247c407d4183524aeb8bfcd3b3d6e263667dd3266d5b80665bbb77e6e3a",
+          "bytes": 1969484
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier2d.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "882bbac1f3e67a4934e651c1b4d3dbba67df5d6c248e250d79cf7655d8ca167b",
+          "bytes": 11399168
+        },
+        {
+          "path": "EntropyStation/libgodot_rapier3d.windows.x86_64-pc-windows-msvc.dll",
+          "sha256": "a366b4c46c839aa608baf2f02101c948f7af99341aa4ffd33a193b6596c3d040",
+          "bytes": 12683264
+        }
+      ],
+      "launchers": [
+        "EntropyStation/000PLAY.bat",
+        "EntropyStation/PLAY-COMPATIBILITY.bat",
+        "EntropyStation/PLAY-RECIPROCAL-SUPPORT.bat"
+      ],
+      "retained_reports": [
+        {
+          "original_path": "application/core/qualification.json",
+          "sha256": "61194f4c2aff7c1f77d9ab7e8b0f70b99e296d2d1a20f61ab2da03458588edb2",
+          "bytes": 331598,
+          "retained_gzip": "16552944136/application__core__qualification.json.gz"
+        },
+        {
+          "original_path": "application/momentum-runtime.json",
+          "sha256": "2051391039076b357e3b90432fc7991da557cc0144e44f3db4b036d670ce9b3d",
+          "bytes": 206143,
+          "retained_gzip": "16552944136/application__momentum-runtime.json.gz"
+        },
+        {
+          "original_path": "collision/collision005-qualification.json",
+          "sha256": "72160b9e026f7cf95be925d7971e338a1b5ba9ee521b11afce71d6986744d04f",
+          "bytes": 7099901,
+          "retained_gzip": "16552944136/collision__collision005-qualification.json.gz"
+        },
+        {
+          "original_path": "native/native-build.json",
+          "sha256": "eded9b928d96b19e8f1f7efd105c5d6fd2073e0b3306804fa3c6cd97a9f75ff9",
+          "bytes": 70734,
+          "retained_gzip": "16552944136/native__native-build.json.gz"
+        },
+        {
+          "original_path": "native/native-candidate.json",
+          "sha256": "37f1971da8d8f273c1825b4269c36b0f4a6586b2c0512ca7214b6bf1820f4a29",
+          "bytes": 20206,
+          "retained_gzip": "16552944136/native__native-candidate.json.gz"
+        },
+        {
+          "original_path": "native-oracle/momentum-build.json",
+          "sha256": "e2913e61e2e7f90b1a50ed0f57620d34bc7adfcb952614497938917735e969d0",
+          "bytes": 300980,
+          "retained_gzip": "16552944136/native-oracle__momentum-build.json.gz"
+        },
+        {
+          "original_path": "native-oracle/momentum-qualification.json",
+          "sha256": "5461e94d1c36fa15092a06978b817e111dc381d49329ce48e29ffac9b5f60805",
+          "bytes": 95701,
+          "retained_gzip": "16552944136/native-oracle__momentum-qualification.json.gz"
+        },
+        {
+          "original_path": "portable/export-qualification.json",
+          "sha256": "7b7dd2465bfcd6ed020e36b8d4ace9b1216227dda3209747cd81b01a9387f3ee",
+          "bytes": 70200,
+          "retained_gzip": "16552944136/portable__export-qualification.json.gz"
         }
       ],
       "authentication": "PASS"
