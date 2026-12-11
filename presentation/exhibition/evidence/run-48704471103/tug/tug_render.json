@@ -1,0 +1,1946 @@
+{
+	"check_count": 40,
+	"checks": [
+		{
+			"check": "integrated exhibition initializes",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "selected exterior exists",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "selected open-truss pack loads",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "original tug fixture configures in exact art frame",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual viewport readback 01-exterior-survey",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual full-HD image 01-exterior-survey",
+			"observed": [
+				1920,
+				1080
+			],
+			"passed": true
+		},
+		{
+			"check": "save 01-exterior-survey",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual viewport readback 02-survey-tug-closeup",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual full-HD image 02-survey-tug-closeup",
+			"observed": [
+				1920,
+				1080
+			],
+			"passed": true
+		},
+		{
+			"check": "save 02-survey-tug-closeup",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "rendered constructed hull input retires authored route",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "rendered handoff leaves input immutable",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual viewport readback 03-completed-pose-zero-throttle",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual full-HD image 03-completed-pose-zero-throttle",
+			"observed": [
+				1920,
+				1080
+			],
+			"passed": true
+		},
+		{
+			"check": "save 03-completed-pose-zero-throttle",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "rendered completed pose holds without extrapolation",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual FX-off suppresses lamp glass emission without allocating a material",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "authored near coupling has an opaque interior",
+			"observed": "(221, 736)",
+			"passed": true
+		},
+		{
+			"check": "completed fixture moves behind actual near machinery",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual viewport readback 04-occlusion-background-layer-on",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual full-HD image 04-occlusion-background-layer-on",
+			"observed": [
+				1920,
+				1080
+			],
+			"passed": true
+		},
+		{
+			"check": "save 04-occlusion-background-layer-on",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual viewport readback 05-occlusion-background-layer-off",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual full-HD image 05-occlusion-background-layer-off",
+			"observed": [
+				1920,
+				1080
+			],
+			"passed": true
+		},
+		{
+			"check": "save 05-occlusion-background-layer-off",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual viewport readback 06-tug-near-layer-hidden",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual full-HD image 06-tug-near-layer-hidden",
+			"observed": [
+				1920,
+				1080
+			],
+			"passed": true
+		},
+		{
+			"check": "save 06-tug-near-layer-hidden",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual viewport readback 07-tug-behind-near-coupling",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual full-HD image 07-tug-behind-near-coupling",
+			"observed": [
+				1920,
+				1080
+			],
+			"passed": true
+		},
+		{
+			"check": "save 07-tug-behind-near-coupling",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "live hull is present in the matched unobstructed view",
+			"observed": {
+				"claim": "Partial depth-tested occlusion of the live model, not complete vessel hiding.",
+				"hull_nominal_art_z_m": -3.0,
+				"hull_origin_sector_m": [
+					-12.4650373458862,
+					-3.31669497489929,
+					-3.0
+				],
+				"method": "Four matched images subtract background with/without the same real cutout layer; no synthetic actor-colour assumptions.",
+				"occluded_samples": 974,
+				"occluding_layer": "infrastructure",
+				"occluding_nominal_z_m": -0.8,
+				"potential_hull_samples": 3137,
+				"resources_after_retirement": {
+					"accepted_external": 2,
+					"active": false,
+					"actuator_aliases": {
+						"main": "main",
+						"trim": "trim"
+					},
+					"bound_entity_id": "",
+					"cached_nozzle_poses": 0,
+					"effects_enabled": false,
+					"environment_id": "",
+					"exhaust": {
+						"accepted_events": 8,
+						"active_transients": 0,
+						"debris_capacity": 0,
+						"dropped_transients": 0,
+						"enabled": false,
+						"environment_id": "es:orbital_approach",
+						"fog_capacity": 0,
+						"light_budget": 8,
+						"light_capacity": 0,
+						"node_count": 1,
+						"particle_budget": 3072,
+						"particle_capacity": 0,
+						"quality": "balanced",
+						"region_count": 0,
+						"rejected_events": 0,
+						"rejection_reasons": {},
+						"retained_pool_slots": 0,
+						"retired_effects": 0,
+						"simulation_authority": false,
+						"tracked_event_sources": 4,
+						"tracked_snapshot_sources": 4
+					},
+					"external_nozzle_source_capacity": 128,
+					"external_source_capacity": 64,
+					"extrapolation": false,
+					"fixture_active": false,
+					"fixture_generation": 1,
+					"fixture_handoffs": 1,
+					"fixture_tick": 91,
+					"last_rejection": "",
+					"maximum_local_lights": 3,
+					"maximum_nozzle_particles": 192,
+					"model": {},
+					"nozzle_throttles": {
+						"main": 0.0,
+						"trim": 0.0
+					},
+					"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+					"physics_bodies": 0,
+					"pose": {},
+					"quality": "balanced",
+					"rejected_external": 0,
+					"render_enabled": true,
+					"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+					"scene_retirements": 1,
+					"sector_id": "",
+					"simulation_authority": false,
+					"source_mode": "retired",
+					"tracked_external_nozzle_sources": 2,
+					"tracked_external_sources": 1
+				},
+				"resources_before_retirement": {
+					"accepted_external": 2,
+					"active": true,
+					"actuator_aliases": {
+						"main": "main",
+						"trim": "trim"
+					},
+					"bound_entity_id": "render-contract-fixture:survey-tug",
+					"cached_nozzle_poses": 2,
+					"effects_enabled": false,
+					"environment_id": "es:orbital_approach",
+					"exhaust": {
+						"accepted_events": 8,
+						"active_transients": 0,
+						"debris_capacity": 0,
+						"dropped_transients": 0,
+						"enabled": false,
+						"environment_id": "es:orbital_approach",
+						"fog_capacity": 0,
+						"light_budget": 8,
+						"light_capacity": 2,
+						"node_count": 7,
+						"particle_budget": 3072,
+						"particle_capacity": 124,
+						"quality": "balanced",
+						"region_count": 2,
+						"rejected_events": 0,
+						"rejection_reasons": {},
+						"retained_pool_slots": 0,
+						"retired_effects": 0,
+						"simulation_authority": false,
+						"tracked_event_sources": 4,
+						"tracked_snapshot_sources": 4
+					},
+					"external_nozzle_source_capacity": 128,
+					"external_source_capacity": 64,
+					"extrapolation": false,
+					"fixture_active": false,
+					"fixture_generation": 1,
+					"fixture_handoffs": 1,
+					"fixture_tick": 91,
+					"last_rejection": "",
+					"maximum_local_lights": 3,
+					"maximum_nozzle_particles": 192,
+					"model": {
+						"collision_shapes": 0,
+						"labels": 1,
+						"local_lights": 1,
+						"material_count_scope": "Explicit hull materials; engine font material is separate.",
+						"material_resources": 8,
+						"mesh_instances": 44,
+						"node_count": 47,
+						"original_geometry": true,
+						"per_frame_resource_construction": false,
+						"physics_bodies": 0,
+						"unique_mesh_resources": 37
+					},
+					"nozzle_throttles": {
+						"main": 0.0,
+						"trim": 0.0
+					},
+					"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+					"physics_bodies": 0,
+					"pose": {
+						"accepted": 4,
+						"authority": "presentation_only",
+						"automatic_interpolation": true,
+						"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+						"buffered_snapshots": 1,
+						"current_tick": 2,
+						"discontinuities": 3,
+						"entity_id": "render-contract-fixture:survey-tug",
+						"extrapolation": false,
+						"generation": 2,
+						"interpolation_period_s": 0.0166666666666667,
+						"live_model_available": true,
+						"rejected": 0,
+						"representation": "live_model",
+						"sprite_available": false,
+						"sprite_texture_count": 0
+					},
+					"quality": "balanced",
+					"rejected_external": 0,
+					"render_enabled": true,
+					"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+					"scene_retirements": 0,
+					"sector_id": "visual:es:orbital_approach",
+					"simulation_authority": false,
+					"source_mode": "completed_snapshot_input",
+					"tracked_external_nozzle_sources": 2,
+					"tracked_external_sources": 1
+				},
+				"roi_xywh": [
+					31,
+					611,
+					380,
+					250
+				],
+				"sample_stride_px": 2,
+				"source_alpha": 1.0,
+				"source_mask_pixel": [
+					221,
+					736
+				],
+				"surviving_samples": 2163,
+				"thresholds": {
+					"occluded_rgb_mean_max": 0.008,
+					"potential_rgb_mean": 0.04,
+					"visible_rgb_mean_min": 0.03
+				}
+			},
+			"passed": true
+		},
+		{
+			"check": "real cutout machinery occludes part of the live hull",
+			"observed": {
+				"claim": "Partial depth-tested occlusion of the live model, not complete vessel hiding.",
+				"hull_nominal_art_z_m": -3.0,
+				"hull_origin_sector_m": [
+					-12.4650373458862,
+					-3.31669497489929,
+					-3.0
+				],
+				"method": "Four matched images subtract background with/without the same real cutout layer; no synthetic actor-colour assumptions.",
+				"occluded_samples": 974,
+				"occluding_layer": "infrastructure",
+				"occluding_nominal_z_m": -0.8,
+				"potential_hull_samples": 3137,
+				"resources_after_retirement": {
+					"accepted_external": 2,
+					"active": false,
+					"actuator_aliases": {
+						"main": "main",
+						"trim": "trim"
+					},
+					"bound_entity_id": "",
+					"cached_nozzle_poses": 0,
+					"effects_enabled": false,
+					"environment_id": "",
+					"exhaust": {
+						"accepted_events": 8,
+						"active_transients": 0,
+						"debris_capacity": 0,
+						"dropped_transients": 0,
+						"enabled": false,
+						"environment_id": "es:orbital_approach",
+						"fog_capacity": 0,
+						"light_budget": 8,
+						"light_capacity": 0,
+						"node_count": 1,
+						"particle_budget": 3072,
+						"particle_capacity": 0,
+						"quality": "balanced",
+						"region_count": 0,
+						"rejected_events": 0,
+						"rejection_reasons": {},
+						"retained_pool_slots": 0,
+						"retired_effects": 0,
+						"simulation_authority": false,
+						"tracked_event_sources": 4,
+						"tracked_snapshot_sources": 4
+					},
+					"external_nozzle_source_capacity": 128,
+					"external_source_capacity": 64,
+					"extrapolation": false,
+					"fixture_active": false,
+					"fixture_generation": 1,
+					"fixture_handoffs": 1,
+					"fixture_tick": 91,
+					"last_rejection": "",
+					"maximum_local_lights": 3,
+					"maximum_nozzle_particles": 192,
+					"model": {},
+					"nozzle_throttles": {
+						"main": 0.0,
+						"trim": 0.0
+					},
+					"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+					"physics_bodies": 0,
+					"pose": {},
+					"quality": "balanced",
+					"rejected_external": 0,
+					"render_enabled": true,
+					"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+					"scene_retirements": 1,
+					"sector_id": "",
+					"simulation_authority": false,
+					"source_mode": "retired",
+					"tracked_external_nozzle_sources": 2,
+					"tracked_external_sources": 1
+				},
+				"resources_before_retirement": {
+					"accepted_external": 2,
+					"active": true,
+					"actuator_aliases": {
+						"main": "main",
+						"trim": "trim"
+					},
+					"bound_entity_id": "render-contract-fixture:survey-tug",
+					"cached_nozzle_poses": 2,
+					"effects_enabled": false,
+					"environment_id": "es:orbital_approach",
+					"exhaust": {
+						"accepted_events": 8,
+						"active_transients": 0,
+						"debris_capacity": 0,
+						"dropped_transients": 0,
+						"enabled": false,
+						"environment_id": "es:orbital_approach",
+						"fog_capacity": 0,
+						"light_budget": 8,
+						"light_capacity": 2,
+						"node_count": 7,
+						"particle_budget": 3072,
+						"particle_capacity": 124,
+						"quality": "balanced",
+						"region_count": 2,
+						"rejected_events": 0,
+						"rejection_reasons": {},
+						"retained_pool_slots": 0,
+						"retired_effects": 0,
+						"simulation_authority": false,
+						"tracked_event_sources": 4,
+						"tracked_snapshot_sources": 4
+					},
+					"external_nozzle_source_capacity": 128,
+					"external_source_capacity": 64,
+					"extrapolation": false,
+					"fixture_active": false,
+					"fixture_generation": 1,
+					"fixture_handoffs": 1,
+					"fixture_tick": 91,
+					"last_rejection": "",
+					"maximum_local_lights": 3,
+					"maximum_nozzle_particles": 192,
+					"model": {
+						"collision_shapes": 0,
+						"labels": 1,
+						"local_lights": 1,
+						"material_count_scope": "Explicit hull materials; engine font material is separate.",
+						"material_resources": 8,
+						"mesh_instances": 44,
+						"node_count": 47,
+						"original_geometry": true,
+						"per_frame_resource_construction": false,
+						"physics_bodies": 0,
+						"unique_mesh_resources": 37
+					},
+					"nozzle_throttles": {
+						"main": 0.0,
+						"trim": 0.0
+					},
+					"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+					"physics_bodies": 0,
+					"pose": {
+						"accepted": 4,
+						"authority": "presentation_only",
+						"automatic_interpolation": true,
+						"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+						"buffered_snapshots": 1,
+						"current_tick": 2,
+						"discontinuities": 3,
+						"entity_id": "render-contract-fixture:survey-tug",
+						"extrapolation": false,
+						"generation": 2,
+						"interpolation_period_s": 0.0166666666666667,
+						"live_model_available": true,
+						"rejected": 0,
+						"representation": "live_model",
+						"sprite_available": false,
+						"sprite_texture_count": 0
+					},
+					"quality": "balanced",
+					"rejected_external": 0,
+					"render_enabled": true,
+					"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+					"scene_retirements": 0,
+					"sector_id": "visual:es:orbital_approach",
+					"simulation_authority": false,
+					"source_mode": "completed_snapshot_input",
+					"tracked_external_nozzle_sources": 2,
+					"tracked_external_sources": 1
+				},
+				"roi_xywh": [
+					31,
+					611,
+					380,
+					250
+				],
+				"sample_stride_px": 2,
+				"source_alpha": 1.0,
+				"source_mask_pixel": [
+					221,
+					736
+				],
+				"surviving_samples": 2163,
+				"thresholds": {
+					"occluded_rgb_mean_max": 0.008,
+					"potential_rgb_mean": 0.04,
+					"visible_rgb_mean_min": 0.03
+				}
+			},
+			"passed": true
+		},
+		{
+			"check": "open structure preserves visible hull around the occluder",
+			"observed": {
+				"claim": "Partial depth-tested occlusion of the live model, not complete vessel hiding.",
+				"hull_nominal_art_z_m": -3.0,
+				"hull_origin_sector_m": [
+					-12.4650373458862,
+					-3.31669497489929,
+					-3.0
+				],
+				"method": "Four matched images subtract background with/without the same real cutout layer; no synthetic actor-colour assumptions.",
+				"occluded_samples": 974,
+				"occluding_layer": "infrastructure",
+				"occluding_nominal_z_m": -0.8,
+				"potential_hull_samples": 3137,
+				"resources_after_retirement": {
+					"accepted_external": 2,
+					"active": false,
+					"actuator_aliases": {
+						"main": "main",
+						"trim": "trim"
+					},
+					"bound_entity_id": "",
+					"cached_nozzle_poses": 0,
+					"effects_enabled": false,
+					"environment_id": "",
+					"exhaust": {
+						"accepted_events": 8,
+						"active_transients": 0,
+						"debris_capacity": 0,
+						"dropped_transients": 0,
+						"enabled": false,
+						"environment_id": "es:orbital_approach",
+						"fog_capacity": 0,
+						"light_budget": 8,
+						"light_capacity": 0,
+						"node_count": 1,
+						"particle_budget": 3072,
+						"particle_capacity": 0,
+						"quality": "balanced",
+						"region_count": 0,
+						"rejected_events": 0,
+						"rejection_reasons": {},
+						"retained_pool_slots": 0,
+						"retired_effects": 0,
+						"simulation_authority": false,
+						"tracked_event_sources": 4,
+						"tracked_snapshot_sources": 4
+					},
+					"external_nozzle_source_capacity": 128,
+					"external_source_capacity": 64,
+					"extrapolation": false,
+					"fixture_active": false,
+					"fixture_generation": 1,
+					"fixture_handoffs": 1,
+					"fixture_tick": 91,
+					"last_rejection": "",
+					"maximum_local_lights": 3,
+					"maximum_nozzle_particles": 192,
+					"model": {},
+					"nozzle_throttles": {
+						"main": 0.0,
+						"trim": 0.0
+					},
+					"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+					"physics_bodies": 0,
+					"pose": {},
+					"quality": "balanced",
+					"rejected_external": 0,
+					"render_enabled": true,
+					"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+					"scene_retirements": 1,
+					"sector_id": "",
+					"simulation_authority": false,
+					"source_mode": "retired",
+					"tracked_external_nozzle_sources": 2,
+					"tracked_external_sources": 1
+				},
+				"resources_before_retirement": {
+					"accepted_external": 2,
+					"active": true,
+					"actuator_aliases": {
+						"main": "main",
+						"trim": "trim"
+					},
+					"bound_entity_id": "render-contract-fixture:survey-tug",
+					"cached_nozzle_poses": 2,
+					"effects_enabled": false,
+					"environment_id": "es:orbital_approach",
+					"exhaust": {
+						"accepted_events": 8,
+						"active_transients": 0,
+						"debris_capacity": 0,
+						"dropped_transients": 0,
+						"enabled": false,
+						"environment_id": "es:orbital_approach",
+						"fog_capacity": 0,
+						"light_budget": 8,
+						"light_capacity": 2,
+						"node_count": 7,
+						"particle_budget": 3072,
+						"particle_capacity": 124,
+						"quality": "balanced",
+						"region_count": 2,
+						"rejected_events": 0,
+						"rejection_reasons": {},
+						"retained_pool_slots": 0,
+						"retired_effects": 0,
+						"simulation_authority": false,
+						"tracked_event_sources": 4,
+						"tracked_snapshot_sources": 4
+					},
+					"external_nozzle_source_capacity": 128,
+					"external_source_capacity": 64,
+					"extrapolation": false,
+					"fixture_active": false,
+					"fixture_generation": 1,
+					"fixture_handoffs": 1,
+					"fixture_tick": 91,
+					"last_rejection": "",
+					"maximum_local_lights": 3,
+					"maximum_nozzle_particles": 192,
+					"model": {
+						"collision_shapes": 0,
+						"labels": 1,
+						"local_lights": 1,
+						"material_count_scope": "Explicit hull materials; engine font material is separate.",
+						"material_resources": 8,
+						"mesh_instances": 44,
+						"node_count": 47,
+						"original_geometry": true,
+						"per_frame_resource_construction": false,
+						"physics_bodies": 0,
+						"unique_mesh_resources": 37
+					},
+					"nozzle_throttles": {
+						"main": 0.0,
+						"trim": 0.0
+					},
+					"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+					"physics_bodies": 0,
+					"pose": {
+						"accepted": 4,
+						"authority": "presentation_only",
+						"automatic_interpolation": true,
+						"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+						"buffered_snapshots": 1,
+						"current_tick": 2,
+						"discontinuities": 3,
+						"entity_id": "render-contract-fixture:survey-tug",
+						"extrapolation": false,
+						"generation": 2,
+						"interpolation_period_s": 0.0166666666666667,
+						"live_model_available": true,
+						"rejected": 0,
+						"representation": "live_model",
+						"sprite_available": false,
+						"sprite_texture_count": 0
+					},
+					"quality": "balanced",
+					"rejected_external": 0,
+					"render_enabled": true,
+					"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+					"scene_retirements": 0,
+					"sector_id": "visual:es:orbital_approach",
+					"simulation_authority": false,
+					"source_mode": "completed_snapshot_input",
+					"tracked_external_nozzle_sources": 2,
+					"tracked_external_sources": 1
+				},
+				"roi_xywh": [
+					31,
+					611,
+					380,
+					250
+				],
+				"sample_stride_px": 2,
+				"source_alpha": 1.0,
+				"source_mask_pixel": [
+					221,
+					736
+				],
+				"surviving_samples": 2163,
+				"thresholds": {
+					"occluded_rgb_mean_max": 0.008,
+					"potential_rgb_mean": 0.04,
+					"visible_rgb_mean_min": 0.03
+				}
+			},
+			"passed": true
+		},
+		{
+			"check": "actual viewport readback 08-effective-data-view-suppression",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual full-HD image 08-effective-data-view-suppression",
+			"observed": [
+				1920,
+				1080
+			],
+			"passed": true
+		},
+		{
+			"check": "save 08-effective-data-view-suppression",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "effective data-view suppression restores the exact background",
+			"observed": {
+				"changed_samples": 0,
+				"mean_rgb_change_threshold": 0.003,
+				"sample_count": 129600,
+				"sample_stride_px": 4
+			},
+			"passed": true
+		},
+		{
+			"check": "visibility restoration retains requested FX-off state",
+			"observed": null,
+			"passed": true
+		},
+		{
+			"check": "actual rendered retirement releases live tug and exhaust nodes",
+			"observed": null,
+			"passed": true
+		}
+	],
+	"failures": [],
+	"git_commit_hint": "5bfd274c4b246b636493f83805b0adccfd10a3c1",
+	"hardware_performance_acceptance": "NOT_CLAIMED",
+	"images": [
+		{
+			"camera": {
+				"fov_degrees": 29.193151473999,
+				"position_m": [
+					0.0,
+					0.0,
+					32.0
+				],
+				"projection": 0,
+				"size_m": 16.6666660308838
+			},
+			"captured_us": 10256875,
+			"decoded_rgba8_sha256": "b1c3320e3c37c2c6c6f212c2f70bd17ee10dd7da3b23e99e7cb93b8894ee8231",
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "01-exterior-survey.png",
+			"purpose": "Original live SILT-9 fixture in the selected full-HD orbital art; all environment and tug effects enabled.",
+			"tug": {
+				"accepted_external": 0,
+				"active": true,
+				"actuator_aliases": {
+					"main": "main",
+					"trim": "trim"
+				},
+				"bound_entity_id": "visual-fixture:survey-tug",
+				"cached_nozzle_poses": 2,
+				"effects_enabled": true,
+				"environment_id": "es:orbital_approach",
+				"exhaust": {
+					"accepted_events": 4,
+					"active_transients": 0,
+					"debris_capacity": 0,
+					"dropped_transients": 0,
+					"enabled": true,
+					"environment_id": "es:orbital_approach",
+					"fog_capacity": 0,
+					"light_budget": 8,
+					"light_capacity": 2,
+					"node_count": 7,
+					"particle_budget": 3072,
+					"particle_capacity": 124,
+					"quality": "balanced",
+					"region_count": 2,
+					"rejected_events": 0,
+					"rejection_reasons": {},
+					"retained_pool_slots": 0,
+					"retired_effects": 0,
+					"simulation_authority": false,
+					"tracked_event_sources": 2,
+					"tracked_snapshot_sources": 2
+				},
+				"external_nozzle_source_capacity": 128,
+				"external_source_capacity": 64,
+				"extrapolation": false,
+				"fixture_active": true,
+				"fixture_generation": 1,
+				"fixture_handoffs": 0,
+				"fixture_tick": 91,
+				"last_rejection": "",
+				"maximum_local_lights": 3,
+				"maximum_nozzle_particles": 192,
+				"model": {
+					"collision_shapes": 0,
+					"labels": 1,
+					"local_lights": 1,
+					"material_count_scope": "Explicit hull materials; engine font material is separate.",
+					"material_resources": 8,
+					"mesh_instances": 44,
+					"node_count": 47,
+					"original_geometry": true,
+					"per_frame_resource_construction": false,
+					"physics_bodies": 0,
+					"unique_mesh_resources": 37
+				},
+				"nozzle_throttles": {
+					"main": 0.588215718932527,
+					"trim": 0.273033136293731
+				},
+				"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+				"physics_bodies": 0,
+				"pose": {
+					"accepted": 2,
+					"authority": "presentation_only",
+					"automatic_interpolation": true,
+					"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+					"buffered_snapshots": 2,
+					"current_tick": 91,
+					"discontinuities": 1,
+					"entity_id": "visual-fixture:survey-tug",
+					"extrapolation": false,
+					"generation": 1,
+					"interpolation_period_s": 0.0166666666666667,
+					"live_model_available": true,
+					"rejected": 0,
+					"representation": "live_model",
+					"sprite_available": false,
+					"sprite_texture_count": 0
+				},
+				"quality": "balanced",
+				"rejected_external": 0,
+				"render_enabled": true,
+				"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+				"scene_retirements": 0,
+				"sector_id": "visual:es:orbital_approach",
+				"simulation_authority": false,
+				"source_mode": "visual_fixture",
+				"tracked_external_nozzle_sources": 0,
+				"tracked_external_sources": 0
+			}
+		},
+		{
+			"camera": {
+				"fov_degrees": 29.193151473999,
+				"position_m": [
+					3.31167602539062,
+					-0.629600942134857,
+					15.5926284790039
+				],
+				"projection": 1,
+				"size_m": 4.19999980926514
+			},
+			"captured_us": 11574813,
+			"decoded_rgba8_sha256": "7284cccb44c7fc0b221d73b3aaca383acacd9187e28306d256a9b7ef6b41bcb1",
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "02-survey-tug-closeup.png",
+			"purpose": "Diagnostic live-model close view: weathered hull, repair straps, exposed couplings, lamp and two distinct nozzle throats.",
+			"tug": {
+				"accepted_external": 0,
+				"active": true,
+				"actuator_aliases": {
+					"main": "main",
+					"trim": "trim"
+				},
+				"bound_entity_id": "visual-fixture:survey-tug",
+				"cached_nozzle_poses": 2,
+				"effects_enabled": true,
+				"environment_id": "es:orbital_approach",
+				"exhaust": {
+					"accepted_events": 4,
+					"active_transients": 0,
+					"debris_capacity": 0,
+					"dropped_transients": 0,
+					"enabled": true,
+					"environment_id": "es:orbital_approach",
+					"fog_capacity": 0,
+					"light_budget": 8,
+					"light_capacity": 2,
+					"node_count": 7,
+					"particle_budget": 3072,
+					"particle_capacity": 124,
+					"quality": "balanced",
+					"region_count": 2,
+					"rejected_events": 0,
+					"rejection_reasons": {},
+					"retained_pool_slots": 0,
+					"retired_effects": 0,
+					"simulation_authority": false,
+					"tracked_event_sources": 2,
+					"tracked_snapshot_sources": 2
+				},
+				"external_nozzle_source_capacity": 128,
+				"external_source_capacity": 64,
+				"extrapolation": false,
+				"fixture_active": true,
+				"fixture_generation": 1,
+				"fixture_handoffs": 0,
+				"fixture_tick": 91,
+				"last_rejection": "",
+				"maximum_local_lights": 3,
+				"maximum_nozzle_particles": 192,
+				"model": {
+					"collision_shapes": 0,
+					"labels": 1,
+					"local_lights": 1,
+					"material_count_scope": "Explicit hull materials; engine font material is separate.",
+					"material_resources": 8,
+					"mesh_instances": 44,
+					"node_count": 47,
+					"original_geometry": true,
+					"per_frame_resource_construction": false,
+					"physics_bodies": 0,
+					"unique_mesh_resources": 37
+				},
+				"nozzle_throttles": {
+					"main": 0.588215718932527,
+					"trim": 0.273033136293731
+				},
+				"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+				"physics_bodies": 0,
+				"pose": {
+					"accepted": 2,
+					"authority": "presentation_only",
+					"automatic_interpolation": true,
+					"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+					"buffered_snapshots": 2,
+					"current_tick": 91,
+					"discontinuities": 1,
+					"entity_id": "visual-fixture:survey-tug",
+					"extrapolation": false,
+					"generation": 1,
+					"interpolation_period_s": 0.0166666666666667,
+					"live_model_available": true,
+					"rejected": 0,
+					"representation": "live_model",
+					"sprite_available": false,
+					"sprite_texture_count": 0
+				},
+				"quality": "balanced",
+				"rejected_external": 0,
+				"render_enabled": true,
+				"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+				"scene_retirements": 0,
+				"sector_id": "visual:es:orbital_approach",
+				"simulation_authority": false,
+				"source_mode": "visual_fixture",
+				"tracked_external_nozzle_sources": 0,
+				"tracked_external_sources": 0
+			}
+		},
+		{
+			"camera": {
+				"fov_degrees": 29.193151473999,
+				"position_m": [
+					3.31167602539062,
+					-0.629600942134857,
+					15.5926284790039
+				],
+				"projection": 1,
+				"size_m": 4.19999980926514
+			},
+			"captured_us": 12862914,
+			"decoded_rgba8_sha256": "44fa6359d1ab9d00e2938b9140490ed20bc1f61bea07d12e402e606da740642e",
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "03-completed-pose-zero-throttle.png",
+			"purpose": "Same completed hull pose with absent actuations; both exhausts and nozzle illumination shut down. Input is a constructed contract fixture, not physical simulation.",
+			"tug": {
+				"accepted_external": 1,
+				"active": true,
+				"actuator_aliases": {
+					"main": "main",
+					"trim": "trim"
+				},
+				"bound_entity_id": "render-contract-fixture:survey-tug",
+				"cached_nozzle_poses": 2,
+				"effects_enabled": true,
+				"environment_id": "es:orbital_approach",
+				"exhaust": {
+					"accepted_events": 6,
+					"active_transients": 0,
+					"debris_capacity": 0,
+					"dropped_transients": 0,
+					"enabled": true,
+					"environment_id": "es:orbital_approach",
+					"fog_capacity": 0,
+					"light_budget": 8,
+					"light_capacity": 2,
+					"node_count": 7,
+					"particle_budget": 3072,
+					"particle_capacity": 124,
+					"quality": "balanced",
+					"region_count": 2,
+					"rejected_events": 0,
+					"rejection_reasons": {},
+					"retained_pool_slots": 0,
+					"retired_effects": 0,
+					"simulation_authority": false,
+					"tracked_event_sources": 4,
+					"tracked_snapshot_sources": 4
+				},
+				"external_nozzle_source_capacity": 128,
+				"external_source_capacity": 64,
+				"extrapolation": false,
+				"fixture_active": false,
+				"fixture_generation": 1,
+				"fixture_handoffs": 1,
+				"fixture_tick": 91,
+				"last_rejection": "",
+				"maximum_local_lights": 3,
+				"maximum_nozzle_particles": 192,
+				"model": {
+					"collision_shapes": 0,
+					"labels": 1,
+					"local_lights": 1,
+					"material_count_scope": "Explicit hull materials; engine font material is separate.",
+					"material_resources": 8,
+					"mesh_instances": 44,
+					"node_count": 47,
+					"original_geometry": true,
+					"per_frame_resource_construction": false,
+					"physics_bodies": 0,
+					"unique_mesh_resources": 37
+				},
+				"nozzle_throttles": {
+					"main": 0.0,
+					"trim": 0.0
+				},
+				"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+				"physics_bodies": 0,
+				"pose": {
+					"accepted": 3,
+					"authority": "presentation_only",
+					"automatic_interpolation": true,
+					"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+					"buffered_snapshots": 1,
+					"current_tick": 1,
+					"discontinuities": 2,
+					"entity_id": "render-contract-fixture:survey-tug",
+					"extrapolation": false,
+					"generation": 1,
+					"interpolation_period_s": 0.0166666666666667,
+					"live_model_available": true,
+					"rejected": 0,
+					"representation": "live_model",
+					"sprite_available": false,
+					"sprite_texture_count": 0
+				},
+				"quality": "balanced",
+				"rejected_external": 0,
+				"render_enabled": true,
+				"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+				"scene_retirements": 0,
+				"sector_id": "visual:es:orbital_approach",
+				"simulation_authority": false,
+				"source_mode": "completed_snapshot_input",
+				"tracked_external_nozzle_sources": 2,
+				"tracked_external_sources": 1
+			}
+		},
+		{
+			"camera": {
+				"fov_degrees": 29.193151473999,
+				"position_m": [
+					0.0,
+					0.0,
+					32.0
+				],
+				"projection": 0,
+				"size_m": 4.19999980926514
+			},
+			"captured_us": 13974913,
+			"decoded_rgba8_sha256": "1bf85ed9d32e1518f2dd15fa8f522bf0bde35a071acc24c052d9fa78d3a60e32",
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "04-occlusion-background-layer-on.png",
+			"purpose": "Exact baseline with real near coupling and hidden tug; effects and shadows suppressed only for differential qualification.",
+			"tug": {
+				"accepted_external": 2,
+				"active": true,
+				"actuator_aliases": {
+					"main": "main",
+					"trim": "trim"
+				},
+				"bound_entity_id": "render-contract-fixture:survey-tug",
+				"cached_nozzle_poses": 2,
+				"effects_enabled": false,
+				"environment_id": "es:orbital_approach",
+				"exhaust": {
+					"accepted_events": 8,
+					"active_transients": 0,
+					"debris_capacity": 0,
+					"dropped_transients": 0,
+					"enabled": false,
+					"environment_id": "es:orbital_approach",
+					"fog_capacity": 0,
+					"light_budget": 8,
+					"light_capacity": 2,
+					"node_count": 7,
+					"particle_budget": 3072,
+					"particle_capacity": 124,
+					"quality": "balanced",
+					"region_count": 2,
+					"rejected_events": 0,
+					"rejection_reasons": {},
+					"retained_pool_slots": 0,
+					"retired_effects": 0,
+					"simulation_authority": false,
+					"tracked_event_sources": 4,
+					"tracked_snapshot_sources": 4
+				},
+				"external_nozzle_source_capacity": 128,
+				"external_source_capacity": 64,
+				"extrapolation": false,
+				"fixture_active": false,
+				"fixture_generation": 1,
+				"fixture_handoffs": 1,
+				"fixture_tick": 91,
+				"last_rejection": "",
+				"maximum_local_lights": 3,
+				"maximum_nozzle_particles": 192,
+				"model": {
+					"collision_shapes": 0,
+					"labels": 1,
+					"local_lights": 1,
+					"material_count_scope": "Explicit hull materials; engine font material is separate.",
+					"material_resources": 8,
+					"mesh_instances": 44,
+					"node_count": 47,
+					"original_geometry": true,
+					"per_frame_resource_construction": false,
+					"physics_bodies": 0,
+					"unique_mesh_resources": 37
+				},
+				"nozzle_throttles": {
+					"main": 0.0,
+					"trim": 0.0
+				},
+				"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+				"physics_bodies": 0,
+				"pose": {
+					"accepted": 4,
+					"authority": "presentation_only",
+					"automatic_interpolation": true,
+					"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+					"buffered_snapshots": 1,
+					"current_tick": 2,
+					"discontinuities": 3,
+					"entity_id": "render-contract-fixture:survey-tug",
+					"extrapolation": false,
+					"generation": 2,
+					"interpolation_period_s": 0.0166666666666667,
+					"live_model_available": true,
+					"rejected": 0,
+					"representation": "live_model",
+					"sprite_available": false,
+					"sprite_texture_count": 0
+				},
+				"quality": "balanced",
+				"rejected_external": 0,
+				"render_enabled": false,
+				"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+				"scene_retirements": 0,
+				"sector_id": "visual:es:orbital_approach",
+				"simulation_authority": false,
+				"source_mode": "completed_snapshot_input",
+				"tracked_external_nozzle_sources": 2,
+				"tracked_external_sources": 1
+			}
+		},
+		{
+			"camera": {
+				"fov_degrees": 29.193151473999,
+				"position_m": [
+					0.0,
+					0.0,
+					32.0
+				],
+				"projection": 0,
+				"size_m": 4.19999980926514
+			},
+			"captured_us": 14985113,
+			"decoded_rgba8_sha256": "27b072f14567835d7881ecb06d9b5ae4ac6d0e672baa2c30fc17925f73eafb78",
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "05-occlusion-background-layer-off.png",
+			"purpose": "Matched baseline with the independently authored near coupling layer hidden.",
+			"tug": {
+				"accepted_external": 2,
+				"active": true,
+				"actuator_aliases": {
+					"main": "main",
+					"trim": "trim"
+				},
+				"bound_entity_id": "render-contract-fixture:survey-tug",
+				"cached_nozzle_poses": 2,
+				"effects_enabled": false,
+				"environment_id": "es:orbital_approach",
+				"exhaust": {
+					"accepted_events": 8,
+					"active_transients": 0,
+					"debris_capacity": 0,
+					"dropped_transients": 0,
+					"enabled": false,
+					"environment_id": "es:orbital_approach",
+					"fog_capacity": 0,
+					"light_budget": 8,
+					"light_capacity": 2,
+					"node_count": 7,
+					"particle_budget": 3072,
+					"particle_capacity": 124,
+					"quality": "balanced",
+					"region_count": 2,
+					"rejected_events": 0,
+					"rejection_reasons": {},
+					"retained_pool_slots": 0,
+					"retired_effects": 0,
+					"simulation_authority": false,
+					"tracked_event_sources": 4,
+					"tracked_snapshot_sources": 4
+				},
+				"external_nozzle_source_capacity": 128,
+				"external_source_capacity": 64,
+				"extrapolation": false,
+				"fixture_active": false,
+				"fixture_generation": 1,
+				"fixture_handoffs": 1,
+				"fixture_tick": 91,
+				"last_rejection": "",
+				"maximum_local_lights": 3,
+				"maximum_nozzle_particles": 192,
+				"model": {
+					"collision_shapes": 0,
+					"labels": 1,
+					"local_lights": 1,
+					"material_count_scope": "Explicit hull materials; engine font material is separate.",
+					"material_resources": 8,
+					"mesh_instances": 44,
+					"node_count": 47,
+					"original_geometry": true,
+					"per_frame_resource_construction": false,
+					"physics_bodies": 0,
+					"unique_mesh_resources": 37
+				},
+				"nozzle_throttles": {
+					"main": 0.0,
+					"trim": 0.0
+				},
+				"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+				"physics_bodies": 0,
+				"pose": {
+					"accepted": 4,
+					"authority": "presentation_only",
+					"automatic_interpolation": true,
+					"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+					"buffered_snapshots": 1,
+					"current_tick": 2,
+					"discontinuities": 3,
+					"entity_id": "render-contract-fixture:survey-tug",
+					"extrapolation": false,
+					"generation": 2,
+					"interpolation_period_s": 0.0166666666666667,
+					"live_model_available": true,
+					"rejected": 0,
+					"representation": "live_model",
+					"sprite_available": false,
+					"sprite_texture_count": 0
+				},
+				"quality": "balanced",
+				"rejected_external": 0,
+				"render_enabled": false,
+				"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+				"scene_retirements": 0,
+				"sector_id": "visual:es:orbital_approach",
+				"simulation_authority": false,
+				"source_mode": "completed_snapshot_input",
+				"tracked_external_nozzle_sources": 2,
+				"tracked_external_sources": 1
+			}
+		},
+		{
+			"camera": {
+				"fov_degrees": 29.193151473999,
+				"position_m": [
+					0.0,
+					0.0,
+					32.0
+				],
+				"projection": 0,
+				"size_m": 4.19999980926514
+			},
+			"captured_us": 16026286,
+			"decoded_rgba8_sha256": "453bbc137078e5752478f92c1baef9604c24d5965816f576c09af325637e463e",
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "06-tug-near-layer-hidden.png",
+			"purpose": "Live tug at z=-3m; coupling layer hidden to expose its full projected contribution.",
+			"tug": {
+				"accepted_external": 2,
+				"active": true,
+				"actuator_aliases": {
+					"main": "main",
+					"trim": "trim"
+				},
+				"bound_entity_id": "render-contract-fixture:survey-tug",
+				"cached_nozzle_poses": 2,
+				"effects_enabled": false,
+				"environment_id": "es:orbital_approach",
+				"exhaust": {
+					"accepted_events": 8,
+					"active_transients": 0,
+					"debris_capacity": 0,
+					"dropped_transients": 0,
+					"enabled": false,
+					"environment_id": "es:orbital_approach",
+					"fog_capacity": 0,
+					"light_budget": 8,
+					"light_capacity": 2,
+					"node_count": 7,
+					"particle_budget": 3072,
+					"particle_capacity": 124,
+					"quality": "balanced",
+					"region_count": 2,
+					"rejected_events": 0,
+					"rejection_reasons": {},
+					"retained_pool_slots": 0,
+					"retired_effects": 0,
+					"simulation_authority": false,
+					"tracked_event_sources": 4,
+					"tracked_snapshot_sources": 4
+				},
+				"external_nozzle_source_capacity": 128,
+				"external_source_capacity": 64,
+				"extrapolation": false,
+				"fixture_active": false,
+				"fixture_generation": 1,
+				"fixture_handoffs": 1,
+				"fixture_tick": 91,
+				"last_rejection": "",
+				"maximum_local_lights": 3,
+				"maximum_nozzle_particles": 192,
+				"model": {
+					"collision_shapes": 0,
+					"labels": 1,
+					"local_lights": 1,
+					"material_count_scope": "Explicit hull materials; engine font material is separate.",
+					"material_resources": 8,
+					"mesh_instances": 44,
+					"node_count": 47,
+					"original_geometry": true,
+					"per_frame_resource_construction": false,
+					"physics_bodies": 0,
+					"unique_mesh_resources": 37
+				},
+				"nozzle_throttles": {
+					"main": 0.0,
+					"trim": 0.0
+				},
+				"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+				"physics_bodies": 0,
+				"pose": {
+					"accepted": 4,
+					"authority": "presentation_only",
+					"automatic_interpolation": true,
+					"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+					"buffered_snapshots": 1,
+					"current_tick": 2,
+					"discontinuities": 3,
+					"entity_id": "render-contract-fixture:survey-tug",
+					"extrapolation": false,
+					"generation": 2,
+					"interpolation_period_s": 0.0166666666666667,
+					"live_model_available": true,
+					"rejected": 0,
+					"representation": "live_model",
+					"sprite_available": false,
+					"sprite_texture_count": 0
+				},
+				"quality": "balanced",
+				"rejected_external": 0,
+				"render_enabled": true,
+				"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+				"scene_retirements": 0,
+				"sector_id": "visual:es:orbital_approach",
+				"simulation_authority": false,
+				"source_mode": "completed_snapshot_input",
+				"tracked_external_nozzle_sources": 2,
+				"tracked_external_sources": 1
+			}
+		},
+		{
+			"camera": {
+				"fov_degrees": 29.193151473999,
+				"position_m": [
+					0.0,
+					0.0,
+					32.0
+				],
+				"projection": 0,
+				"size_m": 4.19999980926514
+			},
+			"captured_us": 17113632,
+			"decoded_rgba8_sha256": "f32cf1cdd426e017bc64c2152ae02a2d252ade253b00a3e2af1ad00b23b949b2",
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "07-tug-behind-near-coupling.png",
+			"purpose": "Same live hull pose behind the selected cutout coupling at z=-0.8m. Partial occlusion is expected; the entire vessel need not disappear.",
+			"tug": {
+				"accepted_external": 2,
+				"active": true,
+				"actuator_aliases": {
+					"main": "main",
+					"trim": "trim"
+				},
+				"bound_entity_id": "render-contract-fixture:survey-tug",
+				"cached_nozzle_poses": 2,
+				"effects_enabled": false,
+				"environment_id": "es:orbital_approach",
+				"exhaust": {
+					"accepted_events": 8,
+					"active_transients": 0,
+					"debris_capacity": 0,
+					"dropped_transients": 0,
+					"enabled": false,
+					"environment_id": "es:orbital_approach",
+					"fog_capacity": 0,
+					"light_budget": 8,
+					"light_capacity": 2,
+					"node_count": 7,
+					"particle_budget": 3072,
+					"particle_capacity": 124,
+					"quality": "balanced",
+					"region_count": 2,
+					"rejected_events": 0,
+					"rejection_reasons": {},
+					"retained_pool_slots": 0,
+					"retired_effects": 0,
+					"simulation_authority": false,
+					"tracked_event_sources": 4,
+					"tracked_snapshot_sources": 4
+				},
+				"external_nozzle_source_capacity": 128,
+				"external_source_capacity": 64,
+				"extrapolation": false,
+				"fixture_active": false,
+				"fixture_generation": 1,
+				"fixture_handoffs": 1,
+				"fixture_tick": 91,
+				"last_rejection": "",
+				"maximum_local_lights": 3,
+				"maximum_nozzle_particles": 192,
+				"model": {
+					"collision_shapes": 0,
+					"labels": 1,
+					"local_lights": 1,
+					"material_count_scope": "Explicit hull materials; engine font material is separate.",
+					"material_resources": 8,
+					"mesh_instances": 44,
+					"node_count": 47,
+					"original_geometry": true,
+					"per_frame_resource_construction": false,
+					"physics_bodies": 0,
+					"unique_mesh_resources": 37
+				},
+				"nozzle_throttles": {
+					"main": 0.0,
+					"trim": 0.0
+				},
+				"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+				"physics_bodies": 0,
+				"pose": {
+					"accepted": 4,
+					"authority": "presentation_only",
+					"automatic_interpolation": true,
+					"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+					"buffered_snapshots": 1,
+					"current_tick": 2,
+					"discontinuities": 3,
+					"entity_id": "render-contract-fixture:survey-tug",
+					"extrapolation": false,
+					"generation": 2,
+					"interpolation_period_s": 0.0166666666666667,
+					"live_model_available": true,
+					"rejected": 0,
+					"representation": "live_model",
+					"sprite_available": false,
+					"sprite_texture_count": 0
+				},
+				"quality": "balanced",
+				"rejected_external": 0,
+				"render_enabled": true,
+				"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+				"scene_retirements": 0,
+				"sector_id": "visual:es:orbital_approach",
+				"simulation_authority": false,
+				"source_mode": "completed_snapshot_input",
+				"tracked_external_nozzle_sources": 2,
+				"tracked_external_sources": 1
+			}
+		},
+		{
+			"camera": {
+				"fov_degrees": 29.193151473999,
+				"position_m": [
+					0.0,
+					0.0,
+					32.0
+				],
+				"projection": 0,
+				"size_m": 4.19999980926514
+			},
+			"captured_us": 18199189,
+			"decoded_rgba8_sha256": "1bf85ed9d32e1518f2dd15fa8f522bf0bde35a071acc24c052d9fa78d3a60e32",
+			"dimensions_px": [
+				1920,
+				1080
+			],
+			"file": "08-effective-data-view-suppression.png",
+			"purpose": "Presentation visibility suppression removes the hull without rewriting requested FX-off state.",
+			"tug": {
+				"accepted_external": 2,
+				"active": true,
+				"actuator_aliases": {
+					"main": "main",
+					"trim": "trim"
+				},
+				"bound_entity_id": "render-contract-fixture:survey-tug",
+				"cached_nozzle_poses": 2,
+				"effects_enabled": false,
+				"environment_id": "es:orbital_approach",
+				"exhaust": {
+					"accepted_events": 8,
+					"active_transients": 0,
+					"debris_capacity": 0,
+					"dropped_transients": 0,
+					"enabled": false,
+					"environment_id": "es:orbital_approach",
+					"fog_capacity": 0,
+					"light_budget": 8,
+					"light_capacity": 2,
+					"node_count": 7,
+					"particle_budget": 3072,
+					"particle_capacity": 124,
+					"quality": "balanced",
+					"region_count": 2,
+					"rejected_events": 0,
+					"rejection_reasons": {},
+					"retained_pool_slots": 0,
+					"retired_effects": 0,
+					"simulation_authority": false,
+					"tracked_event_sources": 4,
+					"tracked_snapshot_sources": 4
+				},
+				"external_nozzle_source_capacity": 128,
+				"external_source_capacity": 64,
+				"extrapolation": false,
+				"fixture_active": false,
+				"fixture_generation": 1,
+				"fixture_handoffs": 1,
+				"fixture_tick": 91,
+				"last_rejection": "",
+				"maximum_local_lights": 3,
+				"maximum_nozzle_particles": 192,
+				"model": {
+					"collision_shapes": 0,
+					"labels": 1,
+					"local_lights": 1,
+					"material_count_scope": "Explicit hull materials; engine font material is separate.",
+					"material_resources": 8,
+					"mesh_instances": 44,
+					"node_count": 47,
+					"original_geometry": true,
+					"per_frame_resource_construction": false,
+					"physics_bodies": 0,
+					"unique_mesh_resources": 37
+				},
+				"nozzle_throttles": {
+					"main": 0.0,
+					"trim": 0.0
+				},
+				"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+				"physics_bodies": 0,
+				"pose": {
+					"accepted": 4,
+					"authority": "presentation_only",
+					"automatic_interpolation": true,
+					"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+					"buffered_snapshots": 1,
+					"current_tick": 2,
+					"discontinuities": 3,
+					"entity_id": "render-contract-fixture:survey-tug",
+					"extrapolation": false,
+					"generation": 2,
+					"interpolation_period_s": 0.0166666666666667,
+					"live_model_available": true,
+					"rejected": 0,
+					"representation": "live_model",
+					"sprite_available": false,
+					"sprite_texture_count": 0
+				},
+				"quality": "balanced",
+				"rejected_external": 0,
+				"render_enabled": false,
+				"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+				"scene_retirements": 0,
+				"sector_id": "visual:es:orbital_approach",
+				"simulation_authority": false,
+				"source_mode": "completed_snapshot_input",
+				"tracked_external_nozzle_sources": 2,
+				"tracked_external_sources": 1
+			}
+		}
+	],
+	"limitations": [
+		"One original presentation candidate; subjective selection remains with owner.",
+		"External records in this rendered test are constructed exact-contract fixtures.",
+		"Occlusion comparison disables effects, work lamp and geometry shadows to isolate real layer depth.",
+		"Software Vulkan pixels establish correctness; they do not qualify target GPU throughput."
+	],
+	"observed_physical_contract": "beb3691f7379983e181f2507b9ba377179baeffd",
+	"occlusion": {
+		"claim": "Partial depth-tested occlusion of the live model, not complete vessel hiding.",
+		"hull_nominal_art_z_m": -3.0,
+		"hull_origin_sector_m": [
+			-12.4650373458862,
+			-3.31669497489929,
+			-3.0
+		],
+		"method": "Four matched images subtract background with/without the same real cutout layer; no synthetic actor-colour assumptions.",
+		"occluded_samples": 974,
+		"occluding_layer": "infrastructure",
+		"occluding_nominal_z_m": -0.8,
+		"potential_hull_samples": 3137,
+		"resources_after_retirement": {
+			"accepted_external": 2,
+			"active": false,
+			"actuator_aliases": {
+				"main": "main",
+				"trim": "trim"
+			},
+			"bound_entity_id": "",
+			"cached_nozzle_poses": 0,
+			"effects_enabled": false,
+			"environment_id": "",
+			"exhaust": {
+				"accepted_events": 8,
+				"active_transients": 0,
+				"debris_capacity": 0,
+				"dropped_transients": 0,
+				"enabled": false,
+				"environment_id": "es:orbital_approach",
+				"fog_capacity": 0,
+				"light_budget": 8,
+				"light_capacity": 0,
+				"node_count": 1,
+				"particle_budget": 3072,
+				"particle_capacity": 0,
+				"quality": "balanced",
+				"region_count": 0,
+				"rejected_events": 0,
+				"rejection_reasons": {},
+				"retained_pool_slots": 0,
+				"retired_effects": 0,
+				"simulation_authority": false,
+				"tracked_event_sources": 4,
+				"tracked_snapshot_sources": 4
+			},
+			"external_nozzle_source_capacity": 128,
+			"external_source_capacity": 64,
+			"extrapolation": false,
+			"fixture_active": false,
+			"fixture_generation": 1,
+			"fixture_handoffs": 1,
+			"fixture_tick": 91,
+			"last_rejection": "",
+			"maximum_local_lights": 3,
+			"maximum_nozzle_particles": 192,
+			"model": {},
+			"nozzle_throttles": {
+				"main": 0.0,
+				"trim": 0.0
+			},
+			"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+			"physics_bodies": 0,
+			"pose": {},
+			"quality": "balanced",
+			"rejected_external": 0,
+			"render_enabled": true,
+			"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+			"scene_retirements": 1,
+			"sector_id": "",
+			"simulation_authority": false,
+			"source_mode": "retired",
+			"tracked_external_nozzle_sources": 2,
+			"tracked_external_sources": 1
+		},
+		"resources_before_retirement": {
+			"accepted_external": 2,
+			"active": true,
+			"actuator_aliases": {
+				"main": "main",
+				"trim": "trim"
+			},
+			"bound_entity_id": "render-contract-fixture:survey-tug",
+			"cached_nozzle_poses": 2,
+			"effects_enabled": false,
+			"environment_id": "es:orbital_approach",
+			"exhaust": {
+				"accepted_events": 8,
+				"active_transients": 0,
+				"debris_capacity": 0,
+				"dropped_transients": 0,
+				"enabled": false,
+				"environment_id": "es:orbital_approach",
+				"fog_capacity": 0,
+				"light_budget": 8,
+				"light_capacity": 2,
+				"node_count": 7,
+				"particle_budget": 3072,
+				"particle_capacity": 124,
+				"quality": "balanced",
+				"region_count": 2,
+				"rejected_events": 0,
+				"rejection_reasons": {},
+				"retained_pool_slots": 0,
+				"retired_effects": 0,
+				"simulation_authority": false,
+				"tracked_event_sources": 4,
+				"tracked_snapshot_sources": 4
+			},
+			"external_nozzle_source_capacity": 128,
+			"external_source_capacity": 64,
+			"extrapolation": false,
+			"fixture_active": false,
+			"fixture_generation": 1,
+			"fixture_handoffs": 1,
+			"fixture_tick": 91,
+			"last_rejection": "",
+			"maximum_local_lights": 3,
+			"maximum_nozzle_particles": 192,
+			"model": {
+				"collision_shapes": 0,
+				"labels": 1,
+				"local_lights": 1,
+				"material_count_scope": "Explicit hull materials; engine font material is separate.",
+				"material_resources": 8,
+				"mesh_instances": 44,
+				"node_count": 47,
+				"original_geometry": true,
+				"per_frame_resource_construction": false,
+				"physics_bodies": 0,
+				"unique_mesh_resources": 37
+			},
+			"nozzle_throttles": {
+				"main": 0.0,
+				"trim": 0.0
+			},
+			"observed_physical_source": "beb3691f7379983e181f2507b9ba377179baeffd",
+			"physics_bodies": 0,
+			"pose": {
+				"accepted": 4,
+				"authority": "presentation_only",
+				"automatic_interpolation": true,
+				"automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+				"buffered_snapshots": 1,
+				"current_tick": 2,
+				"discontinuities": 3,
+				"entity_id": "render-contract-fixture:survey-tug",
+				"extrapolation": false,
+				"generation": 2,
+				"interpolation_period_s": 0.0166666666666667,
+				"live_model_available": true,
+				"rejected": 0,
+				"representation": "live_model",
+				"sprite_available": false,
+				"sprite_texture_count": 0
+			},
+			"quality": "balanced",
+			"rejected_external": 0,
+			"render_enabled": true,
+			"resource_accounting": "Dedicated tug model/exhaust; add to, do not replace, environment counters.",
+			"scene_retirements": 0,
+			"sector_id": "visual:es:orbital_approach",
+			"simulation_authority": false,
+			"source_mode": "completed_snapshot_input",
+			"tracked_external_nozzle_sources": 2,
+			"tracked_external_sources": 1
+		},
+		"roi_xywh": [
+			31,
+			611,
+			380,
+			250
+		],
+		"sample_stride_px": 2,
+		"source_alpha": 1.0,
+		"source_mask_pixel": [
+			221,
+			736
+		],
+		"surviving_samples": 2163,
+		"thresholds": {
+			"occluded_rgb_mean_max": 0.008,
+			"potential_rgb_mean": 0.04,
+			"visible_rgb_mean_min": 0.03
+		}
+	},
+	"physical_simulation_integration": false,
+	"renderer": {
+		"adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+		"api_version": "1.4.318",
+		"classification": "software_rendered",
+		"cpu": "AMD EPYC 9V45 96-Core Processor",
+		"cpu_threads": 4,
+		"device_type": 4,
+		"display_server": "X11",
+		"engine_version": {
+			"build": "official",
+			"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+			"hex": 263938,
+			"major": 4,
+			"minor": 7,
+			"patch": 2,
+			"status": "stable",
+			"string": "4.7.2-stable (official)",
+			"timestamp": 0
+		},
+		"hardware_acceptance_claimed": false,
+		"os": "Linux",
+		"rendering_method": "forward_plus",
+		"vendor": "Unknown"
+	},
+	"schema_version": 1,
+	"selected_art_commit": "b8248b26d8aedca0d6ef383037e4124ca4be5306",
+	"selected_art_subtree": "eca045bd695c965b425ec247cbc74977ce17eafa",
+	"source_files": [
+		{
+			"path": "res://presentation/exhibition/survey_tug.gd",
+			"sha256": "5caf6729106e469099e3b5f2776df120f155329add5aa79d89a990241db7db0e"
+		},
+		{
+			"path": "res://presentation/exhibition/survey_tug_model.gd",
+			"sha256": "c0ad25a9d329bc767220fd13f6605254b261ada8640ccf7e186cba0721c8d008"
+		},
+		{
+			"path": "res://presentation/exhibition/survey_tug_weather.gdshader",
+			"sha256": "9208b4bcd6bd760bdbe401a6624c6f768dbb2bfe914d42b05107370be46b4473"
+		},
+		{
+			"path": "res://presentation/fx/sibling_event_adapter.gd",
+			"sha256": "7f262f17571e15f506075e83c87f98415789d49cdb71289454c29b4f75dadcbf"
+		},
+		{
+			"path": "res://tests/visual/fx_tug_render_probe.gd",
+			"sha256": "362b40806a28256bd01f6d18d38070805abac42d1eb5f42a89812ad39eb72eba"
+		},
+		{
+			"path": "res://content/architecture/orbital_approach/environment.json",
+			"sha256": "5dd548ee857c70986ea2f28e387b5271318eac71b7672454d103d6b6d101ddf0"
+		},
+		{
+			"path": "res://content/architecture/orbital_approach/infrastructure.png",
+			"sha256": "7db0bb34516877b50a2cd9da3dfd02b0d2816deb6b786504c1d201f462bbf568"
+		}
+	],
+	"status": "PASS"
+}

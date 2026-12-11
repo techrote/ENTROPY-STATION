@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "host": "Windows-2022Server-10.0.20348-SP0",
+  "tests": [
+    {
+      "name": "import-presets-apply",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.328,
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "addons/entropy_authoring/apply_import_presets.py",
+        "--project",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--output",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\native-evidence\\import-presets-before.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\biomechanical_vault\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\orbital_approach\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\ossuary_conduit\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\pressure_habitat\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\salvage_hangar\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\donor_fossil_exchange\\intact.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\donor_fossil_exchange\\breached.json"
+      ],
+      "log": "import-presets-apply.log",
+      "log_sha256": "885b65815d3e081d6173e2783d267c9043b53972034ff0b3448fcc2233556820"
+    },
+    {
+      "name": "import",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 35.531,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--editor",
+        "--import"
+      ],
+      "log": "import.log",
+      "log_sha256": "214a781e4575c6f62c5b04ea6a0ab5c5820ac85fda6194c05dca1df763842809"
+    },
+    {
+      "name": "import-presets-check",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.25,
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "addons/entropy_authoring/apply_import_presets.py",
+        "--project",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--check",
+        "--output",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\native-evidence\\import-presets-after.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\biomechanical_vault\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\orbital_approach\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\ossuary_conduit\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\pressure_habitat\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\salvage_hangar\\environment.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\donor_fossil_exchange\\intact.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\donor_fossil_exchange\\breached.json"
+      ],
+      "log": "import-presets-check.log",
+      "log_sha256": "5d98eba524b98cbe4a3e6e93c114235b184d2677bc93ff42b35873251e1f7afb"
+    },
+    {
+      "name": "smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.266,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/foundation/smoke.gd"
+      ],
+      "log": "smoke.log",
+      "log_sha256": "c8a300ae2cacf0b3272e95a6a12ccf61ddd60151c8430d87daa3bb457b0ff42c"
+    },
+    {
+      "name": "compositor-smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.469,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/visual/compositor-smoke.gd"
+      ],
+      "log": "compositor-smoke.log",
+      "log_sha256": "4a7ea9c214bf5f1d446035139e9afda3672f2f282378325084f2dcff5158b675"
+    },
+    {
+      "name": "compositor-streaming",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.64,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/visual/compositor-streaming.gd"
+      ],
+      "log": "compositor-streaming.log",
+      "log_sha256": "7924294406b803c02efeb7d2d5cd35d2861995bced25fd441fc85b714da19577"
+    },
+    {
+      "name": "compositor-snapshots",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.281,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/visual/compositor-snapshots.gd"
+      ],
+      "log": "compositor-snapshots.log",
+      "log_sha256": "15f34ea544f708a8e2b0ffb6195c39dfc714e96d581eadccbf59f83a380be9cb"
+    },
+    {
+      "name": "compositor-inspection-smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 1.407,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/visual/compositor-inspection-smoke.gd"
+      ],
+      "log": "compositor-inspection-smoke.log",
+      "log_sha256": "b1291b570c7c9d6a0fd593894df573df689908e8118ef634c80873f650c9fe4d"
+    },
+    {
+      "name": "foundry_import_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.375,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/visual/foundry_import_smoke.gd"
+      ],
+      "log": "foundry_import_smoke.log",
+      "log_sha256": "ccabb88fa0234905420320411f1c6952c0c97fbde9f12e7d6ac5318355e546bf"
+    },
+    {
+      "name": "fx_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.359,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/visual/fx_smoke.gd"
+      ],
+      "log": "fx_smoke.log",
+      "log_sha256": "9ca1335abec70aed80330b792fdde46e36294eea430e82fa716258644c0e6ff8"
+    },
+    {
+      "name": "fx_tug_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 1.594,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/visual/fx_tug_smoke.gd"
+      ],
+      "log": "fx_tug_smoke.log",
+      "log_sha256": "3d496ccef5f26d72b6743a3c36a6b7fd0fa884d59d6e62cdedef6e85f3d5d72c"
+    },
+    {
+      "name": "exhibition_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 7.89,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/visual/exhibition_smoke.gd"
+      ],
+      "log": "exhibition_smoke.log",
+      "log_sha256": "ae1935a2434352609b32c329b5bbd561bcbec2cc4293f086fdcf5ef7685e115e"
+    },
+    {
+      "name": "exhibition_tug_smoke",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 2.985,
+      "command": [
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--script",
+        "tests/visual/exhibition_tug_smoke.gd"
+      ],
+      "log": "exhibition_tug_smoke.log",
+      "log_sha256": "c0ec21264e7376f5a3701caab2665aa1d31528401d40b5324b6bffbb1a53a964"
+    },
+    {
+      "name": "source-content-gate",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 2.484,
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tests/visual/source_identity_test.py"
+      ],
+      "log": "source-content-gate.log",
+      "log_sha256": "f1dd1dcaf3e2a30ff0ca610e5763c45fe129fd1b9811f9e0a2684d051371a423"
+    },
+    {
+      "name": "trace-analysis-integrity",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.438,
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tests/visual/fx_trace_analysis_test.py"
+      ],
+      "log": "trace-analysis-integrity.log",
+      "log_sha256": "b20c95d974a6755f96cbbc481b1252f2026a702ea2bf47a50faa2caa1c1f9b60"
+    },
+    {
+      "name": "python-importer",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.312,
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tests/visual/foundry_validation_test.py"
+      ],
+      "log": "python-importer.log",
+      "log_sha256": "5678e57503ec8357adfa01d0abfbf44ab1bba7efddec3eb68233a04ec113e7d7"
+    },
+    {
+      "name": "data-pipeline",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 3.781,
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tests/visual/foundry_data_pipeline_test.py",
+        "--godot",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--receipt",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\native-evidence\\native-texture-precision.json"
+      ],
+      "log": "data-pipeline.log",
+      "log_sha256": "f9dcf128f0b079ed034934dfcee7ba6d56ce00bde61a79c686db3bde124a4cd1"
+    },
+    {
+      "name": "benchmark-orchestration",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 26.266,
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "tests/visual/fx_benchmark_check.py",
+        "--godot",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\visual-toolchain\\windows-x86_64\\Godot_v4.7.2-stable_win64_console.exe",
+        "--output",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\native-evidence\\benchmark-orchestration"
+      ],
+      "log": "benchmark-orchestration.log",
+      "log_sha256": "6e6a026351ea574eb355cef12f8d127218fc08068f7b018aae29bf7688480ab3"
+    },
+    {
+      "name": "actual-assets",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.375,
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "addons/entropy_authoring/validate_environment.py",
+        "--project",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--verify-index",
+        "--output",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\native-evidence\\asset-validation.json"
+      ],
+      "log": "actual-assets.log",
+      "log_sha256": "89866af9da91c8c553a794ded560cb74383ed8f4bf85346a3859787fa6dab6f1"
+    },
+    {
+      "name": "donor-assets",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 0.109,
+      "command": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "addons/entropy_authoring/validate_environment.py",
+        "--project",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION",
+        "--verify-index",
+        "--output",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\native-evidence\\donor-validation.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\donor_fossil_exchange\\intact.json",
+        "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\content\\architecture\\donor_fossil_exchange\\breached.json"
+      ],
+      "log": "donor-assets.log",
+      "log_sha256": "6aa7d9afa8f4a226b4c331c8f08a40aab696d6587933f6201d2fc7ce0edf20c3"
+    },
+    {
+      "name": "source-identity",
+      "passed": true,
+      "scope": "Committed source remains clean and identical through native import and qualification."
+    }
+  ],
+  "target_hardware_acceptance": "NOT_QUALIFIED",
+  "source_verification_start": {
+    "schema_version": 1,
+    "source_commit": "5bfd274c4b246b636493f83805b0adccfd10a3c1",
+    "source_tree": "b5435d71d769793507e77a0de493beb6ae2f362e",
+    "canonical_source_clean": true,
+    "tracked_files": 716,
+    "hashed_working_files": 716,
+    "checked_working_bytes": 148550371,
+    "canonical_inventory_sha256": "fc0a4f455d9b007bc9595a83d7b9e2fa336a3f06981cacd6f2358cb6d3fb7ea5",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": "",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 1.094
+  },
+  "source_commit": "5bfd274c4b246b636493f83805b0adccfd10a3c1",
+  "source_tree": "b5435d71d769793507e77a0de493beb6ae2f362e",
+  "source_dirty": false,
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "source_verification_end": {
+    "schema_version": 1,
+    "source_commit": "5bfd274c4b246b636493f83805b0adccfd10a3c1",
+    "source_tree": "b5435d71d769793507e77a0de493beb6ae2f362e",
+    "canonical_source_clean": true,
+    "tracked_files": 716,
+    "hashed_working_files": 716,
+    "checked_working_bytes": 148544861,
+    "canonical_inventory_sha256": "fc0a4f455d9b007bc9595a83d7b9e2fa336a3f06981cacd6f2358cb6d3fb7ea5",
+    "working_content_mismatches": [],
+    "index_changes": [],
+    "unmerged_paths": [],
+    "identity_stable": true,
+    "raw_git_status": " M content/architecture/biomechanical_vault/architecture.png.import\n M content/architecture/biomechanical_vault/architecture_depth.exr.import\n M content/architecture/biomechanical_vault/architecture_depth.png.import\n M content/architecture/biomechanical_vault/architecture_emissive.png.import\n M content/architecture/biomechanical_vault/architecture_normal.png.import\n M content/architecture/biomechanical_vault/architecture_roughness.png.import\n M content/architecture/biomechanical_vault/foreground.png.import\n M content/architecture/biomechanical_vault/foreground_depth.exr.import\n M content/architecture/biomechanical_vault/foreground_depth.png.import\n M content/architecture/biomechanical_vault/foreground_emissive.png.import\n M content/architecture/biomechanical_vault/foreground_normal.png.import\n M content/architecture/biomechanical_vault/foreground_roughness.png.import\n M content/architecture/biomechanical_vault/infrastructure.png.import\n M content/architecture/biomechanical_vault/infrastructure_depth.exr.import\n M content/architecture/biomechanical_vault/infrastructure_depth.png.import\n M content/architecture/biomechanical_vault/infrastructure_emissive.png.import\n M content/architecture/biomechanical_vault/infrastructure_normal.png.import\n M content/architecture/biomechanical_vault/infrastructure_roughness.png.import\n M content/architecture/biomechanical_vault/remote.png.import\n M content/architecture/biomechanical_vault/remote_depth.exr.import\n M content/architecture/biomechanical_vault/remote_depth.png.import\n M content/architecture/biomechanical_vault/remote_emissive.png.import\n M content/architecture/biomechanical_vault/remote_normal.png.import\n M content/architecture/biomechanical_vault/remote_roughness.png.import\n M content/architecture/orbital_approach/architecture.png.import\n M content/architecture/orbital_approach/architecture_depth.exr.import\n M content/architecture/orbital_approach/architecture_depth.png.import\n M content/architecture/orbital_approach/architecture_emissive.png.import\n M content/architecture/orbital_approach/architecture_normal.png.import\n M content/architecture/orbital_approach/architecture_roughness.png.import\n M content/architecture/orbital_approach/foreground.png.import\n M content/architecture/orbital_approach/foreground_depth.exr.import\n M content/architecture/orbital_approach/foreground_depth.png.import\n M content/architecture/orbital_approach/foreground_emissive.png.import\n M content/architecture/orbital_approach/foreground_normal.png.import\n M content/architecture/orbital_approach/foreground_roughness.png.import\n M content/architecture/orbital_approach/infrastructure.png.import\n M content/architecture/orbital_approach/infrastructure_depth.exr.import\n M content/architecture/orbital_approach/infrastructure_depth.png.import\n M content/architecture/orbital_approach/infrastructure_emissive.png.import\n M content/architecture/orbital_approach/infrastructure_normal.png.import\n M content/architecture/orbital_approach/infrastructure_roughness.png.import\n M content/architecture/orbital_approach/remote.png.import\n M content/architecture/orbital_approach/remote_depth.exr.import\n M content/architecture/orbital_approach/remote_depth.png.import\n M content/architecture/orbital_approach/remote_emissive.png.import\n M content/architecture/orbital_approach/remote_normal.png.import\n M content/architecture/orbital_approach/remote_roughness.png.import\n M content/architecture/ossuary_conduit/architecture.png.import\n M content/architecture/ossuary_conduit/architecture_depth.exr.import\n M content/architecture/ossuary_conduit/architecture_depth.png.import\n M content/architecture/ossuary_conduit/architecture_emissive.png.import\n M content/architecture/ossuary_conduit/architecture_normal.png.import\n M content/architecture/ossuary_conduit/architecture_roughness.png.import\n M content/architecture/ossuary_conduit/foreground.png.import\n M content/architecture/ossuary_conduit/foreground_depth.exr.import\n M content/architecture/ossuary_conduit/foreground_depth.png.import\n M content/architecture/ossuary_conduit/foreground_emissive.png.import\n M content/architecture/ossuary_conduit/foreground_normal.png.import\n M content/architecture/ossuary_conduit/foreground_roughness.png.import\n M content/architecture/ossuary_conduit/infrastructure.png.import\n M content/architecture/ossuary_conduit/infrastructure_depth.exr.import\n M content/architecture/ossuary_conduit/infrastructure_depth.png.import\n M content/architecture/ossuary_conduit/infrastructure_emissive.png.import\n M content/architecture/ossuary_conduit/infrastructure_normal.png.import\n M content/architecture/ossuary_conduit/infrastructure_roughness.png.import\n M content/architecture/ossuary_conduit/remote.png.import\n M content/architecture/ossuary_conduit/remote_depth.exr.import\n M content/architecture/ossuary_conduit/remote_depth.png.import\n M content/architecture/ossuary_conduit/remote_emissive.png.import\n M content/architecture/ossuary_conduit/remote_normal.png.import\n M content/architecture/ossuary_conduit/remote_roughness.png.import\n M content/architecture/pressure_habitat/architecture.png.import\n M content/architecture/pressure_habitat/architecture_depth.exr.import\n M content/architecture/pressure_habitat/architecture_depth.png.import\n M content/architecture/pressure_habitat/architecture_emissive.png.import\n M content/architecture/pressure_habitat/architecture_normal.png.import\n M content/architecture/pressure_habitat/architecture_roughness.png.import\n M content/architecture/pressure_habitat/foreground.png.import\n M content/architecture/pressure_habitat/foreground_depth.exr.import\n M content/architecture/pressure_habitat/foreground_depth.png.import\n M content/architecture/pressure_habitat/foreground_emissive.png.import\n M content/architecture/pressure_habitat/foreground_normal.png.import\n M content/architecture/pressure_habitat/foreground_roughness.png.import\n M content/architecture/pressure_habitat/infrastructure.png.import\n M content/architecture/pressure_habitat/infrastructure_depth.exr.import\n M content/architecture/pressure_habitat/infrastructure_depth.png.import\n M content/architecture/pressure_habitat/infrastructure_emissive.png.import\n M content/architecture/pressure_habitat/infrastructure_normal.png.import\n M content/architecture/pressure_habitat/infrastructure_roughness.png.import\n M content/architecture/pressure_habitat/remote.png.import\n M content/architecture/pressure_habitat/remote_depth.exr.import\n M content/architecture/pressure_habitat/remote_depth.png.import\n M content/architecture/pressure_habitat/remote_emissive.png.import\n M content/architecture/pressure_habitat/remote_normal.png.import\n M content/architecture/pressure_habitat/remote_roughness.png.import\n M content/architecture/salvage_hangar/architecture.png.import\n M content/architecture/salvage_hangar/architecture_depth.exr.import\n M content/architecture/salvage_hangar/architecture_depth.png.import\n M content/architecture/salvage_hangar/architecture_emissive.png.import\n M content/architecture/salvage_hangar/architecture_normal.png.import\n M content/architecture/salvage_hangar/architecture_roughness.png.import\n M content/architecture/salvage_hangar/foreground.png.import\n M content/architecture/salvage_hangar/foreground_depth.exr.import\n M content/architecture/salvage_hangar/foreground_depth.png.import\n M content/architecture/salvage_hangar/foreground_emissive.png.import\n M content/architecture/salvage_hangar/foreground_normal.png.import\n M content/architecture/salvage_hangar/foreground_roughness.png.import\n M content/architecture/salvage_hangar/infrastructure.png.import\n M content/architecture/salvage_hangar/infrastructure_depth.exr.import\n M content/architecture/salvage_hangar/infrastructure_depth.png.import\n M content/architecture/salvage_hangar/infrastructure_emissive.png.import\n M content/architecture/salvage_hangar/infrastructure_normal.png.import\n M content/architecture/salvage_hangar/infrastructure_roughness.png.import\n M content/architecture/salvage_hangar/remote.png.import\n M content/architecture/salvage_hangar/remote_depth.exr.import\n M content/architecture/salvage_hangar/remote_depth.png.import\n M content/architecture/salvage_hangar/remote_emissive.png.import\n M content/architecture/salvage_hangar/remote_normal.png.import\n M content/architecture/salvage_hangar/remote_roughness.png.import\n M content/architecture/shared/orbital_vista.png.import\n M tests/visual/compositor-alpha.svg.import\n M tests/visual/compositor-blue.svg.import\n M tests/visual/compositor-depth.svg.import\n M tests/visual/compositor-emissive.svg.import\n M tests/visual/compositor-evidence/alpha-probe/agx_0001.png.import\n M tests/visual/compositor-evidence/alpha-probe/raw_0001.png.import\n M tests/visual/compositor-evidence/data-output-before-neutralization/colour_explicit_neutral_0001.png.import\n M tests/visual/compositor-evidence/data-output-before-neutralization/colour_recipe_0001.png.import\n M tests/visual/compositor-evidence/data-output-before-neutralization/scalar_explicit_neutral_0001.png.import\n M tests/visual/compositor-evidence/data-output-before-neutralization/scalar_recipe_0001.png.import\n M tests/visual/compositor-fixture.svg.import\n M tests/visual/compositor-gray.svg.import\n M tests/visual/compositor-green.svg.import\n M tests/visual/compositor-grid.svg.import\n M tests/visual/compositor-normal.svg.import\n M tests/visual/compositor-red.svg.import\n",
+    "raw_status_is_content_authority": false,
+    "verification": "Every tracked working path is hashed using repository text attributes; full index entries match HEAD. No cached stat flag can hide or invent a content change.",
+    "elapsed_s": 0.735
+  },
+  "source_commit_end": "5bfd274c4b246b636493f83805b0adccfd10a3c1",
+  "source_tree_end": "b5435d71d769793507e77a0de493beb6ae2f362e",
+  "source_status_end": " M content/architecture/biomechanical_vault/architecture.png.import\n M content/architecture/biomechanical_vault/architecture_depth.exr.import\n M content/architecture/biomechanical_vault/architecture_depth.png.import\n M content/architecture/biomechanical_vault/architecture_emissive.png.import\n M content/architecture/biomechanical_vault/architecture_normal.png.import\n M content/architecture/biomechanical_vault/architecture_roughness.png.import\n M content/architecture/biomechanical_vault/foreground.png.import\n M content/architecture/biomechanical_vault/foreground_depth.exr.import\n M content/architecture/biomechanical_vault/foreground_depth.png.import\n M content/architecture/biomechanical_vault/foreground_emissive.png.import\n M content/architecture/biomechanical_vault/foreground_normal.png.import\n M content/architecture/biomechanical_vault/foreground_roughness.png.import\n M content/architecture/biomechanical_vault/infrastructure.png.import\n M content/architecture/biomechanical_vault/infrastructure_depth.exr.import\n M content/architecture/biomechanical_vault/infrastructure_depth.png.import\n M content/architecture/biomechanical_vault/infrastructure_emissive.png.import\n M content/architecture/biomechanical_vault/infrastructure_normal.png.import\n M content/architecture/biomechanical_vault/infrastructure_roughness.png.import\n M content/architecture/biomechanical_vault/remote.png.import\n M content/architecture/biomechanical_vault/remote_depth.exr.import\n M content/architecture/biomechanical_vault/remote_depth.png.import\n M content/architecture/biomechanical_vault/remote_emissive.png.import\n M content/architecture/biomechanical_vault/remote_normal.png.import\n M content/architecture/biomechanical_vault/remote_roughness.png.import\n M content/architecture/orbital_approach/architecture.png.import\n M content/architecture/orbital_approach/architecture_depth.exr.import\n M content/architecture/orbital_approach/architecture_depth.png.import\n M content/architecture/orbital_approach/architecture_emissive.png.import\n M content/architecture/orbital_approach/architecture_normal.png.import\n M content/architecture/orbital_approach/architecture_roughness.png.import\n M content/architecture/orbital_approach/foreground.png.import\n M content/architecture/orbital_approach/foreground_depth.exr.import\n M content/architecture/orbital_approach/foreground_depth.png.import\n M content/architecture/orbital_approach/foreground_emissive.png.import\n M content/architecture/orbital_approach/foreground_normal.png.import\n M content/architecture/orbital_approach/foreground_roughness.png.import\n M content/architecture/orbital_approach/infrastructure.png.import\n M content/architecture/orbital_approach/infrastructure_depth.exr.import\n M content/architecture/orbital_approach/infrastructure_depth.png.import\n M content/architecture/orbital_approach/infrastructure_emissive.png.import\n M content/architecture/orbital_approach/infrastructure_normal.png.import\n M content/architecture/orbital_approach/infrastructure_roughness.png.import\n M content/architecture/orbital_approach/remote.png.import\n M content/architecture/orbital_approach/remote_depth.exr.import\n M content/architecture/orbital_approach/remote_depth.png.import\n M content/architecture/orbital_approach/remote_emissive.png.import\n M content/architecture/orbital_approach/remote_normal.png.import\n M content/architecture/orbital_approach/remote_roughness.png.import\n M content/architecture/ossuary_conduit/architecture.png.import\n M content/architecture/ossuary_conduit/architecture_depth.exr.import\n M content/architecture/ossuary_conduit/architecture_depth.png.import\n M content/architecture/ossuary_conduit/architecture_emissive.png.import\n M content/architecture/ossuary_conduit/architecture_normal.png.import\n M content/architecture/ossuary_conduit/architecture_roughness.png.import\n M content/architecture/ossuary_conduit/foreground.png.import\n M content/architecture/ossuary_conduit/foreground_depth.exr.import\n M content/architecture/ossuary_conduit/foreground_depth.png.import\n M content/architecture/ossuary_conduit/foreground_emissive.png.import\n M content/architecture/ossuary_conduit/foreground_normal.png.import\n M content/architecture/ossuary_conduit/foreground_roughness.png.import\n M content/architecture/ossuary_conduit/infrastructure.png.import\n M content/architecture/ossuary_conduit/infrastructure_depth.exr.import\n M content/architecture/ossuary_conduit/infrastructure_depth.png.import\n M content/architecture/ossuary_conduit/infrastructure_emissive.png.import\n M content/architecture/ossuary_conduit/infrastructure_normal.png.import\n M content/architecture/ossuary_conduit/infrastructure_roughness.png.import\n M content/architecture/ossuary_conduit/remote.png.import\n M content/architecture/ossuary_conduit/remote_depth.exr.import\n M content/architecture/ossuary_conduit/remote_depth.png.import\n M content/architecture/ossuary_conduit/remote_emissive.png.import\n M content/architecture/ossuary_conduit/remote_normal.png.import\n M content/architecture/ossuary_conduit/remote_roughness.png.import\n M content/architecture/pressure_habitat/architecture.png.import\n M content/architecture/pressure_habitat/architecture_depth.exr.import\n M content/architecture/pressure_habitat/architecture_depth.png.import\n M content/architecture/pressure_habitat/architecture_emissive.png.import\n M content/architecture/pressure_habitat/architecture_normal.png.import\n M content/architecture/pressure_habitat/architecture_roughness.png.import\n M content/architecture/pressure_habitat/foreground.png.import\n M content/architecture/pressure_habitat/foreground_depth.exr.import\n M content/architecture/pressure_habitat/foreground_depth.png.import\n M content/architecture/pressure_habitat/foreground_emissive.png.import\n M content/architecture/pressure_habitat/foreground_normal.png.import\n M content/architecture/pressure_habitat/foreground_roughness.png.import\n M content/architecture/pressure_habitat/infrastructure.png.import\n M content/architecture/pressure_habitat/infrastructure_depth.exr.import\n M content/architecture/pressure_habitat/infrastructure_depth.png.import\n M content/architecture/pressure_habitat/infrastructure_emissive.png.import\n M content/architecture/pressure_habitat/infrastructure_normal.png.import\n M content/architecture/pressure_habitat/infrastructure_roughness.png.import\n M content/architecture/pressure_habitat/remote.png.import\n M content/architecture/pressure_habitat/remote_depth.exr.import\n M content/architecture/pressure_habitat/remote_depth.png.import\n M content/architecture/pressure_habitat/remote_emissive.png.import\n M content/architecture/pressure_habitat/remote_normal.png.import\n M content/architecture/pressure_habitat/remote_roughness.png.import\n M content/architecture/salvage_hangar/architecture.png.import\n M content/architecture/salvage_hangar/architecture_depth.exr.import\n M content/architecture/salvage_hangar/architecture_depth.png.import\n M content/architecture/salvage_hangar/architecture_emissive.png.import\n M content/architecture/salvage_hangar/architecture_normal.png.import\n M content/architecture/salvage_hangar/architecture_roughness.png.import\n M content/architecture/salvage_hangar/foreground.png.import\n M content/architecture/salvage_hangar/foreground_depth.exr.import\n M content/architecture/salvage_hangar/foreground_depth.png.import\n M content/architecture/salvage_hangar/foreground_emissive.png.import\n M content/architecture/salvage_hangar/foreground_normal.png.import\n M content/architecture/salvage_hangar/foreground_roughness.png.import\n M content/architecture/salvage_hangar/infrastructure.png.import\n M content/architecture/salvage_hangar/infrastructure_depth.exr.import\n M content/architecture/salvage_hangar/infrastructure_depth.png.import\n M content/architecture/salvage_hangar/infrastructure_emissive.png.import\n M content/architecture/salvage_hangar/infrastructure_normal.png.import\n M content/architecture/salvage_hangar/infrastructure_roughness.png.import\n M content/architecture/salvage_hangar/remote.png.import\n M content/architecture/salvage_hangar/remote_depth.exr.import\n M content/architecture/salvage_hangar/remote_depth.png.import\n M content/architecture/salvage_hangar/remote_emissive.png.import\n M content/architecture/salvage_hangar/remote_normal.png.import\n M content/architecture/salvage_hangar/remote_roughness.png.import\n M content/architecture/shared/orbital_vista.png.import\n M tests/visual/compositor-alpha.svg.import\n M tests/visual/compositor-blue.svg.import\n M tests/visual/compositor-depth.svg.import\n M tests/visual/compositor-emissive.svg.import\n M tests/visual/compositor-evidence/alpha-probe/agx_0001.png.import\n M tests/visual/compositor-evidence/alpha-probe/raw_0001.png.import\n M tests/visual/compositor-evidence/data-output-before-neutralization/colour_explicit_neutral_0001.png.import\n M tests/visual/compositor-evidence/data-output-before-neutralization/colour_recipe_0001.png.import\n M tests/visual/compositor-evidence/data-output-before-neutralization/scalar_explicit_neutral_0001.png.import\n M tests/visual/compositor-evidence/data-output-before-neutralization/scalar_recipe_0001.png.import\n M tests/visual/compositor-fixture.svg.import\n M tests/visual/compositor-gray.svg.import\n M tests/visual/compositor-green.svg.import\n M tests/visual/compositor-grid.svg.import\n M tests/visual/compositor-normal.svg.import\n M tests/visual/compositor-red.svg.import\n",
+  "source_unchanged": true,
+  "status": "PASS"
+}
