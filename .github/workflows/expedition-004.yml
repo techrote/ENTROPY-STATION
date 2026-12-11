@@ -110,13 +110,27 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Verify retained foundation and process/provenance helpers
+        shell: python
         run: |
-          python tools/validate_foundation.py
-          python -m unittest discover -s tests/physical -p "test_*.py" -v
-          python tests/visual/source_identity_test.py
-          python tests/visual/fx_trace_analysis_test.py
-          python tests/visual/foundry_validation_test.py
+          import json, pathlib, subprocess, sys
+          commands=[
+              [sys.executable,'tools/validate_foundation.py'],
+              [sys.executable,'-m','unittest','discover','-s','tests/physical','-p','test_*.py','-v'],
+              [sys.executable,'tests/visual/source_identity_test.py'],
+              [sys.executable,'tests/visual/fx_trace_analysis_test.py'],
+              [sys.executable,'tests/visual/foundry_validation_test.py'],
+          ]
+          results=[]
+          for command in commands:
+              result={'command':command,'returncode':subprocess.call(command)}
+              results.append(result)
+              print(json.dumps(result),flush=True)
+          output=pathlib.Path('artifacts/donors/helper-command-results.json')
+          output.parent.mkdir(parents=True,exist_ok=True)
+          output.write_text(json.dumps(results,indent=2)+'\n')
+          sys.exit(1 if any(result['returncode']!=0 for result in results) else 0)
       - name: Run independent original populations on cumulative source
+        if: ${{ !cancelled() }}
         run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 donors" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/donors --donors
       - name: Retain original long-duration support and adverse experiments
         if: ${{ always() && !cancelled() }}

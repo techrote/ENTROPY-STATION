@@ -1,0 +1,350 @@
+2026-12-11T15:39:56.3871632Z ##[group]Run python tools/validate_foundation.py
+2026-12-11T15:39:56.3872094Z [36;1mpython tools/validate_foundation.py[0m
+2026-12-11T15:39:56.3872646Z [36;1mpython -m unittest discover -s tests/physical -p "test_*.py" -v[0m
+2026-12-11T15:39:56.3872970Z [36;1mpython tests/visual/source_identity_test.py[0m
+2026-12-11T15:39:56.3873230Z [36;1mpython tests/visual/fx_trace_analysis_test.py[0m
+2026-12-11T15:39:56.3873495Z [36;1mpython tests/visual/foundry_validation_test.py[0m
+2026-12-11T15:39:56.4400695Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T15:39:56.4401024Z env:
+2026-12-11T15:39:56.4401183Z   PYTHONUTF8: 1
+2026-12-11T15:39:56.4402278Z   PYTHONUNBUFFERED: 1
+2026-12-11T15:39:56.4402445Z ##[endgroup]
+2026-12-11T15:39:57.6218154Z ES-FOUNDATION-000 static checks PASS (schema subset, fixtures, graph, provenance manifest, required paths). No runtime qualification.
+2026-12-11T15:39:58.7113360Z test_actual_linux_exported_api_marker (test_export_result.ExportedResultTests.test_actual_linux_exported_api_marker) ... ok
+2026-12-11T15:39:58.7115233Z test_malformed_marker_rejected (test_export_result.ExportedResultTests.test_malformed_marker_rejected) ... ok
+2026-12-11T15:39:58.7118095Z test_runtime_or_backend_failure_rejected (test_export_result.ExportedResultTests.test_runtime_or_backend_failure_rejected) ... ok
+2026-12-11T15:39:58.7120273Z test_wrong_release_or_nonofficial_build_rejected (test_export_result.ExportedResultTests.test_wrong_release_or_nonofficial_build_rejected) ... ok
+2026-12-11T15:39:58.9352583Z test_failed_scientific_cohort_finishes (test_run_logged.LoggedProcessTests.test_failed_scientific_cohort_finishes) ... ok
+2026-12-11T15:39:59.1369395Z test_fatal_script_is_retained_and_terminated (test_run_logged.LoggedProcessTests.test_fatal_script_is_retained_and_terminated) ... ok
+2026-12-11T15:39:59.4883761Z test_timeout_is_separate_from_script_failure (test_run_logged.LoggedProcessTests.test_timeout_is_separate_from_script_failure) ... ok
+2026-12-11T15:39:59.5101484Z test_actual_engine_replacement_is_not_waived_by_source_ledger (test_source_texture_imports.SourceTextureImports.test_actual_engine_replacement_is_not_waived_by_source_ledger) ... ERROR
+2026-12-11T15:39:59.5581409Z test_authored_importer_type_uid_source_and_parameters_remain_exact (test_source_texture_imports.SourceTextureImports.test_authored_importer_type_uid_source_and_parameters_remain_exact) ... ok
+2026-12-11T15:39:59.5788103Z test_bare_cr_is_not_an_observed_platform_conversion (test_source_texture_imports.SourceTextureImports.test_bare_cr_is_not_an_observed_platform_conversion) ... ok
+2026-12-11T15:39:59.6152287Z test_captured_original_set_cannot_drop_a_source_import (test_source_texture_imports.SourceTextureImports.test_captured_original_set_cannot_drop_a_source_import) ... ok
+2026-12-11T15:39:59.6988249Z test_duplicate_config_sections_and_fields_are_rejected_with_bytes (test_source_texture_imports.SourceTextureImports.test_duplicate_config_sections_and_fields_are_rejected_with_bytes) ... ok
+2026-12-11T15:39:59.7193377Z test_duplicate_transformations_are_rejected (test_source_texture_imports.SourceTextureImports.test_duplicate_transformations_are_rejected) ... ERROR
+2026-12-11T15:39:59.7407747Z test_eol_changes_keep_original_source_manifest_and_bytes (test_source_texture_imports.SourceTextureImports.test_eol_changes_keep_original_source_manifest_and_bytes) ... ERROR
+2026-12-11T15:39:59.7620440Z test_eol_regeneration_is_normalized_and_still_byte_bound (test_source_texture_imports.SourceTextureImports.test_eol_regeneration_is_normalized_and_still_byte_bound) ... ERROR
+2026-12-11T15:39:59.7830056Z test_executable_variant_metadata_is_not_allowed (test_source_texture_imports.SourceTextureImports.test_executable_variant_metadata_is_not_allowed) ... FAIL
+2026-12-11T15:39:59.8091118Z test_feature_remaps_and_plain_generated_metadata_remain_unqualified (test_source_texture_imports.SourceTextureImports.test_feature_remaps_and_plain_generated_metadata_remain_unqualified) ... ok
+2026-12-11T15:39:59.8254985Z test_generated_bytes_must_match_the_staged_file (test_source_texture_imports.SourceTextureImports.test_generated_bytes_must_match_the_staged_file) ... ERROR
+2026-12-11T15:39:59.8580941Z test_generated_paths_cannot_escape_the_texture_cache (test_source_texture_imports.SourceTextureImports.test_generated_paths_cannot_escape_the_texture_cache) ... ok
+2026-12-11T15:39:59.8786161Z test_generated_remap_must_match_destination_files (test_source_texture_imports.SourceTextureImports.test_generated_remap_must_match_destination_files) ... ok
+2026-12-11T15:39:59.8952113Z test_generator_hash_is_checked_in_both_header_and_rows (test_source_texture_imports.SourceTextureImports.test_generator_hash_is_checked_in_both_header_and_rows) ... ERROR
+2026-12-11T15:39:59.9179180Z test_image_hash_cannot_be_forged_into_the_transformation_ledger (test_source_texture_imports.SourceTextureImports.test_image_hash_cannot_be_forged_into_the_transformation_ledger) ... ERROR
+2026-12-11T15:39:59.9430554Z test_metadata_only_changes_are_rejected (test_source_texture_imports.SourceTextureImports.test_metadata_only_changes_are_rejected) ... ok
+2026-12-11T15:39:59.9608922Z test_original_bytes_must_hash_to_the_canonical_manifest (test_source_texture_imports.SourceTextureImports.test_original_bytes_must_hash_to_the_canonical_manifest) ... ERROR
+2026-12-11T15:39:59.9894217Z test_plain_cache_path_changes_are_rejected_even_when_destinations_match (test_source_texture_imports.SourceTextureImports.test_plain_cache_path_changes_are_rejected_even_when_destinations_match) ... ok
+2026-12-11T15:40:00.0154642Z test_pre_import_capture_cannot_rebind_already_modified_source (test_source_texture_imports.SourceTextureImports.test_pre_import_capture_cannot_rebind_already_modified_source) ... ok
+2026-12-11T15:40:00.0399912Z test_protected_whitespace_and_comments_are_not_hidden_by_parser (test_source_texture_imports.SourceTextureImports.test_protected_whitespace_and_comments_are_not_hidden_by_parser) ... ok
+2026-12-11T15:40:00.0786005Z test_source_image_mutation_is_rejected_even_with_allowed_metadata (test_source_texture_imports.SourceTextureImports.test_source_image_mutation_is_rejected_even_with_allowed_metadata) ... ok
+2026-12-11T15:40:00.0969877Z test_source_ledger_cannot_waive_script_or_dependency_changes (test_source_texture_imports.SourceTextureImports.test_source_ledger_cannot_waive_script_or_dependency_changes) ... ERROR
+2026-12-11T15:40:00.1368770Z test_unchanged_source_records_zero_exceptions (test_source_texture_imports.SourceTextureImports.test_unchanged_source_records_zero_exceptions) ... ok
+2026-12-11T15:40:00.1580831Z test_unrecorded_regeneration_is_rejected (test_source_texture_imports.SourceTextureImports.test_unrecorded_regeneration_is_rejected) ... ok
+2026-12-11T15:40:00.2228894Z test_added_scripts_scenes_resources_and_extensions_are_rejected (test_stage_integrity.StageIntegrityFixtures.test_added_scripts_scenes_resources_and_extensions_are_rejected) ... ok
+2026-12-11T15:40:00.2759116Z test_additional_recorded_generated_configuration_is_also_verified (test_stage_integrity.StageIntegrityFixtures.test_additional_recorded_generated_configuration_is_also_verified) ... ok
+2026-12-11T15:40:00.3111590Z test_authenticated_registry_regeneration_may_coexist_with_export (test_stage_integrity.StageIntegrityFixtures.test_authenticated_registry_regeneration_may_coexist_with_export) ... ok
+2026-12-11T15:40:00.3396058Z test_authenticated_texture_regeneration_and_export_layouts_coexist (test_stage_integrity.StageIntegrityFixtures.test_authenticated_texture_regeneration_and_export_layouts_coexist) ... ok
+2026-12-11T15:40:00.3604477Z test_both_recorded_export_transformations_are_permitted (test_stage_integrity.StageIntegrityFixtures.test_both_recorded_export_transformations_are_permitted) ... ok
+2026-12-11T15:40:00.3806946Z test_changed_override_cannot_keep_old_stage_evidence (test_stage_integrity.StageIntegrityFixtures.test_changed_override_cannot_keep_old_stage_evidence) ... ok
+2026-12-11T15:40:00.3921438Z test_copied_fix_cannot_keep_old_source_attribution (test_stage_integrity.StageIntegrityFixtures.test_copied_fix_cannot_keep_old_source_attribution) ... ok
+2026-12-11T15:40:00.4090016Z test_dependency_plugin_script_must_also_be_inventoried (test_stage_integrity.StageIntegrityFixtures.test_dependency_plugin_script_must_also_be_inventoried) ... ok
+2026-12-11T15:40:00.4244838Z test_descriptor_ledger_must_bind_authenticated_original (test_stage_integrity.StageIntegrityFixtures.test_descriptor_ledger_must_bind_authenticated_original) ... ok
+2026-12-11T15:40:00.4423706Z test_duplicate_importer_scalar_is_rejected (test_stage_integrity.StageIntegrityFixtures.test_duplicate_importer_scalar_is_rejected) ... ok
+2026-12-11T15:40:00.4604558Z test_duplicate_remap_section_is_rejected (test_stage_integrity.StageIntegrityFixtures.test_duplicate_remap_section_is_rejected) ... ok
+2026-12-11T15:40:00.4779319Z test_duplicate_texture_transformations_are_rejected (test_stage_integrity.StageIntegrityFixtures.test_duplicate_texture_transformations_are_rejected) ... ok
+2026-12-11T15:40:00.4905320Z test_editor_replaced_in_shared_cache_is_rejected (test_stage_integrity.StageIntegrityFixtures.test_editor_replaced_in_shared_cache_is_rejected) ... ok
+2026-12-11T15:40:00.5109470Z test_export_generator_digest_must_match_recorded_source (test_stage_integrity.StageIntegrityFixtures.test_export_generator_digest_must_match_recorded_source) ... ok
+2026-12-11T15:40:00.5314756Z test_export_generator_must_be_in_the_source_manifest (test_stage_integrity.StageIntegrityFixtures.test_export_generator_must_be_in_the_source_manifest) ... ok
+2026-12-11T15:40:00.5489192Z test_export_generator_source_edits_remain_rejected (test_stage_integrity.StageIntegrityFixtures.test_export_generator_source_edits_remain_rejected) ... ok
+2026-12-11T15:40:00.5710775Z test_export_ledger_does_not_waive_a_present_tampered_override (test_stage_integrity.StageIntegrityFixtures.test_export_ledger_does_not_waive_a_present_tampered_override) ... ok
+2026-12-11T15:40:00.5953596Z test_export_removal_binds_original_override_and_source_generator (test_stage_integrity.StageIntegrityFixtures.test_export_removal_binds_original_override_and_source_generator) ... ok
+2026-12-11T15:40:00.6126940Z test_fresh_stage_is_bound_to_source_and_dependencies (test_stage_integrity.StageIntegrityFixtures.test_fresh_stage_is_bound_to_source_and_dependencies) ... ok
+2026-12-11T15:40:00.6389973Z test_generated_import_cache_is_not_misidentified_as_source (test_stage_integrity.StageIntegrityFixtures.test_generated_import_cache_is_not_misidentified_as_source) ... ok
+2026-12-11T15:40:00.6657047Z test_historical_schema_one_explicitly_has_unbound_configuration (test_stage_integrity.StageIntegrityFixtures.test_historical_schema_one_explicitly_has_unbound_configuration) ... ok
+2026-12-11T15:40:00.6829173Z test_import_ledger_cannot_waive_a_native_dependency (test_stage_integrity.StageIntegrityFixtures.test_import_ledger_cannot_waive_a_native_dependency) ... ok
+2026-12-11T15:40:00.7038151Z test_import_metadata_scan_has_line_bounds (test_stage_integrity.StageIntegrityFixtures.test_import_metadata_scan_has_line_bounds) ... ok
+2026-12-11T15:40:00.7231647Z test_importer_text_in_wrong_section_does_not_authorize_change (test_stage_integrity.StageIntegrityFixtures.test_importer_text_in_wrong_section_does_not_authorize_change) ... ok
+2026-12-11T15:40:00.7373447Z test_installed_native_bytes_are_checked (test_stage_integrity.StageIntegrityFixtures.test_installed_native_bytes_are_checked) ... ok
+2026-12-11T15:40:00.7506550Z test_manifest_cannot_read_outside_the_stage (test_stage_integrity.StageIntegrityFixtures.test_manifest_cannot_read_outside_the_stage) ... ok
+2026-12-11T15:40:00.7620554Z test_manifest_inventory_count_is_checked (test_stage_integrity.StageIntegrityFixtures.test_manifest_inventory_count_is_checked) ... ok
+2026-12-11T15:40:00.7811116Z test_missing_override_requires_project_transformation (test_stage_integrity.StageIntegrityFixtures.test_missing_override_requires_project_transformation) ... ok
+2026-12-11T15:40:00.7968433Z test_namespace_ledger_cannot_authorize_changed_native_bytes (test_stage_integrity.StageIntegrityFixtures.test_namespace_ledger_cannot_authorize_changed_native_bytes) ... ok
+2026-12-11T15:40:00.8090627Z test_old_receipt_without_editor_hash_is_not_silently_accepted (test_stage_integrity.StageIntegrityFixtures.test_old_receipt_without_editor_hash_is_not_silently_accepted) ... ok
+2026-12-11T15:40:00.8301032Z test_override_removal_cannot_name_a_different_override (test_stage_integrity.StageIntegrityFixtures.test_override_removal_cannot_name_a_different_override) ... ok
+2026-12-11T15:40:00.8525591Z test_override_removal_requires_its_source_digest (test_stage_integrity.StageIntegrityFixtures.test_override_removal_requires_its_source_digest) ... ok
+2026-12-11T15:40:00.8714484Z test_post_ledger_texture_edit_is_rejected (test_stage_integrity.StageIntegrityFixtures.test_post_ledger_texture_edit_is_rejected) ... ok
+2026-12-11T15:40:00.8837142Z test_project_ledger_cannot_name_another_source (test_stage_integrity.StageIntegrityFixtures.test_project_ledger_cannot_name_another_source) ... ok
+2026-12-11T15:40:00.9061849Z test_real_godot_variant_dictionary_is_supported (test_stage_integrity.StageIntegrityFixtures.test_real_godot_variant_dictionary_is_supported) ... ok
+2026-12-11T15:40:00.9271301Z test_recorded_project_transformation_is_permitted_once (test_stage_integrity.StageIntegrityFixtures.test_recorded_project_transformation_is_permitted_once) ... ok
+2026-12-11T15:40:00.9528519Z test_regenerated_import_without_ledger_is_rejected (test_stage_integrity.StageIntegrityFixtures.test_regenerated_import_without_ledger_is_rejected) ... ok
+2026-12-11T15:40:00.9665261Z test_registered_descriptor_must_be_an_authenticated_dependency (test_stage_integrity.StageIntegrityFixtures.test_registered_descriptor_must_be_an_authenticated_dependency) ... ok
+2026-12-11T15:40:01.0199976Z test_registry_contents_must_match_the_two_expected_paths (test_stage_integrity.StageIntegrityFixtures.test_registry_contents_must_match_the_two_expected_paths) ... ok
+2026-12-11T15:40:01.0437145Z test_registry_duplicate_entries_are_rejected (test_stage_integrity.StageIntegrityFixtures.test_registry_duplicate_entries_are_rejected) ... ok
+2026-12-11T15:40:01.0651270Z test_registry_ledger_cannot_authorize_third_extension (test_stage_integrity.StageIntegrityFixtures.test_registry_ledger_cannot_authorize_third_extension) ... ok
+2026-12-11T15:40:01.0885165Z test_registry_post_ledger_edits_are_rejected (test_stage_integrity.StageIntegrityFixtures.test_registry_post_ledger_edits_are_rejected) ... ok
+2026-12-11T15:40:01.1108962Z test_registry_regeneration_must_bind_generator_engine (test_stage_integrity.StageIntegrityFixtures.test_registry_regeneration_must_bind_generator_engine) ... ok
+2026-12-11T15:40:01.1314210Z test_registry_regeneration_must_bind_original_hash (test_stage_integrity.StageIntegrityFixtures.test_registry_regeneration_must_bind_original_hash) ... ok
+2026-12-11T15:40:01.1529345Z test_registry_reordering_requires_its_own_ledger (test_stage_integrity.StageIntegrityFixtures.test_registry_reordering_requires_its_own_ledger) ... ok
+2026-12-11T15:40:01.1640322Z test_rewritten_manifest_needs_matching_receipt_digest (test_stage_integrity.StageIntegrityFixtures.test_rewritten_manifest_needs_matching_receipt_digest) ... ok
+2026-12-11T15:40:01.1873052Z test_schema_two_authenticates_both_active_configuration_files (test_stage_integrity.StageIntegrityFixtures.test_schema_two_authenticates_both_active_configuration_files) ... ok
+2026-12-11T15:40:01.2039240Z test_schema_two_export_project_still_checks_generated_bytes (test_stage_integrity.StageIntegrityFixtures.test_schema_two_export_project_still_checks_generated_bytes) ... ok
+2026-12-11T15:40:01.2337627Z test_schema_two_missing_configuration_hashes_is_rejected (test_stage_integrity.StageIntegrityFixtures.test_schema_two_missing_configuration_hashes_is_rejected) ... ok
+2026-12-11T15:40:01.2544289Z test_schema_two_requires_a_configuration_map (test_stage_integrity.StageIntegrityFixtures.test_schema_two_requires_a_configuration_map) ... ok
+2026-12-11T15:40:01.2724416Z test_texture_exception_does_not_admit_script_importer (test_stage_integrity.StageIntegrityFixtures.test_texture_exception_does_not_admit_script_importer) ... ok
+2026-12-11T15:40:01.2930923Z test_texture_ledger_must_bind_actual_generator_engine (test_stage_integrity.StageIntegrityFixtures.test_texture_ledger_must_bind_actual_generator_engine) ... ok
+2026-12-11T15:40:01.3101910Z test_texture_ledger_must_bind_authenticated_upstream (test_stage_integrity.StageIntegrityFixtures.test_texture_ledger_must_bind_authenticated_upstream) ... ok
+2026-12-11T15:40:01.3239695Z test_unrecorded_project_change_is_rejected (test_stage_integrity.StageIntegrityFixtures.test_unrecorded_project_change_is_rejected) ... ok
+2026-12-11T15:40:01.3362341Z test_unsupported_or_boolean_stage_version_is_rejected (test_stage_integrity.StageIntegrityFixtures.test_unsupported_or_boolean_stage_version_is_rejected) ... ok
+2026-12-11T15:40:01.3362830Z 
+2026-12-11T15:40:01.3362960Z ======================================================================
+2026-12-11T15:40:01.3365486Z ERROR: test_actual_engine_replacement_is_not_waived_by_source_ledger (test_source_texture_imports.SourceTextureImports.test_actual_engine_replacement_is_not_waived_by_source_ledger)
+2026-12-11T15:40:01.3366587Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3367016Z Traceback (most recent call last):
+2026-12-11T15:40:01.3367639Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 373, in record_source_import_metadata
+2026-12-11T15:40:01.3369004Z     raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
+2026-12-11T15:40:01.3370669Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture vkg0lftd\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3371710Z 
+2026-12-11T15:40:01.3371952Z The above exception was the direct cause of the following exception:
+2026-12-11T15:40:01.3372307Z 
+2026-12-11T15:40:01.3372419Z Traceback (most recent call last):
+2026-12-11T15:40:01.3373223Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 171, in test_actual_engine_replacement_is_not_waived_by_source_ledger
+2026-12-11T15:40:01.3374076Z     self.record(self.generated())
+2026-12-11T15:40:01.3374627Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 57, in record
+2026-12-11T15:40:01.3375348Z     return IMPORTS.record_source_import_metadata(self.stage, self.diagnostics)
+2026-12-11T15:40:01.3375833Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3376523Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 383, in record_source_import_metadata
+2026-12-11T15:40:01.3377259Z     raise SourceTextureImportError(str(exc)) from exc
+2026-12-11T15:40:01.3378462Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture vkg0lftd\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3379529Z 
+2026-12-11T15:40:01.3379653Z ======================================================================
+2026-12-11T15:40:01.3380463Z ERROR: test_duplicate_transformations_are_rejected (test_source_texture_imports.SourceTextureImports.test_duplicate_transformations_are_rejected)
+2026-12-11T15:40:01.3381289Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3381672Z Traceback (most recent call last):
+2026-12-11T15:40:01.3382297Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 373, in record_source_import_metadata
+2026-12-11T15:40:01.3384414Z     raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
+2026-12-11T15:40:01.3385863Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture ks792r06\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3386831Z 
+2026-12-11T15:40:01.3387018Z The above exception was the direct cause of the following exception:
+2026-12-11T15:40:01.3387318Z 
+2026-12-11T15:40:01.3387408Z Traceback (most recent call last):
+2026-12-11T15:40:01.3388096Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 182, in test_duplicate_transformations_are_rejected
+2026-12-11T15:40:01.3389395Z     self.record(self.generated())
+2026-12-11T15:40:01.3389894Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 57, in record
+2026-12-11T15:40:01.3390556Z     return IMPORTS.record_source_import_metadata(self.stage, self.diagnostics)
+2026-12-11T15:40:01.3390990Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3391608Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 383, in record_source_import_metadata
+2026-12-11T15:40:01.3392268Z     raise SourceTextureImportError(str(exc)) from exc
+2026-12-11T15:40:01.3393369Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture ks792r06\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3394367Z 
+2026-12-11T15:40:01.3394482Z ======================================================================
+2026-12-11T15:40:01.3395294Z ERROR: test_eol_changes_keep_original_source_manifest_and_bytes (test_source_texture_imports.SourceTextureImports.test_eol_changes_keep_original_source_manifest_and_bytes)
+2026-12-11T15:40:01.3396145Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3396503Z Traceback (most recent call last):
+2026-12-11T15:40:01.3397081Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 373, in record_source_import_metadata
+2026-12-11T15:40:01.3398127Z     raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
+2026-12-11T15:40:01.3399541Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture fus3ktpz\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3400523Z 
+2026-12-11T15:40:01.3400714Z The above exception was the direct cause of the following exception:
+2026-12-11T15:40:01.3400995Z 
+2026-12-11T15:40:01.3401093Z Traceback (most recent call last):
+2026-12-11T15:40:01.3401811Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 81, in test_eol_changes_keep_original_source_manifest_and_bytes
+2026-12-11T15:40:01.3402549Z     result = self.record(self.generated())
+2026-12-11T15:40:01.3402832Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3403369Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 57, in record
+2026-12-11T15:40:01.3404032Z     return IMPORTS.record_source_import_metadata(self.stage, self.diagnostics)
+2026-12-11T15:40:01.3404473Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3405111Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 383, in record_source_import_metadata
+2026-12-11T15:40:01.3405754Z     raise SourceTextureImportError(str(exc)) from exc
+2026-12-11T15:40:01.3407379Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture fus3ktpz\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3408339Z 
+2026-12-11T15:40:01.3408438Z ======================================================================
+2026-12-11T15:40:01.3409266Z ERROR: test_eol_regeneration_is_normalized_and_still_byte_bound (test_source_texture_imports.SourceTextureImports.test_eol_regeneration_is_normalized_and_still_byte_bound)
+2026-12-11T15:40:01.3410098Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3410435Z Traceback (most recent call last):
+2026-12-11T15:40:01.3411015Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 373, in record_source_import_metadata
+2026-12-11T15:40:01.3412186Z     raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
+2026-12-11T15:40:01.3413626Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture kebkfdfe\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3414586Z 
+2026-12-11T15:40:01.3414787Z The above exception was the direct cause of the following exception:
+2026-12-11T15:40:01.3415077Z 
+2026-12-11T15:40:01.3415172Z Traceback (most recent call last):
+2026-12-11T15:40:01.3415860Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 90, in test_eol_regeneration_is_normalized_and_still_byte_bound
+2026-12-11T15:40:01.3416613Z     self.record(self.original.replace(b"\n", b"\r\n"))
+2026-12-11T15:40:01.3417203Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 57, in record
+2026-12-11T15:40:01.3417848Z     return IMPORTS.record_source_import_metadata(self.stage, self.diagnostics)
+2026-12-11T15:40:01.3418284Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3418914Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 383, in record_source_import_metadata
+2026-12-11T15:40:01.3419565Z     raise SourceTextureImportError(str(exc)) from exc
+2026-12-11T15:40:01.3420678Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture kebkfdfe\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3421701Z 
+2026-12-11T15:40:01.3421808Z ======================================================================
+2026-12-11T15:40:01.3422566Z ERROR: test_generated_bytes_must_match_the_staged_file (test_source_texture_imports.SourceTextureImports.test_generated_bytes_must_match_the_staged_file)
+2026-12-11T15:40:01.3423413Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3423763Z Traceback (most recent call last):
+2026-12-11T15:40:01.3424355Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 373, in record_source_import_metadata
+2026-12-11T15:40:01.3425340Z     raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
+2026-12-11T15:40:01.3427040Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture h3n2rfkv\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3428043Z 
+2026-12-11T15:40:01.3428251Z The above exception was the direct cause of the following exception:
+2026-12-11T15:40:01.3428570Z 
+2026-12-11T15:40:01.3428677Z Traceback (most recent call last):
+2026-12-11T15:40:01.3429581Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 154, in test_generated_bytes_must_match_the_staged_file
+2026-12-11T15:40:01.3430279Z     self.record(self.generated())
+2026-12-11T15:40:01.3430803Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 57, in record
+2026-12-11T15:40:01.3431495Z     return IMPORTS.record_source_import_metadata(self.stage, self.diagnostics)
+2026-12-11T15:40:01.3431924Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3432558Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 383, in record_source_import_metadata
+2026-12-11T15:40:01.3433191Z     raise SourceTextureImportError(str(exc)) from exc
+2026-12-11T15:40:01.3435424Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture h3n2rfkv\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3436473Z 
+2026-12-11T15:40:01.3436592Z ======================================================================
+2026-12-11T15:40:01.3437402Z ERROR: test_generator_hash_is_checked_in_both_header_and_rows (test_source_texture_imports.SourceTextureImports.test_generator_hash_is_checked_in_both_header_and_rows)
+2026-12-11T15:40:01.3438349Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3438767Z Traceback (most recent call last):
+2026-12-11T15:40:01.3439442Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 373, in record_source_import_metadata
+2026-12-11T15:40:01.3440458Z     raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
+2026-12-11T15:40:01.3441889Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture 6njhssh1\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3442868Z 
+2026-12-11T15:40:01.3443067Z The above exception was the direct cause of the following exception:
+2026-12-11T15:40:01.3443358Z 
+2026-12-11T15:40:01.3443467Z Traceback (most recent call last):
+2026-12-11T15:40:01.3444150Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 160, in test_generator_hash_is_checked_in_both_header_and_rows
+2026-12-11T15:40:01.3444860Z     self.record(self.generated())
+2026-12-11T15:40:01.3445368Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 57, in record
+2026-12-11T15:40:01.3446035Z     return IMPORTS.record_source_import_metadata(self.stage, self.diagnostics)
+2026-12-11T15:40:01.3446807Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3447454Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 383, in record_source_import_metadata
+2026-12-11T15:40:01.3448142Z     raise SourceTextureImportError(str(exc)) from exc
+2026-12-11T15:40:01.3449263Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture 6njhssh1\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3450208Z 
+2026-12-11T15:40:01.3450327Z ======================================================================
+2026-12-11T15:40:01.3451216Z ERROR: test_image_hash_cannot_be_forged_into_the_transformation_ledger (test_source_texture_imports.SourceTextureImports.test_image_hash_cannot_be_forged_into_the_transformation_ledger)
+2026-12-11T15:40:01.3452170Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3452546Z Traceback (most recent call last):
+2026-12-11T15:40:01.3453197Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 373, in record_source_import_metadata
+2026-12-11T15:40:01.3454612Z     raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
+2026-12-11T15:40:01.3456143Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture 0_82ni5h\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3457191Z 
+2026-12-11T15:40:01.3457394Z The above exception was the direct cause of the following exception:
+2026-12-11T15:40:01.3457710Z 
+2026-12-11T15:40:01.3457817Z Traceback (most recent call last):
+2026-12-11T15:40:01.3458615Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 136, in test_image_hash_cannot_be_forged_into_the_transformation_ledger
+2026-12-11T15:40:01.3459558Z     self.record(self.generated())
+2026-12-11T15:40:01.3460101Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 57, in record
+2026-12-11T15:40:01.3460949Z     return IMPORTS.record_source_import_metadata(self.stage, self.diagnostics)
+2026-12-11T15:40:01.3461478Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3462281Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 383, in record_source_import_metadata
+2026-12-11T15:40:01.3462973Z     raise SourceTextureImportError(str(exc)) from exc
+2026-12-11T15:40:01.3464153Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture 0_82ni5h\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3465144Z 
+2026-12-11T15:40:01.3465269Z ======================================================================
+2026-12-11T15:40:01.3466091Z ERROR: test_original_bytes_must_hash_to_the_canonical_manifest (test_source_texture_imports.SourceTextureImports.test_original_bytes_must_hash_to_the_canonical_manifest)
+2026-12-11T15:40:01.3467233Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3467487Z Traceback (most recent call last):
+2026-12-11T15:40:01.3467885Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 373, in record_source_import_metadata
+2026-12-11T15:40:01.3468530Z     raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
+2026-12-11T15:40:01.3469453Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture u1ky66s5\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3470071Z 
+2026-12-11T15:40:01.3470215Z The above exception was the direct cause of the following exception:
+2026-12-11T15:40:01.3470410Z 
+2026-12-11T15:40:01.3470492Z Traceback (most recent call last):
+2026-12-11T15:40:01.3470956Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 145, in test_original_bytes_must_hash_to_the_canonical_manifest
+2026-12-11T15:40:01.3471456Z     self.record(self.generated())
+2026-12-11T15:40:01.3471817Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 57, in record
+2026-12-11T15:40:01.3472274Z     return IMPORTS.record_source_import_metadata(self.stage, self.diagnostics)
+2026-12-11T15:40:01.3472570Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3472990Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 383, in record_source_import_metadata
+2026-12-11T15:40:01.3473431Z     raise SourceTextureImportError(str(exc)) from exc
+2026-12-11T15:40:01.3474973Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture u1ky66s5\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3475619Z 
+2026-12-11T15:40:01.3475700Z ======================================================================
+2026-12-11T15:40:01.3476280Z ERROR: test_source_ledger_cannot_waive_script_or_dependency_changes (test_source_texture_imports.SourceTextureImports.test_source_ledger_cannot_waive_script_or_dependency_changes)
+2026-12-11T15:40:01.3476873Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3477120Z Traceback (most recent call last):
+2026-12-11T15:40:01.3477520Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 373, in record_source_import_metadata
+2026-12-11T15:40:01.3478293Z     raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
+2026-12-11T15:40:01.3479208Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture nson7sp1\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3479828Z 
+2026-12-11T15:40:01.3479959Z The above exception was the direct cause of the following exception:
+2026-12-11T15:40:01.3480164Z 
+2026-12-11T15:40:01.3480239Z Traceback (most recent call last):
+2026-12-11T15:40:01.3480718Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 190, in test_source_ledger_cannot_waive_script_or_dependency_changes
+2026-12-11T15:40:01.3481218Z     self.record(self.generated())
+2026-12-11T15:40:01.3481569Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 57, in record
+2026-12-11T15:40:01.3482017Z     return IMPORTS.record_source_import_metadata(self.stage, self.diagnostics)
+2026-12-11T15:40:01.3482333Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3482748Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tools\physical\source_texture_imports.py", line 383, in record_source_import_metadata
+2026-12-11T15:40:01.3483179Z     raise SourceTextureImportError(str(exc)) from exc
+2026-12-11T15:40:01.3483875Z source_texture_imports.SourceTextureImportError: Source texture regeneration exceeded the qualified LF/CRLF-only policy; see C:\Users\RUNNER~1\AppData\Local\Temp\entropy integrity fixture nson7sp1\output\source-import-diagnostics.json
+2026-12-11T15:40:01.3484485Z 
+2026-12-11T15:40:01.3484559Z ======================================================================
+2026-12-11T15:40:01.3485061Z FAIL: test_executable_variant_metadata_is_not_allowed (test_source_texture_imports.SourceTextureImports.test_executable_variant_metadata_is_not_allowed)
+2026-12-11T15:40:01.3485574Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3485813Z Traceback (most recent call last):
+2026-12-11T15:40:01.3486248Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 209, in test_executable_variant_metadata_is_not_allowed
+2026-12-11T15:40:01.3487303Z     self.assert_rejected_with_diagnostics(self.original.replace(b'metadata={\n"vram_texture": false\n}', b'metadata=Resource("res://evil.tres")'))
+2026-12-11T15:40:01.3487996Z   File "D:\a\ENTROPY-STATION\ENTROPY-STATION\tests\physical\test_source_texture_imports.py", line 66, in assert_rejected_with_diagnostics
+2026-12-11T15:40:01.3488480Z     with self.assertRaises(IMPORTS.SourceTextureImportError):
+2026-12-11T15:40:01.3488747Z          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T15:40:01.3488991Z AssertionError: SourceTextureImportError not raised
+2026-12-11T15:40:01.3489152Z 
+2026-12-11T15:40:01.3489262Z ----------------------------------------------------------------------
+2026-12-11T15:40:01.3489491Z Ran 86 tests in 2.625s
+2026-12-11T15:40:01.3489593Z 
+2026-12-11T15:40:01.3489759Z FAILED (failures=1, errors=9)
+2026-12-11T15:40:02.2670622Z test_assume_unchanged_cannot_hide_real_source_edit (__main__.SourceContentTests.test_assume_unchanged_cannot_hide_real_source_edit) ... ok
+2026-12-11T15:40:03.0582047Z test_clean_and_identical_metadata_rewrite (__main__.SourceContentTests.test_clean_and_identical_metadata_rewrite) ... ok
+2026-12-11T15:40:03.5888142Z test_deleted_source_is_rejected (__main__.SourceContentTests.test_deleted_source_is_rejected) ... ok
+2026-12-11T15:40:04.1851065Z test_staged_edit_is_rejected_even_after_working_file_restored (__main__.SourceContentTests.test_staged_edit_is_rejected_even_after_working_file_restored) ... ok
+2026-12-11T15:40:04.9587737Z test_text_normalization_does_not_normalize_binary_assets (__main__.SourceContentTests.test_text_normalization_does_not_normalize_binary_assets) ... ok
+2026-12-11T15:40:04.9588214Z 
+2026-12-11T15:40:04.9588345Z ----------------------------------------------------------------------
+2026-12-11T15:40:04.9588632Z Ran 5 tests in 3.524s
+2026-12-11T15:40:04.9588738Z 
+2026-12-11T15:40:04.9588795Z OK
+2026-12-11T15:40:05.3900995Z ................................
+2026-12-11T15:40:05.3901317Z ----------------------------------------------------------------------
+2026-12-11T15:40:05.3901583Z Ran 32 tests in 0.328s
+2026-12-11T15:40:05.3901702Z 
+2026-12-11T15:40:05.3901758Z OK
+2026-12-11T15:40:05.5766052Z test_asset_index_detects_modified_bytes (__main__.ImportTests.test_asset_index_detects_modified_bytes) ... ok
+2026-12-11T15:40:05.5799509Z test_auxiliary_registration_mismatch (__main__.ImportTests.test_auxiliary_registration_mismatch) ... ok
+2026-12-11T15:40:05.5830082Z test_camera_clip_range (__main__.ImportTests.test_camera_clip_range) ... ok
+2026-12-11T15:40:05.5861148Z test_camera_zero_view_direction (__main__.ImportTests.test_camera_zero_view_direction) ... ok
+2026-12-11T15:40:05.5892155Z test_colour_space_mistake (__main__.ImportTests.test_colour_space_mistake) ... ok
+2026-12-11T15:40:05.5925997Z test_depth_bounds_must_increase (__main__.ImportTests.test_depth_bounds_must_increase) ... ok
+2026-12-11T15:40:05.5960254Z test_depth_requires_calibration (__main__.ImportTests.test_depth_requires_calibration) ... ok
+2026-12-11T15:40:05.5991171Z test_dimensions_are_not_trusted (__main__.ImportTests.test_dimensions_are_not_trusted) ... ok
+2026-12-11T15:40:05.6023740Z test_duplicate_anchor (__main__.ImportTests.test_duplicate_anchor) ... ok
+2026-12-11T15:40:05.6060715Z test_duplicate_layer_id (__main__.ImportTests.test_duplicate_layer_id) ... ok
+2026-12-11T15:40:05.6083904Z test_empty_layer_set (__main__.ImportTests.test_empty_layer_set) ... ok
+2026-12-11T15:40:05.6192462Z test_encoded_traversal_is_rejected (__main__.ImportTests.test_encoded_traversal_is_rejected) ... ok
+2026-12-11T15:40:05.6227501Z test_estimated_depth_is_explicit_warning (__main__.ImportTests.test_estimated_depth_is_explicit_warning) ... ok
+2026-12-11T15:40:05.6303016Z test_fx_descriptor_types_and_bounds (__main__.ImportTests.test_fx_descriptor_types_and_bounds) ... ok
+2026-12-11T15:40:05.6346047Z test_fx_duplicate_ids_and_count_are_rejected (__main__.ImportTests.test_fx_duplicate_ids_and_count_are_rejected) ... ok
+2026-12-11T15:40:05.6377794Z test_fx_intensity_bounds (__main__.ImportTests.test_fx_intensity_bounds) ... ok
+2026-12-11T15:40:05.6403279Z test_invalid_json_is_reported (__main__.ImportTests.test_invalid_json_is_reported) ... ok
+2026-12-11T15:40:05.6477704Z test_light_data_is_validated_before_instantiation (__main__.ImportTests.test_light_data_is_validated_before_instantiation) ... ok
+2026-12-11T15:40:05.6563048Z test_malformed_enumerations_do_not_crash (__main__.ImportTests.test_malformed_enumerations_do_not_crash) ... ok
+2026-12-11T15:40:05.6616524Z test_malformed_provenance_does_not_crash_inventory (__main__.ImportTests.test_malformed_provenance_does_not_crash_inventory) ... ok
+2026-12-11T15:40:05.6647802Z test_missing_asset_is_rejected (__main__.ImportTests.test_missing_asset_is_rejected) ... ok
+2026-12-11T15:40:05.6679091Z test_negative_extent (__main__.ImportTests.test_negative_extent) ... ok
+2026-12-11T15:40:05.6713126Z test_non_alpha_source_cannot_claim_cutout (__main__.ImportTests.test_non_alpha_source_cannot_claim_cutout) ... ok
+2026-12-11T15:40:05.6738426Z test_nonfinite_json_is_reported (__main__.ImportTests.test_nonfinite_json_is_reported) ... ok
+2026-12-11T15:40:05.6811413Z test_nonfinite_values_rejected (__main__.ImportTests.test_nonfinite_values_rejected) ... ok
+2026-12-11T15:40:05.6844738Z test_opaque_rgb_is_allowed (__main__.ImportTests.test_opaque_rgb_is_allowed) ... ok
+2026-12-11T15:40:05.6869617Z test_svg_external_entity_is_rejected (__main__.ImportTests.test_svg_external_entity_is_rejected) ... ok
+2026-12-11T15:40:05.6911935Z test_symlink_escape_is_rejected (__main__.ImportTests.test_symlink_escape_is_rejected) ... ok
+2026-12-11T15:40:05.6987315Z test_traversal_and_display_text_types (__main__.ImportTests.test_traversal_and_display_text_types) ... ok
+2026-12-11T15:40:05.7011036Z test_unbounded_layer_set (__main__.ImportTests.test_unbounded_layer_set) ... ok
+2026-12-11T15:40:05.7041595Z test_unknown_connection_anchor (__main__.ImportTests.test_unknown_connection_anchor) ... ok
+2026-12-11T15:40:05.7073301Z test_unknown_field_catches_typo (__main__.ImportTests.test_unknown_field_catches_typo) ... ok
+2026-12-11T15:40:05.7104079Z test_unsupported_normal_coordinate_system (__main__.ImportTests.test_unsupported_normal_coordinate_system) ... ok
+2026-12-11T15:40:05.7134138Z test_v1_fixture_is_still_supported (__main__.ImportTests.test_v1_fixture_is_still_supported) ... ok
+2026-12-11T15:40:05.7164913Z test_valid_package_reads_actual_image_headers (__main__.ImportTests.test_valid_package_reads_actual_image_headers) ... ok
+2026-12-11T15:40:05.7165475Z 
+2026-12-11T15:40:05.7165667Z ----------------------------------------------------------------------
+2026-12-11T15:40:05.7165994Z Ran 35 tests in 0.150s
+2026-12-11T15:40:05.7166093Z 
+2026-12-11T15:40:05.7166151Z OK

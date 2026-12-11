@@ -31,7 +31,10 @@ class SourceTextureImports(unittest.TestCase):
         self.stage = self.fixture.stage
         self.relative = "content/architecture/biomechanical_vault/architecture.png.import"
         self.image = self.relative.removesuffix(".import")
-        self.original = (ROOT / self.relative).read_bytes()
+        # The source checkout may use CRLF on Windows. This fixture starts
+        # with canonical LF so generated() performs exactly one conversion;
+        # production policy still receives and authenticates the actual bytes.
+        self.original = (ROOT / self.relative).read_bytes().replace(b"\r\n", b"\n")
         self.fixture.write(self.relative, self.original)
         self.fixture.write(self.image, b"\x89PNG\r\n\x1a\noriginal image fixture; never decoded")
         for name in (self.relative, self.image):
@@ -89,6 +92,32 @@ class SourceTextureImports(unittest.TestCase):
     def test_eol_regeneration_is_normalized_and_still_byte_bound(self) -> None:
         self.record(self.original.replace(b"\n", b"\r\n"))
         self.assertTrue(BASE.verify_stage(self.stage)["source_texture_import_metadata"][0]["eol_only"])
+
+    def test_reverse_crlf_to_lf_keeps_original_manifest_and_both_byte_records(self) -> None:
+        # Authenticate CRLF as the original fixture bytes before presenting
+        # an LF regeneration. This is a new stage binding, never a waiver.
+        self.original = self.generated()
+        self.fixture.write(self.relative, self.original)
+        self.fixture.manifest[self.relative] = self.sha(self.original)
+        self.manifest_bytes = (json.dumps(self.fixture.manifest, sort_keys=True,
+            separators=(",", ":")) + "\n").encode()
+        self.fixture.write("physical-source-files.json", self.manifest_bytes)
+        self.fixture.receipt["source"]["content_sha256"] = self.sha(self.manifest_bytes)
+        self.fixture.write_receipt()
+        (self.stage / IMPORTS.ORIGINALS).unlink()
+        IMPORTS.capture_source_import_originals(self.stage)
+        generated = self.original.replace(b"\r\n", b"\n")
+        self.record(generated)
+        self.assertTrue(BASE.verify_stage(self.stage)["source_texture_import_metadata"][0]["eol_only"])
+        row = self.ledger()["rows"][0]
+        self.assertEqual(base64.b64decode(row["upstream_bytes_base64"]), self.original)
+        self.assertEqual(base64.b64decode(row["generated_bytes_base64"]), generated)
+        self.assertEqual((self.stage / "physical-source-files.json").read_bytes(), self.manifest_bytes)
+
+    def test_double_carriage_return_is_rejected_with_original_and_generated_bytes(self) -> None:
+        doubled = self.generated().replace(b"\n", b"\r\n")
+        self.assertIn(b"\r\r\n", doubled)
+        self.assert_rejected_with_diagnostics(doubled)
 
     def test_feature_remaps_and_plain_generated_metadata_remain_unqualified(self) -> None:
         original_path = b"res://.godot/imported/architecture.png-0a0e0694ef7602d0332eb4a756b7446f.ctex"
