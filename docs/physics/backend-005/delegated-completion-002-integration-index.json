@@ -329,7 +329,7 @@
     "A": "D057_REJECTED",
     "B_and_AB": "D058_REJECTED",
     "C": {
-      "status": "BOTH_ROUTES_REJECTED_D061_D062_FINAL_COST_RECEIPT_PENDING",
+      "status": "D061_D062_SCIENTIFIC_ADJUDICATION_CLOSED_BOTH_REJECTED",
       "source": "f5c98f33856c180514333be5ce82432f26acb001",
       "run": 48876415279,
       "routes": [
@@ -366,6 +366,22 @@
         "query_contract_checks": 216,
         "cost_status": "PENDING_FULL_AUTHENTICATION",
         "wrapper_authorized": false
+      },
+      "independent_native_review": {
+        "source": "416fba03ceef87c1f708539928b0ed3701bfe2de",
+        "path": "docs/physics/evidence/momentum-completion-002/geometry-axis-native-review/director-review.json",
+        "files_published": 49,
+        "source_bound": true,
+        "original120_positive_pass_each": 114,
+        "gyro_disabled_each": {
+          "pass": 4,
+          "expected_fail": 2
+        },
+        "query_failures_each": 6,
+        "query_checks_each": 216,
+        "progress_failures_each": 50,
+        "progress_checks_each": 504,
+        "cost_limit": "Final matched cost receipt pending; physical rejection already established independently"
       }
     },
     "receipt_guide": "delegated-completion-002-recovery.json",
