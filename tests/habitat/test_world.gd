@@ -67,6 +67,41 @@ func _run() -> void:
 	_check(not GENERATOR.validate(changed).ok, "identity duplicated across registries rejected")
 	_check(not GENERATOR.validate({"world_id": "bad"}).ok, "incomplete world rejected")
 	_check(not GENERATOR.validate([]).ok, "non-object world rejected")
+	changed = world.duplicate(true)
+	changed.resources[0].items.metal = -1
+	_check(not GENERATOR.validate(changed).ok, "negative resource inventory rejected")
+	changed = world.duplicate(true)
+	changed.resources[0].items.fuse = "1"
+	_check(not GENERATOR.validate(changed).ok, "numeric strings are not physical quantities")
+	changed = world.duplicate(true)
+	changed.resources[2].requires_knowledge = "unlearnable"
+	_check(not GENERATOR.validate(changed).ok, "impossible knowledge gate rejected")
+	changed = world.duplicate(true)
+	changed.traversal[0].a_anchor_m[0] = 10000.0
+	_check(not GENERATOR.validate(changed).ok, "off-room traversal anchor rejected")
+	changed = world.duplicate(true)
+	changed.traversal[0].blocked = "false"
+	_check(not GENERATOR.validate(changed).ok, "string traversal flag rejected")
+	changed = world.duplicate(true)
+	changed.construction_slots[0].position_m[1] = -5.0
+	_check(not GENERATOR.validate(changed).ok, "construction outside physical compartment rejected")
+	changed = world.duplicate(true)
+	changed.resources = 3
+	_check(not GENERATOR.validate(changed).ok, "noniterable resource input rejected without exception")
+	changed = world.duplicate(true)
+	changed.graph.compartments[0].volume_m3 = []
+	_check(not GENERATOR.validate(changed).ok, "array quantity rejected without conversion")
+	var named_a: Dictionary = GENERATOR.generate_namespaced(31003, "outer_anchorage")
+	var named_b: Dictionary = GENERATOR.generate_namespaced(31003, "inner_anchorage")
+	_check(named_a.ok and named_b.ok and GENERATOR.validate(named_a.world).ok and GENERATOR.validate(named_b.world).ok, "independent hierarchical instances validate")
+	var overlap: bool = false
+	for a in named_a.world.sectors:
+		for b in named_b.world.sectors:
+			if a.id == b.id:
+				overlap = true
+	_check(not overlap, "distinct orbital instances have no sector identity collisions")
+	_check(named_a.world.content_catalog == named_b.world.content_catalog, "instances reuse immutable content catalog")
+	_check(not GENERATOR.generate_namespaced(1, "../escape").ok, "invalid identity namespace rejected")
 	var registry = REGISTRY.new()
 	var entity: Dictionary = _entity()
 	_check(registry.register(entity, previous_ids).ok, "register authoritative entity")
@@ -92,11 +127,25 @@ func _run() -> void:
 	entity.pose_m.quaternion_xyzw = [0.0, 0.0, 0.0, 0.5]
 	_check(not REGISTRY.validate_record(entity).ok, "unnormalized orientation rejected")
 	entity = _entity()
+	entity.generation = "0"
+	_check(not REGISTRY.validate_record(entity).ok, "string entity generation rejected")
+	entity = _entity()
+	entity.mass_kg = []
+	_check(not REGISTRY.validate_record(entity).ok, "array mass rejected")
+	entity = _entity()
+	entity.extra_runtime_field = "temporary"
+	_check(not REGISTRY.validate_record(entity).ok, "foundation entity schema extra field rejected")
+	entity = _entity()
 	entity.state.runtime_handle = 19
 	_check(not REGISTRY.validate_record(entity).ok, "temporary engine handle forbidden")
 	var node := Node.new()
 	_check(not JSON_CONTRACT.validate({"node": node}).ok, "engine object forbidden")
 	node.free()
 	_check(not JSON_CONTRACT.validate({"n": INF}).ok, "infinite JSON forbidden")
+	var textual_keys: Dictionary = {}
+	textual_keys.added_field = 12
+	_check(JSON_CONTRACT.validate(textual_keys).ok, "GDScript interned dictionary keys are textual")
+	_check(JSON.parse_string(JSON_CONTRACT.canonical(textual_keys)).added_field == 12, "interned keys round trip as JSON text")
+	_check(not JSON_CONTRACT.validate({12: "not a textual key"}).ok, "numeric dictionary keys rejected")
 	print(JSON.stringify({"suite": "habitat_world", "checks": checks, "failures": failures, "seed_range": [0, 99], "evidence": "headless functional only"}))
 	quit(0 if failures.is_empty() else 1)

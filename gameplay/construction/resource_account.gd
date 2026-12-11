@@ -6,7 +6,7 @@ const CATALOG: Dictionary = {
 	"metal": {"label": "Usable alloy", "mass_kg": 0.8},
 	"sealant": {"label": "Vacuum seal patch", "mass_kg": 0.15},
 	"coolant_patch": {"label": "Coolant pipe sleeve", "mass_kg": 0.45},
-	"coolant_canister": {"label": "Coolant canister", "mass_kg": 2.0},
+	"coolant_canister": {"label": "20 kg coolant canister", "mass_kg": 20.2},
 	"ancient_coupler": {"label": "Recovered interface coupler", "mass_kg": 0.5},
 	"data_core": {"label": "Operational memory spindle", "mass_kg": 0.2},
 	"oxygen_cartridge": {"label": "8 mol oxygen cartridge", "mass_kg": 0.45},
@@ -35,11 +35,12 @@ func can_pay(cost: Dictionary) -> bool:
 			return false
 	return true
 
-func transact(debit: Dictionary, credit: Dictionary, transaction_id: String, reason: String) -> Dictionary:
-	if transaction_id.is_empty() or transactions.has(transaction_id):
+func preflight(debit: Dictionary, credit: Dictionary, transaction_id: String) -> Dictionary:
+	if transaction_id.is_empty() or transaction_id == "initial" or transactions.has(transaction_id):
 		return VALUES.receipt(false, "Duplicate or empty transaction")
-	if transactions.size() >= 10000:
-		return VALUES.receipt(false, "Transaction capacity reached; create an expedition checkpoint")
+	# Reserve one JSON-array entry for initial provisioning.
+	if transactions.size() >= 9999:
+		return VALUES.receipt(false, "Persistent resource transaction capacity reached")
 	if not _valid_items(credit) or not can_pay(debit):
 		return VALUES.receipt(false, "Insufficient or invalid resources")
 	var staged: Dictionary = items.duplicate(true)
@@ -49,6 +50,13 @@ func transact(debit: Dictionary, credit: Dictionary, transaction_id: String, rea
 		staged[item] = int(staged.get(item, 0)) + int(credit[item])
 	if not _valid_items(staged):
 		return VALUES.receipt(false, "Resource capacity exceeded")
+	return VALUES.receipt(true, "", {"staged_items": staged})
+
+func transact(debit: Dictionary, credit: Dictionary, transaction_id: String, reason: String) -> Dictionary:
+	var planned: Dictionary = preflight(debit, credit, transaction_id)
+	if not planned.ok:
+		return planned
+	var staged: Dictionary = planned.staged_items
 	items = staged
 	transactions[transaction_id] = true
 	ledger.append({"id": transaction_id, "reason": reason, "debit": debit.duplicate(true), "credit": credit.duplicate(true)})
@@ -73,6 +81,8 @@ func restore(data: Dictionary) -> Dictionary:
 		return VALUES.receipt(false, "Invalid resource counts")
 	if not data.get("transactions") is Dictionary or not data.get("ledger") is Array:
 		return VALUES.receipt(false, "Invalid resource journal")
+	if data.ledger.is_empty() or not data.ledger[0] is Dictionary or data.ledger[0].get("id") != "initial" or data.ledger[0].get("debit") != {} or data.transactions.has("initial"):
+		return VALUES.receipt(false, "Resource journal requires one initial provisioning entry")
 	var calculated: Dictionary = {}
 	var ids: Dictionary = {}
 	for entry: Variant in data.ledger:

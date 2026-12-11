@@ -36,13 +36,15 @@ static func _visit(value: Variant, path: String, depth: int, budget: Array, erro
 					return
 		TYPE_DICTIONARY:
 			for key in value:
-				if typeof(key) != TYPE_STRING:
+				# GDScript's dictionary.field assignment can intern a new key.
+				# StringName keys serialize to stable text, not runtime handles.
+				if not typeof(key) in [TYPE_STRING, TYPE_STRING_NAME]:
 					errors.append(path + ": dictionary keys must be strings")
 					continue
 				if key in ["engine_rid", "runtime_handle", "instance_id", "node_path"]:
-					errors.append(path + "." + key + ": temporary engine identity forbidden")
+					errors.append(path + "." + str(key) + ": temporary engine identity forbidden")
 					continue
-				_visit(value[key], path + "." + key, depth + 1, budget, errors)
+				_visit(value[key], path + "." + str(key), depth + 1, budget, errors)
 				if errors.size() >= 32:
 					return
 		_:

@@ -157,10 +157,19 @@ func restore(data: Dictionary) -> Dictionary:
 	for key: String in ledger:
 		if not data.ledger.has(key) or not VALUES.finite_number(data.ledger[key]):
 			return VALUES.receipt(false, "Invalid suit ledger " + key)
+		if key not in ["environment_heat_j", "control_heat_j"] and float(data.ledger[key]) < 0.0:
+			return VALUES.receipt(false, "Negative suit source/sink ledger " + key)
+	if float(data.ledger.initial_oxygen_mol) != MAX_OXYGEN_MOL or float(data.ledger.initial_battery_j) != MAX_BATTERY_J:
+		return VALUES.receipt(false, "Suit initial provisioning changed")
 	var oxygen_expected: float = float(data.ledger.initial_oxygen_mol) + float(data.ledger.oxygen_added_mol) - float(data.ledger.oxygen_metabolized_mol) - float(data.ledger.oxygen_leaked_mol)
 	var energy_expected: float = float(data.ledger.initial_battery_j) + float(data.ledger.battery_added_j) - float(data.ledger.battery_consumed_j)
 	if absf(oxygen_expected - float(data.state.oxygen_mol)) > 0.000001 or absf(energy_expected - float(data.state.battery_j)) > 0.001:
 		return VALUES.receipt(false, "Suit conservation ledger mismatch")
+	if absf(float(data.state.co2_waste_mol) - float(data.ledger.oxygen_metabolized_mol)) > 0.000001:
+		return VALUES.receipt(false, "Suit metabolic waste ledger mismatch")
+	var heat_j: float = float(data.ledger.metabolic_heat_j) + float(data.ledger.environment_heat_j) + float(data.ledger.control_heat_j)
+	if absf((float(data.state.core_temperature_k) - 310.15) * 245000.0 - heat_j) > maxf(0.01, absf(heat_j) * 0.00000001):
+		return VALUES.receipt(false, "Suit thermal ledger mismatch")
 	state = data.state.duplicate(true)
 	ledger = data.ledger.duplicate(true)
 	difficulty = data.difficulty

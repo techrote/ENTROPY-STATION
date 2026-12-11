@@ -216,7 +216,7 @@ static func coupled_groups(graph: Dictionary, other_couplings: Array = []) -> Di
 		return {"ok": false, "reason": "invalid_graph"}
 	var adjacency: Dictionary = {}
 	for room in graph.compartments:
-		if not room is Dictionary or not room.get("id") is String or adjacency.has(room.id):
+		if not room is Dictionary or not room.get("id") is String or str(room.get("id", "")).is_empty() or room.get("id") == "vacuum" or adjacency.has(room.id):
 			return {"ok": false, "reason": "invalid_compartment"}
 		adjacency[room.id] = []
 	var pairs: Array = other_couplings.duplicate(true)
@@ -226,6 +226,8 @@ static func coupled_groups(graph: Dictionary, other_couplings: Array = []) -> Di
 		if connection.get("b") != "vacuum" and not adjacency.has(connection.get("b")):
 			return {"ok": false, "reason": "invalid_connection"}
 		if not JSON_CONTRACT.is_number(connection.get("open_fraction")) or not JSON_CONTRACT.is_number(connection.get("area_m2")):
+			return {"ok": false, "reason": "invalid_connection"}
+		if float(connection.open_fraction) < 0.0 or float(connection.open_fraction) > 1.0 or float(connection.area_m2) < 0.0:
 			return {"ok": false, "reason": "invalid_connection"}
 		if float(connection.open_fraction) * float(connection.area_m2) > 0.0 and connection.b != "vacuum":
 			pairs.append({"a": connection.a, "b": connection.b})

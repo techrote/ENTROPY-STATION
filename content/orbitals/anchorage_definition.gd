@@ -1,6 +1,6 @@
 extends RefCounted
 ## Original provisional observations, not a finalized historical canon.
-const CONTENT_VERSION: int = 1
+const CONTENT_VERSION: int = 2
 
 static func rooms() -> Array:
 	return [
@@ -34,7 +34,7 @@ static func resources(roles: Dictionary) -> Array:
 static func discoveries(roles: Dictionary) -> Array:
 	return [
 		{"id": "anchorage:coolant_observation", "sector_id": roles.workshop, "label": "A return line, not a supply", "observation": "Younger arrows reverse the direction implied by the older manifold. Following the physical pipe identifies the leaking return and the service bus it cools.", "knowledge_id": "coolant_route", "unlocks": ["diagnose_coolant", "coolant_repair"]},
-		{"id": "anchorage:service_record", "sector_id": roles.archive, "label": "An inherited access sequence", "observation": "A scratched service sequence describes isolation before energising the vault. It also distinguishes a recognised maintenance visitor from an intruder.", "knowledge_id": "vault_protocol", "unlocks": ["vault_access", "security_maintenance", "ancient_coupler_fabrication"]}
+		{"id": "anchorage:service_record", "sector_id": roles.archive, "label": "An inherited access sequence", "observation": "A scratched service sequence describes isolation before energising the vault. It also distinguishes a recognised maintenance visitor from an intruder.", "knowledge_id": "vault_protocol", "unlocks": ["vault_access", "security_maintenance", "service_beacon"]}
 	]
 
 static func inhabitants(roles: Dictionary) -> Array:

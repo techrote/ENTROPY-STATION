@@ -22,8 +22,8 @@ static func demo_infrastructure(roles: Dictionary) -> Dictionary:
 				"heat_fraction": 0.6, "heat_capacity_j_k": 5000.0, "ambient_conductance_w_k": 10.0},
 			{"id": "anchorage:ventilator", "kind": "ventilator", "compartment_id": roles.refuge,
 				"circuit_id": "anchorage:service_bus", "demand_w": 700.0, "priority": 1,
-				"gas_source_id": "anchorage:air_reserve", "target_compartment_id": roles.archive,
-				"flow_mol_s": 35.0, "target_pressure_pa": 88000.0, "heat_capacity_j_k": 20000.0,
+				"gas_source_id": "anchorage:air_reserve", "target_compartment_id": roles.refuge,
+				"flow_mol_s": 500.0, "target_pressure_pa": 88000.0, "heat_capacity_j_k": 20000.0,
 				"ambient_conductance_w_k": 18.0, "heat_fraction": 0.3},
 			{"id": "anchorage:machine_spindle", "kind": "load", "compartment_id": roles.machine_vault,
 				"circuit_id": "anchorage:service_bus", "demand_w": 1200.0, "priority": 4,
@@ -37,9 +37,14 @@ static func demo_infrastructure(roles: Dictionary) -> Dictionary:
 			"temperature_k": 290.0, "specific_heat_j_kg_k": 4180.0, "radiator_w_k": 100.0, "sink_temperature_k": 270.0}],
 		"pipes": [{"id": "anchorage:coolant_return", "a": "anchorage:coolant_reservoir", "b": "vacuum",
 			"flow_kg_s": 0.0, "leak_kg_s": 0.18, "damaged": true, "open_fraction": 1.0, "pump_id": "anchorage:coolant_pump"}],
-		"gas_sources": [{"id": "anchorage:air_reserve", "volume_m3": 18.0, "temperature_k": 293.15,
-			"gas_mol": {"O2": 2520.0, "N2": 9480.0}}],
-		"thermal_links": [],
+		"gas_sources": [{"id": "anchorage:air_reserve", "volume_m3": 90.0, "temperature_k": 293.15,
+			"gas_mol": {"O2": 12600.0, "N2": 47400.0}}],
+		# Finite steel structure: 24 tonnes at representative Cp=500 J/(kg K).
+		# 600 m2 effective contact at h=8 W/(m2 K); no fixed-temperature sink.
+		"thermal_nodes": [{"id": "anchorage:refuge_hull", "compartment_id": roles.refuge,
+			"heat_capacity_j_k": 12000000.0, "temperature_k": 293.15}],
+		"thermal_links": [{"id": "anchorage:refuge_hull_contact", "a": roles.refuge,
+			"b": "anchorage:refuge_hull", "conductance_w_k": 4800.0}],
 		"fires": [{"id": "anchorage:scar_smoulder", "compartment_id": roles.scar,
 			"fuel_kg": 0.5, "burn_kg_s": 0.0005, "ignited": true}],
 		"radiation_sources": [{"id": "anchorage:vault_source", "compartment_id": roles.machine_vault,
@@ -61,4 +66,12 @@ static func diagnostic_scenario() -> Dictionary:
 		rooms.append({"id": roles[name], "volume_m3": 70.0, "temperature_k": temperature, "gas_mol": {"O2": n * 0.21, "N2": n * 0.79}})
 	var graph: Dictionary = {"schema_version": 1, "graph_id": "anchorage:diagnostic", "compartments": rooms,
 		"connections": [{"id": "anchorage:scar_breach", "a": roles.scar, "b": "vacuum", "area_m2": 0.002, "open_fraction": 1.0}]}
-	return {"roles": roles, "graph": graph, "infrastructure": demo_infrastructure(roles)}
+	var infrastructure: Dictionary = demo_infrastructure(roles)
+	# Keep the small scientific fixture comparable to the first published trace.
+	infrastructure.machines[2].target_compartment_id = roles.archive
+	infrastructure.machines[2].flow_mol_s = 35.0
+	infrastructure.gas_sources[0].volume_m3 = 18.0
+	infrastructure.gas_sources[0].gas_mol = {"O2": 2520.0, "N2": 9480.0}
+	infrastructure.thermal_nodes = []
+	infrastructure.thermal_links = []
+	return {"roles": roles, "graph": graph, "infrastructure": infrastructure}

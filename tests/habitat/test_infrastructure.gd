@@ -45,6 +45,10 @@ func _run() -> void:
 	_test_fluids_fire()
 	_test_persistence()
 	_test_cascade()
+	_test_adversarial_integration()
+	_test_full_scale_regulator()
+	_test_finite_overflow()
+	_test_activity_hazards()
 	print(JSON.stringify({"suite": "ES-HABITAT-003 infrastructure", "checks": checks, "failed": failures.size(), "failures": failures, "findings": findings, "scope": "headless scientific/functional; no hardware or rigid-body qualification"}))
 	quit(0 if failures.is_empty() else 1)
 
@@ -59,7 +63,12 @@ func _test_atmosphere() -> void:
 	_near(float(sim.compartment("a").pressure_pa), float(sim.compartment("b").pressure_pa), 0.01, "hatch reaches pressure equilibrium")
 	_near(float(sim.compartment("a").pressure_pa), 80000.0, 0.01, "closed final pressure analytic")
 	_check(float(sim.compartment("a").temperature_k) < 293.15 and float(sim.compartment("b").temperature_k) > 293.15, "enthalpy transport cools source and warms destination")
-	_check(not sim.take_force_requests().is_empty(), "pressure emits physical-owner requests")
+	var force_requests: Array = sim.take_force_requests()
+	_check(not force_requests.is_empty(), "pressure emits physical-owner requests")
+	if not force_requests.is_empty():
+		var force: Dictionary = force_requests[0]
+		_check(force.has("sequence") and force.has("tick") and force.has("generation") and force.has("graph_id") and force.has("payload"), "physical request follows shared event envelope")
+		_check(force.payload.physics_authority == "mission_001" and float(force.payload.pressure_force_bound_n) > 0.0, "pressure request carries SI bound without body authority")
 	_check(sim.take_force_requests().is_empty(), "force outbox drains")
 	_near(float(sim.balance().energy_residual_j), 0.0, 1e-6, "closed energy ledger")
 	var vacuum = _new(_graph([_room("a", 20.0, 100000.0)], [{"id": "breach", "a": "a", "b": "vacuum", "area_m2": 0.00001, "open_fraction": 1.0}]))
@@ -302,3 +311,173 @@ func _test_cascade() -> void:
 		"archive_pressure_pa": repaired.compartment("anchorage:archive").pressure_pa,
 		"failure_mass_residual_kg": failed.balance().mass_residual_kg,
 		"restored_energy_residual_j": repaired.balance().energy_residual_j}
+
+func _test_adversarial_integration() -> void:
+	var sim = _new(_graph([_room("a", 10.0, 0.0)]))
+	_check(sim.configure_infrastructure({"circuits": [{"id": "c"}], "machines": [
+		{"id": "z_generator", "kind": "generator", "compartment_id": "a", "circuit_id": "c", "generation_w": 500.0, "temperature_k": 340.0, "ambient_conductance_w_k": 10.0},
+		{"id": "a_fan", "kind": "ventilator", "compartment_id": "a", "circuit_id": "c", "demand_w": 100.0, "gas_source_id": "bottle", "target_compartment_id": "a", "flow_mol_s": 10.0, "target_pressure_pa": 90000.0, "temperature_k": 300.0, "ambient_conductance_w_k": 20.0}
+	], "gas_sources": [{"id": "bottle", "volume_m3": 1.0, "temperature_k": 293.15, "gas_mol": {"O2": 100.0, "N2": 400.0}}]}).ok, "empty-room powered pressurisation config")
+	sim.advance(5.03)
+	_check(float(sim.compartment("a").pressure_pa) > 1000.0, "empty compartment actually accepts bounded tank gas")
+	var replay = Sim.new()
+	_check(replay.restore(JSON.parse_string(JSON.stringify(sim.snapshot()))).ok, "JSON sorted dictionary replay setup")
+	sim.advance(20.07)
+	replay.advance(20.07)
+	_near(float(sim.compartment("a").temperature_k), float(replay.compartment("a").temperature_k), 1e-8, "shared room thermal processing independent of dictionary insertion order")
+	_near(float(sim.balance().mass_residual_kg), 0.0, 1e-8, "finite tank internal mass conservation")
+	var request: Dictionary = {"source_id": "ui", "sequence": 1000000, "expected_generation": sim.state.generation, "action": "set_machine", "target_id": "a_fan", "enabled": false}
+	_check(sim.command(request).ok, "UI high sequence")
+	request.source_id = "maintenance"
+	request.sequence = 1
+	request.expected_generation = sim.state.generation
+	request.enabled = true
+	_check(sim.command(request).ok, "independent machine issuer low sequence")
+	_check(not sim.command(request).ok, "independent issuer still rejects own replay")
+	var saved: Dictionary = sim.snapshot()
+	var broken: Dictionary = saved.duplicate(true)
+	broken.metrics.erase("physical_steps")
+	_check(not replay.restore(broken).ok, "missing scheduler metric rejected")
+	broken = saved.duplicate(true)
+	broken.connections = {}
+	broken.machines["a_fan"].generation = -1
+	_check(not replay.restore(broken).ok, "negative entity generation rejected")
+	broken = saved.duplicate(true)
+	broken.time_s += 1.0
+	_check(not replay.restore(broken).ok, "forged elapsed clock rejected")
+	var structural = _new(_graph([_room("hot", 10.0, 100000.0, 800.0)], [{"id": "seam", "a": "hot", "b": "vacuum", "area_m2": 0.001, "open_fraction": 0.0}]))
+	_check(structural.configure_infrastructure({"structures": [{"id": "panel", "compartment_id": "hot", "connection_id": "seam", "integrity": 0.01, "failure_temperature_k": 700.0, "damage_per_k_s": 0.01}]}).ok, "modular thermal-failure panel config")
+	structural.advance(1.0)
+	_check(float(structural.state.connections.seam.open_fraction) == 1.0 and float(structural.compartment("hot").pressure_pa) < 100000.0, "thermal structural failure opens real vacuum boundary")
+	_near(float(structural.balance().energy_residual_j), 0.0, 1e-5, "structural breach gas energy ledger")
+	# Actual failed-cooling recovery uses finite reserve electricity, not instant cooling.
+	var fixture: Dictionary = Scenarios.diagnostic_scenario()
+	var recovered = _new(fixture.graph)
+	_check(recovered.configure_infrastructure(fixture.infrastructure).ok, "recovery fixture")
+	_check(_cmd(recovered, "repair_machine", "anchorage:generator").ok, "recovery source fuse")
+	_check(_cmd(recovered, "set_breaker", "anchorage:service_bus", {"closed": true}).ok, "recovery initial energise")
+	for part in range(3):
+		recovered.advance(200.0)
+	_check(recovered.machine("anchorage:generator").tripped, "recovery starts genuinely tripped")
+	_check(not _cmd(recovered, "set_breaker", "anchorage:service_bus", {"closed": true}).ok, "hot connected source interlock")
+	_check(_cmd(recovered, "repair_pipe", "anchorage:coolant_return").ok, "seal failed coolant loop")
+	_check(_cmd(recovered, "refill_coolant", "anchorage:coolant_reservoir", {"mass_kg": 20.0, "temperature_k": 293.15}).ok, "external coolant accounted")
+	_check(_cmd(recovered, "set_machine", "anchorage:generator", {"enabled": false}).ok, "isolate hot source")
+	_check(_cmd(recovered, "set_power_link", "anchorage:bus_tie", {"closed": true}).ok, "reroute reserve power")
+	_check(_cmd(recovered, "set_breaker", "anchorage:service_bus", {"closed": true}).ok, "isolated source permits cooling bus")
+	_check(float(recovered.machine("anchorage:coolant_pump").power_fraction) > 0.99, "finite reserve powers priority pump")
+	var reserve_before: float = float(recovered.state.batteries["anchorage:reserve_cell"].energy_j)
+	recovered.advance(30.0)
+	_check(float(recovered.state.batteries["anchorage:reserve_cell"].energy_j) < reserve_before, "recovery spends battery energy")
+	_check(float(recovered.machine("anchorage:generator").temperature_k) < 335.0, "real cooled source reaches reset threshold")
+	_check(_cmd(recovered, "reset_machine", "anchorage:generator").ok, "reset cooled source")
+	_check(_cmd(recovered, "set_machine", "anchorage:generator", {"enabled": true}).ok, "re-enable physical generator")
+	recovered.advance(30.0)
+	_check(not recovered.machine("anchorage:generator").tripped and float(recovered.machine("anchorage:ventilator").power_fraction) > 0.99, "restored service survives resumed load")
+	_near(float(recovered.balance().mass_residual_kg), 0.0, 1e-6, "recovery refill mass ledger")
+	_near(float(recovered.balance().energy_residual_j), 0.0, 0.02, "recovery finite battery energy ledger")
+	findings.reserve_recovery = {"temperature_k": recovered.machine("anchorage:generator").temperature_k,
+		"battery_j": recovered.state.batteries["anchorage:reserve_cell"].energy_j, "energy_residual_j": recovered.balance().energy_residual_j}
+
+func _test_full_scale_regulator() -> void:
+	var fixture: Dictionary = Scenarios.diagnostic_scenario()
+	for i in range(fixture.graph.compartments.size()):
+		if fixture.graph.compartments[i].id == "anchorage:refuge":
+			fixture.graph.compartments[i] = _room("anchorage:refuge", 480.0, 20000.0, 280.0)
+	var sim = _new(fixture.graph)
+	_check(sim.configure_infrastructure(Scenarios.demo_infrastructure(fixture.roles)).ok, "full-scale regulator config")
+	_check(_cmd(sim, "repair_pipe", "anchorage:coolant_return").ok, "full-scale seal")
+	_check(_cmd(sim, "repair_machine", "anchorage:generator").ok, "full-scale source repair")
+	_check(_cmd(sim, "set_breaker", "anchorage:service_bus", {"closed": true}).ok, "full-scale energise")
+	sim.advance(30.0)
+	_check(float(sim.compartment("anchorage:refuge").pressure_pa) >= 80000.0 and float(sim.compartment("anchorage:refuge").oxygen_partial_pa) >= 16000.0, "finite source restores 480m3 actual refuge")
+	_check(float(sim.state.gas_sources["anchorage:air_reserve"].gas_mol.O2) < 12600.0, "large-world restoration consumes finite source")
+	_near(float(sim.balance().mass_residual_kg), 0.0, 1e-6, "full-scale gas mass")
+	_near(float(sim.balance().energy_residual_j), 0.0, 0.02, "full-scale gas energy")
+	_check(_cmd(sim, "set_ventilator_target", "anchorage:ventilator", {"target_compartment_id": "anchorage:archive"}).ok, "physical regulator rerouting")
+	_check(not _cmd(sim, "set_ventilator_target", "anchorage:ventilator", {"target_compartment_id": "missing"}).ok, "invalid regulator destination rejected")
+	findings.full_scale_refuge = {"volume_m3": 480.0, "after_s": 30.0, "pressure_pa": sim.compartment("anchorage:refuge").pressure_pa,
+		"oxygen_partial_pa": sim.compartment("anchorage:refuge").oxygen_partial_pa,
+		"tank_remaining_mol": Gas.total_mol(sim.state.gas_sources["anchorage:air_reserve"].gas_mol)}
+	_check(_cmd(sim, "set_ventilator_target", "anchorage:ventilator", {"target_compartment_id": "anchorage:refuge"}).ok, "return physical supply to refuge")
+	sim.advance(100.0)
+	_check(float(sim.compartment("anchorage:refuge").temperature_k) >= 275.0 and float(sim.compartment("anchorage:refuge").temperature_k) <= 310.0, "finite hull absorbs fill heat to habitable conditions")
+	_check(float(sim.state.thermal_nodes["anchorage:refuge_hull"].temperature_k) > 293.15, "hull gains actual conserved heat")
+	_near(float(sim.balance().energy_residual_j), 0.0, 0.05, "gas plus finite hull energy conserved")
+	var hull_copy = Sim.new()
+	_check(hull_copy.restore(JSON.parse_string(JSON.stringify(sim.snapshot()))).ok, "finite hull state persists")
+	findings.full_scale_refuge.settled_temperature_k = sim.compartment("anchorage:refuge").temperature_k
+	findings.full_scale_refuge.hull_temperature_k = sim.state.thermal_nodes["anchorage:refuge_hull"].temperature_k
+	findings.full_scale_refuge.settled_energy_residual_j = sim.balance().energy_residual_j
+
+func _test_finite_overflow() -> void:
+	# Finite JSON inputs can still overflow derived SI quantities.
+	var sim = _new(_graph([_room("a", 10.0, 100000.0)]))
+	var before: String = JSON.stringify(sim.snapshot())
+	var huge: Dictionary = _room("huge", 10.0, 100000.0)
+	huge.gas_mol = {"O2": 1e308}
+	_check(not sim.load_graph(_graph([huge])).ok, "finite gas input with overflowing energy rejected")
+	_check(before == JSON.stringify(sim.snapshot()), "overflow graph rejection atomic")
+	sim = _new(_graph([_room("a", 10.0, 100000.0)]))
+	_check(not sim.configure_infrastructure({"circuits": [{"id": "c"}], "machines": [{"id": "m", "kind": "generator", "compartment_id": "a", "circuit_id": "c", "heat_capacity_j_k": 1e308}]}).ok, "finite component capacity with overflowing thermal energy rejected")
+	sim = _new(_graph([_room("a", 10.0, 100000.0)]))
+	before = JSON.stringify(sim.snapshot())
+	_check(not _cmd(sim, "inject_gas", "a", {"species_mol": {"O2": 1e308}, "temperature_k": 293.15}).ok, "finite injection producing infinite enthalpy rejected")
+	_check(before == JSON.stringify(sim.snapshot()), "overflow command rejection atomic")
+	var saved: Dictionary = sim.snapshot()
+	saved.connections["broken"] = 42
+	_check(not sim.restore(saved).ok, "scalar connection row rejected without runtime error")
+	var typed_version: Dictionary = _graph([_room("a", 10.0, 100000.0)])
+	typed_version.schema_version = "1"
+	_check(not sim.load_graph(typed_version).ok, "string schema version rejected")
+	var dot_request: Dictionary = {}
+	dot_request.source_id = "gameplay-bridge"
+	dot_request.sequence = 0
+	dot_request.expected_generation = sim.state.generation
+	dot_request.action = "inject_gas"
+	dot_request.target_id = "a"
+	dot_request.species_mol = {"O2": 0.1}
+	dot_request.temperature_k = 293.15
+	_check(sim.command(dot_request).ok, "native StringName bridge keys accepted")
+	var native_copy = Sim.new()
+	_check(native_copy.restore(sim.snapshot()).ok, "native snapshot with StringName keys restores")
+	var legacy: Dictionary = sim.snapshot()
+	legacy.erase("thermal_nodes")
+	_check(native_copy.restore(legacy).ok and native_copy.state.thermal_nodes.is_empty(), "additive legacy snapshot migration preserves empty hull state")
+
+func _test_activity_hazards() -> void:
+	var sim = _new(_graph([_room("burning", 20.0, 100000.0), _room("dormant", 20.0, 100000.0)]))
+	_check(sim.configure_infrastructure({"fires": [
+		{"id": "ember1", "compartment_id": "burning", "fuel_kg": 1.0, "ignited": true},
+		{"id": "ember2", "compartment_id": "burning", "fuel_kg": 1.0, "ignited": true}],
+		"radiation_sources": [{"id": "source", "compartment_id": "burning", "unshielded_sv_s": 0.001, "shielding_optical_depth": 2.0}]}).ok, "activity hazard fixture")
+	sim.advance(1.0)
+	var sources: Dictionary = sim.snapshot().fires
+	_near(float(sim.compartment("burning").fire_w), float(sources.ember1.last_heat_w) + float(sources.ember2.last_heat_w), 1e-8, "two live fires sum in one room after selective reset")
+	_near(float(sim.compartment("dormant").fire_w), 0.0, 0.0, "unrelated dormant room has no manufactured fire")
+	_near(float(sim.compartment("burning").radiation_sv_s), 0.001 * exp(-2.0), 1e-15, "static radiation remains correct across control ticks")
+	_check(_cmd(sim, "set_shielding", "source", {"optical_depth": 3.0}).ok, "activity-aware radiation mutation")
+	_near(float(sim.compartment("burning").radiation_sv_s), 0.001 * exp(-3.0), 1e-15, "shielding immediately recomputes dose field")
+	_check(not _cmd(sim, "move_radiation_source", "source", {"compartment_id": "dormant"}).ok, "unsupported source movement cannot leave a stale hazard")
+	var saved: Dictionary = sim.snapshot()
+	saved.compartments.dormant.fire_w = 1234.0
+	saved.compartments.dormant.radiation_sv_s = 42.0
+	var restored = Sim.new()
+	_check(restored.restore(saved).ok, "restore re-derives corrupt cached hazard fields")
+	_near(float(restored.compartment("dormant").fire_w), 0.0, 0.0, "nonfire-room stale fire output cleared on restore")
+	_near(float(restored.compartment("dormant").radiation_sv_s), 0.0, 0.0, "nonirradiated-room stale dose cleared on restore")
+	_near(float(restored.compartment("burning").fire_w), float(sim.compartment("burning").fire_w), 1e-8, "live fire output survives canonical restore")
+	_check(_cmd(restored, "extinguish", "ember1").ok and _cmd(restored, "extinguish", "ember2").ok, "extinguish both actual fire sources")
+	restored.advance(0.1)
+	_near(float(restored.compartment("burning").fire_w), 0.0, 0.0, "extinguished room does not retain old fire output")
+	_near(float(restored.balance().energy_residual_j), 0.0, 0.001, "activity correction preserves chemical/thermal ledger")
+	var rooms: Array = []
+	for i in range(1000):
+		rooms.append(_room("dormant:%d" % i, 10.0, 100000.0))
+	var idle = _new(_graph(rooms))
+	var unchanged: Dictionary = idle.snapshot().compartments
+	idle.advance(10.0)
+	_check(idle.snapshot().compartments == unchanged, "1000 sealed inactive compartments retain exact physical values")
+	_near(float(idle.state.time_s), 10.0, 1e-8, "dormant optimisation still advances authoritative time")
+	_near(float(idle.balance().mass_residual_kg), 0.0, 0.0, "1000 dormant compartments mass closure")
+	_near(float(idle.balance().energy_residual_j), 0.0, 0.0, "1000 dormant compartments energy closure")

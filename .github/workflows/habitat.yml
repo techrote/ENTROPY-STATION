@@ -21,6 +21,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  HABITAT_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 concurrency:
   group: habitat-${{ github.ref }}
   cancel-in-progress: false
@@ -29,18 +31,43 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2025]
+        include:
+          - os: ubuntu-24.04
+            target: linux
+          - os: windows-2025
+            target: windows
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.HABITAT_SOURCE_SHA }}
       - name: Exact pinned engine and habitat qualification
-        run: python tools/habitat/run_habitat_checks.py --development
-      - name: Preserve receipts and qualified portable evaluator
+        run: python tools/habitat/run_habitat_checks.py --package
+      - name: Preserve qualification receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ES-Habitat-003-${{ matrix.os }}-${{ github.sha }}
-          path: habitat-output/
+          name: ES-Habitat-003-Evidence-${{ matrix.os }}-${{ env.HABITAT_SOURCE_SHA }}
+          path: |
+            habitat-output/*.json
+            habitat-output/*.log
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish qualified Windows evaluator
+        if: matrix.target == 'windows'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ES-Habitat-003-Portable-windows-${{ env.HABITAT_SOURCE_SHA }}
+          path: habitat-output/ES-Habitat-003-${{ matrix.target }}/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish qualified Linux evaluator with executable modes
+        if: matrix.target == 'linux'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ES-Habitat-003-Portable-linux-${{ env.HABITAT_SOURCE_SHA }}
+          path: habitat-output/ES-Habitat-003-linux.tar.gz
           if-no-files-found: error
           retention-days: 30

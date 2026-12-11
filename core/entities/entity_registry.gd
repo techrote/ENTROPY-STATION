@@ -15,8 +15,12 @@ static func validate_record(record: Variant, known_sectors: Array = []) -> Dicti
 			errors.append("missing entity field: " + field)
 	if not errors.is_empty():
 		return {"ok": false, "errors": errors}
-	if record.schema_version != 1:
+	if not JSON_CONTRACT.is_integer(record.schema_version) or record.schema_version != 1:
 		errors.append("unsupported entity schema")
+	var allowed_fields: Array = ["schema_version", "entity_id", "sector_id", "kind", "physics_domain", "generation", "pose_m", "linear_velocity_m_s", "angular_velocity_rad_s", "mass_kg", "state"]
+	for field in record:
+		if not field in allowed_fields:
+			errors.append("unexpected entity field: " + str(field))
 	for field in ["entity_id", "sector_id", "kind"]:
 		if not record[field] is String or str(record[field]).is_empty():
 			errors.append("invalid " + field)
@@ -35,6 +39,9 @@ static func validate_record(record: Variant, known_sectors: Array = []) -> Dicti
 	elif not JSON_CONTRACT.vector(record.pose_m.get("position_xyz"), 3) or not JSON_CONTRACT.vector(record.pose_m.get("quaternion_xyzw"), 4):
 		errors.append("invalid pose vectors")
 	else:
+		for field in record.pose_m:
+			if not field in ["position_xyz", "quaternion_xyzw"]:
+				errors.append("unexpected pose field: " + str(field))
 		var q: Array = record.pose_m.quaternion_xyzw
 		var norm: float = 0.0
 		for component in q:
@@ -86,7 +93,7 @@ func snapshot() -> Dictionary:
 	return {"schema_version": 1, "entities": rows}
 
 func restore(data: Dictionary, known_sectors: Array = []) -> Dictionary:
-	if data.get("schema_version") != 1 or not data.get("entities") is Array:
+	if not JSON_CONTRACT.is_integer(data.get("schema_version")) or data.get("schema_version") != 1 or not data.get("entities") is Array:
 		return {"ok": false, "reason": "invalid_registry"}
 	var staged: Dictionary = {}
 	for record in data.entities:

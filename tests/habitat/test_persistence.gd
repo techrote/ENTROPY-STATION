@@ -18,7 +18,7 @@ func _check(condition: bool, label: String) -> void:
 
 func _payload(world: Dictionary) -> Dictionary:
 	var player: Dictionary = {"schema_version": 1, "entity_id": "test:explorer", "sector_id": world.start_sector_id, "kind": "explorer", "physics_domain": "none", "generation": 0, "pose_m": {"position_xyz": [2.0, 1.0, 0.0], "quaternion_xyzw": [0.0, 0.0, 0.0, 1.0]}, "linear_velocity_m_s": [0.0, 0.0, 0.0], "angular_velocity_rad_s": [0.0, 0.0, 0.0], "mass_kg": 92.0, "state": {"inventory": {"metal": 2}}}
-	return {"schema_version": 1, "world": world, "simulation": {"schema_version": 1, "time_s": 0.0, "compartments": world.graph.compartments.duplicate(true)}, "gameplay": {"schema_version": 1, "inventory": {"metal": 2}, "knowledge": ["coolant_route"], "discoveries": ["anchorage:coolant_observation"]}, "player_entity": player, "elapsed_s": 0.0, "events": []}
+	return {"schema_version": 1, "world": world, "simulation": {"schema_version": 1, "time_s": 0.0, "compartments": world.graph.compartments.duplicate(true)}, "gameplay": {"schema_version": 1, "time_s": 0.0, "inventory": {"metal": 2}, "knowledge": ["coolant_route"], "discoveries": ["anchorage:coolant_observation"]}, "player_entity": player, "elapsed_s": 0.0, "events": []}
 
 func _write(path: String, text: String) -> void:
 	var file := FileAccess.open(path, FileAccess.WRITE)
@@ -49,6 +49,7 @@ func _run() -> void:
 	var changed: Dictionary = payload.duplicate(true)
 	changed.elapsed_s = 12.5
 	changed.simulation.time_s = 12.5
+	changed.gameplay.time_s = 12.5
 	changed.gameplay.inventory.metal = 1
 	var staged: Dictionary = STORE.save(slot, changed, 1, {"interrupt_after": "stage"})
 	_check(not staged.ok and staged.reason == "injected_interruption", "interruption after staging injected")
@@ -88,6 +89,35 @@ func _run() -> void:
 	bad = payload.duplicate(true)
 	bad.player_entity.state.engine_rid = 123
 	_check(not STORE.save(slot, bad).ok, "temporary engine handles cannot publish")
+	bad = payload.duplicate(true)
+	bad.simulation.time_s = "0"
+	_check(not STORE.validate_payload(bad).ok, "string simulation clock rejected")
+	bad = payload.duplicate(true)
+	bad.simulation.time_s = []
+	_check(not STORE.validate_payload(bad).ok, "array simulation clock rejected")
+	bad = payload.duplicate(true)
+	bad.gameplay.time_s = 1.0
+	_check(not STORE.validate_payload(bad).ok, "completed subsystem clock mismatch rejected")
+	bad = payload.duplicate(true)
+	bad.entities = 1
+	_check(not STORE.validate_payload(bad).ok, "wrong entity container rejected without cast exception")
+	bad = payload.duplicate(true)
+	bad.integration = {"pending_s": 0.4, "paused": false, "time_scale": 2.0, "command_sequence": 3, "event_sequence": 1}
+	var debt_check: Dictionary = STORE.validate_payload(bad)
+	_check(debt_check.ok, "explicit unprocessed time debt accepted without changing completed clock: " + str(debt_check))
+	var debt_envelope: Dictionary = STORE.encode(bad, 1)
+	_check(debt_envelope.ok and STORE.decode(str(debt_envelope.get("text", ""))).ok, "dot-assigned integration record round trips through JSON envelope")
+	bad.integration.pending_s = []
+	_check(not STORE.validate_payload(bad).ok, "invalid integration debt rejected")
+	bad.integration.pending_s = 0.4
+	bad.integration.paused = "false"
+	_check(not STORE.validate_payload(bad).ok, "string paused flag rejected")
+	bad.integration.paused = false
+	bad.integration.command_sequence = 1.5
+	_check(not STORE.validate_payload(bad).ok, "fractional mutation sequence rejected")
+	bad.integration.command_sequence = 3
+	bad.integration.time_scale = 999.0
+	_check(not STORE.validate_payload(bad).ok, "unavailable simulation speed rejected")
 	_check(not STORE.save("res://test.json", payload).ok, "project files protected from save path")
 	_check(not STORE.save("user://../escape.json", payload).ok, "parent path escape refused")
 	var encoded: Dictionary = STORE.encode(payload, 1)
@@ -100,7 +130,32 @@ func _run() -> void:
 	_check(STORE.decode(JSON.stringify(parsed)).reason == "checksum_mismatch", "tampered envelope revision detected")
 	parsed = JSON.parse_string(str(encoded.text))
 	parsed.schema_version = 999
+	parsed.checksum_sha256 = STORE._checksum(999, int(parsed.revision), str(parsed.payload_json))
 	_check(STORE.decode(JSON.stringify(parsed)).reason == "unsupported_save_version", "future save version rejected")
+	var good_primary: String = FileAccess.get_file_as_string(slot)
+	_write(slot, JSON.stringify(parsed))
+	var incompatible: Dictionary = STORE.load_save(slot)
+	_check(not incompatible.ok and incompatible.reason == "incompatible_committed_save" and incompatible.previous_preserved, "verified future-format save cannot silently roll back")
+	_check(STORE.save(slot, payload).reason == "refuse_overwrite_incompatible_slot", "future-format committed bytes preserved against overwrite")
+	_write(slot, good_primary)
+	parsed = JSON.parse_string(str(encoded.text))
+	var missing_content: Dictionary = payload.duplicate(true)
+	missing_content.world.content_catalog[0].path = "res://content/orbitals/required-but-unavailable.gd"
+	parsed.payload_json = JSON_CONTRACT.canonical(missing_content)
+	parsed.checksum_sha256 = STORE._checksum(1, int(parsed.revision), str(parsed.payload_json))
+	_write(slot, JSON.stringify(parsed))
+	incompatible = STORE.load_save(slot)
+	_check(not incompatible.ok and incompatible.reason == "incompatible_committed_save" and incompatible.primary_failure.reason == "unavailable_content", "missing required content does not roll back progress")
+	_write(slot, good_primary)
+	parsed = JSON.parse_string(str(encoded.text))
+	var future_payload: Dictionary = payload.duplicate(true)
+	future_payload.world.generation_version = 2
+	parsed.payload_json = JSON_CONTRACT.canonical(future_payload)
+	parsed.checksum_sha256 = STORE._checksum(1, int(parsed.revision), str(parsed.payload_json))
+	_write(slot, JSON.stringify(parsed))
+	incompatible = STORE.load_save(slot)
+	_check(not incompatible.ok and incompatible.primary_failure.reason == "unsupported_payload_version", "future world format cannot silently roll back")
+	_write(slot, good_primary)
 	_check(not STORE.migration_status(999).supported and STORE.migration_status(1).supported, "explicit migration policy")
 	_check(not STORE.decode("[]").ok and not STORE.decode("{").ok, "corrupt envelope forms rejected")
 	_check(not STORE.decode(str(encoded.text), ["unavailable:content"]).ok, "unavailable installed content catalog rejected")
@@ -153,6 +208,18 @@ func _test_streaming(world: Dictionary) -> void:
 	poisoned.sectors[0].simulated_until_s = 10001.0
 	_check(not restored.restore(poisoned, world).ok, "future per-sector simulation stamp rejected")
 	poisoned = saved.duplicate(true)
+	poisoned.sectors[0].simulated_until_s = "0"
+	_check(not restored.restore(poisoned, world).ok, "string streamed simulation clock rejected")
+	poisoned = saved.duplicate(true)
+	poisoned.sectors[0].generation = []
+	_check(not restored.restore(poisoned, world).ok, "array streamed generation rejected")
+	poisoned = saved.duplicate(true)
+	poisoned.clock_s = []
+	_check(not restored.restore(poisoned, world).ok, "array global clock rejected")
+	poisoned = saved.duplicate(true)
+	poisoned.resident = [saved.focus, saved.focus]
+	_check(not restored.restore(poisoned, world).ok, "duplicate residency rejected")
+	poisoned = saved.duplicate(true)
 	poisoned.world_id = "other-world"
 	_check(not restored.restore(poisoned, world).ok, "foreign world streaming restore rejected")
 	var groups: Dictionary = STREAM.coupled_groups(world.graph)
@@ -164,6 +231,10 @@ func _test_streaming(world: Dictionary) -> void:
 	groups = STREAM.coupled_groups(graph, [{"a": world.roles.dock, "b": world.roles.archive}])
 	_check(groups.ok and groups.groups.size() == 8, "thermal/power/coolant coupling prevents independent sleep")
 	_check(not STREAM.coupled_groups(graph, [{"a": "missing", "b": world.roles.dock}]).ok, "dangling intersystem coupling rejected")
+	var invalid_group_graph: Dictionary = graph.duplicate(true)
+	invalid_group_graph.connections[0].area_m2 = -1.0
+	invalid_group_graph.connections[0].open_fraction = -1.0
+	_check(not STREAM.coupled_groups(invalid_group_graph).ok, "negative apertures cannot multiply into a fictitious open coupling")
 	var small = STREAM.new()
 	small.configure(world)
 	small.advance_clock(120.5)

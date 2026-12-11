@@ -5,7 +5,7 @@ const VERSION: int = 1
 const STEP_S: float = 0.1
 const CONTROL_S: float = 0.5
 const MAX_STEPS_PER_CALL: int = 2000
-const GROUPS: Array = ["circuits", "power_links", "machines", "reservoirs", "pipes", "thermal_links", "fires", "radiation_sources", "structures", "gas_sources", "batteries"]
+const GROUPS: Array = ["circuits", "power_links", "machines", "reservoirs", "pipes", "thermal_nodes", "thermal_links", "fires", "radiation_sources", "structures", "gas_sources", "batteries"]
 var state: Dictionary = {}
 var _events: Array = []
 var _force_requests: Array = []
@@ -33,7 +33,9 @@ static func _finite_tree(value: Variant) -> bool:
 		return is_finite(value)
 	if value is Dictionary:
 		for key in value:
-			if not key is String or not _finite_tree(value[key]):
+			# Native dictionary property assignment can create StringName keys;
+			# they serialize as ordinary JSON member names, not engine handles.
+			if not (key is String or key is StringName) or not _finite_tree(value[key]):
 				return false
 		return true
 	if value is Array:
@@ -59,7 +61,7 @@ static func _valid_gas(gases: Variant) -> bool:
 
 func load_graph(graph: Dictionary) -> Dictionary:
 	var errors: Array = []
-	if not _finite_tree(graph) or int(graph.get("schema_version", -1)) != 1:
+	if not _finite_tree(graph) or not _number(graph, "schema_version", 1.0) or float(graph.schema_version) != 1.0:
 		return {"ok": false, "errors": ["invalid graph version or nonfinite/non-JSON input"]}
 	if str(graph.get("graph_id", "")).is_empty() or not graph.get("compartments") is Array or not graph.get("connections") is Array:
 		return {"ok": false, "errors": ["graph identity/arrays required"]}
@@ -73,7 +75,11 @@ func load_graph(graph: Dictionary) -> Dictionary:
 		if id.is_empty() or id == "vacuum" or rooms.has(id) or not _number(raw, "volume_m3", 0.0, true) or not _number(raw, "temperature_k", 0.0, true) or not _valid_gas(raw.get("gas_mol")):
 			errors.append("invalid compartment: " + id)
 			continue
-		rooms[id] = Gas.initialise(raw)
+		var initialised: Dictionary = Gas.initialise(raw)
+		if not _finite_tree(initialised) or (Gas.total_mol(raw.gas_mol) > 0.0 and float(initialised.temperature_k) <= 0.0):
+			errors.append("overflow/underflow in derived compartment state: " + id)
+			continue
+		rooms[id] = initialised
 	for raw in graph.connections:
 		if not raw is Dictionary:
 			errors.append("invalid connection")
@@ -91,6 +97,13 @@ func load_graph(graph: Dictionary) -> Dictionary:
 		links[id].last_flow_mol_s = 0.0
 	if rooms.is_empty():
 		errors.append("empty habitat")
+	var total_energy: float = 0.0
+	var total_mass: float = 0.0
+	for c in rooms.values():
+		total_energy += float(c.energy_j)
+		total_mass += Gas.mass_kg(c.gas_mol)
+	if not is_finite(total_energy) or not is_finite(total_mass):
+		errors.append("overflow in aggregate compartment mass/energy")
 	if not errors.is_empty():
 		return {"ok": false, "errors": errors}
 	_reset()
@@ -134,8 +147,36 @@ func configure_infrastructure(spec: Dictionary) -> Dictionary:
 			var row: Dictionary = candidate[group][id]
 			_defaults(group, row)
 			_validate_component(group, row, candidate, errors)
+	if not _finite_tree(candidate):
+		errors.append("nonfinite derived infrastructure state")
 	if not errors.is_empty():
 		return {"ok": false, "errors": errors}
+	# Validate aggregate extensive quantities before replacing live state. Finite
+	# JSON scalars do not imply finite products such as mass*Cp*temperature.
+	var prospective_energy: float = 0.0
+	var prospective_mass: float = 0.0
+	for room in state.compartments.values():
+		prospective_energy += float(room.energy_j)
+		prospective_mass += Gas.mass_kg(room.gas_mol)
+	for machine_row in candidate.machines.values():
+		prospective_energy += float(machine_row.heat_capacity_j_k) * float(machine_row.temperature_k)
+		var maximum_input: float = float(machine_row.demand_w) + float(machine_row.generation_w) / float(machine_row.generator_efficiency)
+		if not is_finite(maximum_input) or not is_finite(maximum_input * STEP_S / float(machine_row.heat_capacity_j_k)):
+			return {"ok": false, "errors": ["unrepresentable machine energy rate"]}
+	for thermal_node in candidate.thermal_nodes.values():
+		prospective_energy += float(thermal_node.heat_capacity_j_k) * float(thermal_node.temperature_k)
+	for reservoir in candidate.reservoirs.values():
+		prospective_mass += float(reservoir.mass_kg)
+		prospective_energy += float(reservoir.mass_kg) * float(reservoir.specific_heat_j_kg_k) * float(reservoir.temperature_k)
+	for source in candidate.gas_sources.values():
+		prospective_mass += Gas.mass_kg(source.gas_mol)
+		prospective_energy += float(source.energy_j)
+	for battery in candidate.batteries.values():
+		prospective_energy += float(battery.energy_j)
+	for fire in candidate.fires.values():
+		prospective_mass += float(fire.fuel_kg)
+	if not is_finite(prospective_energy) or not is_finite(prospective_mass):
+		return {"ok": false, "errors": ["nonfinite total mass/energy"]}
 	for group in GROUPS:
 		state[group] = candidate[group]
 	_rebase_ledger()
@@ -161,6 +202,8 @@ func _defaults(group: String, row: Dictionary) -> void:
 			defaults = {"mass_kg": 0.0, "capacity_kg": 100.0, "temperature_k": 293.15, "specific_heat_j_kg_k": 4180.0, "radiator_w_k": 0.0, "sink_temperature_k": 250.0}
 		"pipes":
 			defaults = {"open_fraction": 1.0, "flow_kg_s": 0.0, "leak_kg_s": 0.0, "damaged": false, "pump_id": ""}
+		"thermal_nodes":
+			defaults = {"heat_capacity_j_k": 1000000.0, "temperature_k": 293.15}
 		"thermal_links":
 			defaults = {"conductance_w_k": 1.0}
 		"fires":
@@ -211,13 +254,16 @@ func _validate_component(group: String, row: Dictionary, all: Dictionary, errors
 			valid = all.reservoirs.has(row.get("a", "")) and (row.get("b", "") == "vacuum" or all.reservoirs.has(row.get("b", ""))) and row.get("a", "") != row.get("b", "") and row.damaged is bool
 			nonnegative = ["open_fraction", "flow_kg_s", "leak_kg_s"]
 			valid = valid and float(row.open_fraction) <= 1.0 and (row.pump_id == "" or all.machines.has(row.pump_id))
+		"thermal_nodes":
+			valid = state.compartments.has(row.get("compartment_id", ""))
+			positive = ["heat_capacity_j_k", "temperature_k"]
 		"thermal_links":
-			valid = (state.compartments.has(row.get("a", "")) or all.machines.has(row.get("a", "")) or all.reservoirs.has(row.get("a", ""))) and (state.compartments.has(row.get("b", "")) or all.machines.has(row.get("b", "")) or all.reservoirs.has(row.get("b", ""))) and row.get("a", "") != row.get("b", "")
+			valid = (state.compartments.has(row.get("a", "")) or all.machines.has(row.get("a", "")) or all.reservoirs.has(row.get("a", "")) or all.thermal_nodes.has(row.get("a", ""))) and (state.compartments.has(row.get("b", "")) or all.machines.has(row.get("b", "")) or all.reservoirs.has(row.get("b", "")) or all.thermal_nodes.has(row.get("b", ""))) and row.get("a", "") != row.get("b", "")
 			nonnegative = ["conductance_w_k"]
 		"fires":
 			valid = state.compartments.has(row.get("compartment_id", "")) and row.ignited is bool
 			positive = ["heat_j_kg", "minimum_oxygen_pa"]
-			nonnegative = ["fuel_kg", "burn_kg_s"]
+			nonnegative = ["fuel_kg", "burn_kg_s", "last_heat_w"]
 		"radiation_sources":
 			valid = state.compartments.has(row.get("compartment_id", "")) and row.enabled is bool
 			nonnegative = ["unshielded_sv_s", "shielding_optical_depth"]
@@ -251,19 +297,21 @@ func totals() -> Dictionary:
 	var energy: float = 0.0
 	var gases: Dictionary = {}
 	for group in ["compartments", "gas_sources"]:
-		for row in state[group].values():
+		for row in _ordered_values(state[group]):
 			mass += Gas.mass_kg(row.gas_mol)
 			energy += float(row.energy_j)
 			for species in row.gas_mol:
 				gases[species] = float(gases.get(species, 0.0)) + float(row.gas_mol[species])
-	for row in state.machines.values():
+	for row in _ordered_values(state.machines):
 		energy += float(row.heat_capacity_j_k) * float(row.temperature_k)
-	for row in state.reservoirs.values():
+	for row in _ordered_values(state.thermal_nodes):
+		energy += float(row.heat_capacity_j_k) * float(row.temperature_k)
+	for row in _ordered_values(state.reservoirs):
 		mass += float(row.mass_kg)
 		energy += float(row.mass_kg) * float(row.specific_heat_j_kg_k) * float(row.temperature_k)
-	for row in state.fires.values():
+	for row in _ordered_values(state.fires):
 		mass += float(row.fuel_kg)
-	for row in state.batteries.values():
+	for row in _ordered_values(state.batteries):
 		energy += float(row.energy_j)
 	return {"mass_kg": mass, "energy_j": energy, "gas_mol": gases}
 
@@ -282,6 +330,11 @@ func snapshot() -> Dictionary:
 func restore(saved: Dictionary) -> Dictionary:
 	if not _finite_tree(saved) or int(saved.get("schema_version", -1)) != VERSION:
 		return {"ok": false, "errors": ["invalid snapshot version or nonfinite data"]}
+	# Additive v1 migration: old snapshots had no separate finite solid nodes.
+	# Preserve their physical state; never retrofit wall mass/energy on load.
+	saved = saved.duplicate(true)
+	if not saved.has("thermal_nodes"):
+		saved["thermal_nodes"] = {}
 	for key in state:
 		if not saved.has(key) or typeof(saved[key]) != typeof(state[key]) and not (saved[key] is float and state[key] is int):
 			return {"ok": false, "errors": ["missing or incompatible snapshot field " + str(key)]}
@@ -292,6 +345,8 @@ func restore(saved: Dictionary) -> Dictionary:
 			return {"ok": false, "errors": ["invalid compartment snapshot"]}
 		graph.compartments.append(row.duplicate(true))
 	for row in saved.connections.values():
+		if not row is Dictionary:
+			return {"ok": false, "errors": ["invalid connection snapshot"]}
 		graph.connections.append(row.duplicate(true))
 	var probe = get_script().new()
 	var graph_receipt: Dictionary = probe.load_graph(graph)
@@ -306,14 +361,14 @@ func restore(saved: Dictionary) -> Dictionary:
 	for group in ["compartments", "gas_sources"]:
 		for id in saved[group]:
 			var row: Dictionary = saved[group][id]
-			if str(row.get("id", "")) != str(id) or not _number(row, "energy_j", 0.0):
+			if str(row.get("id", "")) != str(id) or not _number(row, "energy_j", 0.0) or not _number(row, "generation", 0.0) or float(row.generation) != floor(float(row.generation)):
 				return {"ok": false, "errors": ["invalid snapshot identity/energy"]}
 			var expected: float = Gas.capacity_j_k(row.gas_mol) * float(row.temperature_k)
 			if absf(expected - float(row.energy_j)) > maxf(1e-6, absf(expected) * 1e-10):
 				return {"ok": false, "errors": ["inconsistent gas energy"]}
 	for group in GROUPS + ["connections"]:
 		for id in saved[group]:
-			if str(saved[group][id].get("id", "")) != str(id):
+			if str(saved[group][id].get("id", "")) != str(id) or not _number(saved[group][id], "generation", 0.0) or float(saved[group][id].generation) != floor(float(saved[group][id].generation)):
 				return {"ok": false, "errors": ["key/id mismatch"]}
 	for key in ["generation", "tick", "time_s", "pending_s", "control_elapsed_s"]:
 		if not _number(saved, key, 0.0):
@@ -334,6 +389,31 @@ func restore(saved: Dictionary) -> Dictionary:
 			return {"ok": false, "errors": ["invalid connection model"]}
 		if link.flow_model == "linear_conductance" and not _number(link, "conductance_mol_s_pa", 0.0):
 			return {"ok": false, "errors": ["invalid conductance"]}
+	for key in state.metrics:
+		if not _number(saved.metrics, str(key), 0.0) or float(saved.metrics[key]) != floor(float(saved.metrics[key])):
+			return {"ok": false, "errors": ["invalid metric counter"]}
+	for direction in ["in", "out"]:
+		var entries = saved.ledger["gas_external_" + direction + "_mol"]
+		if not entries is Dictionary:
+			return {"ok": false, "errors": ["invalid gas ledger"]}
+		for species in entries:
+			if not Gas.SPECIES.has(species) or not _number(entries, str(species), 0.0):
+				return {"ok": false, "errors": ["invalid gas species ledger"]}
+	if not _number(saved, "event_sequence", 0.0) or float(saved.event_sequence) != floor(float(saved.event_sequence)):
+		return {"ok": false, "errors": ["invalid event sequence"]}
+	if absf(float(saved.time_s) - float(saved.tick) * STEP_S) > maxf(1e-6, float(saved.time_s) * 1e-9):
+		return {"ok": false, "errors": ["clock and tick disagree"]}
+	for m in saved.machines.values():
+		if float(m.delivered_w) > float(m.demand_w) + 1e-8 or float(m.output_w) > float(m.generation_w) + 1e-8:
+			return {"ok": false, "errors": ["power exceeds component rating"]}
+		if (not m.enabled or m.damaged or m.tripped) and (float(m.delivered_w) > 0.0 or float(m.output_w) > 0.0):
+			return {"ok": false, "errors": ["isolated machine claims power"]}
+	var until_control: float = maxf(0.0, CONTROL_S - float(saved.control_elapsed_s) - STEP_S)
+	for battery in saved.batteries.values():
+		if float(battery.output_w) > float(battery.max_discharge_w) + 1e-8 or float(battery.input_w) > float(battery.max_charge_w) + 1e-8:
+			return {"ok": false, "errors": ["battery rate exceeds rating"]}
+		if float(battery.output_w) * until_control > float(battery.energy_j) + 1e-6 or float(battery.input_w) * until_control > float(battery.capacity_j) - float(battery.energy_j) + 1e-6:
+			return {"ok": false, "errors": ["battery dispatch overcommits stored energy"]}
 	probe.state = saved.duplicate(true)
 	var saved_balance: Dictionary = probe.balance()
 	if absf(float(saved_balance.mass_residual_kg)) > 1e-6 or absf(float(saved_balance.energy_residual_j)) > maxf(0.01, float(saved.ledger.initial_energy_j) * 1e-9):
@@ -346,9 +426,11 @@ func restore(saved: Dictionary) -> Dictionary:
 	state.erase("event_sequence")
 	_events.clear()
 	_force_requests.clear()
+	_canonicalise_fire_output()
+	_radiation()
 	# Derived quantities are always recomputed.
 	for group in ["compartments", "gas_sources"]:
-		for row in state[group].values():
+		for row in _ordered_values(state[group]):
 			Gas.refresh(row)
 	return {"ok": true, "generation": state.generation, "errors": []}
 
@@ -410,6 +492,11 @@ func command(request: Dictionary) -> Dictionary:
 			row = state.connections[id]
 			row.flow_model = request.model
 			row.conductance_mol_s_pa = float(request.get("conductance_mol_s_pa", 0.0))
+		"set_ventilator_target":
+			if not state.machines.has(id) or state.machines[id].kind != "ventilator" or not state.compartments.has(request.get("target_compartment_id", "")):
+				return _reject("invalid ventilator or destination")
+			row = state.machines[id]
+			row.target_compartment_id = request.target_compartment_id
 		"set_machine", "repair_machine":
 			if not state.machines.has(id):
 				return _reject("unknown machine")
@@ -431,8 +518,8 @@ func command(request: Dictionary) -> Dictionary:
 			if not state.circuits.has(id) or not request.get("closed") is bool:
 				return _reject("invalid breaker")
 			if request.closed:
-				for m in state.machines.values():
-					if m.circuit_id == id and (m.tripped or float(m.temperature_k) >= float(m.reset_temperature_k)):
+				for m in _ordered_values(state.machines):
+					if m.circuit_id == id and m.enabled and (m.tripped or float(m.temperature_k) >= float(m.reset_temperature_k)):
 						return _reject("thermal interlock: cool and reset machine")
 			row = state.circuits[id]
 			row.breaker_closed = request.closed
@@ -476,6 +563,8 @@ func command(request: Dictionary) -> Dictionary:
 			if not is_finite(temperature) or temperature <= 0.0:
 				return _reject("invalid injection temperature")
 			var energy: float = (Gas.capacity_j_k(gases) + Gas.total_mol(gases) * Gas.R) * (temperature if action == "inject_gas" else float(row.temperature_k))
+			if not is_finite(energy) or not is_finite(Gas.mass_kg(gases)):
+				return _reject("unrepresentable gas mass/enthalpy")
 			if action == "consume_gas":
 				for species in gases:
 					if float(row.gas_mol.get(species, 0.0)) < float(gases[species]):
@@ -483,6 +572,11 @@ func command(request: Dictionary) -> Dictionary:
 				if energy >= float(row.energy_j):
 					return _reject("insufficient thermal energy")
 			var sign_value: float = 1.0 if action == "inject_gas" else -1.0
+			if not is_finite(float(row.energy_j) + sign_value * energy):
+				return _reject("unrepresentable resulting gas energy")
+			for species in gases:
+				if not is_finite(float(row.gas_mol.get(species, 0.0)) + sign_value * float(gases[species])):
+					return _reject("unrepresentable resulting gas quantity")
 			for species in gases:
 				row.gas_mol[species] = float(row.gas_mol.get(species, 0.0)) + sign_value * float(gases[species])
 			row.energy_j += sign_value * energy
@@ -496,6 +590,8 @@ func command(request: Dictionary) -> Dictionary:
 				return _reject("reservoir capacity")
 			var old_energy: float = float(row.mass_kg) * float(row.specific_heat_j_kg_k) * float(row.temperature_k)
 			var added: float = float(request.mass_kg) * float(row.specific_heat_j_kg_k) * float(request.temperature_k)
+			if not is_finite(added) or not is_finite(old_energy + added):
+				return _reject("unrepresentable coolant energy")
 			row.mass_kg += float(request.mass_kg)
 			row.temperature_k = (old_energy + added) / (float(row.mass_kg) * float(row.specific_heat_j_kg_k))
 			state.ledger.external_mass_in_kg += float(request.mass_kg)
@@ -539,7 +635,8 @@ func _step(dt: float) -> void:
 		state.metrics.control_steps += 1
 		_trip_hazards()
 		_update_power()
-		_radiation()
+		# Radiation source geometry and shielding are static between validated
+		# config/restore/shielding commands; those paths refresh its derived field.
 	_gas_step(dt)
 	_electrical_energy(dt)
 	_fluid_step(dt)
@@ -552,6 +649,12 @@ func _sorted_ids(rows: Dictionary) -> Array:
 	var ids: Array = rows.keys()
 	ids.sort()
 	return ids
+
+func _ordered_values(rows: Dictionary) -> Array:
+	var result: Array = []
+	for id in _sorted_ids(rows):
+		result.append(rows[id])
+	return result
 
 func _gas_step(dt: float) -> void:
 	for id in _sorted_ids(state.connections):
@@ -584,12 +687,14 @@ func _gas_step(dt: float) -> void:
 			_external_gas(moved.species_mol, float(moved.energy_j), false)
 		if difference > 1000.0 and float(moved.mass_kg) > 0.0001:
 			# Magnitude estimate only; physical owner resolves aperture direction/shape and bodies.
-			_force_requests.append({"schema_version": VERSION, "tick": state.tick * 6, "generation": state.generation,
-				"graph_id": state.graph_id, "event_type": "pressure_flow_request", "connection_id": id,
+			var payload: Dictionary = {"connection_id": id,
 				"from_compartment_id": a.id, "to_compartment_id": "vacuum" if b.is_empty() else b.id,
 				"pressure_delta_pa": difference, "mass_flow_kg_s": float(moved.mass_kg) / dt,
 				"pressure_force_bound_n": difference * float(link.area_m2) * float(link.open_fraction), "duration_s": dt,
-				"physics_authority": "mission_001"})
+				"physics_authority": "mission_001"}
+			_event_sequence += 1
+			_force_requests.append({"schema_version": VERSION, "tick": state.tick * 6, "sequence": _event_sequence,
+				"generation": state.generation, "graph_id": state.graph_id, "event_type": "pressure_flow_request", "payload": payload})
 			if _force_requests.size() > 512:
 				_force_requests.pop_front()
 
@@ -614,7 +719,7 @@ func _components() -> Array:
 		while not queue.is_empty():
 			var node: String = str(queue.pop_front())
 			group.append(node)
-			for link in state.power_links.values():
+			for link in _ordered_values(state.power_links):
 				if not link.closed:
 					continue
 				var neighbor: String = str(link.b) if link.a == node else (str(link.a) if link.b == node else "")
@@ -627,12 +732,12 @@ func _components() -> Array:
 func _update_power() -> void:
 	# Bounded two-pass isolation: a tripped node is removed before allocations are committed.
 	for attempt in range(2):
-		for m in state.machines.values():
+		for m in _ordered_values(state.machines):
 			m.delivered_w = 0.0
 			m.output_w = 0.0
 			m.power_fraction = 0.0
 			m.operating_state = "damaged" if m.damaged else ("tripped" if m.tripped else "off")
-		for battery in state.batteries.values():
+		for battery in _ordered_values(state.batteries):
 			battery.output_w = 0.0
 			battery.input_w = 0.0
 		var tripped: bool = false
@@ -693,13 +798,13 @@ func _update_power() -> void:
 			break
 
 func _electrical_energy(dt: float) -> void:
-	for battery in state.batteries.values():
+	for battery in _ordered_values(state.batteries):
 		var discharged: float = minf(float(battery.energy_j), float(battery.output_w) * dt)
 		var charged: float = minf(float(battery.capacity_j) - float(battery.energy_j), float(battery.input_w) * dt)
 		battery.energy_j += charged - discharged
 		state.ledger.battery_charge_j += charged
 		state.ledger.battery_discharge_j += discharged
-	for m in state.machines.values():
+	for m in _ordered_values(state.machines):
 		if m.kind == "generator":
 			var output: float = float(m.output_w) * dt
 			var input: float = output / float(m.generator_efficiency)
@@ -717,7 +822,7 @@ func _electrical_energy(dt: float) -> void:
 			state.ledger.external_energy_out_j += work
 
 func _trip_hazards() -> void:
-	for m in state.machines.values():
+	for m in _ordered_values(state.machines):
 		if not m.tripped and float(m.temperature_k) >= float(m.trip_temperature_k):
 			m.tripped = true
 			m.generation += 1
@@ -752,7 +857,7 @@ func _fluid_step(dt: float) -> void:
 			state.ledger.external_energy_out_j += leaked * float(source.specific_heat_j_kg_k) * float(source.temperature_k)
 
 func _machine_step(dt: float) -> void:
-	for m in state.machines.values():
+	for m in _ordered_values(state.machines):
 		if float(m.delivered_w) <= 0.0 and float(m.output_w) <= 0.0 and absf(float(m.temperature_k) - float(state.compartments[m.compartment_id].temperature_k)) < 1e-6:
 			continue
 		state.metrics.machine_updates += 1
@@ -794,6 +899,9 @@ func _node(id: String) -> Dictionary:
 	if state.machines.has(id):
 		var m: Dictionary = state.machines[id]
 		return {"capacity": float(m.heat_capacity_j_k), "temperature": float(m.temperature_k), "kind": "solid", "row": m}
+	if state.thermal_nodes.has(id):
+		var solid: Dictionary = state.thermal_nodes[id]
+		return {"capacity": float(solid.heat_capacity_j_k), "temperature": float(solid.temperature_k), "kind": "solid", "row": solid}
 	var r: Dictionary = state.reservoirs[id]
 	return {"capacity": float(r.mass_kg) * float(r.specific_heat_j_kg_k), "temperature": float(r.temperature_k), "kind": "liquid", "row": r}
 
@@ -818,7 +926,7 @@ func _thermal_step(dt: float) -> void:
 	for id in _sorted_ids(state.thermal_links):
 		var link: Dictionary = state.thermal_links[id]
 		_exchange_nodes(str(link.a), str(link.b), float(link.conductance_w_k), dt)
-	for r in state.reservoirs.values():
+	for r in _ordered_values(state.reservoirs):
 		var capacity: float = float(r.mass_kg) * float(r.specific_heat_j_kg_k)
 		if capacity <= 0.0 or float(r.radiator_w_k) <= 0.0:
 			continue
@@ -832,9 +940,12 @@ func _thermal_step(dt: float) -> void:
 			state.ledger.external_energy_in_j -= heat
 
 func _fire_step(dt: float) -> void:
-	for c in state.compartments.values():
-		c.fire_w = 0.0
-	for fire in state.fires.values():
+	# Fire definitions are persistent and include extinguished sources. Reset
+	# their rooms before summing contributors, without touching unrelated rooms.
+	# Initial load and restore canonicalise all room outputs once.
+	for fire in _ordered_values(state.fires):
+		state.compartments[fire.compartment_id].fire_w = 0.0
+	for fire in _ordered_values(state.fires):
 		fire.last_heat_w = 0.0
 		if not fire.ignited or float(fire.fuel_kg) <= 0.0:
 			continue
@@ -860,15 +971,24 @@ func _fire_step(dt: float) -> void:
 		c.fire_w += float(fire.last_heat_w)
 		Gas.refresh(c)
 
+func _canonicalise_fire_output() -> void:
+	# Saved derived room values are never trusted, even in rooms without fires.
+	# last_heat_w is the previous completed interval and may remain nonzero
+	# immediately after an extinguish command, until the next physical step.
+	for c in _ordered_values(state.compartments):
+		c.fire_w = 0.0
+	for fire in _ordered_values(state.fires):
+		state.compartments[fire.compartment_id].fire_w += float(fire.last_heat_w)
+
 func _radiation() -> void:
-	for c in state.compartments.values():
+	for c in _ordered_values(state.compartments):
 		c.radiation_sv_s = 0.0
-	for source in state.radiation_sources.values():
+	for source in _ordered_values(state.radiation_sources):
 		if source.enabled:
 			state.compartments[source.compartment_id].radiation_sv_s += float(source.unshielded_sv_s) * exp(-float(source.shielding_optical_depth))
 
 func _structure_step(dt: float) -> void:
-	for structure in state.structures.values():
+	for structure in _ordered_values(state.structures):
 		var c: Dictionary = state.compartments[structure.compartment_id]
 		var excess: float = maxf(0.0, float(c.temperature_k) - float(structure.failure_temperature_k))
 		var previous: float = float(structure.integrity)

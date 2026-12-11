@@ -10,12 +10,15 @@ var physics_requests: Array = []
 
 func setup(source_world: Dictionary) -> Dictionary:
 	var staged: Dictionary = {}
+	var room_ids: Dictionary = {}
+	for room: Dictionary in source_world.get("graph", {}).get("compartments", []):
+		room_ids[str(room.id)] = true
 	for row: Variant in source_world.get("inhabitants", []):
 		if not row is Dictionary or not row.get("id") is String or not row.get("sector_id") is String:
 			return VALUES.receipt(false, "Invalid inhabitant definition")
 		var id: String = row.id
 		var kind: String = str(row.get("kind", ""))
-		if id.is_empty() or staged.has(id) or kind not in ["survivor", "maintenance_robot", "security"]:
+		if id.is_empty() or staged.has(id) or kind not in ["survivor", "maintenance_robot", "security"] or not room_ids.has(row.sector_id):
 			return VALUES.receipt(false, "Duplicate or unsupported inhabitant")
 		staged[id] = {
 			"id": id, "kind": kind, "sector_id": row.sector_id,
@@ -68,6 +71,13 @@ func _observe(actor: Dictionary, environment: Dictionary) -> void:
 	for room: String in visible:
 		if rooms.has(room):
 			actor.observations[room] = {"observed_s": elapsed_s, "environment": rooms[room].duplicate(true)}
+	# A constructed, battery-powered service beacon is an explicit radio sensor.
+	# Only the survivor uses its authenticated reports; hostile vision is unchanged.
+	if actor.kind == "survivor":
+		for report: Dictionary in environment.get("beacon_reports", {}).values():
+			var reported_room: String = str(report.get("sector_id", ""))
+			if rooms.has(reported_room) and report.get("environment") is Dictionary:
+				actor.observations[reported_room] = {"observed_s": elapsed_s, "environment": report.environment.duplicate(true), "source_id": str(report.get("source_id", ""))}
 	# Room observations expire; remembered paths remain a map, not live sensors.
 	for room: String in actor.observations.keys():
 		if elapsed_s - float(actor.observations[room].observed_s) > 30.0:
@@ -95,9 +105,47 @@ func _survivor(actor: Dictionary, environment: Dictionary, dt: float) -> void:
 		if candidate + 0.1 < best_risk:
 			target = other
 			best_risk = candidate
+	if target == str(actor.sector_id):
+		var reports: Dictionary = environment.get("beacon_reports", {})
+		var report_ids: Array = reports.keys()
+		report_ids.sort()
+		for report_id: String in report_ids:
+			var destination: String = str(reports[report_id].get("sector_id", ""))
+			if destination == str(actor.sector_id) or not actor.observations.has(destination) or _risk(actor.observations[destination].environment) > 0.5:
+				continue
+			var next_step: String = _mapped_next_step(str(actor.sector_id), destination)
+			if next_step.is_empty() or not _adjacent_open(str(actor.sector_id), next_step, environment) or not actor.observations.has(next_step):
+				continue
+			if _risk(actor.observations[next_step].environment) <= maxf(risk, 0.6):
+				target = next_step
+				best_risk = _risk(actor.observations[next_step].environment)
+				actor.goal = "follow_powered_service_beacon"
+				break
 	if target != str(actor.sector_id):
 		_move(actor, target, "hazard_evacuation")
-		actor.goal = "recover_and_survey" if best_risk <= 0.5 else "seek_breathable_shelter"
+		if actor.goal != "follow_powered_service_beacon":
+			actor.goal = "recover_and_survey" if best_risk <= 0.5 else "seek_breathable_shelter"
+
+func _mapped_next_step(source: String, target: String) -> String:
+	# Static route knowledge is distinct from live door/hazard observation.
+	# Each immediate hop is checked against locally observed state by the caller.
+	var queue: Array = [source]
+	var previous: Dictionary = {source: ""}
+	while not queue.is_empty():
+		var room: String = str(queue.pop_front())
+		if room == target:
+			break
+		for edge: Dictionary in _edges_from(room):
+			var other: String = _other(edge, room)
+			if not previous.has(other):
+				previous[other] = room
+				queue.append(other)
+	if not previous.has(target):
+		return ""
+	var step: String = target
+	while str(previous.get(step, "")) != source and not str(previous.get(step, "")).is_empty():
+		step = str(previous[step])
+	return step if str(previous.get(step, "")) == source else ""
 
 func _robot(actor: Dictionary, environment: Dictionary, dt: float, bridge: Callable) -> void:
 	actor.energy_j = maxf(float(actor.energy_j) - 8.0 * dt, 0.0)
@@ -192,6 +240,14 @@ func _edges_from(room: String) -> Array:
 	var result: Array = []
 	for edge: Variant in world.get("graph", {}).get("connections", []):
 		if edge is Dictionary and (str(edge.get("a", "")) == room or str(edge.get("b", "")) == room) and str(edge.get("b", "")) != "vacuum":
+			if world.has("traversal"):
+				var found: bool = false
+				for route: Dictionary in world.traversal:
+					if str(route.get("connection_id", "")) == str(edge.id) and not bool(route.get("blocked", false)):
+						found = true
+						break
+				if not found:
+					continue
 			result.append(edge)
 	return result
 
@@ -243,11 +299,22 @@ func restore(data: Dictionary, source_world: Dictionary) -> Dictionary:
 		for field: String in ["repair_parts", "repairs"]:
 			if not VALUES.integer_count(actor.get(field)):
 				return VALUES.receipt(false, "Invalid inhabitant inventory")
+		if float(actor.health) > 100.0 or float(actor.energy_j) > 360000.0 or float(actor.move_cooldown_s) > 3.0 or float(actor.attack_cooldown_s) > 5.0 or float(actor.memory_remaining_s) > 6.0:
+			return VALUES.receipt(false, "Inhabitant state exceeds capacity")
+		var provisioned_parts: int = 1 if actor.kind == "maintenance_robot" else 0
+		if int(actor.repair_parts) + int(actor.repairs) != provisioned_parts:
+			return VALUES.receipt(false, "Robot repair supplies do not reconcile")
 		if not actor.get("observations") is Dictionary or not actor.get("authorized_player") is bool or not actor.get("last_seen_player_sector") is String:
 			return VALUES.receipt(false, "Invalid inhabitant memory")
 		for observed: String in actor.observations:
 			if not rooms.has(observed) or not actor.observations[observed] is Dictionary or not VALUES.nonnegative(actor.observations[observed].get("observed_s")) or not actor.observations[observed].get("environment") is Dictionary:
 				return VALUES.receipt(false, "Invalid local observation")
+			if float(actor.observations[observed].observed_s) > float(data.elapsed_s):
+				return VALUES.receipt(false, "Inhabitant remembers a future observation")
+			var observed_environment: Dictionary = actor.observations[observed].environment
+			for field: String in ["pressure_pa", "oxygen_partial_pa", "temperature_k", "radiation_sv_s", "fire_w"]:
+				if observed_environment.has(field) and not VALUES.nonnegative(observed_environment[field]):
+					return VALUES.receipt(false, "Invalid observed environment")
 	world = source_world.duplicate(true)
 	actors = data.actors.duplicate(true)
 	elapsed_s = float(data.elapsed_s)

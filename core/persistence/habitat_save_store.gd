@@ -4,6 +4,7 @@ extends RefCounted
 const JSON_CONTRACT = preload("res://core/persistence/json_contract.gd")
 const GENERATOR = preload("res://core/world/orbital_generator.gd")
 const REGISTRY = preload("res://core/entities/entity_registry.gd")
+const STREAM = preload("res://core/streaming/sector_streamer.gd")
 const FORMAT: String = "entropy.habitat"
 const SAVE_VERSION: int = 1
 const MAX_BYTES: int = 16777216
@@ -19,7 +20,7 @@ static func validate_payload(payload: Variant, available_content_ids: Array = []
 		if not payload.has(key):
 			errors.append("missing payload field " + key)
 	if not errors.is_empty():
-		return {"ok": false, "reason": "invalid_payload", "errors": errors}
+		return {"ok": false, "reason": _payload_reason(errors), "errors": errors}
 	if payload.schema_version != 1:
 		errors.append("unsupported payload schema")
 	if not payload.simulation is Dictionary or not payload.gameplay is Dictionary:
@@ -30,7 +31,18 @@ static func validate_payload(payload: Variant, available_content_ids: Array = []
 	if not world_check.ok:
 		errors.append_array(world_check.errors)
 	if not errors.is_empty():
-		return {"ok": false, "reason": "invalid_payload", "errors": errors}
+		return {"ok": false, "reason": _payload_reason(errors), "errors": errors}
+	for model_name in ["simulation", "gameplay"]:
+		var model_state: Dictionary = payload[model_name]
+		if model_state.has("schema_version") and (not JSON_CONTRACT.is_integer(model_state.schema_version) or model_state.schema_version != 1):
+			errors.append("unsupported model schema: " + model_name)
+		if model_state.has("time_s"):
+			if not JSON_CONTRACT.is_number(model_state.time_s) or float(model_state.time_s) < 0.0:
+				errors.append("invalid " + model_name + " clock")
+			elif abs(float(model_state.time_s) - float(payload.elapsed_s)) > 0.000001:
+				errors.append("completed simulation clocks disagree: " + model_name)
+	if payload.has("integration"):
+		_validate_integration(payload.integration, errors)
 	var sector_ids: Array = []
 	for sector in payload.world.sectors:
 		sector_ids.append(sector.id)
@@ -43,15 +55,47 @@ static func validate_payload(payload: Variant, available_content_ids: Array = []
 			_validate_entity(entity, sector_ids, identities, errors)
 	if payload.has("player_entity"):
 		_validate_entity(payload.player_entity, sector_ids, identities, errors)
-	if payload.has("streaming") and not payload.streaming is Dictionary:
-		errors.append("streaming state must be an object")
+	if payload.has("streaming"):
+		if not payload.streaming is Dictionary:
+			errors.append("streaming state must be an object")
+		else:
+			var staged_stream = STREAM.new()
+			var stream_check: Dictionary = staged_stream.restore(payload.streaming, payload.world)
+			if not stream_check.ok:
+				errors.append("invalid streaming state: " + str(stream_check.get("reason", stream_check.get("errors", []))))
 	if payload.has("events") and not payload.events is Array:
 		errors.append("events must be an array")
 	if not available_content_ids.is_empty():
 		for content in payload.world.content_catalog:
 			if not content.content_id in available_content_ids:
 				errors.append("unavailable content identity: " + str(content.content_id))
-	return {"ok": errors.is_empty(), "reason": "" if errors.is_empty() else "invalid_payload", "errors": errors}
+	return {"ok": errors.is_empty(), "reason": "" if errors.is_empty() else _payload_reason(errors), "errors": errors}
+
+static func _payload_reason(errors: Array) -> String:
+	for message in errors:
+		var text: String = str(message)
+		if text.begins_with("unavailable content") or text.begins_with("unavailable layer:"):
+			return "unavailable_content"
+		if text.begins_with("unsupported "):
+			return "unsupported_payload_version"
+	return "invalid_payload"
+
+static func _validate_integration(integration: Variant, errors: Array) -> void:
+	if not integration is Dictionary:
+		errors.append("integration state must be an object")
+		return
+	for field in ["pending_s", "paused", "time_scale", "command_sequence", "event_sequence"]:
+		if not integration.has(field):
+			errors.append("missing integration field " + field)
+	if not JSON_CONTRACT.is_number(integration.get("pending_s")) or float(integration.get("pending_s", -1.0)) < 0.0:
+		errors.append("invalid unprocessed time debt")
+	if typeof(integration.get("paused")) != TYPE_BOOL:
+		errors.append("invalid pause state")
+	if not JSON_CONTRACT.is_number(integration.get("time_scale")) or not float(integration.get("time_scale", 0.0)) in [1.0, 2.0, 5.0, 20.0]:
+		errors.append("invalid time scale")
+	for field in ["command_sequence", "event_sequence"]:
+		if not JSON_CONTRACT.is_integer(integration.get(field)) or float(integration.get(field, -1.0)) < 0.0:
+			errors.append("invalid integration " + field)
 
 static func _validate_entity(entity: Variant, sectors: Array, ids: Dictionary, errors: Array) -> void:
 	var check: Dictionary = REGISTRY.validate_record(entity, sectors)
@@ -98,8 +142,6 @@ static func decode(text: String, available_content_ids: Array = []) -> Dictionar
 	if not JSON_CONTRACT.is_integer(envelope.get("schema_version")):
 		return {"ok": false, "reason": "invalid_save_version"}
 	var version: int = int(envelope.schema_version)
-	if version != SAVE_VERSION:
-		return {"ok": false, "reason": "unsupported_save_version", "version": version}
 	if not JSON_CONTRACT.is_integer(envelope.get("revision")) or int(envelope.get("revision", 0)) < 1:
 		return {"ok": false, "reason": "invalid_revision"}
 	if not envelope.get("payload_json") is String or not envelope.get("checksum_sha256") is String:
@@ -108,13 +150,15 @@ static func decode(text: String, available_content_ids: Array = []) -> Dictionar
 	var expected: String = _checksum(version, int(envelope.revision), body)
 	if expected != envelope.checksum_sha256:
 		return {"ok": false, "reason": "checksum_mismatch"}
+	if version != SAVE_VERSION:
+		return {"ok": false, "reason": "unsupported_save_version", "version": version, "revision": int(envelope.revision)}
 	var body_parser := JSON.new()
 	if body_parser.parse(body) != OK or not body_parser.data is Dictionary:
 		return {"ok": false, "reason": "corrupt_payload"}
 	var payload: Dictionary = body_parser.data
 	var validated: Dictionary = validate_payload(payload, available_content_ids)
 	if not validated.ok:
-		validated["reason"] = "invalid_payload"
+		validated["reason"] = validated.get("reason", "invalid_payload")
 		return validated
 	return {"ok": true, "payload": payload, "revision": int(envelope.revision), "checksum_sha256": expected, "migration": "none"}
 
@@ -144,6 +188,10 @@ static func load_save(path: String, available_content_ids: Array = []) -> Dictio
 		primary["recovered"] = false
 		primary["pending_ignored"] = FileAccess.file_exists(path + ".pending")
 		return primary
+	# A valid newer-format/content-dependent save is not corruption. Rolling back
+	# and then publishing over it would discard newer progress during migration.
+	if primary.get("reason") in ["unsupported_save_version", "unsupported_payload_version", "unknown_save_format", "unavailable_content"]:
+		return {"ok": false, "reason": "incompatible_committed_save", "primary_failure": primary, "previous_preserved": FileAccess.file_exists(path + ".previous"), "revision": 0}
 	var previous: Dictionary = _read(path + ".previous", available_content_ids)
 	if previous.ok:
 		previous["recovered"] = true
@@ -160,7 +208,7 @@ static func save(path: String, payload: Dictionary, expected_revision: int = -1,
 		return payload_check
 	var existing: Dictionary = load_save(path)
 	if not existing.ok and existing.reason != "missing_save":
-		return {"ok": false, "reason": "refuse_overwrite_corrupt_slot", "details": existing}
+		return {"ok": false, "reason": "refuse_overwrite_incompatible_slot" if existing.reason == "incompatible_committed_save" else "refuse_overwrite_corrupt_slot", "details": existing}
 	var previous_revision: int = int(existing.get("revision", 0))
 	if expected_revision >= 0 and expected_revision != previous_revision:
 		return {"ok": false, "reason": "stale_revision", "expected_revision": expected_revision, "actual_revision": previous_revision}

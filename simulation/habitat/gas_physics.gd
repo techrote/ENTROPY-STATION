@@ -118,5 +118,6 @@ static func energy_exchange(capacity_a: float, temperature_a: float, capacity_b:
 	if capacity_a <= 0.0 or capacity_b <= 0.0 or conductance_w_k <= 0.0 or dt_s <= 0.0:
 		return 0.0
 	# Exact solution for a pair of finite constant heat capacities.
-	var reduced_capacity: float = capacity_a * capacity_b / (capacity_a + capacity_b)
+	# The harmonic form avoids overflowing Ca*Cb for large valid capacities.
+	var reduced_capacity: float = 1.0 / (1.0 / capacity_a + 1.0 / capacity_b)
 	return (temperature_a - temperature_b) * reduced_capacity * (1.0 - exp(-conductance_w_k * dt_s / reduced_capacity))

@@ -2,10 +2,13 @@ extends RefCounted
 ## Named authored slots are placement authority until physical integration 004.
 ## Resulting entities retain canonical metre poses and domain none.
 const VALUES = preload("res://gameplay/habitat/habitat_values.gd")
+const ACCOUNT = preload("res://gameplay/construction/resource_account.gd")
+const BEACON_CAPACITY_J: float = 1800000.0
+const BEACON_POWER_W: float = 2.0
 const RECIPES: Dictionary = {
 	"shelter": {"label": "Survey shelter", "cost": {"metal": 2, "sealant": 1}, "knowledge": "", "mass_kg": 1.75},
 	"storage": {"label": "Salvage cache", "cost": {"metal": 2}, "knowledge": "", "mass_kg": 1.6},
-	"beacon": {"label": "Service relay beacon", "cost": {"metal": 1, "sensor": 1}, "knowledge": "vault_protocol", "mass_kg": 1.2}
+	"beacon": {"label": "Service relay beacon", "cost": {"metal": 1, "sensor": 1, "battery": 1, "ancient_coupler": 1}, "knowledge": "vault_protocol", "mass_kg": 3.7}
 }
 var placements: Dictionary = {}
 var slots: Dictionary = {}
@@ -56,8 +59,54 @@ func commit_placement(recipe: String, slot_id: String, transaction_id: String) -
 		"mass_kg": float(RECIPES[recipe].mass_kg),
 		"state": {"slot_id": slot_id, "transaction_id": transaction_id, "physical_attachment": "pending_mission_001"}
 	}
+	if recipe == "storage":
+		entity.state.stored_items = {}
+	if recipe == "beacon":
+		entity.state.enabled = true
+		entity.state.battery_j = BEACON_CAPACITY_J
+		entity.state.discharged_j = 0.0
+		entity.state.last_report = {}
 	placements[slot_id] = entity
 	return VALUES.receipt(true, "", {"entity": entity.duplicate(true)})
+
+func advance(delta_s: float, environment: Dictionary) -> Dictionary:
+	if not is_finite(delta_s) or delta_s < 0.0 or delta_s > 3600.0:
+		return VALUES.receipt(false, "Invalid construction update")
+	var reports: Dictionary = {}
+	for slot_id: String in placements:
+		var entity: Dictionary = placements[slot_id]
+		if entity.kind != "beacon" or not bool(entity.state.enabled):
+			continue
+		var energy_j: float = minf(float(entity.state.battery_j), BEACON_POWER_W * delta_s)
+		entity.state.battery_j = float(entity.state.battery_j) - energy_j
+		entity.state.discharged_j = float(entity.state.discharged_j) + energy_j
+		if float(entity.state.battery_j) <= 0.0:
+			entity.state.last_report = {}
+			continue
+		var room: Dictionary = environment.get("compartments", {}).get(str(entity.sector_id), {})
+		if room.is_empty():
+			continue
+		var report: Dictionary = {"sector_id": entity.sector_id, "source_id": entity.entity_id, "environment": room.duplicate(true)}
+		entity.state.last_report = report.duplicate(true)
+		reports[entity.entity_id] = report
+	return VALUES.receipt(true, "", {"beacon_reports": reports})
+
+func set_beacon(slot_id: String, enabled: bool, sector_id: String) -> Dictionary:
+	if not placements.has(slot_id) or placements[slot_id].kind != "beacon" or placements[slot_id].sector_id != sector_id:
+		return VALUES.receipt(false, "Beacon requires local access")
+	if enabled and float(placements[slot_id].state.battery_j) <= 0.0:
+		return VALUES.receipt(false, "Beacon battery is exhausted")
+	placements[slot_id].state.enabled = enabled
+	if not enabled:
+		placements[slot_id].state.last_report = {}
+	return VALUES.receipt(true, "", {"message": "Service beacon enabled." if enabled else "Service beacon isolated."})
+
+static func stored_mass_kg(items: Dictionary) -> float:
+	var mass: float = 0.0
+	for item: String in items:
+		if ACCOUNT.CATALOG.has(item):
+			mass += float(items[item]) * float(ACCOUNT.CATALOG[item].mass_kg)
+	return mass
 
 func snapshot() -> Dictionary:
 	return {"schema_version": 1, "placements": placements.duplicate(true)}
@@ -74,7 +123,26 @@ func restore(data: Dictionary, source_world: Dictionary) -> Dictionary:
 			return VALUES.receipt(false, "Invalid construction identity")
 		if not entity.get("state") is Dictionary or entity.state.get("slot_id") != slot_id or not entity.state.get("transaction_id") is String:
 			return VALUES.receipt(false, "Construction has no resource transaction")
-		if entity.get("pose_m") != {"position_xyz": staged_slots[slot_id].position_m, "quaternion_xyzw": [0.0, 0.0, 0.0, 1.0]}:
+		var expected_mass: float = float(RECIPES[entity.kind].mass_kg)
+		if entity.kind == "storage":
+			if not entity.state.get("stored_items") is Dictionary:
+				return VALUES.receipt(false, "Storage inventory missing")
+			for item: String in entity.state.stored_items:
+				if not ACCOUNT.CATALOG.has(item) or not VALUES.integer_count(entity.state.stored_items[item]):
+					return VALUES.receipt(false, "Invalid stored item")
+			expected_mass += stored_mass_kg(entity.state.stored_items)
+		if entity.kind == "beacon":
+			if not entity.state.get("enabled") is bool or not VALUES.nonnegative(entity.state.get("battery_j")) or not VALUES.nonnegative(entity.state.get("discharged_j")) or not entity.state.get("last_report") is Dictionary:
+				return VALUES.receipt(false, "Invalid beacon state")
+			if absf(float(entity.state.battery_j) + float(entity.state.discharged_j) - BEACON_CAPACITY_J) > 0.001:
+				return VALUES.receipt(false, "Beacon energy ledger mismatch")
+			if not entity.state.last_report.is_empty() and (entity.state.last_report.get("sector_id") != entity.sector_id or entity.state.last_report.get("source_id") != entity.entity_id or not entity.state.last_report.get("environment") is Dictionary):
+				return VALUES.receipt(false, "Invalid beacon observation")
+		if entity.get("schema_version") != 1 or entity.get("generation") != 0 or entity.state.get("physical_attachment") != "pending_mission_001" or not VALUES.equivalent(entity.get("mass_kg"), expected_mass):
+			return VALUES.receipt(false, "Construction mass or attachment authority changed")
+		if not VALUES.equivalent(entity.get("linear_velocity_m_s"), [0.0, 0.0, 0.0]) or not VALUES.equivalent(entity.get("angular_velocity_rad_s"), [0.0, 0.0, 0.0]):
+			return VALUES.receipt(false, "Unattached construction cannot acquire physical motion")
+		if not VALUES.equivalent(entity.get("pose_m"), {"position_xyz": staged_slots[slot_id].position_m, "quaternion_xyzw": [0.0, 0.0, 0.0, 1.0]}):
 			return VALUES.receipt(false, "Construction pose does not match mounting slot")
 	slots = staged_slots.duplicate(true)
 	placements = data.placements.duplicate(true)

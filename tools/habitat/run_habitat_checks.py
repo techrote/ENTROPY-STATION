@@ -11,6 +11,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import urllib.request
@@ -25,8 +26,10 @@ EXPECTED = [
     "tests/habitat/test_persistence.gd",
     "tests/habitat/test_gameplay.gd",
     "tests/habitat/test_expedition.gd",
+    "tests/habitat/test_world_integration_edges.gd",
+    "tests/habitat/test_cascade_recovery.gd",
 ]
-BAD_LOG = ("SCRIPT ERROR:", "Parse Error:", "Compile Error:", "ERROR: Failed to load")
+BAD_LOG = ("SCRIPT ERROR:", "Parse Error:", "Compile Error:", "ERROR:")
 RESULTS = []
 
 def digest(path):
@@ -46,6 +49,17 @@ def run(command, name, timeout=180, cwd=ROOT):
         result = {"name": name, "command": [str(c) for c in command],
                   "returncode": proc.returncode, "ok": not failed,
                   "elapsed_s": round(time.monotonic()-start, 6)}
+        suite_receipts = []
+        for line in output.splitlines():
+            if line.startswith("{"):
+                try:
+                    record = json.loads(line)
+                    if isinstance(record, dict) and "suite" in record:
+                        suite_receipts.append(record)
+                except ValueError:
+                    pass
+        if suite_receipts:
+            result["suite_receipts"] = suite_receipts
     except subprocess.TimeoutExpired as error:
         output = "TIMEOUT\n" + str(error.stdout or "") + str(error.stderr or "")
         result = {"name": name, "command": [str(c) for c in command],
@@ -106,7 +120,10 @@ def publish_receipt(info):
 def package(exe, info):
     system = platform.system().lower()
     target = OUT / ("ES-Habitat-003-" + system)
-    target.mkdir(exist_ok=True)
+    # Only this generated evaluator is replaced; never reuse stale tracked files.
+    if target.exists():
+        shutil.rmtree(target)
+    target.mkdir()
     source = target / "project"
     source.mkdir(exist_ok=True)
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
@@ -135,16 +152,34 @@ def package(exe, info):
     readme = (
         "ENTROPY STATION - Habitat Expedition 003\n"
         "Experimental / Draft / HOLD. Godot 4.7.2 standard engine plus exact source.\n"
-        "Extract the entire folder, then run 000PLAY.bat or 000PLAY.sh.\n"
+        "Windows: extract the complete artifact, then run 000PLAY.bat.\n"
+        "Linux: extract the enclosed tar.gz, then run ./000PLAY.sh from its folder.\n"
         "Default renderer is Forward+. Compatibility is an explicit diagnostic override.\n"
         "This portable evaluator includes the official standard Godot executable, not a standalone export.\n"
         "Controls and difficulty are accessible in the game. F5 saves; F9 reloads.\n"
         "Save files use the operating system's Godot user data directory.\n"
         "No physical or hardware acceptance is claimed by headless qualification.\n"
         "See project/docs/habitat/ for model assumptions, gameplay guide and limitations.\n"
-        "Engine licence: https://godotengine.org/license/\n"
+        "Engine licence and third-party notices: project/docs/habitat/licenses/.\n"
     )
     (target / "START-HERE.txt").write_text(readme, encoding="utf-8")
+    # A second fresh copied project import and scene boot catches missing tracked resources.
+    ok = run([str(target/exe.name), "--headless", "--path", str(source), "--editor", "--import"],
+             "portable-import", cwd=target)
+    ok = run([str(target/exe.name), "--headless", "--path", str(source), "--scene", SCENE,
+              "--quit-after", "5"], "portable-boot", cwd=target) and ok
+    if not ok:
+        raise RuntimeError("Extracted portable evaluator failed")
+    # Imported textures are needed by a game launch without the editor. Keep them
+    # and the resource cache; remove only regenerable editor UI state.
+    shutil.rmtree(source / ".godot" / "editor", ignore_errors=True)
+    if not run([str(target/exe.name), "--headless", "--path", str(source), "--scene", SCENE,
+                "--quit-after", "5"], "portable-final-boot", cwd=target):
+        raise RuntimeError("Final portable file set did not launch")
+    info["portable_directory"] = target.name
+    if system == "linux":
+        info["portable_archive"] = target.name + ".tar.gz"
+    publish_receipt(info)
     (target / "qualification.json").write_text(json.dumps(info, indent=2)+"\n", encoding="utf-8")
     manifest = {"source_commit": info["source_commit"], "source_tree": info["source_tree"],
                 "files": {}}
@@ -153,17 +188,13 @@ def package(exe, info):
             manifest["files"][path.relative_to(target).as_posix()] = {
                 "bytes": path.stat().st_size, "sha256": digest(path)}
     (target / "MANIFEST.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
-    # A second fresh copied project import and scene boot catches missing tracked resources.
-    ok = run([str(target/exe.name), "--headless", "--path", str(source), "--editor", "--import"],
-             "portable-import", cwd=target)
-    ok = run([str(target/exe.name), "--headless", "--path", str(source), "--scene", SCENE,
-              "--quit-after", "5"], "portable-boot", cwd=target) and ok
-    if not ok:
-        raise RuntimeError("Extracted portable evaluator failed")
-    archive = Path(shutil.make_archive(str(target), "zip", root_dir=target.parent, base_dir=target.name))
-    (OUT / (archive.name + ".sha256")).write_text(digest(archive)+"  "+archive.name+"\n")
-    shutil.rmtree(target)
-    return archive.name
+    if system == "linux":
+        # upload-artifact ZIPs lose Unix execute bits. A tar member retains them.
+        archive = OUT / info["portable_archive"]
+        with tarfile.open(archive, "w:gz") as bundle:
+            bundle.add(target, arcname=target.name)
+        info["portable_archive_sha256"] = digest(archive)
+    return target.name
 
 def main():
     parser = argparse.ArgumentParser()
@@ -173,9 +204,12 @@ def main():
     args = parser.parse_args()
     if args.package and args.development:
         raise ValueError("Development checks cannot publish a portable evaluator")
+    dirty = subprocess.run(["git","diff","--quiet","HEAD","--"],cwd=ROOT).returncode != 0
+    if args.package and dirty:
+        raise RuntimeError("Portable evaluators require committed tracked source")
     OUT.mkdir(exist_ok=True)
     info = {"schema_version": 1, "mission": "ES-HABITAT-SIMULATION-RENAISSANCE-003",
-            "platform": platform.platform(), "python": sys.version,
+            "platform": platform.platform(), "python": sys.version, "tracked_source_dirty":dirty,
             "qualification_scope": "development-partial" if args.development else "complete-headless",
             "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "source_commit": subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip(),
@@ -206,7 +240,7 @@ def main():
                 run([str(exe),"--headless","--path",str(ROOT),"--scene",SCENE,"--quit-after","10"], "habitat-boot")
         publish_receipt(info)
         if info["ok"] and args.package:
-            info["portable_archive"] = package(exe, info)
+            info["portable_directory"] = package(exe, info)
             publish_receipt(info)
     except Exception as error:
         info["exception"] = repr(error)
