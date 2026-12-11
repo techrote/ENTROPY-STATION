@@ -121,7 +121,9 @@ class Capture:
             data = encoded(chunk)
             (self.root / json_name).write_bytes(data)
             stream = io.StringIO(newline="")
-            writer = csv.DictWriter(stream, fieldnames=list(chunk["samples"][0]))
+            writer = csv.DictWriter(stream, fieldnames=["sample_serial", "context_segment",
+                                                       "timestamp_us", "wall_frame_ms", "gpu_ms",
+                                                       "render_cpu_plus_setup_ms"])
             writer.writeheader()
             writer.writerows(chunk["samples"])
             csv_data = stream.getvalue().encode("utf-8")
