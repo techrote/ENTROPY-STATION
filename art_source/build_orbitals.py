@@ -149,6 +149,11 @@ def setup(env_id, args):
     camera_data = bpy.data.cameras.new("Calibrated front-parallel camera")
     camera_data.type = "ORTHO"
     camera_data.ortho_scale = WIDTH_M  # Blender ortho_scale is horizontal at landscape aspect.
+    camera_data.sensor_fit = "HORIZONTAL"
+    camera_data.sensor_width = 36.0
+    if env_id == "orbital_approach":
+        camera_data.type = "PERSP"
+        camera_data.lens = camera_data.sensor_width * CAMERA_Z / WIDTH_M
     camera_data.clip_start = 0.1
     camera_data.clip_end = 200.0
     camera = bpy.data.objects.new("Camera", camera_data)
@@ -643,7 +648,7 @@ def emit_manifest(env_id, target, args, layer_records, elapsed):
     manifest={
         "schema_version":2,"environment_id":f"es:{env_id}","title":TITLES[env_id],
         "description":DESCRIPTIONS[env_id],
-        "projection":"perspective" if env_id=="orbital_approach" else ("oblique" if env_id=="biomechanical_vault" else "side"),
+        "projection":"perspective" if env_id=="orbital_approach" else "side",
         "extent_m":[WIDTH_M,HEIGHT_M],
         "camera":{"position_m":[0,0,CAMERA_Z],"target_m":[0,0,0],"up_xyz":[0,1,0],
                   "vertical_size_m":HEIGHT_M,"fov_degrees":math.degrees(2*math.atan(HEIGHT_M/2/CAMERA_Z)),
@@ -666,7 +671,9 @@ def emit_manifest(env_id, target, args, layer_records, elapsed):
                       "beauty_semantics":"AgX tone-mapped baked illumination, not pure reflectance. Runtime relighting is an artistic approximation.",
                       "emissive_semantics":"Tone-mapped sRGB emission texture with separately authored runtime gain, not a radiometric HDR measurement.",
                       "alpha":"straight","render_engine":"Cycles CPU","samples":args.samples,
-                      "render_seconds":round(elapsed,3)}
+                      "render_camera":{"projection":SCENE.camera.data.type,"position_m":[0,0,CAMERA_Z],"forward_xyz":[0,0,-1],"up_xyz":[0,1,0],"horizontal_extent_at_z0_m":WIDTH_M,"vertical_extent_at_z0_m":HEIGHT_M},
+                      "render_seconds":round(elapsed,3),
+                      "source_assets":[{"path":layer["albedo"],"role":"unlit painted astronomical radiance; no geometric auxiliary channels","source":"original ImageGen contribution coordinated by parent"} for layer in layer_records if "/shared/" in layer["albedo"]]}
     }
     (target/"environment.json").write_text(json.dumps(manifest,indent=2)+"\n")
     entries=[]
@@ -718,7 +725,20 @@ def main():
                               "depth":base+name+"_depth.png","emissive":base+name+"_emissive.png","roughness":base+name+"_roughness.png"},
                             "depth_encoding":{"mode":"linear_offset","min_m":round(dmin,6),"max_m":round(dmax,6),
                                               "reference":"authored_geometry"},
-                            "depth_subdivisions":32})
+                            "depth_subdivisions":32,"map_color_spaces":{"normal":"linear","depth":"linear","emissive":"srgb","roughness":"linear"}})
+        # Optional exact original AI radiance donor: never infer normals/depth from the painting.
+        # Keep native rendered astral fallback files for reproducibility and comparison.
+        vista=args.output_root/"content"/"architecture"/"shared"/"orbital_vista.png"
+        if env_id=="orbital_approach" and vista.is_file():
+            header=vista.read_bytes()[:24]
+            if header[:8]!=b"\x89PNG\r\n\x1a\n":
+                raise RuntimeError("orbital_vista.png is not PNG")
+            import struct
+            vw,vh=struct.unpack(">II",header[16:24])
+            records[0].update(albedo="res://content/architecture/shared/orbital_vista.png",
+                              dimensions_px=[vw,vh],maps={},map_color_spaces={},lit=False,
+                              surface_kind="baked_lit_color",emission_strength=0)
+            records[0].pop("depth_encoding",None)
         manifest=emit_manifest(env_id,target,args,records,time.monotonic()-started)
         catalog.append({"id":manifest["environment_id"],"environment_id":manifest["environment_id"],"title":TITLES[env_id],
                         "subtitle":DESCRIPTIONS[env_id],"description":DESCRIPTIONS[env_id],
