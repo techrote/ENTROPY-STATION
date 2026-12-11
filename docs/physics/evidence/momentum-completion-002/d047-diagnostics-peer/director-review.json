@@ -1,0 +1,99 @@
+{
+  "status": "D063_INDEPENDENT_SELECTED_BASELINE_DIAGNOSTIC_AUDIT_COMPLETE",
+  "review_tool_sha256": "56df7dfccc9ba0cf58d992262780ad1ed45c2dd76553b3346f7fcad37fe760e9",
+  "source": {
+    "commit": "dbf87575a4bbe18a1dbacfd55751e16096fca32a",
+    "tree": "1a3a89ce0d37966d1a0b2bb7ca4cbfa10aa3fc36",
+    "dirty": false
+  },
+  "artifact_id": 16571687924,
+  "outer_sha256": "c93ce6609be19a57f3449659b6f2d466e93fdc0b0b580d0d029643a7864ee0f1",
+  "original_D047_artifact_sha256": "8c6340be127502c8bae883518b70fe3f06966c04cdeec1ce51c95b32e87b2bf2",
+  "native_source_archive_sha256": "f2ff4926a3912a974c70dfef5a614800c2ab6f2fe8cc62358f04a04de5101d2b",
+  "verified_archived_source_files": 1137,
+  "verified_actual_native_files": 1039,
+  "verified_retained_wrapper_libraries": 4,
+  "native_source_mutations": 0,
+  "wrapper_compilation": false,
+  "exact_lock_and_resolved_feature_union": true,
+  "manifest_only_path_relocation_and_two_unique_targets": true,
+  "progress_instrument_sha256": "0fad0c8663e473a5f00bfcc49892d70e33721f36118735567cfdb2b2aaf6402f",
+  "actual_progress_binary_sha256": "273129cf0408f86e92faf92bc49ca5935358884ea2e6635a51c46631baf3690b",
+  "progress_raw_sha256": "051399478633a7dbcb74072865366aa3604f122628b826c364722081f5eed6dc",
+  "progress": {
+    "cases": 72,
+    "checks": 504,
+    "passed": 486,
+    "failed": 18,
+    "failure_classes": {
+      "unmodified_5mm_exploratory_depth": 9,
+      "noncontact_has_no_reaction": 9
+    },
+    "motion_checks_passed": 144,
+    "motion_checks_required": 144,
+    "maximum_exact_pose_stall_ticks": 0,
+    "incoming_control_failures": 0
+  },
+  "depth_scope": {
+    "overall": {
+      "maximum_depth_m": 1.9999999999999998,
+      "case_names": [
+        "progress0_wren_yaw15_masked_60hz",
+        "progress0_wren_yaw15_masked_120hz",
+        "progress0_wren_yaw15_masked_240hz",
+        "progress1_wren_yaw15_masked_60hz",
+        "progress1_wren_yaw15_masked_120hz",
+        "progress1_wren_yaw15_masked_240hz",
+        "progress2_wren_yaw15_masked_60hz",
+        "progress2_wren_yaw15_masked_120hz",
+        "progress2_wren_yaw15_masked_240hz"
+      ],
+      "depth_check_failures": 9
+    },
+    "masked": {
+      "maximum_depth_m": 1.9999999999999998,
+      "case_names": [
+        "progress0_wren_yaw15_masked_60hz",
+        "progress0_wren_yaw15_masked_120hz",
+        "progress0_wren_yaw15_masked_240hz",
+        "progress1_wren_yaw15_masked_60hz",
+        "progress1_wren_yaw15_masked_120hz",
+        "progress1_wren_yaw15_masked_240hz",
+        "progress2_wren_yaw15_masked_60hz",
+        "progress2_wren_yaw15_masked_120hz",
+        "progress2_wren_yaw15_masked_240hz"
+      ],
+      "depth_check_failures": 0
+    },
+    "collision_enabled": {
+      "maximum_depth_m": 0.23661276337260095,
+      "case_names": [
+        "progress0_wren_yaw15_60hz"
+      ],
+      "depth_check_failures": 9
+    }
+  },
+  "masked_depth_interpretation": "Intentional collision-mask-disabled pass-through geometry; overall2m is real overlap, not a sentinel or masked depth-check failure.",
+  "complete72_raw_equal_A_only_artifact16567138716": true,
+  "selected_capsule": {
+    "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+    "whole_second_y_motion_m": 1.0,
+    "final_quarter_y_motion_m": 0.24999994039535522,
+    "reported_Hpeak": 1.8034640447694983e-10,
+    "nominal_time_only": true,
+    "all7checks_pass": true
+  },
+  "query216": {
+    "instrument_sha256": "a2e3273aed8cea0ee4f0f2ca2b5ebaaeb8f01b9f41217dd08e0f324526e5263c",
+    "compile_exit": 101,
+    "actual_error_codes": {
+      "E0599": 3,
+      "E0282": 2
+    },
+    "scientific_checks_executed": 0,
+    "physical_failure_count": null,
+    "API_adapter_applied": false
+  },
+  "scope": "A source-bound additional native baseline diagnostic only. No replay or replacement of original120/1910/3737; no global physics acceptance.",
+  "retained_raw_evidence": "Original artifact16571687924; collision durable raw bundle6f1cc7af; corrected receipt ee58a5c1323e5b2919a6663090be1521dfcf683d. This peer publication does not duplicate them."
+}
