@@ -1,0 +1,298 @@
+extends SceneTree
+## Numerical plans plus real backend bodies, forces, ground contact and attachments.
+const Actor2 = preload("res://gameplay/actors/astronaut_2d.gd")
+const Actor3 = preload("res://gameplay/actors/astronaut_3d.gd")
+const Profiles = preload("res://gameplay/actors/control_profile.gd")
+const Motor = preload("res://gameplay/actors/astronaut_motor.gd")
+const Tether = preload("res://gameplay/equipment/physical_tether.gd")
+const Session = preload("res://gameplay/actors/actor_session.gd")
+var checks: int = 0
+var failures: int = 0
+var sequence: int = 0
+var metrics: Dictionary = {}
+var world: Node
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(value: bool, message: String) -> void:
+	checks += 1
+	if not value:
+		failures += 1
+		push_error("ACTORS: " + message)
+
+func _near(actual: float, expected: float, tolerance: float, message: String) -> void:
+	_check(absf(actual - expected) <= tolerance, message + ": " + str(actual) + " expected " + str(expected))
+
+func _pure() -> void:
+	var profile: Dictionary = Profiles.make()
+	var motor = Motor.new()
+	var view := {"velocity_m_s": Vector3.ZERO, "gravity_m_s2": Vector3.ZERO,
+		"basis": Basis.IDENTITY, "angular_velocity_rad_s": Vector3.ZERO,
+		"translation_assist": false, "rotation_assist": false}
+	var out: Dictionary = motor.plan(view, {"move": Vector3.RIGHT}, profile, 1.0 / 60.0)
+	_near(out.acceleration_m_s2.x, profile.eva_accel_m_s2, 0.000001, "suit linear force / mass")
+	view.velocity_m_s = Vector3(3.0, -2.0, 4.0)
+	out = motor.plan(view, {}, profile, 1.0 / 60.0)
+	_check(out.acceleration_m_s2 == Vector3.ZERO, "inertial mode retains momentum with released controls")
+	view.translation_assist = true
+	out = motor.plan(view, {}, profile, 1.0 / 60.0)
+	_check(out.acceleration_m_s2.dot(view.velocity_m_s) < 0.0, "translation assistance brakes against velocity")
+	_near(out.acceleration_m_s2.length(), profile.eva_accel_m_s2, 0.00001, "assistance force bounded")
+	view.rotation_assist = true
+	view.angular_velocity_rad_s = Vector3(1.0, -2.0, 3.0)
+	out = motor.plan(view, {"brake": true}, profile, 1.0 / 60.0)
+	_check(out.angular_accel_rad_s2.dot(view.angular_velocity_rad_s) < 0.0, "tumble recovery dissipates angular motion")
+	view.can_thrust = false
+	out = motor.plan(view, {"move": Vector3.ONE, "rotate": Vector3.ONE}, profile, 1.0 / 60.0)
+	_check(out.acceleration_m_s2 == Vector3.ZERO and out.angular_accel_rad_s2 == Vector3.ZERO, "depleted suit cannot create thrust")
+	var walking := {"velocity_m_s": Vector3.ZERO, "gravity_m_s2": Vector3(0.0, -9.81, 0.0),
+		"basis": Basis.IDENTITY, "up": Vector3.UP, "right": Vector3.RIGHT, "supported": true}
+	var jumper = Motor.new()
+	out = jumper.plan(walking, {"jump": true}, profile, 1.0 / 60.0)
+	_near(out.jump_delta_m_s.y, profile.jump_speed_m_s, 0.000001, "contact-scoped jump")
+	out = jumper.plan(walking, {"jump": true}, profile, 1.0 / 60.0)
+	_check(not out.jumped, "holding jump does not mint repeated impulses")
+	walking.supported = false
+	for i: int in range(30):
+		jumper.plan(walking, {"jump": false}, profile, 1.0 / 60.0)
+	out = jumper.plan(walking, {"jump": true}, profile, 1.0 / 60.0)
+	_check(not out.jumped, "uncontacted actor cannot double jump")
+	var upside_down := {"velocity_m_s": Vector3.ZERO, "gravity_m_s2": Vector3(0.0, -9.81, 0.0),
+		"basis": Basis(Vector3.BACK, PI), "up": Vector3.UP, "right": Vector3.RIGHT,
+		"supported": true, "planar": true}
+	out = Motor.new().plan(upside_down, {}, profile, 1.0 / 60.0)
+	_check(out.angular_accel_rad_s2.length() > 0.1, "180-degree inversion has deterministic recovery axis")
+	var wall := {"velocity_m_s": Vector3.ZERO, "gravity_m_s2": Vector3.ZERO,
+		"basis": Basis(Vector3.BACK, -PI / 2.0), "up": Vector3.RIGHT,
+		"right": Vector3.DOWN, "magnetic": true, "support_distance_m": 0.9, "standing_distance_m": 0.9}
+	out = Motor.new().plan(wall, {"move": Vector3.RIGHT}, profile, 1.0 / 60.0)
+	_check(out.acceleration_m_s2.x < 0.0 and out.acceleration_m_s2.y < 0.0, "magnetic locomotion uses surface orientation")
+	var session = Session.new()
+	session.configure("salvager")
+	var current: int = Engine.get_physics_frames()
+	_check(session.submit({"tick": current, "sequence": 1, "generation": 4, "move": Vector3.ONE}, 4, current), "generation-fenced input accepted")
+	_check(not session.submit({"tick": current, "sequence": 1, "generation": 4}, 4, current), "duplicate input rejected")
+	_check(not session.submit({"tick": current, "sequence": 2, "generation": 3}, 4, current), "stale input generation rejected")
+	_check(not session.submit({"tick": current + 100, "sequence": 2, "generation": 4}, 4, current), "future input rejected")
+	_check(not session.submit({"tick": current, "sequence": 2, "generation": 4, "move": Vector3(INF, 0.0, 0.0)}, 4, current), "nonfinite input rejected")
+	_check(Vector3(session.input_at(current + 20).move) == Vector3.ZERO, "input lease expires")
+	var rope = Tether.new()
+	_check(rope.attach("anchor", 5.0), "tether admission")
+	var r: Dictionary = rope.evaluate(Vector3.ZERO, Vector3.ZERO, Vector3(4.0, 0.0, 0.0), Vector3.ZERO, 0.0, 1.0 / 60.0)
+	_check(r.force_n == Vector3.ZERO, "slack rope never pushes")
+	r = rope.evaluate(Vector3.ZERO, Vector3.ZERO, Vector3(6.0, 0.0, 0.0), Vector3.ZERO, 0.0, 1.0 / 60.0)
+	_near(r.tension_n, 1800.0, 0.00001, "tether stiffness")
+	_check((Vector3(r.force_n) + Vector3(r.reaction_n)).length() < 0.000001, "tether action and reaction")
+	r = rope.evaluate(Vector3.ZERO, Vector3.RIGHT, Vector3(6.0, 0.0, 0.0), Vector3.RIGHT, 0.0, 1.0 / 60.0)
+	_near(r.tension_n, 1800.0, 0.00001, "tether moving-frame invariance")
+	r = rope.evaluate(Vector3.ZERO, Vector3.ZERO, Vector3(6.0, 0.0, 0.0), Vector3.ZERO, 1.0, 1.0 / 60.0)
+	_check(r.work_j <= rope.reel_power_w / 60.0 + 0.00001, "reel respects instantaneous motor work budget")
+	r = rope.evaluate(Vector3.ZERO, Vector3.ZERO, Vector3(20.0, 0.0, 0.0), Vector3.ZERO, 0.0, 1.0 / 60.0)
+	_check(r.broken and not rope.active, "excessive tension breaks tether without unbounded impulse")
+
+func _feed(actor: Node, command: Dictionary) -> void:
+	sequence += 1
+	var value: Dictionary = command.duplicate()
+	value.tick = Engine.get_physics_frames()
+	value.sequence = sequence
+	value.generation = actor.generation
+	actor.submit_input(value)
+
+func _step(frames: int, controls: Array = []) -> void:
+	for frame: int in range(frames):
+		for pair: Array in controls:
+			_feed(pair[0], pair[1])
+		await physics_frame
+		await process_frame
+
+func _floor2(position_m: Vector3, size_m: Vector2, magnetic_surface: bool = false) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.position = Actor2.canvas(position_m)
+	body.collision_layer = 1
+	body.set_meta("es_magnetic", magnetic_surface)
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = size_m * 64.0
+	collision.shape = shape
+	body.add_child(collision)
+	world.add_child(body)
+	return body
+
+func _floor3(position_m: Vector3, size_m: Vector3, magnetic_surface: bool = false) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.position = position_m
+	body.collision_layer = 1
+	body.set_meta("es_magnetic", magnetic_surface)
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size_m
+	collision.shape = shape
+	body.add_child(collision)
+	world.add_child(body)
+	return body
+
+func _cargo2(position_m: Vector3) -> RigidBody2D:
+	var body := RigidBody2D.new()
+	body.position = Actor2.canvas(position_m)
+	body.mass = 100.0
+	body.gravity_scale = 0.0
+	body.linear_damp = 0.0
+	body.angular_damp = 0.0
+	body.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.collision_layer = 4
+	var shape := CircleShape2D.new()
+	shape.radius = 0.3 * 64.0
+	var collision := CollisionShape2D.new()
+	collision.shape = shape
+	body.add_child(collision)
+	world.add_child(body)
+	return body
+
+func _cargo3(position_m: Vector3) -> RigidBody3D:
+	var body := RigidBody3D.new()
+	body.position = position_m
+	body.mass = 100.0
+	body.gravity_scale = 0.0
+	body.linear_damp = 0.0
+	body.angular_damp = 0.0
+	body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	body.collision_layer = 4
+	var shape := SphereShape3D.new()
+	shape.radius = 0.3
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	body.add_child(collision)
+	world.add_child(body)
+	return body
+
+func _run() -> void:
+	var backend2: String = PhysicsServer2D.get_class()
+	var backend3: String = PhysicsServer3D.get_class()
+	_check("Rapier" in backend2, "actual Rapier2D required, observed " + backend2)
+	_check("Rapier" in backend3, "actual Rapier3D required, observed " + backend3)
+	_pure()
+	world = Node.new()
+	root.add_child(world)
+	_floor2(Vector3(-40.0, -0.5, 0.0), Vector2(24.0, 1.0))
+	_floor3(Vector3(-40.0, -0.5, 0.0), Vector3(24.0, 1.0, 24.0))
+	var walker2 = Actor2.new()
+	walker2.configure("test:walker2", Vector3(-40.0, 1.0, 0.0))
+	world.add_child(walker2)
+	var walker3 = Actor3.new()
+	walker3.configure("test:walker3", Vector3(-40.0, 1.0, 0.0))
+	walker3.set_gravity(Vector3(0.0, -9.81, 0.0))
+	world.add_child(walker3)
+	var eva2 = Actor2.new()
+	eva2.configure("test:eva2", Vector3(20.0, 10.0, 0.0))
+	eva2.set_gravity(Vector3.ZERO)
+	eva2.session.translation_assist = false
+	eva2.session.rotation_assist = false
+	world.add_child(eva2)
+	var eva3 = Actor3.new()
+	eva3.configure("test:eva3", Vector3(20.0, 10.0, 0.0))
+	eva3.session.translation_assist = false
+	eva3.session.rotation_assist = false
+	world.add_child(eva3)
+	await _step(120, [[eva2, {"move": Vector3.RIGHT}], [eva3, {"move": Vector3.RIGHT}]])
+	var v2: Vector3 = Actor2.canonical(eva2.linear_velocity)
+	var v3: Vector3 = eva3.linear_velocity
+	metrics.linear_acceleration_2d_m_s2 = v2.x / 2.0
+	metrics.linear_acceleration_3d_m_s2 = v3.x / 2.0
+	_near(v2.x, 5.6, 0.16, "Rapier2D force integration in canonical units")
+	_near(v3.x, 5.6, 0.16, "Rapier3D force integration in canonical units")
+	_near(v2.x, v3.x, 0.06, "dual-dimensional suit acceleration agrees")
+	_check(walker2.grounded, "2D suit retains floor support")
+	_check(walker3.grounded, "3D suit retains floor support")
+	_near(Actor2.canonical(walker2.global_position).y, 0.9, 0.12, "2D resting capsule height")
+	_near(walker3.global_position.y, 0.9, 0.12, "3D resting capsule height")
+	_check(eva2.session.propellant_ns < 42000.0 and eva3.session.propellant_ns < 42000.0, "real thrust consumes finite impulse reserve")
+	await _step(60, [[eva2, {}], [eva3, {}], [walker2, {"move": Vector3.RIGHT}], [walker3, {"move": Vector3.RIGHT}]])
+	_near(Actor2.canonical(eva2.linear_velocity).x, v2.x, 0.03, "2D coast retains linear momentum")
+	_near(eva3.linear_velocity.x, v3.x, 0.03, "3D coast retains linear momentum")
+	_check(Actor2.canonical(walker2.global_position).x > -38.0, "2D grounded traversal")
+	_check(walker3.global_position.x > -38.0, "3D grounded traversal")
+	var before2: float = Actor2.canonical(walker2.global_position).y
+	var before3: float = walker3.global_position.y
+	await _step(1, [[walker2, {"jump": true}], [walker3, {"jump": true}]])
+	await _step(20)
+	_check(Actor2.canonical(walker2.global_position).y > before2 + 0.45, "2D contact jump moves actual body")
+	_check(walker3.global_position.y > before3 + 0.45, "3D contact jump moves actual body")
+	await _step(60, [[eva2, {"brake": true}], [eva3, {"brake": true}]])
+	_check(Actor2.canonical(eva2.linear_velocity).length() < v2.length() - 2.0, "2D emergency translation recovery")
+	_check(eva3.linear_velocity.length() < v3.length() - 2.0, "3D emergency translation recovery")
+	var wall2: StaticBody2D = _floor2(Vector3(-0.2, 15.0, 0.0), Vector2(0.4, 15.0), true)
+	var wall3: StaticBody3D = _floor3(Vector3(-0.2, 15.0, 0.0), Vector3(0.4, 15.0, 10.0), true)
+	var magnet2 = Actor2.new()
+	magnet2.configure("test:magnet2", Vector3(0.94, 15.0, 0.0))
+	magnet2.rotation = PI / 2.0
+	magnet2.set_gravity(Vector3.ZERO)
+	magnet2.session.boots_armed = true
+	world.add_child(magnet2)
+	var magnet3 = Actor3.new()
+	magnet3.configure("test:magnet3", Vector3(0.94, 15.0, 0.0))
+	magnet3.quaternion = Quaternion(Vector3.BACK, -PI / 2.0)
+	magnet3.session.boots_armed = true
+	world.add_child(magnet3)
+	await _step(60)
+	_check(magnet2.magnetic, "2D magnetic boots attach to a vertical surface")
+	_check(magnet3.magnetic, "3D magnetic boots attach to a vertical surface")
+	await _step(60, [[magnet2, {"move": Vector3.RIGHT}], [magnet3, {"move": Vector3.RIGHT}]])
+	_check(Actor2.canonical(magnet2.global_position).y < 14.0, "2D magnetic wall traversal")
+	_check(magnet3.global_position.y < 14.0, "3D magnetic wall traversal")
+	wall2.set_meta("es_magnetic", false)
+	wall3.set_meta("es_magnetic", false)
+	await _step(4)
+	_check(not magnet2.magnetic and not magnet3.magnetic, "material eligibility disables magnetic attachment")
+	var tow2 = Actor2.new()
+	tow2.configure("test:tow2", Vector3(60.0, 10.0, 0.0))
+	tow2.set_gravity(Vector3.ZERO)
+	tow2.session.translation_assist = false
+	tow2.session.rotation_assist = false
+	world.add_child(tow2)
+	var tow3 = Actor3.new()
+	tow3.configure("test:tow3", Vector3(60.0, 10.0, 0.0))
+	tow3.session.translation_assist = false
+	tow3.session.rotation_assist = false
+	world.add_child(tow3)
+	var cargo2: RigidBody2D = _cargo2(Vector3(65.0, 10.0, 0.0))
+	var cargo3: RigidBody3D = _cargo3(Vector3(65.0, 10.0, 0.0))
+	await _step(2)
+	_check(tow2.attach_tether(cargo2, Vector3.ZERO, 3.0), "2D moving-anchor tether admission")
+	_check(tow3.attach_tether(cargo3, Vector3.ZERO, 3.0), "3D moving-anchor tether admission")
+	await _step(120)
+	var momentum2: Vector3 = Actor2.canonical(tow2.linear_velocity) * tow2.mass + Actor2.canonical(cargo2.linear_velocity) * cargo2.mass
+	var momentum3: Vector3 = tow3.linear_velocity * tow3.mass + cargo3.linear_velocity * cargo3.mass
+	metrics.tether_total_momentum_2d_kg_m_s = momentum2.length()
+	metrics.tether_total_momentum_3d_kg_m_s = momentum3.length()
+	_check(momentum2.length() < 5.0, "2D dynamic tether conserves pair linear momentum within 5 Ns")
+	_check(momentum3.length() < 5.0, "3D dynamic tether conserves pair linear momentum within 5 Ns")
+	_check(Actor2.canonical(tow2.global_position).x > 60.2, "2D rope pulls astronaut")
+	_check(tow3.global_position.x > 60.2, "3D rope pulls astronaut")
+	cargo2.queue_free()
+	cargo3.queue_free()
+	await _step(4)
+	_check(not tow2.session.tether.active and not tow3.session.tether.active, "anchor retirement releases both dimensional tethers")
+	var record: Dictionary = eva2.export_physical_state()
+	record.inventory_ids = ["salvage:relay"]
+	record.equipment_ids = ["suit:test-boots", "tether:test"]
+	eva3.import_physical_state(record)
+	_check(eva3.export_physical_state().inventory_ids == record.inventory_ids, "inventory references survive adapter migration")
+	_check(eva3.export_physical_state().equipment_ids == record.equipment_ids, "equipment references survive adapter migration")
+	_check(eva2.enter_vehicle("ship:test"), "vehicle admission")
+	_check(eva2.freeze and eva2.collision_layer == 0, "seated actor has no independent collision authority")
+	_check(not eva2.enter_vehicle("ship:duplicate"), "duplicate vehicle occupancy rejected")
+	_check(eva2.exit_vehicle(Vector3(25.0, 8.0, 0.0), Vector3(2.0, 0.0, 0.0)), "vehicle exit")
+	_near(Actor2.canonical(eva2.linear_velocity).x, 2.0, 0.0001, "vehicle exit inherits supplied velocity")
+	_check(eva2.collision_layer == 2 and not eva2.freeze, "vehicle exit restores actor collision authority")
+	_check(eva3.enter_vehicle("ship:test3") and eva3.exit_vehicle(Vector3(25.0, 8.0, 0.0), Vector3(1.0, 2.0, 3.0)), "3D vehicle occupancy and exit")
+	_check(eva3.linear_velocity == Vector3(1.0, 2.0, 3.0), "3D exit preserves all velocity components")
+	_check(eva2.snapshot().state.adapter.equipment_ids.size() == 3, "2D schema snapshot exposes persistent adapter payload")
+	_check(eva3.snapshot().pose_m.quaternion_xyzw.size() == 4, "3D schema snapshot exposes full orientation")
+	metrics.test_physics_ticks = Engine.get_physics_frames()
+	world.queue_free()
+	await process_frame
+	print("ES_PHYSICAL_RESULT " + JSON.stringify({"suite": "actors", "checks": checks, "failures": failures, "backend_2d": backend2, "backend_3d": backend3, "metrics": metrics}))
+	quit(0 if failures == 0 else 1)
