@@ -329,7 +329,7 @@
     "A": "D057_REJECTED",
     "B_and_AB": "D058_REJECTED",
     "C": {
-      "status": "NATIVE_EXPERIMENT_UNSELECTED",
+      "status": "ABC_REJECTED_D061_BC_ADJUDICATION_PENDING",
       "source": "f5c98f33856c180514333be5ce82432f26acb001",
       "run": 48876415279,
       "routes": [
@@ -340,7 +340,18 @@
       "physical_selection": false,
       "wrapper_authorized": false,
       "PR_integrated": false,
-      "D055_unchanged": true
+      "D055_unchanged": true,
+      "ABC": {
+        "artifact": 16570721574,
+        "decision": "D061_REJECTED",
+        "progress_failures": 50,
+        "progress_checks": 504,
+        "selected_complete_stall_ticks": 239,
+        "native990_failures": 12,
+        "common_frame960_failures": 28,
+        "cost_status": "PENDING_FULL_AUTHENTICATION",
+        "wrapper_authorized": false
+      }
     },
     "receipt_guide": "delegated-completion-002-recovery.json"
   }
