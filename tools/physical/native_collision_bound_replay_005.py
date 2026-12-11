@@ -93,6 +93,8 @@ def main():
         if args.extra_cohorts:
             from native_collision_extra_cohorts_005 import run_additional_cohorts
             report["additional_cohorts"] = run_additional_cohorts(root / "operational-work", evidence / "operational", evidence / "additional")
+            from native_collision_derived_geometry_005 import run_derived_geometry
+            report["independent_geometry_and_discovery"] = run_derived_geometry(root / "operational-work",evidence / "operational",evidence / "geometry",root / "target",args.jobs)
         if args.experimental_derivation != "none":
             report["actual_derived_source_archive"] = archive_sources(root / "operational-work", evidence)
             from native_collision_derived_momentum_005 import run_original_momentum
@@ -118,7 +120,7 @@ def main():
         return 2
     finally:
         write_json(evidence / "bound-replay.json", report)
-        print(json.dumps({key:report.get(key) for key in ("status", "failure", "experimental_derivation", "original_advanced_operational", "original_synchronized_momentum120", "additional_cohorts", "normal_cache_observations", "safe_continuation_observations", "resolved_wrapper_features")}), flush=True)
+        print(json.dumps({key:report.get(key) for key in ("status", "failure", "experimental_derivation", "original_advanced_operational", "original_synchronized_momentum120", "additional_cohorts", "independent_geometry_and_discovery", "normal_cache_observations", "safe_continuation_observations", "resolved_wrapper_features")}), flush=True)
 
 
 if __name__ == "__main__":
