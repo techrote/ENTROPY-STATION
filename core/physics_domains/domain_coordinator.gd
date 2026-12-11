@@ -372,7 +372,14 @@ func _planar_capture(record: Dictionary, request: Dictionary, frame: Dictionary)
 	if policy == "bounded_docking_capture":
 		var anchor: Dictionary = _anchors[anchor_id]
 		var world_anchor: Vector3 = frame_transform * Vector3(anchor["position_m"])
-		reaction_torque -= (Vector3(after["position_m"]) - world_anchor).cross(impulse)
+		# The guide also changes the lever arm. Account for the complete orbital
+		# angular momentum difference; final_arm.cross(impulse) alone omits
+		# (position_after - position_before).cross(momentum_before).
+		var arm_before: Vector3 = Vector3(before["position_m"]) - world_anchor
+		var arm_after: Vector3 = Vector3(after["position_m"]) - world_anchor
+		var orbital_before: Vector3 = arm_before.cross(mass * velocity_before)
+		var orbital_after: Vector3 = arm_after.cross(mass * velocity_after)
+		reaction_torque -= orbital_after - orbital_before
 		if impulse.length() > float(anchor["max_impulse_ns"]) or reaction_torque.length() > float(anchor["max_angular_impulse_nms"]):
 			return {"accepted": false, "reason": "capture_impulse_budget_exceeded"}
 		if dissipated < -0.00001 or absf(dissipated) + absf(supplied) > float(anchor["max_energy_j"]):

@@ -259,6 +259,19 @@ func _run() -> void:
 		detail["angular_impulse_world_nms"])
 	var ledger: Dictionary = coordinator.capture_anchor_ledger("airlock")
 	check(U.vector3(ledger["impulse_received_ns"]).is_equal_approx(-impulse), "station_receives_equal_opposite_impulse")
+	# About anchor (3,2,0), the guide moves the 4 kg body's origin by -0.1 m
+	# along Z while it carries (8,-2,5) kg m/s. Its orbital loss is
+	# (0.2,0.8,0), in addition to spin loss (0.3,0.45,0).
+	check(U.vector3(ledger["angular_impulse_about_anchor_received_nms"]).distance_to(Vector3(0.5, 1.25, 0.0)) < 0.00003,
+		"capture_guide_displacement_accounts_for_orbital_angular_momentum",
+		ledger["angular_impulse_about_anchor_received_nms"], [0.5, 1.25, 0.0])
+	coordinator.register_capture_anchor("limited_airlock", "interior", Vector3(3, 2, 0), 5.0, 100.0, 1.0, 500.0)
+	var budget_request: Dictionary = capture_request.duplicate(true)
+	budget_request["capture_anchor_id"] = "limited_airlock"
+	var budget_result: Dictionary = coordinator._planar_capture(captured[0]["source_state"], budget_request, FRAME.make(Transform3D.IDENTITY))
+	check(budget_result.get("reason") == "capture_impulse_budget_exceeded",
+		"capture_budget_includes_guide_orbital_angular_momentum", budget_result)
+	check(coordinator.capture_anchor_ledger("limited_airlock")["captures"] == 0, "rejected_capture_does_not_charge_anchor")
 	check(float(ledger["heat_received_j"]) > 3.125 and float(ledger["heat_received_j"]) < 3.3,
 		"capture_energy_is_recorded_as_heat", ledger["heat_received_j"])
 	check(coordinator.current_body("test:astronaut") is RigidBody2D and active_nodes() == 1,

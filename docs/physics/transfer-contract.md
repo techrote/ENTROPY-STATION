@@ -152,3 +152,18 @@ range are rejected to avoid silent identity aliasing. Runtime command sequences,
 ticks and expected_generation transfer tokens remain strict int values. The test
 performs a real JSON.stringify/JSON.parse_string round trip before real-body
 registration and checks that the published runtime generation is an int.
+
+## Finite guide displacement and angular momentum
+
+A bounded guide changes the body's position as well as its velocity. The station
+reaction is the negative of the complete before/after angular momentum difference
+about the anchor, including both spin and orbital terms:
+
+`reaction = -[(r_after-anchor) × (m*v_after) + I_after*w_after - (r_before-anchor) × (m*v_before) - I_before*w_before]`
+
+Using only the final lever arm crossed with net impulse omits the change of
+orbital angular momentum from guide displacement. The real-body test has mass
+4 kg, offset 0.1 m and tangential momentum (8,-2,0) kg m/s. Together with spin
+capture, the station must receive (0.5,1.25,0) N m s. An anchor whose angular
+budget is 1 N m s rejects this operation without changing its ledger. This
+reconstructed correction requires a fresh exact-source qualification run.
