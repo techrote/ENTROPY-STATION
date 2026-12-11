@@ -1,5 +1,25 @@
 # ES-FOUNDRY-002 — original layered orbital collection
 
+> **Current selection uses separate recipes.** This page documents the frozen
+> ES-FOUNDRY-002.3 base, including superseded Habitat/Vault designs. Do not run its
+> default all-five build into the selected content tree. Reproduce in isolated
+> output directories and follow the exact selection in
+> [ASSET_SELECTION.json](../presentation/exhibition/ASSET_SELECTION.json).
+>
+> - **Ossuary and Hangar:** `build_orbitals.py` with
+>   `--environments ossuary_conduit,salvage_hangar`.
+> - **Habitat and Vault:** `refine_habitat_vault.py`, then depth conversion and
+>   `finalize_refinement_selection.py --phase calibrate` after staging both packs
+>   in a project containing the authenticated recipes.
+> - **Exterior:** the isolated `refine_orbital_approach.py` candidate is under
+>   review. Until selected, its original immutable pack remains authoritative.
+>   See [APPROACH-REFINEMENT.md](APPROACH-REFINEMENT.md) for candidate scope.
+>
+> The frozen base table below describes its historical geometry. Current
+> selected composition and source hashes are recorded in
+> [QUALIFICATION-002.md](QUALIFICATION-002.md).
+
+
 The executable source is build_orbitals.py. It creates five independent spatial
 collections for each environment, builds original geometry and procedural corroded-alloy
 materials, and renders every collection to its own real RGBA image. No source painting
@@ -15,14 +35,15 @@ is flattened and then advertised as independent layers.
 
 ## Reproduce
 
-Use Blender 4.3.2. The parent workflow verifies the official archive against the upstream
-version-specific checksum. The local official Linux archive was independently verified:
+Use Blender 4.3.2. The workflow verifies the official archive against the authenticated,
+version-specific SHA-256 pin; it does not depend on a fresh checksum-text download. The local official Linux archive was independently verified:
 SHA-256 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6.
 Origin: https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
 
 ~~~sh
-blender -b -t 4 --python art_source/build_orbitals.py -- \
-  --output-root . --resolution 1920 --samples 32 \
+blender -b -t 2 --python-exit-code 1 --python art_source/build_orbitals.py -- \
+  --environments ossuary_conduit,salvage_hangar \
+  --output-root out/foundry-base --resolution 1920 --samples 32 \
   --work-dir /tmp/es-foundry --save-blend
 ~~~
 
