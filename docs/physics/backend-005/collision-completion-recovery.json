@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
   "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
-  "recorded_utc": "2026-12-11T21:28:40.266374+00:00",
+  "recorded_utc": "2026-12-11T21:39:51.984872+00:00",
   "disposition": "DRAFT_HOLD_NO_MERGE_NO_PHYSICAL_OWNER_ACCEPTANCE",
   "historical_populations_and_tolerances_unchanged": true,
   "mission004_dependencies_unchanged": true,
-  "status": "D061_D062_REJECTED_FINAL_SCIENCE_AND_MATCHED_COST_COMPLETE; NO_NEW_VARIANT_OR_WRAPPER",
+  "status": "D063_BOUNDED_SELECTED_BASELINE_DIAGNOSTIC_BACKFILL_PENDING; D061_D062_REJECTIONS_FINAL",
   "recovered_original_programme_index": "docs/physics/backend-005/recovery-index.json",
   "selected_scoped_candidate": {
     "parent_decision": "D055 selected comparable Windows/Linux evaluator pair; no global physical qualification",
@@ -116,11 +116,26 @@
       "bytes": 84025884,
       "sha256": "0cf130aa6ded5ccd3aaefe71a2e6e0f0395ce945d2b60ef75d0f30d3363059d5",
       "contents": "1105 paths/469 contents across14 artifacts;52 compiled executable bytes remain Actions-only with preserved hashes"
+    },
+    {
+      "commit": "047031bd393d35cbb73946b0ce4d43bc3c8b072e",
+      "manifest": "docs/physics/evidence/collision-completion-002/ci-completion011012-raw-archive.json",
+      "bytes": 20478192,
+      "sha256": "d5eb8151a8b528347e27d3609023bc0327d083baf4223a0bd5a56f2bce3f0a15",
+      "contents": "482 exact paths/179 unique contents;27 compiled executable bytes remain Actions-only with hashes"
     }
   ],
   "next": [
-    "Preserve011\u2013012 raw/source/receipt archive through delivery on separate evidence branch",
-    "Publish final collision handoff; no more physical variants, native campaigns or wrappers authorised",
-    "D055 selected scoped product remains unchanged; original44/990 adversity and all rejected route evidence retained"
-  ]
+    "Run frozenD063 diagnostic workflow and preserve source-bound504 plus exact216 compile evidence",
+    "Publish compact result and comparison, then release final delivery pointer hold",
+    "No native physical edits, broader campaigns or wrappers authorised"
+  ],
+  "current_task": {
+    "decision": "D063",
+    "source_status": "SOURCE_IN_THIS_COMMIT_PENDING_BUILD",
+    "workflow": ".github/workflows/physical-d047-diagnostics-013.yml",
+    "recipe": "docs/physics/evidence/collision-completion-002/d063-source/recipe.json",
+    "scope": "Only selected D047504 execution and unchanged216 compilation; no API adaptation, native variant or wrapper",
+    "query_boundary": "If immutable216 fails on missing continuation APIs, preserve actual compiler result and zero executed scientific checks, not216 physical failures"
+  }
 }
