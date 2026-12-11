@@ -197,7 +197,7 @@ def build(args):
             raise RuntimeError("Probe introduced an unpinned registry package/version/checksum")
         receipt["registry_packages"] = []
         for package in probe_metadata["packages"]:
-            if not package.get("source", "").startswith("registry+"):
+            if not (package.get("source") or "").startswith("registry+"):
                 continue
             key = (package["name"], package["version"], package["source"])
             if key not in used:
