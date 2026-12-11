@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "disposition": "SCOPED_COLLISION_REPLAY_AUTHENTICATED_NOT_GLOBAL_ACCEPTANCE",
+  "artifact": {
+    "id": "16563596592",
+    "sha256": "8c6340be127502c8bae883518b70fe3f06966c04cdeec1ce51c95b32e87b2bf2",
+    "bytes": 121440925
+  },
+  "source": {
+    "commit": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+    "tree": "a13b5691bd651193708d8efc2cc0e7ead7a316f3",
+    "dirty": false
+  },
+  "actual_native_files_authenticated": 1039,
+  "all_native_files_identical_to_scoped_source_2b251ec": true,
+  "native_inventory_sha256": "dac80eaa039c6a7a28a4ed9d4aa2896288eeb2daf4bd36d0cc569dc14325fa36",
+  "operational_build_sha256": "fe936d8af96c7dfb67b0ab36adeac21c09bfe362fa256f63a775da8b477271c2",
+  "native_candidate": "es-collision-capsule-bvh-005-godot4-7-2-momentum-state-joints-v2-cooperative-join-empty-recycle-capsule-support3d-capsule-empty-scope-ccd-spin-transport3d",
+  "instruments": {
+    "historical_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+    "additional_sha256": "a1396935a733c0acf9af47bb3508af7e5ed1e8e78358d949e73eb2208d11f29d",
+    "combined_sha256": "4b63c183c770394426afdb90d3ed5f173098408f058fe542c1f41ff0fabb9262",
+    "historical_prefix_unmodified": true,
+    "support_runtime_sha256": "3b0467e50c17eaa98e993c4dda5a2e274c7eaa71b138c4f7c2ee485732749945",
+    "additional_frame_probe_sha256": "6b17567d4f31a69a1a1e271d20ff03518ab3cf354ae4552c1327d210b2dfbec5"
+  },
+  "operational_executable": {
+    "path": "entropy-operational005-native",
+    "sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+    "bytes": 6092304
+  },
+  "original_feature_union_verified": true,
+  "cohorts": [
+    {
+      "test_name": "original198 advanced collision / 990",
+      "scenarios": 198,
+      "checks": 990,
+      "failures": 44,
+      "raw_sha256": "0149a6b68dfa1ed0d02610ee4726b10e2474904985ec3e510bfca377cb72bce8",
+      "all_records_byte_identical_to_scoped": true,
+      "new_failed_checks_vs_D021": 0,
+      "physical_depth_increases_vs_D021": [
+        {
+          "case": "capsule_z45_1mps_240hz",
+          "before_depth_m": 0.0016800411779911428,
+          "after_depth_m": 0.0016802033475036282,
+          "increase_m": 1.6216951248537725e-07,
+          "before_peak_H": 1.838582585866888e-05,
+          "after_peak_H": 1.2574202299386883e-05
+        },
+        {
+          "case": "capsule_parallel_1mps_240hz",
+          "before_depth_m": 2.5773048401012133e-06,
+          "after_depth_m": 2.636909484876604e-06,
+          "increase_m": 5.960464477539063e-08,
+          "before_peak_H": 0.0,
+          "after_peak_H": 0.0
+        },
+        {
+          "case": "capsule_skew_x45_1mps_240hz",
+          "before_depth_m": 0.0,
+          "after_depth_m": 1.430550311543044e-08,
+          "increase_m": 1.430550311543044e-08,
+          "before_peak_H": 1.9138254157823697e-12,
+          "after_peak_H": 1.7726631759863911e-12
+        }
+      ],
+      "executed_binary_sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+      "output_tag": "ES_NATIVE_OPERATIONAL005"
+    },
+    {
+      "test_name": "original216 prediction-boundary / 1080",
+      "scenarios": 216,
+      "checks": 1080,
+      "failures": 0,
+      "raw_sha256": "bb86b476183ca03076ae22c836607e9df185f02fb240986ed65320ec9216fb69",
+      "all_records_byte_identical_to_scoped": true,
+      "new_failed_checks_vs_D021": 0,
+      "physical_depth_increases_vs_D021": [
+        {
+          "case": "capsule_phase_0.06m_1mps_240hz",
+          "before_depth_m": 7.390975953480705e-08,
+          "after_depth_m": 2.9945373535289477e-06,
+          "increase_m": 2.9206275939941406e-06,
+          "before_peak_H": 0.0,
+          "after_peak_H": 0.0
+        },
+        {
+          "case": "capsule_phase_0.04m_1mps_120hz",
+          "before_depth_m": 1.9216537475719164e-06,
+          "after_depth_m": 2.2196769714488696e-06,
+          "increase_m": 2.980232238769531e-07,
+          "before_peak_H": 0.0,
+          "after_peak_H": 0.0
+        },
+        {
+          "case": "capsule_phase_0.2m_1mps_120hz",
+          "before_depth_m": 7.390975953480705e-08,
+          "after_depth_m": 3.719329834117602e-07,
+          "increase_m": 2.980232238769531e-07,
+          "before_peak_H": 0.0,
+          "after_peak_H": 0.0
+        },
+        {
+          "case": "capsule_phase_0.12m_1mps_240hz",
+          "before_depth_m": 2.5773048401012133e-06,
+          "after_depth_m": 2.636909484876604e-06,
+          "increase_m": 5.960464477539063e-08,
+          "before_peak_H": 0.0,
+          "after_peak_H": 0.0
+        }
+      ],
+      "executed_binary_sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+      "output_tag": "ES_NATIVE_OPERATIONAL005"
+    },
+    {
+      "test_name": "additional144 reciprocal capsule support / 720",
+      "scenarios": 144,
+      "checks": 720,
+      "failures": 0,
+      "raw_sha256": "f1a9f281f53c1c0ea193cbe99dfc2d9ed7602522f8872b55a1803069706f9975",
+      "all_records_byte_identical_to_scoped": true,
+      "new_failed_checks_vs_D021": 0,
+      "physical_depth_increases_vs_D021": [],
+      "executed_binary_sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+      "output_tag": "ES_NATIVE_OPERATIONAL005"
+    },
+    {
+      "test_name": "additional192 common rigid-frame / 960",
+      "scenarios": 192,
+      "checks": 960,
+      "failures": 57,
+      "raw_sha256": "de198a80985a864109138078f5c638a4d80c6499a67765883b35305aba20c03c",
+      "all_records_byte_identical_to_scoped": true,
+      "new_failed_checks_vs_D021": 0,
+      "physical_depth_increases_vs_D021": [
+        {
+          "case": "frame2_capsule_parallel_1mps_240hz",
+          "before_depth_m": 2.6965141296519946e-06,
+          "after_depth_m": 2.815723419202776e-06,
+          "increase_m": 1.1920928955078125e-07,
+          "before_peak_H": 1.6803651159946762e-12,
+          "after_peak_H": 3.7095868819266634e-14
+        },
+        {
+          "case": "frame0_capsule_parallel_1mps_240hz",
+          "before_depth_m": 2.5773048401012133e-06,
+          "after_depth_m": 2.636909484876604e-06,
+          "increase_m": 5.960464477539063e-08,
+          "before_peak_H": 0.0,
+          "after_peak_H": 0.0
+        }
+      ],
+      "executed_binary_sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+      "output_tag": "ES_NATIVE_OPERATIONAL005"
+    }
+  ],
+  "geometry": [
+    {
+      "label": "collision191",
+      "checks": 191,
+      "failures": 0,
+      "source": {
+        "label": "collision191",
+        "source": "native_collision_005.rs",
+        "sha256": "7c04b91587e810b4218369753e218207fa306b5a6b5a0f3ab602fe799b42465c"
+      },
+      "executable": {
+        "label": "collision191",
+        "path": "collision191",
+        "bytes": 6025136,
+        "sha256": "cdad81877c120f85e10e99a414ab8313fd8acd8ef0ffd50bcada32efd96f4f1c"
+      },
+      "output_tag": "ES_NATIVE_COLLISION005",
+      "raw_sha256": "5cf34577befacd06e34e82c00f11acd29aaa10bc9943f146714be0a0e17cd359",
+      "numerical_and_candidate_discovery_results_identical_to_scoped": true,
+      "timing_fields_retained_separately": true
+    },
+    {
+      "label": "index42",
+      "checks": 42,
+      "failures": 0,
+      "source": {
+        "label": "index42",
+        "source": "native_collision_index_005_2d.rs",
+        "sha256": "25b4ba6dacf069b7ea23ca1b4593b7ac8d48fca1dd7d14ed399560363dd1b78e"
+      },
+      "executable": {
+        "label": "index42",
+        "path": "index42",
+        "bytes": 701216,
+        "sha256": "8f21771b76ddf0a27d48e497286906bbfb0fd1d4d5bc827198e602350b1684d8"
+      },
+      "output_tag": "ES_NATIVE_INDEX2D005",
+      "raw_sha256": "8006c93628e4c6fb653e8da07553eca7518ff253360fe352944cba581b65b5e4",
+      "numerical_and_candidate_discovery_results_identical_to_scoped": true,
+      "timing_fields_retained_separately": true
+    },
+    {
+      "label": "capsule298",
+      "checks": 298,
+      "failures": 0,
+      "source": {
+        "label": "capsule298",
+        "source": "native_capsule_support_oracle_005.rs",
+        "sha256": "cc8a645c90ac843e577ac5bcddea8bf416e688f1ee1baa4320ce4c108f2a0da3"
+      },
+      "executable": {
+        "label": "capsule298",
+        "path": "capsule298",
+        "bytes": 771192,
+        "sha256": "8266307ba1ea6c84f80ee603eb80fa84fffe9036ef2699ed68e24f5689c8c3dc"
+      },
+      "output_tag": "ES_NATIVE_CAPSULE_SUPPORT005",
+      "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+      "numerical_and_candidate_discovery_results_identical_to_scoped": true,
+      "timing_fields_retained_separately": true
+    }
+  ],
+  "all_750_collision_records_byte_identical_to_scoped": true,
+  "limits": [
+    "Actual application3737, support1910 and original momentum120 are independently audited by momentum.",
+    "Remaining44 original990 and57 common-frame960 adverse checks remain unqualified.",
+    "Only measured timing fields differ in191/42; no performance improvement is inferred.",
+    "The retained within-bound2.994537um phase depth is unchanged; no tolerance is relaxed."
+  ]
+}
