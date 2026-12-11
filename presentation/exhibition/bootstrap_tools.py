@@ -82,17 +82,22 @@ def install_blender(cache: Path) -> dict:
     if platform.system() != "Linux":
         raise RuntimeError("Offline foundry renderer is currently packaged for Linux")
     checksum = cache / "blender-4.3.2.sha256"
-    if not checksum.exists():
-        download(BLENDER_BASE + checksum.name, checksum)
-    expected = None
-    for line in checksum.read_text().splitlines():
-        parts = line.split()
-        if len(parts) >= 2 and parts[-1].lstrip("*") == BLENDER_NAME:
-            expected = parts[0].lower()
-    if expected is None or len(expected) != 64:
-        raise RuntimeError("Official Blender checksum entry not found")
-    if expected != BLENDER_SHA256:
-        raise RuntimeError("Upstream checksum disagrees with the pinned Blender archive")
+    # The archive pin was authenticated independently in run 48677489923.
+    # Requiring a new checksum-text HTTP request on every isolated runner made
+    # an otherwise authenticated dependency unavailable when that endpoint 403s.
+    # Every archive is still hashed before extraction. A cached official digest,
+    # when supplied, must agree with the pin; it can never override the pin.
+    expected = BLENDER_SHA256
+    checksum_policy = "authenticated_archive_pin"
+    if checksum.exists():
+        observed = None
+        for line in checksum.read_text().splitlines():
+            parts = line.split()
+            if len(parts) >= 2 and parts[-1].lstrip("*") == BLENDER_NAME:
+                observed = parts[0].lower()
+        if observed != expected:
+            raise RuntimeError("Cached upstream checksum disagrees with the authenticated archive pin")
+        checksum_policy = "authenticated_archive_pin_and_cached_upstream_digest"
     archive = cache / BLENDER_NAME
     if not archive.exists() or sha256(archive) != expected:
         download(BLENDER_BASE + BLENDER_NAME, archive)
@@ -116,7 +121,9 @@ def install_blender(cache: Path) -> dict:
         raise RuntimeError("Unexpected Blender version: " + version)
     return {"kind": "blender", "version": version, "executable": str(executable.resolve()),
             "archive": str(archive.resolve()), "url": BLENDER_BASE + BLENDER_NAME, "sha256": actual,
-            "checksum_source": BLENDER_BASE + checksum.name}
+            "checksum_source": BLENDER_BASE + checksum.name,
+            "checksum_policy": checksum_policy,
+            "pin_authentication": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48677489923"}
 
 def main() -> None:
     parser = argparse.ArgumentParser()

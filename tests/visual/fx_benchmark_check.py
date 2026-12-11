@@ -101,6 +101,8 @@ def validate_report(case: dict, expect_cancelled: bool) -> dict:
     if not expect_cancelled:
         check(qualities == {"full", "balanced", "performance"}, "quality sweep records all profiles")
         check(len(index["scenario_receipts"]) == len(index["scenarios"]), "all planned scenarios complete")
+        check(all(scene["actual_dwell_s"] >= scene["scenario"]["dwell_s"] for scene in index["scenario_receipts"]),
+              "checkpoint work does not shorten requested sustained dwell")
         check(report["ring_overwritten"] > 0, "fixture actually exercised cumulative ring overwrite")
         check(all(not scene["no_sustained_samples"] for scene in index["scenario_archive_coverage"]),
               "earlier scene coverage survives cumulative tail overwrite")

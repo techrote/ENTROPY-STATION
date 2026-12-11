@@ -35,12 +35,16 @@ def command_output(command, cwd=ROOT, timeout=120):
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
-def copy_project(project):
-    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+def copy_project(project, commit):
+    objects = {}
+    for record in subprocess.check_output(["git", "ls-tree", "-rz", commit], cwd=ROOT).split(b"\0"):
+        if record:
+            prefix, name = record.split(b"\t", 1)
+            mode, kind, sha = prefix.decode().split()
+            objects[name.decode()] = (mode, kind, sha)
     copied = []
-    for name in names:
-        if not name:
-            continue
+    selected = []
+    for name in objects:
         path = Path(name)
         if any(part in SKIP_PARTS for part in path.parts):
             continue
@@ -48,21 +52,41 @@ def copy_project(project):
             continue
         if path.parts[:3] == ("presentation", "exhibition", "evidence"):
             continue
-        source = ROOT / path
-        if source.is_symlink():
+        if objects[name][0] == "120000" or objects[name][1] != "blob" or (ROOT / path).is_symlink():
             raise RuntimeError("Project symlinks must be reviewed before distribution: " + name)
-        target = project / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
-        copied.append(name)
-        # Fresh imports may create per-source remaps that are intentionally not
-        # tracked. They are required to address the native imported resources.
-        # Their bytes are subsequently recorded in the package's complete manifest.
-        remap = Path(str(source) + ".import")
-        if remap.is_file():
-            if remap.is_symlink():
-                raise RuntimeError("Unreviewed import-remap symlink: " + str(remap))
-            shutil.copy2(remap, Path(str(target) + ".import"))
+        selected.append(name)
+    # Read canonical Git bytes in one batch, including on autocrlf Windows hosts.
+    batch = subprocess.Popen(["git", "cat-file", "--batch"], cwd=ROOT,
+                             stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    try:
+        for name in selected:
+            mode, kind, sha = objects[name]
+            batch.stdin.write((sha + "\n").encode()); batch.stdin.flush()
+            header = batch.stdout.readline().decode().split()
+            if len(header) != 3 or header[:2] != [sha, "blob"]:
+                raise RuntimeError("Could not read authenticated Git object for " + name)
+            remaining = int(header[2])
+            target = project / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("wb") as dest:
+                while remaining:
+                    chunk = batch.stdout.read(min(1024 * 1024, remaining))
+                    if not chunk: raise RuntimeError("Truncated Git object: " + name)
+                    dest.write(chunk); remaining -= len(chunk)
+            if batch.stdout.read(1) != b"\n":
+                raise RuntimeError("Malformed Git batch separator")
+            target.chmod(int(mode, 8) & 0o777)
+            copied.append(name)
+            remap = Path(str(ROOT / name) + ".import")
+            if name + ".import" not in objects and remap.is_file():
+                if remap.is_symlink():
+                    raise RuntimeError("Unreviewed import-remap symlink: " + str(remap))
+                shutil.copy2(remap, Path(str(target) + ".import"))
+        batch.stdin.close()
+        if batch.wait(timeout=30): raise RuntimeError("Git batch reader failed")
+    finally:
+        if batch.poll() is None:
+            batch.kill(); batch.wait()
     # Import resources on the package's native OS. Do not redistribute shader caches.
     imported = ROOT / ".godot" / "imported"
     if not imported.is_dir():
@@ -161,7 +185,7 @@ def main():
         raise RuntimeError("Refusing to overwrite an existing evaluator: " + str(package))
     project = package / "project"
     project.mkdir(parents=True)
-    tracked = copy_project(project)
+    tracked = copy_project(project, commit)
     bindir = package / "engine"
     bindir.mkdir()
     engine_source = Path(engine["executable"])

@@ -37,6 +37,7 @@ var _archive_next_serial: int = 0
 var _archive_chunks: Array[Dictionary] = []
 var _archive_missing_frames: int = 0
 var _archive_write_failures: int = 0
+var _archive_written_frames: int = 0
 var _scenario_index: int = 0
 var _frame_serial: int = 0
 var _capture_started_us: int = 0
@@ -149,17 +150,19 @@ func _run() -> void:
 		var started: int = Time.get_ticks_usec()
 		var frames_before: int = _frame_serial
 		var counters_before: Dictionary = TELEMETRY.get_render_counters()
-		while not _cancelled and _elapsed(started) < float(scenario["dwell_s"]):
+		var checkpoint_time_s: float = 0.0
+		while not _cancelled and _elapsed(started) - checkpoint_time_s < float(scenario["dwell_s"]):
 			_poll_cancel()
-			var elapsed_s: float = _elapsed(started)
+			var elapsed_s: float = _elapsed(started) - checkpoint_time_s
 			_animate(elapsed_s)
 			var completed_fraction: float = (float(index) + elapsed_s / float(scenario["dwell_s"])) / float(_scenarios.size())
 			_update_overlay(str(scenario["title"]), completed_fraction, maxf(0.0, _seconds * (1.0 - completed_fraction)))
-			await _maybe_archive()
+			checkpoint_time_s += await _maybe_archive()
 			await process_frame
 		_scenario_receipts.append({
 			"scenario": scenario.duplicate(true), "started_us": started,
-			"ended_us": Time.get_ticks_usec(), "actual_dwell_s": _elapsed(started),
+			"ended_us": Time.get_ticks_usec(), "actual_dwell_s": _elapsed(started) - checkpoint_time_s,
+			"scenario_wall_s": _elapsed(started), "checkpoint_administrative_s": checkpoint_time_s,
 			"orchestration_frames": _frame_serial - frames_before,
 			"render_counters_before": counters_before, "render_counters_after": TELEMETRY.get_render_counters(),
 			"compositor": _stage.compositor.get_statistics(), "spatial_fx": _stage.spatial_fx.get_statistics(),
@@ -378,7 +381,7 @@ func _export_observations(completed: bool) -> Dictionary:
 		"headless_orchestration": _headless_smoke, "cancelled": _cancelled,
 		"transition_pending_at_shutdown": _transition_pending_at_shutdown, "transition_drained": _transition_drained,
 		"source_identity": _source_identity, "scenarios": _scenarios, "scenario_receipts": _scenario_receipts,
-		"archive_chunks": _archive_chunks.duplicate(true), "archived_frame_count": _archive_next_serial - _archive_missing_frames,
+		"archive_chunks": _archive_chunks.duplicate(true), "archived_frame_count": _archive_written_frames,
 		"archive_missing_frames": _archive_missing_frames,
 		"archive_write_failures": _archive_write_failures,
 		"raw_history_complete_on_disk": _archive_missing_frames == 0 and _archive_write_failures == 0 and _archive_next_serial == int(summary.get("samples_recorded", 0)),
@@ -418,9 +421,12 @@ func _export_observations(completed: bool) -> Dictionary:
 		"segments": segments.size(), "errors": _errors.duplicate(), "classification": classification,
 		"hardware_performance_acceptance": "NOT_CLAIMED", "headless_orchestration": _headless_smoke}
 
-func _maybe_archive() -> void:
+func _maybe_archive() -> float:
 	if _telemetry.get_recorded_sample_count() - _archive_next_serial >= _archive_sample_target:
+		var started: int = Time.get_ticks_usec()
 		await _archive_samples("bounded_periodic_checkpoint")
+		return _elapsed(started)
+	return 0.0
 
 func _archive_samples(reason: String, measure_export: bool = true) -> void:
 	var end_serial: int = _telemetry.get_recorded_sample_count()
@@ -469,6 +475,8 @@ func _archive_samples(reason: String, measure_export: bool = true) -> void:
 	if not write_succeeded:
 		_archive_write_failures += 1
 		_cancelled = true
+	else:
+		_archive_written_frames += samples.size()
 	_archive_chunks.append({
 		"chunk_index": number, "reason": reason, "json": "chunks/" + json_name, "csv": "chunks/" + csv_name,
 		"first_serial_requested": _archive_next_serial, "end_serial_exclusive": end_serial,
