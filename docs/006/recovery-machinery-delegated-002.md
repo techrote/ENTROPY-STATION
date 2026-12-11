@@ -12,7 +12,7 @@ Status: recovered source published for integration; Draft/HOLD.
 
 ## Recovered correction
 
-`lab_fixture_authority.gd` fences replacement fixture lifetimes using a process-local generation high-water mark. Unsafe pressure blocks membrane passage even when a restored pose is open; restoring data never trusts a saved passable flag. A fresh snapshot after restoration contains derived passability and advances generation.
+`lab_fixture_authority.gd` fences replacement fixture lifetimes using a process-local generation high-water mark. The intake version blocked membrane passage under unsafe pressure even when a restored pose was open (rejected and superseded below); restoring data never trusts a saved passable flag. A fresh snapshot after restoration contains derived passability and advances generation.
 
 `tests/machinery006_persistence.gd` covers seven mechanism packages, interrupted motion, replacement lifetimes, delayed commands, corrupt targets and pressure restoration. `tests/machinery006_passage_restore.gd` covers an actual actor saved within the open Low-Bell curtain passage, live closure, subsequent restoration, physical traversal and rejection of a forged open flag. The latter requires the independently recovered traversal/session staging changes from Specialist 3.
 
@@ -35,7 +35,7 @@ Acceptance review identified missing physical gate bindings for the clinic divid
 
 ## Physical clearance correction after parent visual review
 
-The recovered unsafe-open membrane rule was rejected during acceptance: it could assign solid collision to a visibly empty aperture. The corrected authority derives membrane passability from the completed opening (position at least 0.999) or removal. Pressure above 3,000 Pa continues to refuse actuator motion. An already open unsafe boundary stays geometrically clear; no force-field asset, invented physical obstacle or implicit pressure-flow simulation is introduced. Earlier receipts preserve the rejected behavior for custody and are superseded by the new three-gate matrix.
+The recovered unsafe-open membrane rule was rejected during acceptance: it could assign solid collision to a visibly empty aperture. That intermediate correction derived membrane passability from the completed opening (position at least 0.999) or removal; the later registered geometry/stance correction below supersedes this endpoint-only threshold. Pressure above 3,000 Pa continues to refuse actuator motion. An already open unsafe boundary stays geometrically clear; no force-field asset, invented physical obstacle or implicit pressure-flow simulation is introduced. Earlier receipts preserve the rejected behavior for custody and are superseded by the new three-gate matrix.
 
 ## Final focused delivery
 
@@ -56,3 +56,9 @@ The fixed binary thresholds above are superseded. Measured first-clear fixed ste
 Spatial integration is published by Specialist3 at `d322c7cce901e61e26bbc495216e29acad16daa2`; the subsequent full-precision session writer preserves accepted pose/fraction bits. The first geometric reader exposed a test assumption about full-height-wall stopping distance and default JSON rounding; retained adverse receipt documents both. Actual capsule contact/zero horizontal velocity/no crossing now establishes obstruction without the arbitrary old distance. Final exact-source writer/read/render receipts will supersede this source checkpoint's pending visual review.
 
 New stale-binding suite: `godot --headless --path . --script tests/machinery006_clearance_contract.gd -- --output=res://out/es006-machinery-delegated-002/clearance-contract.json` (**87/87 PASS**). Four-case runner: `godot --headless --path . --script tests/machinery006_gate_matrix.gd -- --phase=write --output=<directory>`, followed in a different OS process with `--phase=read`; the latter also accepts `--capture` on a real Forward+ display. The native matrix passed69 writer +86 reader assertions before adding exact writer/reader source-byte comparison.
+
+## Final focused qualification and visual acceptance
+
+Native geometric matrix: **156/156 PASS** (69 writer +87 fresh reader). Actual Forward+ reader: **100/100 PASS**, including all12 full-resolution captures. Bound geometry contract: **87/87 PASS**; updated authority persistence: **199/199 PASS**. Final source, session files, exact runtime/capture hashes, previous adverse receipts and native importer receipt are retained under `docs/evidence/es006-machinery-delegated-002/geometric-gates/`. The corrected source comparison and invocation identity checks are part of the final runner.
+
+The art specialist reviewed the corrected curtain/divider and standing/crouched membrane crossovers and accepted them, including the refreshed study floor alignment. No assigned machinery/persistence defect remains from that acceptance review. The deliberate scope remains registered authored-route laboratory proxies; integration007 owns authoritative production simulation and owner-hardware qualification. Final cumulative qualification, Windows/Linux portable packaging and Draft/HOLD PR publication remain Specialist3's responsibility.

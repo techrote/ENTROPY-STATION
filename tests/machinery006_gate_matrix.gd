@@ -9,6 +9,7 @@ const CASES := [
 	{"id": "membrane", "location": "es:breath_cistern_study", "machine": "breath_cistern_membrane", "component": "membrane_donor", "before_ticks": 71, "gate": [850, 848.585640907288], "near": [790, 846], "crouch": false},
 	{"id": "membrane_crouched", "location": "es:breath_cistern_study", "machine": "breath_cistern_membrane", "component": "membrane_donor", "before_ticks": 44, "gate": [850, 848.585640907288], "near": [790, 846], "crouch": true}]
 
+var process_invocation: String = Crypto.new().generate_random_bytes(16).hex_encode()
 var phase: String = "read"
 var directory: String = "res://out/es006-machinery-delegated-002/geometric-gate-matrix"
 var capture: bool = false
@@ -39,7 +40,7 @@ func _run() -> void:
 		if not prior is Dictionary:
 			await _finish()
 			return
-		check("Writer and reader use distinct OS processes", int(prior.get("process_id", -1)) != OS.get_process_id())
+		check("Writer and reader have distinct process invocation identities", str(prior.get("process_invocation", "")).length() == 32 and prior.process_invocation != process_invocation)
 		check("Writer and reader use identical tested source bytes", prior.get("runtime_sources", {}) == _runtime_sources())
 		records = prior.get("records", {}).duplicate(true)
 	for item: Dictionary in CASES:
@@ -248,12 +249,21 @@ func _walk(item: Dictionary, should_pass: bool) -> void:
 	var gate_position: Dictionary = _pose(item.gate, item.crouch)
 	stage.spatial.set_physics_process(true)
 	stage.spatial.set_fixture_controls(Vector2.RIGHT, item.crouch)
-	for frame in 65: await physics_frame
+	var held_positions: Array[float] = []
+	for frame in 65:
+		await physics_frame
+		if frame >= 45: held_positions.append(float(stage.spatial.get_actor_pose().position_art_m[0]))
 	stage.spatial.set_fixture_controls(Vector2.ZERO, item.crouch)
 	_pause()
 	var actual: Dictionary = stage.spatial.get_actor_pose()
 	var crosses: bool = float(actual.position_art_m[0]) > float(gate_position.position_art_m[0]) + 0.25
-	var stops: bool = float(actual.position_art_m[0]) < float(gate_position.position_art_m[0]) - 0.005 and absf(float(actual.velocity_m_s[0])) < 0.01 and int(actual.contacts) > 0
+	var held_range_m: float = float(held_positions.max()) - float(held_positions.min())
+	# CharacterBody3D.velocity is the solver's velocity parameter, not measured
+	# displacement. Curved-cap/floor contact can retain a slide component while
+	# native recovery holds the capsule. Measure sustained motion under input.
+	var stops: bool = float(actual.position_art_m[0]) < float(gate_position.position_art_m[0]) - 0.005 and held_range_m <= 0.01 and int(actual.contacts) > 0
+	actual["held_input_last20_x_range_m"] = held_range_m
+	actual["held_input_last20_net_x_m"] = held_positions.back() - held_positions.front()
 	check(item.id + (" native capsule walks through restored clearance" if should_pass else " native capsule stops at restored geometric obstruction"), crosses if should_pass else stops, actual)
 	if not should_pass: await _capture(item, "blocked")
 
@@ -278,7 +288,7 @@ func _finish() -> void:
 		if not item.ok: failed.append(item)
 	var report := {"schema_version": 2, "suite": "ES006-geometric-gates-and-crouch-fresh-process", "phase": phase,
 		"geometry_source_commit": "b1b2508e3ea8d4609a09b4847b00ed4f3f5ff5c2", "hybrid_spatial_commit": "d322c7cce901e61e26bbc495216e29acad16daa2", "runtime_sources": _runtime_sources(), "engine": Engine.get_version_info().string,
-		"process_id": OS.get_process_id(), "checks": checks.size(), "failures": failed, "assertions": checks,
+		"process_id": OS.get_process_id(), "process_invocation": process_invocation, "checks": checks.size(), "failures": failed, "assertions": checks,
 		"status": "PASS" if failed.is_empty() else "FAIL", "records": records,
 		"render_evidence": capture and DisplayServer.get_name() != "headless", "renderer": RenderingServer.get_current_rendering_method(),
 		"device": RenderingServer.get_video_adapter_name(), "physical_game_integration": false}

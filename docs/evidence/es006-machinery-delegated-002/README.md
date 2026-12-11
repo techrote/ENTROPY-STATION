@@ -1,6 +1,6 @@
 # Fresh ES-006 machinery qualification
 
-All receipts are freshly executed with Godot 4.7.2 stable. Historical predecessor reports remain elsewhere. Exact source SHA-256 values are in `qualification-source.json`; they bind the machinery checkpoint to independently recovered spatial/session fixes and the selected crane art correction.
+Current accepted passage evidence is in `geometric-gates/` and the final section below. Earlier policy receipts are retained for custody and explicitly superseded. All receipts were freshly executed with Godot 4.7.2 stable. Historical predecessor reports remain elsewhere. Exact source SHA-256 values are in `qualification-source.json`; they bind the machinery checkpoint to independently recovered spatial/session fixes and the selected crane art correction.
 
 | Gate | Result | Evidence |
 |---|---|---|
@@ -26,7 +26,7 @@ At this checkpoint only the Low-Bell curtain is wired to spatial collision/admis
 
 ## Completed-endpoint acceptance and subsequent geometric blocker
 
-The final physical-clearance source is `a3637a58866333330b1403cd16e7093d68adb226`, integrated with the three registered spatial gates published in `259df6a212008dc0366fe3ab3ee750a565da50e3`. `final-gates/source-identity.json` records exact tested runtime hashes and the executed runner. The final policy follows visible aperture clearance: unsafe pressure refuses membrane actuation but never creates solid collision in an already open aperture.
+The intermediate endpoint-only physical-clearance source was `a3637a58866333330b1403cd16e7093d68adb226`, integrated with the three registered spatial gates published in `259df6a212008dc0366fe3ab3ee750a565da50e3`. `final-gates/source-identity.json` records exact tested runtime hashes and the executed runner. The final policy follows visible aperture clearance: unsafe pressure refuses membrane actuation but never creates solid collision in an already open aperture.
 
 | Completed-endpoint test | Result | Receipt |
 |---|---|---|
@@ -53,6 +53,39 @@ For actual rendered evidence, run the reader with an actual display and `--rende
 
 The initial new matrix harness used the wrong non-bunk lane identity and a noncanonical study catalogue ID. Those setup errors were corrected to use the actual retained actor lane and canonical environment ID before qualification; they did not require weakening a product admission check. The discarded pressure-to-solid-collision policy is preserved in earlier receipts and explicitly superseded.
 
-## Current acceptance hold: partial-pose geometry
+## Superseded acceptance hold: partial-pose geometry
 
 Independent art review of `final-gates/divider-blocked.png` and `membrane-blocked.png` found that the earlier fixed0.85/0.999 policies can retain collision after the moving artwork has visibly cleared the actor. The numeric102-case pass proves the previous policy's consistency across save/load, not geometric correctness of that policy. The parent rejected this remaining mismatch. These captures and receipts are retained as adverse evidence, not final product acceptance. The follow-up replaces arbitrary threshold defaults for all three authored gates with clearance crossover derived from the registered moving boundary and actual standing capsule geometry. Pressure remains an actuation interlock only.
+
+## Accepted registered geometry and stance restoration
+
+The final correction replaces the rejected arbitrary thresholds with source-boundary/capsule clearance. `geometric-gates/source-identity.json` records the exact tested source SHA256 map, matching writer/read source bytes, independent invocation identities, engine/renderer and all twelve capture hashes. Geometry source is `b1b2508e3ea8d4609a09b4847b00ed4f3f5ff5c2`; staged spatial implementation is `d322c7cce901e61e26bbc495216e29acad16daa2`, plus the full-precision session writer. The final executed runner is retained alongside the receipts. Cumulative candidate commit/tree qualification is separately owned by integration CI.
+
+| Final qualification | Result | Retained receipt |
+|---|---|---|
+| Bound source/transform/floor/capsule schema and atomic stale-input rejection | **87/87 PASS** | `geometric-gates/clearance-contract.json` |
+| Seven-package machinery persistence using geometric authority | **199/199 PASS** | `geometric-gates/persistence-geometric-authority.json` |
+| Independent process writing real occupied/near-clearance sessions | **69/69 PASS** | `geometric-gates/write.json` |
+| Fresh native reader, exact poses, actual stop/walk and saved stance | **87/87 PASS** | `geometric-gates/native-read.json` |
+| Actual Forward+ reader, same behavior and twelve native1920×1080 captures | **100/100 PASS** | `geometric-gates/read.json` |
+
+The native gate matrix is156 assertions across four cases: curtain, divider, standing membrane and crouched membrane. The rendered100 checks repeat those reader behaviors and add display/capture checks; they do not count as independent additional mechanism coverage. The writer saves the actual steps immediately before/after each measured crossover: curtain27→28/84; divider76→77/132; standing membrane71→72/90; crouched membrane44→45/90. It compares the actual registered carrier witness against the live native CapsuleShape3D, then verifies graph admission and native contact. The fresh reader restores exact completed fractions/visual points and an actor occupying each clear aperture, then physically walks or holds movement into each gate.
+
+The crouched membrane case retains the overhead collider, restores the saved crouched capsule inside the gate, rejects a standing replacement pose, refuses a real standing request beneath the visible hem, walks through while crouched, and stands after leaving it. Standing-authority passability remains distinct from active/saved stance admission. A pressure fault cannot turn a clear aperture into an invisible obstacle; unsafe actuation remains refused. Power loss still holds the clinic divider at the saved intermediate pose until supply resumes.
+
+The last20 held-input samples demonstrate sustained obstruction independently of the engine's instantaneous slide-velocity parameter. Curtain, divider and standing membrane have zero measured horizontal range; crouched cap/floor recovery spans0.005578m with net displacement−0.000296m, stays on the near side and reports native contacts. A prior assertion that required the velocity parameter to be exactly zero is retained as `adverse-instantaneous-velocity.json`; it was corrected to measure actual motion, without changing runtime geometry or thresholds. `adverse-first-reader.json` retains the earlier rounded-JSON and full-wall-distance harness failures.
+
+Default JSON rounding was corrected in the session writer; the final receipt compares exact completed fractions. The process identity includes both OS PID and a random per-initialization invocation ID because isolated executor launches can reuse a visible PID. Writer and reader are still separate Godot CLI processes, and their tested source hashes must match.
+
+The initial corrected source SVG had a stale imported texture containing its old floor stroke. Both study SVGs were reimported by the native Godot importer in an isolated two-file project using the original relative paths and import settings, then the generated cache/MD5 pairs were installed before the final capture. `svg-reimport-receipt.json` preserves exact source MD5 and imported texture SHA256. Final art review confirms aligned actor feet/floor, curtain and divider edge clearance, and membrane contact/clearance for both stances. No art or geometry correction remains from this review. Full captures stay in this directory; the art workstream owns the single representative review sheet.
+
+### Reproduce the final matrix
+
+```sh
+godot --headless --path . --script tests/machinery006_clearance_contract.gd -- --output=res://out/clearance-contract.json
+godot --headless --path . --script tests/machinery006_gate_matrix.gd -- --phase=write --output=res://out/geometric-gates
+godot --headless --path . --script tests/machinery006_gate_matrix.gd -- --phase=read --output=res://out/geometric-gates
+godot --path . --rendering-method forward_plus --audio-driver Dummy --script tests/machinery006_gate_matrix.gd -- --phase=read --capture --output=res://out/geometric-gates
+```
+
+The last command requires a real display. This evidence used isolated Xvfb and Vulkan llvmpipe LLVM19.1.7; it does not establish owner-hardware or Windows GPU performance. Source/image admission, exact final packaging and external simulation integration remain separate gates. `docs/006/machinery-contract.md` records the geometric assumptions and007 handoff.

@@ -170,15 +170,34 @@ own legality checks and completed values instead of inheriting these rules.
 
 | Fixture | Accepted input and completed consequence | Explicit refusal or restriction |
 |---|---|---|
-| Curtain / divider | Toggle sets a bounded target; completion at 0.85 or above declares the laboratory passage open. A removed fixture is passable. | Damage at 0.75 or above blocks actuation. The curtain is explicitly manual; the divider additionally requires power above 0.05. |
+| Curtain / divider | Toggle sets a bounded target. Registered source-boundary clearance against the authored capsule declares the laboratory passage open; see the bound geometry table below. A removed fixture is passable. | Damage at 0.75 or above blocks actuation. The curtain is explicitly manual; the divider additionally requires power above 0.05. |
 | White Keel crane | Toggle or a 0..1 target advances the source's authored service range. The presenter maps that fraction into three rigid rotations and a constrained display rod. | Power, damage and installation interlocks are checked by the fixture. This does not test load limits, real dynamics or physical obstruction. |
 | Brine material | Toggle or a frost fraction advances the colour condition while retaining one common coverage mask. | No mass, temperature or water inventory is created. A disabled or removed fixture cannot accept actuation. |
 | Cartographer / clinical glass | Cycle chooses one declared endpoint, immediately published as completed insert state. | Authoring rejects undeclared endpoint states. The fixture does not infer material optics from alpha. |
 | Pale mirror study | Toggle targets an authored 0.28 rad angle. Within 0.035 rad, available power enables the receiver state and its visible indicator. | Power loss or damage disables the receiver, including while the mirror remains aligned. This is an angle condition, not ray-traced reflection. |
-| Breath membrane study | Equalize sets the declared differential to zero; completed retraction opens the declared boundary and fixture gate. | Above 3,000 Pa, actuation is refused. Initial differential is 20,000 Pa. A refused request leaves the accepted pose unchanged. An already open or removed membrane remains physically passable even with unsafe pressure; no invisible pressure barrier or gas transfer is simulated. |
+| Breath membrane study | Equalize sets the declared differential to zero. Completed retraction opens the declared pressure boundary; native passage clearance follows the moving hem and active standing/crouched capsule. | Above 3,000 Pa, actuation is refused. Initial differential is 20,000 Pa. A refused request leaves the accepted pose unchanged. An already open or removed membrane remains physically passable even with unsafe pressure; no invisible pressure barrier or gas transfer is simulated. |
 
 The actual rendered studies gate verifies both the accepted and refused paths.
 The first receiver capture exposed an unshaded-material presentation defect:
 changing emission alone left the visible status marker dark. The corrected marker
 now changes its surface colour as well as its emission control, and the rendered
 test compares aligned powered and unpowered frames at an unchanged angle.
+
+## Authored route clearance and 007 handoff
+
+These are registered cross-section passage proxies for the authored laboratory route, not full moving-body collision or pixel-driven physics. The moving carrier remains pre-rendered art. A retained source witness is transformed by the same component transform as that art; the authored fraction is derived from its boundary against the declared capsule envelope. One source pixel covers the explicitly bound native contact allowance.
+
+| Passage / stance | Rest → fully open boundary (source px) | Capsule limit including 1px allowance | Derived fraction | First clear 60Hz fixture step |
+|---|---|---|---|---|
+| Low-Bell curtain, either stance | left x1441.5 →1771.5 | x1549.0 =gate1510 +radius38 +1 | 0.325757575758 | 28/84 |
+| Clinic divider, either stance | right x1373.5 →1205.5 | x1276.2 =gate1300 −radius22.8 −1 | 0.579166666667 | 77/132 |
+| Membrane, standing | bottom y857.5 →637.5 | y682.585640907288 =settled foot848.585640907288 −height165 −1 | 0.795065268603 | 72/90 |
+| Membrane, crouched | same registered hem | y747.585640907288 =same foot −height100 −1 | 0.499610723149 | 45/90 |
+
+The binding in `fixture.passage_clearance` retains component ID/albedo SHA256, alpha-support witness, offset, translation, original image dimensions and extent, depth/parallax, sidecar/gate identity and points, complete supporting surface, both capsule heights, radius, plane and native margin. `passage_clearance.gd` rejects stale carrier, floor, gate or actor bindings before authority configuration; the offline source validator independently verifies the retained source PNG bytes and boundary witnesses. Runtime uses no alpha collision extraction. The record is reproducibly supplied by `art_source/006_passage_clearance.json` through the artwork generators. Changes to any bound geometry require remeasurement and regeneration.
+
+`threshold_for_height(geometry, height_m)` supports the bound standing-to-crouched interval and rejects nonfinite or unsupported heights. The authority's completed `passable` value describes the standard standing capsule. Spatial admission projects the accepted fraction using the actual active or saved stance. The membrane's native overhead shape keeps its lower edge at the registered hem throughout motion; it remains present when crouched passage is clear so native standing attempts beneath it are refused. The one-pixel graph allowance is not added as an invisible collision strip. Horizontal gates retain the documented cross-section proxy and its radius-derived clearance.
+
+Session preflight restores candidate machinery first, constructs candidate native collision, and projects admission using the saved stance before validating the actor. Invalid candidate state cannot replace the live world. Full-precision JSON preserves accepted completed actuator and capsule values through save/load. Generation fencing still rejects commands from replaced lifetimes. A pressure fault does not alter the actual aperture: it refuses actuator commands while retaining geometrically valid passage.
+
+For 007, replace fixture command acceptance and completed-state production with the owning simulation's identity/generation contract. Preserve the state-to-presentation projection, registered provenance and atomic candidate admission. Requalify clearance whenever the actor dimensions, source art/transform, route or contact configuration changes; do not inherit these authored fractions as universal mechanics. Native Godot collision here is explicitly a laboratory traversal fixture and carries no Rapier or owner-hardware performance claim.
