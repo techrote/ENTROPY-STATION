@@ -59,7 +59,7 @@ def build_run(args):
                 raise ValueError("Exact-source qualification requires both native candidate and source work")
             if args.relative_rotation or args.gap_continuation or args.capsule_support or args.contact_mechanism != "control":
                 raise ValueError("Exact-source qualification cannot reapply selector patches")
-            from native_momentum_binding_005 import authenticate_binding, overlay_bound_crate, source_rows
+            from native_momentum_binding_005 import authenticate_binding, overlay_bound_crate, source_rows, canonical_rows
             binding = authenticate_binding(args.native_candidate, args.native_source_work)
             if args.mode != binding["build"]["mode"]:
                 raise ValueError("Declared mode differs from the bound native candidate")
@@ -198,7 +198,7 @@ def build_run(args):
         if binding:
             if args.experimental_derivation == "none" and not args.ccd_momentum_transport:
                 for name, root in sources.items():
-                    if source_rows(root) != binding["inventory"][name]:
+                    if source_rows(root) != canonical_rows(binding["inventory"][name]):
                         raise RuntimeError("Native source changed during exact-source operational build: " + name)
                 receipt["native_source_binding"]["verified_after_operational_build"] = True
             else:
