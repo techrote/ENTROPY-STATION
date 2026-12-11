@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "tests": [
+    {
+      "name": "boundary-import",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 28.3551,
+      "command": [
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        ".",
+        "--editor",
+        "--import"
+      ],
+      "log": "boundary-import.log",
+      "log_sha256": "eeadf6906426611537f885be988b41381c365b65f764e64ee0982124b10152d9"
+    },
+    {
+      "name": "boundary-orchestration",
+      "passed": true,
+      "returncode": 0,
+      "engine_error_count": 0,
+      "elapsed_s": 23.3327,
+      "command": [
+        "/usr/bin/python",
+        "tests/visual/fx_benchmark_check.py",
+        "--godot",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/visual-toolchain/linux-x86_64/Godot_v4.7.2-stable_linux.x86_64",
+        "--output",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/boundary-evidence/orchestration"
+      ],
+      "log": "boundary-orchestration.log",
+      "log_sha256": "5a8bae9f5b99ed824c93b77e7e64e4b935c8c9b9147ddac9d02e047e06b3983d"
+    }
+  ],
+  "evidence_kind": "headless_orchestration_only",
+  "hardware_performance_acceptance": "NOT_CLAIMED"
+}
