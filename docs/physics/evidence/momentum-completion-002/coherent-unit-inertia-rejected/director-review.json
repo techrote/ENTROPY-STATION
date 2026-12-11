@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "REJECTED_ORIGINAL_POSITIVE_REGRESSION",
+  "source_commit": "7ccfab4b6de5fa4730420e7ef983cf5ea654b55d",
+  "scope": "Separate unit-frame plus coherent midpoint-inverse native experiment; not the CCD transport donor",
+  "original_checks": 120,
+  "positive_checks_passed": 113,
+  "positive_checks_required": 114,
+  "gyro_disabled_expected_failures": 2,
+  "new_positive_failure": {
+    "case": "cutter_60hz_free_rotor_gyro_on",
+    "check": "final_native_effective_angular_momentum",
+    "measured": 0.0017773705784376265,
+    "limit": 0.001
+  },
+  "physical_oracle_same_case": 0.0007734075707452867,
+  "executable_sha256": "cd1d5ebffb887e8ddbbe8641e40f44a885b13016811b3c6caeecbe8ef60d6194",
+  "decision": "Rejected with no wrapper build. Native physical and effective tensors remain distinct oracles; improved supplemental rigid-frame arithmetic cannot waive this original effective-momentum failure.",
+  "CCD_donor_changed": false,
+  "original_fixture_changed": false,
+  "physical_global_selection": false
+}

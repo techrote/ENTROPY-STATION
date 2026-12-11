@@ -1,0 +1,16 @@
+--- a/src/dynamics/solver/staged_island_solver/worker.rs
++++ b/src/dynamics/solver/staged_island_solver/worker.rs
+@@ -775,8 +775,11 @@
+                             let pq = gyro.principal_frame;
+                             let principal = na::UnitQuaternion::new_normalize(na::Quaternion::new(
+                                 pq.w as f64, pq.x as f64, pq.y as f64, pq.z as f64));
+-                            let inverse = na::Vector3::new(gyro.inv_principal_inertia.x as f64,
+-                                gyro.inv_principal_inertia.y as f64, gyro.inv_principal_inertia.z as f64);
++                            // Use the inverse of the same principal inertia that defines
++                            // retained world-H. A separately rounded Real inverse is a
++                            // different constitutive matrix in the f64 midpoint solve.
++                            let inverse = na::Vector3::new(1.0 / gyro.principal_inertia.x as f64,
++                                1.0 / gyro.principal_inertia.y as f64, 1.0 / gyro.principal_inertia.z as f64);
+                             let mut midpoint_angular = na::Vector3::new(vels.angular.x as f64,
+                                 vels.angular.y as f64, vels.angular.z as f64);
+                             for _ in 0..6 {
