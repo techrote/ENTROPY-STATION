@@ -107,12 +107,14 @@ def build(args):
     identifier = "es-collision-"+args.mode+"-005-godot"+args.engine.removesuffix("-stable").replace(".","-")
     if args.momentum_mode != "stock":
         identifier += "-momentum-" + args.momentum_mode
+    if args.symbols:
+        identifier += "-symbols"
     version = "0.36.1-"+identifier
     receipt = {"schema_version":1,"mission":"ES-PHYSICAL-BACKEND-RENAISSANCE-005",
         "candidate_id":identifier,"status":"BUILDING","disposition":"EXPERIMENTAL_DRAFT_HOLD",
         "source":source_identity(ROOT),"host":platform.platform(),"target":target,"profile":args.profile,
         "mode":args.mode,"momentum_mode":args.momentum_mode,"wrapper_commit":WRAPPER_COMMIT,"engine_version":args.engine,
-        "builder_source_sha256":sha256(Path(__file__)),
+        "builder_source_sha256":sha256(Path(__file__)),"debug_symbols_requested":args.symbols,
         "runtime_version":version,"native_physics_source_changed":args.mode!="stock-rebuild" or args.momentum_mode!="stock",
         "editor_documentation_enabled":True,"selected_backend_changed":False,"owner_hardware_qualified":False}
     started=time.monotonic()
@@ -165,8 +167,10 @@ def build(args):
         shutil.copy2(wrapper/"LICENSE",output/"wrapper-LICENSE")
         (output/"wrapper.patch").write_text(command(["git","diff","HEAD","--","Cargo.toml","Cargo.lock"],"wrapper-delta",output,receipt,wrapper))
         os.environ.update(GDRUST_GODOT_BIN=str(engine),CARGO_BUILD_JOBS=str(args.jobs))
+        if args.symbols:
+            os.environ.update(CARGO_PROFILE_RELEASE_DEBUG="1",CARGO_PROFILE_RELEASE_STRIP="none")
         if args.profile=="dev":os.environ.update(CARGO_PROFILE_DEV_DEBUG="0",CARGO_PROFILE_DEV_OPT_LEVEL="1")
-        receipt["environment"]={key:os.environ.get(key) for key in ("GDRUST_GODOT_BIN","LIBCLANG_PATH","CARGO_BUILD_JOBS","CARGO_PROFILE_DEV_DEBUG","CARGO_PROFILE_DEV_OPT_LEVEL","RUSTFLAGS")}
+        receipt["environment"]={key:os.environ.get(key) for key in ("GDRUST_GODOT_BIN","LIBCLANG_PATH","CARGO_BUILD_JOBS","CARGO_PROFILE_DEV_DEBUG","CARGO_PROFILE_DEV_OPT_LEVEL","CARGO_PROFILE_RELEASE_DEBUG","CARGO_PROFILE_RELEASE_STRIP","RUSTFLAGS")}
         files=[];receipt["feature_unions"]=[]
         for dimension in ("2d","3d"):
             for role in ("runtime","editor"):
@@ -182,12 +186,20 @@ def build(args):
                 destination=output/"binaries"/dimension/role/filename;destination.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(binary,destination)
                 files.append({"dimension":dimension,"role":role,"path":destination.relative_to(output).as_posix(),"sha256":sha256(destination),"bytes":destination.stat().st_size})
+                if args.symbols and host=="windows":
+                    pdb=binary.with_suffix(".pdb")
+                    if not pdb.is_file():raise RuntimeError("Requested matching PDB was not produced: "+str(pdb))
+                    saved=output/"symbols"/dimension/role/pdb.name;saved.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copy2(pdb,saved)
+                    receipt.setdefault("debug_symbols",[]).append({"dimension":dimension,"role":role,
+                        "path":saved.relative_to(output).as_posix(),"sha256":sha256(saved),"bytes":saved.stat().st_size,
+                        "binary_sha256":sha256(destination),"scope":"Only the accompanying rebuilt DLL; not symbols for upstream stock DLL"})
                 receipt["native_files"]=files.copy();write_json(output/"native-build-progress.json",receipt)
         if (wrapper/"Cargo.lock").read_bytes()!=resolved:raise RuntimeError("Build changed resolved lock")
         receipt.update(status="BUILT_NOT_QUALIFIED",elapsed_s=time.monotonic()-started)
         write_json(output/"native-build.json",receipt)
         source_files=[{"path":p.relative_to(output).as_posix(),"sha256":sha256(p),"bytes":p.stat().st_size}
-            for p in sorted(output.rglob("*")) if p.is_file() and "binaries" not in p.parts and p.suffix not in (".log",) and not p.name.startswith("native-build")]
+            for p in sorted(output.rglob("*")) if p.is_file() and "binaries" not in p.parts and "symbols" not in p.parts and p.suffix not in (".log",) and not p.name.startswith("native-build")]
         candidate={"schema_version":1,"candidate_id":identifier,"engine_version":args.engine,"platform":host,
             "runtime_version":version,"disposition":"EXPERIMENTAL_DRAFT_HOLD","status":"BUILT_NOT_QUALIFIED",
             "native_physics_source_changed":receipt["native_physics_source_changed"],"wrapper_commit":WRAPPER_COMMIT,
@@ -213,6 +225,7 @@ def main():
     parser.add_argument("--work",type=Path,required=True);parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--cache",type=Path,required=True);parser.add_argument("--jobs",type=int,default=1)
     parser.add_argument("--profile",choices=["dev","release"],default="release")
+    parser.add_argument("--symbols",action="store_true",help="Separate native diagnostic build with matching PDB/DWARF; never symbolize a different DLL")
     return build(parser.parse_args())
 
 

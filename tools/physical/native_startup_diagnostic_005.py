@@ -19,8 +19,10 @@ def main():
     parser.add_argument("--stage",type=Path,required=True);parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--cache",type=Path);parser.add_argument("--attempts",type=int,default=2)
     parser.add_argument("--diagnostic-deadline",type=float,default=90)
+    parser.add_argument("--native-candidate",type=Path)
+    parser.add_argument("--symbol-path",default="")
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
-    prepared=stage_project(args.stage,"4.7.2-stable",args.cache)
+    prepared=stage_project(args.stage,"4.7.2-stable",args.cache,args.native_candidate)
     engine=prepared["engine"];base=[engine,"--headless","--path",str(args.stage)]
     imported=run_logged(base+["--editor","--import"],args.output/"import.log")
     if imported["returncode"] or imported["script_errors"]:raise RuntimeError("Diagnostic import failed")
@@ -28,7 +30,8 @@ def main():
     report={"schema_version":1,"source":prepared["receipt"]["source"],"host":platform.platform(),
         "disposition":"EXPERIMENTAL_DRAFT_HOLD","purpose":"reproduce native startup/process stalls and retain thread stacks",
         "original_core_deadline_unchanged_s":300,"diagnostic_deadline_s":args.diagnostic_deadline,
-        "dependencies":prepared["receipt"]["dependencies"],"launches":[]}
+        "dependencies":prepared["receipt"]["dependencies"],"native_candidate":prepared["receipt"].get("native_candidate"),
+        "symbol_path":args.symbol_path,"launches":[]}
     override=args.stage/"override.cfg";original=override.read_bytes()
     try:
         for attempt in range(args.attempts):
@@ -49,7 +52,9 @@ def main():
                             except subprocess.TimeoutExpired:
                                 timed_out=True
                                 if os.name=="nt":
-                                    run_logged(["powershell","-NoProfile","-ExecutionPolicy","Bypass","-File",str(ROOT/"tools/physical/native_startup_dump_005.ps1"),"-RootProcessId",str(child.pid),"-OutputDirectory",str(directory/"native-dump")],directory/"dump-command.log",timeout=60)
+                                    dump=["powershell","-NoProfile","-ExecutionPolicy","Bypass","-File",str(ROOT/"tools/physical/native_startup_dump_005.ps1"),"-RootProcessId",str(child.pid),"-OutputDirectory",str(directory/"native-dump")]
+                                    if args.symbol_path:dump += ["-SymbolPath",args.symbol_path]
+                                    run_logged(dump,directory/"dump-command.log",timeout=60)
                                     subprocess.run(["taskkill","/PID",str(child.pid),"/T","/F"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=30,check=False)
                                 else:
                                     os.killpg(child.pid,signal.SIGKILL)

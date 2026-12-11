@@ -1,4 +1,4 @@
-param([int]$RootProcessId, [string]$OutputDirectory)
+param([int]$RootProcessId, [string]$OutputDirectory, [string]$SymbolPath = '')
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 Add-Type -TypeDefinition @'
@@ -46,7 +46,10 @@ foreach ($processId in $ids) {
       if (Test-Path $candidate) { $debugger = @{Source=$candidate} }
     }
     if ($ok -and $debugger) {
-      & $debugger.Source -z $dump -c '.ecxr; ~* kb; !locks; q' 2>&1 |
+      $debugArgs = @('-z', $dump)
+      if ($SymbolPath) { $debugArgs += @('-y', ($SymbolPath + ';srv*')) }
+      $debugArgs += @('-c', '.ecxr; ~* kb; !locks; q')
+      & $debugger.Source @debugArgs 2>&1 |
         Out-File -FilePath (Join-Path $OutputDirectory ("stacks-"+$processId+".txt")) -Encoding utf8
     }
   } catch {
