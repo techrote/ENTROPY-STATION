@@ -1,6 +1,10 @@
 """Process-lifecycle checks for fatal scripts versus retained scientific failures."""
+import os
+import signal
+import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"tools/physical"))
@@ -34,6 +38,43 @@ class LoggedProcessTests(unittest.TestCase):
         self.assertEqual(result["returncode"],124)
         self.assertTrue(result["timed_out"])
         self.assertFalse(result["aborted_script_error"])
+
+    def test_timeout_retires_launcher_descendant_with_inherited_output(self):
+        with tempfile.TemporaryDirectory(prefix="entropy launcher tree ") as temporary:
+            directory=Path(temporary)
+            heartbeat=directory/"descendant-heartbeat.txt"
+            pid_file=directory/"descendant-pid.txt"
+            log=directory/"launcher.log"
+            child=("import os,time; from pathlib import Path; "
+                f"Path({str(pid_file)!r}).write_text(str(os.getpid())); "
+                "print('DESCENDANT_READY',flush=True)\n"
+                "while True:\n"
+                f" Path({str(heartbeat)!r}).write_text(str(time.monotonic_ns()))\n"
+                " time.sleep(0.05)\n")
+            launcher=("import subprocess,sys,time; "
+                f"subprocess.Popen([sys.executable,'-c',{child!r}]); "
+                "print('LAUNCHER_READY',flush=True); time.sleep(20)")
+            try:
+                result=run_logged([sys.executable,"-c",launcher],log,timeout=2,abort_on_script_error=True)
+                self.assertEqual(result["returncode"],124)
+                self.assertTrue(result["timed_out"])
+                self.assertLess(result["elapsed_s"],10)
+                text=log.read_text(encoding="utf-8")
+                self.assertIn("LAUNCHER_READY",text)
+                self.assertIn("DESCENDANT_READY",text)
+                stopped=heartbeat.read_bytes()
+                time.sleep(0.2)
+                self.assertEqual(heartbeat.read_bytes(),stopped,"descendant still runs after launcher timeout")
+            finally:
+                # Retire only this fixture's child even if the regression fails.
+                if pid_file.exists():
+                    pid=int(pid_file.read_text())
+                    if os.name=="nt":
+                        subprocess.run(["taskkill","/PID",str(pid),"/T","/F"],
+                            stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10,check=False)
+                    else:
+                        try: os.kill(pid,signal.SIGKILL)
+                        except ProcessLookupError: pass
 
 if __name__=="__main__":
     unittest.main()

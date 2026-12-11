@@ -152,9 +152,15 @@ def verify_archive(archive, output):
             command=[str(launcher),'--portable-smoke','--launcher-witness=argument with spaces']
         with tempfile.TemporaryDirectory(prefix='ES 004 unrelated caller ') as unrelated:
             begin=time.monotonic()
-            proc=subprocess.run(command,cwd=unrelated,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=180)
-            log=output/'fresh-launch.log';log.write_text(proc.stdout+'\n'+proc.stderr,encoding='utf-8')
-            if proc.returncode or ERROR.search(log.read_text(encoding='utf-8')):
+            # A Windows launcher has cmd.exe and Godot descendants. The shared
+            # guard terminates their process tree and writes directly to disk,
+            # so a stalled child cannot keep a captured output pipe open.
+            log=output/'fresh-launch.log'
+            process=run_logged(command,log,timeout=180,cwd=Path(unrelated),abort_on_script_error=True)
+            process['timeout_s']=180
+            write_json(output/'fresh-launch-process.json',process)
+            if (process['returncode'] or process['timed_out'] or process['aborted_script_error']
+                    or process['script_errors'] or ERROR.search(log.read_text(encoding='utf-8',errors='replace'))):
                 raise RuntimeError('Shipped launcher failed; see '+str(log))
             smoke=inspect_smoke(log)
             if smoke.get('user_arguments')!=['--portable-smoke','--launcher-witness=argument with spaces']:
@@ -169,6 +175,7 @@ def verify_archive(archive, output):
             receipt={'status':'PASS','platform':platform.system(),'archive_sha256':sha256(archive),
                 'file_count':len(manifest['files']),'path_contains_spaces':True,'unrelated_working_directory':True,
                 'shipped_launcher_executed':True,'elapsed_s':time.monotonic()-begin,'smoke':smoke,
+                'process':process,
                 'hardware_acceptance':False,'ordinary_rendered_gameplay':'NOT_MEASURED_BY_HEADLESS_PROBE',
                 'project_directory_identity':{'reported':str(reported_project),'expected':str(expected_project),'same_directory':True}}
             write_json(output/'fresh-extraction.json',receipt)

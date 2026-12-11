@@ -121,6 +121,12 @@ survive a committed save/load. Reopening a room or loading a save cannot refill 
 Paid repairs and construction require accepted inventory and physical outcomes.
 A refusal should leave your resources intact. Follow the service diagnosis,
 coolant repair and power-routing instructions before operating ancient machinery.
+If a thermal fault blocks the service breaker, isolate the generator and use the
+finite reserve circuit to run the repaired coolant loop. After cooling, reset
+the generator's thermal latch and re-enable it; a replacement fuse alone does
+not clear either state. A coolant refill transfers the entire 20 kg canister and
+can refuse when the reservoir lacks capacity. Keep the canister if the existing
+coolant is sufficient; the sleeve repair remains valid.
 Study the archive's access sequence before approaching the installation's
 obsolete sentinel. The coupler and data core contribute to expedition completion.
 
@@ -141,6 +147,12 @@ it as a persistent foothold.
 F9 keeps a manual checkpoint separate from automatic progress saves. The title
 and pause menus expose both slots and their previous committed states. After a
 bad decision, choose an earlier healthy checkpoint rather than deleting saves.
+Continue and F10 select the newest verified state, which may still contain the
+bad decision. Close any panels with Escape, pause with Escape, then choose
+**Choose a committed checkpoint** and select an earlier manual or automatic
+state; **Checkpoints** at the title provides the same choices. Before saving,
+stand upright and finish any pending dimensional transfer. A refused save leaves
+the previous committed checkpoint intact.
 Incapacitation pauses the application and blocks overwriting viable progress
 with an incapacitated manual save. Restoring a checkpoint restores finite
 resources and the physical world from that checkpoint; it does not grant free

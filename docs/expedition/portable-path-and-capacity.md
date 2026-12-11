@@ -31,3 +31,19 @@ closing the ZIP and before fresh extraction. This avoids keeping two complete
 uncompressed copies simultaneously. Archive-creation failures similarly retain
 partial bytes under `REJECTED-`, free the generated packing copy, and preserve a
 failure receipt. Exact source stages, tests and native settings are unchanged.
+
+## Bounded launcher process cleanup
+
+The fresh portable launcher now uses the existing process-tree guard with the
+same 180-second deadline. Output is written directly to the raw log; a stalled
+Godot descendant cannot keep a captured pipe open after its Windows command
+interpreter is terminated. The verifier records `fresh-launch-process.json`
+before acceptance or refusal and rejects timeouts, aborted scripts and reported
+errors even if a success-looking startup marker is present. The nine startup
+checks, forwarded argument witness, actual project-directory identity and
+rejected-package quarantine remain required.
+
+Focused local Python fixtures cover a real launcher/descendant timeout with
+inherited output, stopped descendant heartbeat, timeout refusal despite a valid
+marker and successful receipt preservation. These are helper/process checks;
+native Windows and actual shipped launch qualification remain separate CI work.
