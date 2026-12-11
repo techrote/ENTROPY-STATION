@@ -1,0 +1,175 @@
+name: ES-VISUAL-002 Habitat and Vault refinement
+on:
+  push:
+    branches: [work/visual-foundry-refinement-002]
+    paths:
+      - '.github/workflows/visual-foundry-refinement-002.yml'
+      - 'art_source/refine_habitat_vault.py'
+      - 'art_source/prefetch_blender.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-foundry-refinement-002-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  refine:
+    name: Refined ${{ matrix.environment }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        environment: [pressure_habitat, biomechanical_vault]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      PYTHONUTF8: '1'
+      ES_ENVIRONMENT: ${{ matrix.environment }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      ES_VISUAL_EXPECTED_ENVIRONMENTS: '5'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Keep offline tools and intermediates outside Godot resource discovery
+        run: |
+          mkdir -p out
+          touch out/.gdignore
+      - name: Acquire pinned source renderer and baseline engine
+        run: |
+          python art_source/prefetch_blender.py
+          python presentation/exhibition/bootstrap_tools.py --blender
+          python presentation/exhibition/bootstrap_tools.py
+      - name: Authenticate wrapper dependency and exact original radiance
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import ast, hashlib, json, os, shutil, subprocess
+          base=Path("art_source/build_orbitals.py")
+          wrapper=Path("art_source/refine_habitat_vault.py")
+          expected="8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6"
+          if hashlib.sha256(base.read_bytes()).hexdigest()!=expected:
+              raise RuntimeError("Frozen calibrated base recipe changed")
+          ast.parse(wrapper.read_text())
+          target=Path("out/foundry/content/architecture/shared")
+          target.parent.mkdir(parents=True,exist_ok=True)
+          shutil.copytree("content/architecture/shared",target,ignore=shutil.ignore_patterns("*.import"))
+          receipt={"source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                   "source_tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+                   "base_recipe_sha256":expected,"wrapper_recipe_sha256":hashlib.sha256(wrapper.read_bytes()).hexdigest(),
+                   "environment":os.environ["ES_ENVIRONMENT"],"resolution_px":[1920,1080],
+                   "samples":32,"denoiser":"OpenImageDenoise","threads":2,
+                   "previous_render_evidence":"6967b6148d8f93e7a39e0bd6e6fc142c4469b4ce",
+                   "classification":"offline original Blender refinement candidate",
+                   "hardware_gameplay_acceptance":False}
+          Path("out/refinement-intake.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+      - name: Render new independent transparent geometry and calibrated maps
+        run: |
+          "$ES_BLENDER" -b -t 2 --python-exit-code 1 --python art_source/refine_habitat_vault.py -- \
+            --output-root out/foundry --work-dir out/refinement-internal \
+            --resolution 1920 --samples 32 --environments ${{ matrix.environment }}
+      - name: Preserve float depth, apply data imports and validate every source asset
+        run: |
+          python art_source/convert_depth.py --project out/foundry --output out/depth-conversion.json
+          python addons/entropy_authoring/apply_import_presets.py --project out/foundry --output out/import-presets.json
+          python addons/entropy_authoring/validate_environment.py --project out/foundry --verify-index --output out/foundry-validation.json
+      - name: Stage candidate pack in the exhibition and complete native import
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, shutil
+          name=os.environ["ES_ENVIRONMENT"]
+          target=Path("content/architecture")/name
+          shutil.rmtree(target)
+          shutil.copytree(Path("out/foundry/content/architecture")/name,target)
+          PY
+          python addons/entropy_authoring/apply_import_presets.py --project . --output out/root-import-presets.json
+          python - <<'PY'
+          from pathlib import Path
+          import os, sys
+          sys.path.insert(0,"presentation/exhibition")
+          from run_checks import run
+          result=run([os.environ["ES_GODOT"],"--headless","--audio-driver","Dummy","--path",".","--editor","--import"],
+                     "refinement-native-import",Path("out"),300)
+          if not result["passed"]: raise SystemExit(1)
+          PY
+          python addons/entropy_authoring/apply_import_presets.py --project . --check --output out/root-import-check.json
+          python addons/entropy_authoring/validate_environment.py --project . --verify-index --output out/root-asset-validation.json
+      - name: Commit candidate assets locally before rendering source-bound comparison
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, shutil
+          evidence=Path("art_source/evidence")/("refinement-"+os.environ["GITHUB_RUN_ID"])/os.environ["ES_ENVIRONMENT"]
+          evidence.mkdir(parents=True,exist_ok=True)
+          for name in ["blender-prefetch.json","refinement-intake.json","depth-conversion.json","import-presets.json","foundry-validation.json",
+                       "root-import-presets.json","root-import-check.json","root-asset-validation.json","refinement-native-import.log"]:
+              shutil.copy2(Path("out")/name,evidence/name)
+          for source in [Path("out/visual-toolchain/blender-receipt.json"),Path("out/refinement-internal/render_receipt.json")]:
+              shutil.copy2(source,evidence/source.name)
+          PY
+          git config user.name "Entropy Original Artwork Refinement"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add content/architecture/${{ matrix.environment }}
+          git add -f art_source/evidence/refinement-${{ github.run_id }}/${{ matrix.environment }}
+          git commit -m "Original ${{ matrix.environment }} refinement candidate from ${{ github.sha }}"
+      - name: Install a software Vulkan comparison surface
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-vulkan-drivers vulkan-tools
+      - name: Render actual Godot comparison from the committed candidate
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          out=Path("out/refinement-preview")
+          out.mkdir(parents=True,exist_ok=True)
+          receipt={"source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                   "source_tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+                   "classification":"actual Godot Forward+ / Vulkan through software Mesa comparison",
+                   "hardware_acceptance":False,"purpose":"Artistic before/after selection, not frame-rate qualification"}
+          (out/"preview-intake.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          PY
+          xvfb-run -a -s "-screen 0 1920x1080x24" python - <<'PY'
+          from pathlib import Path
+          import os, sys
+          sys.path.insert(0,"presentation/exhibition")
+          from run_checks import run
+          out=Path("out/refinement-preview")
+          command=[os.environ["ES_GODOT"],"--audio-driver","Dummy","--path",".",
+                   "--rendering-method","forward_plus","--rendering-driver","vulkan","--resolution","1920x1080",
+                   "--script","tests/visual/exhibition_render_suite.gd","--","--output="+str(out.resolve())]
+          result=run(command,"refinement-godot-comparison",out,600)
+          if not result["passed"]: raise SystemExit(1)
+          PY
+      - name: Publish only the isolated candidate and full comparison evidence
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, shutil
+          destination=Path("art_source/evidence")/("refinement-"+os.environ["GITHUB_RUN_ID"])/os.environ["ES_ENVIRONMENT"]
+          destination.mkdir(parents=True,exist_ok=True)
+          preview=Path("out/refinement-preview")
+          if preview.exists():
+              shutil.copytree(preview,destination/"godot-comparison",dirs_exist_ok=True)
+          for source in [Path("out/blender-prefetch.json"),Path("out/refinement-intake.json"),Path("out/refinement-internal/render_receipt.json")]:
+              if source.exists(): shutil.copy2(source,destination/source.name)
+          PY
+          git config user.name "Entropy Original Artwork Refinement"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add -f art_source/evidence/refinement-${{ github.run_id }}/${{ matrix.environment }}
+          if ! git diff --cached --quiet; then
+            git commit -m "Preserve actual Godot refinement comparison including adverse results"
+          fi
+          git push origin HEAD:work/visual-refined-art-002-${{ github.run_id }}-${{ matrix.environment }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-refinement-${{ matrix.environment }}-${{ github.sha }}
+          path: |
+            content/architecture/${{ matrix.environment }}/
+            art_source/evidence/refinement-${{ github.run_id }}/${{ matrix.environment }}/
+          retention-days: 90
+          if-no-files-found: error
