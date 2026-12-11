@@ -44,6 +44,21 @@ func _run() -> void:
 	bad = baseline.duplicate(true)
 	bad["camera"] = {"near_m":5, "far_m":1}
 	_check(not Importer.inspect_dictionary(bad, false)["ok"], "invalid clip interval rejected")
+	bad = baseline.duplicate(true)
+	bad["layers"][0]["dimensions_px"] = [1.5, 64]
+	_check(not Importer.inspect_dictionary(bad, false)["ok"], "fractional pixel dimensions rejected")
+	var header_path := "res://tests/visual/temporary_oversize_header.png"
+	var header_file := FileAccess.open(header_path, FileAccess.WRITE)
+	header_file.store_buffer(PackedByteArray([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82]))
+	header_file.big_endian = true
+	header_file.store_32(100000)
+	header_file.store_32(100000)
+	header_file.store_buffer(PackedByteArray([8,6,0,0,0,0,0,0,0]))
+	header_file.close()
+	bad = baseline.duplicate(true)
+	bad["layers"][0]["albedo"] = header_path
+	_check(not Importer.inspect_dictionary(bad, true)["ok"], "oversized PNG rejected before decode")
+	DirAccess.remove_absolute(header_path)
 	var dock := Dock.new()
 	root.add_child(dock)
 	await process_frame

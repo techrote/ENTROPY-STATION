@@ -106,6 +106,10 @@ static func inspect_dictionary(manifest: Dictionary, verify_assets := true) -> D
 		var declared = layer.get("dimensions_px")
 		if version == 2 and not _vector(declared, 2, true):
 			errors.append(at + ".dimensions_px: version 2 requires positive pixel dimensions")
+		elif declared is Array:
+			for dimension in declared:
+				if not _number(dimension) or dimension > 8192 or floor(float(dimension)) != float(dimension):
+					errors.append(at + ".dimensions_px: integer dimensions within 1..8192 required")
 		var colour := _asset(layer.get("albedo"), at + ".albedo", errors, assets, verify_assets, true)
 		if colour.has("dimensions_px") and _vector(declared, 2, true):
 			if float(declared[0]) != colour["dimensions_px"][0] or float(declared[1]) != colour["dimensions_px"][1]:
@@ -222,6 +226,21 @@ static func _asset(value: Variant, label: String, errors: Array[String], assets:
 		if file.get_length() > MAX_ASSET_BYTES:
 			errors.append(label + ": asset exceeds 128 MiB")
 			return {}
+		if image_asset and path.get_extension().to_lower() == "png":
+			if file.get_length() < 33:
+				errors.append(label + ": truncated PNG header")
+				return {}
+			var signature := file.get_buffer(8)
+			if signature != PackedByteArray([137,80,78,71,13,10,26,10]):
+				errors.append(label + ": invalid PNG signature")
+				return {}
+			file.big_endian = true
+			file.seek(16)
+			var header_width := file.get_32()
+			var header_height := file.get_32()
+			if header_width < 1 or header_height < 1 or header_width > 8192 or header_height > 8192:
+				errors.append(label + ": PNG dimensions exceed bounds before decode")
+				return {}
 	if image_asset:
 		var image: Image
 		if ResourceLoader.exists(path):
