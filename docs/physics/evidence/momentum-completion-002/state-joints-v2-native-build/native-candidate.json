@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "candidate_id": "es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+  "engine_version": "4.7.2-stable",
+  "platform": "linux",
+  "runtime_version": "0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "status": "BUILT_NOT_QUALIFIED",
+  "native_physics_source_changed": true,
+  "wrapper_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+  "native_scheduling_changed": true,
+  "build_receipt": {
+    "path": "native-build.json",
+    "sha256": "5a840c4bee69d58829b83b5c0a166a769c94b0ee65f0771bb2c26cc16cf2ce2d"
+  },
+  "files": [
+    {
+      "dimension": "2d",
+      "role": "runtime",
+      "path": "binaries/2d/runtime/libgodot_rapier.so",
+      "sha256": "1dc1094d9cc9a7d813b2bb9918aa1be3dccec2bc15ea816ce3e769b3211ca57e",
+      "bytes": 18151992
+    },
+    {
+      "dimension": "2d",
+      "role": "editor",
+      "path": "binaries/2d/editor/libgodot_rapier.so",
+      "sha256": "72fc680f50049be3285317c9e88bd91285dadd05cc05797dbd984fc859413c42",
+      "bytes": 18246168
+    },
+    {
+      "dimension": "3d",
+      "role": "runtime",
+      "path": "binaries/3d/runtime/libgodot_rapier.so",
+      "sha256": "349636acca9192988c5495b4a638faffdd78c74218992df498557f47916ba2e6",
+      "bytes": 19779216
+    },
+    {
+      "dimension": "3d",
+      "role": "editor",
+      "path": "binaries/3d/editor/libgodot_rapier.so",
+      "sha256": "12a248337c138cad0a7f393cfb65f6d4eec70b466511f430879af9d46bb8b3f3",
+      "bytes": 19875680
+    }
+  ],
+  "source_files": [
+    {
+      "path": "033e2edc815d61ab-rapier3d-0.36.1.crate",
+      "sha256": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+      "bytes": 872641
+    },
+    {
+      "path": "Cargo.candidate.toml",
+      "sha256": "a4a9bd239339bbde43172fe72c458c33c3959e6b1c0e78038768e566decdff9e",
+      "bytes": 3615
+    },
+    {
+      "path": "Cargo.original.lock",
+      "sha256": "c7b5175e9600193c3f0103586c3fdaa3ac9bc802d5735a033dee70f2ebefacee",
+      "bytes": 30467
+    },
+    {
+      "path": "Cargo.original.toml",
+      "sha256": "a987bada65358b9bcd416d8d6cbde06510e0e190a1c29c6d4f0144dfd65e97bb",
+      "bytes": 3344
+    },
+    {
+      "path": "Cargo.resolved.lock",
+      "sha256": "617e10da832a5c3ca1e45f9621935c06e11d3478fb14c44d457ba2ba85f1fa3a",
+      "bytes": 30265
+    },
+    {
+      "path": "b73d84c8e78f4fbd-rapier2d-0.36.1.crate",
+      "sha256": "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d",
+      "bytes": 796697
+    },
+    {
+      "path": "generated-api/extension_api.json",
+      "sha256": "d0e4c08c03b165156dabe6bfb6a906baf0069189f62035341230a246c86d6986",
+      "bytes": 6965057
+    },
+    {
+      "path": "generated-api/gdextension_interface.h",
+      "sha256": "640b48188708ba0016f8d7ace9e0e1d3279a41fa1226c59ff3193b15538bd254",
+      "bytes": 142425
+    },
+    {
+      "path": "generated-api-inputs/api-input-provenance.json",
+      "sha256": "343ee4d1f4ffb3b6a27a64af00272859de5bb7ad3ecea4586da73b77fc44e013",
+      "bytes": 8511
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/central.rs",
+      "sha256": "d53a0928168902e70fb0f78c14f66b2f58650921f70cfe26224de837a042a0e4",
+      "bytes": 18169
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/gdextension_interface.rs",
+      "sha256": "32fdc9222cb291eccb1a95f603f69081d1f2b163884e0cea7394107ee8ac7b44",
+      "bytes": 220196
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/mod.rs",
+      "sha256": "2c2da6484a413ec9f5f3695defee43dece3b34670d6918dd10e2cb655d621b56",
+      "bytes": 249
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/table_builtins.rs",
+      "sha256": "079fced5edf346d58f3680eb51d64aac94a6f5698f0ef77114e5522fc00e420e",
+      "bytes": 225541
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/table_builtins_lifecycle.rs",
+      "sha256": "ccd8d487132009d64da0d0c733f127cbedceaf8be458e2628b836bb14f34d721",
+      "bytes": 113892
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/table_core_classes.rs",
+      "sha256": "15f432d90d12f7ffd088f489508c32a184816eb1ec4cb45e66dda73703b8fe82",
+      "bytes": 45407
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/table_editor_classes.rs",
+      "sha256": "f9ef91e7cf80249833ec60a8a6a7231112365e416dd6c8eaf17c29f4ec0b2298",
+      "bytes": 104200
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/table_scene_classes.rs",
+      "sha256": "42242186e3e975758666f41dba34ced6099b1dbb2a73f1f9fd745adafb20f0aa",
+      "bytes": 2175424
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/table_servers_classes.rs",
+      "sha256": "5bf050279e5607b2fccc248515bc6e07d94cf5adfef3467f6dd800a0dbe4cbea",
+      "bytes": 244193
+    },
+    {
+      "path": "generated-api-inputs/cargo-generated/godot-ffi-2a053d6b8a2436c5/table_utilities.rs",
+      "sha256": "482c745638ae485c51a3efea4e6f767555345e8444d6bbcdc3f992f11483a5e2",
+      "bytes": 16367
+    },
+    {
+      "path": "generated-api-inputs/engine-dump/extension_api.json",
+      "sha256": "4bea5bc77f39f1091f804dab656a355c63f3dd0284b37803dcbc840d808868a7",
+      "bytes": 11870277
+    },
+    {
+      "path": "generated-api-inputs/engine-dump/gdextension_interface.json",
+      "sha256": "7d8c0a039d9743eb8ebf88681ae0c641d8d3aa5ffca11081745a84da803e09a1",
+      "bytes": 328021
+    },
+    {
+      "path": "generated-api-inputs/pinned-godot-bindings-godot_exe.rs",
+      "sha256": "2bf224f938ebff3bbce0a6946f1dac35b896bcf4f52f76fb725a00f4cfa5db56",
+      "bytes": 8641
+    },
+    {
+      "path": "generated-api-inputs/selected-gdextension-interface.json",
+      "sha256": "7d8c0a039d9743eb8ebf88681ae0c641d8d3aa5ffca11081745a84da803e09a1",
+      "bytes": 328021
+    },
+    {
+      "path": "rapier2d-cooperative-bvh-join.modified.rs",
+      "sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+      "bytes": 14369
+    },
+    {
+      "path": "rapier2d-cooperative-bvh-join.original.rs",
+      "sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+      "bytes": 13494
+    },
+    {
+      "path": "rapier2d-cooperative-bvh-join.patch",
+      "sha256": "ebf88ea45269d79a82f164df94840395cafe64e89acd8850188280fbd69e3469",
+      "bytes": 1448
+    },
+    {
+      "path": "rapier2d-momentum/contact_with_coulomb_friction.patch",
+      "sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b",
+      "bytes": 5839
+    },
+    {
+      "path": "rapier2d-momentum/contact_with_twist_friction.patch",
+      "sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46",
+      "bytes": 6218
+    },
+    {
+      "path": "rapier2d-momentum/joint-v1/joint_constraint_builder.rs.patch",
+      "sha256": "bbf9cd8819bf2455b02e5af70a8614620e591ae3f4d096a6af73dd721788b892",
+      "bytes": 3434
+    },
+    {
+      "path": "rapier2d-momentum/joint-v1/joint_constraint_helper.rs.patch",
+      "sha256": "a0d62c979bf13fce959987931827f2751e1c235a99e276b0e66b952e8d500d66",
+      "bytes": 1045
+    },
+    {
+      "path": "rapier2d-momentum/joint-v1/joint_velocity_constraint.rs.patch",
+      "sha256": "df7b81f2f0fcce6e782ec778e74743a7737343d7915e3d003a1c9c7fdccbd460",
+      "bytes": 1599
+    },
+    {
+      "path": "rapier2d-momentum/joint-v1/solve.rs.patch",
+      "sha256": "076c4a94a8204e7c392f2df4c29ecfc847da9103380b958615cc269a9911cd3b",
+      "bytes": 720
+    },
+    {
+      "path": "rapier2d-momentum/momentum-patch.json",
+      "sha256": "fb13b335442709a2d8329e60329b87d8073940160ba253eee59399acc3cb92e5",
+      "bytes": 5646
+    },
+    {
+      "path": "rapier2d-momentum/state-v2/helpers.rs.patch",
+      "sha256": "6918b4cb4b34ae234ba2b2e31c5b744f8ff0f14b0a03fa9e8577d3e183ec7176",
+      "bytes": 935
+    },
+    {
+      "path": "rapier2d-momentum/state-v2/rigid_body.rs.patch",
+      "sha256": "3bee5e7364b3243de9c50114e5697dc2743af1d2b5c5ad49e15ab212a3580300",
+      "bytes": 10363
+    },
+    {
+      "path": "rapier2d-momentum/state-v2/rigid_body_components.rs.patch",
+      "sha256": "2e8156c353a994b0e716be7a503dfdc0d11b4ed592cc310f04c40809121ca94d",
+      "bytes": 2476
+    },
+    {
+      "path": "rapier2d-momentum/state-v2/velocity_solver.rs.patch",
+      "sha256": "c6c2503efd717f0f5a15baef4543c3cc3c252fea0c74d9db73e9d7bcd42fa159",
+      "bytes": 2499
+    },
+    {
+      "path": "rapier2d-momentum/state-v2/worker.rs.patch",
+      "sha256": "739187c584fb91f8ad9511dcd74f2d0cb627d73ae1923efe475c1ac6a1013291",
+      "bytes": 16314
+    },
+    {
+      "path": "rapier2d-source-Cargo.toml",
+      "sha256": "e9a9a737865ac4d3fd7f1aebc7207e1b9390f58206d1df7fa99dd9963754c807",
+      "bytes": 8097
+    },
+    {
+      "path": "rapier3d-cooperative-bvh-join.modified.rs",
+      "sha256": "7da6d1ece9a649a23258c31cdb579dc0a00d2ca9f8aa74aac7ca5795fb43957b",
+      "bytes": 14369
+    },
+    {
+      "path": "rapier3d-cooperative-bvh-join.original.rs",
+      "sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+      "bytes": 13494
+    },
+    {
+      "path": "rapier3d-cooperative-bvh-join.patch",
+      "sha256": "82f5f87812cd73fb3ece81f06a4992caf767300f6d3217f09ff6c2ebaafde595",
+      "bytes": 1448
+    },
+    {
+      "path": "rapier3d-momentum/contact_with_coulomb_friction.patch",
+      "sha256": "1a263c4ac8c8f944ab6688fb077bddda880e5b1e1f69235d8b5497ab9350250b",
+      "bytes": 5839
+    },
+    {
+      "path": "rapier3d-momentum/contact_with_twist_friction.patch",
+      "sha256": "c42e8fc1f18c02fb88c63943b01a7ef3118bfdc19548d4ce7b320b0cb2e2da46",
+      "bytes": 6218
+    },
+    {
+      "path": "rapier3d-momentum/joint-v1/joint_constraint_builder.rs.patch",
+      "sha256": "bbf9cd8819bf2455b02e5af70a8614620e591ae3f4d096a6af73dd721788b892",
+      "bytes": 3434
+    },
+    {
+      "path": "rapier3d-momentum/joint-v1/joint_constraint_helper.rs.patch",
+      "sha256": "a0d62c979bf13fce959987931827f2751e1c235a99e276b0e66b952e8d500d66",
+      "bytes": 1045
+    },
+    {
+      "path": "rapier3d-momentum/joint-v1/joint_velocity_constraint.rs.patch",
+      "sha256": "df7b81f2f0fcce6e782ec778e74743a7737343d7915e3d003a1c9c7fdccbd460",
+      "bytes": 1599
+    },
+    {
+      "path": "rapier3d-momentum/joint-v1/solve.rs.patch",
+      "sha256": "076c4a94a8204e7c392f2df4c29ecfc847da9103380b958615cc269a9911cd3b",
+      "bytes": 720
+    },
+    {
+      "path": "rapier3d-momentum/momentum-patch.json",
+      "sha256": "fb13b335442709a2d8329e60329b87d8073940160ba253eee59399acc3cb92e5",
+      "bytes": 5646
+    },
+    {
+      "path": "rapier3d-momentum/state-v2/helpers.rs.patch",
+      "sha256": "6918b4cb4b34ae234ba2b2e31c5b744f8ff0f14b0a03fa9e8577d3e183ec7176",
+      "bytes": 935
+    },
+    {
+      "path": "rapier3d-momentum/state-v2/rigid_body.rs.patch",
+      "sha256": "3bee5e7364b3243de9c50114e5697dc2743af1d2b5c5ad49e15ab212a3580300",
+      "bytes": 10363
+    },
+    {
+      "path": "rapier3d-momentum/state-v2/rigid_body_components.rs.patch",
+      "sha256": "2e8156c353a994b0e716be7a503dfdc0d11b4ed592cc310f04c40809121ca94d",
+      "bytes": 2476
+    },
+    {
+      "path": "rapier3d-momentum/state-v2/velocity_solver.rs.patch",
+      "sha256": "c6c2503efd717f0f5a15baef4543c3cc3c252fea0c74d9db73e9d7bcd42fa159",
+      "bytes": 2499
+    },
+    {
+      "path": "rapier3d-momentum/state-v2/worker.rs.patch",
+      "sha256": "739187c584fb91f8ad9511dcd74f2d0cb627d73ae1923efe475c1ac6a1013291",
+      "bytes": 16314
+    },
+    {
+      "path": "rapier3d-source-Cargo.toml",
+      "sha256": "7eb35b3528eb76b1407bd57412d39eaa1955a1bad26421a01d3b255a159ae62d",
+      "bytes": 11236
+    },
+    {
+      "path": "toolchain-notices/COPYRIGHT-library.html",
+      "sha256": "af70aaabed1b73e872f14f9130db37e09f3f4d73a5f7c598b9173697a5d2729f",
+      "bytes": 425661
+    },
+    {
+      "path": "toolchain-notices/licenses/Apache-2.0.txt",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "bytes": 10280
+    },
+    {
+      "path": "toolchain-notices/licenses/BSD-2-Clause.txt",
+      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+      "bytes": 1267
+    },
+    {
+      "path": "toolchain-notices/licenses/CC-BY-SA-4.0.txt",
+      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+      "bytes": 20137
+    },
+    {
+      "path": "toolchain-notices/licenses/GCC-exception-3.1.txt",
+      "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54",
+      "bytes": 3320
+    },
+    {
+      "path": "toolchain-notices/licenses/GPL-2.0-only.txt",
+      "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af",
+      "bytes": 17642
+    },
+    {
+      "path": "toolchain-notices/licenses/GPL-3.0-or-later.txt",
+      "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2",
+      "bytes": 34795
+    },
+    {
+      "path": "toolchain-notices/licenses/ISC.txt",
+      "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381",
+      "bytes": 730
+    },
+    {
+      "path": "toolchain-notices/licenses/LLVM-exception.txt",
+      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+      "bytes": 919
+    },
+    {
+      "path": "toolchain-notices/licenses/MIT.txt",
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+      "bytes": 1078
+    },
+    {
+      "path": "toolchain-notices/licenses/NCSA.txt",
+      "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630",
+      "bytes": 1676
+    },
+    {
+      "path": "toolchain-notices/licenses/OFL-1.1.txt",
+      "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+      "bytes": 4016
+    },
+    {
+      "path": "toolchain-notices/licenses/Unicode-3.0.txt",
+      "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+      "bytes": 1995
+    },
+    {
+      "path": "toolchain-notices/notice-manifest.json",
+      "sha256": "12ff2404b151001e07d91ee3df0ad9557794e41a75b3f57b351d01a7c4c6e5b1",
+      "bytes": 2266
+    },
+    {
+      "path": "wrapper-LICENSE",
+      "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8",
+      "bytes": 1102
+    },
+    {
+      "path": "wrapper.patch",
+      "sha256": "9006ef304d0d0180bb76c1b8974250a75593e555131ce62dff8889efe0e612a5",
+      "bytes": 1509
+    }
+  ]
+}

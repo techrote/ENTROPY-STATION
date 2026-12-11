@@ -1,0 +1,26 @@
+Initialize godot-rust (API v4.7.2.stable.official, runtime v4.7.2.stable.official, safeguards strict)
+Initialize godot-rust (API v4.7.2.stable.official, runtime v4.7.2.stable.official, safeguards strict)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join[39m[0m
+[92mPHYSICS ENGINE 3D: Rapier3D v0.36.1-es-collision-stock-rebuild-005-godot4-7-2-momentum-state-joints-v2-cooperative-join[39m[0m
+ES_ACTOR_PHASE {"checks":0,"failures":0,"monotonic_ms":229,"phase":"initialize","physics_tick":0}
+ERROR: ACTORS: locomotion exchanges linear momentum with dynamic support
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/physical/actors_test.gd:29)
+       [1] _support_momentum (res://tests/physical/actors_support_momentum.gd:57)
+       [2] _step (res://tests/physical/actors_test.gd:116)
+ERROR: ACTORS: planar support motor closes force and torque couple within 2 kg m2/s
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/physical/actors_test.gd:29)
+       [1] _support_momentum (res://tests/physical/actors_support_momentum.gd:58)
+       [2] _step (res://tests/physical/actors_test.gd:116)
+ERROR: ACTORS: volumetric support motor closes force and torque couple within 2 kg m2/s
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/physical/actors_test.gd:29)
+       [1] _support_momentum (res://tests/physical/actors_support_momentum.gd:59)
+       [2] _step (res://tests/physical/actors_test.gd:116)
+ES_PHYSICAL_RESULT {"backend_2d":"RapierPhysicsServer2D","backend_3d":"RapierPhysicsServer3D","checks":6,"failures":3,"metrics":{"dynamic_support_angular_momentum_kg_m2_s":[394.840578386386,391.248474121094],"dynamic_support_momentum_kg_m_s":[23.3187885284424,23.3304920196533]},"retained_failures":["locomotion exchanges linear momentum with dynamic support","planar support motor closes force and torque couple within 2 kg m2/s","volumetric support motor closes force and torque couple within 2 kg m2/s"],"suite":"actors_support_momentum"}
