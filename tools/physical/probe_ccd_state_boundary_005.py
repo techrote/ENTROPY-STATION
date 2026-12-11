@@ -104,7 +104,7 @@ def main():
     p.add_argument("--derived-source", type=Path, help="Authenticated collision source archive root with operational/native-source-inventory.json")
     p.add_argument("--reference-raw", type=Path, help="Immutable original120 log for observation-only equality proof")
     p.add_argument("--shared-parry", type=Path, help="Read-only previously compiled Parry source with exactly the authenticated inventory")
-    p.add_argument("--variant", choices=("observe", "transport-angular"), required=True)
+    p.add_argument("--variant", choices=("observe", "transport-angular", "production-angular"), required=True)
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--reports", type=Path, required=True)
     p.add_argument("--target", type=Path, required=True)
@@ -150,8 +150,13 @@ def main():
         anchor = "                rb.pos.next_position = sweep.transform_at(result.fraction);"
         if before.count(anchor) != 1:
             raise ValueError("Exact CCD pose-clamp insertion point must be unique")
-        after = before.replace(anchor, OBSERVE_BEFORE + (TRANSPORT_ANGULAR if args.variant == "transport-angular" else "") + OBSERVE_AFTER)
-        native.write_text(after)
+        if args.variant == "production-angular":
+            from native_ccd_momentum_005 import apply_ccd_momentum_transport
+            receipt["independent_correction"] = apply_ccd_momentum_transport(work / "rapier3d", reports / "correction-source")
+            after = native.read_text()
+        else:
+            after = before.replace(anchor, OBSERVE_BEFORE + (TRANSPORT_ANGULAR if args.variant == "transport-angular" else "") + OBSERVE_AFTER)
+            native.write_text(after)
         patch = "".join(difflib.unified_diff(before.splitlines(True), after.splitlines(True),
                                            "a/src/dynamics/ccd/ccd_solver.rs", "b/src/dynamics/ccd/ccd_solver.rs"))
         (reports / "ccd-state-boundary.patch").write_text(patch)
@@ -206,8 +211,8 @@ def main():
             same = decode(raw) == decode(args.reference_raw.read_text())
             receipt["reference_raw_sha256"] = digest(args.reference_raw)
             receipt["original_observations_equal_reference"] = same
-            if args.variant == "observe" and not same:
-                raise ValueError("Read-only diagnostic changed original reference observations")
+            if args.variant in ("observe", "production-angular") and not same:
+                raise ValueError("Observation-only instrumentation changed the reference physics observations")
         qualification = read_json(reports / "momentum-qualification.json")
         print(json.dumps({"variant": args.variant, "clamp_observations": len(events),
                           "original_checks": qualification["checks"], "failed_checks": qualification["failed_checks"],
