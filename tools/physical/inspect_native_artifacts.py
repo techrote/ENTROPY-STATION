@@ -4,12 +4,16 @@ import hashlib, io, json, os, urllib.error, urllib.parse, urllib.request, zipfil
 from pathlib import Path
 REPOSITORY = "techrote/ENTROPY-STATION"
 ARTIFACTS = {
-    "failed-matrix-source-audit": (16478464494, "6b15f824e4c3f7318c6c66696c04f35567f8be457396a014c6cc7651d6db36fa"),
-    "linux-relative-convex": (16477256839, "99c7ca0f56b826ca99a04650d4f2ece528605a574ec6bf8630695518fa94bc5c"),
-    "linux-stock-rebuild": (16476774727, "4549d645444c21057dedf864fd0a4fff6d50757b7a376d83397589385d6cae4d"),
-    "windows-relative-convex": (16477158187, "7cc1b817aaed757866c3b0a038f60511c53fdfad85517a70d4abbfab3a44d6c1"),
-    "windows-stock-rebuild": (16477811798, "5505cb4595385b78a14251973339006ba964e13408f3958b8da94fa90e3e4259"),
+    "linux-hit-gap": (16479844061, "469c90ca68b8bd554478f19f5a30368e9ce24e593da2ff840ce80dd5b3be9aec"),
+    "linux-hit-gap-all": (16478664908, "9ee023c6220212b271aa6e8c904664d8b118c43620143af776062946af505f8f"),
 }
+SOURCE_COMMIT = "24ff4a9c5f6c85b8b0e7007b69f96b5c2ddcb43f"
+PROFILES = ["baseline"] + [
+    shape + "-" + str(hz) for shape in
+    ("actor-capsule", "utility-broadside", "cutter-broadside")
+    for hz in (60, 120, 240)
+]
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -38,59 +42,62 @@ def download_artifact(artifact, expected):
     if len(raw) > 16 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != expected:
         raise RuntimeError("Artifact byte identity mismatch")
     return raw
-def vector_norm(values):
-    return sum(float(x) * float(x) for x in values) ** 0.5
 def inspect(label, raw, artifact, digest):
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         def read(name):
-            matches = [p for p in archive.namelist() if p == name or p.endswith("/" + name)]
+            if name in archive.namelist():
+                matches = [name]
+            else:
+                matches = [p for p in archive.namelist() if p.endswith("/" + name)]
             if len(matches) != 1:
                 raise RuntimeError("Missing/ambiguous retained evidence: " + name)
             info = archive.getinfo(matches[0])
             if info.file_size > 16 * 1024 * 1024:
                 raise RuntimeError("Oversized evidence")
-            return json.loads(archive.read(info))
-        build = read("native-build.json")
-        if build["status"] != "BUILT_AND_IMPORTED_NOT_PHYSICS_QUALIFIED":
-            errors = [p for p in archive.namelist() if p.endswith("build-exception.txt")]
-            return {"label": label, "artifact_id": artifact, "artifact_sha256": digest,
-                    "failed_native_build": build,
-                    "exception": archive.read(errors[0]).decode("utf-8") if errors else "MISSING"}
-        qualification = read("native-qualification.json")
-        trajectories = read("engine-collision-adverse-trajectories.json")
-    summary = {
-        "label": label, "artifact_id": artifact, "artifact_sha256": digest,
-        "source": build["source"], "runtime_plugin_version": build["runtime_plugin_version"],
-        "build_status": build["status"], "build_elapsed_s": build["build_elapsed_s"],
-        "native_files": build["native_files"], "qualification": qualification,
-        "commands": [{k: row.get(k) for k in ("command", "elapsed_s", "returncode", "timed_out", "log")}
-                     for row in build["commands"]],
-        "scenarios": [],
-    }
-    for scenario in trajectories["scenarios"]:
-        item = {k: v for k, v in scenario.items() if k not in ("trajectory_a", "trajectory_b")}
-        a, b = scenario["trajectory_a"], scenario["trajectory_b"]
-        count = min(len(a), len(b))
-        radius = scenario["radius_m"]
-        samples = []
-        for left, right in zip(a[:count], b[:count]):
-            relative = [x-y for x, y in zip(left["position_m"], right["position_m"])]
-            samples.append({
-                "tick": left["tick"], "position_a": left["position_m"], "position_b": right["position_m"],
-                "velocity_a": left["velocity_m_s"], "velocity_b": right["velocity_m_s"],
-                "overlap_m": max(0, 2*radius-vector_norm(relative)),
-                "contacts_a": left["contacts"], "contacts_b": right["contacts"],
-                "contact_impulse_a_ns": left["contact_impulse_ns"], "contact_impulse_b_ns": right["contact_impulse_ns"],
-                "ccd_active_a": left["ccd_active"], "ccd_active_b": right["ccd_active"],
-            })
-        if "head_on" in scenario["case"]:
-            # These short first-run traces retain all samples around impact and recovery.
-            item["contact_trajectory"] = samples
-        else:
-            item["first_last_samples"] = [samples[0], samples[-1]] if samples else []
-        item["last_overlap_m"] = samples[-1]["overlap_m"] if samples else None
-        summary["scenarios"].append(item)
-    return summary
+            content = archive.read(info)
+            return json.loads(content), hashlib.sha256(content).hexdigest()
+        build, build_digest = read("native-build.json")
+        if build["status"] != "BUILT_AND_IMPORTED_NOT_PHYSICS_QUALIFIED" or build["source"]["commit"] != SOURCE_COMMIT:
+            raise RuntimeError("Unexpected native build/source identity")
+        summary = {
+            "label": label, "artifact_id": artifact, "artifact_sha256": digest,
+            "source": build["source"], "runtime_plugin_version": build["runtime_plugin_version"],
+            "native_build_sha256": build_digest, "build_status": build["status"],
+            "build_elapsed_s": build["build_elapsed_s"], "native_files": build["native_files"],
+            "crates": build["crates"], "parry_sweep_sources": build["parry_sweep_sources"],
+            "true_geometry_hit_confirmation": build.get("true_geometry_hit_confirmation"),
+            "explicit_ccd_below_fast_threshold": build.get("explicit_ccd_below_fast_threshold"),
+            "disposition": "EXPERIMENTAL_HOLD", "profiles": [],
+        }
+        for profile in PROFILES:
+            directory = "" if profile == "baseline" else "matrix/" + profile + "/"
+            qualification, qualification_digest = read(directory + "native-qualification.json")
+            trajectory, trajectory_digest = read(directory + "engine-collision-adverse-trajectories.json")
+            q = {key: qualification[key] for key in
+                ("mode", "status", "checks", "failures", "profile", "settings", "configuration_matches",
+                 "identity_matches_custom_build", "limits")}
+            q.update(qualification_sha256=qualification_digest, trajectory_sha256=trajectory_digest, scenarios=[])
+            for scenario in trajectory["scenarios"]:
+                if "head_on" not in scenario["case"]:
+                    continue
+                a, b = scenario["trajectory_a"], scenario["trajectory_b"]
+                count = min(len(a), len(b))
+                overlaps = scenario.get("sampled_shape_overlap_m", [])
+                if len(overlaps) != count:
+                    raise RuntimeError("Actual geometry overlap samples missing")
+                selected = set(range(min(12, count)))
+                if count:
+                    peak = max(range(count), key=lambda i: overlaps[i])
+                    selected.update(range(max(0, peak-2), min(count, peak+3)))
+                    selected.update(range(max(0, count-3), count))
+                item = {k: v for k, v in scenario.items() if k not in
+                        ("trajectory_a", "trajectory_b", "sampled_shape_overlap_m", "events_a", "events_b")}
+                item["selected_samples"] = [{"tick": a[i]["tick"], "actual_shape_overlap_m": overlaps[i],
+                                             "a": a[i], "b": b[i]} for i in sorted(selected)]
+                item["total_recorded_samples"] = count
+                q["scenarios"].append(item)
+            summary["profiles"].append(q)
+        return summary
 def main():
     output = Path(os.environ["RUNNER_TEMP"]) / "native-evidence-review"
     output.mkdir(parents=True, exist_ok=True)
