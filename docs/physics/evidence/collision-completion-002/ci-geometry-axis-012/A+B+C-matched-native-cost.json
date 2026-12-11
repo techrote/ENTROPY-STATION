@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+  "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+  "baseline_binary_sha256": "ab2be65f06c6f280821206928ab950cba3ca56488f31210a68a3aef2947696e4",
+  "candidate_binary_sha256": "7edd34dd13a8d53dfe01976bdc49a2705db6bd630e3820159d2d4a28a02a6014",
+  "baseline_source": {
+    "commit": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+    "tree": "a13b5691bd651193708d8efc2cc0e7ead7a316f3",
+    "dirty": false
+  },
+  "candidate_source": {
+    "commit": "f5c98f33856c180514333be5ce82432f26acb001",
+    "tree": "f0fb240f23f2d3ac08e854bbbbda0934457bb3b7",
+    "dirty": false
+  },
+  "candidate_derivation": "d047-normal-rotation-continuation-v5-cache",
+  "measurements": [
+    {
+      "cycle": 0,
+      "warmup": true,
+      "label": "baseline",
+      "elapsed_s": 1.4901080790000378,
+      "actual_exit": 1,
+      "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+    },
+    {
+      "cycle": 0,
+      "warmup": true,
+      "label": "candidate",
+      "elapsed_s": 67.95166492100003,
+      "actual_exit": 1,
+      "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 12 adverse checks\n"
+    },
+    {
+      "cycle": 1,
+      "warmup": false,
+      "label": "candidate",
+      "elapsed_s": 69.31975496699994,
+      "actual_exit": 1,
+      "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 12 adverse checks\n"
+    },
+    {
+      "cycle": 1,
+      "warmup": false,
+      "label": "baseline",
+      "elapsed_s": 1.5922742810000727,
+      "actual_exit": 1,
+      "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+    },
+    {
+      "cycle": 2,
+      "warmup": false,
+      "label": "baseline",
+      "elapsed_s": 1.5821079730000065,
+      "actual_exit": 1,
+      "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+    },
+    {
+      "cycle": 2,
+      "warmup": false,
+      "label": "candidate",
+      "elapsed_s": 69.39202060500008,
+      "actual_exit": 1,
+      "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 12 adverse checks\n"
+    },
+    {
+      "cycle": 3,
+      "warmup": false,
+      "label": "candidate",
+      "elapsed_s": 67.18022094900005,
+      "actual_exit": 1,
+      "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 12 adverse checks\n"
+    },
+    {
+      "cycle": 3,
+      "warmup": false,
+      "label": "baseline",
+      "elapsed_s": 1.481866445000037,
+      "actual_exit": 1,
+      "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+    },
+    {
+      "cycle": 4,
+      "warmup": false,
+      "label": "baseline",
+      "elapsed_s": 1.4751796900000045,
+      "actual_exit": 1,
+      "stderr": "operational native geometry: 198 scenarios, 990 checks, 44 adverse checks\n"
+    },
+    {
+      "cycle": 4,
+      "warmup": false,
+      "label": "candidate",
+      "elapsed_s": 65.65007594299993,
+      "actual_exit": 1,
+      "stderr": "normal-cache native geometry: 198 scenarios, 990 checks, 12 adverse checks\n"
+    }
+  ],
+  "medians_s": {
+    "baseline": 1.5319872090000217,
+    "candidate": 68.24998795799999
+  },
+  "candidate_to_baseline_median_ratio": 44.54997245215186
+}

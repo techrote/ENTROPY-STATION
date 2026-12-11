@@ -1,122 +1,126 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "mission": "ES-PHYSICAL-BACKEND-005-DELEGATED-COMPLETION-002",
-  "recorded_utc": "2026-12-11T20:07:48.814873+00:00",
-  "disposition": "DRAFT_HOLD_NO_MERGE",
+  "recorded_utc": "2026-12-11T21:28:40.266374+00:00",
+  "disposition": "DRAFT_HOLD_NO_MERGE_NO_PHYSICAL_OWNER_ACCEPTANCE",
   "historical_populations_and_tolerances_unchanged": true,
   "mission004_dependencies_unchanged": true,
-  "qualified_scoped_candidate": {
-    "source": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
-    "evidence": "81533faca9b735b79378e04096ab47970c66683a",
-    "parent_decision": "D047 scoped actual-wrapper/OS qualification only",
-    "native_original990_failed_checks": 44,
-    "native_common_frame960_failed_checks": 57,
-    "native_positive120": 114,
-    "gyro_disabled_expected_failures": 2,
-    "native_geometry191_index42_capsule298_phase1080_support720": "PASS",
-    "linux_wrapper_source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
-    "linux_artifact": 16563596592,
-    "linux_collision_audit": "d198cfc6c6f5b913d0349b71e1bf303005cd1e26",
-    "linux_collision_receipt": "docs/physics/evidence/collision-completion-002/d047-linux-audit/receipt.json",
-    "linux_all1039_native_files_and_all750_collision_records": "EXACTLY_EQUAL_TO_SCOPED_NATIVE_REFERENCE",
-    "limitation": "No new failed checks or worsening of adverse depth cases; largest retained within-bound increase2.9206276um and smaller increases retained. Application and Windows audits are separate."
-  },
-  "rejected_v3": {
-    "source": "79eff58b3f8337adaf69ca6e03e2aa29845264a7",
-    "parent_decision": "D050 REJECTED",
-    "run": 48860485703,
-    "full_artifact": 16561154606,
-    "full_original990_failures": 19,
-    "full_common_frame960_failures": 35,
+  "status": "D061_D062_REJECTED_FINAL_SCIENCE_AND_MATCHED_COST_COMPLETE; NO_NEW_VARIANT_OR_WRAPPER",
+  "recovered_original_programme_index": "docs/physics/backend-005/recovery-index.json",
+  "selected_scoped_candidate": {
+    "parent_decision": "D055 selected comparable Windows/Linux evaluator pair; no global physical qualification",
+    "authority_commit": "9293521c8321b26ca8a568facf765cac00f101a5",
+    "pair_receipt": "docs/physics/backend-005/evidence/scoped-wrapper-003/director-pair-review.json",
+    "products_receipt": "docs/physics/backend-005/evidence/scoped-wrapper-003/products/director-review.json",
+    "delivery_guide_commit": "442eff9172b2a054dc109063a01f7b5da3ef185e",
+    "delivery_guide": "docs/physics/backend-005/delegated-completion-002-products.md",
+    "physical_source": "2b251ecf34d1bd82ad293e1ae860efee67709a25",
+    "physical_evidence": "81533faca9b735b79378e04096ab47970c66683a",
+    "actual_wrapper_source": "66acdfbf22240e1f3ab88556cea5fd73db5d6397",
+    "native_original198_990_failures": 44,
+    "additional_frame192_960_failures": 57,
     "original120_positive_pass": 114,
-    "gyro_disabled_expected_failures": 2,
-    "adversity": [
-      "Wren15/60 depth0.048838533433616105m to0.13460747691886343m",
-      "New Wren45/240 no-response; repeated zero clamps",
-      "Progress504 aggregate27 conceals new frozen/common-motion failures; max239ticks retained"
-    ],
-    "query_contract_status": "INCOMPLETE: stale default Cargo binary reused; tag/count guard failed. Explicit unique bin retry in current observer workflow."
+    "gyro_disabled_control": "four passing checks plus two deliberate failures",
+    "other_collision_populations": "191/42/298/1080/720 PASS on both OS; all750 collision records byte-identical across OS",
+    "limitation": "No worsened adverse-depth cases versus D021; largest retained within-bound depth increase2.9206276um plus smaller increases. No matched D047 progress504 run exists. Actual application gates are separate delivery/momentum receipts."
   },
-  "current_task": {
-    "parent_decision": "D051 observer-only causal investigation",
-    "workflow": ".github/workflows/physical-collision-observer-009.yml",
-    "source_status": "SOURCE_IN_THIS_COMMIT_AWAITING_NATIVE_QUALIFICATION",
-    "cases": [
-      "wren_yaw15_60hz",
-      "wren_yaw45_240hz"
-    ],
-    "gates": [
-      "Authenticate exact frozen79 source and actual feature union",
-      "Require unobserved and observed complete records byte-identical to original79",
-      "Trace broadphase candidate, physical admission, safe prefix, actual clamp time and empty manifold reuse",
-      "Retain all query-contract/compiler failures; do not implement next physics variant before causal conclusion"
-    ],
-    "hypothesis": "20mm empty-cache drift allowance survives19.738mm motion into contact reach; repeated conservative holds may prevent resolving manifold. Separate penetrating admission divergence remains to trace."
-  },
-  "permanent_raw_archive": {
-    "commit": "e3c38c1c164b568df4b785d38e37a4eafa0591c8",
-    "manifest": "docs/physics/evidence/collision-completion-002/ci-completion004007-raw-archive.json",
-    "sha256": "d0f85d15107b36c783586ffb0f55bb555ba39911bdb9783e2edb63e3e8f14855",
-    "parts": 55,
-    "contents": "All004\u2013007 raw traces/logs/source/receipts; executables additionally remain namedActions artifacts"
-  },
-  "next": [
-    "Finish boundedD051 trace and publish exact evidence before correction",
-    "Keep D047 wrapper source untouched and integrate only parent-authorized donors through delivery",
-    "Retain original990/frame adversity without aggregate acceptance; no tolerance changes"
-  ],
-  "current_active_work": {
-    "source_status": "D060 bounded geometry-axis source prepared; no native qualification yet",
-    "last_published_evidence": "ec2185a51021248b32d1fb2b951320c01f17c0d0",
-    "source_recipe_receipt": "docs/physics/evidence/collision-completion-002/d054-source/recipe-lineage.json",
-    "A_donor": "5486680c22e7d97ffacbd3134e0476aa23f8a691",
-    "A_owner": "momentum",
-    "B_owner": "collision",
-    "workflow": ".github/workflows/physical-collision-causal-010.yml",
-    "variants": [
-      "B+C withoutA",
-      "A+B+C"
-    ],
-    "selection": "No new physical selection; D055 portable pair unchanged",
-    "causes": {
-      "empty_cache": "actual CCD entry followed by reused zero-point inactive manifold;237 focused stalled ticks",
-      "admission": "96-query exhaustion after0.08661661 certified fraction returnedNone and permitted fullstep; Wren134.607mm"
+  "completed_causal_experiments": [
+    {
+      "name": "A actual internal clamp empty-cache invalidation",
+      "source": "d0421a51afb7d7bedddfdbc183b3591332073d36",
+      "donor": "5486680c22e7d97ffacbd3134e0476aa23f8a691",
+      "run": 48871406396,
+      "artifacts": [
+        16567138716,
+        16568186899
+      ],
+      "evidence_commit": "140645c4885c17835adb7709aa9fda68307cbdb2",
+      "receipt": "docs/physics/evidence/collision-completion-002/ci-causal-010/director-receipt.json",
+      "decision": "D057 REJECTED: frame2 depth70.2868 to82.8373mm and H increase despite restored contact; no wrapper",
+      "matched_A_to_D047_ratio": 0.9938141662
     },
-    "evidence": "docs/physics/evidence/collision-completion-002/ci-observer-009/director-receipt.json",
-    "A_source": "d0421a51afb7d7bedddfdbc183b3591332073d36",
-    "A_run": 48871406396,
-    "A_artifact": 16567138716,
-    "A_receipt": "docs/physics/evidence/collision-completion-002/ci-causal-010/director-receipt.json",
-    "A_rejection": "frame2 Wren depth70.2868\u219282.8373mm; full source/raw evidence retained",
-    "B_source": "9ece5bffa933b27673b71e36f056230c7ea3df0e",
-    "B_run": 48872064148,
-    "B_compiler_failure_evidence": "docs/physics/evidence/collision-completion-002/ci-causal-010-first-build/receipt.json",
-    "B_evidence": "docs/physics/evidence/collision-completion-002/ci-causal-010-B/director-receipt.json",
-    "B_rejection": "New tight-near-miss reactions;60/504 progress failures,max240stalls;8.44\u20138.65x matched original990 cost",
-    "observer_workflow": ".github/workflows/physical-interval-observer-011.yml",
-    "observer_input": {
+    {
+      "name": "B bounded interval admission, independently without/with A",
       "source": "9ece5bffa933b27673b71e36f056230c7ea3df0e",
       "run": 48872064148,
-      "artifact": 16567994382,
-      "cases": [
-        "progress1_capsule_near_parallel_z001_1mps_240hz",
-        "wren_yaw_tight_nearmiss_60hz"
-      ]
+      "artifacts": [
+        16567994382,
+        16568890723
+      ],
+      "evidence_commit": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
+      "receipt": "docs/physics/evidence/collision-completion-002/ci-causal-010-B/director-receipt.json",
+      "decision": "D058 REJECTED: new near-miss reactions;60/504 progress failures;max240 stalled ticks",
+      "matched_B_AB_to_D047_ratios": [
+        8.4403044892,
+        8.6467357169
+      ],
+      "first_compiler_failures": "docs/physics/evidence/collision-completion-002/ci-causal-010-first-build/receipt.json"
     },
-    "observer_source": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
-    "observer_run": 48874431768,
-    "observer_artifact": 16569501328,
-    "observer_receipt": "docs/physics/evidence/collision-completion-002/ci-interval-observer-011/director-receipt.json",
-    "causal_result": "Capsule Impact(1) then GJK-axis non-separating prefix causes0.997396s/body hold; near-miss Uncertain due tiltedGJKintervalplane despite invariantboxY geometry",
-    "permanent_raw_archive_pending": {
-      "path": "/tmp/collision-ci-artifacts/ci-completion008010-raw.tar.xz",
+    {
+      "name": "C finite geometry-axis proof union, B+C and A+B+C separately",
+      "source": "f5c98f33856c180514333be5ce82432f26acb001",
+      "run": 48876415279,
+      "science_artifacts": [
+        16570921834,
+        16570721574
+      ],
+      "receipt": "docs/physics/evidence/collision-completion-002/ci-geometry-axis-012/director-receipt.json",
+      "peer_commit": "416fba03ceef87c1f708539928b0ed3701bfe2de",
+      "peer_receipt": "docs/physics/evidence/momentum-completion-002/geometry-axis-native-review/director-review.json",
+      "decision": "D061/D062 REJECTED independently:50/504 progress failures;max240 stalled ticks;selected239-tick complete stall. B+C introduces two no-response checks versus D047 across990/frame; A+B+C frame2 H1.54372 retained",
+      "original990_failures_BC_ABC": [
+        13,
+        12
+      ],
+      "frame960_failures_BC_ABC": [
+        29,
+        28
+      ],
+      "query216_failures_each": 6,
+      "original120": "114 positive checks pass; gyro four pass/two expected fail;14/20 complete records equal predecessors and six differ",
+      "other_populations": "191/42/298/1080/720 PASS",
+      "matched_ABC_to_D047_ratio": 44.54997245215186,
+      "completed_cost_artifacts": [
+        16570937029,
+        16571685145
+      ],
+      "matched_BC_to_D047_ratio": 34.00715486054148
+    }
+  ],
+  "observer_proofs": [
+    {
+      "source": "5042c90b39dba1d0c8623e97370b88d8a20b4fcd",
+      "evidence": "ec2185a51021248b32d1fb2b951320c01f17c0d0",
+      "artifact": 16565840759,
+      "receipt": "docs/physics/evidence/collision-completion-002/ci-observer-009/director-receipt.json",
+      "result": "Exact-record replay separates zero-point empty-cache reuse/stall from96-query admission exhaustion after0.08661661 traversal returningNone and permitting fullstep. Corrected unique216 executable retained12 real failures."
+    },
+    {
+      "source": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
+      "evidence": "fddc90c5ba2db0c19b813b43df52124bb88ac695",
+      "run": 48874431768,
+      "artifact": 16569501328,
+      "receipt": "docs/physics/evidence/collision-completion-002/ci-interval-observer-011/director-receipt.json",
+      "result": "Four observed/unobserved complete records equal frozen B. Capsule endpointImpact(1) followed by a non-separating prefix axis causes0.997396s/body actual zero-clamp hold; tilted near-miss interval axis causes false reaction. Current positive gap does not prove endpoint GJK hit false. C still stalls; no CCD closure."
+    }
+  ],
+  "permanent_raw_archives": [
+    {
+      "commit": "e3c38c1c164b568df4b785d38e37a4eafa0591c8",
+      "manifest": "docs/physics/evidence/collision-completion-002/ci-completion004007-raw-archive.json",
+      "sha256": "d0f85d15107b36c783586ffb0f55bb555ba39911bdb9783e2edb63e3e8f14855"
+    },
+    {
+      "commit": "4c52a722464d97f000eb84f49d4f8c384c9baa47",
+      "manifest": "docs/physics/evidence/collision-completion-002/ci-completion008010-raw-archive.json",
       "bytes": 84025884,
       "sha256": "0cf130aa6ded5ccd3aaefe71a2e6e0f0395ce945d2b60ef75d0f30d3363059d5",
-      "publication_owner": "delivery_requested"
-    },
-    "D059_published_evidence": "fddc90c5ba2db0c19b813b43df52124bb88ac695",
-    "geometry_axis_source_receipt": "docs/physics/evidence/collision-completion-002/d060-source/recipe.json",
-    "geometry_axis_workflow": ".github/workflows/physical-collision-geometry-axis-012.yml",
-    "preserved": "Original support proofs, roundoff/speed bounds,96 querylimits,8substeps, all original instruments and thresholds"
-  }
+      "contents": "1105 paths/469 contents across14 artifacts;52 compiled executable bytes remain Actions-only with preserved hashes"
+    }
+  ],
+  "next": [
+    "Preserve011\u2013012 raw/source/receipt archive through delivery on separate evidence branch",
+    "Publish final collision handoff; no more physical variants, native campaigns or wrappers authorised",
+    "D055 selected scoped product remains unchanged; original44/990 adversity and all rejected route evidence retained"
+  ]
 }

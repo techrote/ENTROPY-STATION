@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "source": "f5c98f33856c180514333be5ce82432f26acb001",
+  "run": 48876415279,
+  "disposition": "D061_D062_REJECT_BC_AND_ABC_NO_WRAPPER",
+  "artifacts": [
+    {
+      "label": "B+C",
+      "artifact_id": 16570921834,
+      "artifact_bytes": 25597770,
+      "artifact_sha256": "f3a43da5e1e8aab5e906d1dc69b559ad8e529be026d8bd035a03c08e1c3d1b79",
+      "source": {
+        "commit": "f5c98f33856c180514333be5ce82432f26acb001",
+        "tree": "f0fb240f23f2d3ac08e854bbbbda0934457bb3b7",
+        "dirty": false
+      },
+      "native_inventory_sha256": "3c00774dd6dd7f475a7dc1d92fe1f088db04226f4b6e3ec4723a86e8463fa13f",
+      "native_files_authenticated": 1039,
+      "source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2975833,
+        "sha256": "cd539d98da19311926d2a316d366ac76440ff17139580250b7f25e8d80aa5b64"
+      },
+      "binary": {
+        "path": "entropy-operational005-native",
+        "sha256": "bc21b64acf9e4fb02744fb0c1a2c7e9dc4e955d51f1715dae11d34734877ad39",
+        "bytes": 6216440
+      },
+      "instruments": {
+        "historical_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+        "additional_sha256": "a1396935a733c0acf9af47bb3508af7e5ed1e8e78358d949e73eb2208d11f29d",
+        "combined_sha256": "3ba91453b79f10bcd6c18f3adf88f6b510877e185f5f36936825b0d9c531086f",
+        "historical_prefix_unmodified": true,
+        "additional_progress_probe_sha256": "0fad0c8663e473a5f00bfcc49892d70e33721f36118735567cfdb2b2aaf6402f",
+        "support_runtime_sha256": "3b0467e50c17eaa98e993c4dda5a2e274c7eaa71b138c4f7c2ee485732749945",
+        "normal_refresh_observer_sha256": "73364d148d12464a1e30354c6e543a5bd6afcc5d50d73f22b269fb226e6d09e6",
+        "safe_continuation_observer_sha256": "1b91974f412a736670e4ba2636ba07e55aa76b36fa1eb501c8c23d09fea6c3ce",
+        "interval_admission_observer_sha256": "c2e354e1a4d829639470fae44875ab8b6c808344cbde0337edc8d9acbcb044be",
+        "additional_frame_probe_sha256": "6b17567d4f31a69a1a1e271d20ff03518ab3cf354ae4552c1327d210b2dfbec5",
+        "geometry_axis_observer_sha256": "52cb3f5848590a6a419cfc553a8b3eb846b543ad7597681cac2ae2efe771fbb2"
+      },
+      "cohorts": [
+        {
+          "name": "original198 advanced collision / 990",
+          "checks": 990,
+          "cases": 198,
+          "failures": 13,
+          "raw_sha256": "a356c046d6d66895253875965aa96713c6e4e08940f32013fee0ccc0fb28b1b6",
+          "new_checks": 1,
+          "closed_checks": 32,
+          "depth_increases": [
+            {
+              "case": "rotating_wren_stationary_astronaut_60hz",
+              "before_depth_m": 0.0019212913513184104,
+              "after_depth_m": 0.0019429874420166526,
+              "increase_m": 2.1696090698242188e-05,
+              "before_peak_H": 0.002288302907964712,
+              "after_peak_H": 0.004269515436904731
+            }
+          ],
+          "comparison": "B+C-operational.json"
+        },
+        {
+          "name": "original216 prediction-boundary / 1080",
+          "checks": 1080,
+          "cases": 216,
+          "failures": 0,
+          "raw_sha256": "3838ea5e3b96a11483a40227d7101cecf52eaf97bc9aff3c7ae97393e8d08406",
+          "new_checks": 0,
+          "closed_checks": 0,
+          "depth_increases": [],
+          "comparison": "B+C-phase.json"
+        },
+        {
+          "name": "additional144 reciprocal capsule support / 720",
+          "checks": 720,
+          "cases": 144,
+          "failures": 0,
+          "raw_sha256": "a10670ce05659750b216910b62be867f307686941952f31dc0e8676b31420d63",
+          "new_checks": 0,
+          "closed_checks": 0,
+          "depth_increases": [],
+          "comparison": "B+C-support.json"
+        },
+        {
+          "name": "additional192 common rigid-frame / 960",
+          "checks": 960,
+          "cases": 192,
+          "failures": 29,
+          "raw_sha256": "5cfe16c542508ab29ec5da7022dcf6db8d2bb2a60db053cff0958ce4cf2dfb16",
+          "new_checks": 1,
+          "closed_checks": 29,
+          "depth_increases": [
+            {
+              "case": "frame1_capsule_near_parallel_z001_4.5mps_240hz",
+              "before_depth_m": 1.2847951341710129e-05,
+              "after_depth_m": 0.0007411481026815547,
+              "increase_m": 0.0007283001513398446,
+              "before_peak_H": 0.0,
+              "after_peak_H": 4.939644668855436e-07
+            }
+          ],
+          "comparison": "B+C-frame.json"
+        }
+      ],
+      "actual_predecessor_artifact": 16567994382,
+      "predecessor_comparisons": [
+        {
+          "cohort": "operational",
+          "new_failed_checks": 6,
+          "closed_checks": 2,
+          "path": "B+C-vs-predecessor-operational.json"
+        },
+        {
+          "cohort": "phase",
+          "new_failed_checks": 0,
+          "closed_checks": 0,
+          "path": "B+C-vs-predecessor-phase.json"
+        },
+        {
+          "cohort": "support",
+          "new_failed_checks": 0,
+          "closed_checks": 0,
+          "path": "B+C-vs-predecessor-support.json"
+        },
+        {
+          "cohort": "frame",
+          "new_failed_checks": 2,
+          "closed_checks": 4,
+          "path": "B+C-vs-predecessor-frame.json"
+        }
+      ],
+      "progress": {
+        "checks": 504,
+        "cases": 72,
+        "failures": 50,
+        "new_vs_actual_predecessor": 0,
+        "maximum_stall_ticks": 240,
+        "raw_sha256": "3a6516ff47cc608ca7fe49df3203a7fddb1c2f5c54a4df30630231ed9f6cdd41",
+        "H_max": 67.66804475451387
+      },
+      "original120": {
+        "test_name": "original synchronized native momentum120",
+        "status": "COMPLETE_FOR_REVIEW",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "build_receipt_sha256": "eadeb2f6c07b8db89c56d35dc6dcde5fdce448888aae8ae196e4bfc6116439ff",
+        "raw_sha256": "678472a1b31fe53660a8ff0827c282305462ac0d1bb21b595acdae30eb67f226"
+      },
+      "geometry": [
+        {
+          "test_name": "original191 native geometry/index/scope",
+          "checks": 191,
+          "failures": 0,
+          "raw_sha256": "0ede97b525b427f3bcd18f933fbddafc66b3d79a54301136605fc9ee7a7d0f09",
+          "build_receipt_sha256": "2c8cfa287bdb66e6d4d84c25717f6fb89db4fb2815ee5d640fe7da6a5f2747c9",
+          "actual_native_source_inventory_sha256": "3c00774dd6dd7f475a7dc1d92fe1f088db04226f4b6e3ec4723a86e8463fa13f"
+        },
+        {
+          "test_name": "original42 2D indexed candidate discovery",
+          "checks": 42,
+          "failures": 0,
+          "raw_sha256": "f66bd34145f4e086615d20a639a02c0cd6bc082e53596dee9f5d796a0c9abfa6",
+          "build_receipt_sha256": "2c8cfa287bdb66e6d4d84c25717f6fb89db4fb2815ee5d640fe7da6a5f2747c9",
+          "actual_native_source_inventory_sha256": "3c00774dd6dd7f475a7dc1d92fe1f088db04226f4b6e3ec4723a86e8463fa13f"
+        },
+        {
+          "test_name": "additional298 reciprocal capsule geometry",
+          "checks": 298,
+          "failures": 0,
+          "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+          "build_receipt_sha256": "2c8cfa287bdb66e6d4d84c25717f6fb89db4fb2815ee5d640fe7da6a5f2747c9",
+          "actual_native_source_inventory_sha256": "3c00774dd6dd7f475a7dc1d92fe1f088db04226f4b6e3ec4723a86e8463fa13f"
+        }
+      ],
+      "query_contracts216": {
+        "test_name": "additional54 actual-native prefix query contracts / 216",
+        "scenarios": 54,
+        "checks": 216,
+        "failures": 6,
+        "raw_sha256": "cdc6ac9c55cb9e74e55c3194eb8cf56cff6dcce20f7634d24178a7f7329db484",
+        "build_receipt_sha256": "282c18ea9164abed51701303483d505db668bf56f92e68ae0fc925593bdc8f14"
+      },
+      "admission_query_work_original990": {
+        "certified_separated_intervals": 216344,
+        "fully_certified_no_hit": 16966,
+        "maximum_admission_queries": 96,
+        "native_queries": 12264840,
+        "native_substep_limit_changed": false,
+        "scope": "Admission interval work is separate from prefix queries, contact refresh and indexed discovery",
+        "uncertain_returns": 124638
+      },
+      "prefix_work_original990": {
+        "certified_continuations": 6914,
+        "closest_point_queries": 72990,
+        "initial_overlap_rejections": 4,
+        "maximum_queries_per_candidate": 96,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "scope": "Independent finite fallback counts; no shell shrink or extra substeps",
+        "zero_time_candidates": 51636
+      },
+      "geometry_axis_work_original990": {
+        "existing_proof_and_roundoff_unchanged": true,
+        "generated_axes": 142099312,
+        "generation_calls": 11901912,
+        "interval_axis_tests": 151459236,
+        "maximum_generated_axes_per_call": 16,
+        "prefix_axis_tests": 811370,
+        "prefix_support_calls": 1596264,
+        "rational_projection_bounds": 1779809128,
+        "scope": "All executed axis/projection work; original prefix and admission GJK query counts are separately retained"
+      },
+      "matched_cost": {
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "final_artifact": {
+          "artifact_id": 16570937029,
+          "bytes": 25599469,
+          "sha256": "e4bb265feb033dfb888fe25c786818baa24fe1d4d7646089f24e6c989936be8c"
+        },
+        "science_members_identical": 111,
+        "medians_s": {
+          "baseline": 2.6863030225000557,
+          "candidate": 91.35352288850004
+        },
+        "candidate_to_baseline_median_ratio": 34.00715486054148,
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "receipt": "B+C-matched-native-cost.json"
+      },
+      "selected_case_records": {
+        "wren_yaw15_60hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 0.09134793028057832,
+          "reaction_steps": 2,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "wren_yaw45_240hz": {
+          "checks": {
+            "contact_fixture_has_reaction": false,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 0.0,
+          "reaction_steps": 0,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "wren_yaw_tight_nearmiss_60hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 0.0,
+          "reaction_steps": 0,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "wren_yaw_tight_nearmiss_120hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 0.0,
+          "reaction_steps": 0,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "frame2_wren_yaw15_240hz": {
+          "checks": {
+            "contact_fixture_has_reaction": false,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 0.0,
+          "reaction_steps": 0,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "progress1_capsule_near_parallel_z001_1mps_240hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "continued_common_motion_after_contact": false,
+            "final_quarter_common_motion_within_original5mm_bound": false,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 7.36247567800774e-07,
+          "reaction_steps": 1,
+          "longest_exact_pair_pose_stall_ticks": 239,
+          "final_quarter_actual_com_motion_m": 0.0,
+          "whole_second_actual_com_motion_m": 0.0013118745991960168
+        }
+      }
+    },
+    {
+      "label": "A+B+C",
+      "artifact_id": 16570721574,
+      "artifact_bytes": 25680797,
+      "artifact_sha256": "1cd277f7f6e4f80a9d88e7aa6d4686b97e3f54df8e221868125fc9cbc0f2d5b2",
+      "source": {
+        "commit": "f5c98f33856c180514333be5ce82432f26acb001",
+        "tree": "f0fb240f23f2d3ac08e854bbbbda0934457bb3b7",
+        "dirty": false
+      },
+      "native_inventory_sha256": "bff3a62dd707912f8f44dbcb4d1f6ada436be69864d436f44d079bca5d43a065",
+      "native_files_authenticated": 1039,
+      "source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2976869,
+        "sha256": "476a6bb7e6cd364c49c47fb1f7eaf1baef307b695b5a4aa55e417871d2ef0827"
+      },
+      "binary": {
+        "path": "entropy-operational005-native",
+        "sha256": "7edd34dd13a8d53dfe01976bdc49a2705db6bd630e3820159d2d4a28a02a6014",
+        "bytes": 6240680
+      },
+      "instruments": {
+        "historical_sha256": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+        "additional_sha256": "a1396935a733c0acf9af47bb3508af7e5ed1e8e78358d949e73eb2208d11f29d",
+        "combined_sha256": "3ba91453b79f10bcd6c18f3adf88f6b510877e185f5f36936825b0d9c531086f",
+        "historical_prefix_unmodified": true,
+        "additional_progress_probe_sha256": "0fad0c8663e473a5f00bfcc49892d70e33721f36118735567cfdb2b2aaf6402f",
+        "support_runtime_sha256": "3b0467e50c17eaa98e993c4dda5a2e274c7eaa71b138c4f7c2ee485732749945",
+        "normal_refresh_observer_sha256": "73364d148d12464a1e30354c6e543a5bd6afcc5d50d73f22b269fb226e6d09e6",
+        "safe_continuation_observer_sha256": "1b91974f412a736670e4ba2636ba07e55aa76b36fa1eb501c8c23d09fea6c3ce",
+        "interval_admission_observer_sha256": "c2e354e1a4d829639470fae44875ab8b6c808344cbde0337edc8d9acbcb044be",
+        "additional_frame_probe_sha256": "6b17567d4f31a69a1a1e271d20ff03518ab3cf354ae4552c1327d210b2dfbec5",
+        "geometry_axis_observer_sha256": "52cb3f5848590a6a419cfc553a8b3eb846b543ad7597681cac2ae2efe771fbb2"
+      },
+      "cohorts": [
+        {
+          "name": "original198 advanced collision / 990",
+          "checks": 990,
+          "cases": 198,
+          "failures": 12,
+          "raw_sha256": "0745d54da234689c1da87925ae2da2201397b490abcec4e13663c325c0af50d2",
+          "new_checks": 0,
+          "closed_checks": 32,
+          "depth_increases": [
+            {
+              "case": "rotating_wren_stationary_astronaut_60hz",
+              "before_depth_m": 0.0019212913513184104,
+              "after_depth_m": 0.0019429874420166526,
+              "increase_m": 2.1696090698242188e-05,
+              "before_peak_H": 0.002288302907964712,
+              "after_peak_H": 0.004269515436904731
+            }
+          ],
+          "comparison": "A+B+C-operational.json"
+        },
+        {
+          "name": "original216 prediction-boundary / 1080",
+          "checks": 1080,
+          "cases": 216,
+          "failures": 0,
+          "raw_sha256": "3838ea5e3b96a11483a40227d7101cecf52eaf97bc9aff3c7ae97393e8d08406",
+          "new_checks": 0,
+          "closed_checks": 0,
+          "depth_increases": [],
+          "comparison": "A+B+C-phase.json"
+        },
+        {
+          "name": "additional144 reciprocal capsule support / 720",
+          "checks": 720,
+          "cases": 144,
+          "failures": 0,
+          "raw_sha256": "a10670ce05659750b216910b62be867f307686941952f31dc0e8676b31420d63",
+          "new_checks": 0,
+          "closed_checks": 0,
+          "depth_increases": [],
+          "comparison": "A+B+C-support.json"
+        },
+        {
+          "name": "additional192 common rigid-frame / 960",
+          "checks": 960,
+          "cases": 192,
+          "failures": 28,
+          "raw_sha256": "d0569a32beee522f302647da96bbea1eee54a41ef1005837d52936ee666626a7",
+          "new_checks": 0,
+          "closed_checks": 29,
+          "depth_increases": [
+            {
+              "case": "frame1_capsule_near_parallel_z001_4.5mps_240hz",
+              "before_depth_m": 1.2847951341710129e-05,
+              "after_depth_m": 0.0007411481026815547,
+              "increase_m": 0.0007283001513398446,
+              "before_peak_H": 0.0,
+              "after_peak_H": 4.939644668855436e-07
+            }
+          ],
+          "comparison": "A+B+C-frame.json"
+        }
+      ],
+      "actual_predecessor_artifact": 16568890723,
+      "predecessor_comparisons": [
+        {
+          "cohort": "operational",
+          "new_failed_checks": 6,
+          "closed_checks": 2,
+          "path": "A+B+C-vs-predecessor-operational.json"
+        },
+        {
+          "cohort": "phase",
+          "new_failed_checks": 0,
+          "closed_checks": 0,
+          "path": "A+B+C-vs-predecessor-phase.json"
+        },
+        {
+          "cohort": "support",
+          "new_failed_checks": 0,
+          "closed_checks": 0,
+          "path": "A+B+C-vs-predecessor-support.json"
+        },
+        {
+          "cohort": "frame",
+          "new_failed_checks": 2,
+          "closed_checks": 4,
+          "path": "A+B+C-vs-predecessor-frame.json"
+        }
+      ],
+      "progress": {
+        "checks": 504,
+        "cases": 72,
+        "failures": 50,
+        "new_vs_actual_predecessor": 0,
+        "maximum_stall_ticks": 240,
+        "raw_sha256": "3a6516ff47cc608ca7fe49df3203a7fddb1c2f5c54a4df30630231ed9f6cdd41",
+        "H_max": 67.66804475451387
+      },
+      "original120": {
+        "test_name": "original synchronized native momentum120",
+        "status": "COMPLETE_FOR_REVIEW",
+        "checks": 120,
+        "failures": 2,
+        "unexpected_failures": [],
+        "deliberate_gyro_disabled_negative_control_preserved": true,
+        "build_receipt_sha256": "805a119f0991e30da6234cf6305043f982362f765406f12798cb16567efea64c",
+        "raw_sha256": "678472a1b31fe53660a8ff0827c282305462ac0d1bb21b595acdae30eb67f226"
+      },
+      "geometry": [
+        {
+          "test_name": "original191 native geometry/index/scope",
+          "checks": 191,
+          "failures": 0,
+          "raw_sha256": "3705b02f18737c3c555d8f17ecebe3e34766627e2a94560e1d0c7f39d20c0da4",
+          "build_receipt_sha256": "60b24eb6799d2274458cb1c37fcf760ecacb11cb0370b659e07cd6aa9d9cab72",
+          "actual_native_source_inventory_sha256": "bff3a62dd707912f8f44dbcb4d1f6ada436be69864d436f44d079bca5d43a065"
+        },
+        {
+          "test_name": "original42 2D indexed candidate discovery",
+          "checks": 42,
+          "failures": 0,
+          "raw_sha256": "cbe90e7cd97751d4bf2eab0318f8585e6b5a386501c3cea776b72eb1cffbff9f",
+          "build_receipt_sha256": "60b24eb6799d2274458cb1c37fcf760ecacb11cb0370b659e07cd6aa9d9cab72",
+          "actual_native_source_inventory_sha256": "bff3a62dd707912f8f44dbcb4d1f6ada436be69864d436f44d079bca5d43a065"
+        },
+        {
+          "test_name": "additional298 reciprocal capsule geometry",
+          "checks": 298,
+          "failures": 0,
+          "raw_sha256": "37d296ada130c85f791b443218ea1ab59ba5a3baf019d822f1605318fab6286e",
+          "build_receipt_sha256": "60b24eb6799d2274458cb1c37fcf760ecacb11cb0370b659e07cd6aa9d9cab72",
+          "actual_native_source_inventory_sha256": "bff3a62dd707912f8f44dbcb4d1f6ada436be69864d436f44d079bca5d43a065"
+        }
+      ],
+      "query_contracts216": {
+        "test_name": "additional54 actual-native prefix query contracts / 216",
+        "scenarios": 54,
+        "checks": 216,
+        "failures": 6,
+        "raw_sha256": "cdc6ac9c55cb9e74e55c3194eb8cf56cff6dcce20f7634d24178a7f7329db484",
+        "build_receipt_sha256": "2fe9eafbd340651c4f3d691947df850c16dca4f9e6ce066a5943405091f095a9"
+      },
+      "admission_query_work_original990": {
+        "certified_separated_intervals": 217334,
+        "fully_certified_no_hit": 16966,
+        "maximum_admission_queries": 96,
+        "native_queries": 12952548,
+        "native_substep_limit_changed": false,
+        "scope": "Admission interval work is separate from prefix queries, contact refresh and indexed discovery",
+        "uncertain_returns": 131802
+      },
+      "prefix_work_original990": {
+        "certified_continuations": 6882,
+        "closest_point_queries": 61992,
+        "initial_overlap_rejections": 4,
+        "maximum_queries_per_candidate": 96,
+        "native_substep_limit_changed": false,
+        "observer_debug_assertions": true,
+        "scope": "Independent finite fallback counts; no shell shrink or extra substeps",
+        "zero_time_candidates": 44472
+      },
+      "geometry_axis_work_original990": {
+        "existing_proof_and_roundoff_unchanged": true,
+        "generated_axes": 152697904,
+        "generation_calls": 12564324,
+        "interval_axis_tests": 162893432,
+        "maximum_generated_axes_per_call": 16,
+        "prefix_axis_tests": 624436,
+        "prefix_support_calls": 1244388,
+        "rational_projection_bounds": 1962756264,
+        "scope": "All executed axis/projection work; original prefix and admission GJK query counts are separately retained"
+      },
+      "matched_cost": {
+        "status": "COMPLETE_MATCHED_NATIVE_FIXTURE_TIMING",
+        "final_artifact": {
+          "artifact_id": 16571685145,
+          "bytes": 25682498,
+          "sha256": "87af2aff91b609bc22e49a64ff187c29305aac0d3ff72dd731c5e35ebdc9f3cb"
+        },
+        "science_members_identical": 121,
+        "medians_s": {
+          "baseline": 1.5319872090000217,
+          "candidate": 68.24998795799999
+        },
+        "candidate_to_baseline_median_ratio": 44.54997245215186,
+        "scope": "Same-worker balanced sequential original198/990 executable timing, one thread, JSON serialized then discarded; debug query counters included where compiled; not an app/frame-time, release-throughput or physical qualification claim",
+        "receipt": "A+B+C-matched-native-cost.json"
+      },
+      "selected_case_records": {
+        "wren_yaw15_60hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 0.09134793028057832,
+          "reaction_steps": 2,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "wren_yaw45_240hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 0.0028501558907090205,
+          "reaction_steps": 1,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "wren_yaw_tight_nearmiss_60hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 0.0,
+          "reaction_steps": 0,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "wren_yaw_tight_nearmiss_120hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 0.0,
+          "reaction_steps": 0,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "frame2_wren_yaw15_240hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 1.543720391543965,
+          "reaction_steps": 3,
+          "longest_exact_pair_pose_stall_ticks": null,
+          "final_quarter_actual_com_motion_m": null,
+          "whole_second_actual_com_motion_m": null
+        },
+        "progress1_capsule_near_parallel_z001_1mps_240hz": {
+          "checks": {
+            "contact_fixture_has_reaction": true,
+            "continued_common_motion_after_contact": false,
+            "final_quarter_common_motion_within_original5mm_bound": false,
+            "finite": true,
+            "noncontact_has_no_reaction": true,
+            "requested_initial_velocity_published": true,
+            "unmodified_5mm_exploratory_depth": true
+          },
+          "peak_depth_m": 0.0,
+          "peak_angular_momentum_error": 7.36247567800774e-07,
+          "reaction_steps": 1,
+          "longest_exact_pair_pose_stall_ticks": 239,
+          "final_quarter_actual_com_motion_m": 0.0,
+          "whole_second_actual_com_motion_m": 0.0013118745991960168
+        }
+      }
+    }
+  ],
+  "independent_peer_review": {
+    "commit": "416fba03ceef87c1f708539928b0ed3701bfe2de",
+    "path": "docs/physics/evidence/momentum-completion-002/geometry-axis-native-review/director-review.json",
+    "scope": "Exact source, unique original120/progress/query executable identities, selected physical records;14/20 original120 records unchanged from B/AB and six changed, with114 positive checks and expected gyro controls preserved"
+  },
+  "decision": "The axis union closes the targeted60/120Hz near-miss reactions but preserves239-tick selected capsule stalls and50/504 progress adversity. Both independent variants are rejected; D055 portable application pair remains selected.",
+  "limits": [
+    "All original populations and thresholds unchanged; original120/990 and additional504/216 remain distinct",
+    "D047 has no matched progress504 execution; comparison of progress checks is explicitly against B/AB",
+    "Native query and complete geometry-axis/projection counters cover original198/990 only. Counts represent actual calls, not GJK inner iterations; matched runtime includes all executed work. These are not candidate-discovery counts or app/frame time",
+    "Each timing ratio compares its candidate and D047 on one worker; B+C and A+B+C used different workers, so their absolute times and ratios are not a matched inter-variant speed ranking",
+    "No complete CCD held-time claim from uninstrumented records; D059 observer-only actual held-time measurement belongs to frozenB, not C",
+    "Both initial E0689 compiler failures remain at ci-causal-010-first-build with complete source inventories",
+    "Positive current capsule gap does not prove the endpoint GJK Impact classification false under angular motion; the demonstrated certificate direction insufficiency and remaining C stalls are retained separately"
+  ]
+}
