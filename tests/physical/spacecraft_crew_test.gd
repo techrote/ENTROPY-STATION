@@ -312,7 +312,42 @@ func distant_origin_guard_test() -> void:
             host.queue_free()
             await process_frame
 
+func crew_geometry_admission_tests(dimensions: int) -> void:
+    var body: Variant = SHIP3.new() if dimensions == 3 else SHIP2.new()
+    body.configure("utility_shuttle", "crew:geometry:" + str(dimensions))
+    body.collision_layer = 0
+    body.collision_mask = 0
+    body.model.command.assist = false
+    root.add_child(body)
+    var label: String = str(dimensions) + "d:geometry:"
+    var supplied: Dictionary = actor_record("crew:geometry-actor", dimensions, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Quaternion.IDENTITY)
+    var baseline: String = JSON.stringify(body.export_physical_state())
+    var native_before: Dictionary = native_velocities(body, dimensions)
+    var cases: Array = [
+        {"status": "compact_geometry_not_represented", "height_m": 1.15, "com_local_m": [0.0, -0.325, 0.0]},
+        {"status": "physical_shape_not_settled", "height_m": 1.8, "com_local_m": [0.0, 0.0, 0.0]},
+        "standing_settled",
+        {"status": "standing_settled", "height_m": 1.8, "com_local_m": [0.0, -0.325, 0.0]},
+        {"status": "standing_settled", "height_m": "1.8", "com_local_m": [0.0, 0.0, 0.0]},
+        {"status": "standing_settled", "height_m": NAN, "com_local_m": [0.0, 0.0, 0.0]},
+        {"status": "standing_settled", "height_m": 1.8, "com_local_m": [0.0, 0.0]},
+        {"status": "unknown", "height_m": 1.8, "com_local_m": [0.0, 0.0, 0.0]}]
+    for i in range(cases.size()):
+        supplied.state["physical_geometry"] = cases[i]
+        var receipt: Dictionary = body.board("crew:geometry-actor", 0, supplied)
+        check(not bool(receipt.accepted) and receipt.reason in ["crew_geometry_not_represented", "invalid_crew_geometry"], label + "unsupported_rejected:" + str(i))
+        check(body.mass == 2400.0 and body.occupant_id.is_empty() and JSON.stringify(body.export_physical_state()) == baseline and native_velocities(body, dimensions) == native_before,
+            label + "rejection_is_atomic:" + str(i))
+    supplied.state["physical_geometry"] = {"status": "standing_settled", "height_m": 1.8, "com_local_m": [0.0, 0.0, 0.0]}
+    check(bool(body.board("crew:geometry-actor", 0, supplied).accepted), label + "standing_metadata_accepted")
+    check(body.mass == 2500.0 and body.occupant_id == "crew:geometry-actor", label + "standing_crew_mass_committed")
+    check(bool(body.cancel_boarding("crew:geometry-actor", 0).accepted) and body.mass == 2400.0, label + "standing_capture_reversible")
+    body.queue_free()
+    await process_frame
+
 func _run() -> void:
+    await crew_geometry_admission_tests(2)
+    await crew_geometry_admission_tests(3)
     await dimension_tests(2)
     await dimension_tests(3)
     await docked_frame_test()

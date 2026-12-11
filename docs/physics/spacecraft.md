@@ -376,3 +376,19 @@ reserve a transaction ID, stage a module, alter mass or publish native propertie
 The assembly suite retains adverse coercion cases and then commits the same
 legitimate transaction successfully. Mission003 continues to own approval,
 inventory and resource transactions.
+
+## Explicit actor geometry at the boarding boundary
+
+Both vessel adapters use `crew_payload.read` before changing occupancy, mass,
+inertia or native velocity. If an actor snapshot includes
+`state.physical_geometry`, that metadata must identify `standing_settled`,
+a positive finite `height_m`, and a finite `com_local_m` at the supported
+actor origin (within 10 micrometres). Explicit compact geometry, a pending shape
+update, an offset COM or malformed metadata is rejected transactionally.
+This restriction reflects the current crew momentum representation: it uses the
+snapshot pose origin as the incoming COM and does not reconstruct compact actor
+shapes. Old callers that omit this optional metadata retain the existing API.
+The actor adapter separately checks its live geometry before admitting boarding
+or transfer; the ship guard provides the same boundary for direct callers.
+The crew suite exercises rejected metadata in both domains and then boards and
+rolls back a valid standing payload.
