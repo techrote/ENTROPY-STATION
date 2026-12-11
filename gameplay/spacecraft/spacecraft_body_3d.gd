@@ -236,3 +236,6 @@ func import_physical_state(state: Dictionary) -> void:
     model.last_tick = int(state.get("last_tick", -1))
     _applied_transactions = state.get("applied_transactions", {}).duplicate(true)
     _apply_mass_properties()
+
+func can_transfer_domain(_destination_domain: String) -> bool:
+    return not docked and _pending_construction.is_empty() and int(get_meta("es_mechanical_links", 0)) == 0 and principal_to_hull.is_equal_approx(Basis.IDENTITY)
