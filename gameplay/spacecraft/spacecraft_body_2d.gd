@@ -275,6 +275,9 @@ func export_physical_state() -> Variant:
         return null
     return STATE_CODEC.pack(model, occupant_id, crew_payload, _applied_transactions)
 
+func validate_physical_record(record: Dictionary) -> bool:
+    return _configured and STATE_CODEC.validate_physical_record(record, 2)
+
 func import_physical_state(state: Dictionary) -> bool:
     if not _configured:
         return false
