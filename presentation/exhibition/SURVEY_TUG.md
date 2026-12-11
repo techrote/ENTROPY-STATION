@@ -219,3 +219,16 @@ Corrected evidence: branch
 contains an offline `index.html`, all original PNGs and `tug_render.json`;
 `functional/tug_smoke.json` and the outer qualification receipt retain the
 lifecycle, exact-source and adverse-result context.
+
+Final bounded-alias controller source
+`32ebcce832de6808962d6ee97c513decc8fff46e`, tree
+`f042789bd3cecd85ad02a422f3f387ce645016d5`, passed **91 actual headless
+checks** in [run 48701547227](https://github.com/techrote/ENTROPY-STATION/actions/runs/48701547227),
+job `149702114254`, with zero engine errors and clean canonical source. The
+additional gate exercises exact two-ID mapping, caller immutability, rejection
+before fixture retirement, quality rebuilds with aliased names, and actual
+turnover through the 128-nozzle identity cap. Fixture identities remain stable.
+This focused controller qualification deliberately did not repeat unchanged
+appearance captures; the corrected source-8826 rendered evidence above remains
+separately identified, and cumulative exhibition integration must qualify its
+own exact selected source.
