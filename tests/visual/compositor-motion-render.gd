@@ -167,8 +167,8 @@ func _pixel(image: Image, point: Vector3) -> Color:
 	return image.get_pixel(clampi(int(target.x), 0, image.get_width() - 1), clampi(int(target.y), 0, image.get_height() - 1))
 
 func _eroded(image: Image, point: Vector2i, opaque: bool) -> bool:
-	for dy in range(-6, 7, 3):
-		for dx in range(-6, 7, 3):
+	for dy in range(-18, 19, 3):
+		for dx in range(-18, 19, 3):
 			var alpha: float = image.get_pixel(point.x + dx, point.y + dy).a
 			if (opaque and alpha < 0.95) or (not opaque and alpha > 0.04):
 				return false
@@ -183,7 +183,7 @@ func _find_crossing(mask: Image) -> Dictionary:
 			for distance: int in [32, 64, 96, 128]:
 				var clear := Vector2i(x + distance, y)
 				if _eroded(mask, clear, false):
-					return {"opaque": opaque, "clear": clear, "erosion_radius_px": 6}
+					return {"opaque": opaque, "clear": clear, "erosion_radius_px": 18}
 	return {}
 
 func _actor() -> MeshInstance3D:
@@ -402,7 +402,7 @@ func _run() -> void:
 	_check(_difference(_pixel(front.pixels, marker.position), Color.CYAN) < 0.06, "same marker in front remains visible across opaque architecture")
 	observations["foreground_crossing"] = {"source_layer_id": foreground.id, "source_alpha_path": foreground.albedo,
 		"opaque_source_pixel": [opaque.x, opaque.y], "aperture_source_pixel": [clear.x, clear.y],
-		"erosion_radius_px": 6, "foreground_z_m": plane_z, "rear_marker_z_m": plane_z - 0.75,
+		"erosion_radius_px": 18, "foreground_z_m": plane_z, "rear_marker_z_m": plane_z - 0.75,
 		"front_marker_z_m": plane_z + 0.75, "front_control_file": front.file}
 	_write_viewer()
 	_finish()
