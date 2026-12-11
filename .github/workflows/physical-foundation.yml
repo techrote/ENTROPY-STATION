@@ -18,18 +18,32 @@ jobs:
         os: [ubuntu-24.04, windows-2025]
         engine: [4.7.2-stable, 4.8-stable]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Preserve foundation contracts
-        run: python tools/validate_foundation.py
-      - name: Verify archives and qualify actual dual backends
-        run: python tools/physical/qualify.py --engine ${{ matrix.engine }} --suite engine --suite actors --suite spacecraft --output artifacts/physical
-      - name: Retain exact source evidence, including failures
+      - name: Preserve foundation contracts and verify orchestration source
+        run: |
+          python tools/validate_foundation.py
+          python -m compileall -q tools/physical tests/physical
+          python -m unittest discover -s tests/physical -p "test_*.py" -v
+      - name: Authenticate dependencies and run complete physical program
+        run: python tools/physical/qualify.py --engine ${{ matrix.engine }} --stage "${{ runner.temp }}/es-physical-stage" --output artifacts/physical/core
+      - name: Long-duration support, attachment cycles and retained momentum experiments
+        if: ${{ always() && !cancelled() }}
+        run: python tools/physical/extended_qualification.py --stage "${{ runner.temp }}/es-physical-stage" --output artifacts/physical/extended
+      - name: Render the cumulative expedition with normal timing
+        if: ${{ always() && !cancelled() && runner.os == 'Linux' }}
+        run: python tools/physical/render_evidence.py --stage "${{ runner.temp }}/es-physical-stage" --output artifacts/physical/rendered
+      - name: Export and run native portable from a fresh extraction
+        if: ${{ always() && !cancelled() }}
+        run: python tools/physical/package_evaluator.py --engine ${{ matrix.engine }} --stage "${{ runner.temp }}/es-physical-stage" --output artifacts/portable
+      - name: Retain exact source, numerical, rendered and exported evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: physical-${{ matrix.os }}-${{ matrix.engine }}
-          path: artifacts/physical
+          path: |
+            artifacts/physical
+            artifacts/portable
           if-no-files-found: error
           retention-days: 30

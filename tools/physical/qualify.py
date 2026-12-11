@@ -79,12 +79,16 @@ def main() -> int:
                 log=(args.output/"collision-adverse.log").read_text(encoding="utf-8",errors="replace")
                 try:
                     row["result"]=inspect_marker(log,"engine_collision_adverse")
-                    report["collision_suitability"]="FAIL" if row["result"]["failures"] else "BOUNDED_CASES_PASS"
+                    clean_process=row["returncode"]==0 and not row.get("timed_out") and not row["script_errors"]
+                    report["collision_suitability"]="FAIL" if row["result"]["failures"] else ("BOUNDED_CASES_PASS" if clean_process else "INCOMPLETE")
                 except (ValueError,TypeError) as exc:
                     row["marker_error"]=str(exc)
                     report["collision_suitability"]="INCOMPLETE"
                 row["original_nonzero_exit_retained"]=row["returncode"]!=0
                 report["collision_probe"]=row
+            elif wanted==REQUIRED:
+                report["collision_suitability"]="INCOMPLETE"
+                report["collision_probe"]={"error":"Expected adverse collision probe is missing","pass":False}
             for path in (stage/"artifacts/physical").glob("engine-collision-adverse-*.json"):
                 shutil.copy2(path,args.output/path.name)
         for name in ["physical-stage.json","physical-source-files.json","import-metadata-layout.json"]:

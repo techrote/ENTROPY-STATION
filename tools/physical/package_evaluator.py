@@ -9,6 +9,7 @@ import shutil
 import tempfile
 import zipfile
 from install_dependencies import install_templates
+import audit_licenses
 from run_lab import stage_project,run_logged,record_import_metadata,sha256,ROOT
 from stage_integrity import verify_stage
 
@@ -77,6 +78,9 @@ def main() -> int:
     product.mkdir()
     try:
         report["stage_integrity_before_export"]=verify_stage(stage)
+        report["derived_notice_audit"]=audit_licenses.build(stage,cache/"native-notice-cache")
+        staged["derived_notice_audit"]=report["derived_notice_audit"]
+        (stage/"physical-stage.json").write_text(json.dumps(staged,indent=2)+"\n",encoding="utf-8")
         report["native_library_layout"]=namespace_export_libraries(stage,staged["dependencies"])
         templates=cache/("templates-"+args.engine)
         report["templates"]=install_templates(args.engine,cache,templates,(target,))
@@ -122,11 +126,17 @@ def main() -> int:
             shutil.copy2(stage/filename,notices/filename)
         for path in (stage/"addons/rapier").glob("LICENSE*"): shutil.copy2(path,notices/path.name)
         native_notices=stage/"addons/rapier/licenses"
-        if not native_notices.is_dir(): raise RuntimeError("Native dependency notice audit is absent")
+        report["staged_notice_verification"]=audit_licenses.verify(native_notices)
+        if report["staged_notice_verification"]["manifest_sha256"]!=report["derived_notice_audit"]["manifest_sha256"]:
+            raise RuntimeError("Staged dependency notice manifest changed")
         shutil.copytree(native_notices,notices/"Rapier-native-dependencies")
+        report["packaged_notice_verification"]=audit_licenses.verify(notices/"Rapier-native-dependencies")
+        if report["packaged_notice_verification"]["manifest_sha256"]!=report["derived_notice_audit"]["manifest_sha256"]:
+            raise RuntimeError("Packaged dependency notice manifest changed")
         shutil.copy2(stage/"artifacts/physical/Godot-embedded-notices.txt",notices/"Godot-embedded-notices.txt")
         provenance={"schema_version":1,"source":staged["source"],"engine":args.engine,"dependency_receipt":staged["dependencies"],
                     "templates":report["templates"],"native_library_layout":report["native_library_layout"],
+                    "derived_notice_audit":report["derived_notice_audit"],
                     "generated_project_sha256":sha256(stage/"project.godot"),"generated_export_presets_sha256":sha256(stage/"export_presets.cfg"),
                     "disposition":"EXPERIMENTAL_DRAFT_HOLD","owner_acceptance":"NOT_RUN"}
         (product/"PROVENANCE.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
@@ -160,6 +170,8 @@ def main() -> int:
         if target=="linux": extracted_executable.chmod(0o755)
         smoke=run_logged([str(extracted_executable),"--headless","--fixed-fps","60","--","--physical-export-smoke"],
                          args.output/"extracted-export.log",timeout=120,cwd=extracted)
+        smoke["timing_mode"]="accelerated_fixed_fps_60_export_startup_only"
+        smoke["hardware_performance_accepted"]=False
         report["checks"].append(smoke)
         log=(args.output/"extracted-export.log").read_text(encoding="utf-8",errors="replace")
         markers=[line.split("ES_EXPORTED_RESULT ",1)[1] for line in log.splitlines() if "ES_EXPORTED_RESULT " in line]
