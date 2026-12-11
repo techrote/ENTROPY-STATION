@@ -1,133 +1,173 @@
 {
-  "schema_version": 1,
-  "status": "RECONSTRUCTED_SOURCE_REQUIRES_FRESH_RUNTIME; ORIGINAL_RAW_LOGS_PENDING_RECOVERY",
-  "source_checkpoint_parent": "3e137b0fc75128b3bc1eaca6bd271aabcfd864cf",
-  "source_inventory": [
+  "schema_version": 2,
+  "status": "BOUNDED_FUNCTIONAL_QUALIFICATION_PASSED; DYNAMIC_SUPPORT_CONSERVATION_HOLD",
+  "current_qualification": {
+    "source_commit": "57654da5ec22f471542ab620c50d2aa23326df8b",
+    "source_tree": "cb9726d0143f535e06e8aa59b0fd4cb55ec756ec",
+    "actor_checkpoint": "4950532daa13aaa83903edabc5b6e31027e0b423",
+    "run_id": 48699476343,
+    "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48699476343",
+    "engine": "Godot 4.7.2 stable",
+    "extension": "Godot Rapier v0.36.1",
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "exact_results": "docs/physics/evidence/actors-57654da-both-platforms.json",
+    "source_blobs": [
+      {
+        "path": "gameplay/actors/astronaut_2d.gd",
+        "git_blob_sha": "927e7e15e13d895cbcc7c99e8237e2ce5aecb9cb"
+      },
+      {
+        "path": "gameplay/actors/astronaut_3d.gd",
+        "git_blob_sha": "59fccd64e44c4f272accd76e285f89f77ab445d7"
+      },
+      {
+        "path": "tests/physical/actors_test.gd",
+        "git_blob_sha": "dff21aa59900da2b49afc51b82c1f046005fd313"
+      }
+    ],
+    "platforms": [
+      {
+        "os": "Ubuntu 24.04",
+        "job_id": 149695125882,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48699476343/job/149695125882",
+        "script_errors": 0,
+        "actors": {
+          "checks": 429,
+          "failures": 0
+        },
+        "actors_lab": {
+          "checks": 15,
+          "failures": 0
+        },
+        "actors_soak": {
+          "checks": 21,
+          "failures": 0
+        },
+        "selected_support_adverse": {
+          "checks": 6,
+          "failures": 3
+        },
+        "isolated_support_experiment": {
+          "checks": 148,
+          "failures": 18
+        }
+      },
+      {
+        "os": "Windows 2025",
+        "job_id": 149695125894,
+        "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48699476343/job/149695125894",
+        "script_errors": 0,
+        "actors": {
+          "checks": 429,
+          "failures": 0
+        },
+        "actors_lab": {
+          "checks": 15,
+          "failures": 0
+        },
+        "actors_soak": {
+          "checks": 21,
+          "failures": 0
+        },
+        "selected_support_adverse": {
+          "checks": 6,
+          "failures": 3
+        },
+        "isolated_support_experiment": {
+          "checks": 148,
+          "failures": 18
+        }
+      }
+    ],
+    "native_pose_response_maxima": {
+      "position_error_m": 0,
+      "basis_axis_error": 2.98023223876953e-8,
+      "unit_velocity_increment_error_m_s": 0,
+      "angular_impulse_error_nms": 7.56298163651081e-7,
+      "observations_per_platform": 12,
+      "masses_kg": [
+        200,
+        60
+      ],
+      "modes": [
+        "active",
+        "inactive/reactivated",
+        "seated/disembarked"
+      ]
+    },
+    "geometry_admission": {
+      "fresh_standing_admitted_without_extra_tick": true,
+      "compact_snapshot_remains_available": true,
+      "compact_or_pending_transfer_and_boarding": "rejected_before_mutation",
+      "unsupported_compact_snapshot_restore": "rejected_before_mutation",
+      "observed_compact_com_local_m": [
+        0,
+        -0.324999988079071,
+        0
+      ],
+      "settled_com_local_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    "source_scope": "Qualification belongs to these exact bytes. Future revisions require matching source identities or fresh execution."
+  },
+  "admission_boundaries": {
+    "disposition": "Experimental / Draft / HOLD",
+    "dynamic_support_conservation": "OPEN; selected adverse3/6fail and isolated18/148fail remain retained; no experimental support controller selected",
+    "godot_4_8": "NOT_QUALIFIED; stock pinned extension fails editor method binding before actor suites",
+    "owner_gpu_performance": "NOT_QUALIFIED; hosted/headless loop timing is not TITAN RTX gameplay throughput",
+    "human_control_feel": "OWNER_EVALUATION_REQUIRED",
+    "compact_transfer": "NOT_REPRESENTED; standing/settled geometry required",
+    "articulated_character": "CAPSULE_ACTOR_FOUNDATION; full articulated ragdoll is not claimed"
+  },
+  "retained_evidence": [
     {
-      "path": "gameplay/actors/astronaut_2d.gd",
-      "sha256": "0bb75df79002d8fb1b7a0b86f627b2d596e776343c5722a4390704a1c8df4782",
-      "bytes": 23922
+      "path": "docs/physics/evidence/actors-e220-windows472.json",
+      "scope": "fresh reconstructed-source Windows runtime; old155-check actor and original support experiment"
     },
     {
-      "path": "gameplay/actors/astronaut_3d.gd",
-      "sha256": "4208aa7d20eb21d4a82a7e0a86df8a5c355466a3f53a5237dfdd174919ce002a",
-      "bytes": 22120
+      "path": "docs/physics/evidence/actors-e220-linux472.json",
+      "scope": "matching Linux runtime"
     },
     {
-      "path": "gameplay/actors/actor_session.gd",
-      "sha256": "da45e7235e4c5cc07330a6378ee2c77bdad0b67509973a7d655613b9134e6fa1",
-      "bytes": 7213
+      "path": "docs/physics/evidence/actors-612490-both-platforms.json",
+      "scope": "297-check canonical-host actor admission"
     },
     {
-      "path": "gameplay/actors/astronaut_motor.gd",
-      "sha256": "e192ca066f6ea58a828032d86cf9756772ef65b30af459e904b5f5504316e27a",
-      "bytes": 6717
+      "path": "docs/physics/evidence/actors-beb369-both-platforms.json",
+      "scope": "36-check support telemetry and independent controls;8 retained failures"
     },
     {
-      "path": "gameplay/actors/control_profile.gd",
-      "sha256": "6e96fb3fb8a6ded93895f9b657396d34eee60799be4e1e467f8884c79f935317",
-      "bytes": 1604
+      "path": "docs/physics/evidence/actors-0be4f57-both-platforms.json",
+      "scope": "148-check timestep/contact/import probes;26 retained failures before pose correction"
     },
     {
-      "path": "tests/physical/actors_test.gd",
-      "sha256": "a3fc35a277a6fa31d51e388df5bb7ec1e1ff8effa87bccb4f772a88ea1a913d0",
-      "bytes": 29390
+      "path": "docs/physics/evidence/actors-57654da-both-platforms.json",
+      "scope": "current429-check actor qualification and148/18 retained adverse rows"
     },
     {
-      "path": "gameplay/actors/actor_input.gd",
-      "sha256": "ac54c1fbf075966902487000e6a1687291ea3e469d9d11a32af194816ae25aa5",
-      "bytes": 4028
-    },
-    {
-      "path": "scenes/laboratories/physical/actors_lab.gd",
-      "sha256": "32bcf24894d9476fda6fbbb366f0e84d61daacf90464d49923d314084fab43c0",
-      "bytes": 14264
-    },
-    {
-      "path": "gameplay/equipment/physical_tether.gd",
-      "sha256": "8351d05188503d0faba7dd1c455ac99cff6f79bf883ba236430a911c492c486b",
-      "bytes": 3069
-    },
-    {
-      "path": "scenes/laboratories/physical/actors_lab.tscn",
-      "sha256": "ebb0bab65d5079c9972f3ce3eef62e721c13187e606d7dfff0daef8d9fe656e9",
-      "bytes": 199
-    },
-    {
-      "path": "tests/physical/actors_soak.gd",
-      "sha256": "bba16a13632f7a20f3663090e99c884068e4839013842114563b44b43b831f3f",
-      "bytes": 13827
-    },
-    {
-      "path": "tests/physical/actors_lab_smoke.gd",
-      "sha256": "4eed8b0c7b56fcb4e4e42fa68875d4678878781fe0c565f4119ca14cfca9be5c",
-      "bytes": 2519
-    },
-    {
-      "path": "tests/physical/actors_support_momentum.gd",
-      "sha256": "b6c51cbb4c01592967848bcb5557296a3f4a77b272fbe6ae10e69548dc2ed43f",
-      "bytes": 3338
-    },
-    {
-      "path": "docs/physics/actors.md",
-      "sha256": "82cadb48c476471c3f22886890a59b937347633491dc6c6835122c2100b1a08d",
-      "bytes": 12392
+      "path": "docs/physics/actors-support-angular-investigation.md",
+      "scope": "causal investigation and pinned source interpretation; thresholds unchanged"
     },
     {
       "path": "docs/physics/actors-donor-provenance.json",
-      "sha256": "a8c33b6ec8efae96f73cd96c5e8b17b8e465ab29b29c2ceb65cb1690d3328c56",
-      "bytes": 3963
+      "scope": "original implementation and behavioral-reference provenance"
     }
   ],
-  "observations": {
-    "actors": {
-      "checks": 157,
-      "failures": 0,
-      "implementation_commit": "dc745edd91b6256a6c5581d8b85958c9dc006a5a",
-      "backend_2d": "RapierPhysicsServer2D",
-      "backend_3d": "RapierPhysicsServer3D"
-    },
-    "actors_soak": {
-      "checks": 21,
-      "failures": 0,
-      "actual_ticks": 43430,
-      "simulated_seconds": 723.833333333333,
-      "support_ticks": 36000,
-      "support_seconds": 600,
-      "maximum_relative_offset_m": [
-        0.0305775068700314,
-        0.0110779516398907
-      ],
-      "tether_cycles_per_domain": 120,
-      "maximum_pair_momentum_kg_m_s": [
-        0.00000274181365966797,
-        0.00000274181365966797
-      ]
-    },
-    "retained_dynamic_support_failure": {
-      "checks": 162,
-      "failures": 3,
-      "pair_linear_momentum_kg_m_s": [
-        23.3164329528809,
-        23.3280849456787
-      ],
-      "pair_angular_momentum_kg_m2_s": [
-        384.103486185035,
-        374.838928222656
-      ],
-      "status": "OPEN_NOT_FIXED; callback-order force timing and missing support force torque couple require isolation and tests in both creation orders"
-    }
+  "historical_reconstruction": {
+    "status": "HISTORICAL_ONLY; DO_NOT_ATTRIBUTE_TO_CURRENT_SOURCE",
+    "preserved_original_file": "docs/physics/evidence/actors-evidence-index-reconstruction-historical.json",
+    "original_git_blob_sha": "686cab78517aad6da59688172185962b0fced228",
+    "preservation": "Entire original index retained verbatim, including157-check observation, historical source inventory, outage limitations and prior adverse cases."
   },
-  "limitations": [
-    "Historical values transcribed from prior tool outputs; raw log byte hashes not available after executor outage.",
-    "No historical pass is attributed to these reconstructed bytes.",
-    "Free dynamic-support conservation diagnostic remains open and is not suppressed.",
-    "Headless whole-loop cost is not hardware-rendered throughput acceptance."
-  ],
   "commands": [
     "godot --headless --path STAGED_PROJECT --script tests/physical/actors_test.gd",
     "godot --headless --path STAGED_PROJECT --script tests/physical/actors_lab_smoke.gd",
     "godot --headless --fixed-fps 60 --path STAGED_PROJECT --script tests/physical/actors_soak.gd",
-    "godot --headless --fixed-fps 60 --path STAGED_PROJECT --script tests/physical/actors_support_momentum.gd"
+    "godot --headless --fixed-fps 60 --path STAGED_PROJECT --script tests/physical/actors_support_momentum.gd",
+    "godot --headless --fixed-fps 60 --path STAGED_PROJECT --script tests/physical/actors_support_exchange_experiment.gd"
   ]
 }
