@@ -30,6 +30,8 @@ func body2(pos: Vector2, radius: float = 0.5, layer: int = 1) -> RigidBody2D:
 	body.mass = 2.0
 	body.inertia = 2.0 * PPM * PPM
 	body.gravity_scale = 0.0
+	body.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 	body.linear_damp = 0.0
 	body.angular_damp = 0.0
 	body.can_sleep = false
@@ -51,6 +53,8 @@ func body3(pos: Vector3, radius: float = 0.5, layer: int = 1) -> RigidBody3D:
 	body.mass = 2.0
 	body.inertia = Vector3.ONE * 2.0
 	body.gravity_scale = 0.0
+	body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
 	body.linear_damp = 0.0
 	body.angular_damp = 0.0
 	body.can_sleep = false

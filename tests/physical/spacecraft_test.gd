@@ -1,0 +1,236 @@
+extends SceneTree
+## Pure mass/allocation checks plus actual backend thrust, docking and tow tests.
+
+const DEFINITIONS = preload("res://gameplay/spacecraft/spacecraft_definition.gd")
+const MODEL = preload("res://gameplay/spacecraft/spacecraft_model.gd")
+const SHIP3 = preload("res://gameplay/spacecraft/spacecraft_body_3d.gd")
+const SHIP2 = preload("res://gameplay/spacecraft/spacecraft_body_2d.gd")
+const LINKS = preload("res://gameplay/spacecraft/mechanical_links.gd")
+var checks: int = 0
+var failures: int = 0
+var metrics: Dictionary = {}
+var retained_failures: Array[String] = []
+
+func _initialize() -> void:
+    call_deferred("_run")
+
+func check(condition: bool, label: String) -> void:
+    checks += 1
+    if not condition:
+        failures += 1
+        retained_failures.append(label)
+        push_error("SPACECRAFT: " + label)
+
+func close(a: float, b: float, tolerance: float) -> bool:
+    return absf(a - b) <= tolerance
+
+func basis_error(a: Basis, b: Basis) -> float:
+    return maxf((a.x - b.x).length(), maxf((a.y - b.y).length(), (a.z - b.z).length()))
+
+func command(translation: Vector3, sequence: int = 1, assist: bool = false) -> Dictionary:
+    return {"generation": 0, "sequence": sequence, "tick": sequence, "translation": translation, "rotation": Vector3.ZERO, "assist": assist, "brake": false}
+
+func pure_tests() -> void:
+    var speeds: Dictionary = {}
+    for vessel_id in DEFINITIONS.ids():
+        var definition: Dictionary = DEFINITIONS.make(vessel_id)
+        check(DEFINITIONS.validate(definition).is_empty(), "definition:" + vessel_id)
+        var model = MODEL.new()
+        check(model.configure(vessel_id), "configure:" + vessel_id)
+        var props: Dictionary = model.mass_properties
+        check(float(props.mass_kg) > 0.0 and (props.center_of_mass_m as Vector3).length() < 0.000001, "symmetric_COM:" + vessel_id)
+        var inertia: Vector3 = props.principal_inertia_kg_m2
+        check(minf(inertia.x, minf(inertia.y, inertia.z)) > 0.0, "positive_inertia:" + vessel_id)
+        speeds[str(definition.speed_m_s)] = true
+    check(speeds.size() == 5, "five_distinct_flight_envelopes")
+    var model = MODEL.new()
+    model.configure("utility_shuttle")
+    var definition: Dictionary = model.definition
+    var dimensions: Vector3 = definition.size_m
+    var expected_izz: float = float(model.mass_properties.mass_kg) * (dimensions.x * dimensions.x + dimensions.y * dimensions.y) / 12.0
+    check(close((model.mass_properties.tensor_kg_m2 as Basis).z.z, expected_izz, 0.001), "analytic_box_inertia")
+    check(not bool(model.submit({"generation": 99, "sequence": 1, "tick": 1}, 0).accepted), "stale_command_rejected")
+    check(bool(model.submit(command(Vector3(0.3, 0, 0)), 0).accepted), "fresh_command_accepted")
+    check(not bool(model.submit(command(Vector3(0.3, 0, 0)), 0).accepted), "duplicate_command_rejected")
+    var initial_energy: float = model.energy_j
+    var first: Dictionary = model.step(1.0 / 60.0, Vector3.ZERO, Vector3.ZERO)
+    var initial_force: float = first.force_n.length()
+    var energy_used: float = float(first.energy_used_j)
+    var result: Dictionary = first
+    for i in range(240):
+        result = model.step(1.0 / 60.0, Vector3.ZERO, Vector3.ZERO)
+        energy_used += float(result.energy_used_j)
+    var target_force: float = float(model.mass_properties.mass_kg) * float(definition.acceleration_m_s2.x) * 0.3
+    check(absf(result.force_n.x - target_force) < target_force * 0.01, "bounded_allocator_translation")
+    check(result.torque_nm.length() < 0.5, "balanced_thrust_negligible_torque")
+    check(initial_force < result.force_n.length() * 0.2, "spool_response_not_instant")
+    check(close(initial_energy - model.energy_j, energy_used, 0.001), "energy_ledger")
+    model.energy_j = 1.0
+    result = model.step(0.1, Vector3.ZERO, Vector3.ZERO)
+    check(close(model.energy_j, 0.0, 0.000001) and close(result.energy_used_j, 1.0, 0.000001), "finite_energy_depletion")
+    result = model.step(0.1, Vector3.ZERO, Vector3.ZERO)
+    check(result.force_n.length() < 0.000001, "empty_energy_no_thrust")
+    var damaged = MODEL.new()
+    damaged.configure("utility_shuttle")
+    for nozzle in damaged.definition.thrusters:
+        if nozzle.direction.x < -0.5:
+            damaged.set_thruster_enabled(nozzle.id, false)
+    damaged.submit(command(Vector3(-1, 0, 0)), 0)
+    for i in range(120):
+        result = damaged.step(1.0 / 60.0, Vector3.ZERO, Vector3.ZERO)
+    check(absf(result.force_n.x) < 0.001, "disabled_nozzles_cannot_invent_reverse_thrust")
+    var modules: Array = definition.modules.duplicate(true)
+    modules.append({"id": "cargo", "mass_kg": 600.0, "position_m": Vector3(3, 2, 1), "size_m": Vector3(1, 1, 1)})
+    var asymmetric: Dictionary = MODEL.calculate_mass_properties(modules)
+    check((asymmetric.center_of_mass_m as Vector3).distance_to(Vector3(0.6, 0.4, 0.2)) < 0.000001, "asymmetric_mass_COM")
+    var axes: Basis = asymmetric.principal_to_hull
+    var diagonal := Basis.from_scale(asymmetric.principal_inertia_kg_m2)
+    check(basis_error(axes * diagonal * axes.transposed(), asymmetric.tensor_kg_m2) < 0.001, "full_tensor_principal_reconstruction")
+    check(absf(axes.determinant() - 1.0) < 0.000001, "principal_frame_right_handed")
+    metrics["box_inertia_kg_m2"] = expected_izz
+    metrics["mass_kg_with_cargo"] = asymmetric.mass_kg
+    metrics["principal_tensor_error"] = basis_error(axes * diagonal * axes.transposed(), asymmetric.tensor_kg_m2)
+
+func make_test_body(position_m: Vector3, body_mass: float = 100.0) -> RigidBody3D:
+    var body := RigidBody3D.new()
+    body.mass = body_mass
+    body.gravity_scale = 0.0
+    body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+    body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+    body.linear_damp = 0.0
+    body.angular_damp = 0.0
+    body.can_sleep = false
+    body.collision_layer = 8
+    body.collision_mask = 0
+    var collider := CollisionShape3D.new()
+    var sphere := SphereShape3D.new()
+    sphere.radius = 0.25
+    collider.shape = sphere
+    body.add_child(collider)
+    root.add_child(body)
+    body.global_position = position_m
+    return body
+
+func ticks(count: int) -> void:
+    for i in range(count):
+        await physics_frame
+        await process_frame
+
+func runtime_tests() -> void:
+    var ship3 = SHIP3.new()
+    check(ship3.configure("utility_shuttle", "test:ship3"), "3d_body_configured")
+    root.add_child(ship3)
+    ship3.global_position = Vector3(100, 0, 0)
+    var ship2 = SHIP2.new()
+    check(ship2.configure("utility_shuttle", "test:ship2"), "2d_body_configured")
+    root.add_child(ship2)
+    ship2.global_position = Vector2(-12000, 0)
+    ship3.submit_command(command(Vector3(0.4, 0, 0)))
+    ship2.submit_command(command(Vector3(0.4, 0, 0)))
+    var expected3 := Vector3.ZERO
+    var expected2 := Vector3.ZERO
+    var physics_costs: Array[float] = []
+    for i in range(120):
+        await physics_frame
+        await process_frame
+        if not ship3.model.last_result.is_empty():
+            expected3 += ship3.hull_basis() * (ship3.model.last_result.force_n as Vector3) / ship3.mass / 60.0
+        if not ship2.model.last_result.is_empty():
+            expected2 += ship2.hull_basis() * (ship2.model.last_result.force_n as Vector3) / ship2.mass / 60.0
+        physics_costs.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
+    var observed3: Vector3 = ship3.linear_velocity
+    var observed2: Vector3 = ship2.snapshot().linear_velocity_m_s
+    check(observed3.distance_to(expected3) < 0.08, "3d_real_force_integral")
+    check(observed2.distance_to(expected2) < 0.08, "2d_real_force_integral_SI")
+    check(observed3.distance_to(observed2) < 0.1, "2d_3d_thrust_unit_equivalence")
+    metrics["3d_velocity_m_s"] = [observed3.x, observed3.y, observed3.z]
+    metrics["3d_force_integral_error_m_s"] = observed3.distance_to(expected3)
+    metrics["2d_force_integral_error_m_s"] = observed2.distance_to(expected2)
+    physics_costs.sort()
+    metrics["physics_process_p50_ms"] = physics_costs[60]
+    metrics["physics_process_p95_ms"] = physics_costs[114]
+    metrics["physics_process_p99_ms"] = physics_costs[118]
+    check(bool(ship3.board("test:astronaut", 0).accepted), "boarding")
+    check(not bool(ship3.board("test:second", 0).accepted), "exclusive_occupancy")
+    check(not bool(ship3.disembark("test:second", 0).accepted), "wrong_actor_cannot_disembark")
+    check(bool(ship3.disembark("test:astronaut", 0).accepted), "disembark_velocity_receipt")
+    ship3.model.stop()
+    ship2.model.stop()
+    ship3.queue_free()
+    ship2.queue_free()
+    await process_frame
+    var links = LINKS.new()
+    root.add_child(links)
+    var tug: RigidBody3D = make_test_body(Vector3(0, 0, 60))
+    var cargo: RigidBody3D = make_test_body(Vector3(6, 0, 60))
+    var tow: Dictionary = links.attach_tow(tug, cargo, Vector3.ZERO, Vector3.ZERO, 4.0,
+        {"stiffness_n_m": 200.0, "damping_n_s_m": 50.0, "break_force_n": 5000.0})
+    check(bool(tow.accepted), "tow_attach")
+    await ticks(60)
+    var total_momentum: Vector3 = tug.linear_velocity * tug.mass + cargo.linear_velocity * cargo.mass
+    check(total_momentum.length() < 0.02, "tow_equal_opposite_momentum")
+    check(tug.global_position.distance_to(cargo.global_position) < 5.5, "tow_pulls_real_bodies")
+    check(bool(links.release_tow(tow.tow_id).accepted), "tow_release")
+    metrics["tow_momentum_error_kg_m_s"] = total_momentum.length()
+    tug.queue_free()
+    cargo.queue_free()
+    await process_frame
+    var dock_ship = SHIP3.new()
+    dock_ship.configure("utility_shuttle", "test:docking")
+    dock_ship.model.command.assist = false
+    root.add_child(dock_ship)
+    dock_ship.global_position = Vector3(0, 0, 100)
+    var anchor := StaticBody3D.new()
+    root.add_child(anchor)
+    anchor.global_position = dock_ship.global_position
+    await ticks(2)
+    dock_ship.linear_velocity = Vector3(3, 0, 0)
+    check(not bool(links.request_dock(dock_ship, anchor).accepted), "fast_docking_rejected")
+    dock_ship.linear_velocity = Vector3.ZERO
+    await ticks(2)
+    var dock: Dictionary = links.request_dock(dock_ship, anchor)
+    check(bool(dock.accepted), "physical_docking_joint")
+    check(not dock_ship.can_transfer_domain("2d"), "docking_blocks_transfer")
+    var dock_origin: Vector3 = dock_ship.global_position
+    dock_ship.apply_central_impulse(Vector3(2400, 0, 0))
+    await ticks(60)
+    var drift: float = dock_ship.global_position.distance_to(dock_origin)
+    check(drift < 0.25, "fixed_joint_holds_impulse")
+    metrics["dock_drift_m"] = drift
+    check(bool(links.release_dock(dock_ship).accepted), "dock_reversible")
+    await ticks(2)
+    dock_ship.apply_central_impulse(Vector3(2400, 0, 0))
+    var released_position: Vector3 = dock_ship.global_position
+    await ticks(30)
+    check(dock_ship.global_position.distance_to(released_position) > 0.25, "released_ship_moves")
+    dock_ship.linear_velocity = Vector3(2, 0, 0)
+    dock_ship.angular_velocity = Vector3.ZERO
+    dock_ship.model.command.assist = false
+    var old_mass: float = dock_ship.mass
+    var construction: Dictionary = {"approved": true, "transaction_id": "test:attach", "entity_id": dock_ship.entity_id,
+        "expected_generation": 0, "operation": "attach_module",
+        "module": {"id": "salvage", "kind": "cargo", "mass_kg": 600.0, "position_m": Vector3(3, 2, 1), "size_m": Vector3.ONE},
+        "incoming_linear_velocity_m_s": Vector3(2, 0, 0), "incoming_angular_velocity_rad_s": Vector3.ZERO}
+    check(bool(dock_ship.queue_construction(construction).accepted), "approved_assembly_staged")
+    check(not bool(dock_ship.queue_construction(construction).accepted), "duplicate_assembly_rejected")
+    await ticks(3)
+    check(close(dock_ship.mass, old_mass + 600.0, 0.0001), "real_assembly_mass_update")
+    check(dock_ship.linear_velocity.distance_to(Vector3(2, 0, 0)) < 0.02, "assembly_linear_momentum_preserved")
+    check(dock_ship.angular_velocity.length() < 0.02, "comoving_cargo_no_spurious_spin")
+    check(not dock_ship.can_transfer_domain("2d"), "off_axis_principal_transfer_explicitly_rejected")
+    var props: Dictionary = dock_ship.model.mass_properties
+    var reconstructed: Basis = dock_ship.principal_to_hull * Basis.from_scale(dock_ship.inertia) * dock_ship.principal_to_hull.transposed()
+    check(basis_error(reconstructed, props.tensor_kg_m2) < 0.01, "actual_body_full_tensor")
+    dock_ship.queue_free()
+    anchor.queue_free()
+    links.queue_free()
+    await process_frame
+
+func _run() -> void:
+    pure_tests()
+    await runtime_tests()
+    var result: Dictionary = {"suite": "spacecraft", "checks": checks, "failures": failures,
+        "backend_2d": PhysicsServer2D.get_class(), "backend_3d": PhysicsServer3D.get_class(),
+        "metrics": metrics, "retained_failures": retained_failures, "evidence_class": "headless_functional_not_hardware_performance"}
+    print("ES_PHYSICAL_RESULT " + JSON.stringify(result))
+    quit(0 if failures == 0 else 1)

@@ -29,7 +29,9 @@ def main() -> int:
     report = {"schema_version": 1, "status": "RUNNING",
               "engine": args.engine, "platform": platform.platform(),
               "evidence_class": "headless_functional",
-              "hardware_performance_accepted": False, "suites": [], "failures": []}
+              "hardware_performance_accepted": False, "suites": [], "failures": [],
+              "requested_suites": args.suite or sorted(REQUIRED),
+              "complete_program": set(args.suite or REQUIRED) == REQUIRED}
     stage = args.stage or Path(tempfile.mkdtemp(prefix="entropy-qualification-"))
     try:
         prepared = stage_project(stage, args.engine, args.cache)

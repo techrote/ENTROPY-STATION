@@ -75,7 +75,8 @@ func command(tick: int, generation: int, planar: bool, flying: bool) -> Dictiona
         "boots_toggle": Input.is_action_just_pressed("es_boots"),
         "assist_toggle": Input.is_action_just_pressed("es_assist"),
         "brake": Input.is_action_pressed("es_brake"),
-        "retract": Input.is_action_pressed("es_reel")}
+        "climb": planar and Input.is_action_pressed("es_forward"),
+        "reel": 1.0 if Input.is_action_pressed("es_reel") else 0.0}
 
 static func mapping_snapshot() -> Dictionary:
     var out: Dictionary = {}

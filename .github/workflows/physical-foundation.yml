@@ -24,7 +24,7 @@ jobs:
       - name: Preserve foundation contracts
         run: python tools/validate_foundation.py
       - name: Verify archives and qualify actual dual backends
-        run: python tools/physical/qualify.py --engine ${{ matrix.engine }} --suite engine --output artifacts/physical
+        run: python tools/physical/qualify.py --engine ${{ matrix.engine }} --suite engine --suite actors --suite spacecraft --output artifacts/physical
       - name: Retain exact source evidence, including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
