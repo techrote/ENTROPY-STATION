@@ -9,6 +9,33 @@ var output: String = "user://expedition_render"
 var start_us: int = 0
 var short_run: bool = false
 var causal_checks: Array = []
+var expected_pause: bool = false
+var watchdog_failed: bool = false
+
+func _process(_delta: float) -> bool:
+	if app == null or not is_instance_valid(app) or not app.running or watchdog_failed:
+		return false
+	if paused and not expected_pause:
+		watchdog_failed = true
+		call_deferred("_watchdog_stop", "unexpected_application_pause")
+	elif start_us > 0 and Time.get_ticks_usec() - start_us > 240000000:
+		watchdog_failed = true
+		call_deferred("_watchdog_stop", "rendered_route_wall_clock_limit")
+	return false
+
+func _watchdog_stop(reason: String) -> void:
+	# Observe a blocked application; never resume a rejected authority interval
+	# or mark a pending request successful to allow the walkthrough to continue.
+	failures.append({"stage": reason, "tree_paused": paused, "habitat_paused": app.habitat.paused,
+		"physical_tick": Engine.get_physics_frames(), "habitat_elapsed_s": app.habitat.elapsed_s,
+		"pending_s": app.habitat.pending_s, "message": app.message_label.text,
+		"view": app.presentation.snapshot(), "location": app.physical.location_snapshot()})
+	_write_index()
+	var pixels: Image = root.get_texture().get_image()
+	if pixels != null and not pixels.is_empty():
+		pixels.save_png(output.path_join("watchdog-application-state.png"))
+	print("ES_EXPEDITION_RENDER_RESULT ", JSON.stringify({"captures": images.size(), "failures": failures, "output": output, "hardware_acceptance": false}))
+	quit(1)
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
@@ -92,18 +119,24 @@ func _run() -> void:
 		app.field_panel.show()
 		await _capture("07-field-work", "Actual nearby-action, inventory and inspection interface")
 		app.field_panel.hide()
+		app.chart_panel.show()
+		app._refresh_hud()
+		await _capture("07b-survey-chart", "Actual body position, observed pressure and registered hatch states in the ordinary chart")
+		app.chart_panel.hide()
 		app.diagnostics.show()
 		await _capture("08-diagnostics", "Ordinary gameplay quality, physics and frame diagnostics remain accessible")
 		app.diagnostics.hide()
 		var saved: Dictionary = app.save_game()
 		if not saved.get("ok", false):
 			failures.append({"stage": "manual_checkpoint", "receipt": saved})
+		expected_pause = true
 		app.set_paused(true)
 		await _capture("09-paused-expedition", "Ordinary pause freezes physical and habitat authorities")
 		app._open_checkpoints()
 		await _capture("10-checkpoint-selection", "Ordinary committed checkpoint chooser and recovery entries")
 		app.checkpoint_panel.hide()
 		app.set_paused(false)
+		expected_pause = false
 	_finish()
 
 func _ticks(count: int) -> void:
@@ -159,6 +192,7 @@ func _capture(name_value: String, purpose: String) -> void:
 func _check_occluded_silhouette() -> void:
 	# Freeze the actual authority at the physically reached entrance. Only the
 	# optional presentation overlay changes between these rendered controls.
+	expected_pause = true
 	app.set_paused(true)
 	app.pause_panel.hide()
 	var before_pose: Vector3 = app.physical.actor_position_m()
@@ -204,10 +238,11 @@ func _check_occluded_silhouette() -> void:
 	if changed < 20:
 		failures.append({"stage": "occlusion_control", "reason": "No useful visible silhouette contribution at the actual occluded airlock", "result": result})
 	app.set_paused(false)
+	expected_pause = false
 	_write_index()
 
 func _source_hashes() -> Dictionary:
-	var paths: Array[String] = ["res://scenes/expedition/anchorage.gd", "res://physics/expedition/expedition_physics.gd", "res://gameplay/expedition/expedition_bridge.gd",
+	var paths: Array[String] = ["res://scenes/expedition/anchorage.gd", "res://scenes/expedition/chart.gd", "res://scenes/expedition/soundscape.gd", "res://physics/expedition/expedition_physics.gd", "res://gameplay/expedition/expedition_bridge.gd",
 		"res://presentation/expedition/expedition_view.gd", "res://presentation/expedition/registration.gd", "res://presentation/expedition/expedition_ship.gd",
 		"res://presentation/expedition/registered_props.gd", "res://tests/expedition/presentation_render.gd"]
 	var result: Dictionary = {}
@@ -216,6 +251,8 @@ func _source_hashes() -> Dictionary:
 		result[path] = script.source_code.sha256_text() if script != null else "unavailable"
 	var shader: Shader = load("res://presentation/expedition/occluded_silhouette.gdshader")
 	result["res://presentation/expedition/occluded_silhouette.gdshader"] = shader.code.sha256_text()
+	var deck_shader: Shader = load("res://presentation/expedition/deck_metal.gdshader")
+	result["res://presentation/expedition/deck_metal.gdshader"] = deck_shader.code.sha256_text()
 	return result
 
 func _write_index() -> void:

@@ -207,6 +207,15 @@ func submit_state(physical: Dictionary, habitat: Dictionary) -> Dictionary:
 	_refresh_habitat(habitat, changed)
 	_sync_interactions(habitat.get("interaction_points", habitat.get("interactions", [])))
 	_sync_hatches(physical.get("hatches", []))
+	if changed:
+		# A new room frame may begin halfway up a physical shaft. Frame its
+		# completed position immediately; easing from the room's ground baseline
+		# briefly hides a valid explorer at a vertical compartment boundary.
+		var follow_ship: bool = exterior and str(physical.get("control_mode", "")) == "ship"
+		var focus: Vector3 = _physical_frame * Registration.position_of(canonical_ship) if follow_ship else Registration.position_of(_completed_actor)
+		_camera_pan = _camera_target_for(focus, exterior)
+		_camera_target = _camera_pan
+		compositor.set_camera_pan(_camera_pan)
 	_refresh_visibility()
 	ready_ok = true
 	last_error = ""
@@ -441,7 +450,7 @@ func _rebuild_geometry(layout: Dictionary) -> void:
 	_clear_children(_debug_root)
 	_geometry_records.clear()
 	_hatch_nodes.clear()
-	var material: Material = RegisteredProps.material(Color("#52605b"), 0.34)
+	var material: Material = RegisteredProps.deck_material()
 	if not bool(_registration.exterior):
 		# Actual divided deck spans preserve every open shaft. A solid decorative
 		# strip over a physical hole would misrepresent the traversal surface.
@@ -548,6 +557,8 @@ func _sync_interactions(entries: Array) -> void:
 		marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		marker.no_depth_test = false
 		root.add_child(marker)
+		root.set_meta("interaction_label", marker)
+		root.set_meta("label_colour", colour)
 		_interaction_nodes[id] = root
 
 func _sync_hatches(entries: Array) -> void:
@@ -643,27 +654,67 @@ func _process(delta: float) -> void:
 		return
 	var following_ship: bool = bool(_registration.exterior) and str(_last_physical.get("control_mode", "")) == "ship"
 	var focus: Vector3 = ship.position if following_ship else actor.position
-	if bool(_registration.exterior):
-		_camera_target = Vector2(clampf(focus.x * 0.62, -8.5, 10.0), clampf(focus.y * 0.12, -1.0, 1.0))
-	else:
-		# Keep the ordinary deck framing quiet, then follow actual ascent AND
-		# descent through the 16 m / 14 m service shafts. A small positive-only
-		# pan cap would lose the physical explorer before a compartment crossing.
-		var vertical_travel: float = focus.y + 4.0
-		var shaft_pan: float = 0.0 if absf(vertical_travel) <= 0.8 else (vertical_travel - signf(vertical_travel) * 0.8) * 0.85
-		_camera_target = Vector2(clampf(focus.x * 0.22, -2.4, 2.4), -0.8 + clampf(shaft_pan, -13.0, 13.0))
+	_camera_target = _camera_target_for(focus, bool(_registration.exterior))
 	_camera_pan = _camera_pan.lerp(_camera_target, 1.0 - exp(-4.0 * delta))
 	compositor.set_camera_pan(_camera_pan)
 	_survey_light.position = actor.position + Vector3(0.15, 0.65, 0.65)
 	_draw_tether()
-	# Labels fade with actual interaction distance without becoming hidden menus.
+	_layout_interaction_labels()
+
+func _camera_target_for(focus: Vector3, exterior: bool) -> Vector2:
+	if exterior:
+		return Vector2(clampf(focus.x * 0.62, -8.5, 10.0), clampf(focus.y * 0.12, -1.0, 1.0))
+	# Quiet deck framing follows genuine ascent and descent outside this band.
+	var vertical_travel: float = focus.y + 4.0
+	var shaft_pan: float = 0.0 if absf(vertical_travel) <= 0.8 else (vertical_travel - signf(vertical_travel) * 0.8) * 0.85
+	return Vector2(clampf(focus.x * 0.22, -2.4, 2.4), -0.8 + clampf(shaft_pan, -13.0, 13.0))
+
+func _layout_interaction_labels() -> void:
+	# Prioritize nearby apparatus using completed physical distance. Text can
+	# move above its own anchor to avoid overlap; the registered prop never does.
+	var candidates: Array = []
 	for id: String in _interaction_nodes:
 		var node: Node3D = _interaction_nodes[id]
 		if _cargo_nodes.has(id):
 			node.position = _cargo_nodes[id].position
-		for child in node.get_children():
-			if child is Label3D:
-				child.visible = node.position.distance_to(actor.position) < 5.5 and _inspection_view == "lit"
+		var marker: Label3D = node.get_meta("interaction_label", null)
+		if marker == null:
+			continue
+		marker.visible = false
+		var distance: float = node.position.distance_to(actor.position)
+		if _inspection_view == "lit" and (distance < 5.5 or _geometry_debug):
+			candidates.append({"id": id, "node": node, "marker": marker, "distance": distance})
+	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return str(a.id) < str(b.id) if is_equal_approx(float(a.distance), float(b.distance)) else float(a.distance) < float(b.distance))
+	var occupied: Array[Rect2] = []
+	if actor.is_visible_in_tree() and not camera.is_position_behind(actor.global_position):
+		var upper: Vector2 = camera.unproject_position(actor.global_position + camera.global_basis.x * 0.65 + camera.global_basis.y * 1.18)
+		var lower: Vector2 = camera.unproject_position(actor.global_position - camera.global_basis.x * 0.65 - camera.global_basis.y * 1.18)
+		occupied.append(Rect2(upper.min(lower), (upper - lower).abs()).grow(4.0))
+	for entry: Dictionary in candidates:
+		var marker: Label3D = entry.marker
+		var colour: Color = entry.node.get_meta("label_colour")
+		colour.a = clampf(1.0 - (float(entry.distance) - 2.4) / 4.8, 0.38, 1.0) if not _geometry_debug else 1.0
+		marker.modulate = colour
+		var text_size: Vector2 = ThemeDB.fallback_font.get_string_size(marker.text, HORIZONTAL_ALIGNMENT_LEFT, -1, marker.font_size) * marker.pixel_size
+		for tier in range(4):
+			marker.position = Vector3(0.0, 0.75 + float(tier) * 0.50, 0.05)
+			var p: Vector3 = marker.global_position
+			if camera.is_position_behind(p):
+				break
+			var anchor: Vector2 = camera.unproject_position(p)
+			var pixels_per_m: float = anchor.distance_to(camera.unproject_position(p + camera.global_basis.x))
+			var size_px: Vector2 = text_size * pixels_per_m + Vector2(12.0, 12.0)
+			var bounds := Rect2(anchor - size_px * 0.5, size_px)
+			var overlap: bool = false
+			for earlier: Rect2 in occupied:
+				if bounds.intersects(earlier):
+					overlap = true
+					break
+			if not overlap or _geometry_debug and tier == 3:
+				marker.visible = true
+				occupied.append(bounds)
+				break
 
 func _draw_tether() -> void:
 	_tether_mesh.clear_surfaces()

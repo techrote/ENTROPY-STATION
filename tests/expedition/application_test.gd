@@ -84,11 +84,26 @@ func run() -> void:
 	check(app.habitat.gameplay.knowledge.is_empty(), "New game starts its own finite progression")
 	check(float(app.soundscape.snapshot().targets.thrust) == 0.0, "A secured physical vessel produces no phantom thrust sound")
 	await review_fault_recovery_and_ui()
-	app.physical.toggle_dock()
-	app.physical.inject_input({"translation": Vector3(0.0, 0.0, -0.4), "rotation": Vector3.ZERO})
+	# Exercise the ordinary application's fixed-tick InputMap sampler. These
+	# are synthetic action presses, not a direct command/body-state fixture.
+	app.test_control = false
+	app.field_panel.show()
+	Input.action_press("es_dock")
+	await frames(2)
+	Input.action_release("es_dock")
+	check(app.physical.ship.docked, "Field equipment blocks a docking input while the panel is open")
+	app.field_panel.hide()
+	await frames(2)
+	Input.action_press("es_dock")
+	await frames(2)
+	Input.action_release("es_dock")
+	check(not app.physical.ship.docked, "Ordinary fixed-tick docking input releases the real clamp")
+	Input.action_press("es_forward")
 	await frames(18)
+	Input.action_release("es_forward")
 	check(app.physical.ship.linear_velocity.length() > 0.01, "Audio comparison exercises actual native thrust")
 	check(float(app.soundscape.snapshot().targets.thrust) > 0.0, "Occupied hull sound observes actual force allocations")
+	app.test_control = true
 	app._toggle_combined_capture()
 	await frames(18)
 	app._toggle_combined_capture()
@@ -157,6 +172,18 @@ func review_fault_recovery_and_ui() -> void:
 	check(not app.running and app.menu.visible, "Deep restore refusal also preserves title and leaves no active fresh world")
 	check(app.start_new().get("ok", false), "A deliberate new expedition still starts after refused checkpoints")
 	app.test_control = true
+	await frames(12)
+	var healthy_path: String = test_directory.path_join("healthy-before-declared-injury.json")
+	check(app.habitat.save_to(healthy_path).get("ok", false), "Actual healthy checkpoint exists before incapacitation boundary probe")
+	# Explicit terminal-injury fixture exercises menu/recovery policy only; it
+	# is not campaign progress or a claim about physical attack qualification.
+	app.habitat.gameplay.survival.apply_damage(100.0)
+	var before_clock: float = app._autosave_clock
+	app._physics_process(1.0 / 60.0)
+	check(paused and app._autosave_clock == before_clock, "Terminal injury pauses before automatic checkpoint scheduling")
+	check(not app.set_paused(false).get("ok", false) and paused, "Resume cannot move an incapacitated explorer")
+	check(not app.save_game().get("ok", false), "Incapacitation cannot replace the committed manual checkpoint")
+	check(app.load_checkpoint(healthy_path).get("ok", false) and not paused, "Actual healthy checkpoint restores coherent play after terminal injury")
 	await frames(12)
 
 func finish() -> void:

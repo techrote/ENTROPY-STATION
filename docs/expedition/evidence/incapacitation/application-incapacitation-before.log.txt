@@ -1,0 +1,30 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.36.1[39m[0m
+[92mPHYSICS ENGINE 3D: Rapier3D v0.36.1[39m[0m
+ES_EXPEDITION_REFUSAL={"ok":false,"reason":"The expedition's physical and habitat authorities are suspended. Load a coherent checkpoint before resuming."}
+ES_EXPEDITION_REFUSAL={"ok":false,"reason":"A suspended authority cannot replace your committed expedition. Load a coherent checkpoint first."}
+ES_EXPEDITION_REFUSAL={"ok":false,"reason":"Invalid fixed elapsed interval"}
+ES_EXPEDITION_REFUSAL={"detail":{"ok":false,"pending_ignored":false,"previous_failure":{"ok":false,"reason":"missing_save","source_path":"user://expedition-004-tests/application-66f7bb42f773a868/corrupt.json.previous"},"primary_failure":{"ok":false,"reason":"corrupt_envelope","source_path":"user://expedition-004-tests/application-66f7bb42f773a868/corrupt.json"},"reason":"no_valid_committed_save","revision":0},"ok":false,"reason":"This checkpoint could not be verified. Choose another committed checkpoint; its files remain preserved."}
+ES_EXPEDITION_REFUSAL={"detail":{"ok":false,"reason":"Saved actor body contradicts its gameplay mass"},"ok":false,"reason":"Saved authorities failed validation"}
+ERROR: Terminal injury pauses before automatic checkpoint scheduling
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (/workspace/scratch/795998ad4e6a/ENTROPY-STATION/tests/expedition/application_test.gd:27)
+       [1] review_fault_recovery_and_ui (/workspace/scratch/795998ad4e6a/ENTROPY-STATION/tests/expedition/application_test.gd:168)
+       [2] frames (/workspace/scratch/795998ad4e6a/ENTROPY-STATION/tests/expedition/application_test.gd:32)
+ERROR: Resume cannot move an incapacitated explorer
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (/workspace/scratch/795998ad4e6a/ENTROPY-STATION/tests/expedition/application_test.gd:27)
+       [1] review_fault_recovery_and_ui (/workspace/scratch/795998ad4e6a/ENTROPY-STATION/tests/expedition/application_test.gd:169)
+       [2] frames (/workspace/scratch/795998ad4e6a/ENTROPY-STATION/tests/expedition/application_test.gd:32)
+ERROR: Incapacitation cannot replace the committed manual checkpoint
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (/workspace/scratch/795998ad4e6a/ENTROPY-STATION/tests/expedition/application_test.gd:27)
+       [1] review_fault_recovery_and_ui (/workspace/scratch/795998ad4e6a/ENTROPY-STATION/tests/expedition/application_test.gd:170)
+       [2] frames (/workspace/scratch/795998ad4e6a/ENTROPY-STATION/tests/expedition/application_test.gd:32)
+ES_EXPEDITION_APPLICATION_RESULT {"checks":51,"failures":["Terminal injury pauses before automatic checkpoint scheduling","Resume cannot move an incapacitated explorer","Incapacitation cannot replace the committed manual checkpoint"],"hardware_acceptance":false,"test_checkpoint_directory":"user://expedition-004-tests/application-66f7bb42f773a868"}

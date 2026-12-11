@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | `habitat_bridge_test.gd` | Isolated protocol, clock, inventory, topology and persistence tests using an explicitly named owner test double | 99 checks, zero failures; [source hashes and receipt](habitat_contract_qualification.json) |
 | `habitat_native_campaign.gd`, fixed-fps invocation | Actual production physical owner, real Rapier2D/Rapier3D, full flight-to-refuge-to-return route | 214 checks, zero failures; [launch source hashes and receipt](habitat_native_qualification.json) |
+| `habitat_application_campaign.gd` | Complete route through the actual `anchorage.tscn` application, its fixed loop, HUD, soundscape, view, queued operations and checkpoint restore flow | 215 checks, zero failures; fifty actual queued acknowledgements, no view rejection or application stall; [loaded source hashes and receipt](habitat_application_campaign_qualification.json) |
 | Immutable `f04627` ordinary-cadence native campaign | Common evaluator's independently staged committed source, without fixed-fps | Failed at physical approach to salvage; [preserved result and diagnosis](habitat_native_immutable_f04627_adverse.json) |
 | Current ordinary-cadence native campaign | Corrected interaction navigation against live source position and actual reach | 214 checks, zero failures; [worktree receipt](habitat_native_wallclock_qualification.json). The current common evaluator receipt remains the immutable-source authority |
 | Rendered native campaign | Same real route plus the production layered view, real physical snapshots, stage captures and submission rejection checks | Produced separately by the rendering evaluator; no software Vulkan FPS is an owner performance measurement |
@@ -24,7 +25,15 @@ Run the actual route using the common evaluator's ordinary cadence:
 godot --headless --audio-driver Dummy --path . --script tests/expedition/habitat_native_campaign.gd
 ```
 
+Run the complete product application route with:
+
+```sh
+godot --headless --audio-driver Dummy --path . --script tests/expedition/habitat_application_campaign.gd
+```
+
 The earlier bounded deterministic stepping invocation adds `--fixed-fps 60`. Its receipt identifies that option explicitly. Both invocations use real native bodies, but the route must also work when process frames and physics frames do not have a forced one-to-one relationship. The ordinary-cadence adverse result is preserved rather than reclassified as a pass.
+
+Each new campaign uses a unique test-only checkpoint subdirectory. Its structured result records the directory and every phase's `user://` path, allowing an optional route to load the exact actual foothold with `--checkpoint=`. Concurrent headless and rendered evaluations cannot overwrite one another's phase saves. Production manual and automatic save paths are unchanged.
 
 Run rendered route evidence with the common wrapper:
 
@@ -63,6 +72,16 @@ The campaign performs these connected operations:
 The fixed-fps source-qualified run completed 20,203 native physics ticks and 336.5 s of infrastructure time. Its recorded mass balance residual was approximately `-2.73e-12 kg`; its energy residual was `0 J`. The corrected ordinary-cadence worktree run completed 19,713 physics ticks and 328.2 s, with a mass residual of approximately `1.82e-12 kg` and energy residual `-4.77e-6 J`. Both completed the actual return with a persistent foothold. Those figures describe their respective runs only. The final committed-stage ordinary-cadence receipt must be assessed independently.
 
 Native docking, transfer, mass, construction, constraints and refused-restoration populations maintained by the physical specialist provide additional independent checks. The original donor suites remain intact and are run separately by the common evaluator. The 99 isolated checks are never added to a claimed native-body assertion count.
+
+## Actual application control loop
+
+The application campaign reuses the same bounded route without constructing a second habitat driver or renderer. It instantiates `anchorage.tscn`, activates the product's `test_control` input boundary, and lets that application own all habitat stepping, presentation submission, soundscape updates and HUD behavior. Field and hatch commands enter the ordinary `pending_actions` queue. A read-only observer, ordered after the application's fixed callback, captures its exact result before a later HUD message can replace the visible receipt. All fifty acknowledged operations completed after their issue tick; every hatch result matched its requested connection and aperture state.
+
+Physical flight, disembarkation, tether, EVA and locomotion use the existing bounded commands. Actual application `load_checkpoint` performs the approach and foothold restores, including UI state, pending-intention clearing and presentation fence reset. A watchdog records the real pause flags, physical location, pending elapsed debt, last application receipt and view state if the app stops advancing. It cannot turn a pause into a successful route.
+
+The first full application pass completed 215 checks, 19,944 physical ticks and 332.2 s of simulation. Its fresh output-file creation to final structured-result write measured 343.484 s, including engine startup and excluding post-result teardown. Later runs also report campaign wall time directly. The ordinary product HUD displayed completion; the same soundscape and view remained active throughout. Loaded application, bridge, physical, route and soundscape hashes are embedded in the receipt. The later incapacitation recovery safeguard postdates this particular local run. Final selected-source qualification belongs to the corresponding immutable evaluation receipt.
+
+The original standalone population remains separate: after extracting shared route and virtual request/restore hooks it still passed all 214 checks, recorded in [habitat_native_hook_qualification.json](habitat_native_hook_qualification.json). No original assertions or tolerances were removed. Rendering the application campaign through `tools/expedition/render.py` captures the actual product HUD and panels; it still carries the available-host performance boundary.
 
 ## Preserved adverse evidence and corrections
 

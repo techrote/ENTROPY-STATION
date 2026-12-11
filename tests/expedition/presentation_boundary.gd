@@ -97,6 +97,28 @@ func _run() -> void:
 		expected[view.snapshot().environment_id] = true
 		synthetic_tick += 1
 	check(expected.size() == 5, "All five original visual environments mapped to real world roles")
+	# A real lower-shaft membership cut occurs near the main floor, fourteen
+	# metres above the scar floor. Check the FIRST view, before easing can hide
+	# an incorrect baseline camera. This remains an explicit boundary fixture.
+	var scar_hatch: Dictionary = {}
+	for hatch: Dictionary in actual.hatches:
+		if str(hatch.id).ends_with("scar_access"):
+			scar_hatch = hatch
+	var shaft_position: Vector3 = Registration.vector3(scar_hatch.centre_m) + Vector3(0.7, -0.4, 0.0)
+	var shaft_record: Dictionary = actual.actor_record.duplicate(true)
+	shaft_record.physics_domain = "2d"
+	shaft_record.generation = synthetic_tick
+	shaft_record.pose_m = {"position_xyz": Registration.array3(shaft_position), "quaternion_xyzw": [0, 0, 0, 1]}
+	var shaft_frame: Dictionary = {"tick": synthetic_tick, "sequence": synthetic_tick, "actor_record": shaft_record, "control_mode": "interior",
+		"location": {"sector_id": world.roles.scar}, "layout": actual.layout, "hatches": actual.hatches}
+	var shaft_habitat: Dictionary = bridge.presentation_state()
+	shaft_habitat.current_sector_id = world.roles.scar
+	shaft_habitat.interaction_points = []
+	view.reset_session()
+	check(bool(view.submit_state(shaft_frame, shaft_habitat).ok), "Completed lower-shaft cut is accepted before the first display frame")
+	var display_position: Vector3 = Registration.resolve(shaft_frame, shaft_habitat).frame * shaft_position
+	var screen_point: Vector2 = view.camera.unproject_position(display_position)
+	check(root.get_visible_rect().has_point(screen_point) and not view.camera.is_position_behind(display_position), "First lower-shaft frame keeps the actual explorer inside the viewport")
 	check(view.set_quality("performance"), "Ordinary performance quality accessible")
 	check(view.compositor.get_layer_records().size() == 5, "Performance quality retains every plate")
 	check(view.set_quality("full"), "Full lighting quality accessible")

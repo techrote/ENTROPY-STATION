@@ -172,6 +172,7 @@ func _physics_process(delta: float) -> void:
 	if habitat.paused:
 		set_paused(true)
 		return
+	if _pause_incapacitated_explorer(): return
 	for command: Dictionary in pending_actions:
 		var result: Dictionary
 		if command.get("action", "") == "hatch":
@@ -189,6 +190,7 @@ func _physics_process(delta: float) -> void:
 		_report(stepped)
 		set_paused(true)
 		return
+	if _pause_incapacitated_explorer(): return
 	_autosave_clock += delta
 	_autosave_retry_s = maxf(0.0, _autosave_retry_s - delta)
 	if not _smoke and not test_control and _autosave_retry_s <= 0.0 and _autosave_clock > 10.0 and habitat.pending_s < 0.00001:
@@ -282,15 +284,33 @@ func set_paused(value: bool) -> Dictionary:
 		get_tree().paused = true
 		pause_panel.show()
 		return _report({"ok": false, "reason": "The expedition's physical and habitat authorities are suspended. Load a coherent checkpoint before resuming."})
+	if not value and _incapacitated():
+		get_tree().paused = true
+		pause_panel.show()
+		return _report({"ok": false, "reason": "The explorer is incapacitated. Choose a healthy committed checkpoint to continue."})
 	get_tree().paused = value
 	pause_panel.visible = value
 	return {"ok": true, "paused": value}
+
+func _incapacitated() -> bool:
+	return running and habitat != null and float(habitat.gameplay.survival.state.health) <= 0.0
+
+func _pause_incapacitated_explorer() -> bool:
+	if not _incapacitated(): return false
+	# Stop before automatic publication can replace the last viable checkpoint.
+	# This is a menu pause, not a repair of health or physical state.
+	pending_actions.clear()
+	set_paused(true)
+	_report({"ok": false, "reason": "Explorer incapacitated. The expedition is paused and your checkpoints are preserved. Choose a committed checkpoint to recover."})
+	return true
 
 func save_game() -> Dictionary:
 	if not running:
 		return _report({"ok": false, "reason": "Start an expedition before saving."})
 	if habitat.paused:
 		return _report({"ok": false, "reason": "A suspended authority cannot replace your committed expedition. Load a coherent checkpoint first."})
+	if _incapacitated():
+		return _report({"ok": false, "reason": "Your committed checkpoints are preserved while the explorer is incapacitated. Choose a healthy checkpoint to recover."})
 	var result: Dictionary = habitat.save_to(SAVE_PATH)
 	if result.get("ok", false):
 		result["message"] = "Expedition saved. The previous committed save is retained for recovery."
@@ -329,8 +349,8 @@ func load_checkpoint(selected: String) -> Dictionary:
 		if not started.get("ok", false): return started
 	var result: Dictionary = habitat.load_from(selected)
 	if result.get("ok", false):
-		get_tree().paused = habitat.paused
-		pause_panel.visible = habitat.paused
+		get_tree().paused = habitat.paused or _incapacitated()
+		pause_panel.visible = get_tree().paused
 		field_panel.hide()
 		chart_panel.hide()
 		help_panel.hide()
@@ -342,6 +362,7 @@ func load_checkpoint(selected: String) -> Dictionary:
 		presentation.reset_session()
 		result["message"] = ("Recovered the previous committed expedition" if bool(result.get("recovered", false)) else "Resumed the committed expedition") + " · revision %d." % int(result.get("revision", 0))
 		if habitat.paused: result.message += " Its authorities remain suspended; choose a coherent checkpoint before resuming."
+		elif _incapacitated(): result.message += " The explorer is incapacitated; choose a healthy checkpoint to continue."
 		_action_signature = ""
 	elif not had_session:
 		# A failed Continue never leaves a fresh world running or autosaving.
@@ -357,6 +378,9 @@ func _open_checkpoints() -> void:
 		checkpoint_panel.get_parent().remove_child(checkpoint_panel)
 		checkpoint_panel.queue_free()
 	checkpoint_panel = _panel(menu.get_parent(), Vector2(780, 580), "EXPEDITION CHECKPOINTS", "Choose the state you want to resume.")
+	var checkpoint_style: StyleBoxFlat = checkpoint_panel.get_theme_stylebox("panel").duplicate()
+	checkpoint_style.bg_color.a = 1.0
+	checkpoint_panel.add_theme_stylebox_override("panel", checkpoint_style)
 	var box: VBoxContainer = checkpoint_panel.get_meta("body")
 	_label(box, "Automatic checkpoints and manual saves are separate. Earlier committed states remain available if a later decision leaves you in danger.", 20)
 	for row in [["Manual save", SAVE_PATH], ["Automatic checkpoint", AUTO_PATH], ["Earlier manual save", SAVE_PATH + ".previous"], ["Earlier automatic checkpoint", AUTO_PATH + ".previous"]]:
@@ -421,7 +445,7 @@ func _refresh_hud() -> void:
 		objective_label.text = "EXPEDITION COMPLETE  •  Ancient equipment recovered  •  " + ("Safe foothold established" if complete.get("persistent_foothold", false) else "Returned to your spacecraft")
 	var actions: Array = habitat.available_actions()
 	_update_action_buttons(actions)
-	if chart_panel.visible: chart.update_chart(habitat.world, location)
+	if chart_panel.visible: chart.update_chart(habitat.world, location, habitat.simulation.snapshot(), physical.layout_snapshot())
 	if sector != _last_sector:
 		_last_sector = sector
 		if not sector.is_empty() and bool(location.get("is_interior", false)): _report({"ok": true, "message": "Survey location: " + str(status.get("sector_label", sector))})
@@ -557,10 +581,10 @@ func _build_ui() -> void:
 	box.add_child(journal)
 	_button(box, "Return to exploration", func(): field_panel.hide())
 	field_panel.hide()
-	chart_panel = _panel(root, Vector2(1500, 630), "ANCHORAGE CHART", "The surviving service network")
+	chart_panel = _panel(root, Vector2(1500, 860), "ANCHORAGE CHART", "The surviving service network")
 	box = chart_panel.get_meta("body")
 	chart = CHART.new()
-	chart.custom_minimum_size = Vector2(1400, 380)
+	chart.custom_minimum_size = Vector2(1400, 610)
 	box.add_child(chart)
 	_button(box, "Close chart", func(): chart_panel.hide())
 	chart_panel.hide()

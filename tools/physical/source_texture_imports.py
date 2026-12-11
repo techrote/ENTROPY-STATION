@@ -1,7 +1,9 @@
-"""Authenticate narrowly generated changes to SOURCE texture import metadata.
+"""Authenticate LF/CRLF-only changes to SOURCE texture import metadata.
 
 This does not change the source manifest or authorize image/parameter changes.
 The dependency import policy remains in stage_integrity.py and run_lab.py.
+Observed Windows 2ea00e evidence contains 137 EOL-only changes and no field
+changes. Cache remaps and other generated fields therefore remain unqualified.
 """
 from __future__ import annotations
 
@@ -19,7 +21,7 @@ MAX_IMPORT_FILES = 16384
 
 
 class SourceTextureImportError(ValueError):
-    """Source metadata changed beyond authenticated generated fields."""
+    """Source metadata changed beyond authenticated LF/CRLF conversion."""
 
 
 def _sha(data: bytes) -> str:
@@ -98,9 +100,10 @@ def _encoded(data: bytes) -> str:
     return base64.b64encode(data).decode("ascii")
 
 
-def _allowed(section: str, key: str) -> bool:
-    return (section == "remap" and (key in ("path", "metadata") or
-            re.fullmatch(r"path\.[A-Za-z0-9_-]+", key) is not None)) or (section == "deps" and key == "dest_files")
+def _normalized_eol(data: bytes) -> bytes:
+    # The observed platform transformation is LF <-> CRLF. Preserve bare CR,
+    # all Unicode separators, whitespace, comments and every field verbatim.
+    return data.replace(b"\r\n", b"\n")
 
 
 def _parse(data: bytes) -> dict:
@@ -108,7 +111,7 @@ def _parse(data: bytes) -> dict:
     if len(data) > MAX_IMPORT_BYTES:
         raise SourceTextureImportError("Source import metadata exceeds size bound")
     try:
-        text = data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+        text = _normalized_eol(data).decode("utf-8")
     except UnicodeError as exc:
         raise SourceTextureImportError("Source import metadata is not UTF-8") from exc
     lines = text.splitlines(keepends=True)
@@ -171,8 +174,7 @@ def _parse(data: bytes) -> dict:
             scan = lines[index].rstrip("\n")
             value_parts.append(scan)
         sections[section][key] = "\n".join(value_parts)
-        if not _allowed(section, key):
-            protected.extend(block)
+        protected.extend(block)
         index += 1
     if set(sections) != {"remap", "deps", "params"}:
         raise SourceTextureImportError("Unexpected source texture import sections")
@@ -199,7 +201,7 @@ def _cache_path(value: str) -> str:
 
 
 def compare_imports(original: bytes, generated: bytes, relative: str) -> dict:
-    """Report every field delta, then apply the narrow regeneration policy."""
+    """Report every field delta; only exact LF/CRLF conversion is qualified."""
     before = _parse(original)
     after = _parse(generated)
     changes = []
@@ -209,12 +211,13 @@ def compare_imports(original: bytes, generated: bytes, relative: str) -> dict:
         for key in sorted(set(old) | set(new)):
             if old.get(key) != new.get(key):
                 changes.append({"section": section, "field": key, "original": old.get(key),
-                                "generated": new.get(key), "allowed": _allowed(section, key)})
+                                "generated": new.get(key), "allowed": False})
     errors = []
-    if any(not row["allowed"] for row in changes):
-        errors.append("Authored source import fields changed")
-    if before["protected"] != after["protected"]:
-        errors.append("Protected source import content changed beyond EOL normalization")
+    if changes:
+        errors.append("Source import field changes are not qualified; only LF/CRLF conversion is allowed")
+    normalized_equal = _normalized_eol(original) == _normalized_eol(generated)
+    if not normalized_equal:
+        errors.append("Source import bytes changed beyond qualified LF/CRLF normalization")
     try:
         for parsed in (before, after):
             sections = parsed["sections"]
@@ -239,8 +242,8 @@ def compare_imports(original: bytes, generated: bytes, relative: str) -> dict:
                 raise SourceTextureImportError("Texture import metadata must be a plain JSON dictionary")
     except (ValueError, TypeError, json.JSONDecodeError) as exc:
         errors.append(str(exc))
-    return {"changed_fields": changes, "errors": errors,
-            "eol_only": original != generated and not changes and before["protected"] == after["protected"]}
+    return {"changed_fields": changes, "errors": errors, "policy": "source_texture_lf_crlf_only",
+            "eol_only": original != generated and normalized_equal}
 
 
 def _context(root: Path) -> tuple[dict, dict, str, str]:
@@ -367,7 +370,7 @@ def record_source_import_metadata(stage: Path | str, diagnostics_path: Path | st
             diagnostics["rows"].append(row)
         diagnostics["source_import_files_inspected"] = len(expected)
         if diagnostics["errors"]:
-            raise SourceTextureImportError("Source texture regeneration exceeded allowed fields; see " + str(diagnostics_path))
+            raise SourceTextureImportError("Source texture regeneration exceeded the qualified LF/CRLF-only policy; see " + str(diagnostics_path))
         ledger = {"schema_version": 1, "source_manifest_sha256": manifest_hash,
                   "generator_engine_sha256": engine_hash, "rows": diagnostics["rows"]}
         _write(root / LAYOUT, ledger)

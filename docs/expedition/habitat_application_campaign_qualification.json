@@ -1,0 +1,2898 @@
+{
+  "command": [
+    "godot",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    ".",
+    "--script",
+    "tests/expedition/habitat_application_campaign.gd"
+  ],
+  "wall_elapsed_fresh_log_to_final_result_s": 343.484194,
+  "wall_measurement": "Filesystem birth of fresh redirected output to final structured result modification; includes engine startup, excludes post-result teardown. Subsequent runs also contain in-script wall_elapsed_s.",
+  "result": {
+    "backend_2d": "RapierPhysicsServer2D",
+    "backend_3d": "RapierPhysicsServer3D",
+    "checks": 215,
+    "evidence_scope": "actual production physical body plus habitat route; headless",
+    "failures": [],
+    "findings": {
+      "actual_physics_ticks": 19944,
+      "application": {
+        "hud_objective": "EXPEDITION COMPLETE  \u2022  Ancient equipment recovered  \u2022  Safe foothold established",
+        "last_receipt": {
+          "connection_id": "anchorage:hatch:main_0",
+          "infrastructure_receipt": {
+            "generation": 40,
+            "ok": true,
+            "reason": "",
+            "sequence": 1000036,
+            "tick": 19218
+          },
+          "ok": true,
+          "open": false
+        },
+        "paused": false,
+        "queued_operation_receipts": [
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_0",
+              "infrastructure_receipt": {
+                "generation": 1,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000001,
+                "tick": 1926
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_0"
+            },
+            "completed_tick": 1938,
+            "issued_tick": 1937,
+            "serial": 1
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_0",
+              "infrastructure_receipt": {
+                "generation": 2,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000002,
+                "tick": 2022
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_0"
+            },
+            "completed_tick": 2031,
+            "issued_tick": 2030,
+            "serial": 2
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_1",
+              "infrastructure_receipt": {
+                "generation": 3,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000003,
+                "tick": 2214
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_1"
+            },
+            "completed_tick": 2223,
+            "issued_tick": 2222,
+            "serial": 3
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_1",
+              "infrastructure_receipt": {
+                "generation": 4,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000004,
+                "tick": 2340
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_1"
+            },
+            "completed_tick": 2352,
+            "issued_tick": 2351,
+            "serial": 4
+          },
+          {
+            "application_receipt": {
+              "discovery_id": "anchorage:coolant_observation",
+              "generation": 3,
+              "message": "Younger arrows reverse the direction implied by the older manifold. Following the physical pipe identifies the leaking return and the service bus it cools.",
+              "ok": true,
+              "physical_receipt": {
+                "ok": true,
+                "receipts": []
+              },
+              "reason": ""
+            },
+            "command": {
+              "action": "observe",
+              "params": {},
+              "target": "anchorage:coolant_observation"
+            },
+            "completed_tick": 2601,
+            "issued_tick": 2600,
+            "serial": 5
+          },
+          {
+            "application_receipt": {
+              "generation": 4,
+              "knowledge_id": "coolant_route",
+              "message": "The labels trace the coolant return through the gallery. A failed sleeve interrupts heat rejection.",
+              "ok": true,
+              "physical_receipt": {
+                "ok": true,
+                "receipts": []
+              },
+              "reason": "",
+              "unlocks": [
+                "diagnose_coolant",
+                "coolant_repair"
+              ]
+            },
+            "command": {
+              "action": "decipher",
+              "params": {},
+              "target": "anchorage:coolant_observation"
+            },
+            "completed_tick": 2602,
+            "issued_tick": 2601,
+            "serial": 6
+          },
+          {
+            "application_receipt": {
+              "generation": 5,
+              "items": {
+                "fuse": 1.0,
+                "metal": 4.0,
+                "sealant": 2.0
+              },
+              "message": "Recovered Workshop spares",
+              "ok": true,
+              "physical_receipt": {
+                "completed": true,
+                "ok": true,
+                "receipts": [
+                  {
+                    "accepted": true,
+                    "completed": true,
+                    "entity_id": "player:explorer",
+                    "event_type": "inventory_mass_update_request",
+                    "generation": 5,
+                    "incoming_momentum_ns": [
+                      -2.59528558643751e-08,
+                      4.71409267177592e-09,
+                      0.0
+                    ],
+                    "mass_after_kg": 107.1,
+                    "mass_before_kg": 103.300003051758,
+                    "mass_exchange_model": "coincident_carried_payload; source velocity retained, removed payload leaves at carrier velocity",
+                    "physics_generation": 2,
+                    "sequence": 6,
+                    "source_contents_retired": true,
+                    "source_entity_id": "anchorage:workshop_salvage",
+                    "tick": 2885,
+                    "transaction_id": "expedition:world:sepulchral:31003:481"
+                  }
+                ],
+                "transaction_id": "expedition:world:sepulchral:31003:481"
+              },
+              "reason": ""
+            },
+            "command": {
+              "action": "salvage",
+              "params": {},
+              "target": "anchorage:workshop_salvage"
+            },
+            "completed_tick": 2885,
+            "issued_tick": 2884,
+            "serial": 7
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:bypass_west",
+              "infrastructure_receipt": {
+                "generation": 5,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000005,
+                "tick": 3858
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:bypass_west"
+            },
+            "completed_tick": 3871,
+            "issued_tick": 3870,
+            "serial": 8
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:bypass_west",
+              "infrastructure_receipt": {
+                "generation": 6,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000006,
+                "tick": 4554
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:bypass_west"
+            },
+            "completed_tick": 4563,
+            "issued_tick": 4562,
+            "serial": 9
+          },
+          {
+            "application_receipt": {
+              "generation": 7,
+              "items": {
+                "coolant_canister": 1.0,
+                "coolant_patch": 1.0,
+                "metal": 2.0
+              },
+              "message": "Recovered Abandoned maintenance satchel",
+              "ok": true,
+              "physical_receipt": {
+                "completed": true,
+                "ok": true,
+                "receipts": [
+                  {
+                    "accepted": true,
+                    "completed": true,
+                    "entity_id": "player:explorer",
+                    "event_type": "inventory_mass_update_request",
+                    "generation": 7,
+                    "incoming_momentum_ns": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "mass_after_kg": 129.35,
+                    "mass_before_kg": 107.099998474121,
+                    "mass_exchange_model": "coincident_carried_payload; source velocity retained, removed payload leaves at carrier velocity",
+                    "physics_generation": 2,
+                    "sequence": 9,
+                    "source_contents_retired": true,
+                    "source_entity_id": "anchorage:bypass_salvage",
+                    "tick": 5084,
+                    "transaction_id": "expedition:world:sepulchral:31003:848"
+                  }
+                ],
+                "transaction_id": "expedition:world:sepulchral:31003:848"
+              },
+              "reason": ""
+            },
+            "command": {
+              "action": "salvage",
+              "params": {},
+              "target": "anchorage:bypass_salvage"
+            },
+            "completed_tick": 5084,
+            "issued_tick": 5083,
+            "serial": 10
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:bypass_west",
+              "infrastructure_receipt": {
+                "generation": 7,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000007,
+                "tick": 5610
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:bypass_west"
+            },
+            "completed_tick": 5623,
+            "issued_tick": 5622,
+            "serial": 11
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:bypass_west",
+              "infrastructure_receipt": {
+                "generation": 8,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000008,
+                "tick": 6276
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:bypass_west"
+            },
+            "completed_tick": 6290,
+            "issued_tick": 6289,
+            "serial": 12
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_2",
+              "infrastructure_receipt": {
+                "generation": 9,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000009,
+                "tick": 7086
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_2"
+            },
+            "completed_tick": 7098,
+            "issued_tick": 7097,
+            "serial": 13
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_2",
+              "infrastructure_receipt": {
+                "generation": 10,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000010,
+                "tick": 7230
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_2"
+            },
+            "completed_tick": 7244,
+            "issued_tick": 7243,
+            "serial": 14
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_3",
+              "infrastructure_receipt": {
+                "generation": 11,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000011,
+                "tick": 7566
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_3"
+            },
+            "completed_tick": 7580,
+            "issued_tick": 7579,
+            "serial": 15
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_3",
+              "infrastructure_receipt": {
+                "generation": 12,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000012,
+                "tick": 7662
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_3"
+            },
+            "completed_tick": 7673,
+            "issued_tick": 7672,
+            "serial": 16
+          },
+          {
+            "application_receipt": {
+              "generation": 11,
+              "infrastructure_receipt": {
+                "generation": 13,
+                "ok": true,
+                "reason": "",
+                "sequence": 1,
+                "tick": 7866
+              },
+              "message": "Service operation accepted: repair pipe",
+              "ok": true,
+              "physical_receipt": {
+                "completed": true,
+                "ok": true,
+                "receipts": [
+                  {
+                    "accepted": true,
+                    "completed": true,
+                    "entity_id": "player:explorer",
+                    "event_type": "inventory_mass_update_request",
+                    "generation": 11,
+                    "incoming_momentum_ns": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "mass_after_kg": 128.9,
+                    "mass_before_kg": 129.350006103516,
+                    "mass_exchange_model": "coincident_carried_payload; source velocity retained, removed payload leaves at carrier velocity",
+                    "physics_generation": 2,
+                    "sequence": 15,
+                    "tick": 7875,
+                    "transaction_id": "expedition:world:sepulchral:31003:1315"
+                  }
+                ],
+                "transaction_id": "expedition:world:sepulchral:31003:1315"
+              },
+              "reason": "",
+              "resources_used": {
+                "coolant_patch": 1
+              }
+            },
+            "command": {
+              "action": "repair_coolant",
+              "params": {},
+              "target": "anchorage:coolant_return"
+            },
+            "completed_tick": 7875,
+            "issued_tick": 7874,
+            "serial": 17
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_3",
+              "infrastructure_receipt": {
+                "generation": 14,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000013,
+                "tick": 8076
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_3"
+            },
+            "completed_tick": 8086,
+            "issued_tick": 8085,
+            "serial": 18
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_3",
+              "infrastructure_receipt": {
+                "generation": 15,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000014,
+                "tick": 8220
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_3"
+            },
+            "completed_tick": 8230,
+            "issued_tick": 8229,
+            "serial": 19
+          },
+          {
+            "application_receipt": {
+              "faults": [
+                "Replace the damaged service component",
+                "No operating supply: inspect generator and service breaker"
+              ],
+              "generation": 13,
+              "machine": {
+                "ambient_conductance_w_k": 8.0,
+                "circuit_id": "anchorage:service_bus",
+                "compartment_id": "anchorage:switchroom",
+                "coolant_conductance_w_k": 120.0,
+                "coolant_pump_id": "anchorage:coolant_pump",
+                "coolant_reservoir_id": "anchorage:coolant_reservoir",
+                "damaged": true,
+                "delivered_w": 0.0,
+                "demand_w": 0.0,
+                "enabled": true,
+                "flow_mol_s": 0.0,
+                "gas_source_id": "",
+                "generation": 0.0,
+                "generation_w": 3000.0,
+                "generator_efficiency": 0.45,
+                "heat_capacity_j_k": 6000.0,
+                "heat_fraction": 1.0,
+                "id": "anchorage:generator",
+                "kind": "generator",
+                "operating_state": "damaged",
+                "output_w": 0.0,
+                "power_fraction": 0.0,
+                "priority": 5.0,
+                "reset_temperature_k": 335.0,
+                "target_compartment_id": "",
+                "target_pressure_pa": 90000.0,
+                "temperature_k": 311.70498000096,
+                "trip_temperature_k": 365.0,
+                "tripped": false
+              },
+              "message": "Replace the damaged service component; No operating supply: inspect generator and service breaker",
+              "ok": true,
+              "physical_receipt": {
+                "ok": true,
+                "receipts": []
+              },
+              "reason": ""
+            },
+            "command": {
+              "action": "diagnose",
+              "params": {},
+              "target": "anchorage:generator"
+            },
+            "completed_tick": 8369,
+            "issued_tick": 8368,
+            "serial": 20
+          },
+          {
+            "application_receipt": {
+              "generation": 14,
+              "infrastructure_receipt": {
+                "generation": 16,
+                "ok": true,
+                "reason": "",
+                "sequence": 2,
+                "tick": 8358
+              },
+              "message": "Service operation accepted: repair machine",
+              "ok": true,
+              "physical_receipt": {
+                "completed": true,
+                "ok": true,
+                "receipts": [
+                  {
+                    "accepted": true,
+                    "completed": true,
+                    "entity_id": "player:explorer",
+                    "event_type": "inventory_mass_update_request",
+                    "generation": 14,
+                    "incoming_momentum_ns": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "mass_after_kg": 128.6,
+                    "mass_before_kg": 128.899993896484,
+                    "mass_exchange_model": "coincident_carried_payload; source velocity retained, removed payload leaves at carrier velocity",
+                    "physics_generation": 2,
+                    "sequence": 19,
+                    "tick": 8372,
+                    "transaction_id": "expedition:world:sepulchral:31003:1398"
+                  }
+                ],
+                "transaction_id": "expedition:world:sepulchral:31003:1398"
+              },
+              "reason": "",
+              "resources_used": {
+                "fuse": 1
+              }
+            },
+            "command": {
+              "action": "replace_fuse",
+              "params": {},
+              "target": "anchorage:generator"
+            },
+            "completed_tick": 8372,
+            "issued_tick": 8371,
+            "serial": 21
+          },
+          {
+            "application_receipt": {
+              "generation": 15,
+              "infrastructure_receipt": {
+                "generation": 17,
+                "ok": true,
+                "reason": "",
+                "sequence": 3,
+                "tick": 8364
+              },
+              "message": "Service operation accepted: set breaker",
+              "ok": true,
+              "physical_receipt": {
+                "ok": true,
+                "receipts": []
+              },
+              "reason": "",
+              "resources_used": {}
+            },
+            "command": {
+              "action": "reset_breaker",
+              "params": {},
+              "target": "anchorage:service_bus"
+            },
+            "completed_tick": 8373,
+            "issued_tick": 8372,
+            "serial": 22
+          },
+          {
+            "application_receipt": {
+              "generation": 16,
+              "infrastructure_receipt": {
+                "generation": 18,
+                "ok": true,
+                "reason": "",
+                "sequence": 4,
+                "tick": 8364
+              },
+              "message": "Service operation accepted: set machine",
+              "ok": true,
+              "physical_receipt": {
+                "ok": true,
+                "receipts": []
+              },
+              "reason": "",
+              "resources_used": {}
+            },
+            "command": {
+              "action": "restore_ventilation",
+              "params": {},
+              "target": "anchorage:ventilator"
+            },
+            "completed_tick": 8374,
+            "issued_tick": 8373,
+            "serial": 23
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_3",
+              "infrastructure_receipt": {
+                "generation": 19,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000015,
+                "tick": 8832
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_3"
+            },
+            "completed_tick": 8842,
+            "issued_tick": 8841,
+            "serial": 24
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_3",
+              "infrastructure_receipt": {
+                "generation": 20,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000016,
+                "tick": 8958
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_3"
+            },
+            "completed_tick": 8972,
+            "issued_tick": 8971,
+            "serial": 25
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_4",
+              "infrastructure_receipt": {
+                "generation": 21,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000017,
+                "tick": 9420
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_4"
+            },
+            "completed_tick": 9429,
+            "issued_tick": 9428,
+            "serial": 26
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_4",
+              "infrastructure_receipt": {
+                "generation": 22,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000018,
+                "tick": 9906
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_4"
+            },
+            "completed_tick": 9920,
+            "issued_tick": 9919,
+            "serial": 27
+          },
+          {
+            "application_receipt": {
+              "discovery_id": "anchorage:service_record",
+              "generation": 19,
+              "message": "A scratched service sequence describes isolation before energising the vault. It also distinguishes a recognised maintenance visitor from an intruder.",
+              "ok": true,
+              "physical_receipt": {
+                "ok": true,
+                "receipts": []
+              },
+              "reason": ""
+            },
+            "command": {
+              "action": "observe",
+              "params": {},
+              "target": "anchorage:service_record"
+            },
+            "completed_tick": 10268,
+            "issued_tick": 10267,
+            "serial": 28
+          },
+          {
+            "application_receipt": {
+              "generation": 20,
+              "knowledge_id": "vault_protocol",
+              "message": "The installation accepts a service cadence, not a key: the archive records the vault and defence handshake.",
+              "ok": true,
+              "physical_receipt": {
+                "ok": true,
+                "receipts": []
+              },
+              "reason": "",
+              "unlocks": [
+                "vault_access",
+                "security_maintenance",
+                "service_beacon"
+              ]
+            },
+            "command": {
+              "action": "decipher",
+              "params": {},
+              "target": "anchorage:service_record"
+            },
+            "completed_tick": 10269,
+            "issued_tick": 10268,
+            "serial": 29
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_5",
+              "infrastructure_receipt": {
+                "generation": 23,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000019,
+                "tick": 10566
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_5"
+            },
+            "completed_tick": 10577,
+            "issued_tick": 10576,
+            "serial": 30
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_5",
+              "infrastructure_receipt": {
+                "generation": 24,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000020,
+                "tick": 10968
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_5"
+            },
+            "completed_tick": 10981,
+            "issued_tick": 10980,
+            "serial": 31
+          },
+          {
+            "application_receipt": {
+              "generation": 22,
+              "message": "The obsolete defence accepts the recovered service cadence.",
+              "ok": true,
+              "physical_receipt": {
+                "ok": true,
+                "receipts": []
+              },
+              "reason": ""
+            },
+            "command": {
+              "action": "authenticate_security",
+              "params": {},
+              "target": ""
+            },
+            "completed_tick": 11327,
+            "issued_tick": 11326,
+            "serial": 32
+          },
+          {
+            "application_receipt": {
+              "generation": 23,
+              "items": {
+                "ancient_coupler": 1.0,
+                "data_core": 1.0
+              },
+              "message": "Recovered Recoverable coupler assembly",
+              "ok": true,
+              "physical_receipt": {
+                "completed": true,
+                "ok": true,
+                "receipts": [
+                  {
+                    "accepted": true,
+                    "completed": true,
+                    "entity_id": "player:explorer",
+                    "event_type": "inventory_mass_update_request",
+                    "generation": 23,
+                    "incoming_momentum_ns": [
+                      1.19366359710693,
+                      -0.594341576099396,
+                      0.0
+                    ],
+                    "mass_after_kg": 129.3,
+                    "mass_before_kg": 128.600006103516,
+                    "mass_exchange_model": "coincident_carried_payload; source velocity retained, removed payload leaves at carrier velocity",
+                    "physics_generation": 2,
+                    "sequence": 35,
+                    "source_contents_retired": true,
+                    "source_entity_id": "anchorage:vault_salvage",
+                    "tick": 11328,
+                    "transaction_id": "expedition:world:sepulchral:31003:1892"
+                  }
+                ],
+                "transaction_id": "expedition:world:sepulchral:31003:1892"
+              },
+              "reason": ""
+            },
+            "command": {
+              "action": "salvage",
+              "params": {},
+              "target": "anchorage:vault_salvage"
+            },
+            "completed_tick": 11328,
+            "issued_tick": 11327,
+            "serial": 33
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_6",
+              "infrastructure_receipt": {
+                "generation": 25,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000021,
+                "tick": 11760
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_6"
+            },
+            "completed_tick": 11773,
+            "issued_tick": 11772,
+            "serial": 34
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_6",
+              "infrastructure_receipt": {
+                "generation": 26,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000022,
+                "tick": 12090
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_6"
+            },
+            "completed_tick": 12103,
+            "issued_tick": 12102,
+            "serial": 35
+          },
+          {
+            "application_receipt": {
+              "generation": 25,
+              "message": "A persistent, breathable foothold has been established. Save the expedition.",
+              "ok": true,
+              "physical_receipt": {
+                "completed": true,
+                "ok": true,
+                "receipts": [
+                  {
+                    "accepted": true,
+                    "completed": true,
+                    "entity_id": "construction:anchorage:refuge_slot",
+                    "event_type": "construction_attachment_request",
+                    "generation": 0,
+                    "mass_after_kg": 1.75,
+                    "physical_entity_id": "construction:anchorage:refuge_slot",
+                    "physics_domain": "2d",
+                    "physics_generation": 2,
+                    "reason": "physical_fixed_mount_created",
+                    "sequence": 38,
+                    "tick": 14378,
+                    "transaction_id": "expedition:world:sepulchral:31003:2401"
+                  },
+                  {
+                    "accepted": true,
+                    "completed": true,
+                    "entity_id": "player:explorer",
+                    "event_type": "inventory_mass_update_request",
+                    "generation": 25,
+                    "incoming_momentum_ns": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "mass_after_kg": 127.55,
+                    "mass_before_kg": 129.300003051758,
+                    "mass_exchange_model": "coincident_carried_payload; source velocity retained, removed payload leaves at carrier velocity",
+                    "physics_generation": 2,
+                    "sequence": 39,
+                    "tick": 14378,
+                    "transaction_id": "expedition:world:sepulchral:31003:2401"
+                  }
+                ],
+                "transaction_id": "expedition:world:sepulchral:31003:2401"
+              },
+              "reason": ""
+            },
+            "command": {
+              "action": "establish_refuge",
+              "params": {},
+              "target": "anchorage:refuge_slot"
+            },
+            "completed_tick": 14378,
+            "issued_tick": 14377,
+            "serial": 36
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_6",
+              "infrastructure_receipt": {
+                "generation": 27,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000023,
+                "tick": 14436
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_6"
+            },
+            "completed_tick": 14446,
+            "issued_tick": 14445,
+            "serial": 37
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_6",
+              "infrastructure_receipt": {
+                "generation": 28,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000024,
+                "tick": 14952
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_6"
+            },
+            "completed_tick": 14963,
+            "issued_tick": 14962,
+            "serial": 38
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_5",
+              "infrastructure_receipt": {
+                "generation": 29,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000025,
+                "tick": 15684
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_5"
+            },
+            "completed_tick": 15698,
+            "issued_tick": 15697,
+            "serial": 39
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_5",
+              "infrastructure_receipt": {
+                "generation": 30,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000026,
+                "tick": 16476
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_5"
+            },
+            "completed_tick": 16489,
+            "issued_tick": 16488,
+            "serial": 40
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_4",
+              "infrastructure_receipt": {
+                "generation": 31,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000027,
+                "tick": 17094
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_4"
+            },
+            "completed_tick": 17108,
+            "issued_tick": 17107,
+            "serial": 41
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_4",
+              "infrastructure_receipt": {
+                "generation": 32,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000028,
+                "tick": 17178
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_4"
+            },
+            "completed_tick": 17190,
+            "issued_tick": 17189,
+            "serial": 42
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_3",
+              "infrastructure_receipt": {
+                "generation": 33,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000029,
+                "tick": 17646
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_3"
+            },
+            "completed_tick": 17656,
+            "issued_tick": 17655,
+            "serial": 43
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_3",
+              "infrastructure_receipt": {
+                "generation": 34,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000030,
+                "tick": 17790
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_3"
+            },
+            "completed_tick": 17803,
+            "issued_tick": 17802,
+            "serial": 44
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_2",
+              "infrastructure_receipt": {
+                "generation": 35,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000031,
+                "tick": 18126
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_2"
+            },
+            "completed_tick": 18139,
+            "issued_tick": 18138,
+            "serial": 45
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_2",
+              "infrastructure_receipt": {
+                "generation": 36,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000032,
+                "tick": 18276
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_2"
+            },
+            "completed_tick": 18290,
+            "issued_tick": 18289,
+            "serial": 46
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_1",
+              "infrastructure_receipt": {
+                "generation": 37,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000033,
+                "tick": 18666
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_1"
+            },
+            "completed_tick": 18676,
+            "issued_tick": 18675,
+            "serial": 47
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_1",
+              "infrastructure_receipt": {
+                "generation": 38,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000034,
+                "tick": 18858
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_1"
+            },
+            "completed_tick": 18870,
+            "issued_tick": 18869,
+            "serial": 48
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_0",
+              "infrastructure_receipt": {
+                "generation": 39,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000035,
+                "tick": 19038
+              },
+              "ok": true,
+              "open": true
+            },
+            "command": {
+              "action": "hatch",
+              "open": true,
+              "target": "anchorage:hatch:main_0"
+            },
+            "completed_tick": 19050,
+            "issued_tick": 19049,
+            "serial": 49
+          },
+          {
+            "application_receipt": {
+              "connection_id": "anchorage:hatch:main_0",
+              "infrastructure_receipt": {
+                "generation": 40,
+                "ok": true,
+                "reason": "",
+                "sequence": 1000036,
+                "tick": 19218
+              },
+              "ok": true,
+              "open": false
+            },
+            "command": {
+              "action": "hatch",
+              "open": false,
+              "target": "anchorage:hatch:main_0"
+            },
+            "completed_tick": 19231,
+            "issued_tick": 19230,
+            "serial": 50
+          }
+        ],
+        "running": true,
+        "scene": "res://scenes/expedition/anchorage.tscn",
+        "soundscape": {
+          "completed_time_s": 332.200000000007,
+          "physical_authority": false,
+          "procedural_source": "original_es004_pcm",
+          "spatial_vacuum_audio": false,
+          "targets": {
+            "machinery": 0.0,
+            "suit": 0.06,
+            "thrust": 0.0,
+            "warning": 0.0
+          },
+          "volume": 0.35
+        },
+        "view": {
+          "accepted_snapshots": 17913,
+          "actor": {
+            "accepted": 17913,
+            "authority": "presentation_only",
+            "automatic_interpolation": true,
+            "automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+            "buffered_snapshots": 2,
+            "current_tick": 19943,
+            "discontinuities": 23,
+            "entity_id": "player:explorer",
+            "extrapolation": false,
+            "generation": 4,
+            "interpolation_period_s": 0.0166666666666667,
+            "live_model_available": true,
+            "rejected": 0,
+            "representation": "live_model",
+            "sprite_available": false,
+            "sprite_texture_count": 0
+          },
+          "camera_pan_m": [
+            8.52209281921387,
+            -0.248549744486809,
+            0.0
+          ],
+          "effects": {
+            "accepted_events": 72,
+            "active_transients": 0,
+            "debris_capacity": 0,
+            "dropped_transients": 0,
+            "enabled": true,
+            "environment_id": "es:orbital_approach",
+            "fog_capacity": 0,
+            "light_budget": 8,
+            "light_capacity": 2,
+            "node_count": 12,
+            "particle_budget": 3072,
+            "particle_capacity": 300,
+            "quality": "balanced",
+            "region_count": 5,
+            "rejected_events": 0,
+            "rejection_reasons": {},
+            "retained_pool_slots": 0,
+            "retired_effects": 66,
+            "simulation_authority": false,
+            "tracked_event_sources": 7,
+            "tracked_snapshot_sources": 0
+          },
+          "environment_history": [
+            "es:orbital_approach",
+            "es:ossuary_conduit",
+            "es:salvage_hangar",
+            "es:pressure_habitat",
+            "es:biomechanical_vault"
+          ],
+          "environment_id": "es:orbital_approach",
+          "fixture_motion": false,
+          "frame_pacing": {
+            "acceptance": "OBSERVATION_ONLY_OWNER_REVIEW_REQUIRED",
+            "captured_wall_duration_s": 256.849799000001,
+            "context": {
+              "environment_id": "es:orbital_approach",
+              "hardware_acceptance": false,
+              "mission": "ES-EXPEDITION-004",
+              "motion_source": "completed_physical_snapshots",
+              "phase": "integrated_gameplay",
+              "projection": "perspective",
+              "quality": "balanced",
+              "sector_id": "physical:exterior",
+              "simulation_authority": false,
+              "surface_view": "lit",
+              "transition_load_ms": 178.056
+            },
+            "context_evicted_samples": 0,
+            "context_segments": [
+              {
+                "context": {
+                  "environment_id": "es:pressure_habitat",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:service_bypass",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 613.346
+                },
+                "id": 6,
+                "retained_frames": 1103
+              },
+              {
+                "context": {
+                  "environment_id": "es:salvage_hangar",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:workshop",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 300.919
+                },
+                "id": 7,
+                "retained_frames": 1613
+              },
+              {
+                "context": {
+                  "environment_id": "es:salvage_hangar",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:switchroom",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 6.077
+                },
+                "id": 8,
+                "retained_frames": 564
+              },
+              {
+                "context": {
+                  "environment_id": "es:ossuary_conduit",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:coolant_gallery",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 299.327
+                },
+                "id": 9,
+                "retained_frames": 568
+              },
+              {
+                "context": {
+                  "environment_id": "es:salvage_hangar",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:switchroom",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 233.06
+                },
+                "id": 10,
+                "retained_frames": 1157
+              },
+              {
+                "context": {
+                  "environment_id": "es:ossuary_conduit",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:coolant_gallery",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 278.276
+                },
+                "id": 11,
+                "retained_frames": 860
+              },
+              {
+                "context": {
+                  "environment_id": "es:biomechanical_vault",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "oblique",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:archive",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 237.046
+                },
+                "id": 12,
+                "retained_frames": 1866
+              },
+              {
+                "context": {
+                  "environment_id": "es:biomechanical_vault",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "oblique",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:machine_vault",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 4.993
+                },
+                "id": 13,
+                "retained_frames": 1956
+              },
+              {
+                "context": {
+                  "environment_id": "es:pressure_habitat",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:refuge",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 230.504
+                },
+                "id": 14,
+                "retained_frames": 2540
+              },
+              {
+                "context": {
+                  "environment_id": "es:pressure_habitat",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:refuge",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 3.968
+                },
+                "id": 15,
+                "retained_frames": 95
+              },
+              {
+                "context": {
+                  "environment_id": "es:biomechanical_vault",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "oblique",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:machine_vault",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 266.009
+                },
+                "id": 16,
+                "retained_frames": 1393
+              },
+              {
+                "context": {
+                  "environment_id": "es:biomechanical_vault",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "oblique",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:archive",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 6.983
+                },
+                "id": 17,
+                "retained_frames": 1839
+              },
+              {
+                "context": {
+                  "environment_id": "es:ossuary_conduit",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:coolant_gallery",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 391.693
+                },
+                "id": 18,
+                "retained_frames": 589
+              },
+              {
+                "context": {
+                  "environment_id": "es:salvage_hangar",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:switchroom",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 265.65
+                },
+                "id": 19,
+                "retained_frames": 519
+              },
+              {
+                "context": {
+                  "environment_id": "es:salvage_hangar",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:workshop",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 8.359
+                },
+                "id": 20,
+                "retained_frames": 434
+              },
+              {
+                "context": {
+                  "environment_id": "es:ossuary_conduit",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:vestibule",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 298.816
+                },
+                "id": 21,
+                "retained_frames": 344
+              },
+              {
+                "context": {
+                  "environment_id": "es:ossuary_conduit",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "side",
+                  "quality": "balanced",
+                  "sector_id": "anchorage:dock",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 3.977
+                },
+                "id": 22,
+                "retained_frames": 251
+              },
+              {
+                "context": {
+                  "environment_id": "es:orbital_approach",
+                  "hardware_acceptance": false,
+                  "mission": "ES-EXPEDITION-004",
+                  "motion_source": "completed_physical_snapshots",
+                  "phase": "integrated_gameplay",
+                  "projection": "perspective",
+                  "quality": "balanced",
+                  "sector_id": "physical:exterior",
+                  "simulation_authority": false,
+                  "surface_view": "lit",
+                  "transition_load_ms": 178.056
+                },
+                "id": 23,
+                "retained_frames": 309
+              }
+            ],
+            "cpu_timestamp_samples": 0,
+            "frames_over_16_667_ms": 3247,
+            "frames_over_8_333_ms": 16219,
+            "frames_seen": 27001,
+            "gpu_timestamp_samples": 0,
+            "hitches_over_100_ms": 95,
+            "hitches_over_50_ms": 169,
+            "mean_fps_from_wall_intervals": 70.0798679620534,
+            "measurement_notes": [
+              "Wall frame intervals include pacing, scheduling and all work, and are not GPU time.",
+              "Viewport GPU timestamps cover this viewport only; 0/unsupported values are missing.",
+              "Render CPU adds shared frame-setup work once; script and simulation CPU are not included.",
+              "Particles and translucent overdraw need external GPU capture for causal attribution.",
+              "Warmup is excluded explicitly; scene-transition hitches after warmup remain in this capture.",
+              "Ring retains the newest samples when full; export before overwriting if every frame is needed.",
+              "Raw frame segment IDs preserve the scene/quality context at sample time; summary context is the current view.",
+              "GPU timestamps can lag wall intervals; use steady segments for causal comparisons, not one-frame alignment."
+            ],
+            "mission": "ES-LAYERED-VISUAL-RENAISSANCE-002",
+            "render_counters": {
+              "buffer_memory_bytes": 0,
+              "draw_calls": 0,
+              "note": "Engine estimates, not a full GPU residency or utilization measurement.",
+              "objects": 0,
+              "primitives": 0,
+              "texture_memory_bytes": 0,
+              "video_memory_bytes": 0
+            },
+            "renderer": {
+              "adapter": "",
+              "api_version": "",
+              "classification": "headless_functional",
+              "cpu": "AMD EPYC 9V45 96-Core Processor",
+              "cpu_threads": 9,
+              "device_type": 0,
+              "display_server": "headless",
+              "engine_version": {
+                "build": "official",
+                "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+                "hex": 263938,
+                "major": 4,
+                "minor": 7,
+                "patch": 2,
+                "status": "stable",
+                "string": "4.7.2-stable (official)",
+                "timestamp": 0
+              },
+              "hardware_acceptance_claimed": false,
+              "os": "Linux",
+              "rendering_method": "forward_plus",
+              "vendor": ""
+            },
+            "retained_frames": 18000,
+            "ring_overwritten": 8881,
+            "sample_capacity": 18000,
+            "samples_recorded": 26881,
+            "schema_version": 1,
+            "started_at_utc": "2026-12-11 15:21:10",
+            "target_120_over_budget_fraction": 0.901055555555556,
+            "target_60_over_budget_fraction": 0.180388888888889,
+            "viewport_gpu_ms": {
+              "available": false,
+              "count": 0,
+              "max": null,
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "viewport_render_cpu_plus_setup_ms": {
+              "available": false,
+              "count": 0,
+              "max": null,
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "wall_frame_ms": {
+              "available": true,
+              "count": 18000,
+              "max": 447.721,
+              "p50": 11.617,
+              "p95": 24.222,
+              "p99": 47.382
+            },
+            "warmup_frames_excluded": 120
+          },
+          "habitat": {
+            "power_fraction": 0.0,
+            "pressure_pa": 0.0,
+            "smoke_display_fraction": 0.0
+          },
+          "interaction_anchors": 0,
+          "last_error": "",
+          "last_transition_ms": 178.056,
+          "layered": {
+            "debug_view": "lit",
+            "depth_enabled": false,
+            "environment_id": "es:orbital_approach",
+            "estimated_rgba8_with_mips_bytes": 229575210,
+            "full_resolution_layer_viewports": 0,
+            "generation": 15,
+            "last_sync_stage_ms": 175.067,
+            "layer_count": 5,
+            "logical_rgba8_texture_bytes": 172181408,
+            "memory_measurement": "logical estimate; not driver-reported VRAM",
+            "projection": "perspective",
+            "quality": "balanced",
+            "triangles": 10,
+            "unique_textures": 21,
+            "visible_blend_layers": 0,
+            "visible_layers": 5
+          },
+          "occlusion_assist": true,
+          "physical_authority": false,
+          "physical_cargo": 1,
+          "physical_equipment": 0,
+          "quality": "balanced",
+          "ready": true,
+          "registered_colliders": 21,
+          "registration_key": "exterior",
+          "rejected_snapshots": 0,
+          "sector_id": "physical:exterior",
+          "sequence": 19943,
+          "session": 2,
+          "ship": {
+            "accepted_poses": 1832,
+            "actuator_throttles": {
+              "thruster:0": 0.0,
+              "thruster:1": 0.0,
+              "thruster:10": 0.0,
+              "thruster:11": 0.0,
+              "thruster:12": 0.0,
+              "thruster:13": 0.0,
+              "thruster:14": 0.0,
+              "thruster:15": 0.0,
+              "thruster:16": 0.0,
+              "thruster:17": 0.0,
+              "thruster:18": 0.0,
+              "thruster:19": 0.0,
+              "thruster:2": 0.0,
+              "thruster:20": 0.0,
+              "thruster:21": 0.0,
+              "thruster:22": 0.0,
+              "thruster:23": 0.0,
+              "thruster:3": 0.0,
+              "thruster:4": 0.0,
+              "thruster:5": 0.0,
+              "thruster:6": 0.0,
+              "thruster:7": 0.0,
+              "thruster:8": 0.0,
+              "thruster:9": 0.0
+            },
+            "bound_actuators": 24,
+            "exhaust": {
+              "accepted_events": 0,
+              "active_transients": 0,
+              "debris_capacity": 0,
+              "dropped_transients": 0,
+              "enabled": true,
+              "environment_id": "expedition-vessel:utility_shuttle",
+              "fog_capacity": 0,
+              "light_budget": 8,
+              "light_capacity": 4,
+              "node_count": 53,
+              "particle_budget": 3072,
+              "particle_capacity": 1488,
+              "quality": "balanced",
+              "region_count": 24,
+              "rejected_events": 0,
+              "rejection_reasons": {},
+              "retained_pool_slots": 0,
+              "retired_effects": 0,
+              "simulation_authority": false,
+              "tracked_event_sources": 0,
+              "tracked_snapshot_sources": 0
+            },
+            "fixture_motion": false,
+            "hull": {
+              "collision_shapes": 0,
+              "labels": 1,
+              "local_lights": 1,
+              "material_count_scope": "Explicit hull materials; engine font material is separate.",
+              "material_resources": 8,
+              "mesh_instances": 44,
+              "node_count": 47,
+              "original_geometry": true,
+              "per_frame_resource_construction": false,
+              "physics_bodies": 0,
+              "unique_mesh_resources": 37
+            },
+            "physical_authority": false,
+            "pose": {
+              "accepted": 1832,
+              "authority": "presentation_only",
+              "automatic_interpolation": true,
+              "automatic_policy": "one_shot_arrival_blend_no_extrapolation",
+              "buffered_snapshots": 2,
+              "current_tick": 19943,
+              "discontinuities": 3,
+              "entity_id": "spacecraft:player",
+              "extrapolation": false,
+              "generation": 2,
+              "interpolation_period_s": 0.0166666666666667,
+              "live_model_available": true,
+              "rejected": 0,
+              "representation": "live_model",
+              "sprite_available": false,
+              "sprite_texture_count": 0
+            },
+            "registration": "SILT +X nose rotates +90deg Y into physical -Z bow; original hull textures and geometry retained",
+            "vessel_id": "utility_shuttle"
+          },
+          "suit_lamp_fraction": 1.0,
+          "surface_view": "lit",
+          "tick": 19943,
+          "transitions": 23
+        }
+      },
+      "checkpoint_directory": "user://es-expedition-004-native/run-931e21c4f0be123c",
+      "checkpoints": {
+        "approach": "user://es-expedition-004-native/run-931e21c4f0be123c/approach.json",
+        "eva": "user://es-expedition-004-native/run-931e21c4f0be123c/eva.json",
+        "foothold": "user://es-expedition-004-native/run-931e21c4f0be123c/foothold.json",
+        "restored-power": "user://es-expedition-004-native/run-931e21c4f0be123c/restored-power.json",
+        "returned": "user://es-expedition-004-native/run-931e21c4f0be123c/returned.json",
+        "workshop": "user://es-expedition-004-native/run-931e21c4f0be123c/workshop.json"
+      },
+      "compartment_receipts": [
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:dock",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0163650512695312,
+            0.91097754240036,
+            0.0
+          ],
+          "tick": 1977,
+          "to_sector_id": "anchorage:vestibule",
+          "world_position_m": [
+            14.0163650512695,
+            0.91097754240036,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:vestibule",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.00323486328125,
+            0.904043197631836,
+            0.0
+          ],
+          "tick": 2294,
+          "to_sector_id": "anchorage:workshop",
+          "world_position_m": [
+            23.0032348632812,
+            0.904043197631836,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:workshop",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            2.31849670410156,
+            -0.293098449707031,
+            0.0
+          ],
+          "tick": 4338,
+          "to_sector_id": "anchorage:service_bypass",
+          "world_position_m": [
+            30.3184967041016,
+            15.706901550293,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:service_bypass",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            7.1296443939209,
+            15.6982841491699,
+            0.0
+          ],
+          "tick": 5732,
+          "to_sector_id": "anchorage:workshop",
+          "world_position_m": [
+            30.1296443939209,
+            15.6982841491699,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:workshop",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0221977233886719,
+            0.903249680995941,
+            0.0
+          ],
+          "tick": 7186,
+          "to_sector_id": "anchorage:switchroom",
+          "world_position_m": [
+            40.0221977233887,
+            0.903249680995941,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:switchroom",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0102653503417969,
+            0.912082195281982,
+            0.0
+          ],
+          "tick": 7627,
+          "to_sector_id": "anchorage:coolant_gallery",
+          "world_position_m": [
+            54.0102653503418,
+            0.912082195281982,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:coolant_gallery",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            13.9801635742188,
+            0.90351814031601,
+            0.0
+          ],
+          "tick": 8171,
+          "to_sector_id": "anchorage:switchroom",
+          "world_position_m": [
+            53.9801635742188,
+            0.90351814031601,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:switchroom",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0192489624023438,
+            0.903591632843018,
+            0.0
+          ],
+          "tick": 8915,
+          "to_sector_id": "anchorage:coolant_gallery",
+          "world_position_m": [
+            54.0192489624023,
+            0.903591632843018,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:coolant_gallery",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.00601959228515625,
+            0.905612349510193,
+            0.0
+          ],
+          "tick": 9484,
+          "to_sector_id": "anchorage:archive",
+          "world_position_m": [
+            73.0060195922852,
+            0.905612349510193,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:archive",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0346450805664062,
+            1.09862148761749,
+            0.0
+          ],
+          "tick": 10626,
+          "to_sector_id": "anchorage:machine_vault",
+          "world_position_m": [
+            90.0346450805664,
+            1.09862148761749,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:machine_vault",
+          "generation": 2,
+          "physical_observation": true,
+          "position_m": [
+            0.0214080810546875,
+            1.13328945636749,
+            0.0
+          ],
+          "tick": 12042,
+          "to_sector_id": "anchorage:refuge",
+          "world_position_m": [
+            110.021408081055,
+            1.13328945636749,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:refuge",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            19.9929656982422,
+            0.911417126655579,
+            0.0
+          ],
+          "tick": 14498,
+          "to_sector_id": "anchorage:machine_vault",
+          "world_position_m": [
+            109.992965698242,
+            0.911417126655579,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:machine_vault",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            16.9347076416016,
+            1.10026323795319,
+            0.0
+          ],
+          "tick": 15728,
+          "to_sector_id": "anchorage:archive",
+          "world_position_m": [
+            89.9347076416016,
+            1.10026323795319,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:archive",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            18.9484100341797,
+            1.09999144077301,
+            0.0
+          ],
+          "tick": 17150,
+          "to_sector_id": "anchorage:coolant_gallery",
+          "world_position_m": [
+            72.9484100341797,
+            1.09999144077301,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:coolant_gallery",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            13.9730072021484,
+            0.902037262916565,
+            0.0
+          ],
+          "tick": 17746,
+          "to_sector_id": "anchorage:switchroom",
+          "world_position_m": [
+            53.9730072021484,
+            0.902037262916565,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:switchroom",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            16.9741973876953,
+            0.902972400188446,
+            0.0
+          ],
+          "tick": 18233,
+          "to_sector_id": "anchorage:workshop",
+          "world_position_m": [
+            39.9741973876953,
+            0.902972400188446,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:workshop",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            8.98310279846191,
+            1.11979067325592,
+            0.0
+          ],
+          "tick": 18815,
+          "to_sector_id": "anchorage:vestibule",
+          "world_position_m": [
+            22.9831027984619,
+            1.11979067325592,
+            0.0
+          ]
+        },
+        {
+          "accepted": true,
+          "entity_id": "player:explorer",
+          "event_type": "physical_compartment_crossing",
+          "from_sector_id": "anchorage:vestibule",
+          "generation": 3,
+          "physical_observation": true,
+          "position_m": [
+            13.9824571609497,
+            1.71704041957855,
+            0.0
+          ],
+          "tick": 19172,
+          "to_sector_id": "anchorage:dock",
+          "world_position_m": [
+            13.9824571609497,
+            1.71704041957855,
+            0.0
+          ]
+        }
+      ],
+      "completion": {
+        "ancient_knowledge": true,
+        "approach": true,
+        "boarded_station": true,
+        "coolant_knowledge": true,
+        "expedition_complete": true,
+        "persistent_foothold": true,
+        "physical_owner_acceptance": false,
+        "returned_to_ship": true,
+        "secured_ship": true,
+        "valuable_equipment_recovered": true
+      },
+      "conservation": {
+        "energy_residual_j": 1.33514404296875e-05,
+        "ledger": {
+          "battery_charge_j": 0.0,
+          "battery_discharge_j": 3986.39999999976,
+          "combustion_heat_j": 0.0,
+          "electrical_consumed_j": 405010.400000014,
+          "electrical_generated_j": 401024.0,
+          "external_energy_in_j": 891164.444444478,
+          "external_energy_out_j": 30301805.099191,
+          "external_mass_in_kg": 0.0,
+          "external_mass_out_kg": 27.3428190037284,
+          "gas_external_in_mol": {},
+          "gas_external_out_mol": {
+            "N2": 102.543250034644,
+            "O2": 27.2583322876903
+          },
+          "initial_energy_j": 4510669957.47747,
+          "initial_mass_kg": 4359.72178352298,
+          "mechanical_work_out_j": 224033.600000007,
+          "radiated_heat_j": 624442.054375182
+        },
+        "mass_residual_kg": 1.81898940354586e-12,
+        "totals": {
+          "energy_j": 4481259316.82274,
+          "gas_mol": {
+            "N2": 118032.491477229,
+            "O2": 31375.7255825545
+          },
+          "mass_kg": 4332.37896451925
+        }
+      },
+      "diagnostic_skipped_approach_reload": false,
+      "elapsed_s": 332.200000000007,
+      "execution_mode": "actual anchorage.tscn fixed loop, HUD, soundscape and presentation; bounded scripted physical inputs and ordinary queued operations",
+      "final_position_m": [
+        -6.50970903848247e-08,
+        5.52592993585677e-08,
+        -27.2482604980469
+      ],
+      "flight_end_m": [
+        -8.2516173449676e-08,
+        4.95566432334726e-08,
+        -27.2482604980469
+      ],
+      "inventory": {
+        "items": {
+          "ancient_coupler": 1,
+          "battery": 1.0,
+          "coolant_canister": 1,
+          "coolant_patch": 0,
+          "data_core": 1,
+          "fuse": 0,
+          "medkit": 1.0,
+          "metal": 4,
+          "oxygen_cartridge": 1.0,
+          "sealant": 2,
+          "sensor": 1.0
+        },
+        "ledger": [
+          {
+            "credit": {
+              "battery": 1.0,
+              "medkit": 1.0,
+              "oxygen_cartridge": 1.0,
+              "sealant": 1.0,
+              "sensor": 1.0
+            },
+            "debit": {},
+            "id": "initial",
+            "reason": "expedition provisioning"
+          },
+          {
+            "credit": {
+              "fuse": 1.0,
+              "metal": 4.0,
+              "sealant": 2.0
+            },
+            "debit": {},
+            "id": "salvage:anchorage:workshop_salvage",
+            "reason": "recover Workshop spares"
+          },
+          {
+            "credit": {
+              "coolant_canister": 1.0,
+              "coolant_patch": 1.0,
+              "metal": 2.0
+            },
+            "debit": {},
+            "id": "salvage:anchorage:bypass_salvage",
+            "reason": "recover Abandoned maintenance satchel"
+          },
+          {
+            "credit": {},
+            "debit": {
+              "coolant_patch": 1
+            },
+            "id": "action:5:repair_pipe:anchorage:coolant_return",
+            "reason": "infrastructure repair_pipe"
+          },
+          {
+            "credit": {},
+            "debit": {
+              "fuse": 1
+            },
+            "id": "action:7:repair_machine:anchorage:generator",
+            "reason": "infrastructure repair_machine"
+          },
+          {
+            "credit": {
+              "ancient_coupler": 1.0,
+              "data_core": 1.0
+            },
+            "debit": {},
+            "id": "salvage:anchorage:vault_salvage",
+            "reason": "recover Recoverable coupler assembly"
+          },
+          {
+            "credit": {},
+            "debit": {
+              "metal": 2,
+              "sealant": 1
+            },
+            "id": "construct:anchorage:refuge_slot",
+            "reason": "construct shelter"
+          }
+        ],
+        "schema_version": 1,
+        "transactions": {
+          "action:5:repair_pipe:anchorage:coolant_return": true,
+          "action:7:repair_machine:anchorage:generator": true,
+          "construct:anchorage:refuge_slot": true,
+          "salvage:anchorage:bypass_salvage": true,
+          "salvage:anchorage:vault_salvage": true,
+          "salvage:anchorage:workshop_salvage": true
+        }
+      },
+      "last_events": [
+        {
+          "entity_id": "player:explorer",
+          "event_type": "hatch",
+          "generation": 3,
+          "message": "Closed Borrowed Workshop. Connected gas continues to evolve.",
+          "payload": {},
+          "schema_version": 1,
+          "sequence": 150,
+          "tick": 18858,
+          "time_s": 314.300000000003
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "infrastructure_command",
+          "generation": 3,
+          "message": "infrastructure command",
+          "payload": {
+            "entity_id": "anchorage:hatch:main_0",
+            "event_type": "infrastructure_command",
+            "generation": 39,
+            "graph_id": "anchorage:habitat",
+            "payload": {
+              "action": "set_connection",
+              "command_sequence": 1000035,
+              "source_id": "habitat-ui"
+            },
+            "schema_version": 1,
+            "sequence": 3399,
+            "tick": 19038
+          },
+          "schema_version": 1,
+          "sequence": 151,
+          "tick": 19038,
+          "time_s": 317.300000000004
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "hatch",
+          "generation": 3,
+          "message": "Opened Mooring Vestibule. Connected gas continues to evolve.",
+          "payload": {},
+          "schema_version": 1,
+          "sequence": 152,
+          "tick": 19038,
+          "time_s": 317.300000000004
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "traversal",
+          "generation": 3,
+          "message": "Entered Mooring Vestibule",
+          "payload": {
+            "entity_id": "player:explorer",
+            "event_type": "traversal",
+            "generation": 32,
+            "message": "Entered Mooring Vestibule",
+            "payload": {
+              "from": "anchorage:vestibule",
+              "to": "anchorage:dock"
+            },
+            "schema_version": 1,
+            "sequence": 47,
+            "tick": 19158,
+            "time_s": 319.300000000004
+          },
+          "schema_version": 1,
+          "sequence": 153,
+          "tick": 19158,
+          "time_s": 319.300000000004
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "physical_crossing",
+          "generation": 3,
+          "message": "Entered Mooring Vestibule through the connected physical route.",
+          "payload": {
+            "physical_generation": 3,
+            "physical_tick": 19172
+          },
+          "schema_version": 1,
+          "sequence": 154,
+          "tick": 19158,
+          "time_s": 319.300000000004
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "infrastructure_command",
+          "generation": 3,
+          "message": "infrastructure command",
+          "payload": {
+            "entity_id": "anchorage:hatch:main_0",
+            "event_type": "infrastructure_command",
+            "generation": 40,
+            "graph_id": "anchorage:habitat",
+            "payload": {
+              "action": "set_connection",
+              "command_sequence": 1000036,
+              "source_id": "habitat-ui"
+            },
+            "schema_version": 1,
+            "sequence": 3434,
+            "tick": 19218
+          },
+          "schema_version": 1,
+          "sequence": 155,
+          "tick": 19218,
+          "time_s": 320.300000000004
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "hatch",
+          "generation": 3,
+          "message": "Closed Worn Processional Seal. Connected gas continues to evolve.",
+          "payload": {},
+          "schema_version": 1,
+          "sequence": 156,
+          "tick": 19218,
+          "time_s": 320.300000000004
+        },
+        {
+          "entity_id": "player:explorer",
+          "event_type": "save",
+          "generation": 4,
+          "message": "Committed expedition revision 1, including physical ownership and finite resources.",
+          "payload": {},
+          "schema_version": 1,
+          "sequence": 157,
+          "tick": 19932,
+          "time_s": 332.200000000007
+        }
+      ],
+      "loaded_script_sha256": {
+        "application": "b52b9107a169b9d344d8a8df8cedb371b21ed5a4316959490d7d27ddff994a5c",
+        "base_route": "20dcb5f805ce631a71be59719a0b0331a73863bf4e37e3e4af3cf9998f0625ab",
+        "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+        "campaign": "bc24a12c6a6b06b43553b4e9b6d2f43b43b1afac2f9f36136b32c1d203fe149c",
+        "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+        "soundscape": "14151ccee12b7dfba092bbde52f96b77a80c5f15b922b822ee8213520f12417e"
+      },
+      "loaded_view_sha256": "843412ba6fbccf06f74aca12745298f4c3f4c20ac35710f21c1bce7163f6e6f3",
+      "physical_ledger": {
+        "board": true,
+        "dock": true,
+        "eva": true,
+        "flight": true,
+        "interior": true,
+        "recover": false,
+        "return": false,
+        "secure": true
+      },
+      "physical_receipts": [
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3542,
+          "tick": 19874
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3543,
+          "tick": 19880
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3544,
+          "tick": 19886
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3545,
+          "tick": 19892
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3546,
+          "tick": 19898
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3547,
+          "tick": 19904
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3548,
+          "tick": 19910
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3549,
+          "tick": 19916
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3550,
+          "tick": 19922
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3551,
+          "tick": 19928
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3552,
+          "tick": 19934
+        },
+        {
+          "accepted": true,
+          "completed": true,
+          "entity_id": "player:explorer",
+          "event_type": "pressure_flow_request",
+          "graph_id": "anchorage:habitat",
+          "impulse_ns": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "bounded local 40m/s momentum flux, 2.5m aperture radius, fixed station reaction ledger",
+          "physics_generation": 4,
+          "reason": "no_exposed_physical_target",
+          "sequence": 3553,
+          "tick": 19940
+        }
+      ],
+      "presentation": {
+        "adapter": "",
+        "frames": 27000,
+        "p50_ms": 10.446,
+        "p95_ms": 22.224,
+        "p99_ms": 42.132,
+        "renderer": "forward_plus"
+      },
+      "refuge": {
+        "energy_j": 109115593.598314,
+        "fire_w": 0.0,
+        "gas_mol": {
+          "N2": 13670.733001842,
+          "O2": 3633.99231694534
+        },
+        "generation": 0.0,
+        "id": "anchorage:refuge",
+        "oxygen_partial_pa": 18479.2537545382,
+        "pressure_pa": 87996.446450182,
+        "radiation_sv_s": 0.0,
+        "temperature_k": 303.35273567609,
+        "volume_m3": 496.0
+      },
+      "screen_observations": {
+        "consecutive_outside": 0,
+        "max_consecutive_outside": 0,
+        "outside_frames": 0,
+        "prolonged_samples": [],
+        "sampled_frames": 25529
+      },
+      "stage": "traverse dock",
+      "view_rejections": []
+    },
+    "hardware_owner_acceptance": false,
+    "suite": "habitat_application_campaign"
+  },
+  "receipt_crosschecks": {
+    "all_queued_receipts_ok": true,
+    "all_completed_after_issue": true,
+    "all_hatch_receipts_match": true
+  },
+  "log_sha256": "28791b06fb4aae3295aaed327c73921b60ccadae7fee30b2d429580e8f02583b",
+  "runtime_errors": [],
+  "scope": "Actual anchorage.tscn application, its sole habitat stepping/view/sound/HUD and native owner, fifty real queued operation acknowledgements, actual app checkpoint restores. Explicit scripted controls; headless functional evidence, no hardware acceptance. Loaded script hashes identify the exact in-memory source; parent incapacitation-policy addition postdates this run."
+}

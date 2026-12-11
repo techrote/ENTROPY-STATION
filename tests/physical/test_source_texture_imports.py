@@ -49,7 +49,7 @@ class SourceTextureImports(unittest.TestCase):
         return hashlib.sha256(data).hexdigest()
 
     def generated(self) -> bytes:
-        return self.original.replace(b"0a0e0694ef7602d0332eb4a756b7446f", b"11111111111111111111111111111111")
+        return self.original.replace(b"\n", b"\r\n")
 
     def record(self, data: bytes | None = None) -> dict:
         if data is not None:
@@ -77,7 +77,7 @@ class SourceTextureImports(unittest.TestCase):
         self.assertEqual(self.record()["transformations"], {})
         self.assertTrue(BASE.verify_stage(self.stage)["accepted"])
 
-    def test_generated_paths_keep_original_source_manifest_and_bytes(self) -> None:
+    def test_eol_changes_keep_original_source_manifest_and_bytes(self) -> None:
         result = self.record(self.generated())
         self.assertEqual(set(result["transformations"]), {self.relative})
         verified = BASE.verify_stage(self.stage)
@@ -90,7 +90,7 @@ class SourceTextureImports(unittest.TestCase):
         self.record(self.original.replace(b"\n", b"\r\n"))
         self.assertTrue(BASE.verify_stage(self.stage)["source_texture_import_metadata"][0]["eol_only"])
 
-    def test_feature_remaps_and_plain_generated_metadata_are_allowed(self) -> None:
+    def test_feature_remaps_and_plain_generated_metadata_remain_unqualified(self) -> None:
         original_path = b"res://.godot/imported/architecture.png-0a0e0694ef7602d0332eb4a756b7446f.ctex"
         s3tc = original_path.replace(b".ctex", b".s3tc.ctex")
         etc2 = original_path.replace(b".ctex", b".etc2.ctex")
@@ -99,8 +99,17 @@ class SourceTextureImports(unittest.TestCase):
         generated = generated.replace(b'dest_files=["' + original_path + b'"]',
             b'dest_files=["' + s3tc + b'", "' + etc2 + b'"]')
         generated = generated.replace(b'"vram_texture": false', b'"vram_texture": true,\n"imported_formats": ["s3tc", "etc2"]')
-        self.record(generated)
-        self.assertTrue(BASE.verify_stage(self.stage)["accepted"])
+        self.assert_rejected_with_diagnostics(generated, "path.s3tc")
+
+    def test_plain_cache_path_changes_are_rejected_even_when_destinations_match(self) -> None:
+        self.assert_rejected_with_diagnostics(self.generated().replace(
+            b"0a0e0694ef7602d0332eb4a756b7446f", b"11111111111111111111111111111111"), "path")
+
+    def test_metadata_only_changes_are_rejected(self) -> None:
+        self.assert_rejected_with_diagnostics(self.generated().replace(b'"vram_texture": false', b'"vram_texture": true'), "metadata")
+
+    def test_bare_cr_is_not_an_observed_platform_conversion(self) -> None:
+        self.assert_rejected_with_diagnostics(self.original.replace(b"\n", b"\r"))
 
     def test_authored_importer_type_uid_source_and_parameters_remain_exact(self) -> None:
         for old, new, field in [
@@ -194,10 +203,10 @@ class SourceTextureImports(unittest.TestCase):
                 self.assert_rejected_with_diagnostics(self.generated().replace(b"res://.godot/imported/", prefix))
 
     def test_generated_remap_must_match_destination_files(self) -> None:
-        self.assert_rejected_with_diagnostics(self.generated().replace(b"11111111111111111111111111111111", b"22222222222222222222222222222222", 1))
+        self.assert_rejected_with_diagnostics(self.generated().replace(b"0a0e0694ef7602d0332eb4a756b7446f", b"22222222222222222222222222222222", 1))
 
     def test_executable_variant_metadata_is_not_allowed(self) -> None:
-        self.assert_rejected_with_diagnostics(self.generated().replace(b'metadata={\n"vram_texture": false\n}', b'metadata=Resource("res://evil.tres")'))
+        self.assert_rejected_with_diagnostics(self.original.replace(b'metadata={\n"vram_texture": false\n}', b'metadata=Resource("res://evil.tres")'))
 
     def test_duplicate_config_sections_and_fields_are_rejected_with_bytes(self) -> None:
         for extra in (b'\n[remap]\nimporter="texture"\n', b'\ncompress/mode=2\n'):

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "scope": "Optional scar actual traversal, adverse history and corrected rendered result",
+  "current_selected_rendered_result": "rendered-scar-supported-route",
+  "ordinary_wall_clock_headless_attempt": {
+    "status": "manually_interrupted_unresolved",
+    "log": "scar-wall-clock-route.log",
+    "observation": "Initialization-only output for several minutes; interrupted with exit130. Not counted as a pass. Physical specialist investigating separately."
+  },
+  "changes": [
+    "Scar control mounts bind actual physical hatch frame through the habitat bridge, preserving2.8m reach.",
+    "Test controller keeps existing static handhold engaged while operating the aperture; occupied-aperture refusal remains effective.",
+    "Camera initializes each registered room frame from completed actor position; no actor transform edit."
+  ],
+  "hardware_acceptance": false,
+  "owner_acceptance": false,
+  "results": [
+    {
+      "artifact_directory": "scar-first-refusal",
+      "raw_receipt_sha256": "7aafc3b80f1777dc5c67f1119ccbb1dbd8e70d011b3c0b3fd5a98b2d9964e670",
+      "checks": 8,
+      "failures": [
+        "complete physical and habitat save is adopted: { \"ok\": false, \"reason\": \"Saved expedition could not be read\", &\"detail\": { \"ok\": false, \"reason\": \"unsafe_save_path\" } }"
+      ],
+      "rendered": false,
+      "setup": {
+        "file": "/workspace/scratch/795998ad4e6a/rendered-final-d37b0f-campaign/actual-foothold-save.json",
+        "mode": "load a real completed campaign foothold",
+        "sha256": "967c2c0f1ac5d14349be9e614db6cc34899308d4a153ddc37cdc39ccd284c4db"
+      },
+      "source_scripts": {
+        "bridge": "7bf0394d6e3b6a665dbda78f7d7895012afc90080e1e9d60333ec5afdedc0e37",
+        "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+        "scar_route": "1988608df99ba71d65c0d56c8c681b7b59847c45139f299048ee792080430716"
+      },
+      "view_sha256": "70dc45f42c7656b6aa1d646ced251c10156be5276b0cad1eeaf2b006173f219f",
+      "actual_physics_ticks": 14,
+      "screen_observations": {
+        "consecutive_outside": 0,
+        "max_consecutive_outside": 0,
+        "outside_frames": 0,
+        "prolonged_samples": [],
+        "sampled_frames": 0
+      },
+      "images": []
+    },
+    {
+      "artifact_directory": "scar-first-route",
+      "raw_receipt_sha256": "a07803577388bfdd5d123584f22c44ab0dab3cb944079c34b60f511b8a62e502",
+      "checks": 30,
+      "failures": [
+        "open actual branch aperture scar: { \"ok\": false, \"reason\": \"Approach the hatch control within 2.8 m\" }"
+      ],
+      "rendered": false,
+      "setup": {
+        "file": "user://es-expedition-004-native/foothold.json",
+        "mode": "load a real completed campaign foothold",
+        "sha256": "967c2c0f1ac5d14349be9e614db6cc34899308d4a153ddc37cdc39ccd284c4db"
+      },
+      "source_scripts": {
+        "bridge": "7bf0394d6e3b6a665dbda78f7d7895012afc90080e1e9d60333ec5afdedc0e37",
+        "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+        "scar_route": "1988608df99ba71d65c0d56c8c681b7b59847c45139f299048ee792080430716"
+      },
+      "view_sha256": "70dc45f42c7656b6aa1d646ced251c10156be5276b0cad1eeaf2b006173f219f",
+      "actual_physics_ticks": 3155,
+      "screen_observations": {
+        "consecutive_outside": 0,
+        "max_consecutive_outside": 0,
+        "outside_frames": 0,
+        "prolonged_samples": [],
+        "sampled_frames": 3141
+      },
+      "images": []
+    },
+    {
+      "artifact_directory": "scar-corrected-route",
+      "raw_receipt_sha256": "c7880f1a58b24e0f25dea225297180f1388dc7290a98f93eb0a77a30f780f829",
+      "checks": 63,
+      "failures": [],
+      "rendered": false,
+      "setup": {
+        "file": "user://es-expedition-004-native/foothold.json",
+        "mode": "load a real completed campaign foothold",
+        "sha256": "967c2c0f1ac5d14349be9e614db6cc34899308d4a153ddc37cdc39ccd284c4db"
+      },
+      "source_scripts": {
+        "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+        "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+        "scar_route": "7800900d4fc262101577e6a97cdff68e4656d392b8b4ee2c2ac9ddc6fd14729a"
+      },
+      "view_sha256": "70dc45f42c7656b6aa1d646ced251c10156be5276b0cad1eeaf2b006173f219f",
+      "actual_physics_ticks": 5508,
+      "screen_observations": {
+        "consecutive_outside": 0,
+        "max_consecutive_outside": 2,
+        "outside_frames": 2,
+        "prolonged_samples": [],
+        "sampled_frames": 5494
+      },
+      "images": []
+    },
+    {
+      "artifact_directory": "scar-self-contained-route",
+      "raw_receipt_sha256": "d96e850966f903c753b2a56a5471c5fbd47e5885d44222a3e87ab526e5260c3e",
+      "checks": 72,
+      "failures": [],
+      "rendered": false,
+      "setup": {
+        "mode": "fresh expedition and actual flight/EVA/boarding route"
+      },
+      "source_scripts": {
+        "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+        "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+        "scar_route": "7800900d4fc262101577e6a97cdff68e4656d392b8b4ee2c2ac9ddc6fd14729a"
+      },
+      "view_sha256": "70dc45f42c7656b6aa1d646ced251c10156be5276b0cad1eeaf2b006173f219f",
+      "actual_physics_ticks": 5607,
+      "screen_observations": {
+        "consecutive_outside": 0,
+        "max_consecutive_outside": 2,
+        "outside_frames": 2,
+        "prolonged_samples": [],
+        "sampled_frames": 4954
+      },
+      "images": []
+    },
+    {
+      "artifact_directory": "rendered-scar-corrected-route",
+      "raw_receipt_sha256": "fc9a0537f5a7e88ee79902c08ae744abf1161c549996f6149911c779e8cf3af0",
+      "checks": 72,
+      "failures": [
+        "reseal scar aperture before leaving its control reach: { \"ok\": false, \"reason\": \"Physical hatch change rejected\", &\"detail\": { \"ok\": false, \"reason\": \"occupied_aperture\", \"connection_id\": \"anchorage:hatch:scar_access\", \"receipts\": [] } }"
+      ],
+      "rendered": true,
+      "setup": {
+        "mode": "fresh expedition and actual flight/EVA/boarding route"
+      },
+      "source_scripts": {
+        "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+        "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+        "scar_route": "8531c0b77eefe3bb933ebcffa992021a9f20e6c89f5ff37cd504a65707cfdef3"
+      },
+      "view_sha256": "843412ba6fbccf06f74aca12745298f4c3f4c20ac35710f21c1bce7163f6e6f3",
+      "actual_physics_ticks": 9204,
+      "screen_observations": {
+        "consecutive_outside": 0,
+        "max_consecutive_outside": 0,
+        "outside_frames": 0,
+        "prolonged_samples": [],
+        "sampled_frames": 1389
+      },
+      "images": [
+        {
+          "file": "00b-actual-workshop-labels.png",
+          "sha256": "6d2cc57988a33009340f1c68a33bba6a8be4ba797a42d7617b0c3cd426423dab"
+        },
+        {
+          "file": "01-coolant-before-lower-route.png",
+          "sha256": "fb14da328d076728cdcf8c191af8ad5c4d23cd0d0b78d60aa95dfd29ace835bb"
+        },
+        {
+          "file": "02-scar-entry.png",
+          "sha256": "219fc31d29887b9ba3e971e5b0c1f738db7da7f7a302f0e8d679026001ee6540"
+        },
+        {
+          "file": "03-registered-breach-and-salvage.png",
+          "sha256": "085b2cf51fa374c2a634a88e303d1d8df79c740a01a7651a55071136eda64192"
+        }
+      ]
+    },
+    {
+      "artifact_directory": "rendered-scar-supported-route",
+      "raw_receipt_sha256": "7087c3239846b5b2466cefe8b40bc2cd67cc9fc46f1ab3744ac5716ccb0cbd0e",
+      "checks": 77,
+      "failures": [],
+      "rendered": true,
+      "setup": {
+        "mode": "fresh expedition and actual flight/EVA/boarding route"
+      },
+      "source_scripts": {
+        "bridge": "a62e6507d8c5257b18c7d526ecb463c72908f7405508c5914492bf386e819936",
+        "physical": "c892426edc2443d9a2015deecf810cb0a225db7b699f9365aedfafd237171370",
+        "scar_route": "4fbda7b46744da6f50a5c6a93bad7b3b67545dff6d0fac0cbcfff494d8f1b8b9"
+      },
+      "view_sha256": "9e63657753ee9ad16cb01af964aff7f9f76e31c46e751d33cf37f2c2839fc8e3",
+      "actual_physics_ticks": 8066,
+      "screen_observations": {
+        "consecutive_outside": 0,
+        "max_consecutive_outside": 0,
+        "outside_frames": 0,
+        "prolonged_samples": [],
+        "sampled_frames": 1182
+      },
+      "images": [
+        {
+          "file": "00b-actual-workshop-labels.png",
+          "sha256": "b1c7d7ef0b9422eb86445a9fd154fa4d884e2d871c9bb1dfc5c904bc66be89eb"
+        },
+        {
+          "file": "01-coolant-before-lower-route.png",
+          "sha256": "d70b70e71e876ab53122a565355d529eb11e7673262118dc07fc50ea8e224c04"
+        },
+        {
+          "file": "02-scar-entry.png",
+          "sha256": "afe462b7f693df65273a9a8efdcca6899c56899d6325e6f63e03111cb28b6551"
+        },
+        {
+          "file": "03-registered-breach-and-salvage.png",
+          "sha256": "1bc3b36cb64ea7032953671c697d4a2e2ff096732e6d814e8c48b1ab3d97f3fa"
+        },
+        {
+          "file": "04-recovered-on-main-deck.png",
+          "sha256": "45b5eae565e5ba47cc218e41dcfae79ec34146387d32b6e595edcc9ca91b87c7"
+        }
+      ]
+    }
+  ]
+}

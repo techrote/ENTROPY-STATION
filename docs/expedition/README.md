@@ -12,6 +12,7 @@ This cumulative application composes the selected physical, visual and habitat i
 - [Expedition walkthrough](walkthrough.md)
 - [Architecture and exact-source intake](integration.md)
 - [Authenticated donor identities](intake.json)
+- [Selected source art and auxiliary-map manifest](assets-selected.json)
 - [Physical, habitat and transaction integration](habitat-integration.md)
 - [Habitat route qualification and retained adverse results](habitat-qualification.md)
 

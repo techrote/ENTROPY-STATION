@@ -17,10 +17,13 @@ var captures: String = ""
 var view: Node = null
 var frame_intervals: Array = []
 var previous_frame_us: int = 0
+var checkpoint_directory: String = "user://es-expedition-004-native/run-" + Crypto.new().generate_random_bytes(8).hex_encode()
 var view_rejections: Array = []
 var capture_index: Array = []
 var loaded_view_sha256: String = ""
 var screen_observations: Dictionary = {"sampled_frames": 0, "outside_frames": 0, "consecutive_outside": 0, "max_consecutive_outside": 0, "prolonged_samples": []}
+var suite_name: String = "habitat_native_campaign"
+var run_started_usec: int = Time.get_ticks_usec()
 
 class HabitatDriver extends Node:
 	var bridge: RefCounted
@@ -43,7 +46,7 @@ func _initialize() -> void:
 
 func _process(_delta: float) -> bool:
 	if view != null and bridge != null and bridge.ready and is_instance_valid(physical):
-		var submitted: Dictionary = view.submit_state(physical.presentation_state(Engine.get_physics_interpolation_fraction()), bridge.presentation_state())
+		var submitted: Dictionary = _presentation_receipt()
 		if not submitted.get("ok", false) and view_rejections.size() < 32:
 			view_rejections.append({"tick": Engine.get_physics_frames(), "stage": stage, "receipt": submitted.duplicate(true)})
 		elif submitted.get("ok", false) and view.actor.is_visible_in_tree():
@@ -62,6 +65,9 @@ func _process(_delta: float) -> bool:
 			frame_intervals.append(float(now - previous_frame_us) / 1000.0)
 		previous_frame_us = now
 	return false
+
+func _presentation_receipt() -> Dictionary:
+	return view.submit_state(physical.presentation_state(Engine.get_physics_interpolation_fraction()), bridge.presentation_state())
 
 func _run() -> void:
 	started_tick = Engine.get_physics_frames()
@@ -89,6 +95,9 @@ func _run() -> void:
 		loaded_view_sha256 = str(view.get_script().source_code).sha256_text()
 		root.add_child(view)
 	await ticks(4)
+	await _expedition_route()
+
+func _expedition_route() -> void:
 	check(physical.ship.occupant_id == "player:explorer", "starts aboard through actual crew payload")
 	check(physical.ship.docked, "departure berth uses physical constraint")
 	check(physical.coordinator.active_authorities(physical.PLAYER) == 1, "single actor authority before departure")
@@ -242,7 +251,7 @@ func fly_3d(target: Vector3, limit: int = 2100) -> bool:
 func move_2d(target: Vector3, limit: int = 1800, climb: bool = false, interaction_id: String = "") -> bool:
 	var stalled_ticks: int = 0
 	for i in range(limit):
-		if driver != null and not driver.failure.is_empty():
+		if not _driver_failure().is_empty():
 			return false
 		if not interaction_id.is_empty():
 			var source: Dictionary = physical.resource_location(interaction_id)
@@ -311,7 +320,7 @@ func go(alias: String) -> bool:
 		var approach: Vector3 = vec(door.centre_m) - Vector3(sign_x * 1.5, 0.3, 0)
 		if not check(await move_2d(approach), "walk to registered hatch " + alias):
 			return false
-		var opened: Dictionary = bridge.set_hatch(str(route.connection_id), true)
+		var opened: Dictionary = await _request_hatch(str(route.connection_id), true)
 		if not check(opened.ok, "open live hatch " + alias + ": " + str(opened)):
 			return false
 		await ticks(20)
@@ -330,7 +339,7 @@ func go(alias: String) -> bool:
 		if upwards:
 			if not check(await move_2d(Vector3(shaft_x, float(branch.boundary_y_m) - 1.5, 0), 2200, true), "climb or thrust to shaft pressure door " + alias):
 				return false
-		var opened: Dictionary = bridge.set_hatch(str(route.connection_id), true)
+		var opened: Dictionary = await _request_hatch(str(route.connection_id), true)
 		if not check(opened.ok, "open actual branch aperture " + alias + ": " + str(opened)):
 			return false
 		var landing_y: float = to_y + 1.15
@@ -342,19 +351,19 @@ func go(alias: String) -> bool:
 	await ticks(4)
 	if not check(bridge.current_sector_id() == target and bridge.gameplay.player.sector_id == target, "observed body membership agrees after " + alias):
 		return false
-	var closed: Dictionary = bridge.set_hatch(str(route.connection_id), false)
+	var closed: Dictionary = await _request_hatch(str(route.connection_id), false)
 	# Branch controls exist at both authored landing anchors. If the real body
 	# is not at that panel yet, approach it physically before operating it.
 	if not closed.ok and not branch.is_empty():
 		var anchor: Array = route.a_anchor_m if str(route.a) == target else route.b_anchor_m
 		if await move_2d(target_origin + vec(anchor), 2200, true):
-			closed = bridge.set_hatch(str(route.connection_id), false)
+			closed = await _request_hatch(str(route.connection_id), false)
 	if not check(closed.ok, "reseal actual route " + alias + ": " + str(closed)):
 		return false
 	if not branch.is_empty() and target == str(branch.main_sector_id):
 		if not check(await move_2d(Vector3(float(branch.x_m) + 0.7, target_origin.y + 1.15, 0), 2400, true), "descend physical handholds to main deck " + alias):
 			return false
-	return driver.failure.is_empty()
+	return _driver_failure().is_empty()
 
 func act(action: String, target: String, params: Dictionary = {}) -> bool:
 	var point: Dictionary = {}
@@ -370,29 +379,43 @@ func act(action: String, target: String, params: Dictionary = {}) -> bool:
 	var target_position: Vector3 = vec(point.world_position_m)
 	if not check(await move_2d(target_position, 1800, false, str(point.id)), "physical approach within declared reach to " + action):
 		return false
-	var receipt: Dictionary = bridge.perform(action, target, params)
+	var receipt: Dictionary = await _perform_field(action, target, params)
 	if not check(receipt.ok, "confirmed operation " + action + ": " + str(receipt)):
 		return false
 	check(absf(physical.inventory_mass_kg - bridge.gameplay.inventory.mass_kg()) < 0.00001, "single inventory mass after " + action)
 	return true
 
+func _driver_failure() -> Dictionary:
+	return driver.failure if driver != null else {}
+
+func _request_hatch(connection_id: String, opened: bool) -> Dictionary:
+	return bridge.set_hatch(connection_id, opened)
+
+func _perform_field(action: String, target: String, params: Dictionary) -> Dictionary:
+	return bridge.perform(action, target, params)
+
+func _restore_checkpoint(path: String) -> Dictionary:
+	var restored: Dictionary = bridge.load_from(path)
+	if restored.get("ok", false) and view != null: view.reset_session()
+	return restored
+
 func checkpoint(label: String, reload: bool) -> bool:
-	var path: String = "user://es-expedition-004-native/" + label + ".json"
+	var path: String = checkpoint_directory.path_join(label + ".json")
+	findings.checkpoint_directory = checkpoint_directory
+	if not findings.has("checkpoints"): findings.checkpoints = {}
+	findings.checkpoints[label] = path
 	for suffix: String in ["", ".previous", ".pending", ".previous.pending"]:
 		if FileAccess.file_exists(path + suffix):
 			DirAccess.remove_absolute(path + suffix)
-	bridge.save_revision = 0
 	var saved: Dictionary = bridge.save_to(path)
 	if not check(saved.ok, "actual disk save " + label + ": " + str(saved)):
 		return false
 	if reload:
 		var identity: String = str(physical.actor.entity_id)
 		var generation: int = physical.actor.generation
-		var restored: Dictionary = bridge.load_from(path)
+		var restored: Dictionary = _restore_checkpoint(path)
 		if not check(restored.ok, "actual physical reload " + label + ": " + str(restored)):
 			return false
-		if view != null:
-			view.reset_session()
 		check(physical.actor.entity_id == identity and physical.actor.generation > generation, "reload preserves identity and fences retired generation " + label)
 	return true
 
@@ -429,7 +452,7 @@ func finish() -> void:
 		findings.loaded_view_sha256 = loaded_view_sha256
 		findings.screen_observations = screen_observations.duplicate(true)
 	if driver != null:
-		check(driver.failure.is_empty(), "coupled driver has no rejected crossing or interval: " + str(driver.failure))
+		check(_driver_failure().is_empty(), "coupled driver has no rejected crossing or interval: " + str(_driver_failure()))
 	if physical != null:
 		findings.physical_ledger = physical.ledger.duplicate(true)
 		findings.physical_receipts = physical.physical_receipts.slice(maxi(0, physical.physical_receipts.size() - 12)).duplicate(true)
@@ -443,12 +466,13 @@ func finish() -> void:
 	findings.stage = stage
 	findings.diagnostic_skipped_approach_reload = OS.get_cmdline_user_args().has("--diagnostic-skip-approach-reload")
 	findings.actual_physics_ticks = Engine.get_physics_frames() - started_tick
+	findings.wall_elapsed_s = float(Time.get_ticks_usec() - run_started_usec) / 1000000.0
 	if not frame_intervals.is_empty():
 		frame_intervals.sort()
 		findings.presentation = {"frames": frame_intervals.size(), "p50_ms": frame_intervals[int((frame_intervals.size() - 1) * 0.5)],
 			"p95_ms": frame_intervals[int((frame_intervals.size() - 1) * 0.95)], "p99_ms": frame_intervals[int((frame_intervals.size() - 1) * 0.99)],
 			"adapter": RenderingServer.get_video_adapter_name(), "renderer": RenderingServer.get_current_rendering_method()}
-	print("ES_EXPEDITION_HABITAT_NATIVE_RESULT ", JSON.stringify({"suite": "habitat_native_campaign", "checks": checks, "failures": failures,
+	print("ES_EXPEDITION_HABITAT_NATIVE_RESULT ", JSON.stringify({"suite": suite_name, "checks": checks, "failures": failures,
 		"backend_2d": PhysicsServer2D.get_class(), "backend_3d": PhysicsServer3D.get_class(), "findings": findings,
 		"hardware_owner_acceptance": false, "evidence_scope": "actual production physical body plus habitat route; headless" if captures.is_empty() else "actual production route and rendered viewport; uncontrolled host"}))
 	quit(0 if failures.is_empty() else 1)

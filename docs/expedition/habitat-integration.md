@@ -56,6 +56,8 @@ Salvage is different from a fixed panel. Its interaction point queries the actua
 
 The original generated topology is retained: eight rooms form the main route, with an upper bypass linking workshop and archive, and a lower damaged branch from the coolant gallery. Generated room dimensions remain in canonical metres; they are not replaced by ten equal rooms. The physical owner maps this topology to real floor, wall, shaft, handhold and hatch geometry. The planar physical scale remains 64 px/m; the presentation registers the selected source art independently.
 
+The lower scar hatch uses its registered native floor-frame control position. The original survey entry anchor was more than ten metres from that aperture, making native interaction and habitat reach disagree. The integrated route copies the actual hatch centre into each adjoining compartment's local coordinates; the existing 2.8 m reach, physical aperture admission, topology and other routes' landing controls remain unchanged.
+
 | Location | Actual operation | Persistent consequence |
 | --- | --- | --- |
 | Spacecraft and exterior | Release clamp, fly to the berth, dock, disembark, tether and use EVA thrust | Real vessel and actor occupancy/ownership, physical approach and docking ledger |
@@ -124,5 +126,7 @@ The app resets presentation snapshot fences after a successful load. The rendere
 ## Qualification and limits
 
 The isolated contract suite and actual native campaign are separate evidence populations. See [habitat-qualification.md](habitat-qualification.md) for exact commands, adverse results and scope. The committed common evaluator independently reruns these and the original donor populations.
+
+An additional full campaign runs through the actual product application rather than assembling its subsystems independently. `habitat_application_campaign.gd` uses the application's existing fixed loop, soundscape, HUD and view, queues fifty ordinary field/hatch operations, and adopts saves through its real checkpoint flow. Its first complete native pass recorded 215 checks with no view rejection or application stall, including the final occupied-vessel return. It does not replace the preserved standalone native population.
 
 The integrated campaign exercises normal traversal, authentic paid restoration, archaeology, safe refuge, real attached construction, saves in multiple phases and a physical return. It does not establish owner-hardware frame pacing, fully physical NPC locomotion, unrestricted dynamic magnetic walking, unqualified occupied/constrained domain transfers, or native corrections assigned to mission 005. Rendering evidence establishes actual state-to-presentation behavior on the available host; Windows 11/TITAN RTX physical acceptance remains withheld.

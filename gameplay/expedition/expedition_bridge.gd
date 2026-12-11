@@ -353,8 +353,25 @@ func exits() -> Array:
 		if room not in [str(route.a), str(route.b)]:
 			continue
 		var target: String = str(route.b) if room == str(route.a) else str(route.a)
-		var point: Array = route.a_anchor_m if room == str(route.a) else route.b_anchor_m
 		var row: Dictionary = route.duplicate(true)
+		# The lower service route's original survey entry was an abstract room
+		# anchor, ten metres from its real floor hatch. Bind only that route to
+		# the native frame control. Other authored landing controls, including
+		# the qualified upper bypass, retain their existing physical semantics.
+		if str(route.connection_id) == "anchorage:hatch:scar_access" and physical != null and physical.has_method("layout_snapshot"):
+			var layout: Dictionary = physical.call("layout_snapshot")
+			for hatch: Dictionary in layout.get("hatches", []):
+				if str(hatch.get("id", "")) != str(route.connection_id) or not JsonContract.vector(hatch.get("centre_m"), 3):
+					continue
+				var centre: Array = hatch.centre_m
+				var origin_a: Array = sector_by_id(str(route.a)).origin_m
+				var origin_b: Array = sector_by_id(str(route.b)).origin_m
+				row.a_anchor_m = [float(centre[0]) - float(origin_a[0]), float(centre[1]) - float(origin_a[1]), float(centre[2]) - float(origin_a[2])]
+				row.b_anchor_m = [float(centre[0]) - float(origin_b[0]), float(centre[1]) - float(origin_b[1]), float(centre[2]) - float(origin_b[2])]
+				row.control_world_position_m = centre.duplicate()
+				row.control_mount_source = "registered_physical_hatch_frame"
+				break
+		var point: Array = row.a_anchor_m if room == str(route.a) else row.b_anchor_m
 		row.target_id = target
 		row.label = str(sector_by_id(target).get("label", target))
 		row.open_fraction = float(state.connections.get(str(route.connection_id), {}).get("open_fraction", 0.0))

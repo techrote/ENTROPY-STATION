@@ -3,6 +3,13 @@ extends RefCounted
 ## is visual only, at metre scale, and stays behind the physical walking plane.
 ## Source environment artwork and source Blender plates are never edited here.
 
+const DeckMetal = preload("res://presentation/expedition/deck_metal.gdshader")
+
+static func deck_material() -> ShaderMaterial:
+	var value := ShaderMaterial.new()
+	value.shader = DeckMetal
+	return value
+
 static func material(colour: Color, metal: float = 0.4, glow: float = 0.0) -> StandardMaterial3D:
 	var value := StandardMaterial3D.new()
 	value.albedo_color = colour

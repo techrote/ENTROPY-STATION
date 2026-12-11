@@ -62,7 +62,11 @@ def stage_project(stage, cache):
     if stage.exists() and any(stage.iterdir()):
         raise RuntimeError('Use a fresh stage directory')
     stage.mkdir(parents=True, exist_ok=True)
-    archive = subprocess.check_output(['git','archive','--format=tar',source['commit']], cwd=ROOT)
+    # Git archive also honours autocrlf for text=auto paths. Pin its export
+    # policy so an SVG/import/script has the same canonical source bytes on
+    # Windows and Linux before authenticated engine import begins.
+    archive = subprocess.check_output(['git','-c','core.autocrlf=false','-c','core.eol=lf',
+        'archive','--format=tar',source['commit']], cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(archive)) as stream:
         stream.extractall(stage, filter='data')
     source_files = {p.relative_to(stage).as_posix():sha256(p) for p in stage.rglob('*') if p.is_file()}
@@ -180,6 +184,7 @@ def package(stage, executable, receipt, cache, output):
         if binary.is_file(): shutil.copy2(binary,engine_dir/binary.name)
     launchers(product,executable)
     for path in ['docs/expedition/README.md','docs/expedition/controls.md','docs/expedition/walkthrough.md',
+                 'docs/expedition/assets-selected.json','docs/expedition/physical-owner-guide.md',
                  'LICENSE_STATUS.md','THIRD_PARTY_NOTICES.md','presentation/exhibition/GODOT_LICENSE.txt',
                  'presentation/exhibition/GODOT_COPYRIGHT.txt']:
         source=stage/path
@@ -212,6 +217,9 @@ def main():
     try:
         executable,receipt=stage_project(args.stage,args.cache)
         report['source']=receipt['source']
+        assets=checked([sys.executable,args.stage/'tools/expedition/inventory_assets.py'],args.output/'selected-assets.log',120)
+        report['results'].append(assets)
+        if not assets['pass']: raise RuntimeError('Selected artwork inventory failed')
         base=[executable,'--headless','--audio-driver','Dummy','--path',str(args.stage)]
         imported=checked(base+['--editor','--import'],args.output/'import.log',600)
         report['results'].append(imported)
@@ -226,7 +234,8 @@ def main():
         if args.donors: suites+=DONOR_SUITES
         for suite in suites:
             log=args.output/(suite.replace('/','_')+'.log')
-            result=checked(base+['--script','res://'+suite],log,900 if 'native_campaign' in suite else 360)
+            campaign=suite in ('tests/expedition/habitat_native_campaign.gd','tests/expedition/habitat_application_campaign.gd')
+            result=checked(base+['--script','res://'+suite],log,900 if campaign else 360)
             result['suite']=suite
             report['results'].append(result)
             write_json(args.output/'qualification-progress.json',report)
