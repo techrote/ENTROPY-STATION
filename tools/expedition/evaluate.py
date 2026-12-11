@@ -1,0 +1,231 @@
+"""Exact-source ES-004 evaluation, native portable delivery, and fresh-launch proof.
+
+The executable is the authenticated official Godot runtime, shipped with its
+project and imported resources. No installed engine or export templates needed.
+This does not claim standalone export-template or owner GPU qualification.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools' / 'physical'))
+from install_dependencies import install, sha256, extract_archive
+from run_lab import run_logged
+import audit_licenses
+
+SCENE = 'res://scenes/expedition/anchorage.tscn'
+MARKER = 'ES_EXPEDITION_SMOKE='
+DISPOSITION = 'EXPERIMENTAL_DRAFT_HOLD'
+ERROR = re.compile(r'^(?:SCRIPT ERROR:|SHADER ERROR:|ERROR:)', re.MULTILINE)
+DONOR_SUITES = [
+    'tests/foundation/smoke.gd',
+    *['tests/physical/' + s + '_test.gd' for s in ('engine','domains','interpolation','actors','spacecraft',
+        'spacecraft_crew','spacecraft_state','spacecraft_assembly','spacecraft_hatch','spacecraft_scaling','expedition','expedition_variants')],
+    'tests/physical/actors_lab_smoke.gd',
+    *['tests/habitat/test_' + s + '.gd' for s in ('infrastructure','world','persistence','gameplay','expedition',
+        'world_integration_edges','cascade_recovery','player_construction')],
+    *['tests/visual/' + s + '.gd' for s in ('compositor-smoke','compositor-streaming','compositor-snapshots',
+        'compositor-inspection-smoke','foundry_import_smoke','fx_smoke','fx_tug_smoke','exhibition_smoke','exhibition_tug_smoke')],
+]
+
+def write_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, default=str) + '\n', encoding='utf-8')
+
+def identity():
+    def git(*args):
+        return subprocess.check_output(['git','-C',str(ROOT),*args], text=True).strip()
+    return {'commit':git('rev-parse','HEAD'), 'tree':git('rev-parse','HEAD^{tree}'),
+            'dirty':bool(git('status','--porcelain','--untracked-files=no'))}
+
+def stage_project(stage, cache):
+    source = identity()
+    if source['dirty']:
+        raise RuntimeError('Publish a source checkpoint before exact-source evaluation')
+    if stage.exists() and any(stage.iterdir()):
+        raise RuntimeError('Use a fresh stage directory')
+    stage.mkdir(parents=True, exist_ok=True)
+    archive = subprocess.check_output(['git','archive','--format=tar',source['commit']], cwd=ROOT)
+    with tarfile.open(fileobj=io.BytesIO(archive)) as stream:
+        stream.extractall(stage, filter='data')
+    source_files = {p.relative_to(stage).as_posix():sha256(p) for p in stage.rglob('*') if p.is_file()}
+    installed = install(stage, cache_dir=cache)
+    dependency = json.loads(Path(installed['receipt']).read_text(encoding='utf-8'))
+    # Explicit main scene selection; original laboratory launchers select theirs.
+    with (stage / 'override.cfg').open('a', encoding='utf-8') as out:
+        out.write('\n[application]\nrun/main_scene="' + SCENE + '"\n')
+    receipt = {'source':source, 'source_files':source_files, 'dependencies':dependency,
+        'application':SCENE, 'disposition':DISPOSITION,
+        'hardware_acceptance':False, 'created_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+    write_json(stage / 'expedition-source.json', receipt)
+    return installed['engine'], receipt
+
+def checked(command, log, timeout=300, cwd=None):
+    result = run_logged([str(x) for x in command], log, timeout=timeout, cwd=cwd, abort_on_script_error=True)
+    result['pass'] = result['returncode']==0 and not result['script_errors']
+    print(json.dumps({'log':str(log),'pass':result['pass'],'seconds':result['elapsed_s']}), flush=True)
+    return result
+
+def inspect_smoke(log):
+    text = Path(log).read_text(encoding='utf-8',errors='replace')
+    rows = [json.loads(line[len(MARKER):]) for line in text.splitlines() if line.startswith(MARKER)]
+    if len(rows)!=1:
+        raise RuntimeError('Expected one cumulative application smoke receipt')
+    receipt = rows[0]
+    if receipt.get('failures') or receipt.get('checks',0)<6 or receipt.get('source_scene')!=SCENE:
+        raise RuntimeError('Actual cumulative application failed: '+str(receipt.get('failures')))
+    return receipt
+
+def launchers(product, executable):
+    windows = platform.system()=='Windows'
+    engine = Path(executable).name
+    normal = engine.replace('_console.exe','.exe') if windows else engine
+    for name, scene in [('000PLAY',SCENE),('PHYSICAL_LAB','res://scenes/laboratories/physical/expedition.tscn'),
+                       ('VISUAL_LAB','res://scenes/laboratories/visual/exhibition.tscn'),
+                       ('HABITAT_LAB','res://scenes/laboratories/habitat/habitat_lab.tscn')]:
+        if windows:
+            script = ('@echo off\r\nsetlocal DisableDelayedExpansion\r\ncd /d "%~dp0"\r\n'
+                'if "%~1"=="--portable-smoke" goto smoke\r\n'
+                f'"engine\\{normal}" --path "project" --rendering-method forward_plus --rendering-driver vulkan --resolution 1920x1080 {scene} -- %*\r\n'
+                'exit /b %errorlevel%\r\n:smoke\r\n'
+                f'"engine\\{engine}" --headless --audio-driver Dummy --path "project" {SCENE} -- %*\r\n'
+                'exit /b %errorlevel%\r\n')
+            (product/(name+'.bat')).write_bytes(script.encode('utf-8'))
+        else:
+            script = ('#!/usr/bin/env sh\nset -eu\ncd -- "$(dirname -- "$0")"\n'
+                'if [ "${1-}" = "--portable-smoke" ]; then\n'
+                f'  exec "./engine/{engine}" --headless --audio-driver Dummy --path "project" {SCENE} -- "$@"\nfi\n'
+                f'exec "./engine/{engine}" --path "project" --rendering-method forward_plus --rendering-driver vulkan --resolution 1920x1080 {scene} -- "$@"\n')
+            target=product/(name+'.sh');target.write_text(script,encoding='utf-8');target.chmod(0o755)
+
+def verify_archive(archive, output):
+    # Use two spaces-bearing directories and a genuinely unrelated caller cwd.
+    with tempfile.TemporaryDirectory(prefix='ES 004 fresh extraction ') as temporary:
+        destination=Path(temporary)
+        extract_archive(archive,destination)
+        product=destination/'EntropyStation'
+        manifest=json.loads((product/'MANIFEST.json').read_text(encoding='utf-8'))
+        for path,expected in manifest['files'].items():
+            if sha256(product/path)!=expected: raise RuntimeError('Archived byte mismatch: '+path)
+        windows=platform.system()=='Windows'
+        if windows:
+            launcher=product/'000PLAY.bat'
+            interpreter=Path(os.environ.get('SystemRoot',r'C:\Windows'))/'System32/cmd.exe'
+            command=f'"{interpreter}" /d /s /c ""{launcher}" --portable-smoke "--launcher-witness=argument with spaces""'
+        else:
+            launcher=product/'000PLAY.sh'
+            for script in product.glob('*.sh'): script.chmod(0o755)
+            for binary in (product/'engine').glob('*'): binary.chmod(0o755)
+            command=[str(launcher),'--portable-smoke','--launcher-witness=argument with spaces']
+        with tempfile.TemporaryDirectory(prefix='ES 004 unrelated caller ') as unrelated:
+            begin=time.monotonic()
+            proc=subprocess.run(command,cwd=unrelated,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=180)
+            log=output/'fresh-launch.log';log.write_text(proc.stdout+'\n'+proc.stderr,encoding='utf-8')
+            if proc.returncode or ERROR.search(log.read_text(encoding='utf-8')):
+                raise RuntimeError('Shipped launcher failed; see '+str(log))
+            smoke=inspect_smoke(log)
+            if smoke.get('user_arguments')!=['--portable-smoke','--launcher-witness=argument with spaces']:
+                raise RuntimeError('Launcher argument forwarding failed')
+            if Path(smoke.get('project_root','')).resolve()!=product/'project':
+                raise RuntimeError('Launcher selected the wrong project')
+            receipt={'status':'PASS','platform':platform.system(),'archive_sha256':sha256(archive),
+                'file_count':len(manifest['files']),'path_contains_spaces':True,'unrelated_working_directory':True,
+                'shipped_launcher_executed':True,'elapsed_s':time.monotonic()-begin,'smoke':smoke,
+                'hardware_acceptance':False,'ordinary_rendered_gameplay':'NOT_MEASURED_BY_HEADLESS_PROBE'}
+            write_json(output/'fresh-extraction.json',receipt)
+            return receipt
+
+def package(stage, executable, receipt, cache, output):
+    notices=audit_licenses.build(stage,cache/'notices')
+    receipt['native_notice_audit']=notices
+    product=output/'EntropyStation';product.mkdir()
+    project=product/'project'
+    shutil.copytree(stage,project,ignore=shutil.ignore_patterns('.git','artifacts','logs'))
+    # Keep only portable imported resources, never per-machine renderer caches.
+    gd=project/'.godot'
+    if gd.exists():
+        for child in gd.iterdir():
+            if child.name not in ('imported','extension_list.cfg','global_script_class_cache.cfg','uid_cache.bin'):
+                if child.is_dir(): shutil.rmtree(child)
+                else: child.unlink()
+    engine_dir=product/'engine';engine_dir.mkdir()
+    for binary in Path(executable).parent.iterdir():
+        if binary.is_file(): shutil.copy2(binary,engine_dir/binary.name)
+    launchers(product,executable)
+    for path in ['docs/expedition/README.md','docs/expedition/controls.md','docs/expedition/walkthrough.md',
+                 'LICENSE_STATUS.md','THIRD_PARTY_NOTICES.md','presentation/exhibition/GODOT_LICENSE.txt',
+                 'presentation/exhibition/GODOT_COPYRIGHT.txt']:
+        source=stage/path
+        if source.exists(): shutil.copy2(source,product/source.name)
+    write_json(product/'DELIVERY.json',receipt)
+    files={p.relative_to(product).as_posix():sha256(p) for p in sorted(product.rglob('*')) if p.is_file()}
+    write_json(product/'MANIFEST.json',{'schema_version':1,'source':receipt['source'],'files':files})
+    archive=output/('ENTROPY-STATION-004-'+platform.system()+'-'+receipt['source']['commit'][:12]+'.zip')
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as target:
+        for path in sorted(product.rglob('*')):
+            if path.is_file(): target.write(path,'EntropyStation/'+path.relative_to(product).as_posix())
+    fresh=verify_archive(archive,output)
+    write_json(output/'delivery-receipt.json',{'source':receipt['source'],'artifact':archive.name,
+        'bytes':archive.stat().st_size,'sha256':sha256(archive),'fresh_extraction':fresh,'disposition':DISPOSITION})
+    shutil.rmtree(product)
+    return archive
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stage',type=Path,required=True)
+    parser.add_argument('--cache',type=Path,required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--package',action='store_true')
+    parser.add_argument('--donors',action='store_true')
+    parser.add_argument('--suite',action='append',default=[])
+    args=parser.parse_args()
+    args.output.mkdir(parents=True,exist_ok=True)
+    report={'status':'RUNNING','disposition':DISPOSITION,'platform':platform.platform(),'results':[],
+            'hardware_acceptance':False}
+    try:
+        executable,receipt=stage_project(args.stage,args.cache)
+        report['source']=receipt['source']
+        base=[executable,'--headless','--audio-driver','Dummy','--path',str(args.stage)]
+        imported=checked(base+['--editor','--import'],args.output/'import.log',600)
+        report['results'].append(imported)
+        if not imported['pass']: raise RuntimeError('Cumulative native import failed')
+        suites=args.suite or [p.relative_to(args.stage).as_posix() for p in sorted((args.stage/'tests/expedition').glob('*.gd')) if 'render' not in p.name]
+        if args.donors: suites+=DONOR_SUITES
+        for suite in suites:
+            log=args.output/(suite.replace('/','_')+'.log')
+            result=checked(base+['--script','res://'+suite],log,360)
+            result['suite']=suite
+            report['results'].append(result)
+            write_json(args.output/'qualification-progress.json',report)
+        result=checked(base+[SCENE,'--','--expedition-smoke'],args.output/'application.log',180)
+        report['results'].append(result)
+        if result['pass']: report['application_smoke']=inspect_smoke(args.output/'application.log')
+        if any(not x['pass'] for x in report['results']): raise RuntimeError('One or more qualification gates failed')
+        if args.package:
+            report['archive']=str(package(args.stage,executable,receipt,args.cache,args.output))
+        report['status']='PASS'
+    except Exception as error:
+        report['status']='FAIL';report['error']=str(error)
+        import traceback
+        traceback.print_exc()
+    write_json(args.output/'qualification.json',report)
+    print(json.dumps({k:v for k,v in report.items() if k!='results'},indent=2),flush=True)
+    return 0 if report['status']=='PASS' else 1
+
+if __name__=='__main__':
+    raise SystemExit(main())

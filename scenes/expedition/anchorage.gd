@@ -1,0 +1,472 @@
+extends Node
+## Single cumulative application. Authorities live in the three injected adapters.
+const SAVE_PATH: String = "user://expedition-004/anchorage.json"
+const SETTINGS_PATH: String = "user://expedition-004/preferences.cfg"
+const PHYSICS_PATH: String = "res://physics/expedition/expedition_physics.gd"
+const HABITAT_PATH: String = "res://gameplay/expedition/expedition_bridge.gd"
+const VIEW_PATH: String = "res://presentation/expedition/expedition_view.gd"
+const CHART = preload("res://scenes/expedition/chart.gd")
+var physical = null
+var habitat = null
+var presentation = null
+var session: Node
+var running: bool = false
+var menu: Control
+var pause_panel: Control
+var help_panel: Control
+var field_panel: Control
+var diagnostics: Control
+var chart_panel: Control
+var chart: Control
+var hud: Control
+var title_label: Label
+var objective_label: Label
+var vitals_label: Label
+var prompt_label: Label
+var message_label: Label
+var telemetry_label: Label
+var journal: RichTextLabel
+var action_list: VBoxContainer
+var inventory_label: Label
+var difficulty_selector: OptionButton
+var ship_selector: OptionButton
+var continue_button: Button
+var quality: String = "balanced"
+var exposure: float = 1.0
+var effects_enabled: bool = true
+var light_enabled: bool = true
+var accessible_assist: bool = true
+var pending_actions: Array[Dictionary] = []
+var last_receipt: Dictionary = {}
+var _ui_time: float = 0.0
+var _action_signature: String = ""
+var _smoke: bool = false
+var _smoke_ticks: int = 0
+var _capturing: bool = false
+var _journal_lines: Array[String] = []
+var _last_sector: String = ""
+var test_control: bool = false
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	process_physics_priority = 100
+	_load_preferences()
+	_build_ui()
+	var sampler = load("res://scenes/expedition/input_sampler.gd").new()
+	sampler.application = self
+	sampler.process_physics_priority = -100
+	add_child(sampler)
+	_smoke = "--portable-smoke" in OS.get_cmdline_user_args() or "--expedition-smoke" in OS.get_cmdline_user_args()
+	if _smoke or "--new-expedition" in OS.get_cmdline_user_args():
+		var result: Dictionary = start_new()
+		if _smoke and not result.get("ok", false):
+			print("ES_EXPEDITION_SMOKE=", JSON.stringify({"checks": 1, "failures": [result]}))
+			get_tree().quit(1)
+
+func start_new() -> Dictionary:
+	_stop_session()
+	var Bridge = load(HABITAT_PATH)
+	var Physics = load(PHYSICS_PATH)
+	var View = load(VIEW_PATH)
+	if Bridge == null or Physics == null or View == null:
+		return _report({"ok": false, "reason": "The cumulative application files are incomplete."})
+	habitat = Bridge.new()
+	var difficulty: String = ["relaxed", "standard", "demanding"][difficulty_selector.selected]
+	var started: Dictionary = habitat.start(31003, difficulty)
+	if not started.get("ok", false):
+		return _report(started)
+	session = Node.new()
+	session.name = "ExpeditionAuthorities"
+	session.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(session)
+	physical = Physics.new()
+	physical.configure(habitat.world, {"inventory_mass_kg": habitat.gameplay.inventory.mass_kg()})
+	session.add_child(physical)
+	if not physical.initialized:
+		return _report({"ok": false, "reason": physical.initialization_error})
+	var bound: Dictionary = habitat.bind_physical(physical)
+	if not bound.get("ok", false):
+		return _report(bound)
+	physical.pilot_assist = accessible_assist
+	presentation = View.new()
+	session.add_child(presentation)
+	if presentation.has_method("configure"):
+		presentation.configure(habitat.world)
+	_apply_quality()
+	running = true
+	menu.hide()
+	pause_panel.hide()
+	hud.show()
+	get_tree().paused = false
+	if get_viewport().gui_get_focus_owner() != null: get_viewport().gui_get_focus_owner().release_focus()
+	_action_signature = ""
+	_report({"ok": true, "message": "The Anchorage is silent. Bring your vessel to its berth, secure the clamps, and survey the maintenance entrance."})
+	return {"ok": true}
+
+func sample_controls(_delta: float) -> void:
+	if not running or get_tree().paused or test_control:
+		return
+	var blocked: bool = field_panel.visible or help_panel.visible or chart_panel.visible or diagnostics.visible or _smoke
+	if blocked:
+		physical.inject_input(physical.input_bridge.neutral_command(Engine.get_physics_frames(), physical.actor.generation))
+		return
+	if Input.is_action_just_pressed("es_use"):
+		var interaction: Dictionary = physical.interact()
+		if interaction.get("reason", "") == "habitat_authorization_required":
+			var hatch: Dictionary = interaction.get("hatch", {})
+			if not hatch.is_empty():
+				pending_actions.append({"action": "hatch", "target": hatch.connection_id, "open": not hatch.open})
+			else: field_panel.show()
+		else: _report(interaction)
+	if Input.is_action_just_pressed("es_dock"): _report(physical.toggle_dock())
+	if Input.is_action_just_pressed("es_tether"): _report(physical.toggle_tether())
+	if Input.is_action_just_pressed("es_grab"): _report(physical.toggle_grab())
+	if Input.is_physical_key_pressed(KEY_N) and not physical.navigation_assist:
+		physical.set_guidance(true)
+	var location: Dictionary = physical.location_snapshot()
+	var planar: bool = location.get("physics_domain", "") == "2d"
+	var flying: bool = location.get("aboard", false) or (physical.actor.gravity_m_s2.length_squared() < 0.01 and not physical.actor.grounded)
+	physical.inject_input(physical.input_bridge.command(Engine.get_physics_frames(), physical.actor.generation, planar, flying))
+
+func _stop_session() -> void:
+	get_tree().paused = false
+	running = false
+	if is_instance_valid(session):
+		remove_child(session)
+		session.free()
+	physical = null
+	habitat = null
+	presentation = null
+	pending_actions.clear()
+	_journal_lines.clear()
+	_last_sector = ""
+
+func _physics_process(delta: float) -> void:
+	if not running or get_tree().paused:
+		return
+	for command: Dictionary in pending_actions:
+		var result: Dictionary
+		if command.get("action", "") == "hatch":
+			result = habitat.set_hatch(command.target, command.open)
+		else:
+			result = habitat.perform(command.action, command.get("target", ""), command.get("params", {}))
+		_report(result)
+	pending_actions.clear()
+	var stepped: Dictionary = habitat.advance_fixed(delta)
+	if not stepped.get("ok", false):
+		_report(stepped)
+		set_paused(true)
+	if _smoke:
+		_smoke_ticks += 1
+		if _smoke_ticks == 120:
+			var identity: Dictionary = physical.snapshot_state()
+			var failures: Array = []
+			if not physical.initialized: failures.append("physical_not_initialized")
+			if str(PhysicsServer2D.get_class()) != "RapierPhysicsServer2D": failures.append("backend_2d")
+			if str(PhysicsServer3D.get_class()) != "RapierPhysicsServer3D": failures.append("backend_3d")
+			if habitat.gameplay.player.entity_id != "player:explorer": failures.append("player_identity")
+			if float(habitat.gameplay.time_s) < 1.5: failures.append("coupled_clock")
+			if presentation == null: failures.append("layered_view_missing")
+			print("ES_EXPEDITION_SMOKE=", JSON.stringify({"checks": 6, "failures": failures,
+				"source_scene": scene_file_path, "backend_2d": PhysicsServer2D.get_class(), "backend_3d": PhysicsServer3D.get_class(),
+				"physical": identity, "habitat_time_s": habitat.gameplay.time_s,
+				"user_arguments": Array(OS.get_cmdline_user_args()), "project_root": ProjectSettings.globalize_path("res://"),
+				"headless": DisplayServer.get_name() == "headless", "hardware_acceptance": false}))
+			get_tree().quit(0 if failures.is_empty() else 1)
+
+func _process(delta: float) -> void:
+	if not running:
+		return
+	if not get_tree().paused:
+		presentation.submit_state(physical.presentation_state(Engine.get_physics_interpolation_fraction()), habitat.presentation_state())
+	_ui_time += delta
+	if _ui_time >= 0.2:
+		_ui_time = 0.0
+		_refresh_hud()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	match event.physical_keycode:
+		KEY_ESCAPE:
+			if help_panel.visible: help_panel.hide()
+			elif field_panel.visible: field_panel.hide()
+			elif diagnostics.visible: diagnostics.hide()
+			elif chart_panel.visible: chart_panel.hide()
+			elif running: set_paused(not get_tree().paused)
+		KEY_F1: help_panel.visible = not help_panel.visible
+		KEY_TAB, KEY_I: field_panel.visible = not field_panel.visible if running else false
+		KEY_M: chart_panel.visible = not chart_panel.visible if running else false
+		KEY_F3: diagnostics.visible = not diagnostics.visible
+		KEY_F9: if running: save_game()
+		KEY_F10: continue_game()
+		KEY_L:
+			light_enabled = not light_enabled
+			if presentation != null: presentation.set_survey_enabled(light_enabled)
+		KEY_F6:
+			if running:
+				physical.toggle_performance_capture()
+				_report({"ok": true, "message": "Frame capture toggled. Measurement includes renderer and physical cadence; results are saved with the evaluation data."})
+		_: return
+	get_viewport().set_input_as_handled()
+
+func set_paused(value: bool) -> void:
+	if not running:
+		return
+	get_tree().paused = value
+	pause_panel.visible = value
+
+func save_game() -> Dictionary:
+	if not running:
+		return _report({"ok": false, "reason": "Start an expedition before saving."})
+	var result: Dictionary = habitat.save_to(SAVE_PATH)
+	if result.get("ok", false):
+		result["message"] = "Expedition saved. The previous committed save is retained for recovery."
+		continue_button.disabled = false
+	return _report(result)
+
+func continue_game() -> Dictionary:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return _report({"ok": false, "reason": "There is no saved expedition yet."})
+	if not running:
+		var started: Dictionary = start_new()
+		if not started.get("ok", false): return started
+	var result: Dictionary = habitat.load_from(SAVE_PATH)
+	if result.get("ok", false):
+		get_tree().paused = false
+		pause_panel.hide()
+		presentation.reset_session()
+		result["message"] = "Expedition resumed from its committed physical and habitat state."
+		_action_signature = ""
+	return _report(result)
+
+func _report(result: Dictionary) -> Dictionary:
+	last_receipt = result.duplicate(true)
+	var okay: bool = result.get("ok", result.get("accepted", false))
+	var message: String = str(result.get("message", result.get("reason", result.get("error", "Operation accepted." if okay else "Operation was refused."))))
+	if not okay: print("ES_EXPEDITION_REFUSAL=", JSON.stringify(result))
+	message_label.text = message
+	message_label.modulate = Color("d3e8df") if okay else Color("efc08a")
+	_journal_lines.append(("" if okay else "REJECTED  ") + message)
+	if _journal_lines.size() > 100: _journal_lines.pop_front()
+	journal.text = "\n\n".join(PackedStringArray(_journal_lines))
+	return result
+
+func _refresh_hud() -> void:
+	var status: Dictionary = habitat.status()
+	var suit: Dictionary = status.get("survival", {})
+	var location: Dictionary = physical.location_snapshot()
+	var sector: String = str(location.get("sector_id", ""))
+	title_label.text = str(status.get("sector_label", "THE SEPULCHRAL ANCHORAGE")).to_upper() if str(location.get("physics_domain", "")) == "2d" else "THE BROKEN MERIDIAN  /  EXTERIOR"
+	objective_label.text = str(status.get("objective", "Approach the maintenance berth."))
+	if not physical.ledger.get("dock", false): objective_label.text = "Approach the berth • slow below capture speed • C to secure the docking clamps"
+	elif str(location.get("physics_domain", "")) == "3d": objective_label.text = "E to disembark • traverse to the marked maintenance airlock • release tether before entry"
+	vitals_label.text = "O₂  %3.0f%%      ENERGY  %3.0f%%      SUIT  %3.0f%%\nHEALTH  %3.0f      CARRIED  %.1f kg" % [float(suit.get("oxygen_mol", 0)) / 8.0 * 100, float(suit.get("battery_j", 0)) / 1800000.0 * 100, float(suit.get("suit_integrity", 0)) * 100, float(suit.get("health", 0)), float(status.get("inventory_mass_kg", 0))]
+	prompt_label.text = "E  physical interaction     TAB  field equipment     M  chart     F1  controls     ESC  pause"
+	var inventory: Dictionary = status.get("inventory", {})
+	var inventory_lines: Array[String] = []
+	for item: String in inventory: inventory_lines.append("%s  ×%s" % [item.replace("_", " "), inventory[item]])
+	inventory_label.text = "CARRIED EQUIPMENT\n" + "\n".join(PackedStringArray(inventory_lines))
+	var actions: Array = habitat.available_actions()
+	var signature: String = JSON.stringify(actions)
+	if signature != _action_signature:
+		_action_signature = signature
+		for child in action_list.get_children():
+			action_list.remove_child(child)
+			child.queue_free()
+		for action: Dictionary in actions:
+			var button: Button = _button(action_list, str(action.get("label", action.get("id", "Action"))), func():
+				pending_actions.append({"action": str(action.get("id", action.get("action", ""))), "target": str(action.get("target", action.get("target_id", ""))), "params": action.get("params", {}).duplicate(true)}))
+			button.disabled = not bool(action.get("enabled", false))
+			button.tooltip_text = str(action.get("description", "")) + "\n" + str(action.get("reason", ""))
+	if chart_panel.visible: chart.update_chart(habitat.world, location)
+	if sector != _last_sector:
+		_last_sector = sector
+		if not sector.is_empty(): _report({"ok": true, "message": "Survey location: " + str(status.get("sector_label", sector))})
+	if diagnostics.visible:
+		telemetry_label.text = "FPS  %.1f\nPhysics tick  %s\nDomain  %s\nPlayer generation  %s\nHabitat time  %.2f s\nInventory  %.3f kg\n\n%s" % [Engine.get_frames_per_second(), Engine.get_physics_frames(), location.get("physics_domain", ""), location.get("generation", ""), float(status.get("time_s", 0)), float(status.get("inventory_mass_kg", 0)), JSON.stringify(presentation.snapshot(), "  ").left(1400)]
+
+func _build_ui() -> void:
+	var canvas := CanvasLayer.new()
+	canvas.layer = 20
+	add_child(canvas)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(root)
+	var theme := Theme.new()
+	theme.default_font_size = 19
+	root.theme = theme
+	hud = Control.new()
+	root.add_child(hud)
+	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var header := VBoxContainer.new()
+	header.position = Vector2(40, 28)
+	header.size = Vector2(1200, 110)
+	hud.add_child(header)
+	title_label = _label(header, "THE SEPULCHRAL ANCHORAGE", 25, Color("d8e3da"))
+	objective_label = _label(header, "", 20, Color("c1c2a4"))
+	var lower := VBoxContainer.new()
+	hud.add_child(lower)
+	lower.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	lower.offset_left = 40
+	lower.offset_top = -154
+	lower.offset_right = -40
+	vitals_label = _label(lower, "", 19, Color("b0d1c9"))
+	message_label = _label(lower, "", 20, Color("e6ddbd"))
+	prompt_label = _label(lower, "", 16, Color("95aaa8"))
+	hud.hide()
+	menu = _panel(root, Vector2(620, 760), "ENTROPY STATION", "THE SEPULCHRAL ANCHORAGE")
+	var box: VBoxContainer = menu.get_meta("body")
+	_label(box, "A small vessel. An impossible age.\nThe lights ahead were old before your world had a name.", 23, Color("c2d2cd"))
+	_label(box, "Pilot, board and investigate the maintenance district. Restore its damaged networks, recover their operating knowledge, and establish a place to return to.", 20)
+	_label(box, "Survival", 18)
+	difficulty_selector = OptionButton.new()
+	for label in ["Relaxed — gradual exposure, time to explore", "Standard — equipment and habitat management", "Demanding — stricter survival"]: difficulty_selector.add_item(label)
+	box.add_child(difficulty_selector)
+	_button(box, "Begin expedition", start_new)
+	continue_button = _button(box, "Continue expedition", continue_game)
+	continue_button.disabled = not FileAccess.file_exists(SAVE_PATH)
+	_button(box, "Controls and expedition guide", func(): help_panel.show())
+	_button(box, "Graphics and diagnostics", func(): diagnostics.show())
+	_button(box, "Independent laboratories", func(): _open_laboratories())
+	_button(box, "Exit", func(): get_tree().quit())
+	_label(box, "EXPERIMENTAL EVALUATOR  /  ES-004\nPhysical owner acceptance remains pending.", 15, Color("a99b78"))
+	pause_panel = _panel(root, Vector2(540, 490), "EXPEDITION PAUSED", "All physical and habitat clocks are paused.")
+	box = pause_panel.get_meta("body")
+	_button(box, "Resume", func(): set_paused(false))
+	_button(box, "Save expedition  ·  F9", save_game)
+	_button(box, "Load committed save  ·  F10", continue_game)
+	_button(box, "Controls", func(): help_panel.show())
+	_button(box, "Graphics and diagnostics", func(): diagnostics.show())
+	_button(box, "Return to title", func(): _stop_session(); pause_panel.hide(); hud.hide(); menu.show())
+	pause_panel.hide()
+	help_panel = _panel(root, Vector2(1080, 850), "FIELD MANUAL", "Physical exploration • persistent discoveries")
+	box = help_panel.get_meta("body")
+	_label(box, "SPACECRAFT / EVA\nW/S forward/back · A/D strafe · Space/Ctrl rise/descend\nArrow keys pitch/yaw · Q/Z roll · Shift brake · F stability assistance\nC docking clamp · E board, leave vessel or enter an airlock\nB magnetic boots · T tether · R reel in · G grip / release cargo\n\nINTERIORS\nA/D move · W/S climb or thrust vertically in zero gravity\nSpace jump · Ctrl crouch · B magnetic boots\nRelease constraints and stand upright before changing physical domains.\n\nFIELD WORK\nTAB or I opens nearby actions and carried equipment. Approach the actual apparatus; actions outside reach remain unavailable. M opens a topology chart.\nF9 saves · F10 loads · L survey lamp · F3 diagnostics · F6 frame capture\n\nEXPEDITION\nSecure the berth and enter the maintenance airlock. Interpret the workshop diagram and recover its spares. The older service way holds the coolant sleeve. Isolate the generator, repair the coolant return, route reserve power and restore atmosphere. Read the archive sequence before approaching the sentinel. A shelter requires a compartment safe for 30 seconds. Return with your discoveries or save a foothold.", 20)
+	_button(box, "Close manual", func(): help_panel.hide())
+	help_panel.hide()
+	field_panel = _panel(root, Vector2(1220, 850), "FIELD EQUIPMENT", "Operations require physical access. Tooltips explain a refused action.")
+	box = field_panel.get_meta("body")
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 24)
+	box.add_child(columns)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(740, 540)
+	columns.add_child(scroll)
+	action_list = VBoxContainer.new()
+	action_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(action_list)
+	inventory_label = _label(columns, "", 18)
+	journal = RichTextLabel.new()
+	journal.custom_minimum_size = Vector2(1000, 105)
+	journal.scroll_following = true
+	box.add_child(journal)
+	_button(box, "Return to exploration", func(): field_panel.hide())
+	field_panel.hide()
+	chart_panel = _panel(root, Vector2(1500, 630), "ANCHORAGE CHART", "The surviving service network")
+	box = chart_panel.get_meta("body")
+	chart = CHART.new()
+	chart.custom_minimum_size = Vector2(1400, 380)
+	box.add_child(chart)
+	_button(box, "Close chart", func(): chart_panel.hide())
+	chart_panel.hide()
+	diagnostics = _panel(root, Vector2(900, 850), "GRAPHICS & DIAGNOSTICS", "Settings remain available during ordinary exploration.")
+	box = diagnostics.get_meta("body")
+	var options := OptionButton.new()
+	for label in ["Economy", "Balanced", "Cinematic"]: options.add_item(label)
+	options.select(["performance", "balanced", "full"].find(quality))
+	options.item_selected.connect(func(index): quality = ["performance", "balanced", "full"][index]; _apply_quality())
+	box.add_child(options)
+	var slider := HSlider.new()
+	slider.min_value = 0.4; slider.max_value = 2.0; slider.step = 0.05; slider.value = exposure
+	slider.value_changed.connect(func(value): exposure = value; _apply_quality())
+	_label(box, "Exposure", 17); box.add_child(slider)
+	_check(box, "Spatial effects", effects_enabled, func(value): effects_enabled = value; _apply_quality())
+	_check(box, "Survey light", light_enabled, func(value): light_enabled = value; _apply_quality())
+	_check(box, "Flight stability assistance", accessible_assist, func(value): accessible_assist = value; if physical != null: physical.pilot_assist = value)
+	_check(box, "Show registered physical geometry", false, func(value): if presentation != null: presentation.set_geometry_debug(value))
+	telemetry_label = _label(box, "Start an expedition to view live telemetry.", 15)
+	telemetry_label.custom_minimum_size.y = 300
+	_button(box, "Close diagnostics", func(): diagnostics.hide(); _save_preferences())
+	diagnostics.hide()
+	# Ensure the message surface is available before any operation reports.
+	message_label.text = ""
+
+func _open_laboratories() -> void:
+	var panel: Control = _panel(menu.get_parent(), Vector2(680, 540), "INDEPENDENT LABORATORIES", "Preserved donor experiments and authoring facilities")
+	var box: VBoxContainer = panel.get_meta("body")
+	for row in [["Physical foundation", "physical/expedition.tscn"], ["Layered visual exhibition", "visual/exhibition.tscn"], ["Habitat simulation", "habitat/habitat_lab.tscn"]]:
+		_button(box, row[0], func(): get_tree().paused = false; get_tree().change_scene_to_file("res://scenes/laboratories/" + row[1]))
+	_button(box, "Return", func(): panel.queue_free())
+
+func _apply_quality() -> void:
+	if presentation != null:
+		presentation.set_quality(quality)
+		presentation.set_exposure(exposure)
+		presentation.set_effects_enabled(effects_enabled)
+		presentation.set_survey_enabled(light_enabled)
+
+func _load_preferences() -> void:
+	var config := ConfigFile.new()
+	if config.load(SETTINGS_PATH) == OK:
+		quality = str(config.get_value("graphics", "quality", "balanced"))
+		if quality not in ["performance", "balanced", "full"]: quality = "balanced"
+		exposure = clampf(float(config.get_value("graphics", "exposure", 1.0)), 0.4, 2.0)
+		effects_enabled = bool(config.get_value("graphics", "effects", true))
+		light_enabled = bool(config.get_value("graphics", "survey_light", true))
+
+func _save_preferences() -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://expedition-004"))
+	var config := ConfigFile.new()
+	config.set_value("graphics", "quality", quality)
+	config.set_value("graphics", "exposure", exposure)
+	config.set_value("graphics", "effects", effects_enabled)
+	config.set_value("graphics", "survey_light", light_enabled)
+	config.save(SETTINGS_PATH)
+
+func _panel(parent: Node, dimensions: Vector2, heading: String, subtitle: String) -> Control:
+	var panel := PanelContainer.new()
+	parent.add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(960, 540) - dimensions * 0.5
+	panel.size = dimensions
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.025, 0.055, 0.065, 0.96)
+	style.border_color = Color("526c69")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(26)
+	panel.add_theme_stylebox_override("panel", style)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	panel.add_child(body)
+	_label(body, heading, 30, Color("e0e3d1"))
+	_label(body, subtitle, 17, Color("95b7b0"))
+	panel.set_meta("body", body)
+	return panel
+
+func _label(parent: Node, text: String, size_px: int = 20, color: Color = Color("c7d3ce")) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", size_px)
+	label.add_theme_color_override("font_color", color)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(label)
+	return label
+
+func _button(parent: Node, text: String, callback: Callable) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size.y = 42
+	button.pressed.connect(callback)
+	parent.add_child(button)
+	return button
+
+func _check(parent: Node, text: String, value: bool, callback: Callable) -> void:
+	var button := CheckButton.new()
+	button.text = text
+	button.button_pressed = value
+	button.toggled.connect(callback)
+	parent.add_child(button)

@@ -1,3 +1,11 @@
+# ENTROPY STATION — Cumulative Expedition
+
+**ES-004 · Experimental / Draft / HOLD.** The integration branch now opens the Sepulchral Anchorage application. [Start here: portable evaluator, controls, walkthrough and limitations](docs/expedition/README.md). The original three laboratories and their independent qualification suites are preserved.
+
+Godot 4.7.2 / stock Rapier v0.36.1; Forward+ / Vulkan. Physical owner acceptance remains pending. Do not merge this branch into main.
+
+---
+
 # ENTROPY STATION
 
 **Archaeological space survival, physical exploration and cybergrunge science fiction.**

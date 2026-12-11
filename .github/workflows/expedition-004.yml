@@ -1,0 +1,69 @@
+name: ES-EXPEDITION-004 cumulative evaluator
+on:
+  push:
+    branches: [integration/expedition-convergence-004]
+    paths:
+      - 'scenes/expedition/**'
+      - 'physics/expedition/**'
+      - 'gameplay/expedition/**'
+      - 'presentation/expedition/**'
+      - 'tests/expedition/**'
+      - 'tools/expedition/**'
+      - '.github/workflows/expedition-004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-expedition-004-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  integrated:
+    name: Integrated expedition / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/es-004-cache
+          key: es-004-dependencies-${{ runner.os }}-${{ hashFiles('addons/rapier/*.json') }}
+      - name: Qualify cumulative route and fresh native portable launcher
+        run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 stage" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/expedition --package
+      - name: Retain evaluator and all adverse evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: expedition-004-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/expedition
+          if-no-files-found: error
+          retention-days: 30
+  donors:
+    name: Preserved donor suites / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run independent original populations on cumulative source
+        run: python tools/expedition/evaluate.py --stage "${{ runner.temp }}/ES 004 donors" --cache "${{ runner.temp }}/es-004-cache" --output artifacts/donors --donors
+      - name: Retain all donor evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: expedition-004-donors-${{ matrix.os }}-${{ github.sha }}
+          path: artifacts/donors
+          if-no-files-found: error
+          retention-days: 30

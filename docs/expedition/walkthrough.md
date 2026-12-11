@@ -1,0 +1,39 @@
+# Expedition walkthrough
+
+This is a guided route through the integrated vertical slice. Tasks require local physical access and finite resources. Alternative branches remain available; the chart shows the connected district without offering teleportation.
+
+## Approach and board
+
+Begin a Relaxed expedition while learning controls. You start aboard the utility spacecraft, secured to its departure platform. Press C to release the clamp. Use W/S and the lateral controls to approach the ancient berth; N enables bounded thruster guidance. Brake near the berth and press C when aligned, or let guidance request capture once its physical admission conditions are met.
+
+Press E to disembark. The maintenance entrance is beside the berth. T attaches the suit tether to the nearby station support; R reels it. Release the tether before attempting the airlock handoff. Approach the entrance and press E with low residual spin and off-plane motion. A successful transfer replaces the exterior body with one planar body under the same persistent player identity.
+
+## Find the damaged service network
+
+Traverse the Mooring Vestibule and Worn Processional Seal. E operates a reachable pressure hatch; opening it exchanges real gas and heat between compartments. The suit remains necessary until the local atmosphere is safe. Tab exposes nearby field operations and their requirements.
+
+Reach the Borrowed Workshop. Recover its spares and observe, then interpret, the service diagram. The recovered fuse, metal and sealant are finite; their mass joins the real explorer. The diagram identifies the coolant return and unlocks the relevant repairs and power routing.
+
+The Older Service Way branches upward from the workshop and reconnects near the archive. It contains an abandoned maintenance satchel with a coolant sleeve and sealed coolant supply. Use the registered shaft and zero-gravity suit controls rather than menu movement. Return to the service network with those parts.
+
+## Restore power and coolant
+
+In the Palimpsest Switchroom, diagnose the generator, replace its failed fuse, and isolate it if overheating. Tie the finite reserve battery to the service bus and close the breaker so the coolant pump can operate. In the Return Gallery, sleeve the leaking return and transfer the finite coolant supply. Thermal protection depends on the actual temperature; cool the generator below its reset threshold before resetting and enabling it.
+
+Each step may be refused if the tool, diagnosis, knowledge, local reach or receiving capacity is wrong. A refused physical transaction must not consume or create inventory. Inspect the live field instruments instead of repeatedly paying for an already completed repair.
+
+## Understand the installation
+
+Reach the Service Palimpsest and study its access sequence. Its interpretation builds on the workshop's coolant knowledge. The resulting service cadence permits local authentication at the Unassigned Installation; approaching the obsolete sentinel without it can provoke hostile activity. Inhabitants reason at compartment level in this slice, and that limitation remains visible in diagnostics.
+
+Recover the coupler and data core from the installation after obtaining the required knowledge. The physical source's identity and contents are consumed once; re-entering or reloading must not duplicate them.
+
+## Establish a foothold or return
+
+Route atmosphere to the Habitation Recess, enable the plant and isolate pressure boundaries that would waste the finite gas reserve. Allow the room to remain safe for thirty continuous simulated seconds. Build the survey shelter at its reserved refuge berth and establish the foothold. Optional cache and beacon mounts have distinct identities; using one must not occupy the shelter berth.
+
+Save the expedition with F9. Verify Continue or F10 restores the same explorer, craft, discoveries, machinery, resources and placed equipment. You can also return along the physical route, exit the maintenance airlock, board the craft, release the docking clamp and depart. Revisit the chart and optional Open Scar for further exploration once the restoration route is stable.
+
+## Recovery
+
+The application retains a previous committed save. Corrupt main-save bytes can be recovered from that predecessor through the persistence store. A failed domain handoff or refused construction leaves the current authorities in place. If incapacitated, load the last committed checkpoint. Do not delete or overwrite save files while investigating an adverse result; include them with the exact evaluator identity and the observed steps.
