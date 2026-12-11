@@ -22,9 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-24.04
-            artifact_id: 16553185692
-            digest: sha256:6baff83478065321c43ec1cdc9b7bafe59eded9410fb453a87ecbd371a5db92c
+          - os: windows-2025
+            artifact_id: 16552944136
+            digest: sha256:8eb555acb91df2cbbe823aa2b73505ff2731c6944fe4d1d0d31e60ee2e04a456
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
