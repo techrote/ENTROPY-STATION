@@ -1,3 +1,4 @@
+@tool
 extends Node3D
 ## Pre-rendered artwork at real spatial depths. Presentation only; never physics authority.
 ## Load is transactional: an invalid/missing pack leaves the currently visible environment intact.

@@ -111,6 +111,15 @@ def main():
     source = qualification.get("source_commit", "unrecorded")
     tree = qualification.get("source_tree", "unrecorded")
     comparisons = [
+        ("authoring/04-normal-former-filmic.png", "authoring/06-normal-actual-control.png",
+         "Authoring dock map display", "Former Filmic response", "Actual neutral selector",
+         "The real authoring control restores neutral display; the selected normal image matches an independent reference. These preview images retain their native dimensions."),
+        ("tug/06-tug-near-layer-hidden.png", "tug/07-tug-behind-near-coupling.png",
+         "Survey craft and foreground coverage", "Foreground layer hidden", "Foreground coupling restored",
+         "The same original live hull passes behind an independently rendered docking coupling in the shared scene depth buffer."),
+        ("tug-integration/02-exterior-effects-off.png", "tug-integration/03-exterior-without-tug-control.png",
+         "Effects control retains the hull", "Effects off, hull retained", "Hull hidden control",
+         "Actual exhibition controls stop exhaust and illumination while retaining the vessel. The separate hidden-hull control makes its remaining contribution visible."),
         ("art-comparison/exterior-before.png", "art-comparison/exterior-selected.png",
          "Exterior art refinement", "Prior repeated docking posts", "Selected fractured structure",
          "Matched camera, actor and light with effects disabled. The unchanged painted orbital vista is framed by sparse independently rendered docking structures."),

@@ -4,6 +4,8 @@ extends VBoxContainer
 
 const Importer = preload("res://addons/entropy_authoring/manifest_importer.gd")
 const RENDERER_PATH := "res://presentation/layered/layered_environment.gd"
+const PreviewDisplay = preload("res://addons/entropy_authoring/preview_display.gd")
+const MAP_VIEWS := ["lit", "albedo", "normal", "emissive", "depth", "alpha", "roughness", "ao"]
 var _path: LineEdit
 var _status: Label
 var _report: TextEdit
@@ -16,6 +18,14 @@ var _worklight: OmniLight3D
 var _file_dialog: FileDialog
 var _current_report: Dictionary = {}
 var _pan := Vector2.ZERO
+var _preview_environment: Environment
+var _display_policy = PreviewDisplay.new()
+var _maps: OptionButton
+var _inspection_note: Label
+var _selected_view: String = "lit"
+var _depth_enabled: bool = false
+var _normal_strength: float = 1.0
+var _emission_strength: float = 1.0
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(330, 600)
@@ -28,6 +38,7 @@ func _ready() -> void:
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(hint)
 	_path = LineEdit.new()
+	_path.name = "ManifestPath"
 	_path.placeholder_text = "res://content/architecture/.../environment.json"
 	_path.text = "res://content/architecture/ossuary_conduit/environment.json"
 	_path.text_submitted.connect(func(_text: String): _inspect())
@@ -35,13 +46,14 @@ func _ready() -> void:
 	var buttons := HBoxContainer.new()
 	add_child(buttons)
 	_button(buttons, "Browse", _browse)
-	_button(buttons, "Validate + preview", _inspect)
-	_button(buttons, "Clear", _clear_preview)
+	_button(buttons, "Validate + preview", _inspect).name = "ValidatePreview"
+	_button(buttons, "Clear", _clear_preview).name = "ClearPreview"
 	_status = Label.new()
 	_status.text = "Choose an environment manifest."
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_status)
 	var container := SubViewportContainer.new()
+	container.name = "EnvironmentPreview"
 	container.custom_minimum_size = Vector2(320, 180)
 	container.stretch = true
 	container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -64,6 +76,8 @@ func _ready() -> void:
 	world.environment.ambient_light_color = Color(0.32, 0.39, 0.45)
 	world.environment.ambient_light_energy = 0.5
 	world.environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	_preview_environment = world.environment
+	_display_policy.bind(_preview_environment)
 	_stage.add_child(world)
 	_worklight = OmniLight3D.new()
 	_worklight.position = Vector3(-5, 4, 5)
@@ -76,18 +90,24 @@ func _ready() -> void:
 	var view_label := Label.new()
 	view_label.text = "Map view"
 	view_row.add_child(view_label)
-	var maps := OptionButton.new()
-	for name in ["lit", "albedo", "normal", "emissive", "depth", "alpha", "roughness", "ao"]:
-		maps.add_item(name.capitalize())
-		maps.set_item_metadata(maps.item_count - 1, name)
-	maps.item_selected.connect(func(index: int):
-		if is_instance_valid(_renderer):
-			_renderer.call("set_debug_view", maps.get_item_metadata(index)))
-	view_row.add_child(maps)
+	_maps = OptionButton.new()
+	_maps.name = "MapView"
+	for view: String in MAP_VIEWS:
+		_maps.add_item(view.capitalize())
+		_maps.set_item_metadata(_maps.item_count - 1, view)
+	_maps.item_selected.connect(func(index: int): set_map_view(str(_maps.get_item_metadata(index))))
+	view_row.add_child(_maps)
+	_inspection_note = Label.new()
+	_inspection_note.name = "InspectionNote"
+	_inspection_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_inspection_note.custom_minimum_size.x = 310
+	add_child(_inspection_note)
+	_update_inspection_note()
 	var depth := CheckBox.new()
 	depth.text = "Depth reconstruction experiment"
 	depth.tooltip_text = "Tessellated proxy displacement. This is not exact per-pixel geometry."
 	depth.toggled.connect(func(on: bool):
+		_depth_enabled = on
 		if is_instance_valid(_renderer):
 			_renderer.call("set_depth_enabled", on))
 	add_child(depth)
@@ -98,9 +118,11 @@ func _ready() -> void:
 	_slider("Worklight X (metres)", -15.0, 15.0, -5.0, func(value: float):
 		_worklight.position.x = value)
 	_slider("Normal response", 0.0, 2.0, 1.0, func(value: float):
+		_normal_strength = value
 		if is_instance_valid(_renderer):
 			_renderer.call("set_normal_strength", value))
 	_slider("Emission response", 0.0, 4.0, 1.0, func(value: float):
+		_emission_strength = value
 		if is_instance_valid(_renderer):
 			_renderer.call("set_emission_strength", value))
 	var layers_title := Label.new()
@@ -123,11 +145,12 @@ func _ready() -> void:
 		_inspect())
 	add_child(_file_dialog)
 
-func _button(parent: Node, text: String, callback: Callable) -> void:
+func _button(parent: Node, text: String, callback: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.pressed.connect(callback)
 	parent.add_child(button)
+	return button
 
 func _slider(label: String, minimum: float, maximum: float, initial: float, callback: Callable) -> void:
 	var text := Label.new()
@@ -167,6 +190,10 @@ func _inspect() -> void:
 		return
 	_renderer.call("configure_camera", _camera, 16.0 / 9.0)
 	_renderer.call("set_camera_pan", _pan)
+	_renderer.call("set_normal_strength", _normal_strength)
+	_renderer.call("set_emission_strength", _emission_strength)
+	_renderer.call("set_depth_enabled", _depth_enabled)
+	set_map_view(_selected_view)
 	for child in _layer_box.get_children():
 		child.queue_free()
 	for layer in _current_report["manifest"]["layers"]:
@@ -197,4 +224,39 @@ func _clear_preview() -> void:
 		_renderer.call("clear_environment")
 	for child in _layer_box.get_children():
 		child.queue_free()
-	_status.text = "Preview resources retired."
+	_status.text = "Preview resources retired. Selected map view retained."
+
+func set_map_view(view: String) -> bool:
+	if view not in MAP_VIEWS:
+		return false
+	if is_instance_valid(_renderer) and not bool(_renderer.call("set_debug_view", view)):
+		return false
+	_selected_view = view
+	_maps.select(MAP_VIEWS.find(view))
+	_display_policy.set_active(view != "lit")
+	_update_inspection_note()
+	return true
+
+func _update_inspection_note() -> void:
+	if not is_instance_valid(_inspection_note):
+		return
+	match _selected_view:
+		"lit":
+			_inspection_note.text = "Lit preview uses the ordinary Filmic look. Baked illumination remains in source colour."
+		"albedo":
+			_inspection_note.text = "Source colour composite · neutral display. Authored colour may already contain baked illumination."
+		"emissive":
+			_inspection_note.text = "Emission response composite · current multiplier; values above display white clip. This is not raw HDR radiometry."
+		"depth":
+			_inspection_note.text = "Depth composite · normalized codes use each layer's declared range, not one shared metric grayscale. No tone curve, exposure 1. Solo a layer for inspection."
+		_:
+			_inspection_note.text = "Composited map data · no tone curve, exposure 1. Layer coverage and texture filtering remain active. Solo a layer for inspection."
+
+func get_preview_state() -> Dictionary:
+	var state: Dictionary = _display_policy.get_state()
+	state["view"] = _selected_view
+	state["last_validation_ok"] = bool(_current_report.get("ok", false))
+	state["renderer_available"] = is_instance_valid(_renderer)
+	state["renderer"] = _renderer.call("get_statistics") if is_instance_valid(_renderer) else {}
+	state["note"] = _inspection_note.text if is_instance_valid(_inspection_note) else ""
+	return state

@@ -177,6 +177,7 @@ func _run() -> void:
 		var frames_before: int = _frame_serial
 		var counters_before: Dictionary = TELEMETRY.get_render_counters()
 		var streamer_before: Dictionary = _streamer_observation()
+		var survey_tug_before: Dictionary = _stage.get_survey_tug_statistics() if _stage.has_method("get_survey_tug_statistics") else {"available": false}
 		var checkpoint_time_s: float = 0.0
 		while not _cancelled and _elapsed(started) - checkpoint_time_s < float(scenario["dwell_s"]):
 			_poll_cancel()
@@ -195,6 +196,7 @@ func _run() -> void:
 			"streamer_before": streamer_before, "streamer_after": _streamer_observation(),
 			"compositor": _stage.compositor.get_statistics(), "spatial_fx": _stage.spatial_fx.get_statistics(),
 			"actor": _stage.actor.get_statistics() if _stage.actor.has_method("get_statistics") else {},
+			"survey_tug_before": survey_tug_before,
 			"survey_tug": _stage.get_survey_tug_statistics() if _stage.has_method("get_survey_tug_statistics") else {"available": false},
 			"cancelled": _cancelled
 		})

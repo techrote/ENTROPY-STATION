@@ -87,7 +87,8 @@ retires its model, materials, pose presenter and exhaust regions. Its resource
 statistics appear separately from environmental effects in the laboratory and
 benchmark receipts.
 
-[Survey-tug integration notes](SURVEY_TUG.md) document the original model, completed
+[Survey-tug source notes](SURVEY_TUG.md) and the
+[actual exhibition integration record](SURVEY_TUG_INTEGRATION.md) document the original model, completed
 hull-pose contract, two bounded actuator bindings, replay fences and exact component
 evidence. This is a compact presentation exemplar, not a physical vessel simulation
 or a finished hero asset.
@@ -139,7 +140,9 @@ Invalid metadata or resources retain the current valid scene and produce an erro
 receipt. The editor's **Entropy Orbital Foundry** plugin offers a separate authoring
 preview with one shared viewport. Its actual map selector uses a reversible neutral
 display for data, restores the ordinary Filmic look for Lit, and retains selected
-map and response controls through reload or validation rejection.
+map and response controls through reload or validation rejection. The editor dock
+scrolls vertically so every layer row and the validation report remain reachable
+at the default narrow dock size.
 
 | Profile | Intended scaling |
 |---|---|
@@ -253,8 +256,10 @@ principal-axis spacecraft save records require an explicit hull-pose conversion.
 Decorative debris is labelled; snapshot-bound debris follows a
 completed physical pose. Pressure-to-plume intensity is a display mapping, not a force.
 
-This branch does not merge mission 001 or 003, replace their physics backend, or make
-their simulation state authoritative by implication.
+The [sibling compatibility review](SIBLING-COMPATIBILITY-002.md) records the final
+read-only source check, including the unchanged hull snapshot at the later physical
+mission head. This branch does not merge mission 001 or 003, replace their physics
+backend, or make their simulation state authoritative by implication.
 
 ## Qualification, packaging and evidence
 

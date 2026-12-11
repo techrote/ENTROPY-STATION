@@ -74,6 +74,11 @@ jobs:
               assert index["warmup_observation"]["observed_rendered_frames"] >= 8
               assert len(index["boundary_observations"]) == 15
               assert all(b["observed_rendered_frames"] >= b["minimum_rendered_frames"] for b in index["boundary_observations"])
+              assert [b["scenario_index"] for b in index["boundary_observations"]] == list(range(15))
+              assert index["boundary_observations"][0]["phase"] == "capture_boundary"
+              assert index["boundary_observations"][0]["observed_rendered_frames"] >= 4
+              assert all(b["phase"] == "transition_boundary" and b["observed_rendered_frames"] >= 3
+                         for b in index["boundary_observations"][1:])
               assert all(r["actual_dwell_s"] >= r["scenario"]["dwell_s"] for r in index["scenario_receipts"])
               assert all(r["spatial_fx"]["enabled"] and
                          r["spatial_fx"]["particle_capacity"] <= r["spatial_fx"]["particle_budget"] and
@@ -89,6 +94,13 @@ jobs:
                   if expected_active:
                       assert tug["source_mode"] == "visual_fixture" and tug["render_enabled"] and tug["effects_enabled"]
                       assert tug["model"]["mesh_instances"] > 0 and tug["pose"]
+                      assert tug["quality"] == r["scenario"]["quality"]
+                      assert exhaust["quality"] == {"full":"high","balanced":"balanced","performance":"low"}[tug["quality"]]
+                      assert exhaust["enabled"] and exhaust["region_count"] == 2 and exhaust["retained_pool_slots"] == 0
+                      assert exhaust["particle_capacity"] == {"full":192,"balanced":124,"performance":66}[tug["quality"]]
+                      assert exhaust["light_capacity"] == 2 and tug["model"]["local_lights"] == 1
+                      assert r["survey_tug_before"]["fixture_generation"] == tug["fixture_generation"]
+                      assert r["survey_tug_before"]["fixture_tick"] < tug["fixture_tick"]
                       assert exhaust["particle_capacity"] <= tug["maximum_nozzle_particles"]
                       assert exhaust["light_capacity"] + tug["model"]["local_lights"] <= tug["maximum_local_lights"]
                   else:
@@ -105,10 +117,10 @@ jobs:
                          for s in streamer_samples)
               tests.append({"name":"complete-rendered-lifecycle-coverage","passed":True,
                   "phase_totals":index["archive_phase_totals"],
-                  "resource_observations":[{"environment_id":r["scenario"]["environment_id"],
+                  "resource_observations":[{"environment_id":r["scenario"]["environment_id"],"quality":r["scenario"]["quality"],
                       "render_before":r["render_counters_before"],"render_after":r["render_counters_after"],
                       "compositor":r["compositor"],"spatial_fx":r["spatial_fx"],"actor":r["actor"],
-                      "survey_tug":r["survey_tug"],
+                      "survey_tug_before":r["survey_tug_before"],"survey_tug":r["survey_tug"],
                       "streamer_before":r["streamer_before"],"streamer_after":r["streamer_after"]}
                       for r in index["scenario_receipts"]],
                   "memory_interpretation":"Engine counters and logical estimates only; driver caching/residency is not inferred."})

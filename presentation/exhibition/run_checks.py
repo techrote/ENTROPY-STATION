@@ -51,9 +51,14 @@ def main():
              "tests/visual/compositor-streaming.gd","tests/visual/compositor-snapshots.gd",
              "tests/visual/compositor-inspection-smoke.gd",
              "tests/visual/foundry_import_smoke.gd",
-             "tests/visual/fx_smoke.gd","tests/visual/fx_tug_smoke.gd","tests/visual/exhibition_smoke.gd"]
+             "tests/visual/fx_smoke.gd","tests/visual/fx_tug_smoke.gd","tests/visual/exhibition_smoke.gd",
+             "tests/visual/exhibition_tug_smoke.gd"]
     for script in scripts:
-        receipt["tests"].append(run(headless+["--script",script],Path(script).stem,out,240))
+        script_env=None
+        if Path(script).stem == "exhibition_tug_smoke":
+            script_env=os.environ.copy()
+            script_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"tug-integration")
+        receipt["tests"].append(run(headless+["--script",script],Path(script).stem,out,240,script_env))
     receipt["tests"].append(run([sys.executable,"tests/visual/source_identity_test.py"],"source-content-gate",out))
     receipt["tests"].append(run([sys.executable,"tests/visual/fx_trace_analysis_test.py"],"trace-analysis-integrity",out))
     receipt["tests"].append(run([sys.executable,"tests/visual/foundry_validation_test.py"],"python-importer",out))
@@ -95,6 +100,10 @@ def main():
         inspection_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"inspection")
         receipt["tests"].append(run(base+["--script","tests/visual/compositor-inspection-render.gd"],
                                    "compositor-inspection-render",out,240,inspection_env))
+        tug_integration_env=render_env.copy()
+        tug_integration_env["ES_VISUAL_EVIDENCE_DIR"]=str(out/"tug-integration")
+        receipt["tests"].append(run(base+["--script","tests/visual/exhibition_tug_render.gd"],
+                                   "exhibition-tug-render",out,240,tug_integration_env))
         authoring_env=render_env.copy()
         authoring_env["ES_FOUNDRY_EVIDENCE_DIR"]=str(out/"authoring")
         authoring_base=base.copy()

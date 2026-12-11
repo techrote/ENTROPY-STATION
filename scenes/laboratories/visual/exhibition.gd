@@ -7,6 +7,8 @@ const LayeredRenderer = preload("res://presentation/layered/layered_environment.
 const EnvironmentStreamer = preload("res://presentation/layered/environment_streamer.gd")
 const InspectionEnvironment = preload("res://presentation/layered/inspection_environment.gd")
 const SpatialFX = preload("res://presentation/fx/spatial_fx.gd")
+const SurveyTug = preload("res://presentation/exhibition/survey_tug.gd")
+const SURVEY_TUG_ENVIRONMENT: String = "es:orbital_approach"
 const Telemetry = preload("res://presentation/telemetry/frame_telemetry.gd")
 const PreviewActor = preload("res://presentation/exhibition/exhibition_actor.gd")
 const SnapshotInterpolator = preload("res://presentation/layered/snapshot_interpolator.gd")
@@ -28,6 +30,8 @@ var _request_results: Dictionary = {}
 var _capture_started: bool = false
 var _telemetry_context: Dictionary = {}
 var spatial_fx: Node3D
+var survey_tug: Node3D
+var _survey_tug_source_mode: String = "retired"
 var telemetry: Node
 var actor: Node3D
 var camera: Camera3D
@@ -119,6 +123,10 @@ func _build_world() -> void:
 	add_child(streamer)
 	spatial_fx = SpatialFX.new()
 	add_child(spatial_fx)
+	survey_tug = SurveyTug.new()
+	survey_tug.name = "ExteriorSurveyTug"
+	survey_tug.automatic_presentation = false
+	add_child(survey_tug)
 	camera = Camera3D.new()
 	camera.current = true
 	add_child(camera)
@@ -176,6 +184,9 @@ func _finish_loaded_manifest() -> bool:
 	mock.enabled = true
 	actor.reset_entity(mock.entity_id)
 	actor.apply_snapshot(mock.snapshot())
+	var tug_receipt: Dictionary = _configure_survey_tug()
+	if not tug_receipt.get("accepted",false):
+		fx_status += ("\n" if not fx_status.is_empty() else "") + "Survey tug: " + str(tug_receipt.get("reason","rejected"))
 	_place_label.text = str(current_manifest.get("title", current_manifest.environment_id))
 	_description.text = str(current_manifest.get("description", ""))
 	_status.text = fx_status
@@ -183,6 +194,7 @@ func _finish_loaded_manifest() -> bool:
 	_telemetry_context = {"environment_id":current_manifest.environment_id,"quality":quality,
 		"projection":current_manifest.projection,"motion_source":"visual_mock",
 		"surface_view":_inspection_view,"inspection_active":_inspection_view != "lit",
+		"survey_tug_source_mode":_survey_tug_source_mode,"survey_tug_simulation_authority":false,
 		"source_revision":_source_revision(),"target":"Windows11 / Ryzen5600X / TITAN RTX / 1080p Vulkan",
 		"target_is_measurement":false}
 	set_quality(quality)
@@ -250,6 +262,7 @@ func set_quality(value: String) -> bool:
 	quality = value
 	compositor.set_quality(value)
 	spatial_fx.set_quality(value)
+	survey_tug.set_quality(value)
 	_inspection_environment.set_requested("glow_enabled", true)
 	_inspection_environment.set_requested("volumetric_fog_enabled", bool(spatial_fx.get_quality_profile().get("volumetric",false)))
 	_apply_inspection_visibility()
@@ -298,6 +311,9 @@ func _apply_inspection_visibility() -> void:
 	# Suppress FogVolumes, local lights, particles and screen-refraction meshes
 	# through the FX component's visibility policy, preserving every kind toggle.
 	spatial_fx.set_enabled(_effects_enabled and _inspection_view == "lit")
+	# Requested effects and effective inspection visibility are independent.
+	survey_tug.set_effects_enabled(_effects_enabled)
+	survey_tug.set_render_enabled(_inspection_view == "lit")
 	if _inspection_view != "lit":
 		actor.visible = false
 
@@ -318,6 +334,8 @@ func set_effects_enabled(value: bool) -> void:
 	_apply_inspection_visibility()
 
 func _exit_tree() -> void:
+	if is_instance_valid(survey_tug):
+		survey_tug.retire_environment()
 	_inspection_environment.set_active(false)
 
 func set_presentation_visible(value: bool) -> void:
@@ -345,6 +363,70 @@ func apply_actor_snapshot(snapshot: Dictionary, completed_tick: Variant = null, 
 		return true
 	return false
 
+func _survey_tug_art_frame() -> Transform3D:
+	# The renderer owns the authored camera basis. Completed external hull poses
+	# are already sector metres and must never receive this transform a second time.
+	var origin: Vector3 = compositor.art_to_sector(Vector3.ZERO)
+	var art_basis := Basis(compositor.art_to_sector(Vector3.RIGHT)-origin,
+		compositor.art_to_sector(Vector3.UP)-origin,
+		compositor.art_to_sector(Vector3.BACK)-origin)
+	return Transform3D(art_basis,origin)
+
+func _configure_survey_tug() -> Dictionary:
+	if current_manifest.get("environment_id","") != SURVEY_TUG_ENVIRONMENT:
+		survey_tug.retire_environment()
+		_survey_tug_source_mode = "retired"
+		return {"accepted":true,"source_mode":"retired","simulation_authority":false}
+	survey_tug.set_quality(quality)
+	survey_tug.set_effects_enabled(_effects_enabled)
+	survey_tug.set_render_enabled(_inspection_view == "lit")
+	var receipt: Dictionary = survey_tug.configure_environment(current_manifest,_survey_tug_art_frame(),true)
+	if not receipt.get("accepted",false):
+		survey_tug.retire_environment()
+	_survey_tug_source_mode = str(receipt.get("source_mode","retired"))
+	return receipt
+
+func configure_survey_tug_source(sector_id: String, expected_entity: String,
+		thruster_ids: Dictionary = {}) -> Dictionary:
+	# A coordinator binds the real sector and actuator IDs explicitly. An incoming
+	# packet never chooses a coordinate frame, sector or presentation source.
+	if current_manifest.get("environment_id","") != SURVEY_TUG_ENVIRONMENT:
+		return {"accepted":false,"reason":"Survey tug is only available in the selected exterior.","simulation_authority":false}
+	if sector_id.is_empty() or expected_entity.is_empty():
+		return {"accepted":false,"reason":"Explicit external sector and vessel identities are required.","simulation_authority":false}
+	var configured: Dictionary = current_manifest.duplicate(true)
+	configured["sector_id"] = sector_id
+	var receipt: Dictionary = survey_tug.configure_environment(configured,
+		_survey_tug_art_frame(),true,expected_entity,thruster_ids)
+	if receipt.get("accepted",false):
+		_set_survey_tug_source_mode(str(receipt.get("source_mode","visual_fixture")))
+		_apply_inspection_visibility()
+	return receipt
+
+func submit_survey_tug_snapshot(record: Dictionary, completed_tick: int, sequence: int) -> Dictionary:
+	# The controller validates the hull-basis snapshot, exhaust and replay fences
+	# atomically before relinquishing the labelled visual fixture.
+	var receipt: Dictionary = survey_tug.submit_completed_snapshot(record,completed_tick,sequence)
+	if receipt.get("accepted",false):
+		_set_survey_tug_source_mode("completed_snapshot_input")
+	return receipt
+
+func _set_survey_tug_source_mode(value: String) -> void:
+	if _survey_tug_source_mode == value:
+		return
+	_survey_tug_source_mode = value
+	if is_instance_valid(telemetry):
+		_telemetry_context.merge({"survey_tug_source_mode":value,
+			"survey_tug_simulation_authority":false},true)
+		telemetry.set_context(_telemetry_context)
+
+func get_survey_tug_statistics() -> Dictionary:
+	# A sparse query for the lab/benchmark, never part of the per-frame path.
+	if is_instance_valid(survey_tug):
+		return survey_tug.get_statistics()
+	return {"active":false,"source_mode":"retired","model":{},"pose":{},"exhaust":{},
+		"simulation_authority":false,"physics_bodies":0,"extrapolation":false}
+
 func apply_environment_event(event: Dictionary) -> Dictionary:
 	return spatial_fx.apply_event(event)
 
@@ -352,6 +434,10 @@ func _process(delta: float) -> void:
 	if not ready_ok:
 		return
 	_clock += delta
+	# Benchmarks disable only the actor mock. The tug still has exactly one
+	# manual presentation update, and the user pause stops its fixture clock.
+	if not paused:
+		survey_tug.advance_presentation(delta)
 	if paused and mock.enabled:
 		actor.apply_motion_hint([0,0,0])
 	if not paused and mock.enabled:
@@ -600,12 +686,13 @@ func _refresh_statistics() -> void:
 	var c: Dictionary = compositor.get_statistics()
 	var f: Dictionary = spatial_fx.get_statistics()
 	var t: Dictionary = telemetry.get_summary()
-	_stats_label.text = "Renderer: %s\nResolution: %s\nLayers: %d  /  textures: %d\nTexture estimate: %.1f MiB (+mips)\nPer-layer full-screen viewports: %d\n\nFrame capture:\n%s\n\nSpatial effects:\n%s" % [
+	var tug: Dictionary = get_survey_tug_statistics()
+	_stats_label.text = "Renderer: %s\nResolution: %s\nLayers: %d  /  textures: %d\nTexture estimate: %.1f MiB (+mips)\nPer-layer full-screen viewports: %d\n\nFrame capture:\n%s\n\nSpatial effects:\n%s\n\nSurvey tug (presentation only):\n%s" % [
 		RenderingServer.get_current_rendering_method(),str(get_viewport().get_visible_rect().size),
 		int(c.get("visible_layers",0)),int(c.get("unique_textures",0)),
 		float(c.get("estimated_rgba8_with_mips_bytes",0))/1048576.0,
 		int(c.get("full_resolution_layer_viewports",0)),
-		JSON.stringify(t,"  "),JSON.stringify(f,"  ")]
+		JSON.stringify(t,"  "),JSON.stringify(f,"  "),JSON.stringify(tug,"  ")]
 
 func _mock_machinery_event() -> void:
 	var regions: Array = current_manifest.get("fx_regions", [])
