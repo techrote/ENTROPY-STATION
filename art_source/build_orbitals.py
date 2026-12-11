@@ -57,6 +57,7 @@ def arguments():
     parser.add_argument("--samples", type=int, default=24)
     parser.add_argument("--environments", default="all")
     parser.add_argument("--save-blend", action="store_true")
+    parser.add_argument("--no-denoise", action="store_true", help="Disable denoising explicitly for diagnostic renders")
     parser.add_argument("--geometry-only", action="store_true", help="Create editable scenes without claiming renders")
     values = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     args = parser.parse_args(values)
@@ -124,7 +125,14 @@ def setup(env_id, args):
     SCENE.render.engine = "CYCLES"
     SCENE.cycles.device = "CPU"
     SCENE.cycles.samples = args.samples
-    SCENE.cycles.use_denoising = True
+    try:
+        import _cycles
+        has_denoiser = bool(getattr(_cycles, "with_openimagedenoise", False))
+    except ImportError:
+        has_denoiser = False
+    SCENE.cycles.use_denoising = has_denoiser and not args.no_denoise
+    if not SCENE.cycles.use_denoising:
+        print("ES_FOUNDRY_NOTICE denoising disabled; retain sample count and renderer provenance")
     SCENE.cycles.max_bounces = 4
     SCENE.cycles.diffuse_bounces = 2
     SCENE.cycles.glossy_bounces = 2
@@ -158,8 +166,9 @@ def setup(env_id, args):
     camera_data.clip_end = 200.0
     camera = bpy.data.objects.new("Camera", camera_data)
     SCENE.collection.objects.link(camera)
-    camera.location = (0, 0, CAMERA_Z)
-    camera.rotation_euler = (0, 0, 0)  # Blender camera looks along local -Z, local Y up.
+    camera.location = (7.5, 3.0, CAMERA_Z) if env_id == "biomechanical_vault" else (0, 0, CAMERA_Z)
+    camera.rotation_euler = (-camera.location).to_track_quat("-Z", "Y").to_euler()
+    # Source camera basis is exported; oblique source normals/depth are transformed below.
     SCENE.camera = camera
     MAT = {
         "iron": material("ancient_iron", (0.11, 0.145, 0.15), (0.27, 0.16, 0.095)),
@@ -545,10 +554,11 @@ BUILDERS = {"ossuary_conduit":maintenance,"salvage_hangar":hangar,"pressure_habi
 
 def bounds_for_layer(name):
     vals=[]
+    forward = -SCENE.camera.matrix_world.to_3x3().col[2]
     for obj in GROUPS[name].objects:
         for corner in obj.bound_box:
             v=obj.matrix_world @ Vector(corner)
-            vals.append(-v.z-DEPTHS[name])
+            vals.append(v.dot(forward)-DEPTHS[name])
     # Curves and bevels may extend beyond the pre-evaluated box; conservative padding is explicit.
     return min(vals)-.3, max(vals)+.3
 
@@ -576,27 +586,42 @@ def compositor_outputs(target, name, dmin, dmax):
     render=tree.nodes.new("CompositorNodeRLayers")
     beauty=file_node(tree,target/f"{name}.png")
     tree.links.new(render.outputs["Image"],beauty.inputs[0])
-    # Blender Normal pass is world space. Camera is exactly aligned to canonical XY.
-    separate=tree.nodes.new("CompositorNodeSepRGBA")
-    tree.links.new(render.outputs["Normal"],separate.inputs[0])
+    # Blender Normal and Position passes are world space. Transform into authored
+    # camera axes so tilted orthographic sources remain correctly calibrated.
+    basis=SCENE.camera.matrix_world.to_3x3()
+    def dot_components(socket, coefficients):
+        split=tree.nodes.new("CompositorNodeSeparateXYZ")
+        tree.links.new(socket,split.inputs[0])
+        value=None
+        for axis,coefficient in zip(("X","Y","Z"),coefficients):
+            node=tree.nodes.new("CompositorNodeMath")
+            node.operation="MULTIPLY_ADD"
+            node.inputs[1].default_value=coefficient
+            if value is not None:
+                tree.links.new(value,node.inputs[2])
+            else:
+                node.inputs[2].default_value=0.0
+            tree.links.new(split.outputs[axis],node.inputs[0])
+            value=node.outputs[0]
+        return value
     combine=tree.nodes.new("CompositorNodeCombRGBA")
-    for channel in ("R","G","B"):
-        mul=tree.nodes.new("CompositorNodeMath");mul.operation="MULTIPLY_ADD"
-        mul.inputs[1].default_value=.5;mul.inputs[2].default_value=.5
-        tree.links.new(separate.outputs[channel],mul.inputs[0])
-        tree.links.new(mul.outputs[0],combine.inputs[channel])
+    for channel,axis in zip(("R","G","B"),(basis.col[0],basis.col[1],basis.col[2])):
+        component=dot_components(render.outputs["Normal"],axis)
+        encode=tree.nodes.new("CompositorNodeMath");encode.operation="MULTIPLY_ADD"
+        encode.inputs[1].default_value=.5;encode.inputs[2].default_value=.5
+        tree.links.new(component,encode.inputs[0])
+        tree.links.new(encode.outputs[0],combine.inputs[channel])
     normal=file_node(tree,target/f"{name}_normal.png",raw=True)
     tree.links.new(combine.outputs[0],normal.inputs[0])
-    # Use world position rather than Z-ray distance: offset = -world_z - plane_depth.
-    # This remains metric under an orthographic camera and is independent of near clipping.
-    sep=tree.nodes.new("CompositorNodeSeparateXYZ")
-    tree.links.new(render.outputs["Position"],sep.inputs[0])
-    inv=tree.nodes.new("CompositorNodeMath");inv.operation="MULTIPLY_ADD"
-    inv.inputs[1].default_value=-1.0;inv.inputs[2].default_value=-DEPTHS[name]-dmin
-    tree.links.new(sep.outputs["Z"],inv.inputs[0])
+    # Forward distance along the authored camera basis, not Euclidean ray range.
+    # target_m is the world origin in these recipes; generalized importers retain target.
+    forward_distance=dot_components(render.outputs["Position"],-basis.col[2])
+    shift=tree.nodes.new("CompositorNodeMath");shift.operation="ADD"
+    shift.inputs[1].default_value=-DEPTHS[name]-dmin
+    tree.links.new(forward_distance,shift.inputs[0])
     div=tree.nodes.new("CompositorNodeMath");div.operation="DIVIDE";div.inputs[1].default_value=dmax-dmin
     div.use_clamp=True
-    tree.links.new(inv.outputs[0],div.inputs[0])
+    tree.links.new(shift.outputs[0],div.inputs[0])
     depth=file_node(tree,target/f"{name}_depth.png",raw=True,depth=True)
     tree.links.new(div.outputs[0],depth.inputs[0])
     emission=file_node(tree,target/f"{name}_emissive.png",raw=False)
@@ -648,9 +673,9 @@ def emit_manifest(env_id, target, args, layer_records, elapsed):
     manifest={
         "schema_version":2,"environment_id":f"es:{env_id}","title":TITLES[env_id],
         "description":DESCRIPTIONS[env_id],
-        "projection":"perspective" if env_id=="orbital_approach" else "side",
+        "projection":"perspective" if env_id=="orbital_approach" else ("oblique" if env_id=="biomechanical_vault" else "side"),
         "extent_m":[WIDTH_M,HEIGHT_M],
-        "camera":{"position_m":[0,0,CAMERA_Z],"target_m":[0,0,0],"up_xyz":[0,1,0],
+        "camera":{"position_m":list(SCENE.camera.location),"target_m":[0,0,0],"up_xyz":[0,1,0],
                   "vertical_size_m":HEIGHT_M,"fov_degrees":math.degrees(2*math.atan(HEIGHT_M/2/CAMERA_Z)),
                   "near_m":.1,"far_m":200},
         "layers":layer_records,
@@ -670,8 +695,8 @@ def emit_manifest(env_id, target, args, layer_records, elapsed):
                       "auxiliary_truth":"Normal and position passes from authored 3D geometry. Roughness AOV exact assigned material value. No monocular estimates.",
                       "beauty_semantics":"AgX tone-mapped baked illumination, not pure reflectance. Runtime relighting is an artistic approximation.",
                       "emissive_semantics":"Tone-mapped sRGB emission texture with separately authored runtime gain, not a radiometric HDR measurement.",
-                      "alpha":"straight","render_engine":"Cycles CPU","samples":args.samples,
-                      "render_camera":{"projection":SCENE.camera.data.type,"position_m":[0,0,CAMERA_Z],"forward_xyz":[0,0,-1],"up_xyz":[0,1,0],"horizontal_extent_at_z0_m":WIDTH_M,"vertical_extent_at_z0_m":HEIGHT_M},
+                      "alpha":"straight","render_engine":"Cycles CPU","samples":args.samples,"denoising":SCENE.cycles.use_denoising,
+                      "render_camera":{"projection":SCENE.camera.data.type,"position_m":list(SCENE.camera.location),"forward_xyz":list(-SCENE.camera.matrix_world.to_3x3().col[2]),"up_xyz":list(SCENE.camera.matrix_world.to_3x3().col[1]),"horizontal_extent_at_target_m":WIDTH_M,"vertical_extent_at_target_m":HEIGHT_M},
                       "render_seconds":round(elapsed,3),
                       "source_assets":[{"path":layer["albedo"],"role":"unlit painted astronomical radiance; no geometric auxiliary channels","source":"original ImageGen contribution coordinated by parent"} for layer in layer_records if "/shared/" in layer["albedo"]]}
     }
@@ -765,3 +790,4 @@ def main():
 
 if __name__=="__main__":
     main()
+
