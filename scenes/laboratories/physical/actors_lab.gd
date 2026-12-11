@@ -36,6 +36,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	InputBridge.motion(event)
 
 func _physics_process(_delta: float) -> void:
+	_grabbed2 = bool(actor2.grip_state().active)
+	_grabbed3 = bool(actor3.grip_state().active)
 	if InputBridge.pressed("switch"):
 		_switch("3d" if domain == "2d" else "2d")
 	if InputBridge.pressed("reset"):
@@ -99,6 +101,7 @@ func _reset() -> void:
 	actor.release_tether()
 	actor.release_object()
 	actor.session.boots_armed = false
+	actor.session.propellant_ns = float(actor.session.profile.propellant_ns)
 	if domain == "2d":
 		actor2.global_position = Actor2.canvas(Vector3(-3.0, 1.0, 0.0))
 		actor2.linear_velocity = Vector2.ZERO
@@ -111,7 +114,7 @@ func _reset() -> void:
 		actor3.quaternion = Quaternion.IDENTITY
 	_grabbed2 = false
 	_grabbed3 = false
-	notices = "Returned to the laboratory start; equipment references retained."
+	notices = "Laboratory reset and suit refill; equipment references retained."
 
 func _profile() -> void:
 	profile_index = (profile_index + 1) % Profiles.available().size()
@@ -143,7 +146,7 @@ func _tether() -> void:
 
 func _grab() -> void:
 	var actor = actor2 if domain == "2d" else actor3
-	if (_grabbed2 if domain == "2d" else _grabbed3):
+	if bool(actor.grip_state().active):
 		actor.release_object()
 		_grabbed2 = false
 		_grabbed3 = false
@@ -326,14 +329,12 @@ func _visual3(parent: Node3D, mesh: Mesh, color: Color) -> void:
 
 func _draw_rope() -> void:
 	rope_mesh.clear_surfaces()
-	if not actor3.session.tether.active:
-		return
-	var anchor: Object = actor3._valid(actor3._tether_anchor)
-	if not anchor is Node3D:
+	var rope: Dictionary = actor3.tether_render_state()
+	if not bool(rope.active):
 		return
 	rope_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
-	rope_mesh.surface_add_vertex(actor3.global_position)
-	rope_mesh.surface_add_vertex(anchor.to_global(actor3._tether_local_m))
+	rope_mesh.surface_add_vertex(rope.start_m)
+	rope_mesh.surface_add_vertex(rope.anchor_m)
 	rope_mesh.surface_end()
 
 func _build_interface() -> void:

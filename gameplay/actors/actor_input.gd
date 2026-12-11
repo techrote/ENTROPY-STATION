@@ -24,7 +24,8 @@ static func install(overrides: Dictionary = {}) -> void:
 			InputMap.action_add_event(PREFIX + action, event)
 	var buttons := {"up": JOY_BUTTON_A, "boots": JOY_BUTTON_X, "switch": JOY_BUTTON_Y,
 		"assist": JOY_BUTTON_BACK, "brake": JOY_BUTTON_LEFT_SHOULDER,
-		"tether": JOY_BUTTON_RIGHT_SHOULDER, "grab": JOY_BUTTON_B, "down": JOY_BUTTON_LEFT_STICK}
+		"tether": JOY_BUTTON_RIGHT_SHOULDER, "grab": JOY_BUTTON_B, "down": JOY_BUTTON_LEFT_STICK,
+		"roll_left": JOY_BUTTON_DPAD_LEFT, "roll_right": JOY_BUTTON_DPAD_RIGHT}
 	for action: String in buttons:
 		var event := InputEventJoypadButton.new()
 		event.button_index = int(buttons[action])
@@ -59,7 +60,7 @@ static func sample(domain: String, tick: int, generation: int) -> Dictionary:
 	return {"tick": tick, "sequence": sequence, "generation": generation, "move": move.limit_length(1.0),
 		"rotate": rotate.limit_length(1.0), "jump": Input.is_action_pressed(PREFIX + "up"),
 		"brake": Input.is_action_pressed(PREFIX + "brake"), "crouch": Input.is_action_pressed(PREFIX + "down"),
-		"climb": Input.is_action_pressed(PREFIX + "forward"), "boots_toggle": Input.is_action_just_pressed(PREFIX + "boots"),
+		"climb": Input.is_action_pressed(PREFIX + "forward") or Input.is_action_pressed(PREFIX + "back"), "boots_toggle": Input.is_action_just_pressed(PREFIX + "boots"),
 		"assist_toggle": Input.is_action_just_pressed(PREFIX + "assist"),
 		"reel": Input.get_axis(PREFIX + "reel_out", PREFIX + "reel_in")}
 

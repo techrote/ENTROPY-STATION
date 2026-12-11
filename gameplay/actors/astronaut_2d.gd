@@ -14,9 +14,12 @@ var climbing: bool = false
 var support_normal := Vector3.UP
 var support_distance_m: float = 0.0
 var support_velocity_m_s := Vector3.ZERO
+var support_angular_velocity_rad_s := Vector3.ZERO
 var last_plan: Dictionary = {}
 var last_tether: Dictionary = {}
 var _support: Dictionary = {}
+var _magnetic_hold_body: WeakRef
+var _magnetic_hold_local_m := Vector3.ZERO
 var _tether_anchor: WeakRef
 var _tether_local_m := Vector3.ZERO
 var _grabbed: WeakRef
@@ -29,6 +32,7 @@ var _configured: bool = false
 var _gait: float = 0.0
 var _saved_layer: int = 2
 var _saved_mask: int = 13
+var _standing_clear_ticks: int = 0
 
 static func canvas(value: Vector3) -> Vector2:
 	return Vector2(value.x, -value.y) * PPM
@@ -77,12 +81,40 @@ func set_gravity(value: Vector3) -> bool:
 	return true
 
 func submit_input(command: Dictionary) -> bool:
+	if not authority_active:
+		session.rejected_commands += 1
+		return false
+	var move: Variant = command.get("move", Vector3.ZERO)
+	var turn: Variant = command.get("rotate", Vector3.ZERO)
+	if (move is Vector3 and absf(move.z) > 0.00001) or (turn is Vector3 and (absf(turn.x) > 0.00001 or absf(turn.y) > 0.00001)):
+		session.rejected_commands += 1
+		return false
 	return session.submit(command, generation, Engine.get_physics_frames())
 
 func set_physics_authority(active: bool) -> void:
 	authority_active = active
-	freeze = not active or not session.vehicle_id.is_empty()
-	set_physics_process(active)
+	_refresh_participation()
+
+func _refresh_participation() -> void:
+	if collision_layer != 0 or collision_mask != 0:
+		_saved_layer = collision_layer
+		_saved_mask = collision_mask
+	var seated: bool = not session.vehicle_id.is_empty()
+	var participates: bool = authority_active and not seated
+	freeze = not participates
+	visible = participates
+	collision_layer = _saved_layer if participates else 0
+	collision_mask = _saved_mask if participates else 0
+	set_physics_process(participates)
+	if seated:
+		session.mode = "seated"
+		session.boots_armed = false
+		magnetic = false
+		grounded = false
+		climbing = false
+		_support.clear()
+	elif session.mode == "seated":
+		session.mode = "drift"
 
 func set_authority_active(active: bool) -> void:
 	set_physics_authority(active)
@@ -97,7 +129,13 @@ func export_physical_state() -> Dictionary:
 	return session.export_state()
 
 func import_physical_state(value: Dictionary) -> bool:
-	return session.import_state(value)
+	if not session.import_state(value):
+		return false
+	release_tether()
+	release_object()
+	_magnetic_hold_body = null
+	_refresh_participation()
+	return true
 
 func snapshot() -> Dictionary:
 	var q := Quaternion(Vector3.BACK, -global_rotation)
@@ -106,73 +144,88 @@ func snapshot() -> Dictionary:
 		"physics_domain": "2d", "generation": generation,
 		"pose_m": {"position_xyz": _array(canonical(global_position)), "quaternion_xyzw": [q.x, q.y, q.z, q.w]},
 		"linear_velocity_m_s": _array(v), "angular_velocity_rad_s": [0.0, 0.0, -angular_velocity],
-		"mass_kg": mass, "state": {"adapter": export_physical_state(), "mode": session.mode,
-		"grounded": grounded, "magnetic": magnetic, "climbing": climbing, "tether": session.tether.snapshot()}}
+		"mass_kg": mass, "state": {"adapter": export_physical_state(), "physical_inertia_kg_m2": [0.0, 0.0, inertia / (PPM * PPM)], "mode": session.mode,
+		"grounded": grounded, "magnetic": magnetic, "climbing": climbing, "tether": session.tether.snapshot(), "grip": grip_state()}}
 
 func import_snapshot(record: Dictionary) -> bool:
-	if str(record.get("physics_domain", "2d")) != "2d":
+	var parsed: Dictionary = Session.read_record(record, "2d")
+	if parsed.is_empty():
 		return false
-	entity_id = str(record.get("entity_id", entity_id))
-	sector_id = str(record.get("sector_id", sector_id))
-	generation = int(record.get("generation", generation))
-	var pose: Dictionary = record.get("pose_m", {})
-	var p: Array = pose.get("position_xyz", [0.0, 0.0, 0.0])
-	var q: Array = pose.get("quaternion_xyzw", [0.0, 0.0, 0.0, 1.0])
-	var v: Array = record.get("linear_velocity_m_s", [0.0, 0.0, 0.0])
-	var w: Array = record.get("angular_velocity_rad_s", [0.0, 0.0, 0.0])
-	global_position = canvas(Vector3(p[0], p[1], p[2]))
-	global_rotation = -Quaternion(q[0], q[1], q[2], q[3]).get_euler().z
-	linear_velocity = canvas(Vector3(v[0], v[1], v[2]))
-	angular_velocity = -float(w[2])
 	var payload: Dictionary = record.get("state", {})
-	import_physical_state(payload.get("adapter", payload))
+	var adapter: Variant = payload.get("adapter", payload)
+	if not adapter is Dictionary or not import_physical_state(adapter):
+		return false
+	entity_id = str(record.entity_id)
+	sector_id = str(record.sector_id)
+	generation = int(record.generation)
+	global_position = canvas(parsed.position)
+	var q: Quaternion = parsed.orientation
+	global_rotation = -2.0 * atan2(q.z, q.w)
+	linear_velocity = canvas(parsed.velocity)
+	angular_velocity = -parsed.spin.z
+	inertia *= float(parsed.mass) / mass
+	mass = float(parsed.mass)
 	return true
 
 func enter_vehicle(id: String) -> bool:
-	if id.is_empty() or not session.vehicle_id.is_empty() or session.tether.active or _valid(_grabbed) != null:
+	if not authority_active or id.is_empty() or not session.vehicle_id.is_empty() or session.tether.active or _valid(_grabbed) != null:
 		return false
 	session.vehicle_id = id
-	session.mode = "seated"
-	session.boots_armed = false
-	magnetic = false
-	freeze = true
-	_saved_layer = collision_layer
-	_saved_mask = collision_mask
-	collision_layer = 0
-	collision_mask = 0
-	visible = false
+	_refresh_participation()
 	return true
 
-func exit_vehicle(position_m: Vector3, velocity_m_s: Vector3) -> bool:
-	if session.vehicle_id.is_empty() or not position_m.is_finite() or not velocity_m_s.is_finite():
+func can_exit_vehicle(position_m: Vector3, velocity_m_s: Vector3, departure: Dictionary = {}) -> bool:
+	var spin: Variant = Session.read_vector(departure.get("angular_velocity_rad_s", Vector3.ZERO))
+	var orientation: Variant = Session.read_orientation(departure.get("orientation", Quaternion(Vector3.BACK, -global_rotation)))
+	if not authority_active or session.vehicle_id.is_empty() or not position_m.is_finite() or not velocity_m_s.is_finite() or spin == null or orientation == null or not is_inside_tree() or _shape == null:
 		return false
+	if absf(position_m.z) + absf(velocity_m_s.z) + absf(spin.x) + absf(spin.y) + absf(orientation.x) + absf(orientation.y) > 0.00001:
+		return false
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = _shape
+	query.transform = Transform2D(-2.0 * atan2(orientation.z, orientation.w), canvas(position_m)) * _collision.transform
+	query.margin = 0.015 * PPM
+	query.collision_mask = _saved_mask
+	query.exclude = [get_rid()]
+	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+func exit_vehicle(position_m: Vector3, velocity_m_s: Vector3, departure: Dictionary = {}) -> bool:
+	if not can_exit_vehicle(position_m, velocity_m_s, departure):
+		return false
+	var spin: Vector3 = Session.read_vector(departure.get("angular_velocity_rad_s", Vector3.ZERO))
+	var orientation: Quaternion = Session.read_orientation(departure.get("orientation", Quaternion(Vector3.BACK, -global_rotation)))
 	session.vehicle_id = ""
 	global_position = canvas(position_m)
+	global_rotation = -2.0 * atan2(orientation.z, orientation.w)
 	linear_velocity = canvas(velocity_m_s)
-	angular_velocity = 0.0
-	collision_layer = _saved_layer
-	collision_mask = _saved_mask
-	visible = true
-	freeze = not authority_active
+	angular_velocity = -spin.z
+	_refresh_participation()
 	return true
 
 func attach_tether(anchor: Node2D, local_point_m: Vector3 = Vector3.ZERO, length_m: float = -1.0) -> bool:
-	if not is_instance_valid(anchor) or anchor == self or not local_point_m.is_finite():
+	if not authority_active or not session.vehicle_id.is_empty() or session.tether.active or not is_instance_valid(anchor) or anchor == self or not local_point_m.is_finite() or absf(local_point_m.z) > 0.00001:
 		return false
-	var anchor_m: Vector3 = canonical(anchor.to_global(canvas(local_point_m)))
-	var length: float = canonical(global_position).distance_to(anchor_m) if length_m < 0.0 else length_m
+	var point: Vector3 = canonical(anchor.to_global(canvas(local_point_m)))
+	var length: float = canonical(global_position).distance_to(point) if length_m < 0.0 else length_m
 	if not session.tether.attach(str(anchor.get_meta("entity_id", anchor.name)), length):
 		return false
 	_tether_anchor = weakref(anchor)
 	_tether_local_m = local_point_m
 	return true
 
+func tether_render_state() -> Dictionary:
+	var anchor: Object = _valid(_tether_anchor)
+	if not session.tether.active or not anchor is Node2D:
+		return {"active": false}
+	return {"active": true, "start_m": canonical(global_position), "anchor_m": canonical(anchor.to_global(canvas(_tether_local_m))),
+		"rest_length_m": session.tether.rest_length_m, "tension_n": session.tether.tension_n}
+
 func release_tether() -> void:
 	session.tether.release()
 	_tether_anchor = null
 
 func grab_body(body: RigidBody2D, local_point_m: Vector3 = Vector3.ZERO) -> bool:
-	if not is_instance_valid(body) or body == self or body.freeze or body.mass > float(session.profile.grab_max_mass_kg):
+	if not authority_active or not session.vehicle_id.is_empty() or _valid(_grabbed) != null or not local_point_m.is_finite() or absf(local_point_m.z) > 0.00001 or not is_instance_valid(body) or body == self or body.freeze or body.mass > float(session.profile.grab_max_mass_kg):
 		return false
 	var point: Vector3 = canonical(body.to_global(canvas(local_point_m)))
 	if point.distance_to(canonical(global_position)) > float(session.profile.grab_reach_m):
@@ -182,6 +235,14 @@ func grab_body(body: RigidBody2D, local_point_m: Vector3 = Vector3.ZERO) -> bool
 	add_collision_exception_with(body)
 	return true
 
+func grip_state() -> Dictionary:
+	var body: Object = _valid(_grabbed)
+	if not body is RigidBody2D or body.freeze:
+		return {"active": false}
+	var point: Vector3 = canonical(body.to_global(canvas(_grab_local_m)))
+	return {"active": true, "entity_id": str(body.get_meta("entity_id", body.name)),
+		"point_m": _array(point), "distance_m": point.distance_to(canonical(global_position))}
+
 func release_object() -> void:
 	var body: Object = _valid(_grabbed)
 	if body is RigidBody2D:
@@ -189,7 +250,7 @@ func release_object() -> void:
 	_grabbed = null
 
 func apply_hazard_force(force_n: Vector3, damage_amount: float = 0.0) -> bool:
-	if not force_n.is_finite() or not is_finite(damage_amount) or damage_amount < 0.0:
+	if not force_n.is_finite() or absf(force_n.z) > 0.00001 or not is_finite(damage_amount) or damage_amount < 0.0:
 		return false
 	apply_central_force(canvas(force_n))
 	session.damage += damage_amount
@@ -217,6 +278,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		"up": up, "right": right, "forward": Vector3.FORWARD,
 		"supported": grounded, "magnetic": magnetic, "climbing": climbing,
 		"support_velocity_m_s": support_velocity_m_s, "support_distance_m": support_distance_m,
+		"support_angular_velocity_rad_s": support_angular_velocity_rad_s,
+		"magnetic_hold_error_m": _magnetic_hold_error(p, command),
 		"standing_distance_m": float(session.profile.height_m) * 0.5, "translation_assist": session.translation_assist,
 		"rotation_assist": session.rotation_assist, "can_thrust": session.propellant_ns > 0.0}
 	var plan: Dictionary = session.motor.plan(view, command, session.profile, dt)
@@ -258,6 +321,7 @@ func _sense(p: Vector3, velocity: Vector3, desired_up: Vector3, command: Diction
 	magnetic = false
 	climbing = false
 	support_velocity_m_s = Vector3.ZERO
+	support_angular_velocity_rad_s = Vector3.ZERO
 	support_normal = desired_up
 	support_distance_m = float(session.profile.height_m) * 0.5
 	if session.motor.launch_lock > 0.0:
@@ -296,7 +360,8 @@ func _sense(p: Vector3, velocity: Vector3, desired_up: Vector3, command: Diction
 	if not _support.is_empty():
 		support_normal = _support.normal
 		support_distance_m = p.distance_to(_support.position)
-		support_velocity_m_s = _point_velocity(_support.collider, _support.position)
+		support_velocity_m_s = _point_velocity(_support.collider, p)
+		support_angular_velocity_rad_s = _point_angular_velocity(_support.collider)
 
 func _step_acceleration(p: Vector3, up: Vector3, right: Vector3, move: Vector3) -> Vector3:
 	if not grounded or magnetic or absf(move.x) < 0.1:
@@ -309,6 +374,18 @@ func _step_acceleration(p: Vector3, up: Vector3, right: Vector3, move: Vector3) 
 	if not low.is_empty() and high.is_empty():
 		return up * float(session.profile.step_speed_m_s) * 7.0
 	return Vector3.ZERO
+
+func _magnetic_hold_error(p: Vector3, command: Dictionary) -> Vector3:
+	var move: Vector3 = command.get("move", Vector3.ZERO)
+	if not magnetic or _support.is_empty() or absf(move.x) > 0.08 or bool(command.get("jump", false)):
+		_magnetic_hold_body = null
+		return Vector3.ZERO
+	var surface: Node2D = _support.collider
+	if _valid(_magnetic_hold_body) != surface:
+		_magnetic_hold_body = weakref(surface)
+		_magnetic_hold_local_m = canonical(surface.to_local(canvas(p)))
+	var error: Vector3 = canonical(surface.to_global(canvas(_magnetic_hold_local_m))) - p
+	return error - support_normal * error.dot(support_normal)
 
 func _ray(a: Vector3, b: Vector3) -> Dictionary:
 	var query := PhysicsRayQueryParameters2D.create(canvas(a), canvas(b), collision_mask, [get_rid()])
@@ -325,6 +402,13 @@ func _point_velocity(body: Object, point_m: Vector3) -> Vector3:
 		var linear: Variant = body.get_meta("es_linear_velocity_m_s", Vector3.ZERO)
 		var angular: float = float(body.get_meta("es_angular_velocity_rad_s", 0.0))
 		return Vector3(linear) + Vector3(0.0, 0.0, angular).cross(point_m - canonical(body.global_position))
+	return Vector3.ZERO
+
+func _point_angular_velocity(body: Object) -> Vector3:
+	if body is RigidBody2D:
+		return Vector3(0.0, 0.0, -body.angular_velocity)
+	if body is AnimatableBody2D:
+		return Vector3(0.0, 0.0, float(body.get_meta("es_angular_velocity_rad_s", 0.0)))
 	return Vector3.ZERO
 
 func _react(hit: Dictionary, force: Vector3, impulse: bool) -> void:
@@ -361,6 +445,9 @@ func _apply_grab(state: PhysicsDirectBodyState2D, p: Vector3, velocity: Vector3,
 	if not body is RigidBody2D:
 		_grabbed = null
 		return
+	if body.freeze:
+		release_object()
+		return
 	var point: Vector3 = canonical(body.to_global(canvas(_grab_local_m)))
 	var arm: Vector3 = basis * Vector3(_facing * 1.0, 0.05, 0.0)
 	var target: Vector3 = p + arm
@@ -375,6 +462,7 @@ func _apply_grab(state: PhysicsDirectBodyState2D, p: Vector3, velocity: Vector3,
 func _update_compact(compact: bool, p: Vector3, transform_now: Transform2D) -> void:
 	var height: float = float(session.profile.compact_height_m) if compact else float(session.profile.height_m)
 	if is_equal_approx(height, _height_m):
+		_standing_clear_ticks = 0
 		return
 	if height > _height_m:
 		var probe := CapsuleShape2D.new()
@@ -386,7 +474,12 @@ func _update_compact(compact: bool, p: Vector3, transform_now: Transform2D) -> v
 		query.collision_mask = collision_mask
 		query.exclude = [get_rid()]
 		if not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
+			_standing_clear_ticks = 0
 			return
+		_standing_clear_ticks += 1
+		if _standing_clear_ticks < 2:
+			return
+	_standing_clear_ticks = 0
 	_height_m = height
 	_shape.set_deferred("height", height * PPM)
 	_collision.set_deferred("position", Vector2(0.0, (float(session.profile.height_m) - height) * PPM * 0.5))
