@@ -347,11 +347,11 @@ func _adversarial_handles() -> void:
 func _coordinate_host_boundaries() -> void:
 	var cases: Array[Dictionary] = []
 	for planar: bool in [true, false]:
-		var ancestor = Node2D.new() if planar else Node3D.new()
-		var host = Node2D.new() if planar else Node3D.new()
+		var ancestor: Variant = Node2D.new() if planar else Node3D.new()
+		var host: Variant = Node2D.new() if planar else Node3D.new()
 		world.add_child(ancestor)
 		ancestor.add_child(host)
-		var suit = Actor2.new() if planar else Actor3.new()
+		var suit: Variant = Actor2.new() if planar else Actor3.new()
 		var domain: String = "2d" if planar else "3d"
 		var location := Vector3(300.0, 40.0, 0.0)
 		suit.configure("test:frame-boundary:" + domain, location, "inertial")
@@ -362,7 +362,7 @@ func _coordinate_host_boundaries() -> void:
 			suit.rotation = -0.3
 		else:
 			suit.quaternion = Quaternion(Vector3.UP, 0.3)
-		var cargo = _cargo2(Vector3(350.0, 40.0, 0.0)) if planar else _cargo3(Vector3(350.0, 40.0, 0.0))
+		var cargo: Variant = _cargo2(Vector3(350.0, 40.0, 0.0)) if planar else _cargo3(Vector3(350.0, 40.0, 0.0))
 		await _step(2)
 		var clean: Dictionary = suit.snapshot()
 		_check(not clean.is_empty() and suit.has_canonical_simulation_host(), domain + " identity host admits displaced and rotated physical actor")

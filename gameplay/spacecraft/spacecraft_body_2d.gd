@@ -161,7 +161,13 @@ func _restore_occupancy(saved: Dictionary) -> void:
 
 
 func has_supported_physical_host() -> bool:
-    return is_inside_tree() and global_position.distance_to(position) <= PPM * 0.000001 and global_transform.x.is_equal_approx(transform.x) and global_transform.y.is_equal_approx(transform.y)
+    if not is_inside_tree():
+        return false
+    var host: Node = get_parent()
+    if not host is CanvasItem:
+        return true
+    var frame: Transform2D = host.get_global_transform()
+    return frame.origin.length() <= PPM * 0.000001 and frame.x.distance_to(Vector2.RIGHT) <= 0.000001 and frame.y.distance_to(Vector2.DOWN) <= 0.000001
 
 func board(actor_id: String, expected_generation: int, actor_state: Dictionary = {}) -> Dictionary:
     if expected_generation != generation or not authoritative:

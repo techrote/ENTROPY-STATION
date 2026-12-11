@@ -49,7 +49,7 @@ func stable_json(value: Variant) -> String:
 
 func codec_body_tests(dimensions: int) -> void:
     var label: String = str(dimensions) + "d:"
-    var body = SHIP3.new() if dimensions == 3 else SHIP2.new()
+    var body: Variant = SHIP3.new() if dimensions == 3 else SHIP2.new()
     body.configure("utility_shuttle", "state:ship:" + str(dimensions), 4)
     body.collision_layer = 0
     body.collision_mask = 0
@@ -70,7 +70,7 @@ func codec_body_tests(dimensions: int) -> void:
     check(packed is Dictionary and U.json_safe(packed), label + "payload_is_json_only")
     var decoded: Variant = JSON.parse_string(JSON.stringify(packed))
     check(decoded is Dictionary, label + "real_json_roundtrip")
-    var clone = SHIP3.new() if dimensions == 3 else SHIP2.new()
+    var clone: Variant = SHIP3.new() if dimensions == 3 else SHIP2.new()
     clone.configure("eva_rig", "state:clone:" + str(dimensions), 9)
     clone.collision_layer = 0
     clone.collision_mask = 0

@@ -253,7 +253,7 @@ func _physics_process(delta: float) -> void:
         var flying: bool = seated or (actor.gravity_m_s2.length_squared() < 0.01 and not actor.grounded and not actor.magnetic and not actor.climbing)
         command = input_bridge.command(tick,actor.generation,planar,flying)
         if _mouse_delta.length_squared() > 0:
-            var mouse_rate := Vector3(-_mouse_delta.y,-_mouse_delta.x,0) * input_bridge.sensitivity / (600.0 * delta)
+            var mouse_rate: Vector3 = Vector3(-_mouse_delta.y,-_mouse_delta.x,0) * input_bridge.sensitivity / (600.0 * delta)
             if input_bridge.invert_pitch: mouse_rate.x = -mouse_rate.x
             if planar: mouse_rate = Vector3(0,0,-_mouse_delta.x * input_bridge.sensitivity / (600.0 * delta))
             command["rotate"] = (Vector3(command.rotate) + mouse_rate).limit_length(1.0)

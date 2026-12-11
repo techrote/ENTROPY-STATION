@@ -199,8 +199,16 @@ def main() -> int:
     except Exception as exc:
         report["status"]="FAIL"
         report["failures"].append(type(exc).__name__+": "+str(exc))
+        failed_audit=stage/"addons/rapier/licenses/license-audit.json"
+        if failed_audit.is_file():
+            audit=json.loads(failed_audit.read_text(encoding="utf-8"))
+            report["native_notice_audit"]={key:audit.get(key) for key in
+                ("status","registry_crates","expected_registry_crates","unresolved")}
+            shutil.copy2(failed_audit,args.output/"native-license-audit.json")
+            inventory=failed_audit.parent/"crate-inventory.json"
+            if inventory.is_file(): shutil.copy2(inventory,args.output/"native-crate-inventory.json")
     (args.output/"export-qualification.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"status":report["status"],"source":report["source"],"failures":report["failures"],"archive":report.get("archive"),"report":str(args.output/"export-qualification.json")},indent=2),flush=True)
+    print(json.dumps({"status":report["status"],"source":report["source"],"failures":report["failures"],"archive":report.get("archive"),"native_notice_audit":report.get("native_notice_audit"),"report":str(args.output/"export-qualification.json")},indent=2),flush=True)
     return 0 if report["status"]=="PASS" else 1
 
 if __name__=="__main__":

@@ -88,7 +88,7 @@ func has_canonical_simulation_host() -> bool:
 	var host: Node = get_parent()
 	if not host is CanvasItem:
 		return true
-	var frame: Transform2D = host.get_global_transform()
+	var frame: Transform2D = (host as CanvasItem).get_global_transform()
 	return frame.origin.length() <= 0.000001 * PPM and frame.x.distance_to(Vector2.RIGHT) <= 0.000001 and frame.y.distance_to(Vector2.DOWN) <= 0.000001
 
 func coordinate_frame_status() -> Dictionary:

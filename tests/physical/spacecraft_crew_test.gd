@@ -68,7 +68,7 @@ func collider_count(body) -> int:
 
 func dimension_tests(dimensions: int) -> void:
     var label: String = str(dimensions) + "d:"
-    var body = SHIP3.new() if dimensions == 3 else SHIP2.new()
+    var body: Variant = SHIP3.new() if dimensions == 3 else SHIP2.new()
     check(body.configure("utility_shuttle", "crew:ship:" + str(dimensions)), label + "configured")
     body.model.command.assist = false
     body.collision_layer = 0
@@ -213,14 +213,14 @@ func docked_frame_test() -> void:
 
 func unsupported_host_tests(dimensions: int) -> void:
     for rotated in [false, true]:
-        var host = Node3D.new() if dimensions == 3 else Node2D.new()
+        var host: Variant = Node3D.new() if dimensions == 3 else Node2D.new()
         root.add_child(host)
         if dimensions == 3:
             host.transform = Transform3D(Basis(Vector3.UP, 0.3), Vector3.ZERO) if rotated else Transform3D(Basis.IDENTITY, Vector3(10, 3, 5))
         else:
             host.rotation = 0.3 if rotated else 0.0
             host.position = Vector2.ZERO if rotated else Vector2(640, 192)
-        var body = SHIP3.new() if dimensions == 3 else SHIP2.new()
+        var body: Variant = SHIP3.new() if dimensions == 3 else SHIP2.new()
         body.configure("utility_shuttle", "crew:unsupported-host")
         body.model.command.assist = false
         body.collision_layer = 0
@@ -247,20 +247,22 @@ func unsupported_host_tests(dimensions: int) -> void:
 
 func distant_origin_guard_test() -> void:
     for dimensions in [2, 3]:
-        var host = Node3D.new() if dimensions == 3 else Node2D.new()
-        root.add_child(host)
-        host.position = Vector3(0.01, 0, 0) if dimensions == 3 else Vector2(0.64, 0)
-        var body = SHIP3.new() if dimensions == 3 else SHIP2.new()
-        body.configure("utility_shuttle", "crew:distant-frame")
-        body.model.command.assist = false
-        body.collision_layer = 0
-        body.collision_mask = 0
-        host.add_child(body)
-        body.position = Vector3(10000, 0, 0) if dimensions == 3 else Vector2(640000, 0)
-        var result: Dictionary = body.board("crew:fixture", 0)
-        check(not bool(result.accepted) and result.reason == "unsupported_boarding_host_transform" and absf(body.mass - 2400.0) < 0.001, str(dimensions) + "d:small_host_offset_cannot_hide_in_relative_large_pose_tolerance")
-        host.queue_free()
-        await process_frame
+        for distance_m in [10000.0, 10000000.0]:
+            var host: Variant = Node3D.new() if dimensions == 3 else Node2D.new()
+            root.add_child(host)
+            host.position = Vector3(0.01, 0, 0) if dimensions == 3 else Vector2(0.64, 0)
+            var body: Variant = SHIP3.new() if dimensions == 3 else SHIP2.new()
+            body.configure("utility_shuttle", "crew:distant-frame")
+            body.model.command.assist = false
+            body.collision_layer = 0
+            body.collision_mask = 0
+            body.freeze = true
+            host.add_child(body)
+            body.position = Vector3(distance_m, 0, 0) if dimensions == 3 else Vector2(distance_m * SHIP2.PPM, 0)
+            var result: Dictionary = body.board("crew:fixture", 0)
+            check(not bool(result.accepted) and result.reason == "unsupported_boarding_host_transform" and absf(body.mass - 2400.0) < 0.001, str(dimensions) + "d:host_offset_rejected_at_" + str(distance_m) + "_m")
+            host.queue_free()
+            await process_frame
 
 func _run() -> void:
     await dimension_tests(2)
