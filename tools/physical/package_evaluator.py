@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import platform
+import re
 import shutil
 import tempfile
 import traceback
@@ -102,6 +103,15 @@ def main() -> int:
         engine=prepared["engine"]
     report={"schema_version":1,"status":"RUNNING","platform":target,"engine":args.engine,"source":staged["source"],
             "disposition":"EXPERIMENTAL_DRAFT_HOLD","hardware_acceptance":False,"checks":[],"failures":[]}
+    candidate=json.loads((stage/"native-candidate.json").read_text(encoding="utf-8")) if staged.get("native_candidate") else None
+    candidate_suffix=""
+    candidate_intro="Build identity: Godot "+args.engine+" with the selected stock Rapier archive.\n\n"
+    if candidate:
+        name=re.sub(r"[^A-Za-z0-9_.-]+","_",candidate["candidate_id"]).strip(".")[:80] or "candidate"
+        candidate_suffix="-"+name+"-"+staged["native_candidate"]["manifest_sha256"][:12]
+        candidate_intro=("Build identity: Godot "+args.engine+"; native candidate "+candidate["candidate_id"]+
+                         "; Rapier runtime "+candidate["runtime_version"]+".\n\n"
+                         "This separate comparison package retains its native source/build records in NATIVE-CANDIDATE.json, NATIVE-BUILD.json and notices/native-candidate-source. Its export startup check does not admit the candidate for production.\n\n")
     product=Path(tempfile.mkdtemp(prefix="entropy-portable-build-"))/"EntropyStation"
     product.mkdir()
     try:
@@ -206,6 +216,7 @@ def main() -> int:
             launcher.chmod(0o755)
         (product/"START-HERE.md").write_text(
             "# ENTROPY STATION — physical evaluator\n\nExperimental / Draft / HOLD.\n\n"
+            +candidate_intro+
             "Extract the whole folder. Windows: run 000PLAY.bat. Linux: if extraction loses executable permissions, run chmod +x play.sh EntropyStation.x86_64, then ./play.sh. Keep all files together; no engine installation is required.\n\n"
             "Walk right, jump over training cargo and steps, then E at the amber airlock. C releases the berth. WASD translates, Space/Ctrl moves vertically, arrows or held RMB look, Q/Z rolls. Shift brakes, F changes assistance. N guides approach to the salvage berth; C captures a suitable aligned berth. E disembarks at low speed. B arms boots, T attaches a tether, R retracts, G grips the survey core. Carry it toward the vessel and release equipment before boarding. F1 lists all controls; F5 restarts. F6 records 60 seconds of normal gameplay; Open captures reveals its timing report.\n\n"
             "The left panel retains vessel selection, assistance, gravity, pitch inversion and sensitivity. Controller: left/right sticks, A/LB vertical, X interact, B dock, Y boots, RB brake, D-pad equipment.\n\n"
@@ -244,7 +255,7 @@ def main() -> int:
         (product/"EXPORT-QUALIFICATION.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
         payload["EXPORT-QUALIFICATION.json"]={"sha256":sha256(product/"EXPORT-QUALIFICATION.json"),"bytes":(product/"EXPORT-QUALIFICATION.json").stat().st_size}
         (product/"MANIFEST.json").write_text(json.dumps({"source":staged["source"],"files":payload},indent=2)+"\n",encoding="utf-8")
-        final_zip=args.output/("ENTROPY-STATION-Physical-"+target+"-"+args.engine+".zip")
+        final_zip=args.output/("ENTROPY-STATION-Physical-"+target+"-"+args.engine+candidate_suffix+".zip")
         partial=args.output/("candidate-"+target+".partial")
         write_zip(product,partial)
         with zipfile.ZipFile(partial) as archive:

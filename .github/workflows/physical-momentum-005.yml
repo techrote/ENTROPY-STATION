@@ -1,0 +1,82 @@
+name: ES-PHYSICAL-005 coupled native momentum and support
+on:
+  push:
+    branches: [renaissance/physical-backend-005]
+    paths:
+      - .github/workflows/physical-momentum-005.yml
+      - tools/physical/momentum_005_ci.json
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  CARGO_INCREMENTAL: "0"
+concurrency:
+  group: es-momentum-005-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    name: Momentum ${{ matrix.mode }} / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        mode: [stock-rebuild, capsule-bvh]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify source and delivery helper requirements
+        run: |
+          python tools/validate_foundation.py
+          python -m unittest discover -s tests/physical -p "test_*.py" -q
+      - name: Install exact compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Install Linux binding generator
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libclang-dev clang
+      - name: Select Windows binding generator
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $clangPath = Join-Path $env:ProgramFiles 'LLVM/bin'
+          if (-not (Test-Path (Join-Path $clangPath 'libclang.dll'))) { throw 'Hosted libclang.dll absent' }
+          "LIBCLANG_PATH=$clangPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Build independently identified f32 native momentum candidate
+        run: python tools/physical/native_collision_build_005.py --mode ${{ matrix.mode }} --momentum-mode coupled --engine 4.7.2-stable --work "${{ runner.temp }}/es-momentum-build" --cache "${{ runner.temp }}/es-momentum-cache" --output artifacts/momentum/native --jobs 2 --profile release
+      - name: Qualify original application with reciprocal support explicitly enabled
+        run: python tools/physical/qualify.py --engine 4.7.2-stable --reciprocal-support --native-candidate artifacts/momentum/native/native-candidate.json --stage "${{ runner.temp }}/es-momentum-application" --cache "${{ runner.temp }}/es-momentum-cache" --output artifacts/momentum/application
+      - name: Separate native and application support mechanisms in matched controls
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/momentum/native/native-candidate.json') != '' }}
+        run: python tools/physical/native_support_qualify_005.py --native-candidate artifacts/momentum/native/native-candidate.json --work "${{ runner.temp }}/es-momentum-support" --cache "${{ runner.temp }}/es-momentum-cache" --output artifacts/momentum/support
+      - name: Retain original complete collision matrix without converting adverse results to acceptance
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/momentum/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          ES_MATRIX_STAGE: ${{ runner.temp }}/es-momentum-collision
+          ES_MATRIX_CACHE: ${{ runner.temp }}/es-momentum-cache
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          code=subprocess.call([sys.executable,'tools/physical/native_collision_qualify_005.py','--engine','4.7.2-stable','--native-candidate','artifacts/momentum/native/native-candidate.json','--stage',os.environ['ES_MATRIX_STAGE'],'--cache',os.environ['ES_MATRIX_CACHE'],'--output','artifacts/momentum/collision'])
+          p=Path('artifacts/momentum/collision/collision005-qualification.json')
+          r=json.loads(p.read_text()) if p.is_file() else {}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out:
+              out.write('## Momentum research — Draft/HOLD\n\n')
+              out.write('Original collision checks: '+str(r.get('checks'))+'; failed assertions: '+str(r.get('failures'))+'; actual science exit: '+str(code)+'.\n\n')
+              out.write('The original synchronized f32 angular bound remains 0.001 kg m²/s. Native probe failures are retained; this workflow does not grant physical closure.\n')
+          if code not in (0,1) or r.get('status') not in ('COMPLETE_BOUNDED_PASS','COMPLETE_ADVERSE') or r.get('checks')!=3737:raise SystemExit(2)
+      - name: Export and execute exact native candidate from fresh extraction
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/momentum/native/native-candidate.json') != '' }}
+        run: python tools/physical/package_evaluator.py --engine 4.7.2-stable --native-candidate artifacts/momentum/native/native-candidate.json --stage "${{ runner.temp }}/es-momentum-export" --cache "${{ runner.temp }}/es-momentum-cache" --output artifacts/momentum/portable
+      - name: Preserve sources binaries original failures and application receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: momentum005-${{ matrix.mode }}-${{ matrix.os }}
+          path: artifacts/momentum
+          if-no-files-found: error
+          retention-days: 30
