@@ -1,0 +1,82 @@
+name: ES-PHYSICAL-005 matched native collision candidates
+on:
+  push:
+    branches: [renaissance/physical-backend-005]
+    paths:
+      - .github/workflows/physical-collision-005.yml
+      - tools/physical/collision_005_ci.json
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+concurrency:
+  group: es-native-collision-005-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    name: Native ${{ matrix.mode }} / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        mode: [stock-rebuild, hit-gap-all, capsule-bvh]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify source and original helper requirements
+        run: |
+          python tools/validate_foundation.py
+          python -m compileall -q tools/physical tests/physical
+          python -m unittest discover -s tests/physical -p "test_*.py" -q
+      - name: Install exact native compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Install Linux binding generator
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libclang-dev clang
+      - name: Select Windows binding generator
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $clangPath = Join-Path $env:ProgramFiles 'LLVM/bin'
+          if (-not (Test-Path (Join-Path $clangPath 'libclang.dll'))) { throw 'Hosted libclang.dll absent' }
+          "LIBCLANG_PATH=$clangPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Authenticate and build distinct editor and runtime native libraries
+        run: python tools/physical/native_collision_build_005.py --mode ${{ matrix.mode }} --engine 4.7.2-stable --work "${{ runner.temp }}/es-005-collision-build" --cache "${{ runner.temp }}/es-005-collision-cache" --output artifacts/collision/native --jobs 2 --profile release
+      - name: Re-execute the complete selected application without weakening gates
+        run: python tools/physical/qualify.py --engine 4.7.2-stable --native-candidate artifacts/collision/native/native-candidate.json --stage "${{ runner.temp }}/es-005-collision-application" --cache "${{ runner.temp }}/es-005-collision-cache" --output artifacts/collision/application
+      - name: Re-execute historical collision matrix and preserve nonzero science results
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/collision/native/native-candidate.json') != '' }}
+        shell: python
+        env:
+          COLLISION_STAGE: ${{ runner.temp }}/es-005-collision-matrix
+          COLLISION_CACHE: ${{ runner.temp }}/es-005-collision-cache
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          command=[sys.executable,'tools/physical/native_collision_qualify_005.py','--engine','4.7.2-stable','--native-candidate','artifacts/collision/native/native-candidate.json','--stage',os.environ['COLLISION_STAGE'],'--cache',os.environ['COLLISION_CACHE'],'--output','artifacts/collision/matrix']
+          code=subprocess.call(command)
+          report=Path('artifacts/collision/matrix/collision005-qualification.json')
+          result=json.loads(report.read_text()) if report.is_file() else {}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out:
+              out.write('## Historical collision matrix — Experimental / HOLD\n\n')
+              out.write('Actual native process exit: **'+str(code)+'**. Status: **'+str(result.get('status','MISSING'))+'**.\n\n')
+              out.write('Checks: '+str(result.get('checks'))+'; failed numerical checks: '+str(result.get('failures'))+'; incoming velocity witness failures: '+str(result.get('incoming_velocity_failures'))+'.\n\n')
+              out.write('An evidence-preservation success is not physical qualification. Original 5 mm and momentum gates remain.\n')
+          if code not in (0,1) or result.get('status') not in ('COMPLETE_BOUNDED_PASS','COMPLETE_ADVERSE') or result.get('checks') != 3737:
+              raise SystemExit(2)
+      - name: Export and run the actual candidate after fresh ZIP extraction
+        if: ${{ always() && !cancelled() && hashFiles('artifacts/collision/native/native-candidate.json') != '' }}
+        run: python tools/physical/package_evaluator.py --engine 4.7.2-stable --native-candidate artifacts/collision/native/native-candidate.json --stage "${{ runner.temp }}/es-005-collision-export" --cache "${{ runner.temp }}/es-005-collision-cache" --output artifacts/collision/portable
+      - name: Preserve every native package, original failure and product receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collision005-${{ matrix.mode }}-${{ matrix.os }}
+          path: artifacts/collision
+          if-no-files-found: error
+          retention-days: 30
