@@ -1,0 +1,389 @@
+{
+  "reference": "d021-linux",
+  "candidate": "empty-capsule",
+  "test_name": "unchanged original198-scenario advanced operational collision cohort",
+  "checks": 990,
+  "reference_failures": 54,
+  "candidate_failures": 43,
+  "closed_checks": [
+    {
+      "case": "capsule_z45_1mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604114770889296,
+      "after_depth_m": 0.0017595603963613815
+    },
+    {
+      "case": "capsule_z45_1mps_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604174375534071,
+      "after_depth_m": 0.0016736696668666617
+    },
+    {
+      "case": "capsule_z90_1mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604084968566908,
+      "after_depth_m": 0.0
+    },
+    {
+      "case": "capsule_z90_1mps_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604204177856459,
+      "after_depth_m": 1.0371208192250236e-07
+    },
+    {
+      "case": "capsule_near_parallel_z001_1mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.04852257597112897,
+      "after_depth_m": 1.539133033245932e-07
+    },
+    {
+      "case": "capsule_near_parallel_z001_1mps_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.030778511714097512,
+      "after_depth_m": 2.1351794066148955e-07
+    },
+    {
+      "case": "capsule_near_parallel_z001_1mps_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.03964768282267761,
+      "after_depth_m": 7.663065061280783e-06
+    },
+    {
+      "case": "capsule_near_parallel_z001_4.5mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.18629917203983004,
+      "after_depth_m": 8.713535743054557e-05
+    },
+    {
+      "case": "capsule_near_parallel_z001_4.5mps_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.10653914385362628,
+      "after_depth_m": 9.689345260133209e-06
+    },
+    {
+      "case": "capsule_near_parallel_z001_4.5mps_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.036757780745668156,
+      "after_depth_m": 1.2400981637794573e-05
+    },
+    {
+      "case": "wren_yaw45_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.07141033320538037,
+      "after_depth_m": 0.0023827986312769944
+    }
+  ],
+  "regressed_checks": [],
+  "physical_depth_increases": [
+    {
+      "case": "rotating_wren_stationary_astronaut_240hz",
+      "before_depth_m": 0.0012878131866455589,
+      "after_depth_m": 0.0014024925231934104,
+      "increase_m": 0.00011467933654785156
+    },
+    {
+      "case": "capsule_z45_1mps_240hz",
+      "before_depth_m": 0.0016800411779911428,
+      "after_depth_m": 0.0016802033475036282,
+      "increase_m": 1.6216951248537725e-07
+    },
+    {
+      "case": "capsule_parallel_1mps_240hz",
+      "before_depth_m": 2.5773048401012133e-06,
+      "after_depth_m": 2.636909484876604e-06,
+      "increase_m": 5.960464477539063e-08
+    },
+    {
+      "case": "capsule_skew_x45_1mps_240hz",
+      "before_depth_m": 0.0,
+      "after_depth_m": 1.430550311543044e-08,
+      "increase_m": 1.430550311543044e-08
+    }
+  ],
+  "angular_error_increases": [
+    {
+      "case": "capsule_z15_1mps_240hz",
+      "before_error": 1.9502986781549936e-05,
+      "after_error": 2.7695706747543625e-05,
+      "scope": "diagnostic; original120 remains independent; no tolerance relaxation"
+    },
+    {
+      "case": "capsule_z45_1mps_60hz",
+      "before_error": 5.756510510046553e-06,
+      "after_error": 8.369499513882772e-06,
+      "scope": "diagnostic; original120 remains independent; no tolerance relaxation"
+    },
+    {
+      "case": "capsule_z45_1mps_120hz",
+      "before_error": 1.052019592795439e-05,
+      "after_error": 1.4708785055717044e-05,
+      "scope": "diagnostic; original120 remains independent; no tolerance relaxation"
+    },
+    {
+      "case": "rotating_wren_stationary_astronaut_240hz",
+      "before_error": 0.008606080026865063,
+      "after_error": 0.011187441850354361,
+      "scope": "diagnostic; original120 remains independent; no tolerance relaxation"
+    }
+  ],
+  "remaining_failures": [
+    {
+      "case": "capsule_z15_1mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.030866450793738176,
+      "after_depth_m": 0.030866450793738176
+    },
+    {
+      "case": "capsule_z15_1mps_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.014034350335281442,
+      "after_depth_m": 0.014034350335281442
+    },
+    {
+      "case": "capsule_z15_1mps_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.022415180817637936,
+      "after_depth_m": 0.005860574264648477
+    },
+    {
+      "case": "capsule_z15_4.5mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.04382822457067592,
+      "after_depth_m": 0.04382822457067592
+    },
+    {
+      "case": "capsule_z15_4.5mps_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.04383553826905462,
+      "after_depth_m": 0.04383553826905462
+    },
+    {
+      "case": "capsule_z15_4.5mps_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011385955351184918,
+      "after_depth_m": 0.011385955351184918
+    },
+    {
+      "case": "capsule_axial_spin_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.030000045299530043,
+      "after_depth_m": 0.030000045299530043
+    },
+    {
+      "case": "capsule_axial_spin_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.03012074470520021,
+      "after_depth_m": 0.03012074470520021
+    },
+    {
+      "case": "capsule_opposed_tumble_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.1599376940727234,
+      "after_depth_m": 0.1599376940727234
+    },
+    {
+      "case": "capsule_opposed_tumble_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.08718968868255617,
+      "after_depth_m": 0.08718968868255617
+    },
+    {
+      "case": "capsule_opposed_tumble_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.03956432580947877,
+      "after_depth_m": 0.03956432580947877
+    },
+    {
+      "case": "capsule_same_tumble_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.03005426675200351,
+      "after_depth_m": 0.03005426675200351
+    },
+    {
+      "case": "capsule_same_tumble_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.030154651098395213,
+      "after_depth_m": 0.030154651098395213
+    },
+    {
+      "case": "capsule_same_tumble_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.00900270738100728,
+      "after_depth_m": 0.00900270738100728
+    },
+    {
+      "case": "capsule_nonprincipal_spin_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.163129515993936,
+      "after_depth_m": 0.163129515993936
+    },
+    {
+      "case": "capsule_nonprincipal_spin_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.08966069859928472,
+      "after_depth_m": 0.08966069859928472
+    },
+    {
+      "case": "capsule_nonprincipal_spin_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.021509949427015784,
+      "after_depth_m": 0.021509949427015784
+    },
+    {
+      "case": "wren_yaw15_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.048838533433616105,
+      "after_depth_m": 0.048838533433616105
+    },
+    {
+      "case": "wren_yaw15_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.08283314932348951,
+      "after_depth_m": 0.08283314932348951
+    },
+    {
+      "case": "wren_yaw15_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.03244383126620187,
+      "after_depth_m": 0.03244383126620187
+    },
+    {
+      "case": "wren_yaw45_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.06643036127260848,
+      "after_depth_m": 0.06643036127260848
+    },
+    {
+      "case": "wren_roll15_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.044754086775341095,
+      "after_depth_m": 0.044754086775341095
+    },
+    {
+      "case": "wren_roll15_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.012804058166006715,
+      "after_depth_m": 0.012804058166006715
+    },
+    {
+      "case": "wren_opposed_yaw_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.3777901793339695,
+      "after_depth_m": 0.3777901793339695
+    },
+    {
+      "case": "wren_opposed_yaw_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.11591759579902505,
+      "after_depth_m": 0.11591759579902505
+    },
+    {
+      "case": "wren_same_yaw_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.2802952587639389,
+      "after_depth_m": 0.2802952587639389
+    },
+    {
+      "case": "wren_same_yaw_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.08053150393360808,
+      "after_depth_m": 0.08053150393360808
+    },
+    {
+      "case": "wren_nonprincipal_spin_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.3505181488734028,
+      "after_depth_m": 0.3505181488734028
+    },
+    {
+      "case": "wren_nonprincipal_spin_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.11547738606500979,
+      "after_depth_m": 0.11547738606500979
+    },
+    {
+      "case": "wren_nonprincipal_spin_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.09529900078812537,
+      "after_depth_m": 0.09529900078812537
+    },
+    {
+      "case": "astronaut_wren_1mps_rotating_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.06406461715698247,
+      "after_depth_m": 0.06406461715698247
+    },
+    {
+      "case": "astronaut_wren_1mps_rotating_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.017920608520507864,
+      "after_depth_m": 0.017920608520507864
+    },
+    {
+      "case": "astronaut_wren_12mps_rotating_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.15517484664916997,
+      "after_depth_m": 0.15517484664916997
+    },
+    {
+      "case": "astronaut_wren_12mps_rotating_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.017546768188476614,
+      "after_depth_m": 0.017546768188476614
+    },
+    {
+      "case": "astronaut_wren_12mps_rotating_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.018847103118896535,
+      "after_depth_m": 0.018847103118896535
+    },
+    {
+      "case": "capsule_tight_nearmiss_60hz",
+      "check": "noncontact_has_no_reaction",
+      "before_depth_m": 0.0,
+      "after_depth_m": 0.0
+    },
+    {
+      "case": "capsule_tight_nearmiss_120hz",
+      "check": "noncontact_has_no_reaction",
+      "before_depth_m": 0.0,
+      "after_depth_m": 0.0
+    },
+    {
+      "case": "capsule_tight_nearmiss_240hz",
+      "check": "noncontact_has_no_reaction",
+      "before_depth_m": 0.0,
+      "after_depth_m": 0.0
+    },
+    {
+      "case": "capsule_axial_spin_tight_nearmiss_60hz",
+      "check": "noncontact_has_no_reaction",
+      "before_depth_m": 0.0,
+      "after_depth_m": 0.0
+    },
+    {
+      "case": "capsule_axial_spin_tight_nearmiss_120hz",
+      "check": "noncontact_has_no_reaction",
+      "before_depth_m": 0.0,
+      "after_depth_m": 0.0
+    },
+    {
+      "case": "capsule_axial_spin_tight_nearmiss_240hz",
+      "check": "noncontact_has_no_reaction",
+      "before_depth_m": 0.0,
+      "after_depth_m": 0.0
+    },
+    {
+      "case": "wren_yaw_tight_nearmiss_240hz",
+      "check": "noncontact_has_no_reaction",
+      "before_depth_m": 0.013855566068551983,
+      "after_depth_m": 0.013855566068551983
+    },
+    {
+      "case": "wren_yaw_tight_nearmiss_240hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.013855566068551983,
+      "after_depth_m": 0.013855566068551983
+    }
+  ]
+}
