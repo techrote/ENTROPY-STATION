@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "source": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
+  "run": 48874431768,
+  "artifact_id": 16569501328,
+  "artifact_bytes": 11393150,
+  "artifact_sha256": "4ab34c6e8bdb08ab792d2b832bf44495c4cee7e5b9f193e8169e73a22d0c3421",
+  "status": "COMPLETE_OBSERVER_IDENTITY_CONFIRMED_ADVERSE_PHYSICS_RETAINED",
+  "native_files_authenticated": 1039,
+  "observed_source_archive": {
+    "path": "actual-native-source.zip",
+    "bytes": 2976033,
+    "sha256": "92e8a889549c986089b6035b21b717a1336435f168f7bffab617cde07591694f"
+  },
+  "all4_complete_physical_records_equal_frozenB": true,
+  "two_observer_only_native_changes": [
+    {
+      "path": "src/dynamics/ccd/sweeps.rs",
+      "before_sha256": "8420fb525bac7460d8aec6b02bb861a2c2632b6abf226a33980c5fdd453afe3e",
+      "after_sha256": "2368396b92d106721f01a06d6285c98779687f4e4056d7b2c07f831d1ae624b1",
+      "change": "Read-only logging; at most20000 rows per native module per process; exact physical-record identity required"
+    },
+    {
+      "path": "src/dynamics/ccd/ccd_solver.rs",
+      "before_sha256": "a350842c39aedc75513616b6ae329ea7b21cd91d1f2e97bdfdfa9cb14ed7e4c1",
+      "after_sha256": "cc8cdd0af5214ae180bd61cf23cb2152bd8cd7e9694cce896679062a42bb3777",
+      "change": "Read-only logging; at most20000 rows per native module per process; exact physical-record identity required"
+    }
+  ],
+  "cases": [
+    {
+      "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+      "event_counts": {
+        "pair_candidate": 2429,
+        "actual_ccd_clamp": 3844,
+        "prefix_parameters": 2413,
+        "prefix_clearance": 2419,
+        "prefix_return": 2413,
+        "caller_choice": 2413,
+        "admission_initial": 2419,
+        "admission_endpoint": 2419,
+        "physical_admission_return": 2419,
+        "interval_query": 328,
+        "interval_plane": 328
+      },
+      "diagnostic_log_limit_per_module": 20000,
+      "per_body_clamp_time_totals": {
+        "0": {
+          "clamps": 1920,
+          "allocated_ccd_dt_s": 1.0000000992000033,
+          "zero_fraction_hold_s": 0.9973959322800033,
+          "fraction_motion_loss_s": 0.9996979806111027,
+          "zero_fraction_clamps": 1915
+        },
+        "1": {
+          "clamps": 1920,
+          "allocated_ccd_dt_s": 1.0000000992000033,
+          "zero_fraction_hold_s": 0.9973959322800033,
+          "fraction_motion_loss_s": 0.9996979806111027,
+          "zero_fraction_clamps": 1915
+        }
+      },
+      "longest_consecutive_identical_pair_pose_ticks": 239,
+      "reaction_steps": 1,
+      "first_reaction_tick": 1,
+      "peak_depth_m": 0.0,
+      "retained_original_checks": {
+        "contact_fixture_has_reaction": true,
+        "continued_common_motion_after_contact": false,
+        "final_quarter_common_motion_within_original5mm_bound": false,
+        "finite": true,
+        "noncontact_has_no_reaction": true,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": true
+      },
+      "scope": "Per-body charged time uses actual post-solve clamp results; pre-solve query counts are separate. No pose/COM repair.",
+      "observed_admission_enum_counts": {
+        "Impact": 2411,
+        "Uncertain": 8
+      }
+    },
+    {
+      "case": "wren_yaw_tight_nearmiss_60hz",
+      "event_counts": {
+        "actual_ccd_clamp": 128,
+        "pair_candidate": 128,
+        "admission_initial": 128,
+        "admission_endpoint": 128,
+        "interval_query": 302,
+        "interval_plane": 302,
+        "physical_admission_return": 128
+      },
+      "diagnostic_log_limit_per_module": 20000,
+      "per_body_clamp_time_totals": {
+        "0": {
+          "clamps": 62,
+          "allocated_ccd_dt_s": 1.0000000796000015,
+          "zero_fraction_hold_s": 0.0,
+          "fraction_motion_loss_s": 0.0015600234257812501,
+          "zero_fraction_clamps": 0
+        },
+        "1": {
+          "clamps": 62,
+          "allocated_ccd_dt_s": 1.0000000796000015,
+          "zero_fraction_hold_s": 0.0,
+          "fraction_motion_loss_s": 0.0015600234257812501,
+          "zero_fraction_clamps": 0
+        }
+      },
+      "longest_consecutive_identical_pair_pose_ticks": 0,
+      "reaction_steps": 1,
+      "first_reaction_tick": 1,
+      "peak_depth_m": 0.0,
+      "retained_original_checks": {
+        "contact_fixture_has_reaction": true,
+        "finite": true,
+        "noncontact_has_no_reaction": false,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": true
+      },
+      "scope": "Per-body charged time uses actual post-solve clamp results; pre-solve query counts are separate. No pose/COM repair.",
+      "observed_admission_enum_counts": {
+        "Uncertain": 6,
+        "Separated": 122
+      }
+    }
+  ],
+  "frozen_B": "9ece5bffa933b27673b71e36f056230c7ea3df0e",
+  "B_AB_progress_raw_byte_identical_sha256": "8fbbdf42fbe28c28764e8397c0e592c2bac960a3f77f672f7f039c5cff49531a",
+  "conclusions": [
+    "Capsule actual initial intersection=false and endpoint=true give Impact(1). Its GJK-derived prefix direction is not separating: raw projected clearance is already negative before the unchanged~37.58um allowance. It therefore returns0 and consumes~0.997396s/body in zero clamps,239ticks; contact is active/populated and correctly unaffected by A.",
+    "Tight near-miss actual initial/end queries are false and admission returns Uncertain positive prefixes. The chosen tilted GJK plane cannot certify the full interval, though the geometry has an invariant boxY plane with~250um separation. This establishes a direction-selection target, not permission to label uncertainty no-hit.",
+    "A bounded union of geometry-derived axes may be tried only through the same existing interval/prefix support proof and unchanged arithmetic allowance. No physical successor is qualified by this observer."
+  ],
+  "limits": [
+    "At most20000 log rows per native module/process. Prefix/query logs are a bounded initial excerpt; separate CCD module has3844 or128 rows, so all actual clamp times are retained.",
+    "Independent geometric gap is existing frozen oracle; native prefix/interval values are actual observer values.",
+    "No roundoff reduction, oracle/tolerance change, body-state repair or new physical selection."
+  ]
+}

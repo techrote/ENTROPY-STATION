@@ -1,0 +1,47 @@
+{
+  "case": "wren_yaw_tight_nearmiss_60hz",
+  "event_counts": {
+    "actual_ccd_clamp": 128,
+    "pair_candidate": 128,
+    "admission_initial": 128,
+    "admission_endpoint": 128,
+    "interval_query": 302,
+    "interval_plane": 302,
+    "physical_admission_return": 128
+  },
+  "diagnostic_log_limit_per_module": 20000,
+  "per_body_clamp_time_totals": {
+    "0": {
+      "clamps": 62,
+      "allocated_ccd_dt_s": 1.0000000796000015,
+      "zero_fraction_hold_s": 0.0,
+      "fraction_motion_loss_s": 0.0015600234257812501,
+      "zero_fraction_clamps": 0
+    },
+    "1": {
+      "clamps": 62,
+      "allocated_ccd_dt_s": 1.0000000796000015,
+      "zero_fraction_hold_s": 0.0,
+      "fraction_motion_loss_s": 0.0015600234257812501,
+      "zero_fraction_clamps": 0
+    }
+  },
+  "longest_consecutive_identical_pair_pose_ticks": 0,
+  "reaction_steps": 1,
+  "first_reaction_tick": 1,
+  "peak_depth_m": 0.0,
+  "retained_original_checks": {
+    "contact_fixture_has_reaction": true,
+    "finite": true,
+    "noncontact_has_no_reaction": false,
+    "requested_initial_velocity_published": true,
+    "unmodified_5mm_exploratory_depth": true
+  },
+  "scope": "Per-body charged time uses actual post-solve clamp results; pre-solve query counts are separate. No pose/COM repair.",
+  "observed_admission_enum_counts": {
+    "Uncertain": 6,
+    "Separated": 122
+  },
+  "detailed_step_count": 62,
+  "detailed_steps_location": "Actions artifact16569501328 observed/wren_yaw_tight_nearmiss_60hz-causal-summary.json"
+}

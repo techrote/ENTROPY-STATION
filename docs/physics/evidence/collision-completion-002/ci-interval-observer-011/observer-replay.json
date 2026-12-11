@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_OBSERVER_IDENTITY_CONFIRMED_ADVERSE_PHYSICS_RETAINED",
+  "source": {
+    "commit": "ea9e70e8c76b6407d776d9fe5cc5951f55a10ec9",
+    "tree": "1bfcd98a34305ef2aa43be066519305cc94ba050",
+    "dirty": false
+  },
+  "frozen_physical_source": "9ece5bffa933b27673b71e36f056230c7ea3df0e",
+  "frozen_artifact_id": 16567994382,
+  "frozen_workflow_run": 48872064148,
+  "physical_candidate_status": "D058_REJECTED_UNCHANGED",
+  "implementation_scope": "Observer only; no new physical variant",
+  "cases": [
+    "wren_yaw_tight_nearmiss_60hz",
+    "progress1_capsule_near_parallel_z001_1mps_240hz"
+  ],
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "fetch",
+        "--locked"
+      ],
+      "working_directory": "/home/runner/work/_temp/interval-observer011/work/probe",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.4651020679999931,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "fetch.log"
+    }
+  ],
+  "instrument": {
+    "original_combined_sha256": "3f29ef956b249dde52ec17ec7065b447b2719c258ee9cf56dd60282ed2d2d974",
+    "executed_combined_sha256": "e6a3ff0f91ba0eba5c598ef0357b351567a8a961c3342e1c284f05102fbbb9c0",
+    "diagnostic_sha256": "f51fcf68c363baead43cf2d20088e28ddda2cdfdd61f865e0245ae1297c2c784",
+    "original_modules_byte_identical": true,
+    "additional_driver_change": "Separate clone adds before-step log markers and bounded case entry"
+  },
+  "runs": [
+    {
+      "phase": "unobserved",
+      "case": "wren_yaw_tight_nearmiss_60hz",
+      "run": {
+        "command": [
+          "/home/runner/work/_temp/interval-observer011/evidence/unobserved/entropy-ccd-diagnostic-unobserved005-native"
+        ],
+        "working_directory": "/home/runner/work/_temp/interval-observer011/evidence/unobserved",
+        "returncode": 0,
+        "process_returncode": 0,
+        "elapsed_s": 0.008083853000016461,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "wren_yaw_tight_nearmiss_60hz.log"
+      },
+      "raw_sha256": "49a480c745d5f3b35db5d31bd22f9a552fce1c3c1e032bcc744dff1f3748246a",
+      "binary_sha256": "d877f3ad1b690ea6ebbcf8aad31fb57f676009f0754c5723f02c4b4e3932f556",
+      "build_receipt_sha256": "7616a8559c33cc6a716266e279c1e738e2e330516ca9f20475ec61e58ab48fa0",
+      "complete_physical_record_byte_identical_to_frozen_B": true,
+      "retained_checks": {
+        "contact_fixture_has_reaction": true,
+        "finite": true,
+        "noncontact_has_no_reaction": false,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": true
+      },
+      "peak_depth_m": 0.0,
+      "reaction_steps": 1
+    },
+    {
+      "phase": "unobserved",
+      "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+      "run": {
+        "command": [
+          "/home/runner/work/_temp/interval-observer011/evidence/unobserved/entropy-ccd-diagnostic-unobserved005-native"
+        ],
+        "working_directory": "/home/runner/work/_temp/interval-observer011/evidence/unobserved",
+        "returncode": 0,
+        "process_returncode": 0,
+        "elapsed_s": 0.10167574799999102,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "progress1_capsule_near_parallel_z001_1mps_240hz.log"
+      },
+      "raw_sha256": "e95403b18fe5e7601724d935e8096c4462ac69fea0fbf8530b2a6a0cbaa0dec9",
+      "binary_sha256": "d877f3ad1b690ea6ebbcf8aad31fb57f676009f0754c5723f02c4b4e3932f556",
+      "build_receipt_sha256": "7616a8559c33cc6a716266e279c1e738e2e330516ca9f20475ec61e58ab48fa0",
+      "complete_physical_record_byte_identical_to_frozen_B": true,
+      "retained_checks": {
+        "contact_fixture_has_reaction": true,
+        "continued_common_motion_after_contact": false,
+        "final_quarter_common_motion_within_original5mm_bound": false,
+        "finite": true,
+        "noncontact_has_no_reaction": true,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": true
+      },
+      "peak_depth_m": 0.0,
+      "reaction_steps": 1
+    },
+    {
+      "phase": "observed",
+      "case": "wren_yaw_tight_nearmiss_60hz",
+      "run": {
+        "command": [
+          "/home/runner/work/_temp/interval-observer011/evidence/observed/entropy-ccd-diagnostic-observed005-native"
+        ],
+        "working_directory": "/home/runner/work/_temp/interval-observer011/evidence/observed",
+        "returncode": 0,
+        "process_returncode": 0,
+        "elapsed_s": 0.032901696999999785,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "wren_yaw_tight_nearmiss_60hz.log"
+      },
+      "raw_sha256": "47c3e72e7b3eea9b04347f41903d28beb8322d6ba73ed6347bfd8869dce261ce",
+      "binary_sha256": "568853f4fe4034f9ad13c5853c1ab1ee5f6d116e2e7df6f29426299c506db59e",
+      "build_receipt_sha256": "46fee88161398cdfd69b800e12c6a085019b656296bf903f7b9b6276f781d124",
+      "complete_physical_record_byte_identical_to_frozen_B": true,
+      "retained_checks": {
+        "contact_fixture_has_reaction": true,
+        "finite": true,
+        "noncontact_has_no_reaction": false,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": true
+      },
+      "peak_depth_m": 0.0,
+      "reaction_steps": 1
+    },
+    {
+      "phase": "observed",
+      "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+      "run": {
+        "command": [
+          "/home/runner/work/_temp/interval-observer011/evidence/observed/entropy-ccd-diagnostic-observed005-native"
+        ],
+        "working_directory": "/home/runner/work/_temp/interval-observer011/evidence/observed",
+        "returncode": 0,
+        "process_returncode": 0,
+        "elapsed_s": 0.4790810809999755,
+        "timed_out": false,
+        "aborted_script_error": false,
+        "script_errors": [],
+        "log": "progress1_capsule_near_parallel_z001_1mps_240hz.log"
+      },
+      "raw_sha256": "cf03c3e87242f6c5ec229966a82d7a3179ae8975e024468b6513586f1b40bc3b",
+      "binary_sha256": "568853f4fe4034f9ad13c5853c1ab1ee5f6d116e2e7df6f29426299c506db59e",
+      "build_receipt_sha256": "46fee88161398cdfd69b800e12c6a085019b656296bf903f7b9b6276f781d124",
+      "complete_physical_record_byte_identical_to_frozen_B": true,
+      "retained_checks": {
+        "contact_fixture_has_reaction": true,
+        "continued_common_motion_after_contact": false,
+        "final_quarter_common_motion_within_original5mm_bound": false,
+        "finite": true,
+        "noncontact_has_no_reaction": true,
+        "requested_initial_velocity_published": true,
+        "unmodified_5mm_exploratory_depth": true
+      },
+      "peak_depth_m": 0.0,
+      "reaction_steps": 1
+    }
+  ],
+  "observer_source_delta": [
+    {
+      "path": "src/dynamics/ccd/sweeps.rs",
+      "before_sha256": "8420fb525bac7460d8aec6b02bb861a2c2632b6abf226a33980c5fdd453afe3e",
+      "after_sha256": "2368396b92d106721f01a06d6285c98779687f4e4056d7b2c07f831d1ae624b1",
+      "change": "Read-only logging; at most20000 rows per native module per process; exact physical-record identity required"
+    },
+    {
+      "path": "src/dynamics/ccd/ccd_solver.rs",
+      "before_sha256": "a350842c39aedc75513616b6ae329ea7b21cd91d1f2e97bdfdfa9cb14ed7e4c1",
+      "after_sha256": "cc8cdd0af5214ae180bd61cf23cb2152bd8cd7e9694cce896679062a42bb3777",
+      "change": "Read-only logging; at most20000 rows per native module per process; exact physical-record identity required"
+    }
+  ],
+  "observed_native_source_archive": {
+    "path": "actual-native-source.zip",
+    "bytes": 2976033,
+    "sha256": "92e8a889549c986089b6035b21b717a1336435f168f7bffab617cde07591694f"
+  }
+}

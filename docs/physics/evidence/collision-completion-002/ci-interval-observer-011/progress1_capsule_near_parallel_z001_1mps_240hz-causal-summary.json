@@ -1,0 +1,53 @@
+{
+  "case": "progress1_capsule_near_parallel_z001_1mps_240hz",
+  "event_counts": {
+    "pair_candidate": 2429,
+    "actual_ccd_clamp": 3844,
+    "prefix_parameters": 2413,
+    "prefix_clearance": 2419,
+    "prefix_return": 2413,
+    "caller_choice": 2413,
+    "admission_initial": 2419,
+    "admission_endpoint": 2419,
+    "physical_admission_return": 2419,
+    "interval_query": 328,
+    "interval_plane": 328
+  },
+  "diagnostic_log_limit_per_module": 20000,
+  "per_body_clamp_time_totals": {
+    "0": {
+      "clamps": 1920,
+      "allocated_ccd_dt_s": 1.0000000992000033,
+      "zero_fraction_hold_s": 0.9973959322800033,
+      "fraction_motion_loss_s": 0.9996979806111027,
+      "zero_fraction_clamps": 1915
+    },
+    "1": {
+      "clamps": 1920,
+      "allocated_ccd_dt_s": 1.0000000992000033,
+      "zero_fraction_hold_s": 0.9973959322800033,
+      "fraction_motion_loss_s": 0.9996979806111027,
+      "zero_fraction_clamps": 1915
+    }
+  },
+  "longest_consecutive_identical_pair_pose_ticks": 239,
+  "reaction_steps": 1,
+  "first_reaction_tick": 1,
+  "peak_depth_m": 0.0,
+  "retained_original_checks": {
+    "contact_fixture_has_reaction": true,
+    "continued_common_motion_after_contact": false,
+    "final_quarter_common_motion_within_original5mm_bound": false,
+    "finite": true,
+    "noncontact_has_no_reaction": true,
+    "requested_initial_velocity_published": true,
+    "unmodified_5mm_exploratory_depth": true
+  },
+  "scope": "Per-body charged time uses actual post-solve clamp results; pre-solve query counts are separate. No pose/COM repair.",
+  "observed_admission_enum_counts": {
+    "Impact": 2411,
+    "Uncertain": 8
+  },
+  "detailed_step_count": 242,
+  "detailed_steps_location": "Actions artifact16569501328 observed/progress1_capsule_near_parallel_z001_1mps_240hz-causal-summary.json"
+}

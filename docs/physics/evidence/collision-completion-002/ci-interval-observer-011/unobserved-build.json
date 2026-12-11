@@ -1,0 +1,54 @@
+{
+  "status": "BUILT_OBSERVER_NOT_NEW_PHYSICS",
+  "native_source_inventory_sha256": "a58372624dd222d6f14c9b4785102104924c915bca1030c2c021c5aa03952b23",
+  "target_name": "entropy-ccd-diagnostic-unobserved005-native",
+  "original_lock_sha256": "a92bfe79c5b0da17e5b5362ae8444d6371985230d40a15a714bf99b66e2bfa1d",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--format-version=1"
+      ],
+      "working_directory": "/home/runner/work/_temp/interval-observer011/work/probe",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 0.06493330600000036,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "metadata.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.94.0",
+        "build",
+        "--offline",
+        "--locked",
+        "--bin",
+        "entropy-ccd-diagnostic-unobserved005-native",
+        "-j",
+        "2"
+      ],
+      "working_directory": "/home/runner/work/_temp/interval-observer011/work/probe",
+      "returncode": 0,
+      "process_returncode": 0,
+      "elapsed_s": 54.38724566600001,
+      "timed_out": false,
+      "aborted_script_error": false,
+      "script_errors": [],
+      "log": "build.log"
+    }
+  ],
+  "original_resolved_native_feature_union_verified": true,
+  "source_verified_before_and_after": true,
+  "binary": {
+    "path": "entropy-ccd-diagnostic-unobserved005-native",
+    "sha256": "d877f3ad1b690ea6ebbcf8aad31fb57f676009f0754c5723f02c4b4e3932f556",
+    "bytes": 6132616
+  }
+}
