@@ -20,6 +20,20 @@ EXPECTED={
  "brine_conservatory":([1536,1024],"8a386f227353ff4cfb8044ccb775edaa4f2bc5f4"),
  "cartographers_wake":([1752,897],"f6cf710983fbca4777ac88a328c0fc6f90511440"),
 }
+# These are source-extracted carriers, not generated donor shapes, glass inserts
+# or reconstructed backing. The independent validator reads their shipped bytes.
+SOURCE_COMPONENTS={
+ "low_bell_bunks":["curtain.png"],
+ "inversion_clinic":["divider_frame.png"],
+ "white_keel_yard":["crane_base.png","crane_inner_boom.png","crane_outer_boom.png","crane_cylinder.png","crane_hook.png"],
+ "cartographers_wake":["instrument_clear.png"],
+}
+REGISTRATION_WITNESS_LAYER={
+ "low_bell_bunks":"curtain.png",
+ "inversion_clinic":"divider_frame.png",
+ "white_keel_yard":"crane_deployed.png",
+ "cartographers_wake":"instrument_clear.png",
+}
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def blob(p):
     data=p.read_bytes();return hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
@@ -73,17 +87,42 @@ class Qualification:
             self.check(key+"/stationary_source_registration",np.any(opaque) and np.array_equal(near[opaque,:3],src[opaque,:3]),opaque_witnesses=int(opaque.sum()))
             reg=prod["detail"].get("registration",{})
             if "witnesses" in reg:
-                witnesses=reg["witnesses"]
-                self.check(key+"/independent_texture_witnesses",all(x["opaque_samples"]>0 and x["max_rgb_delta"]==0 for x in witnesses),witnesses=witnesses,note="Interior texture witnesses were not used to fit a transform. This verifies pixel registration, not recovered geometry or exact matting.")
+                layer=rgba(f/REGISTRATION_WITNESS_LAYER[key]);witnesses=[]
+                for declared in reg["witnesses"]:
+                    x0,y0,x1,y1=declared["box_px"]
+                    pixels=layer[y0:y1,x0:x1];original=src[y0:y1,x0:x1]
+                    opaque=pixels[...,3]==255
+                    delta=np.abs(pixels[...,:3].astype(int)-original[...,:3].astype(int))
+                    witnesses.append({"box_px":declared["box_px"],"opaque_samples":int(opaque.sum()),"max_rgb_delta":int(delta[opaque].max()) if opaque.any() else None})
+                self.check(key+"/independent_texture_witnesses",all(x["opaque_samples"]>0 and x["max_rgb_delta"]==0 for x in witnesses),witnesses=witnesses,note="Re-measured from the shipped layer and original source; never trusted from producer metadata. Interior texture witnesses were not used to fit a transform. This verifies pixel registration, not recovered geometry or exact matting.")
             else:
                 self.check(key+"/approximate_registration_honesty",reg.get("status","").startswith("approximate") and reg.get("independent_alignment_qualification")=="not claimed",registration=reg)
+            for component in SOURCE_COMPONENTS.get(key,[]):
+                layer=rgba(f/component);opaque=layer[...,3]==255
+                delta=np.abs(layer[...,:3].astype(int)-src[...,:3].astype(int))[opaque]
+                self.check(key+"/"+component+"/all_opaque_source_pixels_registered",bool(opaque.any()) and not np.any(delta),opaque_samples=int(opaque.sum()),mismatched_source_pixels=int(np.any(delta>0,axis=1).sum()),max_rgb_delta=int(delta.max()) if delta.size else None,note="Every opaque carrier pixel is compared at its native source coordinate; generated inserts and approximate Brine shapes are excluded explicitly.")
             self.details[key]={"layers":layer_details,"runtime_memory_note":"native resolution retained; only runtime-selected layers are loaded","limitations":prod["detail"].get("limits",[])}
         self.material_checks()
         self.insert_checks()
         self.donor_checks()
-        base=rgba(PACKS/"white_keel_yard/crane_base.png")
+        self.crane_support_checks()
+        return self
+
+    def crane_support_checks(self,base=None,inner=None):
+        if base is None:base=rgba(PACKS/"white_keel_yard/crane_base.png")
+        if inner is None:inner=rgba(PACKS/"white_keel_yard/crane_inner_boom.png")
         support=[(280,790),(276,803),(277,777)]
         self.check("white_keel/fixed_cylinder_heel_support",all(base[y,x,3]==255 for x,y in support),opaque_source_witnesses_px=support,note="Fixed support overlaps the cylinder heel and remains connected to its pedestal; transform checks alone cannot establish this.")
+        # Interior visible-column patches, independently selected after rendered
+        # raised-pose review. The former three point witnesses all passed while
+        # the broad left face still travelled with the boom.
+        regions=[(259,785,268,806),(261,773,267,785),(274,760,279,775)]
+        patches=[]
+        for x0,y0,x1,y1 in regions:
+            fixed=base[y0:y1,x0:x1,3];moving=inner[y0:y1,x0:x1,3]
+            patches.append({"box_px":[x0,y0,x1,y1],"pixels":int(fixed.size),"fixed_alpha_min":int(fixed.min()),"moving_alpha_max":int(moving.max())})
+        self.check("white_keel/fixed_stanchion_visible_face",all(p["fixed_alpha_min"]==255 for p in patches),patches=patches,note="All 336 independently selected visible support pixels remain in the fixed base.")
+        self.check("white_keel/stanchion_not_owned_by_moving_boom",all(p["moving_alpha_max"]==0 for p in patches),patches=patches,note="A raised boom cannot carry away a source-visible part of the fixed pedestal.")
         return self
 
     def control_checks(self,key,folder,manifest):

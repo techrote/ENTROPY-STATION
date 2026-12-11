@@ -1,5 +1,5 @@
 extends SceneTree
-const Stage = preload("res://presentation/spatial_006/spatial_stage.gd")
+const Atlas = preload("res://scenes/laboratories/environmental_006/atlas.tscn")
 const Guard = preload("res://presentation/spatial_006/layout_guard.gd")
 const IDS := ["low_bell_bunks", "inversion_clinic", "white_keel_yard", "brine_conservatory", "cartographers_wake"]
 var checks: Array[Dictionary] = []
@@ -10,14 +10,20 @@ func check(name: String, ok: bool, detail: Variant = null) -> void:
 	checks.append({"name":name,"ok":ok,"detail":detail})
 	print(("PASS " if ok else "FAIL ") + name)
 func run() -> void:
-	var stage: Node3D = Stage.new()
-	root.add_child(stage)
-	stage.call("set_enabled_input", false)
-	for id in IDS:
-		var loaded: Dictionary = stage.call("load_layout", "res://content/spatial_006/%s.json" % id)
-		check(id + ":valid_sidecar", loaded.ok, loaded)
-		if not loaded.ok: continue
+	var atlas = Atlas.instantiate()
+	root.add_child(atlas)
+	await process_frame
+	for index in IDS.size():
+		var id: String = IDS[index]
+		var loaded: bool = atlas.load_environment_index(index)
+		check(id + ":valid_sidecar", loaded, atlas.last_error)
+		if not loaded: continue
+		var stage: Node3D = atlas.spatial
+		stage.call("set_enabled_input", false)
 		var layout: Dictionary = stage.call("get_layout")
+		var operated: bool = false
+		if id == "low_bell_bunks":
+			check(id + ":closed_curtain_blocks_passage", not stage.get_passage_admission("exit").ok)
 		for count in 45: await physics_frame
 		var start: Dictionary = stage.call("get_actor_pose")
 		check(id + ":spawn_has_actual_floor_contact", start.on_floor, start)
@@ -34,11 +40,19 @@ func run() -> void:
 			var near: Dictionary = stage.call("get_nearest_interaction")
 			if near.get("id") == "machine_control":
 				closest = minf(closest, float(near.distance_m))
-				if near.in_reach: reached = true
+				if near.in_reach:
+					reached = true
+					if not operated:
+						var command: Dictionary = stage.request_anchor("machine_control")
+						operated = command.ok
+						check(id + ":reachable_machine_command_accepted", command.ok and atlas.last_command.get("ok", false), atlas.last_command)
 			if tick % 30 == 0:
 				samples.append({"tick":tick,"position":current.position_art_m,"floor":current.on_floor})
 			last_position = stage.call("get_actor_position_art")
 		stage.call("clear_fixture_controls")
+		check(id + ":machine_operated_along_actual_route", operated)
+		if id == "low_bell_bunks":
+			check(id + ":opened_curtain_admits_passage", stage.get_passage_admission("exit").ok)
 		var final_px: Vector2 = stage.call("art_to_pixel", last_position)
 		var route: Array = layout.surfaces[0].points_px
 		var ending_x: float = route[-1][0]
@@ -50,8 +64,9 @@ func run() -> void:
 		var current_policy := Guard.camera_policy(layout, 16.0/9.0)
 		check(id + ":safe1080p_camera", current_policy.ok and current_policy.safe_inset_m.x >= -0.00001 and current_policy.safe_inset_m.y >= -0.00001, current_policy)
 		traces.append({"environment_id":layout.environment_id,"samples":samples,"duration_ticks":duration})
-		stage.call("clear_layout")
 		await process_frame
+	atlas.queue_free()
+	await process_frame
 	var failed := 0
 	for item in checks:
 		if not item.ok: failed += 1

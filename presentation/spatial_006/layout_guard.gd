@@ -101,6 +101,8 @@ static func inspect(layout: Dictionary) -> Dictionary:
 					errors.append("%s references an unknown source lane." % item.id)
 				if item.get("kind") == "route_link" and (not lane_ids.has(item.get("target_lane", "")) or not _vector(item.get("target_foot_px"), 2)):
 					errors.append("%s route link needs an existing target lane and finite foot point." % item.id)
+				if item.has("required_machine_id") and not _id(item.required_machine_id):
+					errors.append("%s passage requires a nonempty machine identity." % item.id)
 				if item.get("kind") == "interaction" and (not _id(item.get("machinery_id")) or not _id(item.get("command"))):
 					errors.append("%s interaction requires machinery_id and command." % item.id)
 			elif key == "volumes":
@@ -135,6 +137,8 @@ static func inspect(layout: Dictionary) -> Dictionary:
 	for connection in layout.get("connections", []):
 		if not connection is Dictionary or not ids.has(connection.get("anchor_id", "")) or not _id(connection.get("target_environment_id")) or not _id(connection.get("target_anchor_id")):
 			errors.append("Connection needs an existing local anchor and explicit target environment/anchor IDs.")
+		elif connection.has("required_machine_id") and not _id(connection.required_machine_id):
+			errors.append("Connection requires a nonempty machine identity.")
 	var camera: Variant = layout.get("camera", {})
 	if not camera is Dictionary or not _vector(camera.get("pan_limit_px", [0, 0]), 2) or not _number(camera.get("overscan_fraction", 0.04)) or float(camera.get("overscan_fraction", 0.04)) < 0.0:
 		errors.append("Camera policy needs finite nonnegative overscan and pixel pan limits.")

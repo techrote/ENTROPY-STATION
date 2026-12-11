@@ -42,7 +42,7 @@ def main() -> None:
         env_id = f"es:{slug}_study"
         prefix = f"res://content/environments_006/studies/{slug}/"
         floor = height - 160
-        stand = f'<path d="M 866 408 L 866 {floor} M 800 {floor} L 932 {floor}" fill="none" stroke="#77828c" stroke-width="8"/><circle cx="866" cy="408" r="12" fill="#d9c5a2"/>' if kind == "mirror" else '<path d="M 618 336 L 948 358" fill="none" stroke="#b9a58a" stroke-width="7"/>'
+        stand = f'<path d="M 866 408 L 866 {floor} M 800 {floor} L 932 {floor}" fill="none" stroke="#77828c" stroke-width="8"/><circle cx="866" cy="408" r="12" fill="#d9c5a2"/>' if kind == "mirror" else '<path d="M 618 606 L 948 628" fill="none" stroke="#b9a58a" stroke-width="7"/>'
         grid = "".join(f'<path d="M{x} 0V{height}" stroke="#293841" stroke-width="1"/>' for x in range(0, width, 80))
         grid += "".join(f'<path d="M0 {y}H{width}" stroke="#293841" stroke-width="1"/>' for y in range(0, height, 80))
         (folder / "neutral_stage.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}"><rect width="{width}" height="{height}" fill="#17242c"/>{grid}<path d="M0 {floor}H{width}" stroke="#8b9a9e" stroke-width="4"/>{stand}</svg>\n')
@@ -54,7 +54,8 @@ def main() -> None:
         else:
             limits += ["The flap is a detached redraw with low-alpha contamination outside its main silhouette. It is not a registered replacement for the original canopy.",
                        "The logical fixture pressure boundary is distinct from this translucent card. Equalize unlocks its lab actuator; no gas flow or pressure load is simulated.",
-                       "Retraction translates the separate carrier. It is not a qualified interpolated full-membrane endpoint."]
+                       "Retraction translates the separate carrier. It is not a qualified interpolated full-membrane endpoint.",
+                       "Explicit laboratory staging lowers the unchanged carrier by 2.7 art-plane metres and raises it 2.2 metres over its travel; the fixed hanger is shifted by the matching 270 source pixels. This aligns visible obstruction and the authored actor lane, not a reconstructed source canopy."]
         manifest = {"schema_version": 2, "environment_id": env_id, "title": title,
                     "description": "Explicit laboratory stage around an isolated unqualified donor. " + " ".join(limits[2:]),
                     "projection": "side", "extent_m": extent,
@@ -68,7 +69,8 @@ def main() -> None:
                     "provenance": {"type": "unqualified_atlas_donor_in_original_diagnostic_geometry", "rights": "Original owner artwork from techrote/entsta-maps; no third-party art.",
                                    "atlas_commit": revision, "source_path": source_path,
                                    "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
-                                   "native_dimensions_px": [width, height], "alpha": "straight donor as supplied",
+                                   "native_dimensions_px": [width, height], "alpha": "straight",
+                                   "alpha_notes": "Retained donor as supplied; digital coverage, not a measured optical transmission model.",
                                    "camera_limits": {"minimum_zoom": 1.04, "pan_fraction_of_extent": [0.01, 0.01]},
                                    "auxiliary_truth": "No auxiliary maps, no metric depth; independent art-plane staging only.",
                                    "machinery_sidecar": prefix + "machinery.json",
@@ -81,7 +83,7 @@ def main() -> None:
         if kind == "mirror":
             comp.update(motion="rotation", field="angle_rad", pivot_px=[866, 408])
         else:
-            comp.update(motion="translation", field="position_fraction", translation_m=[0, 1.8, 0])
+            comp.update(motion="translation", field="position_fraction", offset_m=[0, -2.7], translation_m=[0, 2.2, 0])
         mechanism = {"id": machine_id, "title": title, "description": " ".join(limits[2:]), "default_command": "toggle",
                      "binding": {"entity_id": "es006-fixture:" + machine_id, "sector_id": env_id, "source_kind": "laboratory_fixture"},
                      "commands": ["toggle", "toggle_power", "damage", "repair", "remove", "install"],

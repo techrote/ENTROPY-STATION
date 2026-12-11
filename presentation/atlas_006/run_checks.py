@@ -47,9 +47,12 @@ def main() -> int:
                      "production-import-presets-check", out, 180))
     for script, name in [
         ("tests/machinery006_contracts.gd", "machinery-contracts"),
+        ("tests/machinery006_persistence.gd", "machinery-persistence"),
+        ("tests/machinery006_passage_restore.gd", "restored-passage-traversal"),
         ("tests/spatial006/runtime.gd", "spatial-collision"),
         ("tests/spatial006/locations.gd", "authored-traversal"),
         ("tests/spatial006/authoring.gd", "authoring-workbench"),
+        ("tests/spatial006/package_authoring.gd", "package-authoring-roundtrip"),
         ("tests/spatial006/low_bell_vertical.gd", "human-scale-crouched-route"),
         ("tests/spatial006/saved_pose.gd", "saved-actor-collision-admission"),
         ("tests/environmental006_integration.gd", "atlas-integration"),

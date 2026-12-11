@@ -18,7 +18,11 @@ a=p.parse_args()
 project=a.project.resolve();output=a.output.resolve();isolated=output/'project'
 if isolated.exists():raise SystemExit('Refusing to replace an existing isolated test project; use a fresh output directory.')
 isolated.mkdir(parents=True)
-files=list((project/'addons/environment_authoring_006').glob('*.gd'))+[project/'addons/environment_authoring_006/plugin.cfg',project/'presentation/spatial_006/layout_guard.gd',project/'content/spatial_006/low_bell_bunks.json',project/'content/environments_006/low_bell_bunks/source.png',project/'content/environments_006/low_bell_bunks/environment.json']
+directories = ['addons/environment_authoring_006', 'addons/entropy_authoring',
+               'presentation/layered', 'presentation/machinery_006', 'presentation/spatial_006',
+               'content/environments_006', 'content/spatial_006']
+files = [source for directory in directories for source in (project/directory).rglob('*')
+         if source.is_file() and not source.name.endswith('.import')]
 identities=[]
 for source in files:
  relative=source.relative_to(project);target=isolated/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)

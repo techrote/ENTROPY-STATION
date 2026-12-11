@@ -1,0 +1,26 @@
+# ES-006 delegated completion: integration recovery
+
+Disposition: Experimental / Draft / HOLD. No game-main merge.
+
+The 11 December 2026 delegated session recovered actual prior workspaces, without modifying either source workspace. The committed recovery tree `3c9619c8d21acde4eba76e5d2aff09a27dd77937` is byte-identical to local `8918dbe0c4df1310ac271af71fb867b6c5b2d3c9` and was published as `50027a9f6d636013bcf31ba7a8ec9cea56bf45e0` through authenticated GitHub APIs. Its local history also contains `d8a7d9e28916cc184241bbfa8fd77962426586e7`; earlier custody inventories remain unchanged.
+
+## Traversal and authoring overlay
+
+Recovered from `/workspace/scratch/eb5735c3f110/ENTROPY-STATION` into an isolated checkout:
+
+- `content/spatial_006/low_bell_bunks.json`: a registered privacy-curtain collision/admission proxy and explicit exit gate.
+- `presentation/spatial_006/layout_guard.gd`: required-machine identity validation.
+- `presentation/spatial_006/spatial_stage.gd`: common incoming/outgoing passage gate and staged actor-placement support.
+- `presentation/spatial_006/traversal_fixture.gd`: candidate shape queries can exclude only explicitly retiring outgoing bodies.
+- `scenes/laboratories/environmental_006/atlas.gd`: restore accepted machinery and candidate collision before actor admission; old world retires only after successful transaction.
+- `addons/environment_authoring_006/package_document.gd` and `inspection_canvas.gd`: recovered unfinished package-authoring extension. These are preserved for completion, not asserted complete by this checkpoint.
+
+The saved-open defect came from two briefly coexisting locations in one World3D: the old closed door contaminated a physics query for the staged saved-open location. The corrected query retains all candidate collision and excludes the retiring location's native bodies. The saved-state pure guard remains independently enforced. A rejected candidate retains the old playable location.
+
+## Ownership
+
+Exactly three actual specialists own artwork/provenance, machinery/persistence, and traversal/authoring/integration/delivery. The parent is director and acceptance reviewer. Specialist 3 owns principal publication and portable packages; the earlier recovery document's statement assigning parent implementation is historical and superseded.
+
+Selected portfolio: Low-Bell Bunks, Inversion Clinic, White Keel Yard, Brine Conservatory, Cartographer's Wake; all five original ES-002 environments preserved. Pale Switchyard and Breath Cistern are separate studies. Godot 4.7.2 remains selected. Built-in traversal collision is explicitly a laboratory fixture, not mission 004/Rapier acceptance.
+
+Fresh receipts and final source identities are separate from historical files. Never transfer an earlier pass to modified source. The Windows and Linux workflow retains exact source, official engine, package and fresh-launcher receipts. Owner-hardware performance remains pending.

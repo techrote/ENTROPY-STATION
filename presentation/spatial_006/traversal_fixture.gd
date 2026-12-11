@@ -161,7 +161,7 @@ func can_stand() -> bool:
 	query.exclude = [get_rid()]
 	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 
-func can_place_at(art_position: Vector3, requested_crouch: bool) -> bool:
+func can_place_at(art_position: Vector3, requested_crouch: bool, retiring_bodies: Array[RID] = []) -> bool:
 	if not is_inside_tree() or not is_instance_valid(_frame):
 		return false
 	var capsule := CapsuleShape3D.new()
@@ -172,7 +172,12 @@ func can_place_at(art_position: Vector3, requested_crouch: bool) -> bool:
 	query.shape = capsule
 	query.transform = _frame.global_transform * Transform3D(Basis.IDENTITY, art_position + Vector3(0, requested_height * 0.5 + 0.018, 0))
 	query.collision_mask = COLLISION_BIT
-	query.exclude = [get_rid()]
+	# Staged location admission must still test this candidate's actual shapes.
+	# The caller may exclude only the outgoing location's bodies, which remain
+	# alive until the transaction commits and otherwise contaminate this query.
+	var excluded: Array[RID] = retiring_bodies.duplicate()
+	excluded.append(get_rid())
+	query.exclude = excluded
 	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 func get_visual_bounds_art() -> AABB:

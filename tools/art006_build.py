@@ -179,9 +179,16 @@ def white_keel(source,folder,atlas):
     # round elbow overlap is supplied by the upper component's opaque joint plate.
     inner=subtract(inner,outer)
     base=subtract(base,union(inner,outer))
-    # Fixed vertical mounting stanchion behind the moving inner boom. Its top
-    # supports the cylinder heel at (280,790); omitting it leaves a floating pin.
-    base=union(base,polygon(sz,[(271,750),(281,748),(289,755),(289,786),(294,796),(290,807),(273,815),(265,807),(268,786)]))
+    # The silver pedestal behind the angled inner boom is stationary. The first
+    # recovered matte assigned its broad left face to the moving boom and kept
+    # only the narrow right-hand cylinder mount. That passed point attachment
+    # checks while exposing a missing column in the raised pose. Recover only
+    # the visible authentic source pixels; no hidden rear surface is invented.
+    stanchion=polygon(sz,[(261,754),(269,750),(274,748),(281,748),
+        (283,752),(282,764),(282,776),(285,782),(294,791),(294,801),(289,808),
+        (277,815),(260,815),(249,811),(250,801),(253,785),(257,767)])
+    inner=subtract(inner,stanchion)
+    base=union(base,stanchion)
     cylinder=polygon(sz,[(271,786),(277,777),(322,741),(329,736),(335,742),(368,703),(374,701),(378,704),(375,711),(343,751),(287,798),(278,800)])
     hook=line_mask(sz,[[(569,700),(570,711),(565,723)],[(565,723),(536,773)],[(568,722),(598,769)]],7)
     luminance=np.mean(np.array(source,dtype=np.float32),axis=2)

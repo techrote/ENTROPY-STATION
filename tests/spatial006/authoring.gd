@@ -1,4 +1,5 @@
 extends SceneTree
+const Stage = preload("res://presentation/spatial_006/spatial_stage.gd")
 const Dock = preload("res://addons/environment_authoring_006/spatial_dock.gd")
 var checks: Array[Dictionary] = []
 func _initialize() -> void:
@@ -35,6 +36,30 @@ func run() -> void:
 	if FileAccess.file_exists(destination): DirAccess.remove_absolute(destination)
 	var saved: Dictionary = dock.call("save_to_path", destination)
 	check("explicit_save_writes_valid_json", saved.ok and FileAccess.file_exists(destination), saved)
+	var reopened: Control = Dock.new()
+	root.add_child(reopened)
+	await process_frame
+	check("saved_spatial_sidecar_reopens_in_authoring", reopened.load_path(destination).ok and reopened.get_dock_state().document == dock.get_dock_state().document)
+	var runtime := Stage.new()
+	root.add_child(runtime)
+	runtime.set_enabled_input(false)
+	var admitted: Dictionary = runtime.load_layout(destination)
+	check("saved_sidecar_admits_actual_runtime_collision_fixture", admitted.ok and runtime.get_layout() == reopened.get_dock_state().document)
+	var requests: Array[Dictionary] = []
+	runtime.interaction_requested.connect(func(anchor_id: String, machine_id: String, command: String): requests.append({"anchor":anchor_id, "machine":machine_id, "command":command}))
+	for tick in 40: await physics_frame
+	runtime.set_fixture_controls(Vector2.RIGHT)
+	for tick in 600:
+		await physics_frame
+		var nearest: Dictionary = runtime.get_nearest_interaction()
+		if nearest.get("id") == "machine_control" and nearest.get("in_reach", false):
+			runtime.request_nearest_interaction()
+			break
+	runtime.clear_fixture_controls()
+	check("reopened_fractional_anchor_is_physically_reachable_and_emits_machine_request", requests.size() == 1 and requests[0].anchor == "machine_control" and requests[0].machine == "low_bell_privacy_curtain" and requests[0].command == "toggle", requests)
+	runtime.queue_free()
+	reopened.queue_free()
+	await process_frame
 	var file := FileAccess.open(destination,FileAccess.WRITE)
 	file.store_string("{\"external_edit\": true}\n")
 	file.close()

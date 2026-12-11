@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "scope": "negative control against recovered pre-correction crane mattes",
+  "source_commit": "8918dbe0c4df1310ac271af71fb867b6c5b2d3c9",
+  "status": "PASS",
+  "expected_rejections": [
+    "white_keel/fixed_stanchion_visible_face",
+    "white_keel/stanchion_not_owned_by_moving_boom"
+  ],
+  "observed_rejections": [
+    "white_keel/fixed_stanchion_visible_face",
+    "white_keel/stanchion_not_owned_by_moving_boom"
+  ],
+  "checks": [
+    {
+      "id": "white_keel/fixed_cylinder_heel_support",
+      "ok": true,
+      "opaque_source_witnesses_px": [
+        [
+          280,
+          790
+        ],
+        [
+          276,
+          803
+        ],
+        [
+          277,
+          777
+        ]
+      ],
+      "note": "Fixed support overlaps the cylinder heel and remains connected to its pedestal; transform checks alone cannot establish this."
+    },
+    {
+      "id": "white_keel/fixed_stanchion_visible_face",
+      "ok": false,
+      "patches": [
+        {
+          "box_px": [
+            259,
+            785,
+            268,
+            806
+          ],
+          "pixels": 189,
+          "fixed_alpha_min": 0,
+          "moving_alpha_max": 255
+        },
+        {
+          "box_px": [
+            261,
+            773,
+            267,
+            785
+          ],
+          "pixels": 72,
+          "fixed_alpha_min": 0,
+          "moving_alpha_max": 255
+        },
+        {
+          "box_px": [
+            274,
+            760,
+            279,
+            775
+          ],
+          "pixels": 75,
+          "fixed_alpha_min": 255,
+          "moving_alpha_max": 4
+        }
+      ],
+      "note": "All 336 independently selected visible support pixels remain in the fixed base."
+    },
+    {
+      "id": "white_keel/stanchion_not_owned_by_moving_boom",
+      "ok": false,
+      "patches": [
+        {
+          "box_px": [
+            259,
+            785,
+            268,
+            806
+          ],
+          "pixels": 189,
+          "fixed_alpha_min": 0,
+          "moving_alpha_max": 255
+        },
+        {
+          "box_px": [
+            261,
+            773,
+            267,
+            785
+          ],
+          "pixels": 72,
+          "fixed_alpha_min": 0,
+          "moving_alpha_max": 255
+        },
+        {
+          "box_px": [
+            274,
+            760,
+            279,
+            775
+          ],
+          "pixels": 75,
+          "fixed_alpha_min": 255,
+          "moving_alpha_max": 4
+        }
+      ],
+      "note": "A raised boom cannot carry away a source-visible part of the fixed pedestal."
+    }
+  ],
+  "meaning": "Old narrow point support check passes; broader independent source patches reject the former moving-stanchion ownership."
+}

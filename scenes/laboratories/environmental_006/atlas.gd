@@ -192,12 +192,20 @@ func load_environment_index(index: int, restore: Dictionary = {}, arrival_anchor
 		next_spatial.apply_gate_state(id, bool(snapshots[id].state.get("passable", false)))
 	# Restore collision gates before the actor: a valid saved pose can occupy the
 	# doorway opened by that same saved authoritative fixture state.
+	# Both staged locations briefly share one World3D. Ignore only bodies which
+	# this successful transaction will retire; otherwise the OLD closed doorway
+	# or actor can reject the NEW saved-open pose. Candidate geometry is still
+	# admitted by both the pure sidecar guard and the native physics shape query.
+	var retiring_bodies: Array[RID] = []
+	if is_instance_valid(_stage):
+		for body in _stage.find_children("*", "CollisionObject3D", true, false):
+			retiring_bodies.append((body as CollisionObject3D).get_rid())
 	if not saved.is_empty():
-		var pose_result: Dictionary = next_spatial.restore_actor_pose(saved.get("actor", {}))
+		var pose_result: Dictionary = next_spatial.restore_actor_pose(saved.get("actor", {}), retiring_bodies)
 		if not pose_result.ok:
 			return _discard(next_stage, "Saved traversal pose rejected: " + str(pose_result.get("reason", "unknown")))
 	if not arrival_anchor.is_empty():
-		if not next_spatial.teleport_to_anchor(arrival_anchor, facing):
+		if not next_spatial.teleport_to_anchor(arrival_anchor, facing, retiring_bodies):
 			return _discard(next_stage, "Arrival anchor is missing or its actor pose is obstructed.")
 	var next_fx = Effects.new()
 	next_stage.add_child(next_fx)

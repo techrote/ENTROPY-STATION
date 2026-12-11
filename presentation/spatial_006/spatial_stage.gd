@@ -304,13 +304,13 @@ func request_anchor(anchor_id: String) -> Dictionary:
 	var hand := _actor.position + Vector3(0, float(_actor.get("height_m")) * 0.55, 0)
 	if hand.distance_to(_anchor_positions[anchor_id]) > float(anchor.get("reach_m", 1.2)):
 		return {"ok": false, "reason": "Out of reach."}
+	var admission := _passage_admission(anchor_id)
+	if not admission.ok:
+		return admission
 	if anchor.kind == "route_link":
 		return _request_lane_link(anchor)
 	for connection in _layout.get("connections", []):
 		if connection.anchor_id == anchor_id:
-			var admission := _passage_admission(anchor_id)
-			if not admission.ok:
-				return admission
 			transition_requested.emit(str(connection.target_environment_id), str(connection.target_anchor_id), get_actor_pose())
 			return {"ok": true, "kind": "transition_request", "anchor_id": anchor_id}
 	if anchor.kind == "interaction":
@@ -318,7 +318,16 @@ func request_anchor(anchor_id: String) -> Dictionary:
 		return {"ok": true, "kind": "command_request", "anchor_id": anchor_id}
 	return {"ok": true, "kind": "inspection", "anchor": anchor.duplicate(true)}
 
+func get_passage_admission(anchor_id: String) -> Dictionary:
+	## Use the same accepted-state gate for outgoing requests and destination arrivals.
+	if not _anchor_records.has(anchor_id):
+		return {"ok": false, "reason": "Unknown passage anchor."}
+	return _passage_admission(anchor_id)
+
 func _passage_admission(anchor_id: String) -> Dictionary:
+	var anchor_required := str(_anchor_records.get(anchor_id, {}).get("required_machine_id", ""))
+	if not anchor_required.is_empty() and not _gate_passability.get(anchor_required, false):
+		return {"ok": false, "kind": "blocked_passage", "reason": "The destination passage requires an accepted open state.", "anchor_id": anchor_id, "required_machine_id": anchor_required}
 	for connection in _layout.get("connections", []):
 		if connection.anchor_id != anchor_id:
 			continue
@@ -419,7 +428,7 @@ func get_gate_occupancy(machinery_id: String) -> Dictionary:
 	var occupied: bool = not inspected.ok and str(inspected.get("proxy_id", "")) in proxy_ids
 	return {"ok": true, "occupied": occupied, "machine_id": machinery_id, "proxy_ids": proxy_ids, "authority": "builtin_godot_collision_fixture_observation"}
 
-func restore_actor_pose(saved: Dictionary) -> Dictionary:
+func restore_actor_pose(saved: Dictionary, retiring_bodies: Array[RID] = []) -> Dictionary:
 	var admission := SavedPose.inspect(_layout,saved,get_gate_passability())
 	if not admission.ok:return admission
 	if not is_instance_valid(_actor) or not _fixture_authority or saved.get("environment_id") != _layout.get("environment_id"):
@@ -437,16 +446,16 @@ func restore_actor_pose(saved: Dictionary) -> Dictionary:
 	var facing_value: Variant = saved.get("facing", 1.0)
 	if not (facing_value is float or facing_value is int) or not is_finite(float(facing_value)) or not saved.get("crouching", false) is bool:
 		return {"ok": false, "reason": "Saved facing must be finite and crouching boolean."}
-	if not _actor.call("can_place_at", point, bool(saved.get("crouching", false))):
+	if not _actor.call("can_place_at", point, bool(saved.get("crouching", false)), retiring_bodies):
 		return {"ok": false, "reason": "Restored capsule overlaps authored collision geometry."}
 	_actor.call("restore_fixture_pose", point, float(facing_value), bool(saved.get("crouching", false)))
 	_initialize_actor_framing()
 	return {"ok": true, "authority": "laboratory_fixture"}
 
-func teleport_to_anchor(anchor_id: String, facing: float = 1.0) -> bool:
+func teleport_to_anchor(anchor_id: String, facing: float = 1.0, retiring_bodies: Array[RID] = []) -> bool:
 	if not is_instance_valid(_actor) or not _fixture_authority or not is_finite(facing):
 		return false
-	if not _anchor_records.has(anchor_id):
+	if not _anchor_records.has(anchor_id) or not _passage_admission(anchor_id).ok:
 		return false
 	var anchor: Dictionary = _anchor_records[anchor_id]
 	var z: float = float(anchor.get("arrival_z_m", _layout.actor.get("z_m", 0.04)))
@@ -457,7 +466,7 @@ func teleport_to_anchor(anchor_id: String, facing: float = 1.0) -> bool:
 	pose.facing = facing
 	pose.crouching = crouch
 	pose.erase("lane")
-	if not SavedPose.inspect(_layout, pose, get_gate_passability()).ok or not _actor.call("can_place_at", target, crouch):
+	if not SavedPose.inspect(_layout, pose, get_gate_passability()).ok or not _actor.call("can_place_at", target, crouch, retiring_bodies):
 		return false
 	_actor.call("restore_fixture_pose", target, facing, crouch)
 	_initialize_actor_framing()

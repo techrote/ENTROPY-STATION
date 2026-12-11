@@ -53,7 +53,27 @@
       "truth": "explicit_laboratory_fixture"
     }
   ],
-  "obstacles": [],
+  "obstacles": [
+    {
+      "id": "membrane_passage",
+      "points_px": [
+        [
+          850,
+          854
+        ],
+        [
+          850,
+          670
+        ]
+      ],
+      "thickness_m": 0.06,
+      "depth_m": 0.6,
+      "z_m": -0.45,
+      "machinery_id": "breath_cistern_membrane",
+      "truth": "explicit_laboratory_fixture",
+      "note": "Registered to the detached donor at authored offset[0,-2.7,0]m. Main hem579px+270px reaches floor849px when extended. Lift2.2m clears the standing capsule at accepted full retraction. Pressure admission remains separately required."
+    }
+  ],
   "ladders": [],
   "anchors": [
     {
@@ -83,6 +103,22 @@
       "command": "toggle",
       "reach_m": 1.5,
       "z_m": -0.45
+    },
+    {
+      "id": "exit",
+      "kind": "inspection",
+      "title": "Inspect the admitted side of the membrane",
+      "position_px": [
+        1100,
+        759
+      ],
+      "arrival_foot_px": [
+        1100,
+        846
+      ],
+      "reach_m": 1.3,
+      "z_m": -0.45,
+      "required_machine_id": "breath_cistern_membrane"
     }
   ],
   "volumes": [],
@@ -91,6 +127,12 @@
       "from": "entry",
       "to": "machine_control",
       "mode": "walk"
+    },
+    {
+      "from": "machine_control",
+      "to": "exit",
+      "mode": "door",
+      "required_machine_id": "breath_cistern_membrane"
     }
   ],
   "connections": [],
@@ -98,6 +140,7 @@
     "status": "ISOLATED_CONTRACT_LABORATORY",
     "production_location": false,
     "physical_authority": "builtin_godot_collision_fixture_only",
-    "owner_acceptance": "not_applicable_to_production_location"
+    "owner_acceptance": "not_applicable_to_production_location",
+    "membrane_passage": "Explicit donor-staged laboratory gate; accepted full retraction and safe pressure project into actual collision. No gas simulation or production architecture claim."
   }
 }

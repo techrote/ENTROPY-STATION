@@ -90,6 +90,38 @@ func run() -> void:
 	press(dock,"SaveSpatialLayout")
 	check("actual_save_button_writes_selected_sidecar",FileAccess.file_exists("res://edited-layout.json"))
 	await capture("03-spatial-editor-scroll-save")
+	var package := EditorInterface.get_base_control().find_child("PackageControls006",true,false) as Control
+	check("shipped_package_workbench_created", package != null)
+	if package != null:
+		reveal(package)
+		var selector := package.find_child("EnvironmentPackage",true,false) as OptionButton
+		selector.select(1)
+		press(package,"LoadEnvironmentPackage")
+		var package_state: Dictionary = package.get_package_state()
+		check("actual_package_load_validates_all_sidecars", package_state.environment_id == "es:inversion_clinic", package_state.status)
+		var inspection := package.find_child("PackageInspectionCanvas",true,false) as Control
+		var pivot := Vector2(1234.25,800.75)
+		var pivot_event := InputEventMouseButton.new()
+		pivot_event.button_index = MOUSE_BUTTON_LEFT
+		pivot_event.pressed = true
+		pivot_event.position = inspection.source_to_control(pivot)
+		inspection._gui_input(pivot_event)
+		pivot_event.pressed = false
+		inspection._gui_input(pivot_event)
+		package_state = package.get_package_state()
+		var actual_pivot: Array = package_state.machinery.mechanisms[0].components[0].pivot_px
+		check("actual_package_canvas_edits_fractional_pivot", absf(actual_pivot[0]-pivot.x)<0.02 and absf(actual_pivot[1]-pivot.y)<0.02, actual_pivot)
+		await capture("04-package-component-pivot")
+		var alpha_control := package.find_child("AlphaCoverageView",true,false) as CheckButton
+		alpha_control.button_pressed = true
+		var native_control := package.find_child("NativePixelView",true,false) as CheckButton
+		native_control.button_pressed = true
+		check("actual_package_native_alpha_controls", package.get_package_state().alpha and package.get_package_state().native_scale and inspection.image_rect().size == Vector2(1536,1024))
+		await capture("05-package-native-alpha")
+		package.find_child("MachinerySavePath",true,false).text = "res://edited-machinery.json"
+		press(package,"SaveMachineryPackage")
+		check("actual_package_metadata_save_roundtrips", FileAccess.file_exists("res://edited-machinery.json") and JSON.parse_string(FileAccess.get_file_as_string("res://edited-machinery.json")) == package.get_package_state().machinery)
+		package = null
 	var dock_weak:=weakref(dock)
 	var wrapper_weak:=weakref(scroll)
 	EditorInterface.set_plugin_enabled("environment_authoring_006",false)
