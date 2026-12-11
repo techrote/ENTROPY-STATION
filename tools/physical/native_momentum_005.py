@@ -286,10 +286,13 @@ def build(args) -> int:
         receipt["wrapper_feature_request"] = wrapper_features
         receipt["wrapper_feature_union"] = json.loads(json.dumps(features))
         if binding is not None:
+            from native_momentum_binding_005 import relocated_wrapper
+            metadata_wrapper = work / "actual-wrapper-metadata"
+            receipt["actual_wrapper_metadata_path_translations"] = relocated_wrapper(binding, metadata_wrapper)
             actual_wrapper_metadata = historical.metadata(command([
                 "cargo", "+" + toolchain, "metadata", "--locked", "--offline", "--format-version=1",
                 "--features", wrapper_features], "actual-built-wrapper-feature-metadata", reports,
-                receipt, binding["roots"]["godot-rapier-wrapper"]))
+                receipt, metadata_wrapper))
             actual_wrapper_features = resolved_features(actual_wrapper_metadata, names)
             receipt["actual_built_wrapper_feature_union"] = actual_wrapper_features
             if actual_wrapper_features != features:
@@ -392,7 +395,7 @@ def build(args) -> int:
         receipt["probe_manifest_sha256"] = sha256(project / "Cargo.toml")
         receipt["probe_lock_sha256"] = sha256(project / "Cargo.lock")
         receipt["native_source_files"] = {str(p.relative_to(source)): sha256(p) for p in sorted(source.rglob("*.rs"))}
-        os.environ.update(CARGO_PROFILE_DEV_DEBUG="0", CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_BUILD_JOBS="2", CARGO_INCREMENTAL="0")
+        os.environ.update(CARGO_PROFILE_DEV_DEBUG="0", CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_BUILD_JOBS=str(getattr(args, "jobs", 2)), CARGO_INCREMENTAL="0")
         command(["cargo", "+" + toolchain, "build", "--locked", "--offline"],
                 "compile", reports, receipt, project, timeout=900)
         target_root = Path(os.environ.get("CARGO_TARGET_DIR", str(project / "target")))
@@ -523,7 +526,7 @@ def extend_build(args) -> int:
         after = historical.registry_rows(tomllib.loads((project / "Cargo.lock").read_text(encoding="utf-8")))
         if before != after:
             raise RuntimeError("Extended oracle changed a resolved registry dependency")
-        os.environ.update(CARGO_PROFILE_DEV_DEBUG="0", CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_BUILD_JOBS="2", CARGO_INCREMENTAL="0")
+        os.environ.update(CARGO_PROFILE_DEV_DEBUG="0", CARGO_PROFILE_DEV_OPT_LEVEL="1", CARGO_BUILD_JOBS=str(getattr(args, "jobs", 2)), CARGO_INCREMENTAL="0")
         historical.command(["cargo", "+" + historical.RUST_TOOLCHAIN, "build", "--locked", "--offline"],
                            "compile-extended", reports, receipt, project, timeout=900)
         target = Path(os.environ.get("CARGO_TARGET_DIR", str(project / "target"))) / "debug"
@@ -600,6 +603,7 @@ def main() -> int:
     parser.add_argument("--work", type=Path)
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--seed-dir", type=Path)
+    parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--native-candidate", type=Path,
                         help="Bind the unchanged oracle to an authenticated completed four-library candidate instead of standalone mode/CCD selectors")
     parser.add_argument("--native-source-work", type=Path,
@@ -607,6 +611,8 @@ def main() -> int:
     parser.add_argument("--precision", choices=("f32", "f64"), default="f32")
     parser.add_argument("--ccd-mode", choices=("stock", "prior"), default="prior")
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
     if args.action == "patch":
         if args.crate is None:
             parser.error("patch requires --crate")

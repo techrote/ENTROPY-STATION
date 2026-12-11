@@ -75,6 +75,15 @@ original inputs are reauthenticated afterward. The report retains each exact
 path translation, original and metadata-copy manifest hashes, full compressed
 metadata and the final match or failure. It never rebuilds a native library.
 
+File rows are compared in canonical relative-path order, with duplicate paths
+rejected. The authenticated inventory bytes and digest remain unchanged. This
+allows a Windows-produced inventory to be audited on Linux without mistaking
+host-specific path sorting for a source change. The initial failed Windows
+ordering audit and its exact helper source remain in the evidence alongside the
+successful corrected audit. The original-oracle builder uses the same isolated
+metadata relocation helper and accepts `--jobs 1` for resource-bounded native
+probes.
+
 Use the pinned compiler and an already populated authenticated Cargo cache.
 Successful path relocation alone is not a completed candidate audit. The helper
 rejects incomplete native builds and an oracle receipt bound to another native

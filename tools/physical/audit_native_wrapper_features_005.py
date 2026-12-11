@@ -3,56 +3,16 @@
 from __future__ import annotations
 
 import argparse
-import copy
 import gzip
 import json
 from pathlib import Path
 import subprocess
-import tomllib
 import traceback
 
 from native_candidate import checked_file, digest, read_json
 from native_momentum_005 import outside_checkout, resolved_features, write_json
-from native_momentum_binding_005 import authenticate_binding
+from native_momentum_binding_005 import authenticate_binding, relocated_wrapper
 from native_momentum_probe import PROBE_SOURCE_SHA256, RUST_TOOLCHAIN
-
-
-def relocated_wrapper(binding: dict, destination: Path) -> list[dict]:
-    """Copy authenticated wrapper files; translate only generated patch paths."""
-    if destination.exists():
-        raise ValueError("Metadata wrapper destination must not exist")
-    original = binding["roots"]["godot-rapier-wrapper"]
-    for row in binding["inventory"]["godot-rapier-wrapper"]:
-        source = checked_file(original, row["path"], row["sha256"], row["bytes"])
-        target = destination / row["path"]
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(source.read_bytes())
-    manifest = destination / "Cargo.toml"
-    text = manifest.read_bytes().decode("utf-8")
-    before = tomllib.loads(text)
-    expected = copy.deepcopy(before)
-    patches = before.get("patch", {}).get("crates-io", {})
-    names = set(binding["roots"]) - {"godot-rapier-wrapper"}
-    if set(patches) != names:
-        raise ValueError("Wrapper patch set differs from authenticated native sources")
-    translations = []
-    for name in sorted(names):
-        spec = patches[name]
-        if set(spec) != {"path"} or not isinstance(spec["path"], str):
-            raise ValueError("Only the native builder's path-only patches may be relocated")
-        old_path = spec["path"]
-        new_path = str(binding["roots"][name].resolve(strict=True))
-        old_line = name + " = { path = " + json.dumps(old_path) + " }"
-        new_line = name + " = { path = " + json.dumps(new_path) + " }"
-        if text.count(old_line) != 1:
-            raise ValueError("Native builder patch declaration is not uniquely identified: " + name)
-        text = text.replace(old_line, new_line, 1)
-        expected["patch"]["crates-io"][name]["path"] = new_path
-        translations.append({"crate": name, "original_path": old_path, "metadata_path": new_path})
-    if tomllib.loads(text) != expected:
-        raise ValueError("Metadata relocation changed more than native patch paths")
-    manifest.write_bytes(text.encode("utf-8"))
-    return translations
 
 
 def main() -> int:
