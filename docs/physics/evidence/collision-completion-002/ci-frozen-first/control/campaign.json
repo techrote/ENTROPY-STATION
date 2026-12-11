@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_FOR_ADVERSARIAL_REVIEW",
+  "variant": "control",
+  "source": {
+    "commit": "af84b4c1ca060082642d767c7b632ebad33e8202",
+    "tree": "4c2dfe17002492f9b24e46b10d2f93296133f15e",
+    "dirty": false
+  },
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD_UNSELECTED",
+  "original_instruments": {
+    "native_momentum_probe.rs": "d38d6e3bb99f72b7c16bc87fc0a805101eb8b2f1cc49ad1a64a2f662eccfb4f8",
+    "native_collision_005.rs": "7c04b91587e810b4218369753e218207fa306b5a6b5a0f3ab602fe799b42465c",
+    "native_collision_index_005_2d.rs": "25b4ba6dacf069b7ea23ca1b4593b7ac8d48fca1dd7d14ed399560363dd1b78e",
+    "native_collision_operational_005.rs": "a1396935a733c0acf9af47bb3508af7e5ed1e8e78358d949e73eb2208d11f29d"
+  },
+  "populations": [
+    {
+      "label": "native-original",
+      "command": [
+        "/usr/bin/python",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/tools/physical/native_collision_probe_005.py",
+        "build-run",
+        "--cooperative-bvh-join",
+        "--mode",
+        "capsule-bvh",
+        "--work",
+        "/home/runner/work/_temp/collision-completion-control/work/native-original",
+        "--output",
+        "/home/runner/work/_temp/collision-completion-control/evidence/native-original",
+        "--target",
+        "/home/runner/work/_temp/collision-completion-control/target",
+        "--cache",
+        "/home/runner/work/_temp/collision-completion-control/cache",
+        "--jobs",
+        "2"
+      ],
+      "actual_exit": 1,
+      "elapsed_s": 88.49403228,
+      "status": "COMPLETE_ADVERSE",
+      "report": "native-original/native-collision-observations.json",
+      "report_sha256": "c1024d579e48bd236feb9cadcc1a0778c6bee7072851797d42c696c1439bc4f7",
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2952980,
+        "sha256": "c56a5016f0d395a7fdac82ae24d2bddbe20a37a8459186b8117b7448bd1c34db"
+      },
+      "results": {
+        "historical_momentum": {
+          "checks": 120,
+          "failures": 16
+        },
+        "collision_3d": {
+          "checks": 191,
+          "failures": 0
+        },
+        "index_2d": {
+          "checks": 42,
+          "failed_scenarios": 0
+        }
+      }
+    },
+    {
+      "label": "operational",
+      "command": [
+        "/usr/bin/python",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/tools/physical/native_collision_operational_005.py",
+        "--cohort",
+        "operational",
+        "--contact-mechanism",
+        "control",
+        "--mode",
+        "capsule-bvh",
+        "--work",
+        "/home/runner/work/_temp/collision-completion-control/work/operational",
+        "--output",
+        "/home/runner/work/_temp/collision-completion-control/evidence/operational",
+        "--target",
+        "/home/runner/work/_temp/collision-completion-control/target",
+        "--cache",
+        "/home/runner/work/_temp/collision-completion-control/cache",
+        "--jobs",
+        "2"
+      ],
+      "actual_exit": 1,
+      "elapsed_s": 51.39170398499999,
+      "status": "COMPLETE_ADVERSE",
+      "report": "operational/operational-observations.json",
+      "report_sha256": "a29b615d77b8b33a3a20b01226b28c362dfa02c7c2fcb97cd6e345434eb3223d",
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2952980,
+        "sha256": "15ff85ad0c317bef93912fab4b604309b492a10f8af44a0699f11150a27bef7e"
+      },
+      "checks": 990,
+      "failures": 56,
+      "incoming_control_failures": 0
+    },
+    {
+      "label": "phase",
+      "command": [
+        "/usr/bin/python",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/tools/physical/native_collision_operational_005.py",
+        "--cohort",
+        "phase",
+        "--contact-mechanism",
+        "control",
+        "--mode",
+        "capsule-bvh",
+        "--work",
+        "/home/runner/work/_temp/collision-completion-control/work/phase",
+        "--output",
+        "/home/runner/work/_temp/collision-completion-control/evidence/phase",
+        "--target",
+        "/home/runner/work/_temp/collision-completion-control/target",
+        "--cache",
+        "/home/runner/work/_temp/collision-completion-control/cache",
+        "--jobs",
+        "2"
+      ],
+      "actual_exit": 1,
+      "elapsed_s": 53.23043765099999,
+      "status": "COMPLETE_ADVERSE",
+      "report": "phase/operational-observations.json",
+      "report_sha256": "1fa89365bea898d677af3ae33392291bd835b4d4b845f6adf827ea79a97204fb",
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2952980,
+        "sha256": "d19bc61ad587d4b107be43436ddf6f331b02c34c186ff415f720725e0c313ab9"
+      },
+      "checks": 1080,
+      "failures": 2,
+      "incoming_control_failures": 0
+    },
+    {
+      "label": "support",
+      "command": [
+        "/usr/bin/python",
+        "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/tools/physical/native_collision_operational_005.py",
+        "--cohort",
+        "support",
+        "--contact-mechanism",
+        "control",
+        "--mode",
+        "capsule-bvh",
+        "--work",
+        "/home/runner/work/_temp/collision-completion-control/work/support",
+        "--output",
+        "/home/runner/work/_temp/collision-completion-control/evidence/support",
+        "--target",
+        "/home/runner/work/_temp/collision-completion-control/target",
+        "--cache",
+        "/home/runner/work/_temp/collision-completion-control/cache",
+        "--jobs",
+        "2"
+      ],
+      "actual_exit": 1,
+      "elapsed_s": 51.534854145,
+      "status": "COMPLETE_ADVERSE",
+      "report": "support/operational-observations.json",
+      "report_sha256": "e59ec49fbacbf209b2c1f8ade1be9d6578c736aa5c51b1c0c5a77d0415f5d1e9",
+      "actual_source_archive": {
+        "path": "actual-native-source.zip",
+        "bytes": 2952980,
+        "sha256": "d7e672377094dbac7ddc6708a24f1d51b57cb39b0a75fa79b2a2fcfc6c3b085d"
+      },
+      "checks": 720,
+      "failures": 72,
+      "incoming_control_failures": 0,
+      "body_order_diagnostics": {
+        "matched_body_order_pairs": 72,
+        "initial_maxima": {
+          "position": 0.0,
+          "velocity": 0.0,
+          "omega": 0.0,
+          "capsule_axis": 2.3162917694996565e-08
+        },
+        "trajectory_maxima": {
+          "position": {
+            "difference": 0.0006573200590128191,
+            "case": "support_s4.5_a0.001_g0.02001_order0_240hz",
+            "tick": 181
+          },
+          "velocity": {
+            "difference": 0.0006010756801431774,
+            "case": "support_s4.5_a0.001_g0.02001_order0_240hz",
+            "tick": 179
+          },
+          "omega": {
+            "difference": 0.0011820729123428464,
+            "case": "support_s4.5_a0.001_g0.02001_order0_240hz",
+            "tick": 181
+          },
+          "capsule_axis": {
+            "difference": 0.0017484431726611314,
+            "case": "support_s4.5_a0.001_g0.02001_order0_60hz",
+            "tick": 31
+          }
+        },
+        "scope": "Unordered physical bodies; capsule endpoint sign is immaterial. Diagnostic differences do not introduce a new acceptance tolerance."
+      }
+    }
+  ],
+  "workflow_run_id": "48835806087",
+  "workflow_run_attempt": "1"
+}

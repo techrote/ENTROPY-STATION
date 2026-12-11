@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "status": "NATIVE_BOUNDED_EVIDENCE_PENDING_BODY_ORDER_REVIEW_AND_ACTUAL_APPLICATION",
+  "source_commit": "940f0587c22e2feaee2da6a50d8003c2095ab6be",
+  "run_id": 48836322707,
+  "artifact_id": 16550757902,
+  "artifact_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48836322707/artifacts/16550757902",
+  "artifact_bytes": 42953706,
+  "artifact_sha256": "f51b126a719720b9ed91fc980233fdb9009b60349bb1ede88e930d5a74d4f769",
+  "receipt_archive": {
+    "path": "ci-narrowed-receipts.zip",
+    "bytes": 326287,
+    "sha256": "fc91747064ec3b5317414689211c8cf1cb782e9d6826a42b617b77e899264d9b"
+  },
+  "qualification": [
+    {
+      "test": "original synchronized native momentum diagnostic",
+      "checks": 120,
+      "failures": 16,
+      "note": "Legacy stock-momentum failures unchanged; this is not the v2 original120 qualification."
+    },
+    {
+      "test": "original 3D collision geometry and indexed discovery",
+      "checks": 191,
+      "failures": 0
+    },
+    {
+      "test": "original 2D indexed discovery",
+      "checks": 42,
+      "failed_scenarios": 0
+    },
+    {
+      "test": "additional capsule surface witness and reciprocal geometry",
+      "checks": 298,
+      "failures": 0
+    },
+    {
+      "test": "original advanced operational collision cohort",
+      "scenarios": 198,
+      "checks": 990,
+      "failures": 45,
+      "reference_control_failures": 56,
+      "reference_empty_failures": 51
+    },
+    {
+      "test": "original phase-boundary collision cohort",
+      "scenarios": 216,
+      "checks": 1080,
+      "failures": 0
+    },
+    {
+      "test": "additional capsule prediction-entry and body-order runtime cohort",
+      "scenarios": 144,
+      "checks": 720,
+      "failures": 0
+    }
+  ],
+  "incoming_control_failures": 0,
+  "new_failed_checks_vs_control_or_empty": 0,
+  "native_comparison": {
+    "original120_20_scenarios_exact": true,
+    "original191_nonparallel128_exact": true,
+    "original191_scope512_steps_exact": true,
+    "discovery_geometric_counts_exact": true,
+    "discovery_counts": [
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 0,
+        "candidate_pairs": 0,
+        "colliders": 0,
+        "layout": "sparse",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 0,
+        "candidate_pairs": 0,
+        "colliders": 1,
+        "layout": "sparse",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 1,
+        "candidate_pairs": 0,
+        "colliders": 2,
+        "layout": "sparse",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 496,
+        "candidate_pairs": 0,
+        "colliders": 32,
+        "layout": "sparse",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 8128,
+        "candidate_pairs": 0,
+        "colliders": 128,
+        "layout": "sparse",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 3,
+        "all_unordered_pairs": 130816,
+        "candidate_pairs": 5,
+        "colliders": 512,
+        "layout": "sparse",
+        "physical_ball_hits": 2,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 7,
+        "all_unordered_pairs": 2096128,
+        "candidate_pairs": 16,
+        "colliders": 2048,
+        "layout": "sparse",
+        "physical_ball_hits": 9,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 0,
+        "candidate_pairs": 0,
+        "colliders": 0,
+        "layout": "dense",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 0,
+        "candidate_pairs": 0,
+        "colliders": 1,
+        "layout": "dense",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 1,
+        "candidate_pairs": 1,
+        "colliders": 2,
+        "layout": "dense",
+        "physical_ball_hits": 1,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 58,
+        "all_unordered_pairs": 496,
+        "candidate_pairs": 134,
+        "colliders": 32,
+        "layout": "dense",
+        "physical_ball_hits": 76,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 743,
+        "all_unordered_pairs": 8128,
+        "candidate_pairs": 1664,
+        "colliders": 128,
+        "layout": "dense",
+        "physical_ball_hits": 921,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 11926,
+        "all_unordered_pairs": 130816,
+        "candidate_pairs": 26254,
+        "colliders": 512,
+        "layout": "dense",
+        "physical_ball_hits": 14328,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 194832,
+        "all_unordered_pairs": 2096128,
+        "candidate_pairs": 423422,
+        "colliders": 2048,
+        "layout": "dense",
+        "physical_ball_hits": 228590,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 0,
+        "candidate_pairs": 0,
+        "colliders": 0,
+        "layout": "opposing_sweeps",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 0,
+        "candidate_pairs": 0,
+        "colliders": 1,
+        "layout": "opposing_sweeps",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 1,
+        "candidate_pairs": 0,
+        "colliders": 2,
+        "layout": "opposing_sweeps",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 0,
+        "all_unordered_pairs": 496,
+        "candidate_pairs": 0,
+        "colliders": 32,
+        "layout": "opposing_sweeps",
+        "physical_ball_hits": 0,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 12,
+        "all_unordered_pairs": 8128,
+        "candidate_pairs": 14,
+        "colliders": 128,
+        "layout": "opposing_sweeps",
+        "physical_ball_hits": 2,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 48,
+        "all_unordered_pairs": 130816,
+        "candidate_pairs": 62,
+        "colliders": 512,
+        "layout": "opposing_sweeps",
+        "physical_ball_hits": 14,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      },
+      {
+        "aabb_false_positive_pairs": 276,
+        "all_unordered_pairs": 2096128,
+        "candidate_pairs": 396,
+        "colliders": 2048,
+        "layout": "opposing_sweeps",
+        "physical_ball_hits": 120,
+        "scope": "same native BVH core; AABB candidate oracle plus exact translational balls; no solver/render timing"
+      }
+    ],
+    "discovery_timing_scope": "Actual per-run timing retained in raw artifact; timing differences are not discovery incompleteness and are not owner-performance qualification."
+  },
+  "remaining": {
+    "actual_application3737": "Not run on this new variant",
+    "cumulative_state_v2_momentum": "Not yet composed",
+    "body_order": "All bounded runtime checks pass; maximum paired state differences remain ~0.126mm position and0.001854rad/s angular velocity after1s, requiring review before selection. No new acceptance tolerance introduced.",
+    "rotation": "No new relative-rotation or gap-continuation selected; independent rotational adverse cases remain."
+  },
+  "selection": "SOURCE_NOT_SELECTED"
+}

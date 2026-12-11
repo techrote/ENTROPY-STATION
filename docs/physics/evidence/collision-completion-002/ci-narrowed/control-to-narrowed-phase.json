@@ -1,0 +1,48 @@
+{
+  "reference": "control",
+  "candidate": "narrowed",
+  "cohort": "phase",
+  "reference_failures": 2,
+  "candidate_failures": 0,
+  "closed_checks": [
+    {
+      "case": "capsule_phase_0.12m_1mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604025363922132,
+      "after_depth_m": 1.9216537475719164e-06
+    },
+    {
+      "case": "capsule_phase_0.12m_1mps_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604084968566908,
+      "after_depth_m": 3.948211669935198e-06
+    }
+  ],
+  "regressed_checks": [],
+  "physical_depth_increases": [
+    {
+      "case": "capsule_phase_0.06m_1mps_240hz",
+      "before_depth_m": 1.6236305236949633e-06,
+      "after_depth_m": 2.934932708753557e-06,
+      "increase_m": 1.3113021850585938e-06
+    },
+    {
+      "case": "capsule_phase_0.04m_1mps_120hz",
+      "before_depth_m": 1.9216537475719164e-06,
+      "after_depth_m": 2.2196769714488696e-06,
+      "increase_m": 2.980232238769531e-07
+    }
+  ],
+  "changed_compact_scenarios": [
+    "capsule_phase_0.0333m_1mps_240hz",
+    "capsule_phase_0.04m_1mps_120hz",
+    "capsule_phase_0.05m_1mps_120hz",
+    "capsule_phase_0.06m_1mps_240hz",
+    "capsule_phase_0.08m_1mps_120hz",
+    "capsule_phase_0.08m_1mps_240hz",
+    "capsule_phase_0.12m_1mps_60hz",
+    "capsule_phase_0.12m_1mps_120hz",
+    "capsule_phase_0.14m_1mps_240hz",
+    "capsule_phase_0.2m_1mps_240hz"
+  ]
+}

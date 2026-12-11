@@ -1,0 +1,60 @@
+{
+  "reference": "control",
+  "candidate": "empty",
+  "cohort": "operational",
+  "reference_failures": 56,
+  "candidate_failures": 51,
+  "closed_checks": [
+    {
+      "case": "capsule_parallel_1mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604025363922132,
+      "after_depth_m": 1.9216537475719164e-06
+    },
+    {
+      "case": "capsule_parallel_1mps_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604084968566908,
+      "after_depth_m": 3.948211669935198e-06
+    },
+    {
+      "case": "capsule_z45_1mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011603965759277357,
+      "after_depth_m": 0.0019953523860336553
+    },
+    {
+      "case": "capsule_skew_x45_1mps_60hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604025363922132,
+      "after_depth_m": 1.430550489178728e-08
+    },
+    {
+      "case": "capsule_skew_x45_1mps_120hz",
+      "check": "unmodified_5mm_exploratory_depth",
+      "before_depth_m": 0.011604025363922132,
+      "after_depth_m": 1.4305504780764977e-08
+    }
+  ],
+  "regressed_checks": [],
+  "depth_increases_in_adverse_physical_cases": [
+    {
+      "case": "capsule_near_parallel_z001_1mps_120hz",
+      "before_depth_m": 0.04599876635587985,
+      "after_depth_m": 0.048517479771563066,
+      "increase_m": 0.002518713415683216
+    },
+    {
+      "case": "capsule_near_parallel_z001_1mps_60hz",
+      "before_depth_m": 0.04600153797186157,
+      "after_depth_m": 0.04667641151370916,
+      "increase_m": 0.0006748735418475871
+    },
+    {
+      "case": "capsule_z15_1mps_60hz",
+      "before_depth_m": 0.02894462204209103,
+      "after_depth_m": 0.0290793260861395,
+      "increase_m": 0.00013470404404847258
+    }
+  ]
+}
