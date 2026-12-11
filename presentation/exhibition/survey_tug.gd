@@ -25,6 +25,7 @@ var _bound_source: String = ""
 var _expected_external: String = ""
 var _quality: String = "balanced"
 var _render_enabled: bool = true
+var _effects_enabled: bool = true
 var _art_frame := Transform3D.IDENTITY
 var _presenter: Node3D
 var _model: Node3D
@@ -101,6 +102,10 @@ func set_render_enabled(value: bool) -> void:
 	# This is effective visibility. Parent retains its requested user toggle and
 	# combines it with Lit/data-view policy; no nozzle descriptor is rewritten.
 	_render_enabled=value
+	_apply_visibility()
+
+func set_effects_enabled(value: bool) -> void:
+	_effects_enabled=value
 	_apply_visibility()
 
 func set_snapshot_period(seconds: float) -> bool:
@@ -200,7 +205,7 @@ func get_statistics() -> Dictionary:
 		"fixture_handoffs":_fixture_handoffs,"accepted_external":_accepted_external,
 		"rejected_external":_rejected_external,"last_rejection":_last_rejection,
 		"tracked_external_sources":_external_fences.size(),"external_source_capacity":MAX_EXTERNAL_SOURCES,
-		"scene_retirements":_retirements,"render_enabled":_render_enabled,"quality":_quality,
+		"scene_retirements":_retirements,"render_enabled":_render_enabled,"effects_enabled":_effects_enabled,"quality":_quality,
 		"model":_model.get_statistics() if is_instance_valid(_model) else {},
 		"pose":_presenter.get_statistics() if is_instance_valid(_presenter) else {},
 		"exhaust":_fx.get_statistics() if is_instance_valid(_fx) else {},
@@ -264,7 +269,7 @@ func _apply_snapshot(snapshot: Dictionary, exhaust: Dictionary) -> Dictionary:
 		_nozzle_local_poses[region_id]=hull.affine_inverse()*nozzle_pose
 		_last_nozzle_snapshots.append(nozzle.duplicate(true))
 		_throttles["main" if region_id=="main_exhaust" else "trim"]=float(event["payload"]["throttle"])
-	_model.set_thruster_levels(float(_throttles["main"]),float(_throttles["trim"]))
+	_apply_model_emission()
 	_sync_nozzles()
 	return {"accepted":true}
 
@@ -312,8 +317,16 @@ func _sync_nozzles() -> void:
 
 func _apply_visibility() -> void:
 	var effective: bool=_active and _render_enabled and not _bound_source.is_empty()
-	if is_instance_valid(_model): _model.set_render_enabled(effective)
-	if is_instance_valid(_fx): _fx.set_enabled(effective)
+	if is_instance_valid(_model):
+		_model.set_render_enabled(effective)
+		_model.set_lamp_enabled(_effects_enabled)
+		_apply_model_emission()
+	if is_instance_valid(_fx): _fx.set_enabled(effective and _effects_enabled)
+
+func _apply_model_emission() -> void:
+	if is_instance_valid(_model):
+		_model.set_thruster_levels(float(_throttles["main"]) if _effects_enabled else 0.0,
+			float(_throttles["trim"]) if _effects_enabled else 0.0)
 
 func _check_external_fence(snapshot: Dictionary) -> String:
 	var source: String=str(snapshot["entity_id"])
