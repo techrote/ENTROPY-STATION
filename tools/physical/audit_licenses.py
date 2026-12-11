@@ -290,6 +290,18 @@ def build(stage, cache_dir=None):
             raise RuntimeError("Pinned upstream source length mismatch: " + path)
         acquired[path] = raw
         write_bytes(staging, "upstream/" + path, raw)
+    native_candidate = None
+    stage_receipt = stage / "physical-stage.json"
+    if stage_receipt.is_file() and json.loads(stage_receipt.read_text(encoding="utf-8")).get("native_candidate"):
+        from native_candidate import verify_native_override
+        receipt = json.loads(stage_receipt.read_text(encoding="utf-8"))
+        verify_native_override(stage, receipt)
+        native_candidate = json.loads((stage / "native-candidate.json").read_text(encoding="utf-8"))
+        build_receipt = json.loads((stage / "native-candidate-build.json").read_text(encoding="utf-8"))
+        if native_candidate.get("wrapper_commit") != upstream["commit"]:
+            raise RuntimeError("Candidate wrapper source is outside this notice inventory")
+        if build_receipt.get("original_cargo_lock_sha256") != digest(acquired["Cargo.lock"]):
+            raise RuntimeError("Candidate original dependency lock is outside this notice inventory")
     write_bytes(staging, "license-sources.lock.json", SOURCE_LOCK.read_bytes())
     packages = tomllib.loads(acquired["Cargo.lock"].decode("utf-8"))["package"]
     registry = [package for package in packages if str(package.get("source", "")).startswith("registry+")]
@@ -340,6 +352,11 @@ the evaluator. license-audit.json records every included byte hash and any
 unresolved obligation. A PASS here certifies source/notice acquisition coverage,
 not legal certification, owner acceptance or independent binary reproducibility.
 """
+    if native_candidate is not None:
+        readme = readme.replace("This directory accompanies the unmodified Godot Rapier native binaries.",
+            "This directory accompanies an explicitly identified research Godot Rapier rebuild.")
+        readme = readme.replace("No covered dependency source was modified for this evaluator.",
+            "NATIVE-CANDIDATE.json and NATIVE-BUILD.json identify any source changes; the separately packaged native-candidate-source directory retains the matching source/patch inventory. The original archives here remain unmodified.")
     write_bytes(staging, "README.md", readme.encode("utf-8"))
     manifest = {
         "schema_version": 1, "status": "FAIL" if unresolved else "PASS",
@@ -347,6 +364,7 @@ not legal certification, owner acceptance or independent binary reproducibility.
         "wrapper_source_commit": upstream["commit"], "registry_crates": len(inventory),
         "expected_registry_crates": len(registry), "license_identifiers": identifiers,
         "scope": source_lock["policy"]["scope"], "unresolved": unresolved,
+        "native_candidate": native_candidate.get("candidate_id") if native_candidate else None,
         "files": {path.relative_to(staging).as_posix(): {"sha256": file_digest(path), "bytes": path.stat().st_size}
                   for path in sorted(staging.rglob("*")) if path.is_file()},
     }

@@ -7,6 +7,8 @@ static func run(lab: Node) -> void:
         await tree.process_frame
     var result := {"suite":"export","checks":6,"failures":0,
         "backend_2d":PhysicsServer2D.get_class(),"backend_3d":PhysicsServer3D.get_class(),
+        "rapier_version_2d":str(PhysicsServer2D.call("get_version")) if PhysicsServer2D.has_method("get_version") else "MISSING",
+        "rapier_version_3d":str(PhysicsServer3D.call("get_version")) if PhysicsServer3D.has_method("get_version") else "MISSING",
         "engine":Engine.get_version_info().string,"is_exported":not OS.has_feature("editor"),
         "scene_initialized":lab.initialized,"actor_authorities":lab.coordinator.active_authorities(lab.PLAYER),
         "physical_dock":lab.ship.docked,"source_scene":"res://scenes/laboratories/physical/expedition.tscn"}

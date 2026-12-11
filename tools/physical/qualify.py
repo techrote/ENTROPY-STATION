@@ -31,6 +31,7 @@ def main() -> int:
     parser.add_argument("--output",type=Path,default=ROOT/"artifacts/physical")
     parser.add_argument("--stage",type=Path)
     parser.add_argument("--cache",type=Path)
+    parser.add_argument("--native-candidate",type=Path,help="Explicit separately built research native manifest")
     parser.add_argument("--suite",action="append")
     parser.add_argument("--adverse-collisions",action="store_true",help="Retain the complete adverse collision cohort with a focused domain lane")
     parser.add_argument("--fixed-fps",type=int,default=0,help="Explicit accelerated fixed-frame experiment; zero retains normal timing")
@@ -44,9 +45,10 @@ def main() -> int:
             "collision_suitability":"NOT_RUN","disposition":"EXPERIMENTAL_DRAFT_HOLD"}
     stage=args.stage or Path(tempfile.mkdtemp(prefix="entropy-qualification-"))
     try:
-        prepared=stage_project(stage,args.engine,args.cache)
+        prepared=stage_project(stage,args.engine,args.cache,args.native_candidate)
         report["source"]=prepared["receipt"]["source"]
         report["dependencies"]=prepared["receipt"]["dependencies"]
+        report["native_candidate"]=prepared["receipt"].get("native_candidate")
         base=[prepared["engine"],"--headless","--path",str(stage)]
         imported=run_logged(base+["--editor","--import"],args.output/"import.log")
         report["import"]=imported
@@ -56,6 +58,23 @@ def main() -> int:
         else:
             report["import_metadata"]=record_import_metadata(stage)
             report["stage_integrity"]=verify_stage(stage)
+            if prepared["receipt"].get("native_candidate"):
+                native=json.loads((stage/"native-candidate.json").read_text(encoding="utf-8"))
+                expected=native["runtime_version"]
+                report["native_identity"]=[]
+                for mode in ("editor","runtime"):
+                    flags=["--editor"] if mode=="editor" else []
+                    row=run_logged(base+flags+["--script","res://tests/physical/native_candidate_identity.gd","--","--expected-native-version="+expected],
+                                   args.output/("native-identity-"+mode+".log"),timeout=120,abort_on_script_error=True)
+                    text=(args.output/row["log"]).read_text(encoding="utf-8",errors="replace")
+                    markers=[line.split("ES_NATIVE_IDENTITY ",1)[1] for line in text.splitlines() if "ES_NATIVE_IDENTITY " in line]
+                    result=json.loads(markers[0]) if len(markers)==1 else {}
+                    row["result"]=result
+                    row["pass"]=bool(not row["returncode"] and not row["script_errors"] and result.get("checks")==5 and result.get("failures")==0
+                                     and result.get("version_2d")==expected and result.get("version_3d")==expected
+                                     and result.get("editor_hint")==(mode=="editor"))
+                    report["native_identity"].append(row)
+                    if not row["pass"]: report["failures"].append("native_identity_"+mode)
             timing=["--fixed-fps",str(args.fixed_fps)] if args.fixed_fps else []
             for suite in sorted(wanted):
                 path=stage/"tests/physical"/SUITE_FILES.get(suite,suite+"_test.gd")

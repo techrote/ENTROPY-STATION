@@ -13,6 +13,7 @@ from install_dependencies import install_templates
 import audit_licenses
 from run_lab import stage_project,run_logged,record_import_metadata,sha256,ROOT
 from stage_integrity import verify_stage
+from native_candidate import verify_native_override
 
 def namespace_export_libraries(stage: Path, dependencies: dict) -> list[dict]:
     ledger=stage/"export-library-layout.json"
@@ -23,6 +24,8 @@ def namespace_export_libraries(stage: Path, dependencies: dict) -> list[dict]:
                 raise RuntimeError("Previously namespaced dependency changed: "+row["export_path"])
         return rows
     expected={x["path"]:x["sha256"] for x in dependencies["installed_files"]}
+    if (stage/"physical-stage.json").is_file():
+        expected.update(verify_native_override(stage,json.loads((stage/"physical-stage.json").read_text(encoding="utf-8"))))
     rows=[]
     for dimension in ("2d","3d"):
         directory=stage/"addons"/("godot-rapier"+dimension)
@@ -52,7 +55,7 @@ def write_zip(source: Path, target: Path) -> None:
             if path.is_file(): archive.write(path,"EntropyStation/"+path.relative_to(source).as_posix())
 
 
-def valid_exported_result(result: dict, engine_version: str) -> bool:
+def valid_exported_result(result: dict, engine_version: str, native_version: str|None = None) -> bool:
     # Engine.get_version_info().string uses the API form "4.7.2-stable
     # (official)"; the startup banner uses "4.7.2.stable.official". Comparing
     # those different representations rejected a real, clean exported run.
@@ -69,6 +72,7 @@ def valid_exported_result(result: dict, engine_version: str) -> bool:
         and result.get("backend_2d")=="RapierPhysicsServer2D"
         and result.get("backend_3d")=="RapierPhysicsServer3D"
         and result.get("engine")==expected_version
+        and (native_version is None or (result.get("rapier_version_2d")==native_version and result.get("rapier_version_3d")==native_version))
     )
 
 def main() -> int:
@@ -76,6 +80,7 @@ def main() -> int:
     parser.add_argument("--engine",default="4.7.2-stable",choices=["4.7.2-stable","4.8-stable"])
     parser.add_argument("--stage",type=Path)
     parser.add_argument("--cache",type=Path)
+    parser.add_argument("--native-candidate",type=Path,help="Explicit separately built research native manifest")
     parser.add_argument("--output",type=Path,default=ROOT/"artifacts/portable")
     args=parser.parse_args()
     target={"Linux":"linux","Windows":"windows"}.get(platform.system())
@@ -88,9 +93,11 @@ def main() -> int:
     if (stage/"physical-stage.json").is_file():
         staged=json.loads((stage/"physical-stage.json").read_text(encoding="utf-8"))
         if staged["engine_version"]!=args.engine: raise ValueError("Stage engine mismatch")
+        if args.native_candidate is not None and staged.get("native_candidate",{}).get("manifest_sha256")!=sha256(args.native_candidate):
+            raise ValueError("Existing stage differs from requested native candidate")
         engine=staged["dependencies"]["engine_path"]
     else:
-        prepared=stage_project(stage,args.engine,cache)
+        prepared=stage_project(stage,args.engine,cache,args.native_candidate)
         staged=prepared["receipt"]
         engine=prepared["engine"]
     report={"schema_version":1,"status":"RUNNING","platform":target,"engine":args.engine,"source":staged["source"],
@@ -170,6 +177,7 @@ def main() -> int:
             raise RuntimeError("Packaged dependency notice manifest changed")
         shutil.copy2(stage/"artifacts/physical/Godot-embedded-notices.txt",notices/"Godot-embedded-notices.txt")
         provenance={"schema_version":1,"source":staged["source"],"engine":args.engine,"dependency_receipt":staged["dependencies"],
+                    "native_candidate":staged.get("native_candidate"),
                     "templates":report["templates"],"native_library_layout":report["native_library_layout"],
                     "generated_configuration":staged.get("generated_configuration",{}),
                     "configuration_layout":json.loads((stage/"export-project-layout.json").read_text(encoding="utf-8")),
@@ -177,6 +185,10 @@ def main() -> int:
                     "generated_project_sha256":sha256(stage/"project.godot"),"generated_export_presets_sha256":sha256(stage/"export_presets.cfg"),
                     "disposition":"EXPERIMENTAL_DRAFT_HOLD","owner_acceptance":"NOT_RUN"}
         (product/"PROVENANCE.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
+        if staged.get("native_candidate"):
+            shutil.copy2(stage/"native-candidate.json",product/"NATIVE-CANDIDATE.json")
+            shutil.copy2(stage/"native-candidate-build.json",product/"NATIVE-BUILD.json")
+            shutil.copytree(stage/"native-candidate-sources",notices/"native-candidate-source")
         shutil.copy2(stage/"physical-source-files.json",product/"SOURCE-FILES.json")
         if target=="windows":
             (product/"000PLAY.bat").write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nstart "" /wait "%~dp0EntropyStation.exe" %*\r\n')
@@ -216,7 +228,10 @@ def main() -> int:
         if len(markers)!=1: raise RuntimeError("Expected exactly one exported-main marker: "+log[-4000:])
         result=json.loads(markers[0])
         report["exported_result"]=result
-        valid=valid_exported_result(result,args.engine)
+        native_version=None
+        if staged.get("native_candidate"):
+            native_version=json.loads((stage/"native-candidate.json").read_text(encoding="utf-8"))["runtime_version"]
+        valid=valid_exported_result(result,args.engine,native_version)
         if smoke["returncode"] or smoke["script_errors"] or not valid: raise RuntimeError("Actual extracted main-scene qualification failed: "+log[-4000:])
         report.update(payload_files_verified=len(payload),extracted_from_zip=True,extracted_path_contains_spaces=True,status="PASS")
         (product/"EXPORT-QUALIFICATION.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")

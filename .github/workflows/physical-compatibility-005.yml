@@ -1,0 +1,89 @@
+name: ES-PHYSICAL-005 Godot 4.8 native compatibility
+on:
+  push:
+    branches: [renaissance/physical-backend-005]
+    paths:
+      - ".github/workflows/physical-compatibility-005.yml"
+      - "tools/physical/native_compatibility_005.py"
+      - "tools/physical/native_candidate.py"
+      - "tools/physical/qualify.py"
+      - "tools/physical/package_evaluator.py"
+      - "tools/physical/stage_integrity.py"
+      - "tools/physical/audit_licenses.py"
+      - "tests/physical/native_candidate_identity.gd"
+      - "tests/physical/export_smoke.gd"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-physical-compatibility-005-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+jobs:
+  compatibility:
+    name: API-custom 4.8 / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify substitution and packaging invariants
+        run: |
+          python tools/validate_foundation.py
+          python -m compileall -q tools/physical tests/physical
+          python -m unittest discover -s tests/physical -p "test_*.py" -q
+      - name: Preserve the unchanged stock editor control
+        continue-on-error: true
+        run: python tools/physical/qualify.py --engine 4.8-stable --suite engine --stage "${{ runner.temp }}/es-48-stock-stage" --cache "${{ runner.temp }}/es-compat-cache" --output artifacts/compatibility/stock
+      - name: Install exact Rust compiler
+        run: rustup toolchain install 1.94.0 --profile minimal
+      - name: Install Linux binding generator
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libclang-dev clang
+      - name: Select hosted Windows binding generator
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $clangPath = Join-Path $env:ProgramFiles 'LLVM/bin'
+          if (-not (Test-Path (Join-Path $clangPath 'libclang.dll'))) { throw 'Hosted libclang.dll absent' }
+          "LIBCLANG_PATH=$clangPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Build distinct runtime and documented editor libraries in both dimensions
+        run: python tools/physical/native_compatibility_005.py --engine 4.8-stable --work "${{ runner.temp }}/es-48-native" --cache "${{ runner.temp }}/es-compat-cache" --output artifacts/compatibility/native --profile release --jobs 2
+      - name: Qualify actual editor/runtime identities and the complete physical application
+        run: python tools/physical/qualify.py --engine 4.8-stable --native-candidate artifacts/compatibility/native/native-candidate.json --stage "${{ runner.temp }}/es-48-candidate-stage" --cache "${{ runner.temp }}/es-compat-cache" --output artifacts/compatibility/candidate
+      - name: Export and execute the actual extracted candidate
+        if: ${{ !cancelled() && hashFiles('artifacts/compatibility/native/native-candidate.json') != '' }}
+        run: python tools/physical/package_evaluator.py --engine 4.8-stable --native-candidate artifacts/compatibility/native/native-candidate.json --stage "${{ runner.temp }}/es-48-export-stage" --cache "${{ runner.temp }}/es-compat-cache" --output artifacts/compatibility/portable
+      - name: Report capability boundaries
+        if: always()
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          root=Path('artifacts/compatibility')
+          rows=[]
+          for label,path in [('stock editor','stock/qualification.json'),('native build','native/native-build.json'),('candidate application','candidate/qualification.json'),('actual extracted export','portable/export-qualification.json')]:
+              p=root/path
+              result=json.loads(p.read_text(encoding='utf-8')) if p.is_file() else {}
+              rows.append({'capability':label,'status':result.get('status','NOT_COMPLETED'),'failures':result.get('failures'),'collision_suitability':result.get('collision_suitability')})
+          root.mkdir(parents=True,exist_ok=True)
+          (root/'compatibility-index.json').write_text(json.dumps({'disposition':'EXPERIMENTAL_DRAFT_HOLD','source_commit':os.environ['GITHUB_SHA'],'rows':rows,'owner_hardware_acceptance':'NOT_RUN'},indent=2)+'\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out:
+              out.write('## Godot 4.8 compatibility — Draft/HOLD\n\n')
+              for row in rows: out.write('- '+row['capability']+': **'+str(row['status'])+'**\n')
+              out.write('\nCollision and momentum failure evidence remains separate. Compatibility success is not physical backend closure or owner acceptance.\n')
+      - name: Preserve native sources, build identities, failures and portable evaluator
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-005-compatibility-${{ matrix.os }}
+          path: artifacts/compatibility
+          if-no-files-found: error
+          retention-days: 30
