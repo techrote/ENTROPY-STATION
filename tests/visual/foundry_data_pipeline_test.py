@@ -139,6 +139,24 @@ class DataTests(unittest.TestCase):
         self.assertEqual((self.path / "project.godot").read_text(), "original project settings")
 
 
+    def test_dangling_staging_symlink_cannot_redirect_writes(self):
+        png8(self.path / "normal.png")
+        victim = self.path / "must-not-be-created.txt"
+        staging = self.path / "normal.png.import.pending"
+        staging.symlink_to(victim)
+        self.assertTrue(staging.is_symlink())
+        self.assertFalse(staging.exists())
+        manifest = {"schema_version":1,"environment_id":"test","projection":"side","extent_m":[2,2],
+                    "layers":[{"id":"layer","depth_m":0,"order":0,"albedo":"res://normal.png","alpha_mode":"opaque","parallax":1}],
+                    "colliders":[],"anchors":[]}
+        descriptor = self.path / "environment.json"
+        descriptor.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "symlink metadata staging path"):
+            presets.apply(self.path, [descriptor])
+        self.assertFalse(victim.exists())
+        self.assertFalse((self.path / "normal.png.import").exists())
+
+
 ENGINE_SCRIPT = '''extends SceneTree
 func _initialize():
 \tvar report = {"engine":Engine.get_version_info(), "images":[]}

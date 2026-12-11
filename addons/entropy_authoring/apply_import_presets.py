@@ -123,7 +123,7 @@ def apply(project, manifests, check=False):
         changed = updated != source
         if changed and not check:
             pending = metadata.with_suffix(metadata.suffix + ".pending")
-            if pending.exists() and pending.is_symlink():
+            if pending.is_symlink():
                 raise ValueError("refusing symlink metadata staging path")
             pending.write_text(updated)
             pending.replace(metadata)
