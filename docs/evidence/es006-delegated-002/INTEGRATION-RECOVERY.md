@@ -24,3 +24,15 @@ Exactly three actual specialists own artwork/provenance, machinery/persistence, 
 Selected portfolio: Low-Bell Bunks, Inversion Clinic, White Keel Yard, Brine Conservatory, Cartographer's Wake; all five original ES-002 environments preserved. Pale Switchyard and Breath Cistern are separate studies. Godot 4.7.2 remains selected. Built-in traversal collision is explicitly a laboratory fixture, not mission 004/Rapier acceptance.
 
 Fresh receipts and final source identities are separate from historical files. Never transfer an earlier pass to modified source. The Windows and Linux workflow retains exact source, official engine, package and fresh-launcher receipts. Owner-hardware performance remains pending.
+
+
+## Publication checkpoint: canonical imports and authoring
+
+This checkpoint publishes all recovered and corrected integration source, canonical
+ES002 import presets, indexed study assets, package-authoring paths and actual
+native editor evidence before final qualification. The principal product remains
+Draft/HOLD. Endpoint machinery renders pass, but review identified conservative
+partial-travel gate thresholds that can outlast visible aperture obstruction.
+Geometrically derived clearance admission and its three-gate fresh-process test
+are pending as a separate corrective checkpoint. No final package acceptance is
+claimed by this checkpoint.

@@ -60,6 +60,16 @@ Machinery commands are requests. Accepted fixture commands produce bounded, vers
 
 F5 writes a versioned local **laboratory session**; F9 restores it. The session includes the selected location and per-location actor/machinery state. It is bound to the catalogue fingerprint and validated before admission. It is not a mission-003 world-save file. The separate machinery-study collection uses a separate session file.
 
+## A short first evaluation
+
+Start with the ordinary launcher in **Low-Bell Bunks**. Walk right with **D** until the interaction cue names the privacy curtain, then press **F**. The curtain moves independently and the registered passage becomes traversable only when its accepted pose clears the route. Save with **F5** while standing at the opened passage. Step back clear of the opening, close the curtain from the laboratory, then press **F9**: the saved opening, collision and actor position should return together. Walk through and use the exit interaction to reach the clinic.
+
+In **Inversion Clinic**, follow the rug toward the divider and use **F** at its control. The frame and insert travel together along the visible rail; the passage through its original footprint clears and leads to **White Keel Yard**. There, operate the crane and inspect the fixed pedestal, articulated booms, cylinder and hook. The crane demonstrates independent motion; the onward route does not require an invented crane puzzle. Continue to **Brine Conservatory** to compare dry/frost presentation and **Cartographer’s Wake** to cycle the instrument’s clear, smoked and opaque insert.
+
+For a quick two-to-three-minute mechanism review, **Q/E** or the location selector can move directly between these scenes. Open **F1 → Machinery studies** (or the supplied **MACHINERY_STUDIES** launcher) for the powered mirror and pressure membrane. In the mirror study, operate it to align the receiver, toggle power off and on, and observe the receiver response. In the membrane study, an initial pressure difference rejects actuation; use **Equalize** and then operate it. The visible membrane lifts clear of the actor route. Pressure interlocks movement and remains an indicated fault; a fully retracted aperture does not contain an invisible wall. These two studies remain explicit controlled fixtures, separate from the five production locations.
+
+**ORIGINAL_EXHIBITION_002** opens the five retained original environments. Their original movement and passage controls are shown in that exhibition. Use its supplied launcher when comparing against the new atlas.
+
 ## Record hardware observations
 
 Close other demanding applications, then run **RUN_BENCHMARK.bat** on Windows or **RUN_BENCHMARK.sh** on Linux. The default run distributes **300 seconds of total dwell across the five locations**, with warm-up and transitions adding to elapsed time. It moves the collision fixture and actuates machinery while recording the real adapter and renderer.
@@ -83,7 +93,7 @@ Escape cancels and preserves the completed observation history. A cancelled run 
 
 ## Author a location
 
-**OPEN_AUTHORING** opens the included project in the included Godot editor. Enable **SpatialWorkbench** under Project Settings → Plugins. Its dock loads a spatial sidecar, displays the original source plate and registered geometry, and supports point placement, validation, undo/redo and explicit saving. Keep your working copy separate from an unmodified evaluation archive when authoring.
+**OPEN_AUTHORING** opens the included project in the included Godot editor. Enable **SpatialWorkbench** under Project Settings → Plugins. The **Spatial006** dock loads a spatial sidecar, displays the original source plate and registered geometry, and supports point placement, validation, undo/redo and explicit saving. The **Packages006** dock validates the selected environment, machinery and spatial sidecars together; it offers native 1:1 source/component views, alpha coverage, clean backing and available auxiliary maps, fractional source-pixel pivot editing, machinery JSON, undo/redo and explicit metadata saving. Missing auxiliary channels stay visibly unavailable. The original PNG bytes are never rewritten by metadata editing. Both docks reject externally changed save destinations rather than overwriting newer work. Keep your working copy separate from an unmodified evaluation archive when authoring.
 
 See `project/presentation/spatial_006/README.md` for route/geometry authoring, `project/presentation/machinery_006/README.md` and `project/docs/006/machinery-contract.md` for presentation-state integration, and `project/art_source/006-FOUNDRY.md` for source layers, backing and auxiliary-map provenance.
 

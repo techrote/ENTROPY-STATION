@@ -126,6 +126,11 @@ It advances every generation, clears request deduplication history and emits fre
 snapshots. Root session storage adds atomic file replacement and actor fixture state.
 This proves laboratory restoration, not a completed expedition/gameplay save.
 
+The laboratory authority retains a process-wide generation high-water mark. Successful configuration and restoration reserve a generation newer than every previous fixture lifetime, so repeatedly loading the same older save cannot resurrect a delayed command. A saved generation also participates in the maximum after a fresh process starts. Validation probes may advance this process-local counter but do not mutate live scene state. A complete save with inconsistent derived flags is recalculated: a closed actuator cannot admit traversal because its saved `passable` flag says true, and an open membrane with a declared differential above 3,000 Pa retains both its visible opening and physical clearance. Pressure interlocks actuation; it does not create an invisible obstacle in an empty aperture. The habitat authority owns the consequences of an unsafe open boundary.
+
+Session restoration validates the staged saved actor against the staged saved machinery collision state before replacing the live scene. The retiring world's bodies are excluded from that candidate admission check; an invalid candidate preserves the active scene. The physical corridor binding remains the spatial sidecar's explicit responsibility—`passable` alone does not invent an obstacle.
+
+
 ## Images, coverage and calibration
 
 All source plates keep their original dimensions. Common-alpha colour transitions
@@ -170,7 +175,7 @@ own legality checks and completed values instead of inheriting these rules.
 | Brine material | Toggle or a frost fraction advances the colour condition while retaining one common coverage mask. | No mass, temperature or water inventory is created. A disabled or removed fixture cannot accept actuation. |
 | Cartographer / clinical glass | Cycle chooses one declared endpoint, immediately published as completed insert state. | Authoring rejects undeclared endpoint states. The fixture does not infer material optics from alpha. |
 | Pale mirror study | Toggle targets an authored 0.28 rad angle. Within 0.035 rad, available power enables the receiver state and its visible indicator. | Power loss or damage disables the receiver, including while the mirror remains aligned. This is an angle condition, not ray-traced reflection. |
-| Breath membrane study | Equalize sets the declared differential to zero; completed retraction opens the declared boundary and fixture gate. | Above 3,000 Pa, actuation is refused. Initial differential is 20,000 Pa. A refused request leaves the accepted pose unchanged; no gas transfer is simulated. |
+| Breath membrane study | Equalize sets the declared differential to zero; completed retraction opens the declared boundary and fixture gate. | Above 3,000 Pa, actuation is refused. Initial differential is 20,000 Pa. A refused request leaves the accepted pose unchanged. An already open or removed membrane remains physically passable even with unsafe pressure; no invisible pressure barrier or gas transfer is simulated. |
 
 The actual rendered studies gate verifies both the accepted and refused paths.
 The first receiver capture exposed an unshaded-material presentation defect:

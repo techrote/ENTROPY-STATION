@@ -44,7 +44,7 @@ func run() -> void:
 	check("redo_restores_pivot_edit", dock.get_package_state().machinery == state.machinery)
 	var editor := dock.find_child("MachineryPackageDocument", true, false) as TextEdit
 	editor.text = "{broken"
-	var destination := output.get_base_dir().path_join("roundtrip-machinery.json")
+	var destination := ProjectSettings.localize_path(output.get_base_dir()).path_join("roundtrip-machinery.json")
 	if FileAccess.file_exists(destination): DirAccess.remove_absolute(destination)
 	dock.find_child("MachinerySavePath", true, false).text = destination
 	check("invalid_pending_json_cannot_save_or_replace_working_copy", not dock.save_metadata().ok and not FileAccess.file_exists(destination) and dock.get_package_state().machinery == state.machinery)

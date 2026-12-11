@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -23,6 +24,7 @@ directories = ['addons/environment_authoring_006', 'addons/entropy_authoring',
                'content/environments_006', 'content/spatial_006']
 files = [source for directory in directories for source in (project/directory).rglob('*')
          if source.is_file() and not source.name.endswith('.import')]
+files.append(project/'presentation/exhibition/preview_actor.gd')
 identities=[]
 for source in files:
  relative=source.relative_to(project);target=isolated/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
@@ -35,13 +37,17 @@ shutil.copy2(project/'tests/spatial006/editor_probe.gd',probe/'probe.gd')
 env=os.environ.copy();env['ES006_SPATIAL_PROBE_ACTIVE']='0'
 with (output/'import.log').open('w') as log:
  imported=subprocess.run([a.godot,'--headless','--path',str(isolated),'--editor','--import','--quit'],stdout=log,stderr=subprocess.STDOUT,env=env,timeout=120)
-if imported.returncode:raise SystemExit('Isolated editor import failed; see import.log')
+error_markers = re.compile(r'^(?:SCRIPT ERROR:|SHADER ERROR:|ERROR:)', re.MULTILINE)
+if imported.returncode or error_markers.search((output/'import.log').read_text()):
+    raise SystemExit('Isolated editor import failed or emitted an engine error; see import.log')
 env['ES006_SPATIAL_PROBE_ACTIVE']='1';env['ES006_SPATIAL_PROBE_OUTPUT']=str(output)
 command=[a.godot,'--path',str(isolated),'--editor','--audio-driver','Dummy','--rendering-method','forward_plus','--rendering-driver','vulkan','--resolution','1920x1080']
 if a.runner:command=[sys.executable,str(a.runner.resolve())]+command
 with (output/'editor.log').open('w') as log:
  result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,env=env,timeout=180)
+editor_errors = error_markers.findall((output/'editor.log').read_text())
 report_path=output/'editor.json'
+report = {}
 if report_path.exists():
  report=json.loads(report_path.read_text());print('Native spatial editor:',report['passed'],'passed;',report['failed'],'failed')
 else:print('Native editor did not produce a receipt; inspect',output/'editor.log')
@@ -50,4 +56,8 @@ from validate_spatial import inspect
 saved_validation=inspect(isolated/'edited-layout.json',isolated,True)
 (output/'saved-file-validation.json').write_text(json.dumps(saved_validation,indent=2)+'\n')
 print('Saved editor file structural validation:',saved_validation['ok'])
-raise SystemExit(result.returncode or (0 if saved_validation['ok'] else 1))
+if editor_errors:
+    print('Native editor emitted', len(editor_errors), 'engine error markers; qualification rejected.')
+passed = (result.returncode == 0 and not editor_errors and report.get('failed') == 0
+          and report.get('passed', 0) > 0 and saved_validation['ok'])
+raise SystemExit(0 if passed else 1)
