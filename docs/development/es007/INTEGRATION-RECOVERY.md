@@ -34,3 +34,9 @@ Those worktrees became unavailable during the executor interruption. The replace
 CI run `48899478691` qualified both platforms at that preview source. The Windows inner ZIP SHA256 is `198a5070640066cd84c9e8b1e177ad1e26203081c3c97573e2d3d2313952887d` (215,813,036 bytes); the Linux inner ZIP is `25d4f5227444b7486f9332fb34a88417a183a4189aa63a7211b3467f547efd54` (207,601,738 bytes). These identities apply only to that preview, not later source. The extracted-launch receipts are explicitly headless.
 
 The following candidate adds the environmental specialist's `93947ea6` presentation-only corrections, a completed-restore FX baseline and `windows_graphics_probe.py`. The probe invokes the extracted `000PLAY.bat` with the ordinary OpenGL compatibility renderer and default quality, attempts a 1920×1080 capture within45 seconds, and preserves actual renderer/error evidence. It does not equate hosted graphics support with owner hardware acceptance. Final packaging reruns exact-source gates; do not relabel the preview archive.
+
+## Frozen owner product and completed delivery
+
+Selected product 43b3a6afaabc6ab0467498ec7a5669b39b9270c5 / tree 19085a229d6357552a4064945182aa8489a0b08c passed both exact-source native CI jobs and the complete 1920×1080 software-rendered route. Both inner portable ZIPs were saved for direct owner access and independently audited. Later admission commits change only documentation/evidence. ADMISSION-007.md and evidence/final-43b3a6af/DELIVERY-INDEX.json are the final recovery entry points. Main and previous001–006 products remain untouched.
+
+Windows software graphical startup completed, but its actual 1028×578 PNG does not qualify the requested 1080p capture. Keep this D019 result distinct from native launcher success and owner hardware acceptance. The final render evidence is frozen on evidence/es007-art-43b3a6af at 71b90be5631af7bb6579225e4bf355663ee1f706.

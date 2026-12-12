@@ -1,0 +1,275 @@
+[
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://art_source/reclamation/bake_material_channels.gd"
+    ],
+    "returncode": 0,
+    "seconds": 28.081693171999994,
+    "errors": [],
+    "log": "bake-material-channels.log",
+    "passed": true,
+    "name": "bake-material-channels"
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "/home/runner/work/_temp/ES007 product/project/tools/reclamation/configure_material_channels.py",
+      "--project",
+      "/home/runner/work/_temp/ES007 product/project"
+    ],
+    "returncode": 0,
+    "seconds": 0.0642130030000061,
+    "errors": [],
+    "log": "configure-material-channels.log",
+    "passed": true,
+    "name": "configure-material-channels"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--editor",
+      "--import",
+      "--quit"
+    ],
+    "returncode": 0,
+    "seconds": 14.012059775999987,
+    "errors": [],
+    "log": "source-import.log",
+    "passed": true,
+    "name": "source-import"
+  },
+  {
+    "command": [
+      "/usr/bin/python",
+      "/home/runner/work/_temp/ES007 product/project/tools/reclamation/manifest_material_channels.py",
+      "--project",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--output",
+      "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/derived-material-channels.json"
+    ],
+    "returncode": 0,
+    "seconds": 0.1646272919999916,
+    "errors": [],
+    "log": "derived-material-manifest.log",
+    "passed": true,
+    "name": "derived-material-manifest"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://tests/reclamation/infrastructure_test.gd"
+    ],
+    "returncode": 0,
+    "seconds": 0.2648815330000076,
+    "errors": [],
+    "log": "infrastructure.log",
+    "passed": true,
+    "name": "infrastructure"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://tests/reclamation/physics_qualification_007.gd",
+      "--",
+      "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/physics.json",
+      "43b3a6afaabc6ab0467498ec7a5669b39b9270c5"
+    ],
+    "returncode": 0,
+    "seconds": 0.9663234020000004,
+    "errors": [],
+    "log": "physical-actors.log",
+    "passed": true,
+    "name": "physical-actors"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://tests/reclamation/default_approach_007.gd",
+      "--",
+      "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/default-approach.json"
+    ],
+    "returncode": 0,
+    "seconds": 3.522120455999996,
+    "errors": [],
+    "log": "default-body-axis-approach.log",
+    "passed": true,
+    "name": "default-body-axis-approach"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://tests/reclamation/keyboard_routing.gd",
+      "--",
+      "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/keyboard.json"
+    ],
+    "returncode": 0,
+    "seconds": 1.768795400000002,
+    "errors": [],
+    "log": "keyboard-routing.log",
+    "passed": true,
+    "name": "keyboard-routing"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://tests/reclamation/configuration_ui_007.gd",
+      "--",
+      "--output=/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/configuration-ui"
+    ],
+    "returncode": 0,
+    "seconds": 2.6213142139999945,
+    "errors": [],
+    "log": "configuration-ui.log",
+    "passed": true,
+    "name": "configuration-ui"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://tests/reclamation/route_qualification.gd",
+      "--",
+      "--output=/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/route.json"
+    ],
+    "returncode": 0,
+    "seconds": 18.957810608000003,
+    "errors": [],
+    "log": "cumulative-route.log",
+    "passed": true,
+    "name": "cumulative-route"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://tests/reclamation/district_contact_review_007.gd",
+      "--",
+      "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/route-completed-save.json",
+      "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/district-contacts.json"
+    ],
+    "returncode": 0,
+    "seconds": 9.886913567999997,
+    "errors": [],
+    "log": "district-contacts.log",
+    "passed": true,
+    "name": "district-contacts"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://tests/reclamation/fx_qualification_007.gd"
+    ],
+    "returncode": 0,
+    "seconds": 0.9166000030000134,
+    "errors": [],
+    "log": "causal-visual-fx.log",
+    "passed": true,
+    "name": "causal-visual-fx"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--",
+      "--es007-smoke",
+      "--es007-seconds=5",
+      "--es007-report=/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/ordinary-launch.json"
+    ],
+    "returncode": 0,
+    "seconds": 6.330266651000002,
+    "errors": [],
+    "log": "ordinary-launch.log",
+    "passed": true,
+    "name": "ordinary-launch"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/es007-runtime-cache/engine-linux/Godot_v4.7.2-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/home/runner/work/_temp/ES007 product/project",
+      "--script",
+      "res://tools/reclamation/write_notices.gd",
+      "--",
+      "/home/runner/work/_temp/ES007 product/GODOT-AND-DEPENDENCY-NOTICES.txt"
+    ],
+    "returncode": 0,
+    "seconds": 0.21471987500000012,
+    "errors": [],
+    "log": "engine-notices.log",
+    "passed": true,
+    "name": "engine-notices"
+  },
+  {
+    "command": [
+      "/home/runner/work/_temp/Extracted linux evaluator 43b3a6afaabc/000PLAY.sh",
+      "--headless",
+      "--",
+      "--es007-smoke",
+      "--es007-seconds=5",
+      "--es007-report=/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/artifacts/es007/extracted-launch.json"
+    ],
+    "returncode": 0,
+    "seconds": 6.331498364999987,
+    "errors": [],
+    "log": "extracted-launcher.log",
+    "passed": true,
+    "name": "extracted-launcher"
+  }
+]

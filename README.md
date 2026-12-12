@@ -26,11 +26,15 @@ For a source checkout, use Godot4.7.2 and install the pinned Rapier2D dependency
 
 ```sh
 python3 tools/reclamation/install_runtime.py --no-engine
+godot --headless --path . --script res://art_source/reclamation/bake_material_channels.gd
+python3 tools/reclamation/configure_material_channels.py --project .
 godot --headless --path . --editor --import --quit
 godot --path .
 ```
 
 The ordinary renderer is GL Compatibility with native transparent art, smooth layered parallax and live graphical augmentation. Gameplay remains planar. `tools/reclamation/evaluate.py` stages the exact committed tree, qualifies the native route and extracts and launches the portable package independently. Software rendering and CI are reported separately from owner hardware and control-feel acceptance.
+
+The [ES007 admission record](docs/development/es007/ADMISSION-007.md) identifies the frozen 43b3 product, exact portable hashes, native/rendered evidence, ordinary walkthrough and remaining owner evaluation. Later documentation commits do not relabel those ZIPs.
 
 ## ES-FOUNDATION-000 (historical bootstrap)
 

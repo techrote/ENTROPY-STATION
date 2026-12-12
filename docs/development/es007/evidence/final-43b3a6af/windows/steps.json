@@ -1,0 +1,294 @@
+[
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://art_source/reclamation/bake_material_channels.gd"
+    ],
+    "returncode": 0,
+    "seconds": 28.389999999999986,
+    "errors": [],
+    "log": "bake-material-channels.log",
+    "passed": true,
+    "name": "bake-material-channels"
+  },
+  {
+    "command": [
+      "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "D:\\a\\_temp\\ES007 product\\project\\tools\\reclamation\\configure_material_channels.py",
+      "--project",
+      "D:\\a\\_temp\\ES007 product\\project"
+    ],
+    "returncode": 0,
+    "seconds": 0.046999999999997044,
+    "errors": [],
+    "log": "configure-material-channels.log",
+    "passed": true,
+    "name": "configure-material-channels"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--editor",
+      "--import",
+      "--quit"
+    ],
+    "returncode": 0,
+    "seconds": 28.5,
+    "errors": [],
+    "log": "source-import.log",
+    "passed": true,
+    "name": "source-import"
+  },
+  {
+    "command": [
+      "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "D:\\a\\_temp\\ES007 product\\project\\tools\\reclamation\\manifest_material_channels.py",
+      "--project",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--output",
+      "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\derived-material-channels.json"
+    ],
+    "returncode": 0,
+    "seconds": 0.20300000000000296,
+    "errors": [],
+    "log": "derived-material-manifest.log",
+    "passed": true,
+    "name": "derived-material-manifest"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://tests/reclamation/infrastructure_test.gd"
+    ],
+    "returncode": 0,
+    "seconds": 0.4070000000000107,
+    "errors": [],
+    "log": "infrastructure.log",
+    "passed": true,
+    "name": "infrastructure"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://tests/reclamation/physics_qualification_007.gd",
+      "--",
+      "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\physics.json",
+      "43b3a6afaabc6ab0467498ec7a5669b39b9270c5"
+    ],
+    "returncode": 0,
+    "seconds": 1.4209999999999923,
+    "errors": [],
+    "log": "physical-actors.log",
+    "passed": true,
+    "name": "physical-actors"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://tests/reclamation/default_approach_007.gd",
+      "--",
+      "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\default-approach.json"
+    ],
+    "returncode": 0,
+    "seconds": 6.25,
+    "errors": [],
+    "log": "default-body-axis-approach.log",
+    "passed": true,
+    "name": "default-body-axis-approach"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://tests/reclamation/keyboard_routing.gd",
+      "--",
+      "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\keyboard.json"
+    ],
+    "returncode": 0,
+    "seconds": 2.4380000000000166,
+    "errors": [],
+    "log": "keyboard-routing.log",
+    "passed": true,
+    "name": "keyboard-routing"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://tests/reclamation/configuration_ui_007.gd",
+      "--",
+      "--output=D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\configuration-ui"
+    ],
+    "returncode": 0,
+    "seconds": 3.390999999999991,
+    "errors": [],
+    "log": "configuration-ui.log",
+    "passed": true,
+    "name": "configuration-ui"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://tests/reclamation/route_qualification.gd",
+      "--",
+      "--output=D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\route.json"
+    ],
+    "returncode": 0,
+    "seconds": 37.42099999999999,
+    "errors": [],
+    "log": "cumulative-route.log",
+    "passed": true,
+    "name": "cumulative-route"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://tests/reclamation/district_contact_review_007.gd",
+      "--",
+      "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\route-completed-save.json",
+      "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\district-contacts.json"
+    ],
+    "returncode": 0,
+    "seconds": 19.062999999999988,
+    "errors": [],
+    "log": "district-contacts.log",
+    "passed": true,
+    "name": "district-contacts"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://tests/reclamation/fx_qualification_007.gd"
+    ],
+    "returncode": 0,
+    "seconds": 1.1410000000000196,
+    "errors": [],
+    "log": "causal-visual-fx.log",
+    "passed": true,
+    "name": "causal-visual-fx"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--",
+      "--es007-smoke",
+      "--es007-seconds=5",
+      "--es007-report=D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\ordinary-launch.json"
+    ],
+    "returncode": 0,
+    "seconds": 6.625,
+    "errors": [],
+    "log": "ordinary-launch.log",
+    "passed": true,
+    "name": "ordinary-launch"
+  },
+  {
+    "command": [
+      "D:\\a\\_temp\\es007-runtime-cache\\engine-windows\\Godot_v4.7.2-stable_win64_console.exe",
+      "--headless",
+      "--path",
+      "D:\\a\\_temp\\ES007 product\\project",
+      "--script",
+      "res://tools/reclamation/write_notices.gd",
+      "--",
+      "D:\\a\\_temp\\ES007 product\\GODOT-AND-DEPENDENCY-NOTICES.txt"
+    ],
+    "returncode": 0,
+    "seconds": 0.29700000000002547,
+    "errors": [],
+    "log": "engine-notices.log",
+    "passed": true,
+    "name": "engine-notices"
+  },
+  {
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "D:\\a\\_temp\\Extracted windows evaluator 43b3a6afaabc\\000PLAY.bat",
+      "--headless",
+      "--",
+      "--es007-smoke",
+      "--es007-seconds=5",
+      "--es007-report=D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\extracted-launch.json"
+    ],
+    "returncode": 0,
+    "seconds": 7.406999999999982,
+    "errors": [],
+    "log": "extracted-launcher.log",
+    "passed": true,
+    "name": "extracted-launcher"
+  },
+  {
+    "command": [
+      "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\tools\\reclamation\\windows_graphics_probe.py",
+      "--product",
+      "D:\\a\\_temp\\Extracted windows evaluator 43b3a6afaabc",
+      "--output",
+      "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\windows-graphics"
+    ],
+    "returncode": 0,
+    "seconds": 18.35899999999998,
+    "errors": [],
+    "log": "windows-graphical-capability.log",
+    "passed": true,
+    "name": "windows-graphical-capability"
+  }
+]

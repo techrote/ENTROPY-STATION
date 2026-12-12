@@ -21,6 +21,8 @@ Status: Experimental / Draft / HOLD. No merge or production admission.
 | D015 | Add separate estimated normal/emissive channels and causal bounded sparks, flow jets, plasma and damage smoke. | Close explicit graphical requirements without claiming calibrated geometry or a volumetric solver. |
 | D016 | Resume valid ordinary saves automatically; deliberate F2 New expedition archives raw previous files and completed state before reset. | Avoid silent fresh-world overwrite while preserving revision fences and incompatible files. |
 | D017 | Application focus loss pauses coherently and revokes controls; movement must return to neutral before rearming. | Prevent stale thrust after Alt-Tab without changing physical momentum. |
+| D018 | Accept exact 43b3 berth/interior composition and scale for owner evaluation; freeze product source. | Final rendered 42-gate route, material/effects direction and settings layout are coherent; no blocking art issue observed. |
+| D019 | Preserve strict Windows requested 1080p capture as unqualified while recording successful software graphical startup. | Hosted capture was 1028×578 despite logical 1920×1080; no owner GPU inference or driver-research detour. |
 | E001 | Main/design branch lineage; selective exact004 gas/infrastructure/inventory/save engineering,006 art technique, stock Rapier2D0.36.1 with one worker initially. | Approved engineering foundation; no blind donor merges. Native variants remain separate scoped experiments. |
 
 ## Ownership
@@ -38,3 +40,5 @@ The initial workspace disk was nearly full. Fresh worktrees reside in the task-o
 After the executor disconnected, those local worktrees were unavailable. Source was recovered through immutable GitHub trees into published `a84cc445f2415954938030e1c5113027fb87684f`; both native platform jobs and independently extracted launchers passed. The replacement executor checkout is `/home/agent/es007-recovery/product`. Heavy local imports/rendering are serialized; previous workspace names are historical, not a current recovery dependency.
 
 Final review preserves the distinction between native headless launcher proof, Linux software-rendered gameplay, a bounded Windows default-renderer probe and untested owner GPU/control feel. A hosted graphical limitation is retained without weakening the native gates or changing the shipped renderer.
+
+Selected owner product: 43b3a6afaabc6ab0467498ec7a5669b39b9270c5 / tree 19085a229d6357552a4064945182aa8489a0b08c. Following admission/receipt commits are documentation only. Both direct ZIPs are saved; ADMISSION-007.md and its delivery index are exact recovery entry points. No merge has been performed.
