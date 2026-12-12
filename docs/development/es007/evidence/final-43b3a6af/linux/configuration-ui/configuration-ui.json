@@ -1,0 +1,181 @@
+{
+	"backend": "RapierPhysicsServer2D",
+	"checks": [
+		{
+			"case": "ordinary scene ready",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "F2 opens ordinary settings and pauses physical authority",
+			"detail": {
+				"paused_tick": 17,
+				"tick": 17
+			},
+			"passed": true
+		},
+		{
+			"case": "paused world preserves habitat resources machinery and all actor state",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "opening menu expires input lease and clears queued controls",
+			"detail": {
+				"generation_after": 3,
+				"generation_before": 2
+			},
+			"passed": true
+		},
+		{
+			"case": "keyboard focus starts on flight assistance",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "settings panel fits 1920 by1080 canvas",
+			"detail": {
+				"position": [
+					530.0,
+					125.0
+				],
+				"size": [
+					860.0,
+					790.0
+				]
+			},
+			"passed": true
+		},
+		{
+			"case": "keyboard dropdown changes assistance",
+			"detail": {
+				"assistance": "damped"
+			},
+			"passed": true
+		},
+		{
+			"case": "Tab reaches camera handoff without changing actor",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "keyboard handoff choice reaches actual camera",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "keyboard slider updates actual zoom profile",
+			"detail": {
+				"after": 0.65,
+				"before": 0.62
+			},
+			"passed": true
+		},
+		{
+			"case": "paused menu does not relay control behind UI",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "ordinary settings write persisted selected values",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "paused save remains coherent",
+			"detail": {
+				"message": "Expedition saved with all actors, attachments and machinery."
+			},
+			"passed": true
+		},
+		{
+			"case": "F2 resumes one physical fleet with released W",
+			"detail": {
+				"rigid_bodies": 6,
+				"selected_actor": "ship"
+			},
+			"passed": true
+		},
+		{
+			"case": "Escape closes field notes and resumes",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "focus exit pauses and revokes control lease",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "held W cannot rearm thrust after focus resume",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "release then press rearms ordinary thrust",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "new ordinary application restores settings",
+			"detail": {
+				"assistance": "damped",
+				"handoff": "calm",
+				"zoom": 0.65
+			},
+			"passed": true
+		},
+		{
+			"case": "ordinary startup automatically resumes valid completed expedition",
+			"detail": {
+				"receipt": {
+					"ok": true,
+					"reason": "Completed planar world restored. Control lease renewed."
+				},
+				"revision": 1
+			},
+			"passed": true
+		},
+		{
+			"case": "New expedition action is keyboard reachable",
+			"detail": {},
+			"passed": true
+		},
+		{
+			"case": "deliberate new expedition archives previous bytes and completed world",
+			"detail": {
+				"previous_slot_sha256": "74c4262627f705a167fb9ca1a15945deffc12660a088cdea2a43223d5566d0c4",
+				"receipt": {
+					"archive_directory": "user://es007/tests/archives/expedition-1797033047-2494780",
+					"archived_files": [
+						{
+							"archive": "user://es007/tests/archives/expedition-1797033047-2494780/previous-slot.json",
+							"sha256": "74c4262627f705a167fb9ca1a15945deffc12660a088cdea2a43223d5566d0c4",
+							"source": "user://es007/tests/configuration-e038b89ed29ad847.json"
+						}
+					],
+					"completed_world_path": "user://es007/tests/archives/expedition-1797033047-2494780/completed-world.json",
+					"ok": true,
+					"reason": "New expedition started. Previous saved files and the completed world are archived.",
+					"revision": 1
+				}
+			},
+			"passed": true
+		},
+		{
+			"case": "new expedition installs fresh coherent ordinary state",
+			"detail": {
+				"attachments": 1,
+				"revision": 1,
+				"selected": "ship"
+			},
+			"passed": true
+		}
+	],
+	"engine": "4.7.2-stable (official)",
+	"failed": 0,
+	"hardware_acceptance": false,
+	"passed": 23,
+	"scope": "Actual ordinary scene; InputEventKey GUI traversal and application focus notification; no duplicate controller or pose writes; settings restored after review",
+	"suite": "ES007 ordinary configuration keyboard review"
+}

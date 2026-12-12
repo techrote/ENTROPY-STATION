@@ -1,0 +1,1457 @@
+{
+	"diagnostics": {
+		"actor_count": 4,
+		"attachments": 1,
+		"completed_ticks": 2999,
+		"display_server": "headless",
+		"disposition": "EXPERIMENTAL_DRAFT_HOLD",
+		"engine": "4.7.2-stable (official)",
+		"frame_p50_ms": 16.6666666666667,
+		"frame_p95_ms": 16.6666666666667,
+		"frame_p99_ms": 16.6666666666667,
+		"gas_balance": {
+			"energy_residual_j": -0.00000095367431640625,
+			"ledger": {
+				"battery_charge_j": 0.0,
+				"battery_discharge_j": 0.0,
+				"combustion_heat_j": 0.0,
+				"electrical_consumed_j": 0.0,
+				"electrical_generated_j": 0.0,
+				"external_energy_in_j": 0.0,
+				"external_energy_out_j": 19357200.1595036,
+				"external_mass_in_kg": 0.0,
+				"external_mass_out_kg": 74.6816858284098,
+				"gas_external_in_mol": {},
+				"gas_external_out_mol": {
+					"N2": 2042.25329954389,
+					"O2": 542.877459372426
+				},
+				"initial_energy_j": 4425115667.69548,
+				"initial_mass_kg": 1786.13483492121,
+				"mechanical_work_out_j": 0.0,
+				"radiated_heat_j": 78333.262405172
+			},
+			"mass_residual_kg": 0.000000000000909494701772928,
+			"totals": {
+				"energy_j": 4405758467.53597,
+				"gas_mol": {
+					"N2": 45464.5296578998,
+					"O2": 12123.4825672898
+				},
+				"mass_kg": 1711.4531490928
+			}
+		},
+		"hardware_acceptance": false,
+		"inventory": {
+			"coolant_patch": 1,
+			"fuse": 1,
+			"metal": 2,
+			"sealant": 1
+		},
+		"machinery": {
+			"generation": 1,
+			"machines": {
+				"main_gate": {
+					"blocked": false,
+					"body_authority": "Rapier2D/AnimatableBody2D",
+					"generation": 1,
+					"id": "main_gate",
+					"open_fraction": 0.0,
+					"position_px": [
+						3712.0,
+						1712.0
+					],
+					"target": 0.0,
+					"travel_fraction": 0.0
+				},
+				"salvage_lift": {
+					"blocked": false,
+					"body_authority": "Rapier2D/AnimatableBody2D",
+					"generation": 1,
+					"id": "salvage_lift",
+					"open_fraction": 0.0,
+					"position_px": [
+						5376.0,
+						1804.0
+					],
+					"target": 0.0,
+					"travel_fraction": 0.0
+				},
+				"service_shutter": {
+					"blocked": false,
+					"body_authority": "Rapier2D/AnimatableBody2D",
+					"generation": 1,
+					"id": "service_shutter",
+					"open_fraction": 1.0,
+					"position_px": [
+						3712.0,
+						1104.0
+					],
+					"target": 1.0,
+					"travel_fraction": 1.0
+				}
+			},
+			"schema_version": 1
+		},
+		"physics_backend": "RapierPhysicsServer2D",
+		"physics_domain": "2d",
+		"physics_tick_hz": 59.9999999999999,
+		"progress": {
+			"departed": false,
+			"deployed": true,
+			"discoveries": [],
+			"ground_vehicle_used": false,
+			"power_restored": false,
+			"returned": false,
+			"salvage_collected": false,
+			"secured": true,
+			"visited_gallery": true
+		},
+		"ready": true,
+		"render_frames": 2993,
+		"renderer": "gl_compatibility",
+		"schema_version": 1,
+		"selected_id": "drone",
+		"source": "ES007 cumulative application",
+		"startup_error": ""
+	},
+	"failures": [
+		"actuator travel drone (4120.0, 1390.0)"
+	],
+	"gates": [
+		{
+			"evidence": {},
+			"gate": "ordinary game starts with real Rapier2D and four actors",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"accepted": true,
+				"distance_m": 32.374382019043,
+				"error_m": 0.129957064986229,
+				"maximum_speed_m_s": 6.00000047683716,
+				"reason": "goal_reached_by_actuators",
+				"ticks": 419
+			},
+			"gate": "actuator travel ship (2800.0, 1410.0)",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"accepted": true,
+				"distance_m": 4.38223886489868,
+				"error_m": 0.0689169317483902,
+				"maximum_speed_m_s": 2.00466346740723,
+				"reason": "goal_reached_by_actuators",
+				"ticks": 182
+			},
+			"gate": "actuator travel ship (2880.0, 1678.0)",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"accepted": true,
+				"anchor_a_local_m": [
+					0.0227508544921875,
+					-0.149986267089844
+				],
+				"anchor_b_local_m": [
+					0.0,
+					0.0
+				],
+				"capture_impulse_n_s": [
+					0.0,
+					0.0
+				],
+				"capture_policy": "retain_contact_pose_native_constraints",
+				"child_id": "ship",
+				"constraint_id": "dock:ship:mooring_loom:berth",
+				"distance_m": 0.151701956987381,
+				"dock_position_m": [
+					45.0,
+					-26.25
+				],
+				"generation": 2,
+				"kind": "dock",
+				"parent_id": "mooring_loom:berth",
+				"reason": "dock_captured",
+				"relative_speed_m_s": 0.0179631635546684,
+				"span_m": 0.8,
+				"tick": 720
+			},
+			"gate": "real contact constrained spacecraft dock",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"accepted": true,
+				"anchor_a_local_m": [
+					2.60000038146973,
+					0.649999618530273
+				],
+				"anchor_b_local_m": [
+					0.0,
+					0.0
+				],
+				"capture_impulse_n_s": [
+					0.0,
+					0.0
+				],
+				"capture_policy": "retain_current_relative_pose",
+				"child_id": "drone",
+				"constraint_id": "mooring_loom:drone_cradle",
+				"distance_m": 0.0,
+				"generation": 2,
+				"kind": "actor",
+				"parent_id": "ship",
+				"reason": "constraint_released",
+				"relative_speed_m_s": 0.0,
+				"span_m": 0.34,
+				"tick": 720
+			},
+			"gate": "physical drone cradle release",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"accepted": true,
+				"distance_m": 6.33370447158813,
+				"error_m": 0.0549720525741577,
+				"maximum_speed_m_s": 1.99994087219238,
+				"reason": "goal_reached_by_actuators",
+				"ticks": 239
+			},
+			"gate": "actuator travel drone (3280.0, 1320.0)",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"accepted": true,
+				"distance_m": 2.61362361907959,
+				"error_m": 0.030967278406024,
+				"maximum_speed_m_s": 1.4922012090683,
+				"reason": "goal_reached_by_actuators",
+				"ticks": 148
+			},
+			"gate": "actuator travel drone (3380.0, 1184.0)",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"accepted": true,
+				"distance_m": 3.1363799571991,
+				"error_m": 0.0296535715460777,
+				"maximum_speed_m_s": 1.49776208400726,
+				"reason": "goal_reached_by_actuators",
+				"ticks": 169
+			},
+			"gate": "actuator travel drone (3580.0, 1184.0)",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"generation": 1,
+				"ok": true,
+				"reason": "Motor command accepted; clearance follows the physical gate.",
+				"target": 1.0
+			},
+			"gate": "service shutter command from physical reach",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"blocked": false,
+				"body_authority": "Rapier2D/AnimatableBody2D",
+				"generation": 1,
+				"id": "service_shutter",
+				"open_fraction": 1.0,
+				"position_px": [
+					3712.0,
+					1104.0
+				],
+				"target": 1.0,
+				"travel_fraction": 1.0
+			},
+			"gate": "actual shutter clears compact aperture",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"accepted": true,
+				"distance_m": 11.3759307861328,
+				"error_m": 0.0465851798653603,
+				"maximum_speed_m_s": 1.79999899864197,
+				"reason": "goal_reached_by_actuators",
+				"ticks": 427
+			},
+			"gate": "actuator travel drone (4310.0, 1184.0)",
+			"passed": true
+		},
+		{
+			"evidence": {
+				"accepted": false,
+				"error_m": 2.85317587852478,
+				"goal_px": [
+					4120.0,
+					1390.0
+				],
+				"maximum_speed_m_s": 1.19446730613708,
+				"position_px": [
+					4247.74267578125,
+					1259.51721191406
+				],
+				"reason": "actuator_pilot_timeout",
+				"ticks": 1200
+			},
+			"gate": "actuator travel drone (4120.0, 1390.0)",
+			"passed": false
+		}
+	],
+	"hardware_acceptance": false,
+	"schema_version": 1,
+	"scope": "Input-driven initial MilestoneA sequence, continuing refinement; no transform/velocity writes in route",
+	"status": "FAIL",
+	"suite": "ES007 cumulative physical route",
+	"trace": [
+		{
+			"id": "ship",
+			"position_px": [
+				767.999816894531,
+				1050.00170898438
+			],
+			"tick": 1,
+			"velocity_m_s": [
+				-0.0000184623004315654,
+				0.00157757650595158
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				866.104064941406,
+				1067.4072265625
+			],
+			"tick": 31,
+			"velocity_m_s": [
+				4.92060947418213,
+				0.871731400489807
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				1039.98864746094,
+				1098.21069335938
+			],
+			"tick": 61,
+			"velocity_m_s": [
+				5.74353122711182,
+				1.01744091510773
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				1226.51257324219,
+				1131.25524902344
+			],
+			"tick": 91,
+			"velocity_m_s": [
+				5.88062620162964,
+				1.04181849956512
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				1415.146484375,
+				1164.67431640625
+			],
+			"tick": 121,
+			"velocity_m_s": [
+				5.90345668792725,
+				1.04582762718201
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				1604.1318359375,
+				1198.15454101562
+			],
+			"tick": 151,
+			"velocity_m_s": [
+				5.90725612640381,
+				1.04647123813629
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				1793.17797851562,
+				1231.64086914062
+			],
+			"tick": 181,
+			"velocity_m_s": [
+				5.90788650512695,
+				1.0465794801712
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				1982.23071289062,
+				1265.12719726562
+			],
+			"tick": 211,
+			"velocity_m_s": [
+				5.90798950195312,
+				1.04661905765533
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2171.28344726562,
+				1298.61352539062
+			],
+			"tick": 241,
+			"velocity_m_s": [
+				5.90799903869629,
+				1.04666078090668
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2360.33618164062,
+				1332.11010742188
+			],
+			"tick": 271,
+			"velocity_m_s": [
+				5.90799999237061,
+				1.04667782783508
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2549.38891601562,
+				1365.6015625
+			],
+			"tick": 301,
+			"velocity_m_s": [
+				5.90799903869629,
+				1.04668319225311
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2720.267578125,
+				1395.87414550781
+			],
+			"tick": 331,
+			"velocity_m_s": [
+				4.02426338195801,
+				0.712806224822998
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2801.09838867188,
+				1410.19689941406
+			],
+			"tick": 361,
+			"velocity_m_s": [
+				1.1485310792923,
+				0.203577041625977
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2814.59204101562,
+				1412.58764648438
+			],
+			"tick": 391,
+			"velocity_m_s": [
+				-0.0894498974084854,
+				-0.0158463884145021
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2808.18969726562,
+				1411.45104980469
+			],
+			"tick": 419,
+			"velocity_m_s": [
+				-0.254378199577332,
+				-0.0451237112283707
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2813.19775390625,
+				1442.8974609375
+			],
+			"tick": 449,
+			"velocity_m_s": [
+				0.407666742801666,
+				1.597700715065
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2828.59545898438,
+				1499.43615722656
+			],
+			"tick": 479,
+			"velocity_m_s": [
+				0.527450621128082,
+				1.86916244029999
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2845.91015625,
+				1560.26635742188
+			],
+			"tick": 509,
+			"velocity_m_s": [
+				0.55060738325119,
+				1.91913497447968
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2863.5888671875,
+				1621.68481445312
+			],
+			"tick": 539,
+			"velocity_m_s": [
+				0.534610450267792,
+				1.8501148223877
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2876.65747070312,
+				1666.87329101562
+			],
+			"tick": 569,
+			"velocity_m_s": [
+				0.254441559314728,
+				0.876614153385162
+			]
+		},
+		{
+			"id": "ship",
+			"position_px": [
+				2881.08520507812,
+				1682.1064453125
+			],
+			"tick": 599,
+			"velocity_m_s": [
+				0.0429801903665066,
+				0.145921930670738
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3047.8564453125,
+				1647.99975585938
+			],
+			"tick": 720,
+			"velocity_m_s": [
+				0.000128065206808969,
+				0.0177007149904966
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3067.408203125,
+				1620.63647460938
+			],
+			"tick": 750,
+			"velocity_m_s": [
+				0.971701979637146,
+				-1.37099277973175
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3101.5966796875,
+				1572.33032226562
+			],
+			"tick": 780,
+			"velocity_m_s": [
+				1.12561643123627,
+				-1.59146392345428
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3138.1064453125,
+				1520.70043945312
+			],
+			"tick": 810,
+			"velocity_m_s": [
+				1.14998912811279,
+				-1.62647342681885
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3174.9833984375,
+				1468.54077148438
+			],
+			"tick": 840,
+			"velocity_m_s": [
+				1.15384459495544,
+				-1.63203537464142
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3211.921875,
+				1416.29760742188
+			],
+			"tick": 870,
+			"velocity_m_s": [
+				1.15444040298462,
+				-1.63292908668518
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3248.6396484375,
+				1364.36254882812
+			],
+			"tick": 900,
+			"velocity_m_s": [
+				1.07985770702362,
+				-1.52754247188568
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3274.1953125,
+				1328.20971679688
+			],
+			"tick": 930,
+			"velocity_m_s": [
+				0.476913630962372,
+				-0.674587786197662
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3282.0302734375,
+				1317.12670898438
+			],
+			"tick": 958,
+			"velocity_m_s": [
+				0.0857575982809067,
+				-0.121265195310116
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3298.3720703125,
+				1294.85571289062
+			],
+			"tick": 988,
+			"velocity_m_s": [
+				0.761833310127258,
+				-1.0355406999588
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3324.9091796875,
+				1258.80249023438
+			],
+			"tick": 1018,
+			"velocity_m_s": [
+				0.86923623085022,
+				-1.18048167228699
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3353.017578125,
+				1220.63403320312
+			],
+			"tick": 1048,
+			"velocity_m_s": [
+				0.858436226844788,
+				-1.16554808616638
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3374.16796875,
+				1191.91381835938
+			],
+			"tick": 1078,
+			"velocity_m_s": [
+				0.415134727954865,
+				-0.56356954574585
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3381.17578125,
+				1182.40454101562
+			],
+			"tick": 1105,
+			"velocity_m_s": [
+				0.0959525555372238,
+				-0.1302570104599
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3408.0068359375,
+				1180.77709960938
+			],
+			"tick": 1135,
+			"velocity_m_s": [
+				1.27708542346954,
+				-0.000484867952764034
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3452.640625,
+				1181.27709960938
+			],
+			"tick": 1165,
+			"velocity_m_s": [
+				1.46436595916748,
+				0.0259709972888231
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3500.0986328125,
+				1182.22094726562
+			],
+			"tick": 1195,
+			"velocity_m_s": [
+				1.49404168128967,
+				0.0318690352141857
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3546.9150390625,
+				1183.24731445312
+			],
+			"tick": 1225,
+			"velocity_m_s": [
+				1.28820836544037,
+				0.0287628602236509
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3575.6416015625,
+				1183.89428710938
+			],
+			"tick": 1255,
+			"velocity_m_s": [
+				0.492991417646408,
+				0.0112531678751111
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3584.921875,
+				1184.10571289062
+			],
+			"tick": 1373,
+			"velocity_m_s": [
+				0.000365242100087926,
+				0.00000858781731949421
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3615.388671875,
+				1184.10571289062
+			],
+			"tick": 1403,
+			"velocity_m_s": [
+				1.51449167728424,
+				-0.000224296032683924
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3668.6845703125,
+				1184.09204101562
+			],
+			"tick": 1433,
+			"velocity_m_s": [
+				1.75470471382141,
+				-0.000258568150456995
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3725.603515625,
+				1184.07739257812
+			],
+			"tick": 1463,
+			"velocity_m_s": [
+				1.79281401634216,
+				-0.000248041731538251
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3783.095703125,
+				1184.06323242188
+			],
+			"tick": 1493,
+			"velocity_m_s": [
+				1.7988600730896,
+				-0.000227539960178547
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3840.6806640625,
+				1184.06127929688
+			],
+			"tick": 1523,
+			"velocity_m_s": [
+				1.79981923103333,
+				-0.000230795063544065
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3898.2783203125,
+				1184.05395507812
+			],
+			"tick": 1553,
+			"velocity_m_s": [
+				1.79997110366821,
+				-0.00022866198560223
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				3955.8759765625,
+				1184.04663085938
+			],
+			"tick": 1583,
+			"velocity_m_s": [
+				1.79999542236328,
+				-0.000228819146286696
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4013.4736328125,
+				1184.03930664062
+			],
+			"tick": 1613,
+			"velocity_m_s": [
+				1.79999899864197,
+				-0.000228846140089445
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4071.0712890625,
+				1184.03198242188
+			],
+			"tick": 1643,
+			"velocity_m_s": [
+				1.79999899864197,
+				-0.000228858771151863
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4128.6689453125,
+				1184.02465820312
+			],
+			"tick": 1673,
+			"velocity_m_s": [
+				1.79999899864197,
+				-0.00022888790408615
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4186.2666015625,
+				1184.01635742188
+			],
+			"tick": 1703,
+			"velocity_m_s": [
+				1.79999899864197,
+				-0.000233127822866663
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4243.8642578125,
+				1184.00805664062
+			],
+			"tick": 1733,
+			"velocity_m_s": [
+				1.79999899864197,
+				-0.000235761399380863
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4292.1103515625,
+				1184.00610351562
+			],
+			"tick": 1763,
+			"velocity_m_s": [
+				1.03809463977814,
+				-0.000175194334588014
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4311.6845703125,
+				1184.00610351562
+			],
+			"tick": 1793,
+			"velocity_m_s": [
+				0.243425667285919,
+				-0.000164198121638037
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4312.9814453125,
+				1184.00610351562
+			],
+			"tick": 1799,
+			"velocity_m_s": [
+				0.149498343467712,
+				-0.000163559438078664
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4301.3095703125,
+				1198.78198242188
+			],
+			"tick": 1829,
+			"velocity_m_s": [
+				-0.66987156867981,
+				0.733642756938934
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4277.2275390625,
+				1224.57153320312
+			],
+			"tick": 1859,
+			"velocity_m_s": [
+				-0.801594614982605,
+				0.848419785499573
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4252.01171875,
+				1251.841796875
+			],
+			"tick": 1889,
+			"velocity_m_s": [
+				-0.0744415819644928,
+				0.655068457126617
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4251.1201171875,
+				1257.09423828125
+			],
+			"tick": 1919,
+			"velocity_m_s": [
+				-0.0408366098999977,
+				0.0531842522323132
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4251.14599609375,
+				1257.21704101562
+			],
+			"tick": 1949,
+			"velocity_m_s": [
+				-0.0408002287149429,
+				0.0545680895447731
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4251.1767578125,
+				1257.34558105469
+			],
+			"tick": 1979,
+			"velocity_m_s": [
+				-0.0406151972711086,
+				0.0536341704428196
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4251.21142578125,
+				1257.4755859375
+			],
+			"tick": 2009,
+			"velocity_m_s": [
+				-0.0397428758442402,
+				0.0535253658890724
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4251.25048828125,
+				1257.60974121094
+			],
+			"tick": 2039,
+			"velocity_m_s": [
+				-0.0400943718850613,
+				0.0539718605577946
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4249.05712890625,
+				1259.28588867188
+			],
+			"tick": 2069,
+			"velocity_m_s": [
+				-0.319611847400665,
+				0.251412719488144
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2099,
+			"velocity_m_s": [
+				-0.0453481525182724,
+				0.0506176017224789
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2129,
+			"velocity_m_s": [
+				-0.0455256290733814,
+				0.0505866184830666
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2159,
+			"velocity_m_s": [
+				-0.0453087911009789,
+				0.050601989030838
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2189,
+			"velocity_m_s": [
+				-0.0453461855649948,
+				0.0506174191832542
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2219,
+			"velocity_m_s": [
+				-0.0453087911009789,
+				0.0506019927561283
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2249,
+			"velocity_m_s": [
+				-0.0453167967498302,
+				0.0506147295236588
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2279,
+			"velocity_m_s": [
+				-0.0454947985708714,
+				0.0506014488637447
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2309,
+			"velocity_m_s": [
+				-0.0453445725142956,
+				0.0506172925233841
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2339,
+			"velocity_m_s": [
+				-0.0455256290733814,
+				0.0505866147577763
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2369,
+			"velocity_m_s": [
+				-0.0453481525182724,
+				0.0506176054477692
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2399,
+			"velocity_m_s": [
+				-0.0455256290733814,
+				0.0505866147577763
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2429,
+			"velocity_m_s": [
+				-0.0454953163862228,
+				0.0505838133394718
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2459,
+			"velocity_m_s": [
+				-0.0455256216228008,
+				0.0505866147577763
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2489,
+			"velocity_m_s": [
+				-0.0453087911009789,
+				0.050601989030838
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2519,
+			"velocity_m_s": [
+				-0.0455481335520744,
+				0.0505886524915695
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2549,
+			"velocity_m_s": [
+				-0.0454953089356422,
+				0.0505838133394718
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2579,
+			"velocity_m_s": [
+				-0.0453168004751205,
+				0.0506147295236588
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2609,
+			"velocity_m_s": [
+				-0.0454953089356422,
+				0.0505838058888912
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2639,
+			"velocity_m_s": [
+				-0.0453461855649948,
+				0.0506174154579639
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2669,
+			"velocity_m_s": [
+				-0.0454942844808102,
+				0.0505837388336658
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2699,
+			"velocity_m_s": [
+				-0.0453481487929821,
+				0.0506175979971886
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2729,
+			"velocity_m_s": [
+				-0.04551175609231,
+				0.0505853369832039
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2759,
+			"velocity_m_s": [
+				-0.0453481487929821,
+				0.0506175979971886
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2789,
+			"velocity_m_s": [
+				-0.0455256290733814,
+				0.0505866147577763
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2819,
+			"velocity_m_s": [
+				-0.0453087911009789,
+				0.050601989030838
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2849,
+			"velocity_m_s": [
+				-0.045525424182415,
+				0.0505865924060345
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51708984375
+			],
+			"tick": 2879,
+			"velocity_m_s": [
+				-0.0454953089356422,
+				0.0505838058888912
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2909,
+			"velocity_m_s": [
+				-0.0455256216228008,
+				0.0505866147577763
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2939,
+			"velocity_m_s": [
+				-0.0454947948455811,
+				0.0506014414131641
+			]
+		},
+		{
+			"id": "drone",
+			"position_px": [
+				4247.74267578125,
+				1259.51721191406
+			],
+			"tick": 2969,
+			"velocity_m_s": [
+				-0.0453445762395859,
+				0.0506172962486744
+			]
+		}
+	]
+}

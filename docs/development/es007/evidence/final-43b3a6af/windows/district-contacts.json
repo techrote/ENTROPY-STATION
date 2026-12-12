@@ -1,0 +1,468 @@
+{
+  "backend": "RapierPhysicsServer2D",
+  "checks": [
+    {
+      "case": "ordinary_runtime",
+      "detail": {
+        "backend": "RapierPhysicsServer2D"
+      },
+      "pass": true
+    },
+    {
+      "case": "qualified_route_save_checksum",
+      "detail": {
+        "checksum": "9c23665046c4c269d4d652c52cc03c23eea4f2285e1c136e22bf16eadc6c2a48",
+        "file_sha256": "5777ae48c36e3c990380a95c21119809184bbb16ba71df295ff32c6eaf9be13c"
+      },
+      "pass": true
+    },
+    {
+      "case": "restore_completed_ordinary_route",
+      "detail": {
+        "ok": true,
+        "reason": "Completed planar world restored. Control lease renewed."
+      },
+      "pass": true
+    },
+    {
+      "case": "single_planar_gameplay_authority_no_legacy_avatar",
+      "detail": {
+        "actor_ids": [
+          "buggy",
+          "drone",
+          "gyro",
+          "ship"
+        ],
+        "all_constraints_under_fleet": true,
+        "all_controllable_rigids_under_fleet": true,
+        "all_physical_2d_bodies": 28,
+        "backend": "RapierPhysicsServer2D",
+        "bodies": [
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_berth_deck"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_gallery_deck"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_station_roof"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_service_roof"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_service_floor"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_seal_wall"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_mezzanine_west"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_mezzanine_east"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_station_east_wall"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_approach_ledge"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_upper_berth_ledge"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_berth_column"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_lower_berth_buttress"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_world_west"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_world_east"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_world_north"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_world_south"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_berth_taper"
+          },
+          {
+            "class": "StaticBody2D",
+            "path": "PlanarWorldGeometry/World_berth_underside"
+          },
+          {
+            "class": "AnimatableBody2D",
+            "path": "PhysicalMachinery/main_gate"
+          },
+          {
+            "class": "AnimatableBody2D",
+            "path": "PhysicalMachinery/service_shutter"
+          },
+          {
+            "class": "AnimatableBody2D",
+            "path": "PhysicalMachinery/salvage_lift"
+          },
+          {
+            "class": "RigidBody2D",
+            "path": "PlanarActorAuthority/buggy"
+          },
+          {
+            "class": "RigidBody2D",
+            "path": "PlanarActorAuthority/buggy_wheel_left"
+          },
+          {
+            "class": "RigidBody2D",
+            "path": "PlanarActorAuthority/buggy_wheel_right"
+          },
+          {
+            "class": "RigidBody2D",
+            "path": "PlanarActorAuthority/drone"
+          },
+          {
+            "class": "RigidBody2D",
+            "path": "PlanarActorAuthority/gyro"
+          },
+          {
+            "class": "RigidBody2D",
+            "path": "PlanarActorAuthority/ship"
+          }
+        ],
+        "character_bodies_2d": 0,
+        "joint_2d_count": 4,
+        "joints": [
+          {
+            "class": "GrooveJoint2D",
+            "node_a": "../buggy",
+            "node_b": "../buggy_wheel_left",
+            "path": "PlanarActorAuthority/buggy_wheel_left_guide"
+          },
+          {
+            "class": "GrooveJoint2D",
+            "node_a": "../buggy",
+            "node_b": "../buggy_wheel_right",
+            "path": "PlanarActorAuthority/buggy_wheel_right_guide"
+          },
+          {
+            "class": "PinJoint2D",
+            "node_a": "../ship",
+            "node_b": "../drone",
+            "path": "PlanarActorAuthority/@PinJoint2D@215"
+          },
+          {
+            "class": "PinJoint2D",
+            "node_a": "../ship",
+            "node_b": "../drone",
+            "path": "PlanarActorAuthority/@PinJoint2D@216"
+          }
+        ],
+        "machinery_ids": [
+          "main_gate",
+          "service_shutter",
+          "salvage_lift"
+        ],
+        "physics_3d_bodies": 0,
+        "rigid_2d_bodies": 6,
+        "single_world_2d": true
+      },
+      "pass": true
+    },
+    {
+      "case": "drone_shape_fits_registered_service_duct",
+      "detail": [],
+      "pass": true
+    },
+    {
+      "case": "gyro_shape_physically_excluded_service_duct",
+      "detail": [
+        "World_service_roof",
+        "World_service_floor"
+      ],
+      "pass": true
+    },
+    {
+      "case": "ship_shape_physically_excluded_main_aperture",
+      "detail": [
+        "main_gate",
+        "World_seal_wall",
+        "World_berth_deck",
+        "World_gallery_deck",
+        "World_berth_deck",
+        "World_gallery_deck",
+        "World_gallery_deck",
+        "World_gallery_deck"
+      ],
+      "pass": true
+    },
+    {
+      "case": "buggy_drives_to_lift_control",
+      "detail": {
+        "accepted": true,
+        "error_m": 0.11175537109375,
+        "position_px": [
+          5152.84765625,
+          1764.10876464844
+        ],
+        "speed_m_s": 0.195756614208221,
+        "ticks": 475
+      },
+      "pass": true
+    },
+    {
+      "case": "lift_lower_control_reached_physically",
+      "detail": {
+        "generation": 6,
+        "ok": true,
+        "reason": "Motor command accepted; clearance follows the physical gate.",
+        "target": 0.0
+      },
+      "pass": true
+    },
+    {
+      "case": "platform_lower_stop",
+      "detail": {
+        "y": 1804.0
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_boards_actual_lift",
+      "detail": {
+        "accepted": true,
+        "error_m": -0.0982818603515625,
+        "position_px": [
+          5334.2900390625,
+          1764.07104492188
+        ],
+        "speed_m_s": 0.153575390577316,
+        "ticks": 282
+      },
+      "pass": true
+    },
+    {
+      "case": "rider_operates_reachable_lower_control",
+      "detail": {
+        "generation": 7,
+        "ok": true,
+        "reason": "Motor command accepted; clearance follows the physical gate.",
+        "target": 1.0
+      },
+      "pass": true
+    },
+    {
+      "case": "native_contacts_carry_rider_upward",
+      "detail": {
+        "grounded": true,
+        "relative_y_px": -38.1778564453125,
+        "rise_m": 3.34773063659668
+      },
+      "pass": true
+    },
+    {
+      "case": "moving_lift_selected_rider_restore",
+      "detail": {
+        "ok": true,
+        "reason": "Completed planar world restored. Control lease renewed."
+      },
+      "pass": true
+    },
+    {
+      "case": "restored_rider_finishes_physical_lift_trip",
+      "detail": {
+        "grounded": true,
+        "lift_y": 1292.0,
+        "relative_offset_change_px": -0.0509033203125,
+        "relative_y_px": -39.9798583984375,
+        "resume_maximum_speed_m_s": 1.71439433097839,
+        "rider_y": 1252.02014160156,
+        "speed_m_s": 0.0183453541249037,
+        "travel_px": 512.050903320313
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_drives_off_lift_to_upper_gallery",
+      "detail": {
+        "accepted": true,
+        "error_m": -0.1265869140625,
+        "position_px": [
+          5618.1015625,
+          1252.10388183594
+        ],
+        "speed_m_s": -0.135839581489563,
+        "ticks": 363
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_physically_reboards_upper_car",
+      "detail": {
+        "accepted": true,
+        "error_m": 0.126792907714844,
+        "position_px": [
+          5367.88525390625,
+          1252.13818359375
+        ],
+        "speed_m_s": 0.133512124419212,
+        "ticks": 335
+      },
+      "pass": true
+    },
+    {
+      "case": "car_button_requests_loaded_descent",
+      "detail": {
+        "generation": 9,
+        "ok": true,
+        "reason": "Motor command accepted; clearance follows the physical gate.",
+        "target": 0.0
+      },
+      "pass": true
+    },
+    {
+      "case": "interlock_allows_supported_rider_descent",
+      "detail": {
+        "blocked": false,
+        "lift_y": 1804.0,
+        "rider_y": 1764.30651855469
+      },
+      "pass": true
+    },
+    {
+      "case": "obstruction_fixture_reached_by_drive",
+      "detail": {
+        "drive_under": {
+          "accepted": true,
+          "error_m": -0.0412445068359375,
+          "position_px": [
+            5212.6396484375,
+            1764.08642578125
+          ],
+          "speed_m_s": 0.178349480032921,
+          "ticks": 138
+        },
+        "stand_clear": {
+          "accepted": true,
+          "error_m": 0.126808166503906,
+          "position_px": [
+            5151.88427734375,
+            1764.10876464844
+          ],
+          "speed_m_s": 0.132183387875557,
+          "ticks": 323
+        }
+      },
+      "pass": true
+    },
+    {
+      "case": "descending_lift_interlock_stops_before_rider",
+      "detail": {
+        "blocked": true,
+        "lift_y": 1725.81176757813,
+        "maximum_speed_m_s": 0.178349912166595,
+        "vehicle_delta_m": 0.104835957288742
+      },
+      "pass": true
+    },
+    {
+      "case": "blocked_lift_can_reverse_safely",
+      "detail": {
+        "lift_y": 1292.0,
+        "receipt": {
+          "generation": 12,
+          "ok": true,
+          "reason": "Motor command accepted; clearance follows the physical gate.",
+          "target": 1.0
+        }
+      },
+      "pass": true
+    },
+    {
+      "case": "source_custody_stable_during_execution",
+      "detail": {
+        "sha256": {
+          "scripts/reclamation/actors/actor_fleet.gd": "268b22d65ef292d0de6e1240ede14b8cbe2fe787aafc92fad36a15d53b032b68",
+          "scripts/reclamation/actors/actor_profiles.gd": "3c7c2aa8e1fdf74e1851c37568e72d1bb423d68a62c7a69424144f8f11bc7f10",
+          "scripts/reclamation/actors/planar_actor.gd": "e0c2faad34635efa2c1004993a7d004fb36f62cdebc68010d7026e76c5146c7e",
+          "scripts/reclamation/actors/planar_wheel.gd": "f9104d988e710b2786c2c9b32f6baa942337842f74d9ed7cbf104d78d45ec047",
+          "scripts/reclamation/game.gd": "8f8a5aa5fce81308c85803724a981c397dd5b5456315f4769a936733863c17a2",
+          "scripts/reclamation/habitat_bridge.gd": "41da5cc982611f49a1e6ef4115cafd7aeeed14aee0f1f77f8e847de009a198c6",
+          "scripts/reclamation/machinery_authority.gd": "9e341a3dc67e365ee97c6e758ddfcbf9790670bd1c7964bf6c2c8819cf504757",
+          "world/districts/mooring_loom/geometry.json": "be5ea09ed0dde46c8314e7f63df27f462b849bf600ee1c5f2ea261e0ae505a35"
+        }
+      },
+      "pass": true
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "failed": 0,
+  "hardware": "native headless",
+  "passed": 23,
+  "review_script_sha256": "f9ce09288a0400ea34a123aaf48f347f3ec9097f8c6b6db0682c2bf14ff8e56f",
+  "scope": "Actual ordinary scene restored from sealed input-driven route save; movements are admitted actor controls and reachable machinery interaction; no traversal pose or velocity writes",
+  "source_route_save_sha256": "5777ae48c36e3c990380a95c21119809184bbb16ba71df295ff32c6eaf9be13c",
+  "source_sha256": {
+    "scripts/reclamation/actors/actor_fleet.gd": "268b22d65ef292d0de6e1240ede14b8cbe2fe787aafc92fad36a15d53b032b68",
+    "scripts/reclamation/actors/actor_profiles.gd": "3c7c2aa8e1fdf74e1851c37568e72d1bb423d68a62c7a69424144f8f11bc7f10",
+    "scripts/reclamation/actors/planar_actor.gd": "e0c2faad34635efa2c1004993a7d004fb36f62cdebc68010d7026e76c5146c7e",
+    "scripts/reclamation/actors/planar_wheel.gd": "f9104d988e710b2786c2c9b32f6baa942337842f74d9ed7cbf104d78d45ec047",
+    "scripts/reclamation/game.gd": "8f8a5aa5fce81308c85803724a981c397dd5b5456315f4769a936733863c17a2",
+    "scripts/reclamation/habitat_bridge.gd": "41da5cc982611f49a1e6ef4115cafd7aeeed14aee0f1f77f8e847de009a198c6",
+    "scripts/reclamation/machinery_authority.gd": "9e341a3dc67e365ee97c6e758ddfcbf9790670bd1c7964bf6c2c8819cf504757",
+    "world/districts/mooring_loom/geometry.json": "be5ea09ed0dde46c8314e7f63df27f462b849bf600ee1c5f2ea261e0ae505a35"
+  },
+  "status": "PASS",
+  "suite": "ES007 cumulative contact and lift review",
+  "trace": [
+    {
+      "actor": "ship",
+      "grounded": false,
+      "lift_y": 1804.0,
+      "position_px": [
+        768.0,
+        1050.0
+      ],
+      "tick": 0,
+      "velocity_m_s": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "actor": "ship",
+      "grounded": false,
+      "lift_y": 1292.0,
+      "position_px": [
+        1092.03527832031,
+        1048.3466796875
+      ],
+      "tick": 8862,
+      "velocity_m_s": [
+        0.256165862083435,
+        0.053254920989275
+      ]
+    }
+  ]
+}

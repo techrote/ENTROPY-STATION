@@ -1,0 +1,113 @@
+{
+  "review": "independent Windows a84 package custody",
+  "source": {
+    "commit": "a84cc445f2415954938030e1c5113027fb87684f",
+    "tree": "06315e0a13c2bc9f5ba2f07f4bde02f3defea1f7",
+    "dirty": false
+  },
+  "authenticated_expected_tree": "06315e0a13c2bc9f5ba2f07f4bde02f3defea1f7",
+  "local_git_tree": "06315e0a13c2bc9f5ba2f07f4bde02f3defea1f7",
+  "archive": "ENTROPY-STATION-ES007-windows-a84cc445f241.zip",
+  "inner_sha256": "198a5070640066cd84c9e8b1e177ad1e26203081c3c97573e2d3d2313952887d",
+  "inner_digest_matches_receipt": true,
+  "inner_bytes": 215813036,
+  "outer_sha256": "903be73a53aab794fc1f1f226806169f05cd6c18f9c0af138a949faf2621150e",
+  "outer_matches_github_artifact_digest": true,
+  "counts": {
+    "canonical_sources": 173,
+    "derived_assets": 41,
+    "runtime_resources": 70,
+    "native_files": 8,
+    "engines": 2
+  },
+  "settings": {
+    "rapier_2d": true,
+    "solver_worker_one": true,
+    "length_unit_64": true,
+    "launcher_uses_packaged_engine": true,
+    "launcher_uses_packaged_project": true
+  },
+  "import_line_ending_normalization": [],
+  "observations": {
+    "physics.json": {
+      "passed": 42,
+      "failed": 0,
+      "source_revision": "a84cc445f2415954938030e1c5113027fb87684f",
+      "hash_mismatches": [],
+      "backend": "RapierPhysicsServer2D"
+    },
+    "default-approach.json": {
+      "passed": 10,
+      "failed": 0,
+      "source_revision": null,
+      "hash_mismatches": [],
+      "backend": "RapierPhysicsServer2D"
+    },
+    "district-contacts.json": {
+      "passed": 23,
+      "failed": 0,
+      "source_revision": null,
+      "hash_mismatches": [],
+      "backend": "RapierPhysicsServer2D"
+    },
+    "route.json": {
+      "status": "PASS",
+      "gates": 42,
+      "failures": [],
+      "scope": "Input-driven ordinary MilestoneA route; no transform/velocity writes except initial spawn and explicit save reload"
+    },
+    "extracted-launch.json": {
+      "ready": true,
+      "startup_error": "",
+      "engine": "4.7.2-stable (official)",
+      "physics_backend": "RapierPhysicsServer2D",
+      "physics_domain": "2d",
+      "actor_count": 4,
+      "configured_native_workers": 1,
+      "completed_ticks": 300,
+      "display_server": "headless",
+      "renderer": "gl_compatibility",
+      "renderer_device": "",
+      "timing_mode": "wall_clock",
+      "hardware_acceptance": false
+    },
+    "derived-material-channels.json": {
+      "pass": true,
+      "passed": 50,
+      "total": 50,
+      "generator_sha256": "df2a8838f945bf53f132c62cdc543ee51c403c786aa8877a4bf2d485b6b73219",
+      "tracked_source_modified": false,
+      "assets": 20
+    }
+  },
+  "extracted_launcher": {
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "D:\\a\\_temp\\Extracted windows evaluator a84cc445f241\\000PLAY.bat",
+      "--headless",
+      "--",
+      "--es007-smoke",
+      "--es007-seconds=5",
+      "--es007-report=D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\artifacts\\es007\\extracted-launch.json"
+    ],
+    "returncode": 0,
+    "seconds": 6.625,
+    "errors": [],
+    "log": "extracted-launcher.log",
+    "passed": true,
+    "name": "extracted-launcher"
+  },
+  "mismatches": [],
+  "scope": "Read-only hash/canonical Git object review; platform execution is the actual Windows CI receipt, explicitly headless; no independent native process launched",
+  "native_provenance": {
+    "name": "godot-rapier-2d-single",
+    "version": "0.36.1",
+    "source_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "archive_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+    "windows_runtime_sha256": "8f5888da4b02af0f2266f5340d7de231a2ef5c5b3f8a04192e8490018fe43188",
+    "windows_editor_sha256": "a58cf939f87e6f10ca5a7a56f5e0d4d2d6b10603afed209acf3a98b710201fb7",
+    "pinned_file_mismatches": []
+  }
+}

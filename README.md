@@ -16,6 +16,26 @@ An independent Godot desktop game inspired by the deep-time archaeological theme
 - [Corrective playable milestone / 007](docs/development/ES-007-RECLAMATION.md)
 - [Independent orbital atlas](https://github.com/techrote/entsta-maps)
 
+## ES007 playable evaluator — Experimental / Draft / HOLD
+
+The integration branch launches **The Mooring Loom**, one connected physical district. Kestrel spacecraft, Mote drone, Tumbler roller and Rook buggy share actual Rapier2D bodies, machinery, inventory, atmosphere and persistent state. The expedition includes a physical berth, drone service route, generator restoration, ground vehicle exploration, a loaded lift, salvage recovery and return to the spacecraft.
+
+Portable products contain the engine and native backend. Extract the complete ZIP and run **000PLAY.bat** on Windows or **000PLAY.sh** on Linux. Read the [ordinary gameplay guide](docs/development/es007/OWNER-GUIDE.md) for the first expedition. [Draft PR7](https://github.com/techrote/ENTROPY-STATION/pull/7) records the selected product and qualification; no production or mainline admission is implied.
+
+For a source checkout, use Godot4.7.2 and install the pinned Rapier2D dependency before launch:
+
+```sh
+python3 tools/reclamation/install_runtime.py --no-engine
+godot --headless --path . --script res://art_source/reclamation/bake_material_channels.gd
+python3 tools/reclamation/configure_material_channels.py --project .
+godot --headless --path . --editor --import --quit
+godot --path .
+```
+
+The ordinary renderer is GL Compatibility with native transparent art, smooth layered parallax and live graphical augmentation. Gameplay remains planar. `tools/reclamation/evaluate.py` stages the exact committed tree, qualifies the native route and extracts and launches the portable package independently. Software rendering and CI are reported separately from owner hardware and control-feel acceptance.
+
+The [ES007 admission record](docs/development/es007/ADMISSION-007.md) identifies the frozen 43b3 product, exact portable hashes, native/rendered evidence, ordinary walkthrough and remaining owner evaluation. Later documentation commits do not relabel those ZIPs.
+
 ## ES-FOUNDATION-000 (historical bootstrap)
 
 Shared architecture and dependency-free boot shell for three parallel foundation missions. Not a playable expedition, not an engine qualification, and not a production release.
@@ -30,9 +50,9 @@ Shared architecture and dependency-free boot shell for three parallel foundation
 - [Evidence and qualification status](docs/evidence/ES-FOUNDATION-000.md)
 - [Agent instructions](AGENTS.md)
 
-## Run the bootstrap
+## Historical bootstrap instructions
 
-Install official Godot 4.7.2 stable (standard, not .NET) from https://godotengine.org/download/archive/4.7.2-stable/. Open the repository's project.godot and press F6 on the bootstrap scene or F5 for the main scene. Alternatively:
+The following applies to the preserved foundation shell, not the ordinary ES007 product. Install official Godot 4.7.2 stable (standard, not .NET) from https://godotengine.org/download/archive/4.7.2-stable/. Open the bootstrap scene and press F6. Historical checks were:
 
     godot --path .
     python3 tools/validate_foundation.py
@@ -40,7 +60,7 @@ Install official Godot 4.7.2 stable (standard, not .NET) from https://godotengin
     godot --headless --path . --script tests/foundation/smoke.gd
     godot --headless --path . --quit-after 2
 
-Replace godot with your executable path, and python3 with py -3 on Windows where appropriate. Forward+ is the intended desktop renderer. Headless execution is functional evidence only. A Compatibility override may be used for diagnosis, never as proof of the visual target.
+Replace godot with your executable path, and python3 with py -3 on Windows where appropriate. The foundation proposed Forward+; the qualified ES007 evaluator uses Compatibility. Headless execution remains functional evidence only.
 
 The shell intentionally has no physics backend, imported CyberSand code, third-party art or native binaries. Its status panel is a foundation indicator, not a gameplay demo. The corrected production requirement is a qualified Rapier2D gameplay authority; Rapier3D is not a gameplay admission requirement.
 

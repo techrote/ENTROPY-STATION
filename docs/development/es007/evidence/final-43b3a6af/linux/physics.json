@@ -1,0 +1,487 @@
+{
+  "backend_class": "RapierPhysicsServer2D",
+  "checks": [
+    {
+      "case": "actual_rapier_runtime",
+      "detail": {
+        "engine": "4.7.2-stable (official)",
+        "server_class": "RapierPhysicsServer2D"
+      },
+      "pass": true
+    },
+    {
+      "case": "body_axis_craft_acceleration",
+      "detail": 10.5124473571777,
+      "pass": true
+    },
+    {
+      "case": "airbrake_stops_craft",
+      "detail": 0.0273634418845177,
+      "pass": true
+    },
+    {
+      "case": "responsive_torque_turn",
+      "detail": {
+        "angle": 1.45982754230499,
+        "omega": 3.77039742469788
+      },
+      "pass": true
+    },
+    {
+      "case": "angular_damping_releases_turn",
+      "detail": 0.151257276535034,
+      "pass": true
+    },
+    {
+      "case": "stale_control_generation_rejected",
+      "detail": "stale_authority_generation",
+      "pass": true
+    },
+    {
+      "case": "drone_turn_distinct",
+      "detail": 5.15421485900879,
+      "pass": true
+    },
+    {
+      "case": "depleted_propulsion_falls",
+      "detail": {
+        "fall_m": 1.95787048339844,
+        "powered": false
+      },
+      "pass": true
+    },
+    {
+      "case": "robotic_oxygen_zero",
+      "detail": {},
+      "pass": true
+    },
+    {
+      "case": "gyro_real_support",
+      "detail": {
+        "contacts": 1,
+        "y": 1166.08117675781
+      },
+      "pass": true
+    },
+    {
+      "case": "gyro_contact_torque_rolls",
+      "detail": {
+        "omega": 9.71449851989746,
+        "travel_m": 6.11181831359863
+      },
+      "pass": true
+    },
+    {
+      "case": "gyro_empty_flywheel_cannot_hop",
+      "detail": {
+        "delta_px": 0.0006103515625,
+        "spin_j": 0.0
+      },
+      "pass": true
+    },
+    {
+      "case": "gyro_supported_stored_energy_hop",
+      "detail": {
+        "charged_j": 887.25,
+        "remaining_j": 0.0,
+        "rise_m": 1.61197662353516
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_sprung_wheels_support",
+      "detail": {
+        "contacts": 2,
+        "grounded": true,
+        "y": 1174.50512695312
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_stays_upright_under_acceleration",
+      "detail": {
+        "accepted": true,
+        "maximum_abs_angle_rad": 0.0702004954218864,
+        "maximum_speed_m_s": 7.00663614273071,
+        "ticks": 180
+      },
+      "pass": true
+    },
+    {
+      "case": "real_axle_traction_drives",
+      "detail": {
+        "speed_m_s": 7.02770137786865,
+        "travel_m": 10.9782934188843,
+        "wheel_offsets_m": [
+          [
+            -0.850000381469727,
+            0.0866355895996094
+          ],
+          [
+            0.850000381469727,
+            0.0904541015625
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_stays_upright_under_braking",
+      "detail": {
+        "accepted": true,
+        "maximum_abs_angle_rad": 0.0884504392743111,
+        "maximum_speed_m_s": 7.0483136177063,
+        "ticks": 180
+      },
+      "pass": true
+    },
+    {
+      "case": "wheel_brake_stops",
+      "detail": 0.167019888758659,
+      "pass": true
+    },
+    {
+      "case": "wheel_pose_velocity_restore",
+      "detail": {
+        "accepted": true,
+        "motion": {
+          "angle_rad": -0.00785499438643456,
+          "angular_velocity_rad_s": 0.0211767815053463,
+          "position_m": [
+            29.9580173492432,
+            -18.3426628112793
+          ],
+          "velocity_m_s": [
+            0.167018428444862,
+            0.000696577131748199
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "case": "legacy_3d_save_rejected_without_mutation",
+      "detail": "unsupported_or_legacy_nonplanar_save",
+      "pass": true
+    },
+    {
+      "case": "physical_drone_cradle_installed",
+      "detail": {
+        "accepted": true,
+        "anchor_a_local_m": [
+          2.60000038146973,
+          0.649999618530273
+        ],
+        "anchor_b_local_m": [
+          0.0,
+          0.0
+        ],
+        "capture_impulse_n_s": [
+          0.0,
+          0.0
+        ],
+        "capture_policy": "retain_current_relative_pose",
+        "child_id": "drone",
+        "constraint_id": "attach:drone:craft",
+        "distance_m": 0.0,
+        "generation": 2,
+        "kind": "actor",
+        "parent_id": "craft",
+        "reason": "actor_physically_attached",
+        "relative_speed_m_s": 0.0,
+        "span_m": 0.34,
+        "tick": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "airborne_dock_rejected",
+      "detail": "dock_requires_actual_support",
+      "pass": true
+    },
+    {
+      "case": "exterior_flight_with_attached_drone",
+      "detail": {
+        "accepted": true,
+        "distance_m": 33.701358795166,
+        "error_m": 0.11588117480278,
+        "maximum_speed_m_s": 8.00507259368896,
+        "reason": "goal_reached_by_actuators",
+        "ticks": 361
+      },
+      "pass": true
+    },
+    {
+      "case": "physical_landing",
+      "detail": {
+        "contacts": 4,
+        "grounded": true,
+        "pilot": {
+          "accepted": true,
+          "distance_m": 3.70551228523254,
+          "error_m": 0.0896504670381546,
+          "maximum_speed_m_s": 2.4949734210968,
+          "reason": "goal_reached_by_actuators",
+          "ticks": 132
+        },
+        "y": 1689.40625
+      },
+      "pass": true
+    },
+    {
+      "case": "supported_dock_captures",
+      "detail": {
+        "accepted": true,
+        "anchor_a_local_m": [
+          -0.0199508666992188,
+          -0.14697265625
+        ],
+        "anchor_b_local_m": [
+          0.0,
+          0.0
+        ],
+        "capture_impulse_n_s": [
+          0.0,
+          0.0
+        ],
+        "capture_policy": "retain_contact_pose_native_constraints",
+        "child_id": "craft",
+        "constraint_id": "dock:craft:berth",
+        "distance_m": 0.148320600390434,
+        "dock_position_m": [
+          45.0,
+          -26.25
+        ],
+        "generation": 2,
+        "kind": "dock",
+        "parent_id": "berth",
+        "reason": "dock_captured",
+        "relative_speed_m_s": 0.0261705573648214,
+        "span_m": 0.8,
+        "tick": 490
+      },
+      "pass": true
+    },
+    {
+      "case": "dock_cradle_settling_stable",
+      "detail": {
+        "dock_drift_m": 0.0000095367431640625,
+        "drone_speed_m_s": 0.0741868019104004
+      },
+      "pass": true
+    },
+    {
+      "case": "selection_does_not_teleport",
+      "detail": {},
+      "pass": true
+    },
+    {
+      "case": "cradle_release_has_no_explosive_energy",
+      "detail": {
+        "released": true,
+        "speed_m_s": 0.0714666172862053
+      },
+      "pass": true
+    },
+    {
+      "case": "indoor_drone_actuator_travel",
+      "detail": {
+        "accepted": true,
+        "distance_m": 5.49486446380615,
+        "error_m": 0.0997190922498703,
+        "maximum_speed_m_s": 2.98786067962646,
+        "reason": "goal_reached_by_actuators",
+        "ticks": 165
+      },
+      "pass": true
+    },
+    {
+      "case": "return_to_craft_by_flight",
+      "detail": {
+        "accepted": true,
+        "distance_m": 5.55111837387085,
+        "error_m": 0.0569401904940605,
+        "maximum_speed_m_s": 1.99976134300232,
+        "reason": "goal_reached_by_actuators",
+        "ticks": 217
+      },
+      "pass": true
+    },
+    {
+      "case": "physical_drone_recovery",
+      "detail": {
+        "accepted": true,
+        "anchor_a_local_m": [
+          2.57669830322266,
+          0.633636474609375
+        ],
+        "anchor_b_local_m": [
+          0.0233154296875,
+          0.0163345336914062
+        ],
+        "capture_impulse_n_s": [
+          0.0,
+          0.0
+        ],
+        "capture_policy": "retain_current_relative_pose",
+        "child_id": "drone",
+        "constraint_id": "attach:drone:craft",
+        "distance_m": 0.0569390952587128,
+        "generation": 3,
+        "kind": "actor",
+        "parent_id": "craft",
+        "reason": "actor_physically_attached",
+        "relative_speed_m_s": 0.112942785024643,
+        "span_m": 0.34,
+        "tick": 1471
+      },
+      "pass": true
+    },
+    {
+      "case": "docked_fleet_restore_stability",
+      "detail": {
+        "constraints": 2,
+        "receipt": {
+          "accepted": true,
+          "actor_count": 2,
+          "attachment_count": 2,
+          "generation": 4,
+          "old_commands_invalidated": true,
+          "reason": "fleet_restored",
+          "tick": 1471
+        },
+        "validation": ""
+      },
+      "pass": true
+    },
+    {
+      "case": "near_empty_flywheel_cannot_create_work",
+      "detail": {
+        "energy_j": 0.0,
+        "rise_m": 0.0,
+        "spin_j": 0.245999991446733
+      },
+      "pass": true
+    },
+    {
+      "case": "near_empty_buggy_cannot_full_hop",
+      "detail": {
+        "energy_j": 0.0,
+        "rise_m": 0.000072479248046875
+      },
+      "pass": true
+    },
+    {
+      "case": "nonfinite_capture_bounds_rejected",
+      "detail": {
+        "attach": "invalid_attachment_bound",
+        "dock": "invalid_dock_bound"
+      },
+      "pass": true
+    },
+    {
+      "case": "cargo_mass_changes_real_acceleration",
+      "detail": {
+        "duplicate": "duplicate_cargo_transaction",
+        "loaded_1s_m_s": 3.57183361053467,
+        "mass_kg": 34.0,
+        "unloaded_1s_m_s": 6.74679613113403
+      },
+      "pass": true
+    },
+    {
+      "case": "buggy_threshold_and_descent_contacts",
+      "detail": {
+        "final_x_px": 2770.21044921875,
+        "max_angle_rad": 0.131190195679665,
+        "step_height_m": 0.12
+      },
+      "pass": true
+    },
+    {
+      "case": "native_guides_preserve_suspension_travel",
+      "detail": {
+        "chassis_speed_m_s": 0.0483418740332127,
+        "wheel_centres_local_m": [
+          [
+            -0.850002288818359,
+            0.0980911254882812
+          ],
+          [
+            0.849998474121094,
+            0.0968456268310547
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "parking_does_not_instantly_change_momentum",
+      "detail": {},
+      "pass": true
+    },
+    {
+      "case": "unselected_supported_gyro_parks_by_torque",
+      "detail": {
+        "parking": true,
+        "speed_m_s": 0.0666666626930237
+      },
+      "pass": true
+    },
+    {
+      "case": "unselected_drift_preserves_coast",
+      "detail": {
+        "after_m_s": 4.7039041519165,
+        "before_m_s": 4.67804002761841
+      },
+      "pass": true
+    },
+    {
+      "case": "arbitrary_planar_gravity_moves_real_body",
+      "detail": {
+        "delta_x_m": 1.42583084106445
+      },
+      "pass": true
+    }
+  ],
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failed": 0,
+  "metrics": {
+    "craft_speed_after_1s": 10.5124473571777,
+    "suspension_rest_offsets_m": [
+      [
+        -0.850000381469727,
+        0.0866355895996094
+      ],
+      [
+        0.850000381469727,
+        0.0904541015625
+      ]
+    ]
+  },
+  "owner_hardware_or_control_feel": "NOT_RUN",
+  "passed": 42,
+  "rendering": "headless",
+  "schema": "es007-native-physics-qualification-v1",
+  "source_revision": "43b3a6afaabc6ab0467498ec7a5669b39b9270c5",
+  "source_sha256": {
+    "res://scripts/reclamation/actors/actor_fleet.gd": "268b22d65ef292d0de6e1240ede14b8cbe2fe787aafc92fad36a15d53b032b68",
+    "res://scripts/reclamation/actors/actor_profiles.gd": "3c7c2aa8e1fdf74e1851c37568e72d1bb423d68a62c7a69424144f8f11bc7f10",
+    "res://scripts/reclamation/actors/planar_actor.gd": "e0c2faad34635efa2c1004993a7d004fb36f62cdebc68010d7026e76c5146c7e",
+    "res://scripts/reclamation/actors/planar_wheel.gd": "f9104d988e710b2786c2c9b32f6baa942337842f74d9ed7cbf104d78d45ec047",
+    "res://tests/reclamation/actuator_pilot_007.gd": "54e21ccccfcab87ef85d45bc5413c9ba06e2f8a62cef13389cbe57cce35646ce",
+    "res://tests/reclamation/physics_qualification_007.gd": "fda719d5a69a6a314591ed70b2a15b4dd3daaf93f4f51365550e4bde13c80512"
+  },
+  "status": "PASS",
+  "wall_seconds": 0.627
+}

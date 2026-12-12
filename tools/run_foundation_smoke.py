@@ -60,8 +60,20 @@ def main():
         print("Engine version:", version, flush=True)
         if not version.startswith("4.7.2.stable"):
             raise RuntimeError("Unexpected Godot version")
-        base = [str(exe), "--headless", "--path", str(ROOT)]
-        for args in (["--editor", "--import"], ["--script", "tests/foundation/smoke.gd"], ["--quit-after", "2"]):
+        # Preserve the historic fixture without making it the ordinary game.
+        fixture = directory / "foundation-project"
+        fixture.mkdir()
+        for relative in ("core/contracts/foundation_contracts.gd", "scenes/foundation/bootstrap.gd",
+                         "scenes/foundation/bootstrap.tscn", "tests/foundation/smoke.gd"):
+            target = fixture / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / relative, target)
+        (fixture / "project.godot").write_text(
+            'config_version=5\n[application]\nconfig/name="ENTROPY STATION historical foundation fixture"\n'
+            'run/main_scene="res://scenes/foundation/bootstrap.tscn"\n'
+            '[rendering]\nrenderer/rendering_method="gl_compatibility"\n', encoding="utf-8")
+        base = [str(exe), "--headless", "--path", str(fixture)]
+        for args in (["--editor", "--import", "--quit"], ["--script", "tests/foundation/smoke.gd"], ["--quit-after", "2"]):
             print("Running:", args, flush=True)
             subprocess.run(base + args, check=True, timeout=180)
     print("ES-FOUNDATION-000 headless smoke completed. No Rapier, hardware or gameplay qualification.")

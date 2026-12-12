@@ -1,0 +1,27 @@
+{
+	"checks": [
+		{
+			"check": "Q/E flight lateral key produces translation without a yaw command",
+			"evidence": {
+				"admitted_strafe": 1.0,
+				"admitted_trim": 0.0,
+				"angular_velocity_rad_s": -0.00164644047617912,
+				"speed_x_m_s": 6.87091112136841
+			},
+			"passed": true
+		},
+		{
+			"check": "buggy W drives without triggering hop",
+			"evidence": {
+				"admitted_hop": false,
+				"admitted_primary": false,
+				"rise_px": 0.1859130859375
+			},
+			"passed": true
+		}
+	],
+	"failed": 0,
+	"passed": 2,
+	"physics_backend": "RapierPhysicsServer2D",
+	"suite": "ordinary keyboard routing"
+}

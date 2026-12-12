@@ -1,0 +1,112 @@
+{
+  "backend": "RapierPhysicsServer2D",
+  "checks": [
+    {
+      "case": "ordinary_runtime",
+      "detail": {
+        "backend": "RapierPhysicsServer2D"
+      },
+      "pass": true
+    },
+    {
+      "case": "qualified_route_save_checksum",
+      "detail": {
+        "checksum": "523c3a83bcbb2ae3c74d72b265380ceb303977808653f96243671b66a6554c08",
+        "file_sha256": "83545ceb1d80aea39b638f697d5d5db24e2b494f140193e4128dc87a427687bf"
+      },
+      "pass": true
+    },
+    {
+      "case": "restore_completed_ordinary_route",
+      "detail": {
+        "ok": true,
+        "reason": "Completed planar world restored. Control lease renewed."
+      },
+      "pass": true
+    },
+    {
+      "case": "drone_shape_fits_registered_service_duct",
+      "detail": [],
+      "pass": true
+    },
+    {
+      "case": "gyro_shape_physically_excluded_service_duct",
+      "detail": [
+        "World_service_roof",
+        "World_service_floor"
+      ],
+      "pass": true
+    },
+    {
+      "case": "ship_shape_physically_excluded_main_aperture",
+      "detail": [
+        "main_gate",
+        "World_seal_wall",
+        "World_berth_deck",
+        "World_gallery_deck",
+        "World_berth_deck",
+        "World_gallery_deck",
+        "World_gallery_deck",
+        "World_gallery_deck"
+      ],
+      "pass": true
+    },
+    {
+      "case": "gyro_drives_to_lift_control",
+      "detail": {
+        "accepted": false,
+        "error_m": 15.9820699691772,
+        "goal_px": [
+          5210.0,
+          1757.0
+        ],
+        "maximum_speed_m_s": 1.83527183532715,
+        "position_px": [
+          4187.14794921875,
+          1757.978515625
+        ],
+        "reason": "actuator_pilot_timeout",
+        "ticks": 1200
+      },
+      "pass": false
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "failed": 1,
+  "hardware": "native headless",
+  "passed": 6,
+  "scope": "Actual ordinary scene restored from sealed input-driven route save; movements are admitted actor controls and reachable machinery interaction; no traversal pose or velocity writes",
+  "source_route_save_sha256": "83545ceb1d80aea39b638f697d5d5db24e2b494f140193e4128dc87a427687bf",
+  "status": "FAIL",
+  "suite": "ES007 cumulative contact and lift review",
+  "trace": [
+    {
+      "actor": "ship",
+      "grounded": false,
+      "lift_y": 1804.0,
+      "position_px": [
+        768.0,
+        1050.0
+      ],
+      "tick": 0,
+      "velocity_m_s": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "actor": "ship",
+      "grounded": false,
+      "lift_y": 1292.0,
+      "position_px": [
+        1092.03588867188,
+        1048.34692382812
+      ],
+      "tick": 8105,
+      "velocity_m_s": [
+        0.256161093711853,
+        0.0532501041889191
+      ]
+    }
+  ]
+}

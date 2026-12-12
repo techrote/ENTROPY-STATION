@@ -1,0 +1,1524 @@
+{
+  "backend": "RapierPhysicsServer2D",
+  "checks": [
+    {
+      "case": "ordinary_scene_starts_with_assisted_ship_and_physical_drone",
+      "detail": {
+        "assistance": "assisted",
+        "backend": "RapierPhysicsServer2D",
+        "position_px": [
+          767.999816894531,
+          1050.00170898438
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "default_turn_command_rotates_real_craft",
+      "detail": {
+        "angle_rad": 0.435366213321686,
+        "angular_velocity_rad_s": 1.48279714584351
+      },
+      "pass": true
+    },
+    {
+      "case": "tilted_body_thrust_moves_in_actual_heading",
+      "detail": {
+        "angle_rad": 0.622431933879852,
+        "displacement_m": [
+          1.21350860595703,
+          -1.88083457946777
+        ],
+        "speed_m_s": 7.4575572013855
+      },
+      "pass": true
+    },
+    {
+      "case": "ordinary_brake_and_recovery_settle_motion",
+      "detail": {
+        "angle_rad": -0.000729207182303071,
+        "speed_m_s": 0.000116897295811214
+      },
+      "pass": true
+    },
+    {
+      "case": "assisted_body_axes_reach_actual_berth_approach",
+      "detail": {
+        "accepted": true,
+        "error_m": 0.126676440238953,
+        "position_px": [
+          2887.28051757812,
+          1502.98376464844
+        ],
+        "speed_m_s": 0.224641814827919,
+        "ticks": 646
+      },
+      "pass": true
+    },
+    {
+      "case": "approach_does_not_bypass_physical_landing",
+      "detail": {
+        "accepted": false,
+        "distance_m": 2.77377486228943,
+        "generation": 2,
+        "reason": "dock_out_of_reach",
+        "tick": 887
+      },
+      "pass": true
+    },
+    {
+      "case": "gentle_descent_reaches_native_skid_support",
+      "detail": {
+        "contact_count": 4,
+        "grounded": true,
+        "position_px": [
+          2885.62915039062,
+          1689.40856933594
+        ],
+        "speed_m_s": 0.504400551319122
+      },
+      "pass": true
+    },
+    {
+      "case": "ordinary_contact_capture_accepted_after_default_flight",
+      "detail": {
+        "accepted": true,
+        "anchor_a_local_m": [
+          0.0844573974609375,
+          -0.149993896484375
+        ],
+        "anchor_b_local_m": [
+          0.0,
+          0.0
+        ],
+        "capture_impulse_n_s": [
+          0.0,
+          0.0
+        ],
+        "capture_policy": "retain_contact_pose_native_constraints",
+        "child_id": "ship",
+        "constraint_id": "dock:ship:mooring_loom:berth",
+        "distance_m": 0.172137215733528,
+        "dock_position_m": [
+          45.0,
+          -26.25
+        ],
+        "generation": 2,
+        "kind": "dock",
+        "parent_id": "mooring_loom:berth",
+        "reason": "dock_captured",
+        "relative_speed_m_s": 0.0183451119810343,
+        "span_m": 0.8,
+        "tick": 1246
+      },
+      "pass": true
+    },
+    {
+      "case": "all_flight_used_default_assistance_and_admitted_controls",
+      "detail": {
+        "assistance": "assisted",
+        "commands_admitted": 1245,
+        "energy_used_j": 66794.4062868468,
+        "maximum_angle_rad": 0.622960448265076,
+        "maximum_speed_m_s": 7.4575572013855,
+        "simulated_seconds": 20.75
+      },
+      "pass": true
+    },
+    {
+      "case": "runtime_source_custody_stable",
+      "detail": {
+        "sha256": {
+          "scripts/reclamation/actors/actor_fleet.gd": "268b22d65ef292d0de6e1240ede14b8cbe2fe787aafc92fad36a15d53b032b68",
+          "scripts/reclamation/actors/actor_profiles.gd": "3c7c2aa8e1fdf74e1851c37568e72d1bb423d68a62c7a69424144f8f11bc7f10",
+          "scripts/reclamation/actors/planar_actor.gd": "e0c2faad34635efa2c1004993a7d004fb36f62cdebc68010d7026e76c5146c7e",
+          "scripts/reclamation/game.gd": "8dfb82c0781469f34921186b8ee081f1251d4d7159c2eb92d7539d0ed5193531",
+          "scripts/reclamation/habitat_bridge.gd": "41da5cc982611f49a1e6ef4115cafd7aeeed14aee0f1f77f8e847de009a198c6",
+          "world/districts/mooring_loom/geometry.json": "be5ea09ed0dde46c8314e7f63df27f462b849bf600ee1c5f2ea261e0ae505a35"
+        }
+      },
+      "pass": true
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "failed": 0,
+  "passed": 10,
+  "review_script_sha256": "1a31e002e99a461fafeeaec01b990fa08174600b77030e995e3cd8c8f1bb67bb",
+  "scope": "Native headless actual-scene force-control route; default body-axis assistance only; test pilot is not an in-game objective autopilot or manual owner-feel qualification",
+  "source_sha256": {
+    "scripts/reclamation/actors/actor_fleet.gd": "268b22d65ef292d0de6e1240ede14b8cbe2fe787aafc92fad36a15d53b032b68",
+    "scripts/reclamation/actors/actor_profiles.gd": "3c7c2aa8e1fdf74e1851c37568e72d1bb423d68a62c7a69424144f8f11bc7f10",
+    "scripts/reclamation/actors/planar_actor.gd": "e0c2faad34635efa2c1004993a7d004fb36f62cdebc68010d7026e76c5146c7e",
+    "scripts/reclamation/game.gd": "8dfb82c0781469f34921186b8ee081f1251d4d7159c2eb92d7539d0ed5193531",
+    "scripts/reclamation/habitat_bridge.gd": "41da5cc982611f49a1e6ef4115cafd7aeeed14aee0f1f77f8e847de009a198c6",
+    "world/districts/mooring_loom/geometry.json": "be5ea09ed0dde46c8314e7f63df27f462b849bf600ee1c5f2ea261e0ae505a35"
+  },
+  "status": "PASS",
+  "suite": "ES007 ordinary Assisted body-axis approach",
+  "trace": [
+    {
+      "angle_rad": 0.337769329547882,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.400000005960464,
+        0.0
+      ],
+      "phase": "body_axis_yaw",
+      "position_px": [
+        765.713500976562,
+        1048.56164550781
+      ],
+      "recover": false,
+      "strafe": 0,
+      "throttle": 0.0,
+      "tick": 21,
+      "velocity_m_s": [
+        0.0131236715242267,
+        -0.0698156282305717
+      ]
+    },
+    {
+      "angle_rad": 0.598287642002106,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        -1.0
+      ],
+      "phase": "tilted_main_thrust",
+      "position_px": [
+        777.353393554688,
+        1025.92065429688
+      ],
+      "recover": false,
+      "strafe": 0,
+      "throttle": 0.983469767741624,
+      "tick": 41,
+      "velocity_m_s": [
+        1.90391600131989,
+        -2.97805523872375
+      ]
+    },
+    {
+      "angle_rad": 0.622431933879852,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        -1.0
+      ],
+      "phase": "tilted_main_thrust",
+      "position_px": [
+        842.829772949219,
+        927.694213867188
+      ],
+      "recover": false,
+      "strafe": 0,
+      "throttle": 0.999902022207507,
+      "tick": 61,
+      "velocity_m_s": [
+        4.21997880935669,
+        -6.14873456954956
+      ]
+    },
+    {
+      "angle_rad": 0.338042557239532,
+      "brake": true,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "strong_brake_and_upright_recovery",
+      "position_px": [
+        892.037353515625,
+        859.694091796875
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": 0.00592660715914262,
+      "tick": 81,
+      "velocity_m_s": [
+        0.406551837921143,
+        -0.587596774101257
+      ]
+    },
+    {
+      "angle_rad": 0.0808044821023941,
+      "brake": true,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "strong_brake_and_upright_recovery",
+      "position_px": [
+        896.570861816406,
+        855.732116699219
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": 0.0000351281141938837,
+      "tick": 101,
+      "velocity_m_s": [
+        0.0161043535917997,
+        -0.0326875261962414
+      ]
+    },
+    {
+      "angle_rad": 0.00197983370162547,
+      "brake": true,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "strong_brake_and_upright_recovery",
+      "position_px": [
+        897.197448730469,
+        855.355590820312
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": 0.00000020821093311625,
+      "tick": 121,
+      "velocity_m_s": [
+        -0.000179036374902353,
+        -0.00619845045730472
+      ]
+    },
+    {
+      "angle_rad": -0.00701925065368414,
+      "brake": true,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "strong_brake_and_upright_recovery",
+      "position_px": [
+        897.249328613281,
+        855.272033691406
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": 0.00000000123410532173366,
+      "tick": 141,
+      "velocity_m_s": [
+        -0.00022872541740071,
+        -0.001278534415178
+      ]
+    },
+    {
+      "angle_rad": -0.00324740819633007,
+      "brake": true,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "strong_brake_and_upright_recovery",
+      "position_px": [
+        897.221984863281,
+        855.262756347656
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": 0.00000000000731477412034362,
+      "tick": 161,
+      "velocity_m_s": [
+        -0.00000197668714463362,
+        -0.0000200906579266302
+      ]
+    },
+    {
+      "angle_rad": -0.000729207182303071,
+      "brake": true,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "strong_brake_and_upright_recovery",
+      "position_px": [
+        897.205078125,
+        855.266845703125
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": 0.0000000000000433560405982887,
+      "tick": 181,
+      "velocity_m_s": [
+        0.00002390183362877,
+        0.000114427617518231
+      ]
+    },
+    {
+      "angle_rad": -0.00162631436251104,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.256025552749634
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        919.56884765625,
+        860.750793457031
+      ],
+      "recover": true,
+      "strafe": 0.526798835167518,
+      "throttle": -0.118188292248079,
+      "tick": 201,
+      "velocity_m_s": [
+        1.96106970310211,
+        0.568364858627319
+      ]
+    },
+    {
+      "angle_rad": -0.00234991149045527,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.223898828029633
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        972.179382324219,
+        876.957397460938
+      ],
+      "recover": true,
+      "strafe": 0.466224963848407,
+      "throttle": -0.102723553272783,
+      "tick": 221,
+      "velocity_m_s": [
+        2.90727233886719,
+        0.925913095474243
+      ]
+    },
+    {
+      "angle_rad": -0.00169925042428076,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.208040580153465
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1039.40368652344,
+        898.631713867188
+      ],
+      "recover": true,
+      "strafe": 0.437112881587102,
+      "throttle": -0.0945921676458345,
+      "tick": 241,
+      "velocity_m_s": [
+        3.36476922035217,
+        1.09385788440704
+      ]
+    },
+    {
+      "angle_rad": -0.000905063760001212,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.200304582715034
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1113.69848632812,
+        922.864074707031
+      ],
+      "recover": true,
+      "strafe": 0.423108761127178,
+      "throttle": -0.0906083586506851,
+      "tick": 261,
+      "velocity_m_s": [
+        3.58602571487427,
+        1.1721578836441
+      ]
+    },
+    {
+      "angle_rad": -0.000414191308664158,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.196626901626587
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1191.41540527344,
+        948.286010742188
+      ],
+      "recover": true,
+      "strafe": 0.416353189028226,
+      "throttle": -0.0887042620466817,
+      "tick": 281,
+      "velocity_m_s": [
+        3.69305109977722,
+        1.208420753479
+      ]
+    },
+    {
+      "angle_rad": -0.000179406415554695,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.194916725158691
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1270.78869628906,
+        974.257568359375
+      ],
+      "recover": true,
+      "strafe": 0.413086781134972,
+      "throttle": -0.0878153117455621,
+      "tick": 301,
+      "velocity_m_s": [
+        3.74483227729797,
+        1.22511196136475
+      ]
+    },
+    {
+      "angle_rad": -0.000078440411016345,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.194130435585976
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1350.96276855469,
+        1000.48083496094
+      ],
+      "recover": true,
+      "strafe": 0.411506065955529,
+      "throttle": -0.0874058551754957,
+      "tick": 321,
+      "velocity_m_s": [
+        3.76988744735718,
+        1.23275768756866
+      ]
+    },
+    {
+      "angle_rad": -0.0000358673132723197,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193769365549088
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1431.52453613281,
+        1026.81994628906
+      ],
+      "recover": true,
+      "strafe": 0.410740852355957,
+      "throttle": -0.0872178414149187,
+      "tick": 341,
+      "velocity_m_s": [
+        3.7820143699646,
+        1.23624634742737
+      ]
+    },
+    {
+      "angle_rad": -0.0000169111190189142,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193602681159973
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1512.27416992188,
+        1053.2119140625
+      ],
+      "recover": true,
+      "strafe": 0.41037053328294,
+      "throttle": -0.0871312777085017,
+      "tick": 361,
+      "velocity_m_s": [
+        3.78788781166077,
+        1.23783135414124
+      ]
+    },
+    {
+      "angle_rad": -0.00000809684388514142,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193526074290276
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1593.11486816406,
+        1079.626953125
+      ],
+      "recover": true,
+      "strafe": 0.410191389230581,
+      "throttle": -0.0870914066544767,
+      "tick": 381,
+      "velocity_m_s": [
+        3.79073214530945,
+        1.23854863643646
+      ]
+    },
+    {
+      "angle_rad": -0.00000398416023017489,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193490892648697
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1673.99963378906,
+        1106.052734375
+      ],
+      "recover": true,
+      "strafe": 0.410104678227351,
+      "throttle": -0.0870728803319005,
+      "tick": 401,
+      "velocity_m_s": [
+        3.79211068153381,
+        1.23887002468109
+      ]
+    },
+    {
+      "angle_rad": -0.00000185894532478414,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193473950028419
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1754.90490722656,
+        1132.484375
+      ],
+      "recover": true,
+      "strafe": 0.410062826596774,
+      "throttle": -0.0870644408088046,
+      "tick": 421,
+      "velocity_m_s": [
+        3.79277896881104,
+        1.239013671875
+      ]
+    },
+    {
+      "angle_rad": -0.00000109234019873838,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193464875221252
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1835.82214355469,
+        1158.919921875
+      ],
+      "recover": true,
+      "strafe": 0.41004283611591,
+      "throttle": -0.087059717685083,
+      "tick": 441,
+      "velocity_m_s": [
+        3.79310536384583,
+        1.23907506465912
+      ]
+    },
+    {
+      "angle_rad": -0.000000748474064948823,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.1934594810009
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1916.74060058594,
+        1185.35546875
+      ],
+      "recover": true,
+      "strafe": 0.410033409412091,
+      "throttle": -0.0870571427596923,
+      "tick": 461,
+      "velocity_m_s": [
+        3.79326486587524,
+        1.23909425735474
+      ]
+    },
+    {
+      "angle_rad": -0.00000073455618121443,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193457916378975
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        1997.66772460938,
+        1211.791015625
+      ],
+      "recover": true,
+      "strafe": 0.410028751079853,
+      "throttle": -0.0870561418375791,
+      "tick": 481,
+      "velocity_m_s": [
+        3.79334211349487,
+        1.2390992641449
+      ]
+    },
+    {
+      "angle_rad": -0.000000542769214462169,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193455755710602
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2078.591796875,
+        1238.2265625
+      ],
+      "recover": true,
+      "strafe": 0.410026807051439,
+      "throttle": -0.0870553823047531,
+      "tick": 501,
+      "velocity_m_s": [
+        3.79338049888611,
+        1.2390992641449
+      ]
+    },
+    {
+      "angle_rad": -0.000000221589857574145,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193451151251793
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2159.509765625,
+        1264.662109375
+      ],
+      "recover": true,
+      "strafe": 0.410026513613187,
+      "throttle": -0.0870533786706712,
+      "tick": 521,
+      "velocity_m_s": [
+        3.79340410232544,
+        1.23909080028534
+      ]
+    },
+    {
+      "angle_rad": -0.0000000453571793457286,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193446397781372
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2240.427734375,
+        1291.09765625
+      ],
+      "recover": true,
+      "strafe": 0.410027027130127,
+      "throttle": -0.0870512816456129,
+      "tick": 541,
+      "velocity_m_s": [
+        3.7934193611145,
+        1.23907279968262
+      ]
+    },
+    {
+      "angle_rad": 0.0000000489101132927772,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.19344037771225
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2321.345703125,
+        1317.533203125
+      ],
+      "recover": true,
+      "strafe": 0.410028054164006,
+      "throttle": -0.0870486716190974,
+      "tick": 561,
+      "velocity_m_s": [
+        3.79343175888062,
+        1.23904895782471
+      ]
+    },
+    {
+      "angle_rad": 0.0000000882515607258938,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.19343227148056
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2402.263671875,
+        1343.96875
+      ],
+      "recover": true,
+      "strafe": 0.410029668074388,
+      "throttle": -0.0870452072158427,
+      "tick": 581,
+      "velocity_m_s": [
+        3.7934455871582,
+        1.23901760578156
+      ]
+    },
+    {
+      "angle_rad": 0.000000121801491559381,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193420603871346
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2483.181640625,
+        1370.404296875
+      ],
+      "recover": true,
+      "strafe": 0.410032235659086,
+      "throttle": -0.0870402867948842,
+      "tick": 601,
+      "velocity_m_s": [
+        3.79346013069153,
+        1.2389771938324
+      ]
+    },
+    {
+      "angle_rad": 0.000000164894132126392,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193409442901611
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2564.10180664062,
+        1396.83764648438
+      ],
+      "recover": true,
+      "strafe": 0.410034619844877,
+      "throttle": -0.0870349367542626,
+      "tick": 621,
+      "velocity_m_s": [
+        3.79347944259644,
+        1.23892438411713
+      ]
+    },
+    {
+      "angle_rad": 0.000000319680026450442,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.193419814109802
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2645.029296875,
+        1423.263671875
+      ],
+      "recover": true,
+      "strafe": 0.410032419057993,
+      "throttle": -0.0870372873465961,
+      "tick": 641,
+      "velocity_m_s": [
+        3.79349136352539,
+        1.23888075351715
+      ]
+    },
+    {
+      "angle_rad": 0.0000562376590096392,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.12917748093605
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2725.36889648438,
+        1449.58972167969
+      ],
+      "recover": true,
+      "strafe": 0.277902804888212,
+      "throttle": -0.0663476613998654,
+      "tick": 661,
+      "velocity_m_s": [
+        3.63378524780273,
+        1.20640933513641
+      ]
+    },
+    {
+      "angle_rad": 0.00125346053391695,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0379998050630093
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2795.91015625,
+        1473.38513183594
+      ],
+      "recover": true,
+      "strafe": 0.0971366075369028,
+      "throttle": -0.0232448337036127,
+      "tick": 681,
+      "velocity_m_s": [
+        2.87250161170959,
+        0.983226776123047
+      ]
+    },
+    {
+      "angle_rad": 0.00261036097072065,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        -0.00746142491698265
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2847.55102539062,
+        1491.18273925781
+      ],
+      "recover": true,
+      "strafe": -0.0113111207118401,
+      "throttle": 0.00405488926730346,
+      "tick": 701,
+      "velocity_m_s": [
+        1.91751718521118,
+        0.662746250629425
+      ]
+    },
+    {
+      "angle_rad": 0.00311231915839016,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        -0.0184944905340672
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2879.46997070312,
+        1502.17700195312
+      ],
+      "recover": true,
+      "strafe": -0.0623014064935538,
+      "throttle": 0.0171784032304091,
+      "tick": 721,
+      "velocity_m_s": [
+        1.06068956851959,
+        0.36022287607193
+      ]
+    },
+    {
+      "angle_rad": 0.00296097504906356,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        -0.0204382948577404
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2895.248046875,
+        1507.40515136719
+      ],
+      "recover": true,
+      "strafe": -0.0747226339120131,
+      "throttle": 0.0204471262822231,
+      "tick": 741,
+      "velocity_m_s": [
+        0.425418347120285,
+        0.131122082471848
+      ]
+    },
+    {
+      "angle_rad": 0.00252543739043176,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        -0.0173979680985212
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2899.90795898438,
+        1508.61730957031
+      ],
+      "recover": true,
+      "strafe": -0.0656891877834613,
+      "throttle": 0.0180732952303648,
+      "tick": 761,
+      "velocity_m_s": [
+        0.0274551808834076,
+        -0.0122746136039495
+      ]
+    },
+    {
+      "angle_rad": 0.00205492204986513,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        -0.0124802626669407
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2898.1689453125,
+        1507.54858398438
+      ],
+      "recover": true,
+      "strafe": -0.0479649076094994,
+      "throttle": 0.013349984111088,
+      "tick": 781,
+      "velocity_m_s": [
+        -0.173481151461601,
+        -0.082027405500412
+      ]
+    },
+    {
+      "angle_rad": 0.00167059048544616,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        -0.00765624362975359
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2893.63891601562,
+        1505.55810546875
+      ],
+      "recover": true,
+      "strafe": -0.0295612880816826,
+      "throttle": 0.00843932132491628,
+      "tick": 801,
+      "velocity_m_s": [
+        -0.237039342522621,
+        -0.099847137928009
+      ]
+    },
+    {
+      "angle_rad": 0.00141126092057675,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        -0.00390143203549087
+      ],
+      "phase": "lateral_and_reverse_body_axes_approach",
+      "position_px": [
+        2888.6552734375,
+        1503.52478027344
+      ],
+      "recover": true,
+      "strafe": -0.0145454441125576,
+      "throttle": 0.00447457352816616,
+      "tick": 821,
+      "velocity_m_s": [
+        -0.220286890864372,
+        -0.0877086818218231
+      ]
+    },
+    {
+      "angle_rad": 0.00110531598329544,
+      "brake": true,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "brake_above_berth",
+      "position_px": [
+        2885.98901367188,
+        1502.48583984375
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": 0.0000977422171106601,
+      "tick": 841,
+      "velocity_m_s": [
+        -0.0197031665593386,
+        -0.00624749483540654
+      ]
+    },
+    {
+      "angle_rad": 0.00111838488373905,
+      "brake": true,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "brake_above_berth",
+      "position_px": [
+        2885.85815429688,
+        1502.49047851562
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": 0.000000579336485788498,
+      "tick": 861,
+      "velocity_m_s": [
+        -0.000693328678607941,
+        0.00223749270662665
+      ]
+    },
+    {
+      "angle_rad": 0.00126344943419099,
+      "brake": true,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "brake_above_berth",
+      "position_px": [
+        2885.85424804688,
+        1502.55444335938
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": 0.00000000343383620391768,
+      "tick": 881,
+      "velocity_m_s": [
+        -0.0000234064591495553,
+        0.00256411964073777
+      ]
+    },
+    {
+      "angle_rad": 0.00110922497697175,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.85522460938,
+        1503.65441894531
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0525093070624797,
+      "tick": 901,
+      "velocity_m_s": [
+        -0.000185803481144831,
+        0.173137307167053
+      ]
+    },
+    {
+      "angle_rad": 0.000666930980514735,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.85815429688,
+        1509.81225585938
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539911631830302,
+      "tick": 921,
+      "velocity_m_s": [
+        -0.000362059945473447,
+        0.398933619260788
+      ]
+    },
+    {
+      "angle_rad": 0.000663087877910584,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.85815429688,
+        1519.90148925781
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999464226855,
+      "tick": 941,
+      "velocity_m_s": [
+        -0.000420159951318055,
+        0.542617559432983
+      ]
+    },
+    {
+      "angle_rad": 0.00085543718887493,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.85034179688,
+        1532.47802734375
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999984825972,
+      "tick": 961,
+      "velocity_m_s": [
+        -0.000484415970277041,
+        0.633385002613068
+      ]
+    },
+    {
+      "angle_rad": 0.00103546481113881,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.82983398438,
+        1546.62585449219
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999987911661,
+      "tick": 981,
+      "velocity_m_s": [
+        -0.000576579885091633,
+        0.69070440530777
+      ]
+    },
+    {
+      "angle_rad": 0.00115450646262616,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.8095703125,
+        1561.76684570312
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.053999998792995,
+      "tick": 1001,
+      "velocity_m_s": [
+        -0.000675877090543509,
+        0.726895749568939
+      ]
+    },
+    {
+      "angle_rad": 0.00122625706717372,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.78955078125,
+        1577.53442382812
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999987930059,
+      "tick": 1021,
+      "velocity_m_s": [
+        -0.000765015836805105,
+        0.749738574028015
+      ]
+    },
+    {
+      "angle_rad": 0.00127011153381318,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.76953125,
+        1593.69677734375
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999987930059,
+      "tick": 1041,
+      "velocity_m_s": [
+        -0.000837347703054547,
+        0.764154970645905
+      ]
+    },
+    {
+      "angle_rad": 0.00129759940318763,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.75,
+        1610.10766601562
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999987930059,
+      "tick": 1061,
+      "velocity_m_s": [
+        -0.000892809650395066,
+        0.773257315158844
+      ]
+    },
+    {
+      "angle_rad": 0.00131466914899647,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.73022460938,
+        1626.67687988281
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999987930059,
+      "tick": 1081,
+      "velocity_m_s": [
+        -0.000933994248043746,
+        0.779003202915192
+      ]
+    },
+    {
+      "angle_rad": 0.00132540299091488,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.71069335938,
+        1643.34558105469
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999987930059,
+      "tick": 1101,
+      "velocity_m_s": [
+        -0.00096386147197336,
+        0.782629668712616
+      ]
+    },
+    {
+      "angle_rad": 0.00133239838760346,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.69116210938,
+        1660.07678222656
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999987930059,
+      "tick": 1121,
+      "velocity_m_s": [
+        -0.000985051156021655,
+        0.784922003746033
+      ]
+    },
+    {
+      "angle_rad": 0.00133685441687703,
+      "brake": false,
+      "grounded": false,
+      "move": [
+        0.0,
+        0.119999997317791
+      ],
+      "phase": "reverse_thrust_descent_to_actual_skid_contact",
+      "position_px": [
+        2885.67163085938,
+        1676.84777832031
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0539999987930059,
+      "tick": 1141,
+      "velocity_m_s": [
+        -0.00100021075922996,
+        0.786364674568176
+      ]
+    },
+    {
+      "angle_rad": -0.000320037157507613,
+      "brake": true,
+      "grounded": true,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "settle_and_secure",
+      "position_px": [
+        2885.38793945312,
+        1689.54602050781
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0149832464759141,
+      "tick": 1161,
+      "velocity_m_s": [
+        0.00112263183109462,
+        0.0390960685908794
+      ]
+    },
+    {
+      "angle_rad": -0.00000235634865930479,
+      "brake": true,
+      "grounded": true,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "settle_and_secure",
+      "position_px": [
+        2885.40014648438,
+        1689.599609375
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0000888085170938106,
+      "tick": 1181,
+      "velocity_m_s": [
+        0.000138281975523569,
+        0.0182146430015564
+      ]
+    },
+    {
+      "angle_rad": -0.00000408829737352789,
+      "brake": true,
+      "grounded": true,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "settle_and_secure",
+      "position_px": [
+        2885.40087890625,
+        1689.59948730469
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.000000526384767218511,
+      "tick": 1201,
+      "velocity_m_s": [
+        0.0000851426957524382,
+        0.0183425322175026
+      ]
+    },
+    {
+      "angle_rad": -0.00000205396918318002,
+      "brake": true,
+      "grounded": true,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "settle_and_secure",
+      "position_px": [
+        2885.4033203125,
+        1689.599609375
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.00000000311998141875288,
+      "tick": 1221,
+      "velocity_m_s": [
+        0.000133944529807195,
+        0.0182903185486794
+      ]
+    },
+    {
+      "angle_rad": -0.00000198287170860567,
+      "brake": true,
+      "grounded": true,
+      "move": [
+        0.0,
+        0.0
+      ],
+      "phase": "settle_and_secure",
+      "position_px": [
+        2885.40502929688,
+        1689.599609375
+      ],
+      "recover": true,
+      "strafe": 0,
+      "throttle": -0.0000000000184927160882723,
+      "tick": 1241,
+      "velocity_m_s": [
+        0.000220331465243362,
+        0.0181577205657959
+      ]
+    }
+  ]
+}
