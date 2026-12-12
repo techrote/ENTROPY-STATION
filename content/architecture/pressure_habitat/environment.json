@@ -1,0 +1,745 @@
+{
+  "schema_version": 2,
+  "environment_id": "es:pressure_habitat",
+  "title": "A House Without Breath",
+  "description": "A former refuge opened along a shattered pressure diaphragm; later repairs have become mineral trellises.",
+  "projection": "side",
+  "extent_m": [
+    32.0,
+    18.0
+  ],
+  "camera": {
+    "position_m": [
+      0.0,
+      0.0,
+      32.0
+    ],
+    "target_m": [
+      0,
+      0,
+      0
+    ],
+    "up_xyz": [
+      0,
+      1,
+      0
+    ],
+    "vertical_size_m": 18.0,
+    "fov_degrees": 31.41727565803149,
+    "near_m": 0.1,
+    "far_m": 200
+  },
+  "layers": [
+    {
+      "id": "astral",
+      "depth_m": 22.0,
+      "order": 0,
+      "alpha_mode": "opaque",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/shared/pressure_habitat_vista.png",
+      "parallax": 0.06,
+      "dimensions_px": [
+        1672,
+        941
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 0,
+      "roughness": 0.8,
+      "lit": false,
+      "maps": {},
+      "depth_subdivisions": 32,
+      "map_color_spaces": {}
+    },
+    {
+      "id": "remote",
+      "depth_m": 10.0,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/pressure_habitat/remote.png",
+      "parallax": 0.25,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 0.38,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/pressure_habitat/remote_normal.png",
+        "depth": "res://content/architecture/pressure_habitat/remote_depth.exr",
+        "emissive": "res://content/architecture/pressure_habitat/remote_emissive.png",
+        "roughness": "res://content/architecture/pressure_habitat/remote_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -0.675,
+        "max_m": 1.161266,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    },
+    {
+      "id": "architecture",
+      "depth_m": 4.5,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/pressure_habitat/architecture.png",
+      "parallax": 0.55,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 0.38,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/pressure_habitat/architecture_normal.png",
+        "depth": "res://content/architecture/pressure_habitat/architecture_depth.exr",
+        "emissive": "res://content/architecture/pressure_habitat/architecture_emissive.png",
+        "roughness": "res://content/architecture/pressure_habitat/architecture_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.248476,
+        "max_m": 0.89,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    },
+    {
+      "id": "infrastructure",
+      "depth_m": 0.8,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/pressure_habitat/infrastructure.png",
+      "parallax": 0.92,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 0.65,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/pressure_habitat/infrastructure_normal.png",
+        "depth": "res://content/architecture/pressure_habitat/infrastructure_depth.exr",
+        "emissive": "res://content/architecture/pressure_habitat/infrastructure_emissive.png",
+        "roughness": "res://content/architecture/pressure_habitat/infrastructure_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -1.3725,
+        "max_m": 1.035,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    },
+    {
+      "id": "foreground",
+      "depth_m": -2.8,
+      "order": 0,
+      "alpha_mode": "cutout",
+      "alpha_cutoff": 0.42,
+      "albedo": "res://content/architecture/pressure_habitat/foreground.png",
+      "parallax": 1.28,
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "color_space": "srgb",
+      "surface_kind": "baked_lit_color",
+      "normal_space": "camera_opengl",
+      "normal_strength": 0.65,
+      "emission_strength": 0.38,
+      "roughness": 0.8,
+      "lit": true,
+      "maps": {
+        "normal": "res://content/architecture/pressure_habitat/foreground_normal.png",
+        "depth": "res://content/architecture/pressure_habitat/foreground_depth.exr",
+        "emissive": "res://content/architecture/pressure_habitat/foreground_emissive.png",
+        "roughness": "res://content/architecture/pressure_habitat/foreground_roughness.png"
+      },
+      "depth_encoding": {
+        "mode": "linear_offset",
+        "min_m": -0.852572,
+        "max_m": 0.652572,
+        "reference": "authored_geometry"
+      },
+      "depth_subdivisions": 32,
+      "map_color_spaces": {
+        "normal": "linear",
+        "depth": "linear",
+        "emissive": "srgb",
+        "roughness": "linear"
+      }
+    }
+  ],
+  "colliders": [
+    {
+      "id": "walkway",
+      "geometry_ref": "res://content/architecture/pressure_habitat/proxies.json"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "entry",
+      "position_m": [
+        -12,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "exit",
+      "position_m": [
+        12,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "inspection",
+      "position_m": [
+        0,
+        -4.7,
+        0
+      ]
+    },
+    {
+      "id": "machinery",
+      "position_m": [
+        -11.8,
+        -2.91,
+        0.02
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "moving_worklight",
+      "position_m": [
+        -5,
+        4,
+        5
+      ],
+      "color": [
+        0.78,
+        0.83,
+        0.73
+      ],
+      "energy": 1.35,
+      "range_m": 12
+    },
+    {
+      "id": "cold_fill",
+      "position_m": [
+        8,
+        3,
+        4
+      ],
+      "color": [
+        0.26,
+        0.44,
+        0.47
+      ],
+      "energy": 0.68,
+      "range_m": 11
+    }
+  ],
+  "fx_regions": [
+    {
+      "id": "suspended_dust",
+      "kind": "dust",
+      "position_m": [
+        0,
+        1,
+        -3
+      ],
+      "direction_xyz": [
+        0,
+        1,
+        0
+      ],
+      "extent_m": [
+        28,
+        12,
+        5
+      ],
+      "intensity": 0.16,
+      "colour": [
+        0.7,
+        0.8,
+        0.85
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:pressure_habitat:suspended_dust"
+    },
+    {
+      "id": "seal_leak",
+      "kind": "steam",
+      "position_m": [
+        13.1,
+        -1.7,
+        -0.1
+      ],
+      "direction_xyz": [
+        -0.7,
+        0.2,
+        0
+      ],
+      "extent_m": [
+        1,
+        1,
+        1
+      ],
+      "intensity": 0.26,
+      "colour": [
+        0.7,
+        0.8,
+        0.85
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:pressure_habitat:seal_leak"
+    },
+    {
+      "id": "air_quality",
+      "kind": "hologram",
+      "position_m": [
+        11.3,
+        -2.4,
+        -0.1
+      ],
+      "direction_xyz": [
+        0,
+        1,
+        0
+      ],
+      "extent_m": [
+        0.75,
+        0.9,
+        0.25
+      ],
+      "intensity": 0.14,
+      "colour": [
+        0.2,
+        0.65,
+        0.45
+      ],
+      "enabled": true,
+      "source_entity_id": "visual_mock:pressure_habitat:air_quality"
+    }
+  ],
+  "connections": [
+    {
+      "anchor_id": "exit",
+      "target_environment_id": "es:biomechanical_vault",
+      "target_anchor_id": "entry"
+    },
+    {
+      "anchor_id": "entry",
+      "target_environment_id": "es:salvage_hangar",
+      "target_anchor_id": "exit"
+    }
+  ],
+  "traversal": {
+    "mode": "visual_mock",
+    "floor_y_m": -5.5,
+    "bounds_m": [
+      -14,
+      14,
+      -5.5,
+      6.5
+    ]
+  },
+  "provenance": {
+    "type": "original_procedural_blender",
+    "recipe": "res://art_source/refine_habitat_vault.py",
+    "recipe_revision": "ES-FOUNDRY-002.4-HV1",
+    "seed": 39161,
+    "blender_version": "4.3.2",
+    "recipe_sha256": "cf47954bdbf8a8e9dcc9b34d4ff7843f2682abcacc7f03baf2c960738ce64675",
+    "rights": "Original project-authored geometry and procedural materials; no third-party art. Public project licence is not yet selected.",
+    "auxiliary_truth": "Normal and position passes from authored 3D geometry. Roughness AOV uses the exact shader roughness signal including its procedural variation. No monocular estimates.",
+    "beauty_semantics": "AgX tone-mapped baked illumination, not pure reflectance. Runtime relighting is an artistic approximation.",
+    "emissive_semantics": "Tone-mapped sRGB emission texture with separately authored runtime gain, not a radiometric HDR measurement.",
+    "alpha": "straight",
+    "render_engine": "Cycles CPU",
+    "samples": 32,
+    "denoising": true,
+    "data_output_colour_management": {
+      "view_transform": "Raw",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "render_camera": {
+      "projection": "ORTHO",
+      "position_m": [
+        0.0,
+        0.0,
+        32.0
+      ],
+      "forward_xyz": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "up_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "horizontal_extent_at_target_m": 32.0,
+      "vertical_extent_at_target_m": 18.0
+    },
+    "render_seconds": 136.934,
+    "source_assets": [
+      {
+        "path": "res://content/architecture/shared/pressure_habitat_vista.png",
+        "role": "unlit painted remote radiance; no geometric auxiliary channels",
+        "source": "original ImageGen contribution coordinated by parent",
+        "sha256": "bfa51ba2733c1aebfe010e1af780d75f1b52e7da6576acf9d5f8a07e45cc830a"
+      }
+    ],
+    "base_recipe": {
+      "path": "res://art_source/build_orbitals.py",
+      "sha256": "8f22307a33a49cc2fc27d8fb6a937bf28fb82a1a61fac9fa4de640c4953ae5a6",
+      "revision": "ES-FOUNDRY-002.3"
+    },
+    "refinement": {
+      "intent": "Reduce repeated geometric screens and nonpurposeful lights; preserve layered depth and true authored auxiliary maps.",
+      "prior_source_commit": "aa09c42ee20bba11c3610dd5d83288673b03835f",
+      "prior_render_evidence_commit": "6967b6148d8f93e7a39e0bd6e6fc142c4469b4ce",
+      "changes": "Broken offset pressure fragments and mineralized service clusters."
+    },
+    "depth_conversion": {
+      "tool": "res://art_source/convert_depth.py",
+      "tool_sha256": "b88ba395f84e456101074df0cb6c57f4d5459ce2fa31d8b59e601006dc0cf5d0",
+      "method": "PNG16 integer / 65535 to float32 R, lossless ZIP OpenEXR; no colour transform",
+      "source_png_retained": true,
+      "source_quantization": "declared metre range / 65535",
+      "runtime_requirement": "Uncompressed float import; verify Image FORMAT_RF and numeric values",
+      "files": [
+        {
+          "source": "remote_depth.png",
+          "source_sha256": "8264d0c169d9a95a8d965de03f17f1242230da13cc11d6e250a5f6fec9ba1bfa",
+          "destination": "remote_depth.exr",
+          "destination_sha256": "6a8b97cac8eb1570db78ec4e8ce203cfcdd1cc14ba14714896f7baa7eb423535",
+          "source_bytes": 185468,
+          "destination_bytes": 200730,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 37438,
+              "linear_value": 0.5712672617685206
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            }
+          ],
+          "layer_id": "remote"
+        },
+        {
+          "source": "architecture_depth.png",
+          "source_sha256": "20834fc832aa2724ffc8ca65789b24e6fd42710a6ff028dba366da34baea4b8d",
+          "destination": "architecture_depth.exr",
+          "destination_sha256": "a3f82e0063eb0c29910a04536450214bf865a29f1a146d418cad0cc72a6841c4",
+          "source_bytes": 237382,
+          "destination_bytes": 263113,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 0,
+              "linear_value": 0.0
+            }
+          ],
+          "layer_id": "architecture"
+        },
+        {
+          "source": "infrastructure_depth.png",
+          "source_sha256": "440194e198b51e4158dec3494beccf6b28af564912ceed00954a4a6c8c4244af",
+          "destination": "infrastructure_depth.exr",
+          "destination_sha256": "e19f1c52782029a6e6799b934adefd6ec31a2e4b5a76be7ca3919e0a5f561d28",
+          "source_bytes": 93665,
+          "destination_bytes": 59984,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 15584,
+              "linear_value": 0.23779659723811702
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 15584,
+              "linear_value": 0.23779659723811702
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 15584,
+              "linear_value": 0.23779659723811702
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 15584,
+              "linear_value": 0.23779659723811702
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 15584,
+              "linear_value": 0.23779659723811702
+            }
+          ],
+          "layer_id": "infrastructure"
+        },
+        {
+          "source": "foreground_depth.png",
+          "source_sha256": "681e75af362ae359d7b49962cc0466389017ca40499dea46bc82dc831bc0baa8",
+          "destination": "foreground_depth.exr",
+          "destination_sha256": "1d4719fe5d4eec229bfe46c8afcb7c512590c285598cbfb4a398d2c129ceb64d",
+          "source_bytes": 112414,
+          "destination_bytes": 98022,
+          "dimensions_px": [
+            1920,
+            1080
+          ],
+          "channel": "R",
+          "pixel_type": "FLOAT",
+          "samples": [
+            {
+              "pixel": [
+                0,
+                0
+              ],
+              "uint16": 16617,
+              "linear_value": 0.2535591668574044
+            },
+            {
+              "pixel": [
+                640,
+                360
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                960,
+                540
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                1280,
+                720
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            },
+            {
+              "pixel": [
+                1919,
+                1079
+              ],
+              "uint16": 65535,
+              "linear_value": 1.0
+            }
+          ],
+          "layer_id": "foreground"
+        }
+      ]
+    },
+    "authoring_metadata": {
+      "revision": "ES-HV-METADATA-1",
+      "tool": "res://art_source/finalize_refinement_selection.py",
+      "tool_sha256": "dda6c26c54156512ea5677ae94330497315941fc942fc0d9ffe4495297e868c2",
+      "rendered_pixels_modified": false,
+      "render_recipe_modified": false,
+      "coordinate_space": "canonical sector XYZ metres; Y up, source camera convention unchanged",
+      "machinery_anchor": {
+        "prior_generic_position_m": [
+          8,
+          -2,
+          0
+        ],
+        "selected_position_m": [
+          -11.8,
+          -2.91,
+          0.02
+        ],
+        "source": "exact dead_meter origin in the authenticated refinement builder",
+        "meaning": "service-controller authoring anchor; not an authoritative simulated mechanism"
+      },
+      "catwalk_reference": {
+        "source": "build_orbitals.catwalk(group='infrastructure', y=-5.8, z=deck_z, rail=False)",
+        "geometry_space": "nominal authored box dimensions before edge bevel; not reconstructed from the image",
+        "deck_center_m": [
+          0,
+          -5.8,
+          -0.6
+        ],
+        "deck_size_m": [
+          32,
+          0.38,
+          1.2
+        ],
+        "deck_nominal_top_y_m": -5.61,
+        "deck_bevel_m": 0.04,
+        "grating_count": 96,
+        "grating_first_center_m": [
+          -16,
+          -5.58,
+          0.0
+        ],
+        "grating_spacing_x_m": 0.33,
+        "grating_size_m": [
+          0.09,
+          0.07,
+          0.1
+        ],
+        "grating_bevel_m": 0.01,
+        "grating_nominal_top_y_m": -5.545,
+        "visual_mock_floor_y_m": -5.5,
+        "visual_mock_clearance_above_grating_m": 0.045,
+        "collision_status": "authored visual reference only; existing independent proxy remains approximate and unbound to authoritative contact simulation"
+      }
+    }
+  }
+}

@@ -64,6 +64,19 @@ Replace godot with your executable path, and python3 with py -3 on Windows where
 
 The shell intentionally has no physics backend, imported CyberSand code, third-party art or native binaries. Its status panel is a foundation indicator, not a gameplay demo. The corrected production requirement is a qualified Rapier2D gameplay authority; Rapier3D is not a gameplay admission requirement.
 
+## Visual exhibition candidate
+
+The `renaissance/layered-visual-002` branch adds **The Sepulchral Anchorage**, a five-location layered-art exhibition with a live model, spatial FX, continuous parallax and accessible visual/quality controls. It remains experimental / Draft / HOLD.
+
+- [Run the exhibition and portable evaluators](presentation/exhibition/README.md)
+- [Environment collection and original art](content/architecture/README.md)
+- [Authoring/import workflow](addons/entropy_authoring/README.md)
+- [Renderer and hybrid actor contract](presentation/layered/README.md)
+- [Sustained benchmark and frame evidence](presentation/telemetry/README.md)
+
+From this branch, run `godot --path . res://scenes/laboratories/visual/exhibition.tscn`.
+The bootstrap remains the shared project entry point for sibling convergence.
+
 ## Development
 
 Read ES-DESIGN-002 and AGENTS.md first. Prior missions 001–006 remain isolated donor/research work; the next product mission is 2D gameplay reclamation, not a blind mergedown. Preserve selected source evidence and qualify one coherent playable district before expansion. No game implementation merge without explicit owner approval.

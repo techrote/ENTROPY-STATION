@@ -1,0 +1,101 @@
+name: ES-VISUAL-002 actual shipped launcher qualification
+on:
+  push:
+    branches: [work/visual-foundry-launchers-002]
+    paths:
+      - 'content/**'
+      - 'presentation/**'
+      - 'addons/entropy_authoring/**'
+      - 'tests/visual/**'
+      - 'scenes/laboratories/visual/**'
+      - '.github/workflows/visual-launchers-002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: es-visual-launchers-002-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-evaluator:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: Linux-x64
+          - os: windows-2022
+            target: Windows-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      PYTHONUTF8: '1'
+      ES_VISUAL_EXPECTED_ENVIRONMENTS: '5'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check launcher source syntax
+        run: python -m py_compile presentation/exhibition/portable_launcher_probe.py presentation/exhibition/package_evaluator.py presentation/exhibition/verify_evaluator.py
+      - name: Acquire authenticated baseline runtime
+        run: python presentation/exhibition/bootstrap_tools.py
+      - name: Qualify exact native source and imported data
+        run: python presentation/exhibition/run_checks.py --godot "$ES_GODOT" --output out/native-evidence
+      - name: Package official runtime and qualified project
+        run: python presentation/exhibition/package_evaluator.py --qualification out/native-evidence/qualification.json --output "out/launcher delivery"
+      - name: Verify every byte and invoke actual 000PLAY from unrelated cwd and spaced extraction
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, sys
+          archives = list(Path("out/launcher delivery").glob("*.zip"))
+          if len(archives) != 1:
+              raise RuntimeError("Expected one native evaluator archive")
+          subprocess.run([sys.executable, "presentation/exhibition/verify_evaluator.py",
+                          str(archives[0]), "--extract-to", "out/fresh extracted launcher parent",
+                          "--report", "out/fresh-evidence/fresh-extraction.json"], check=True)
+          PY
+      - name: Preserve native qualification and delivery receipts
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, shutil
+          destination = Path("presentation/exhibition/evidence") / ("launcher-delivery-" + os.environ["GITHUB_RUN_ID"] + "-${{ matrix.target }}")
+          destination.mkdir(parents=True, exist_ok=True)
+          for directory in ("out/native-evidence", "out/fresh-evidence"):
+              source = Path(directory)
+              if source.exists():
+                  shutil.copytree(source, destination / source.name, dirs_exist_ok=True)
+          receipt = Path("out/visual-toolchain/godot-receipt.json")
+          if receipt.exists(): shutil.copy2(receipt, destination / receipt.name)
+          for package in Path("out/launcher delivery").glob("ENTROPY-STATION-*"):
+              if not package.is_dir(): continue
+              for name in ("BUILD_IDENTITY.json", "MANIFEST.json", "PORTABLE_SMOKE.json", "PORTABLE_SMOKE.log"):
+                  source = package / name
+                  if source.exists(): shutil.copy2(source, destination / name)
+          for source in Path("out/launcher delivery").glob("*.zip.sha256"):
+              shutil.copy2(source, destination / source.name)
+          PY
+          git config user.name "Entropy Visual Delivery"
+          git config user.email "261801702+techrote@users.noreply.github.com"
+          git add -f presentation/exhibition/evidence
+          if ! git diff --cached --quiet; then
+            git commit -m "ES-VISUAL-002 ${{ matrix.target }} delivery evidence for ${{ github.sha }}"
+            git push origin HEAD:work/visual-launchers-evidence-002-${{ github.run_id }}-${{ matrix.target }}
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ES-Visual002-launchers-${{ matrix.target }}-${{ github.sha }}
+          path: |
+            out/launcher delivery/*.zip
+            out/launcher delivery/*.zip.sha256
+            out/fresh-evidence/
+            out/native-evidence/
+            out/visual-toolchain/godot-receipt.json
+          retention-days: 90
+          if-no-files-found: error

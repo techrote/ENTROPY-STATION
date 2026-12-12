@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "task": "ES-LAYERED-VISUAL-RENAISSANCE-002 portable shipped-launcher qualification",
+  "disposition": "Experimental / Draft / HOLD",
+  "qualified_source": {
+    "commit": "3f0d850cb0cb5c2599ec74ae7f373da36eebc90b",
+    "tree": "8a7ee4b31c064df7688a713531e4f5ea1e34f768",
+    "base_commit": "6ec2fd6cc1343fe866edc85b5ae132d78b790e9e"
+  },
+  "successful_workflow": {
+    "run_id": 48696471172,
+    "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48696471172",
+    "conclusion": "success"
+  },
+  "classification": "native_os_actual_shipped_launcher_headless_layout",
+  "diagnostic_mode": "--portable-smoke",
+  "ordinary_graphical_startup_measured": false,
+  "hardware_rendered_acceptance": false,
+  "witnesses": [
+    "--portable-smoke",
+    "--launcher-witness=argument with spaces",
+    "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+    "--launcher-literal=semi;colon&literal",
+    "--launcher-empty="
+  ],
+  "preserved_ordinary_startup": {
+    "rendering_method": "forward_plus",
+    "rendering_driver": "vulkan",
+    "resolution": "1920x1080",
+    "scene": "res://scenes/laboratories/visual/exhibition.tscn",
+    "argument_forwarding": "all original user arguments remain after the engine -- separator"
+  },
+  "platforms": [
+    {
+      "platform": "Linux-x64",
+      "job_id": 149684819499,
+      "evidence_commit": "1e7ca8c2915c6f974945b2ea359432b85ce97b6e",
+      "receipt_directory": "presentation/exhibition/evidence/launcher-delivery-48696471172-Linux-x64",
+      "fresh_receipt_git_blob": "0fce5135547a497ba8e94bc4150e0c78466382b7",
+      "staged_receipt_git_blob": "0846ffeb4668f65ad28351231f00f1cdeba77160",
+      "native_gate_count": 17,
+      "native_gate_status": "PASS",
+      "source_unchanged": true,
+      "fresh_extraction": {
+        "schema_version": 1,
+        "classification": "fresh_extracted_native_os_shipped_launcher_headless",
+        "archive": "ENTROPY-STATION-Visual002-Linux-x64-3f0d850cb0cb.zip",
+        "archive_sha256": "5cb934ce13c96cda33967d3562f69fad80c2af9f58afb217be1bdd451ba739b8",
+        "source_commit": "3f0d850cb0cb5c2599ec74ae7f373da36eebc90b",
+        "source_tree": "8a7ee4b31c064df7688a713531e4f5ea1e34f768",
+        "verified_files": 826,
+        "verified_bytes": 527958440,
+        "platform": "Linux-x64",
+        "extraction_root": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces",
+        "package_root": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces/ENTROPY-STATION-Visual002-Linux-x64-3f0d850cb0cb",
+        "exit_code": 0,
+        "engine_error_count": 0,
+        "scene_probe_ran": true,
+        "hardware_rendered_acceptance": false,
+        "ordinary_graphical_startup_measured": false,
+        "launcher": {
+          "schema_version": 1,
+          "status": "PASS",
+          "classification": "native_os_shipped_launcher_headless_layout",
+          "platform": "Linux",
+          "launcher": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces/ENTROPY-STATION-Visual002-Linux-x64-3f0d850cb0cb/000PLAY.sh",
+          "launcher_sha256": "d0a34d946d6501ba75039011fb6195a0f56182c1d7a81e34b42c65babd19ee9f",
+          "mode": "--portable-smoke",
+          "command": [
+            "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces/ENTROPY-STATION-Visual002-Linux-x64-3f0d850cb0cb/000PLAY.sh",
+            "--portable-smoke",
+            "--launcher-witness=argument with spaces",
+            "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+            "--launcher-literal=semi;colon&literal",
+            "--launcher-empty="
+          ],
+          "caller_cwd": "/tmp/es-portable-unrelated-cwd-ltnyosh4",
+          "caller_cwd_unrelated_to_package": true,
+          "package_path_contains_spaces": true,
+          "fixed_diagnostic_command_observed": true,
+          "expected_user_arguments": [
+            "--portable-smoke",
+            "--launcher-witness=argument with spaces",
+            "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+            "--launcher-literal=semi;colon&literal",
+            "--launcher-empty="
+          ],
+          "actual_user_arguments": [
+            "--portable-smoke",
+            "--launcher-witness=argument with spaces",
+            "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+            "--launcher-literal=semi;colon&literal",
+            "--launcher-empty="
+          ],
+          "user_arguments_preserved": true,
+          "project_root": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces/ENTROPY-STATION-Visual002-Linux-x64-3f0d850cb0cb/project/",
+          "project_root_matches_package": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "engine_error_count": 0,
+          "scene_probe_ran": true,
+          "scene_assertions_passed": true,
+          "scene_probe": {
+            "checks": 6,
+            "classification": "native_os_headless_layout_validation",
+            "failures": [],
+            "invocation": {
+              "engine_arguments": [
+                "--script",
+                "res://tests/visual/portable_smoke.gd"
+              ],
+              "headless": true,
+              "project_root": "/home/runner/work/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces/ENTROPY-STATION-Visual002-Linux-x64-3f0d850cb0cb/project/",
+              "user_arguments": [
+                "--portable-smoke",
+                "--launcher-witness=argument with spaces",
+                "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+                "--launcher-literal=semi;colon&literal",
+                "--launcher-empty="
+              ]
+            },
+            "rendered_hardware_acceptance": false
+          },
+          "hardware_rendered_acceptance": false,
+          "ordinary_graphical_startup_measured": false,
+          "log": "out/fresh-evidence/fresh-extraction.log",
+          "scope": "Actual shipped launcher, native OS, unrelated caller cwd, fixed headless scene/streaming diagnostic; not hardware or ordinary gameplay acceptance."
+        },
+        "log": "fresh-extraction.log",
+        "status": "PASS"
+      }
+    },
+    {
+      "platform": "Windows-x64",
+      "job_id": 149684819828,
+      "evidence_commit": "6335c75c867ba75fea1a3efaec381602199eed2d",
+      "receipt_directory": "presentation/exhibition/evidence/launcher-delivery-48696471172-Windows-x64",
+      "fresh_receipt_git_blob": "4449ca14f1381d8025bd998d3ec137c317b5c6ce",
+      "staged_receipt_git_blob": "31c1ce49cef3659f3b2ecd52adecd07ed001b084",
+      "native_gate_count": 17,
+      "native_gate_status": "PASS",
+      "source_unchanged": true,
+      "fresh_extraction": {
+        "schema_version": 1,
+        "classification": "fresh_extracted_native_os_shipped_launcher_headless",
+        "archive": "ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb.zip",
+        "archive_sha256": "880946190b5be3ae3e7f500878e73f2b7b7a49095f438968ecfcee22e0f3d763",
+        "source_commit": "3f0d850cb0cb5c2599ec74ae7f373da36eebc90b",
+        "source_tree": "8a7ee4b31c064df7688a713531e4f5ea1e34f768",
+        "verified_files": 827,
+        "verified_bytes": 562623317,
+        "platform": "Windows-x64",
+        "extraction_root": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh extracted launcher parent\\extracted evaluator with spaces",
+        "package_root": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh extracted launcher parent\\extracted evaluator with spaces\\ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb",
+        "exit_code": 0,
+        "engine_error_count": 0,
+        "scene_probe_ran": true,
+        "hardware_rendered_acceptance": false,
+        "ordinary_graphical_startup_measured": false,
+        "launcher": {
+          "schema_version": 1,
+          "status": "PASS",
+          "classification": "native_os_shipped_launcher_headless_layout",
+          "platform": "Windows",
+          "launcher": "D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh extracted launcher parent\\extracted evaluator with spaces\\ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb\\000PLAY.bat",
+          "launcher_sha256": "02f8d0323451ada28fd58b06194b01e7ae346247fa64d29db68049415e2619fd",
+          "mode": "--portable-smoke",
+          "command": "\"C:\\Windows\\System32\\cmd.exe\" /d /s /c \"\"D:\\a\\ENTROPY-STATION\\ENTROPY-STATION\\out\\fresh extracted launcher parent\\extracted evaluator with spaces\\ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb\\000PLAY.bat\" \"--portable-smoke\" \"--launcher-witness=argument with spaces\" \"--launcher-marker=ES_PORTABLE_LAUNCHER_V1\" \"--launcher-literal=semi;colon&literal\" \"--launcher-empty=\"\"",
+          "caller_cwd": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\es-portable-unrelated-cwd-jjo0370c",
+          "caller_cwd_unrelated_to_package": true,
+          "package_path_contains_spaces": true,
+          "fixed_diagnostic_command_observed": true,
+          "expected_user_arguments": [
+            "--portable-smoke",
+            "--launcher-witness=argument with spaces",
+            "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+            "--launcher-literal=semi;colon&literal",
+            "--launcher-empty="
+          ],
+          "actual_user_arguments": [
+            "--portable-smoke",
+            "--launcher-witness=argument with spaces",
+            "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+            "--launcher-literal=semi;colon&literal",
+            "--launcher-empty="
+          ],
+          "user_arguments_preserved": true,
+          "project_root": "D:/a/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces/ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb/project/",
+          "project_root_matches_package": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "engine_error_count": 0,
+          "scene_probe_ran": true,
+          "scene_assertions_passed": true,
+          "scene_probe": {
+            "checks": 6,
+            "classification": "native_os_headless_layout_validation",
+            "failures": [],
+            "invocation": {
+              "engine_arguments": [
+                "--script",
+                "res://tests/visual/portable_smoke.gd"
+              ],
+              "headless": true,
+              "project_root": "D:/a/ENTROPY-STATION/ENTROPY-STATION/out/fresh extracted launcher parent/extracted evaluator with spaces/ENTROPY-STATION-Visual002-Windows-x64-3f0d850cb0cb/project/",
+              "user_arguments": [
+                "--portable-smoke",
+                "--launcher-witness=argument with spaces",
+                "--launcher-marker=ES_PORTABLE_LAUNCHER_V1",
+                "--launcher-literal=semi;colon&literal",
+                "--launcher-empty="
+              ]
+            },
+            "rendered_hardware_acceptance": false
+          },
+          "hardware_rendered_acceptance": false,
+          "ordinary_graphical_startup_measured": false,
+          "log": "out\\fresh-evidence\\fresh-extraction.log",
+          "scope": "Actual shipped launcher, native OS, unrelated caller cwd, fixed headless scene/streaming diagnostic; not hardware or ordinary gameplay acceptance."
+        },
+        "log": "fresh-extraction.log",
+        "status": "PASS"
+      }
+    }
+  ],
+  "adverse_result": {
+    "run_id": 48696147293,
+    "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48696147293",
+    "source_commit": "2ec747fa1e9dc8ddcf3fd67e29cea384afa4876d",
+    "conclusion": "failure",
+    "linux_evidence_commit": "ea2b40a565353a5424fcdc2a91b2e4c5e652b6d2",
+    "windows_evidence_commit": "fb1dedb7d33df470a4d159777e26c9b2f0644e1e",
+    "reason": "Both real launchers passed six scene checks, argument preservation and project-root binding. The new observer incorrectly required --headless to remain in OS.get_cmdline_args(), although Godot had consumed this startup flag.",
+    "correction": "Observe actual headless DisplayServer identity and resolved project root, together with the exact remaining --script selector. No launcher, scene or source-integrity gate was waived."
+  },
+  "limits": [
+    "These archive identities qualify the launcher implementation at the stated source commit, using the earlier art selection inherited from 6ec2.",
+    "The parent must rebuild and requalify its final combined art/code source; the listed archives do not stand in for that final evaluator.",
+    "Headless scene/streaming assertions do not measure normal graphical startup, image quality, hardware rendering or frame rate."
+  ]
+}
