@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-FOUNDATION-RENAISSANCE-001",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "published_source": {
+    "commit": "353bc0a6fb8a1a4b16b0e7992ee5f8101a0fb9d1",
+    "tree": "29582ea5dddb7285fbe2e564c119abe3299647f7",
+    "pull_request": "https://github.com/techrote/ENTROPY-STATION/pull/1"
+  },
+  "interruption": {
+    "utc": "2026-12-11 00:57:15 UTC",
+    "state": "executor_offline",
+    "latest_work_published": false,
+    "note": "Shared disk filled. Four mission checkouts were copied with byte/mode verification to available /dev/shm and original paths preserved as symlinks. Executor disconnected before the combined remote checkpoint. Do not assume volatile source survived until checked."
+  },
+  "specialist_heads_local": [
+    {
+      "role": "physics_domains",
+      "commit": "52ab439a1adf32448f112fcc97a3f84cbdbc81db",
+      "tree": "66c1b2aa2bd2ae95b08badb283456ba556c2539b",
+      "parent": "63983ff3d79948080a48b07e6cb1c70fc0bfc0a4",
+      "claims": "Domains 181/181 under both Linux engines; engine 26/26; calibrated moving-body CCD 204 checks / 32 failures under both Linux engines."
+    },
+    {
+      "role": "astronauts",
+      "commit_prefix": "3fdd566",
+      "previous_commits": [
+        "dc745edd91b6256a6c5581d8b85958c9dc006a5a",
+        "047e6bc",
+        "e6fb934346081b63fba8f387b6f17a8763e7ae1d",
+        "9af8a95",
+        "8ae1c65"
+      ],
+      "claims": "Actor 157/157 plus laboratory 11/11; moving-platform, tether and scaling soak 21/21 over 43,430 ticks. A new dynamic-support momentum experiment retains three failures; do not fold it into PASS."
+    },
+    {
+      "role": "spacecraft",
+      "commit": "876961cabb8bb5629175efcf31e5ded1ac26852a",
+      "tree": "987f640b9ceae1a1e94787021f178c3ecb336917",
+      "parent": "c53a9f0707c78ce26f7221cb3bd15bf12c1bfc1d",
+      "claims": "Spacecraft 86/86; crew 51/51; persistent state 38/38; assembly 17/17; stage-integrity guard fixtures 17/17."
+    }
+  ],
+  "parent_implementation": {
+    "files": [
+      "scenes/laboratories/physical/expedition.gd",
+      "scenes/laboratories/physical/expedition.tscn",
+      "tests/physical/expedition_test.gd",
+      "tests/physical/expedition_variants_test.gd",
+      "tests/physical/export_smoke.gd",
+      "tools/physical/package_evaluator.py",
+      "tools/physical/render_evidence.py",
+      "tools/physical/prepare_export.gd",
+      "tools/physical/write_engine_notices.gd",
+      "docs/physics/README.md",
+      "docs/physics/integration.md"
+    ],
+    "changes": "Cumulative physical route; actor/vessel registry fencing; full seated pose and velocity; preflight blocked exits with rollback; secured berth access for larger vessels; minimum EVA hatch clearance; authoritative grip state; whole-interior gravity; extracted native export; exact staged-source verification."
+  },
+  "observed_parent_results": [
+    {
+      "suite": "expedition",
+      "checks": 38,
+      "failures": 0,
+      "route": "Actual physical walk 17.73 m, flight 27.25 m, tether and grip cargo displacement 0.76 m, return. No route teleport.",
+      "note": "One process using normal timing timed out after 300 s. An identical manual rerun passed; an accelerated fixed-fps 60 run passed over 1,437 actual physics ticks. Preserve all three; normal-timing stalls remain unresolved."
+    },
+    {
+      "suite": "expedition_variants",
+      "checks": 99,
+      "failures": 1,
+      "note": "All five vessels boarded through the secured airlock; four clear exits passed. The EVA rig's own hull blocked departure. Parent changed boarding x to max(width * 0.7, width * 0.5 + 0.5); rerun pending."
+    },
+    {
+      "suite": "portable_export",
+      "status": "NOT_QUALIFIED",
+      "note": "Official archives/templates authenticated and Linux release export built. Native export flattened identical library names; corrected staged names by dimension while retaining native byte hashes. --path is unsupported; the --script release probe hung. New normal-main --physical-export-smoke entry awaits validation."
+    }
+  ],
+  "collision_limit": {
+    "status": "HOLD",
+    "observed": "Two CCD-enabled dynamic bodies can pass through one another: 32 failures in 204 checks under both Linux engine versions. More CCD substeps and SoftCCD did not repair this; a 20 m global prediction distance caused false near-miss impulses. Higher tick rates reduce nominal penetration but do not qualify the existing 5 mm gate.",
+    "source_analysis": "Two specialists independently authenticated Rapier 0.36.1 crate bytes against Cargo.lock. CCD tier code classifies dynamic CCD bodies as bullets and excludes bullet-vs-bullet sweeps. This is consistent with the binary's observed behavior, but the release binary build has not been reproduced."
+  },
+  "next_actions": [
+    "Reconnect and inspect volatile checkouts before any overwrite",
+    "Publish every recoverable source byte immediately",
+    "Complete actual-main export checks and the Windows/Linux matrix",
+    "Retain and diagnose normal-timing stalls",
+    "Finish magnetic dynamic-reaction momentum correction",
+    "Retain Draft/HOLD; no merge and no upstream engine promotion"
+  ]
+}

@@ -1,0 +1,1271 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-FOUNDATION-RENAISSANCE-001",
+  "status": "hosted_functional_pass_owner_acceptance_hold",
+  "tested_source": {
+    "commit": "518fdd23f47491b00ef84a9880378b100000aaaf",
+    "tree": "234ed0b0a15be9ddced333b7a536573684848a44",
+    "workflow_run_id": 48700523348,
+    "workflow_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48700523348"
+  },
+  "engine": "Godot 4.7.2 stable",
+  "backend": "Stock Godot Rapier v0.36.1, both dimensions",
+  "interpretation": {
+    "functional": "Six spacecraft suites pass on both OS; exact arithmetic oracle and native same-tick mass/inertia publication probes included.",
+    "performance": "Within-job paired callback costs on shared hosted executors; native solver and renderer excluded; collision pairs disabled for scaling. Do not infer owner hardware acceptance or compare absolute wall costs across hosts.",
+    "scope": "Source-bound historical result receipt. A documentation-only successor does not change the tested source identity.",
+    "remaining_gates": [
+      "Opposing-body collision envelope remains adverse on stock backend.",
+      "Owner control-feel and Windows 11 Ryzen 5 5600X/TITAN RTX hardware evaluation pending.",
+      "Broad custom native CCD experiments remain isolated and unselected."
+    ]
+  },
+  "platforms": [
+    {
+      "os": "linux",
+      "job_id": 149698655607,
+      "job_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48700523348/job/149698655607",
+      "retrieved_log_sha256": "5c32f7cf3bb1461227df056877f9ba67933d8bd55987ac7e5550078540c45987",
+      "checks": 582,
+      "failures": 0,
+      "script_errors": [],
+      "suites": [
+        {
+          "suite": "spacecraft",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 71,
+            "evidence_class": "headless_functional_not_hardware_performance",
+            "failures": 0,
+            "metrics": {
+              "2d_force_integral_error_m_s": 0.0200052261352539,
+              "3d_force_integral_error_m_s": 0.0199973583221436,
+              "3d_velocity_m_s": [
+                2.3818051815033,
+                5.65545690278668e-7,
+                -1.53813743963838e-8
+              ],
+              "actual_control_callbacks_2d": 128,
+              "actual_control_callbacks_3d": 128,
+              "actual_control_elapsed_s": 2.13333333333333,
+              "actual_engine_ticks": 128,
+              "box_inertia_kg_m2": 3391.9998626709,
+              "dock_drift_m": 0,
+              "mass_kg_with_cargo": 3000,
+              "pending_solver_phase_bound_2d_m_s": 0.019999993218316,
+              "pending_solver_phase_bound_3d_m_s": 0.019999996609158,
+              "principal_tensor_error": 0.0012343596899882,
+              "principal_tensor_relative_error": 9.0326931991117e-8,
+              "rotating_2d_port_relative_speed_m_s": 1.1180340051651,
+              "rotating_3d_port_relative_speed_m_s": 2.5,
+              "sampled_control_callback_count": 120,
+              "sampled_control_callback_p50_us": 808,
+              "sampled_control_callback_p95_us": 948,
+              "sampled_control_callback_p99_us": 959,
+              "timing_scope": "Actual sampled spacecraft _physics_process callback wall cost; shared hosted executor, excludes unsampled catch-up callbacks and native solver. Not gameplay frame pacing or hardware acceptance.",
+              "tow_momentum_error_kg_m_s": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft"
+          },
+          "elapsed_s": 5.1120308689999945,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_assembly",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 66,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "assembled_impulse_velocity_m_s": 0.5,
+              "custom_inertia_capture_angular_momentum_error_kg_m2_s": 0,
+              "retained_pre_fix_error_kg_m2_s": 669.328063964844,
+              "same_tick_construction_angular_error_rad_s": 2.13392814529811e-9,
+              "same_tick_construction_linear_error_m_s": 0,
+              "same_tick_construction_physics_frame": 9,
+              "same_tick_construction_principal_frame_error": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_assembly"
+          },
+          "elapsed_s": 0.7338380569999998,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_crew",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 127,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "2d:cached_vs_native_spin_before_publication_rad_s": 0,
+              "2d:capture_angular_momentum_error_kg_m2_s": 0,
+              "2d:capture_linear_momentum_error_kg_m_s": 0,
+              "2d:native_crew_mass_impulse_velocity_m_s": 1,
+              "2d:publication_native_angular_delta_rad_s": 0,
+              "2d:publication_native_linear_delta_m_s": 0,
+              "2d:same_tick_departed_angular_error_rad_s": 9.31322574615479e-10,
+              "2d:same_tick_departed_linear_velocity_m_s": 1,
+              "2d:same_tick_occupied_angular_error_rad_s": 0,
+              "2d:same_tick_occupied_linear_velocity_m_s": 1,
+              "2d:separation_angular_momentum_error_kg_m2_s": 0,
+              "2d:separation_linear_momentum_error_kg_m_s": 0,
+              "3d:cached_vs_native_spin_before_publication_rad_s": 0.0000424139252572786,
+              "3d:capture_angular_momentum_error_kg_m2_s": 0.00146484375,
+              "3d:capture_linear_momentum_error_kg_m_s": 0.00006103515625,
+              "3d:native_crew_mass_impulse_velocity_m_s": 1,
+              "3d:publication_native_angular_delta_rad_s": 0,
+              "3d:publication_native_linear_delta_m_s": 0,
+              "3d:same_tick_departed_angular_error_rad_s": 0,
+              "3d:same_tick_departed_linear_velocity_m_s": 1,
+              "3d:same_tick_occupied_angular_error_rad_s": 1.0412538609117e-9,
+              "3d:same_tick_occupied_linear_velocity_m_s": 1,
+              "3d:separation_angular_momentum_error_kg_m2_s": 0,
+              "3d:separation_linear_momentum_error_kg_m_s": 0,
+              "docked_mass_frame_change_drift_m": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_crew"
+          },
+          "elapsed_s": 1.3034015789999955,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_hatch",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 14,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "obstructed_displacement_m": 0.599962115287781,
+              "open_displacement_m": 1.79187989234924
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_hatch"
+          },
+          "elapsed_s": 9.586836292000001,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_scaling",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 130,
+            "evidence_class": "hosted_headless_callback_cost_and_functional_equivalence",
+            "failures": 0,
+            "metrics": {
+              "active_body_scaling": [
+                {
+                  "active_bodies": 1,
+                  "aggregate_control_callback_us": {
+                    "max": 868,
+                    "mean": 728.033333333333,
+                    "p50": 719,
+                    "p95": 852,
+                    "p99": 859,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.059359,
+                  "host_tick_interval_us": {
+                    "max": 20864,
+                    "mean": 16732.1166666667,
+                    "p50": 13866,
+                    "p95": 20797,
+                    "p99": 20827,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 868,
+                    "mean": 728.033333333333,
+                    "p50": 719,
+                    "p95": 852,
+                    "p99": 859,
+                    "samples": 120
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 1,
+                  "aggregate_control_callback_us": {
+                    "max": 2254,
+                    "mean": 1677.1,
+                    "p50": 1675,
+                    "p95": 1880,
+                    "p99": 1933,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.257399,
+                  "host_tick_interval_us": {
+                    "max": 21084,
+                    "mean": 16666.1083333333,
+                    "p50": 13843,
+                    "p95": 20888,
+                    "p99": 20934,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 2254,
+                    "mean": 1677.1,
+                    "p50": 1675,
+                    "p95": 1880,
+                    "p99": 1933,
+                    "samples": 120
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 8,
+                  "aggregate_control_callback_us": {
+                    "max": 10190,
+                    "mean": 7393.10833333333,
+                    "p50": 7245,
+                    "p95": 8086,
+                    "p99": 9749,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.269373,
+                  "host_tick_interval_us": {
+                    "max": 22368,
+                    "mean": 16678.5333333333,
+                    "p50": 13863,
+                    "p95": 21464,
+                    "p99": 21586,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1931,
+                    "mean": 924.138541666667,
+                    "p50": 862,
+                    "p95": 1214,
+                    "p99": 1352,
+                    "samples": 960
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 8,
+                  "aggregate_control_callback_us": {
+                    "max": 4360,
+                    "mean": 3495.23333333333,
+                    "p50": 3484,
+                    "p95": 3782,
+                    "p99": 3884,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.256455,
+                  "host_tick_interval_us": {
+                    "max": 21551,
+                    "mean": 16676.2583333333,
+                    "p50": 13784,
+                    "p95": 21104,
+                    "p99": 21215,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 847,
+                    "mean": 436.904166666667,
+                    "p50": 415,
+                    "p95": 590,
+                    "p99": 652,
+                    "samples": 960
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 32,
+                  "aggregate_control_callback_us": {
+                    "max": 13185,
+                    "mean": 11900.1166666667,
+                    "p50": 11853,
+                    "p95": 12863,
+                    "p99": 13000,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.26373,
+                  "host_tick_interval_us": {
+                    "max": 22453,
+                    "mean": 16618.9666666667,
+                    "p50": 13871,
+                    "p95": 21976,
+                    "p99": 22201,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 582,
+                    "mean": 371.878645833333,
+                    "p50": 362,
+                    "p95": 455,
+                    "p99": 525,
+                    "samples": 3840
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 32,
+                  "aggregate_control_callback_us": {
+                    "max": 28657,
+                    "mean": 26874.0166666667,
+                    "p50": 26815,
+                    "p95": 27363,
+                    "p99": 27540,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 3.906271,
+                  "host_tick_interval_us": {
+                    "max": 29536,
+                    "mean": 27733.475,
+                    "p50": 27693,
+                    "p95": 28239,
+                    "p99": 28427,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1443,
+                    "mean": 839.813020833333,
+                    "p50": 833,
+                    "p95": 884,
+                    "p99": 925,
+                    "samples": 3840
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 1,
+                  "aggregate_control_callback_us": {
+                    "max": 1002,
+                    "mean": 823.883333333333,
+                    "p50": 809,
+                    "p95": 956,
+                    "p99": 968,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.248117,
+                  "host_tick_interval_us": {
+                    "max": 20903,
+                    "mean": 16673.9666666667,
+                    "p50": 13899,
+                    "p95": 20814,
+                    "p99": 20845,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1002,
+                    "mean": 823.883333333333,
+                    "p50": 809,
+                    "p95": 956,
+                    "p99": 968,
+                    "samples": 120
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 1,
+                  "aggregate_control_callback_us": {
+                    "max": 3108,
+                    "mean": 1815.93333333333,
+                    "p50": 1817,
+                    "p95": 1992,
+                    "p99": 2103,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.263445,
+                  "host_tick_interval_us": {
+                    "max": 21202,
+                    "mean": 16674.5916666667,
+                    "p50": 13928,
+                    "p95": 20893,
+                    "p99": 20930,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 3108,
+                    "mean": 1815.93333333333,
+                    "p50": 1817,
+                    "p95": 1992,
+                    "p99": 2103,
+                    "samples": 120
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 8,
+                  "aggregate_control_callback_us": {
+                    "max": 9654,
+                    "mean": 8287.55833333333,
+                    "p50": 8186,
+                    "p95": 8796,
+                    "p99": 8917,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.268432,
+                  "host_tick_interval_us": {
+                    "max": 21756,
+                    "mean": 16674.4416666667,
+                    "p50": 13861,
+                    "p95": 21426,
+                    "p99": 21651,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1624,
+                    "mean": 1035.94479166667,
+                    "p50": 973,
+                    "p95": 1346,
+                    "p99": 1482,
+                    "samples": 960
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 8,
+                  "aggregate_control_callback_us": {
+                    "max": 4801,
+                    "mean": 3876.45833333333,
+                    "p50": 3832,
+                    "p95": 4202,
+                    "p99": 4537,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.261695,
+                  "host_tick_interval_us": {
+                    "max": 21210,
+                    "mean": 16733.325,
+                    "p50": 13835,
+                    "p95": 21076,
+                    "p99": 21132,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 999,
+                    "mean": 484.557291666667,
+                    "p50": 451,
+                    "p95": 673,
+                    "p99": 730,
+                    "samples": 960
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 32,
+                  "aggregate_control_callback_us": {
+                    "max": 15275,
+                    "mean": 13161.5833333333,
+                    "p50": 13108,
+                    "p95": 14086,
+                    "p99": 14490,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.26018,
+                  "host_tick_interval_us": {
+                    "max": 29942,
+                    "mean": 16619.3333333333,
+                    "p50": 13921,
+                    "p95": 21925,
+                    "p99": 22589,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 932,
+                    "mean": 411.299479166667,
+                    "p50": 402,
+                    "p95": 488,
+                    "p99": 590,
+                    "samples": 3840
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 32,
+                  "aggregate_control_callback_us": {
+                    "max": 32457,
+                    "mean": 30757.1916666667,
+                    "p50": 30755,
+                    "p95": 31242,
+                    "p99": 31385,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 4.462264,
+                  "host_tick_interval_us": {
+                    "max": 32950,
+                    "mean": 31233.2666666667,
+                    "p50": 31230,
+                    "p95": 31723,
+                    "p99": 31828,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1867,
+                    "mean": 961.162239583333,
+                    "p50": 952,
+                    "p95": 1017,
+                    "p99": 1052,
+                    "samples": 3840
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                }
+              ],
+              "equivalence_requirement": "exact Variant/PackedFloat64Array equality; no numerical tolerance",
+              "exact_allocation_comparisons": 552,
+              "exact_step_comparisons": 414,
+              "sample_scope": "actual callback sums and wall tick intervals; no renderer or owner hardware acceptance"
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_scaling"
+          },
+          "elapsed_s": 32.375689406000006,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_state",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 174,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "2d:command:malformed_payloads_rejected": 27,
+              "2d:json_payload_bytes": 1045,
+              "3d:command:malformed_payloads_rejected": 27,
+              "3d:json_payload_bytes": 1097,
+              "actual_transfer_receipt_count": 2,
+              "final_owner_generation": 2
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_state"
+          },
+          "elapsed_s": 0.4650524219999994,
+          "timed_out": false,
+          "aborted_script_error": false
+        }
+      ]
+    },
+    {
+      "os": "windows",
+      "job_id": 149698655647,
+      "job_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48700523348/job/149698655647",
+      "retrieved_log_sha256": "8ee8db7e0e3ce1a1bcf5331b5162a49347b96fce376e0aa605e5f2aa96bb65af",
+      "checks": 582,
+      "failures": 0,
+      "script_errors": [],
+      "suites": [
+        {
+          "suite": "spacecraft",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 71,
+            "evidence_class": "headless_functional_not_hardware_performance",
+            "failures": 0,
+            "metrics": {
+              "2d_force_integral_error_m_s": 0.0200047492980957,
+              "3d_force_integral_error_m_s": 0.0199978351593018,
+              "3d_velocity_m_s": [
+                2.34180474281311,
+                5.388865815803e-7,
+                -1.46101228892803e-8
+              ],
+              "actual_control_callbacks_2d": 126,
+              "actual_control_callbacks_3d": 126,
+              "actual_control_elapsed_s": 2.1,
+              "actual_engine_ticks": 126,
+              "box_inertia_kg_m2": 3391.9998626709,
+              "dock_drift_m": 0,
+              "mass_kg_with_cargo": 3000,
+              "pending_solver_phase_bound_2d_m_s": 0.019999993218316,
+              "pending_solver_phase_bound_3d_m_s": 0.019999993218316,
+              "principal_tensor_error": 0.0012343596899882,
+              "principal_tensor_relative_error": 9.0326931991117e-8,
+              "rotating_2d_port_relative_speed_m_s": 1.1180340051651,
+              "rotating_3d_port_relative_speed_m_s": 2.5,
+              "sampled_control_callback_count": 120,
+              "sampled_control_callback_p50_us": 318,
+              "sampled_control_callback_p95_us": 480,
+              "sampled_control_callback_p99_us": 498,
+              "timing_scope": "Actual sampled spacecraft _physics_process callback wall cost; shared hosted executor, excludes unsampled catch-up callbacks and native solver. Not gameplay frame pacing or hardware acceptance.",
+              "tow_momentum_error_kg_m_s": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft"
+          },
+          "elapsed_s": 5.125,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_assembly",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 66,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "assembled_impulse_velocity_m_s": 0.5,
+              "custom_inertia_capture_angular_momentum_error_kg_m2_s": 0,
+              "retained_pre_fix_error_kg_m2_s": 669.328063964844,
+              "same_tick_construction_angular_error_rad_s": 2.13392814529811e-9,
+              "same_tick_construction_linear_error_m_s": 0,
+              "same_tick_construction_physics_frame": 11,
+              "same_tick_construction_principal_frame_error": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_assembly"
+          },
+          "elapsed_s": 0.7660000000000196,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_crew",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 127,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "2d:cached_vs_native_spin_before_publication_rad_s": 0,
+              "2d:capture_angular_momentum_error_kg_m2_s": 0,
+              "2d:capture_linear_momentum_error_kg_m_s": 0,
+              "2d:native_crew_mass_impulse_velocity_m_s": 1,
+              "2d:publication_native_angular_delta_rad_s": 0,
+              "2d:publication_native_linear_delta_m_s": 0,
+              "2d:same_tick_departed_angular_error_rad_s": 9.31322574615479e-10,
+              "2d:same_tick_departed_linear_velocity_m_s": 1,
+              "2d:same_tick_occupied_angular_error_rad_s": 0,
+              "2d:same_tick_occupied_linear_velocity_m_s": 1,
+              "2d:separation_angular_momentum_error_kg_m2_s": 0,
+              "2d:separation_linear_momentum_error_kg_m_s": 0,
+              "3d:cached_vs_native_spin_before_publication_rad_s": 0.0000424139252572786,
+              "3d:capture_angular_momentum_error_kg_m2_s": 0.00146484375,
+              "3d:capture_linear_momentum_error_kg_m_s": 0.00006103515625,
+              "3d:native_crew_mass_impulse_velocity_m_s": 1,
+              "3d:publication_native_angular_delta_rad_s": 0,
+              "3d:publication_native_linear_delta_m_s": 0,
+              "3d:same_tick_departed_angular_error_rad_s": 0,
+              "3d:same_tick_departed_linear_velocity_m_s": 1,
+              "3d:same_tick_occupied_angular_error_rad_s": 1.0412538609117e-9,
+              "3d:same_tick_occupied_linear_velocity_m_s": 1,
+              "3d:separation_angular_momentum_error_kg_m2_s": 0,
+              "3d:separation_linear_momentum_error_kg_m_s": 0,
+              "docked_mass_frame_change_drift_m": 0
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_crew"
+          },
+          "elapsed_s": 1.3119999999999834,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_hatch",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 14,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "obstructed_displacement_m": 0.599962115287781,
+              "open_displacement_m": 1.79187989234924
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_hatch"
+          },
+          "elapsed_s": 9.561999999999983,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_scaling",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 130,
+            "evidence_class": "hosted_headless_callback_cost_and_functional_equivalence",
+            "failures": 0,
+            "metrics": {
+              "active_body_scaling": [
+                {
+                  "active_bodies": 1,
+                  "aggregate_control_callback_us": {
+                    "max": 473,
+                    "mean": 294.491666666667,
+                    "p50": 291,
+                    "p95": 320,
+                    "p99": 332,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.052094,
+                  "host_tick_interval_us": {
+                    "max": 20886,
+                    "mean": 16675.2083333333,
+                    "p50": 13808,
+                    "p95": 20735,
+                    "p99": 20754,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 473,
+                    "mean": 294.491666666667,
+                    "p50": 291,
+                    "p95": 320,
+                    "p99": 332,
+                    "samples": 120
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 1,
+                  "aggregate_control_callback_us": {
+                    "max": 781,
+                    "mean": 703.741666666667,
+                    "p50": 703,
+                    "p95": 747,
+                    "p99": 766,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.263713,
+                  "host_tick_interval_us": {
+                    "max": 20772,
+                    "mean": 16675.05,
+                    "p50": 13814,
+                    "p95": 20741,
+                    "p99": 20770,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 781,
+                    "mean": 703.741666666667,
+                    "p50": 703,
+                    "p95": 747,
+                    "p99": 766,
+                    "samples": 120
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 8,
+                  "aggregate_control_callback_us": {
+                    "max": 8476,
+                    "mean": 5301.26666666667,
+                    "p50": 5226,
+                    "p95": 5615,
+                    "p99": 5839,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.260097,
+                  "host_tick_interval_us": {
+                    "max": 24014,
+                    "mean": 16673.7166666667,
+                    "p50": 13873,
+                    "p95": 20857,
+                    "p99": 20897,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1115,
+                    "mean": 662.658333333333,
+                    "p50": 653,
+                    "p95": 716,
+                    "p99": 1013,
+                    "samples": 960
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 8,
+                  "aggregate_control_callback_us": {
+                    "max": 2342,
+                    "mean": 2106.28333333333,
+                    "p50": 2091,
+                    "p95": 2246,
+                    "p99": 2301,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.26436,
+                  "host_tick_interval_us": {
+                    "max": 20982,
+                    "mean": 16674.1583333333,
+                    "p50": 13828,
+                    "p95": 20823,
+                    "p99": 20848,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 358,
+                    "mean": 263.285416666667,
+                    "p50": 260,
+                    "p95": 294,
+                    "p99": 315,
+                    "samples": 960
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 32,
+                  "aggregate_control_callback_us": {
+                    "max": 11631,
+                    "mean": 8369.44166666667,
+                    "p50": 8260,
+                    "p95": 8841,
+                    "p99": 10721,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.260394,
+                  "host_tick_interval_us": {
+                    "max": 23878,
+                    "mean": 16676.225,
+                    "p50": 13921,
+                    "p95": 21041,
+                    "p99": 21358,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 420,
+                    "mean": 261.545052083333,
+                    "p50": 257,
+                    "p95": 290,
+                    "p99": 388,
+                    "samples": 3840
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 32,
+                  "aggregate_control_callback_us": {
+                    "max": 31056,
+                    "mean": 21217.2916666667,
+                    "p50": 20993,
+                    "p95": 21992,
+                    "p99": 25937,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 2,
+                  "elapsed_wall_s": 2.955776,
+                  "host_tick_interval_us": {
+                    "max": 31734,
+                    "mean": 21796.8,
+                    "p50": 21574,
+                    "p95": 22577,
+                    "p99": 26508,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1638,
+                    "mean": 663.040364583333,
+                    "p50": 655,
+                    "p95": 696,
+                    "p99": 1061,
+                    "samples": 3840
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 1,
+                  "aggregate_control_callback_us": {
+                    "max": 391,
+                    "mean": 334.233333333333,
+                    "p50": 330,
+                    "p95": 379,
+                    "p99": 386,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.261652,
+                  "host_tick_interval_us": {
+                    "max": 20815,
+                    "mean": 16733.3583333333,
+                    "p50": 13818,
+                    "p95": 20739,
+                    "p99": 20788,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 391,
+                    "mean": 334.233333333333,
+                    "p50": 330,
+                    "p95": 379,
+                    "p99": 386,
+                    "samples": 120
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 1,
+                  "aggregate_control_callback_us": {
+                    "max": 1254,
+                    "mean": 790.808333333333,
+                    "p50": 782,
+                    "p95": 844,
+                    "p99": 895,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.255788,
+                  "host_tick_interval_us": {
+                    "max": 20855,
+                    "mean": 16675.3333333333,
+                    "p50": 13831,
+                    "p95": 20750,
+                    "p99": 20771,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1254,
+                    "mean": 790.808333333333,
+                    "p50": 782,
+                    "p95": 844,
+                    "p99": 895,
+                    "samples": 120
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 8,
+                  "aggregate_control_callback_us": {
+                    "max": 9385,
+                    "mean": 6106.46666666667,
+                    "p50": 6039,
+                    "p95": 6414,
+                    "p99": 6551,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.266685,
+                  "host_tick_interval_us": {
+                    "max": 21200,
+                    "mean": 16675.8666666667,
+                    "p50": 13899,
+                    "p95": 20877,
+                    "p99": 21020,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1263,
+                    "mean": 763.308333333333,
+                    "p50": 756,
+                    "p95": 806,
+                    "p99": 1063,
+                    "samples": 960
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 8,
+                  "aggregate_control_callback_us": {
+                    "max": 2752,
+                    "mean": 2417.29166666667,
+                    "p50": 2408,
+                    "p95": 2535,
+                    "p99": 2596,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.262986,
+                  "host_tick_interval_us": {
+                    "max": 20991,
+                    "mean": 16674.7916666667,
+                    "p50": 13835,
+                    "p95": 20826,
+                    "p99": 20873,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 483,
+                    "mean": 302.161458333333,
+                    "p50": 300,
+                    "p95": 336,
+                    "p99": 356,
+                    "samples": 960
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 32,
+                  "aggregate_control_callback_us": {
+                    "max": 12610,
+                    "mean": 9782.8,
+                    "p50": 9768,
+                    "p95": 10168,
+                    "p99": 10997,
+                    "samples": 120
+                  },
+                  "cached": true,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 2.252283,
+                  "host_tick_interval_us": {
+                    "max": 24128,
+                    "mean": 16620.6083333333,
+                    "p50": 13975,
+                    "p95": 21047,
+                    "p99": 21133,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 513,
+                    "mean": 305.7125,
+                    "p50": 303,
+                    "p95": 335,
+                    "p99": 426,
+                    "samples": 3840
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                },
+                {
+                  "active_bodies": 32,
+                  "aggregate_control_callback_us": {
+                    "max": 34188,
+                    "mean": 25451.575,
+                    "p50": 25183,
+                    "p95": 26820,
+                    "p99": 30547,
+                    "samples": 120
+                  },
+                  "cached": false,
+                  "callback_discontinuities": 0,
+                  "catalogue": "utility at1; repeated five-vessel mix at8/32",
+                  "collision_pairs": 0,
+                  "dimensions": 3,
+                  "elapsed_wall_s": 3.655435,
+                  "host_tick_interval_us": {
+                    "max": 34600,
+                    "mean": 25767.15,
+                    "p50": 25492,
+                    "p95": 27162,
+                    "p99": 30923,
+                    "samples": 120
+                  },
+                  "individual_control_callback_us": {
+                    "max": 1492,
+                    "mean": 795.36171875,
+                    "p50": 787,
+                    "p95": 836,
+                    "p99": 1245,
+                    "samples": 3840
+                  },
+                  "observed_ticks": 136,
+                  "physics_ticks_per_second": 60,
+                  "warmup_ticks": 16
+                }
+              ],
+              "equivalence_requirement": "exact Variant/PackedFloat64Array equality; no numerical tolerance",
+              "exact_allocation_comparisons": 552,
+              "exact_step_comparisons": 414,
+              "sample_scope": "actual callback sums and wall tick intervals; no renderer or owner hardware acceptance"
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_scaling"
+          },
+          "elapsed_s": 30.360000000000014,
+          "timed_out": false,
+          "aborted_script_error": false
+        },
+        {
+          "suite": "spacecraft_state",
+          "pass": true,
+          "result": {
+            "backend_2d": "RapierPhysicsServer2D",
+            "backend_3d": "RapierPhysicsServer3D",
+            "checks": 174,
+            "evidence_class": "reconstructed_source_runtime_qualification_required",
+            "failures": 0,
+            "metrics": {
+              "2d:command:malformed_payloads_rejected": 27,
+              "2d:json_payload_bytes": 1045,
+              "3d:command:malformed_payloads_rejected": 27,
+              "3d:json_payload_bytes": 1097,
+              "actual_transfer_receipt_count": 2,
+              "final_owner_generation": 2
+            },
+            "retained_failures": [],
+            "suite": "spacecraft_state"
+          },
+          "elapsed_s": 0.48399999999998045,
+          "timed_out": false,
+          "aborted_script_error": false
+        }
+      ]
+    }
+  ]
+}

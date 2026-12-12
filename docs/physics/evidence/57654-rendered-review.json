@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "source": {
+    "commit": "57654da5ec22f471542ab620c50d2aa23326df8b",
+    "tree": "cb9726d0143f535e06e8aa59b0fd4cb55ec756ec"
+  },
+  "workflow_run": 48699476343,
+  "job_id": 149695126151,
+  "review_type": "parent visual inspection of actual viewport preview bytes from completed job log",
+  "rendered_checks": {
+    "checks": 59,
+    "failures": 0,
+    "audio": "NOT_RUN",
+    "owner_hardware_performance_accepted": false
+  },
+  "previews": [
+    {
+      "bytes": 89007,
+      "height": 540,
+      "label": "01-interior-arrival",
+      "sha256": "bf571859e724dc24ff2095f79d9112302a87343cf6a2e4d7241f4589c3d0c20e",
+      "source": "actual_viewport",
+      "width": 960
+    },
+    {
+      "bytes": 110427,
+      "height": 540,
+      "label": "03-utility-cockpit",
+      "sha256": "35f7e1a6cdc5f108ee4b02b0abfff5e94481a6bb8e6325d9b68ec3445d788bac",
+      "source": "actual_viewport",
+      "width": 960
+    },
+    {
+      "bytes": 125170,
+      "height": 540,
+      "label": "05-tethered-eva",
+      "sha256": "7c657b6c35b01658db95b6d683d56fd786bc75894434d15cea64d3091339cf8e",
+      "source": "actual_viewport",
+      "width": 960
+    }
+  ],
+  "observations": [
+    "All left-panel vessel, assistance, gravity, pitch, sensitivity, help, capture and report-folder controls are visible; no overlap in the inspected 1920x1080 captures scaled to960x540.",
+    "The concourse shows the suit, cargo obstacle, steps, slope, magnetic surfaces and shuttle access.",
+    "The utility-vessel camera exposes the salvage berth and current occupied mass; this is an exterior follow camera despite the historical cockpit screenshot label.",
+    "EVA shows the independent suit, ship, survey cargo, eligible anchor and rendered physical tether.",
+    "Route ledger, physical telemetry and contextual instruction remain readable and unobstructed.",
+    "Geometry is diagnostic original geometry; visual art and compositor acceptance are outside this mission."
+  ],
+  "limits": [
+    "The source run retains separate input-focus fixture and JSON serialization failures; a passing rendered cohort does not override them.",
+    "No inference of owner TITAN RTX performance from the hosted rendered snapshots."
+  ]
+}

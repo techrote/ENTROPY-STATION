@@ -1,0 +1,570 @@
+{
+  "schema_version": 1,
+  "mission": "ES-PHYSICAL-FOUNDATION-RENAISSANCE-001",
+  "source": {
+    "commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+    "tree": "a5ef07f429e257d15d3a4267df9df58e0e1cd81c",
+    "dirty": false
+  },
+  "run_id": 48701863491,
+  "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491",
+  "status": "CORE_PASS_AFTER_UNCHANGED_SINGLE_JOB_RETRY",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "scope": "Frozen runtime qualification reference; later publication commits add evidence and diagnostics and require their own exact-source qualification. Use PR1 and each evaluator PROVENANCE for the selected publication identity.",
+  "jobs": [
+    {
+      "id": 149703179446,
+      "name": "Export / ubuntu-24.04 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703179446"
+    },
+    {
+      "id": 149703179899,
+      "name": "actors / windows-2025 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703179899"
+    },
+    {
+      "id": 149703180003,
+      "name": "expedition / ubuntu-24.04 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703180003"
+    },
+    {
+      "id": 149703180022,
+      "name": "Export / windows-2025 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703180022"
+    },
+    {
+      "id": 149703180049,
+      "name": "spacecraft / windows-2025 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703180049"
+    },
+    {
+      "id": 149703180050,
+      "name": "domains / windows-2025 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703180050"
+    },
+    {
+      "id": 149703180080,
+      "name": "spacecraft / ubuntu-24.04 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703180080"
+    },
+    {
+      "id": 149703180093,
+      "name": "domains / ubuntu-24.04 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703180093"
+    },
+    {
+      "id": 149703180244,
+      "name": "actors / ubuntu-24.04 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703180244"
+    },
+    {
+      "id": 149703182019,
+      "name": "expedition / windows-2025 / 4.7.2-stable",
+      "attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/job/149703182019"
+    }
+  ],
+  "retried_job": {
+    "original_job_id": 149703179899,
+    "retry_job_id": 149706271688,
+    "source_changed": false,
+    "conclusion": "success",
+    "cause_resolved": false,
+    "receipt": "actors-a93d8aa-process-stall.json"
+  },
+  "core_suites": [
+    {
+      "platform": "Linux",
+      "job_id": 149703180003,
+      "suite": "expedition",
+      "checks": 38,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 24.146483011,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180003,
+      "suite": "expedition_variants",
+      "checks": 183,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 3.907176602,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703180049,
+      "suite": "spacecraft",
+      "checks": 71,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 5.328000000000003,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703180049,
+      "suite": "spacecraft_assembly",
+      "checks": 66,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 0.8899999999999864,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703180049,
+      "suite": "spacecraft_crew",
+      "checks": 127,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 1.453000000000003,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703180049,
+      "suite": "spacecraft_hatch",
+      "checks": 14,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 9.688000000000017,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703180049,
+      "suite": "spacecraft_scaling",
+      "checks": 130,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 32.59300000000002,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703180049,
+      "suite": "spacecraft_state",
+      "checks": 174,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 0.5939999999999941,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703180050,
+      "suite": "domains",
+      "checks": 275,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 1.718999999999994,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703180050,
+      "suite": "engine",
+      "checks": 26,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 6.812999999999988,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703180050,
+      "suite": "interpolation",
+      "checks": 41,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 0.3280000000000314,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180080,
+      "suite": "spacecraft",
+      "checks": 71,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 5.012501543000013,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180080,
+      "suite": "spacecraft_assembly",
+      "checks": 66,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 0.6333297680000101,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180080,
+      "suite": "spacecraft_crew",
+      "checks": 127,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 1.2033226119999938,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180080,
+      "suite": "spacecraft_hatch",
+      "checks": 14,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 9.55536645700002,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180080,
+      "suite": "spacecraft_scaling",
+      "checks": 130,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 28.629510780000004,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180080,
+      "suite": "spacecraft_state",
+      "checks": 174,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 0.36479689300000473,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180093,
+      "suite": "domains",
+      "checks": 275,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 1.5670263339999906,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180093,
+      "suite": "engine",
+      "checks": 26,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 6.674553123999999,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180093,
+      "suite": "interpolation",
+      "checks": 41,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 0.26435599000001275,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180244,
+      "suite": "actors",
+      "checks": 473,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 18.47889176999999,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703180244,
+      "suite": "actors_lab",
+      "checks": 15,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 0.9025998579999879,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703182019,
+      "suite": "expedition",
+      "checks": 38,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 24.79699999999997,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149703182019,
+      "suite": "expedition_variants",
+      "checks": 183,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 4.110000000000014,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149706271688,
+      "attempt": 2,
+      "suite": "actors",
+      "checks": 473,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 18.594000000000023,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 149706271688,
+      "attempt": 2,
+      "suite": "actors_lab",
+      "checks": 15,
+      "failures": 0,
+      "pass": true,
+      "elapsed_s": 0.9529999999999745,
+      "backends": [
+        "RapierPhysicsServer2D",
+        "RapierPhysicsServer3D"
+      ]
+    }
+  ],
+  "core_checks_per_platform": {
+    "Windows": 1633,
+    "Linux": 1633
+  },
+  "extended_actors": {
+    "checks": 21,
+    "failures": 0,
+    "simulated_support_seconds": 600,
+    "tether_cycles_per_dimension": 120,
+    "total_ticks": 43430,
+    "active_actor_scaling": [
+      4,
+      16,
+      64
+    ]
+  },
+  "python_helpers": {
+    "checks": 62,
+    "failures": 0,
+    "scope": "Each subsystem lane; do not multiply repeated helper executions into distinct coverage."
+  },
+  "rendered": {
+    "platform": "Linux",
+    "checks": 59,
+    "failures": 0,
+    "normal_timing": true,
+    "audio": "NOT_RUN_DUMMY_DRIVER",
+    "owner_hardware_acceptance": false
+  },
+  "products": [
+    {
+      "platform": "Windows",
+      "job_id": 149703180022,
+      "archive": {
+        "file": "ENTROPY-STATION-Physical-windows-4.7.2-stable.zip",
+        "sha256": "5a9f8c4000b0436b915837ed8405f23a8ccc4c20f5c3f94ce243244bc45da8a8",
+        "bytes": 75113658
+      },
+      "source": {
+        "commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+        "tree": "a5ef07f429e257d15d3a4267df9df58e0e1cd81c",
+        "dirty": false,
+        "content_sha256": "0fae5f364705b483277a4bc7c8eea371d13f0854f2ebf475c0fc745356b2e68e",
+        "file_count": 165
+      },
+      "actions_artifact": {
+        "id": 16481729125,
+        "name": "physical-export-windows-2025-4.7.2-stable",
+        "size_in_bytes": 74469371,
+        "url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16481729125",
+        "archive_download_url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16481729125/zip",
+        "expired": false,
+        "created_at": "2026-12-11T02:56:27Z",
+        "expires_at": "2027-01-10T02:56:23Z",
+        "updated_at": "2026-12-11T02:56:27Z",
+        "digest": "sha256:5840f707332d5aa3b5a078f2a231a40437b81fa63a9d94323d0d44311a4a30ad",
+        "workflow_run": {
+          "id": 48701863491,
+          "repository_id": 1491955485,
+          "head_repository_id": 1491955485,
+          "head_branch": "renaissance/physical-foundation-001",
+          "head_sha": "a93d8aa87a9941dba20f68c15c483c2a569a5f19"
+        }
+      },
+      "download_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/artifacts/16481729125"
+    },
+    {
+      "platform": "Linux",
+      "job_id": 149703179446,
+      "archive": {
+        "file": "ENTROPY-STATION-Physical-linux-4.7.2-stable.zip",
+        "sha256": "eaf52bacdd0f586b55c6996cfa2b893fd2f954ddc12a4132843493c4dc410f5b",
+        "bytes": 64973892
+      },
+      "source": {
+        "commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+        "tree": "a5ef07f429e257d15d3a4267df9df58e0e1cd81c",
+        "dirty": false,
+        "content_sha256": "93c4a2b4057de968e2113565f45a0c9a191e6fcae9456bf4147a4d11e8e4cd3e",
+        "file_count": 165
+      },
+      "actions_artifact": {
+        "id": 16481213384,
+        "name": "physical-export-ubuntu-24.04-4.7.2-stable",
+        "size_in_bytes": 64514778,
+        "url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16481213384",
+        "archive_download_url": "https://api.github.com/repos/techrote/ENTROPY-STATION/actions/artifacts/16481213384/zip",
+        "expired": false,
+        "created_at": "2026-12-11T02:56:00Z",
+        "expires_at": "2027-01-10T02:55:58Z",
+        "updated_at": "2026-12-11T02:56:00Z",
+        "digest": "sha256:95612aba6578cfdf6218421c98eb2536d73229285b0fb66b9636e6917c1adda7",
+        "workflow_run": {
+          "id": 48701863491,
+          "repository_id": 1491955485,
+          "head_repository_id": 1491955485,
+          "head_branch": "renaissance/physical-foundation-001",
+          "head_sha": "a93d8aa87a9941dba20f68c15c483c2a569a5f19"
+        }
+      },
+      "download_url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/artifacts/16481213384"
+    }
+  ],
+  "retained_adverse": {
+    "stock_opposing_dynamic_ccd": "FAIL_HOLD",
+    "selected_dynamic_support": {
+      "checks": 6,
+      "failures": 3
+    },
+    "isolated_support_experiment": {
+      "checks": 148,
+      "failures": 18,
+      "selected": false
+    },
+    "native_collision_patch": {
+      "selected": false,
+      "report": "../native-ccd-experiment-001.md"
+    },
+    "native_momentum_probe": {
+      "checks": 120,
+      "failures": 16,
+      "scenarios": 20,
+      "failed_scenarios": 8,
+      "selected": false,
+      "run_id": 48702188715
+    },
+    "windows_actor_process_timeout": {
+      "elapsed_s": 300.156,
+      "result": null,
+      "explained": false
+    },
+    "godot_4_8_stock_editor": "FAIL_BOTH_OS"
+  },
+  "owner_hardware_acceptance": false
+}

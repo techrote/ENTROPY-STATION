@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "baseline_commit": "fec78b6c98a73dccdd9aba3788146ea461a96e4c",
+  "root_recovery": "447e4ae74df84307361ca4b5112ee458d71a2e0d",
+  "components": {
+    "domains": "180d389514f282b6d99114ff89fe9d6975c083df",
+    "actors": "6907129f25318a483d7ce68e278840c76dabb812",
+    "spacecraft": "985dd9a53fb143535a0d3b5c8923471b57ad89bc",
+    "presentation_boundary": "b21f06beb5bc05daf4cdfe934ce2e49458e3c67a"
+  },
+  "component_files": [
+    {
+      "path": "addons/rapier/dependencies.physical.lock.json",
+      "git_blob_sha1": "06c9da4abae3901d26df12e802268cc537f5a63c"
+    },
+    {
+      "path": "addons/rapier/license-sources.lock.json",
+      "git_blob_sha1": "6340703fca9839227b1ef4f9713fa62d7c91a515"
+    },
+    {
+      "path": "addons/rapier/LICENSE.Rapier.txt",
+      "git_blob_sha1": "556baa8c51b8ca4cfc2ba930418dd7ff7baff6e0"
+    },
+    {
+      "path": "core/physics_domains/backend_identity.gd",
+      "git_blob_sha1": "9d22538ac3948955733865c3d97852486332393a"
+    },
+    {
+      "path": "core/physics_domains/body_adapter.gd",
+      "git_blob_sha1": "7ff5582a6fe731950d681d3c2beaf793d2163ff6"
+    },
+    {
+      "path": "core/physics_domains/domain_coordinator.gd",
+      "git_blob_sha1": "5c867f23d7fe39b26fb421601a7be08ab3116651"
+    },
+    {
+      "path": "core/physics_domains/physical_units.gd",
+      "git_blob_sha1": "f8024f94d3936793cdadcd32f81b4477b4c2807c"
+    },
+    {
+      "path": "core/physics_domains/pose_history.gd",
+      "git_blob_sha1": "269f1e8ac750f364b29bbe159c0ddc76e08b5d1e"
+    },
+    {
+      "path": "core/physics_domains/reference_frame.gd",
+      "git_blob_sha1": "b1391d0731ece4c766e6be4de678eb5be2f0e6c7"
+    },
+    {
+      "path": "docs/physics/actors-donor-provenance.json",
+      "git_blob_sha1": "15b851c8a6fea9f47d3937fd56e87e3cf62d34e0"
+    },
+    {
+      "path": "docs/physics/actors-lab-gravity-review.md",
+      "git_blob_sha1": "38cb3a3beaf79e4ed9ad0f3d714eb404ecaca59c"
+    },
+    {
+      "path": "docs/physics/actors-recovery-status.json",
+      "git_blob_sha1": "64c974e8f4403b0771aa28f2087d782a82958861"
+    },
+    {
+      "path": "docs/physics/actors-support-exchange-experiment.md",
+      "git_blob_sha1": "a20d65c94858dac9f2a46bb7dbb8aaeed9cd8b00"
+    },
+    {
+      "path": "docs/physics/actors.md",
+      "git_blob_sha1": "e987db912cbde3f12fec404135fa65b6d9267c36"
+    },
+    {
+      "path": "docs/physics/engine-collision-recovery-report.md",
+      "git_blob_sha1": "6bf010d833c9da449cb97951cdca3c7037243a35"
+    },
+    {
+      "path": "docs/physics/engine-qualification.md",
+      "git_blob_sha1": "12c3dcdbe5278b77396409e23dbfb415ef8f5850"
+    },
+    {
+      "path": "docs/physics/evidence/actors-evidence-index.json",
+      "git_blob_sha1": "686cab78517aad6da59688172185962b0fced228"
+    },
+    {
+      "path": "docs/physics/evidence/collision/recovery-provenance.json",
+      "git_blob_sha1": "8f9935a78b90109eb33b6193920db92db761e49e"
+    },
+    {
+      "path": "docs/physics/recovery/native-rapier-source-identity.json",
+      "git_blob_sha1": "626902b72700d6b3f50c819f457f5518878c83f3"
+    },
+    {
+      "path": "docs/physics/recovery/spacecraft-ccd-source-review.md",
+      "git_blob_sha1": "a5d1205d4b69b1572bc69d82ca92af23bbad76c4"
+    },
+    {
+      "path": "docs/physics/recovery/spacecraft-reconstruction.md",
+      "git_blob_sha1": "bd1e543d2c129ffe4d54c8b50543c1ed31b72b0e"
+    },
+    {
+      "path": "docs/physics/spacecraft-laboratory.md",
+      "git_blob_sha1": "08810b8ce251ce21443f518c0ecccd76489f922b"
+    },
+    {
+      "path": "docs/physics/transfer-contract.md",
+      "git_blob_sha1": "dc3e925f3588f66d36dc57c83d1b4201d6695b1d"
+    },
+    {
+      "path": "gameplay/actors/actor_input.gd",
+      "git_blob_sha1": "d5ddc744f9ccf4c0dd5adcf4542dab2fb6e2156b"
+    },
+    {
+      "path": "gameplay/actors/actor_session.gd",
+      "git_blob_sha1": "8661a6a924612727b588b7c333d73d4b6b0a36de"
+    },
+    {
+      "path": "gameplay/actors/astronaut_2d.gd",
+      "git_blob_sha1": "a37e42456d44d568a354d8dd7d030cdd6e9ae652"
+    },
+    {
+      "path": "gameplay/actors/astronaut_3d.gd",
+      "git_blob_sha1": "0b19e398dc356e24f30d021bd79adf28c55b0496"
+    },
+    {
+      "path": "gameplay/actors/astronaut_motor.gd",
+      "git_blob_sha1": "62bc339136b0143eb45fd9cfee196b3e6ee60138"
+    },
+    {
+      "path": "gameplay/actors/control_profile.gd",
+      "git_blob_sha1": "9bc2587a6ccd4f41b73891e94ca9f11edc3243d3"
+    },
+    {
+      "path": "gameplay/actors/experimental/support_exchange_2d.gd",
+      "git_blob_sha1": "b4eebed6460b1779449587174fb5acc8ec786767"
+    },
+    {
+      "path": "gameplay/actors/experimental/support_exchange_3d.gd",
+      "git_blob_sha1": "266d9daa22a7485b1a12cb6911c20bde87eb9c8c"
+    },
+    {
+      "path": "gameplay/equipment/physical_tether.gd",
+      "git_blob_sha1": "0ffc2eec49c434f4d8884768993c18a4a41423ee"
+    },
+    {
+      "path": "gameplay/spacecraft/crew_payload.gd",
+      "git_blob_sha1": "791e48f41ed36a0fbbb3d9d7306390344bb561b6"
+    },
+    {
+      "path": "gameplay/spacecraft/mechanical_hatch.gd",
+      "git_blob_sha1": "998c3e6e8c7cda09fca1c104f375c4cd28593c5d"
+    },
+    {
+      "path": "gameplay/spacecraft/mechanical_links.gd",
+      "git_blob_sha1": "8355eb64d0829657f666940d971bdd742e9d5d43"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_body_2d.gd",
+      "git_blob_sha1": "16a331e4c53abd6fd203a8cfcb8fca60d7b193cb"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_body_3d.gd",
+      "git_blob_sha1": "cf08f34f5f93d415bb75586054df917dc3b78514"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_definition.gd",
+      "git_blob_sha1": "d7e6c316b72534a9c2e65bca7b9ef0cbc55a0ff9"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_input.gd",
+      "git_blob_sha1": "9f8f470a0dc0945f5e4627787437a8aea1dbabb4"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_model.gd",
+      "git_blob_sha1": "ece96bafbad487f5a3b28351a01f80cc514ca89d"
+    },
+    {
+      "path": "gameplay/spacecraft/spacecraft_state_codec.gd",
+      "git_blob_sha1": "f6fc5ada3133610583f12d21d965a841b18088e0"
+    },
+    {
+      "path": "scenes/laboratories/physical/actors_lab.gd",
+      "git_blob_sha1": "623d01ed5fea0713cfa4b9c7b6169abf8d6ed85d"
+    },
+    {
+      "path": "scenes/laboratories/physical/actors_lab.tscn",
+      "git_blob_sha1": "bb2777cd324fa853f5af1dda4a3a0301d541ab75"
+    },
+    {
+      "path": "scenes/laboratories/physical/spacecraft_lab.gd",
+      "git_blob_sha1": "e6c1f99de9329bc95e89288ac3a610b65871cc18"
+    },
+    {
+      "path": "scenes/laboratories/physical/spacecraft_lab.tscn",
+      "git_blob_sha1": "d8496252c9426bbe22b62cc66889e202a06d682d"
+    },
+    {
+      "path": "tests/physical/actors_lab_smoke.gd",
+      "git_blob_sha1": "139215b838b5ca18d046cb696184bedc7fcff081"
+    },
+    {
+      "path": "tests/physical/actors_soak.gd",
+      "git_blob_sha1": "025f7ca401dbecc59b50c0c6bc5577ad6203cf1c"
+    },
+    {
+      "path": "tests/physical/actors_support_exchange_experiment.gd",
+      "git_blob_sha1": "7eb4a49abe650eebe48adf5ba2fd65b297c3399d"
+    },
+    {
+      "path": "tests/physical/actors_support_momentum.gd",
+      "git_blob_sha1": "e054b7ffeb10b14322f6ed0f2e8d877b10525378"
+    },
+    {
+      "path": "tests/physical/actors_test.gd",
+      "git_blob_sha1": "59efcc8d31004b0c08a2402f1f33bfb820ae11e8"
+    },
+    {
+      "path": "tests/physical/domains_test.gd",
+      "git_blob_sha1": "38a0ca8f9c9a36021d5753d16e01f25fc4f8a4f7"
+    },
+    {
+      "path": "tests/physical/engine_collision_adverse.gd",
+      "git_blob_sha1": "651725c3dfc641054118cc11525b542fc04fce30"
+    },
+    {
+      "path": "tests/physical/engine_test.gd",
+      "git_blob_sha1": "218d80c6090e1b9b076ebea548c5b52ec748ca27"
+    },
+    {
+      "path": "tests/physical/interpolation_test.gd",
+      "git_blob_sha1": "27baa45d74629b6f0d2f8e987366abeb3ed116be"
+    },
+    {
+      "path": "tests/physical/spacecraft_assembly_test.gd",
+      "git_blob_sha1": "b3c84dafa1b6b6ad4e08f03b3f1bee911c61c083"
+    },
+    {
+      "path": "tests/physical/spacecraft_crew_test.gd",
+      "git_blob_sha1": "4fc4246c4ee22025df3b3ec6adaf82ef380dbf85"
+    },
+    {
+      "path": "tests/physical/spacecraft_hatch_test.gd",
+      "git_blob_sha1": "34e1e268b463ae37ec75160de7477cd88cc617c8"
+    },
+    {
+      "path": "tests/physical/spacecraft_state_test.gd",
+      "git_blob_sha1": "1063cb29bc39d970ab244ee866ae8e32482f08c3"
+    },
+    {
+      "path": "tests/physical/spacecraft_test.gd",
+      "git_blob_sha1": "6bf30280c801fe00348ca3d68fdda92fe3245db3"
+    },
+    {
+      "path": "tests/physical/test_stage_integrity.py",
+      "git_blob_sha1": "eec2c807250b7af0edc6eb96ce3773a796c87141"
+    },
+    {
+      "path": "tools/physical/audit_licenses.py",
+      "git_blob_sha1": "b2032a9fd075d6656846ed5ed3a3077156065722"
+    },
+    {
+      "path": "tools/physical/install_dependencies.py",
+      "git_blob_sha1": "b44fc78f3c1463d774b2799a052017d8a7258904"
+    },
+    {
+      "path": "tools/physical/stage_integrity.py",
+      "git_blob_sha1": "dbed1743d07dfe6a7c4d054e2375c6073ba14b5c"
+    }
+  ],
+  "shared_baseline_comparison": [
+    {
+      "path": ".github/workflows/foundation.yml",
+      "baseline_blob": "aa4105563819844efed7d72ff7ea147925e5574b",
+      "selected_blob": "aa4105563819844efed7d72ff7ea147925e5574b",
+      "unchanged": true
+    },
+    {
+      "path": "core/contracts/foundation_contracts.gd",
+      "baseline_blob": "1eb6d74488b448afd6b7cbaed0eedd4bd8782c83",
+      "selected_blob": "1eb6d74488b448afd6b7cbaed0eedd4bd8782c83",
+      "unchanged": true
+    },
+    {
+      "path": "dependencies.lock.json",
+      "baseline_blob": "519d699a9b15d06c25e7b2ae372a4fe215cc950b",
+      "selected_blob": "519d699a9b15d06c25e7b2ae372a4fe215cc950b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/architecture/ES-FOUNDATION-000.md",
+      "baseline_blob": "4f9fd4b76bc0a74af5ae7acf9dbc08f92f9d7d69",
+      "selected_blob": "4f9fd4b76bc0a74af5ae7acf9dbc08f92f9d7d69",
+      "unchanged": true
+    },
+    {
+      "path": "docs/architecture/contracts.md",
+      "baseline_blob": "6ae9d29f27bd4481a44fa9ed1dc54275f3add408",
+      "selected_blob": "6ae9d29f27bd4481a44fa9ed1dc54275f3add408",
+      "unchanged": true
+    },
+    {
+      "path": "docs/architecture/layered-environments.md",
+      "baseline_blob": "b5b9240599881442afc77a96f1762f78709555ee",
+      "selected_blob": "b5b9240599881442afc77a96f1762f78709555ee",
+      "unchanged": true
+    },
+    {
+      "path": "docs/development/parallel-foundation.md",
+      "baseline_blob": "b4dc9732ca2f5a1f5104aa03abec51ddb5533486",
+      "selected_blob": "b4dc9732ca2f5a1f5104aa03abec51ddb5533486",
+      "unchanged": true
+    },
+    {
+      "path": "project.godot",
+      "baseline_blob": "657355743b3595423f3617b088098be855e80d4d",
+      "selected_blob": "657355743b3595423f3617b088098be855e80d4d",
+      "unchanged": true
+    },
+    {
+      "path": "schemas/entity.schema.json",
+      "baseline_blob": "7bcc98e08cae24f22c8222e890253f07b43650f0",
+      "selected_blob": "7bcc98e08cae24f22c8222e890253f07b43650f0",
+      "unchanged": true
+    },
+    {
+      "path": "schemas/environment.schema.json",
+      "baseline_blob": "8270765e1743ea32d0350be63b3ff66f493fa1eb",
+      "selected_blob": "8270765e1743ea32d0350be63b3ff66f493fa1eb",
+      "unchanged": true
+    },
+    {
+      "path": "schemas/habitat.schema.json",
+      "baseline_blob": "3ddcdc3dae09c0e7a5ec2a532e8566bb6b6585a2",
+      "selected_blob": "3ddcdc3dae09c0e7a5ec2a532e8566bb6b6585a2",
+      "unchanged": true
+    }
+  ],
+  "recovery_policy": "Reconstructed implementation has new Git identities. Historical local observations are not transferred to this source. Fresh hosted runtime qualification is required.",
+  "root_corrections": [
+    "Duplicate interaction cannot cancel an admitted airlock handoff.",
+    "Secured airlock boarding access is limited to the live pending handoff.",
+    "Destination actor adopts the selected interior gravity.",
+    "Controller triggers provide cumulative-lab roll input."
+  ],
+  "required_suites": 12,
+  "extended_experiments": [
+    "actors_soak",
+    "actors_support_momentum",
+    "actors_support_exchange_experiment"
+  ],
+  "selected_exchange_experiment": false
+}

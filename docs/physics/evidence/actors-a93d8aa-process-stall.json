@@ -1,0 +1,521 @@
+{
+  "schema": "es.physical.evidence.actor-process-stall/v1",
+  "source_commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+  "source_tree": "a5ef07f429e257d15d3a4267df9df58e0e1cd81c",
+  "run_id": 48701863491,
+  "original_failure": {
+    "source_commit": "a93d8aa87a9941dba20f68c15c483c2a569a5f19",
+    "run_id": 48701863491,
+    "job_id": 149703179899,
+    "artifact_id": 16481334207,
+    "artifact_sha256": "20de58dc1dfa7babac60a94fd22b8ad0cf4fc7f6b3fc95ad9b074360f1655f84",
+    "primary_row": {
+      "suite": "actors",
+      "pass": false,
+      "result": null,
+      "elapsed_s": 300.15600000000006,
+      "timed_out": true,
+      "aborted_script_error": false
+    },
+    "script_error_count": 0,
+    "assertion_results_available": false,
+    "raw_log_excerpt": "FAILED SUITE LOG: actors\r\n2026-12-11T03:00:40.4425534Z Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\r\n2026-12-11T03:00:40.4426783Z Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\r\n2026-12-11T03:00:40.4428217Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\r\n2026-12-11T03:00:40.4428848Z \r\n2026-12-11T03:00:40.4430292Z \u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.36.1\u001b[39m\u001b[0m\r\n2026-12-11T03:00:40.4431127Z \u001b[92mPHYSICS ENGINE 3D: Rapier3D v0.36.1\u001b[39m\u001b[0m\r\n2026-12-11T03:00:40.4431790Z \r\n2026-12-11T03:00:40.4432545Z {\"suite\": \"actors\", \"pass\": false, \"result\": null, \"elapsed_s\": 300.15600000000006, \"timed_out\": true, \"aborted_script_error\": false}\r\n2",
+    "cause": "undetermined; no phase markers in this primary test revision"
+  },
+  "counterpart_linux": {
+    "job_id": 149703180244,
+    "primary_actor_checks": 473,
+    "primary_actor_failures": 0,
+    "script_errors": 0,
+    "metadata_observation": {
+      "carried_volume": [
+        29.5599994659424,
+        5.11999988555908,
+        30.4133338928223
+      ],
+      "compact": {
+        "com_local_m": [
+          0,
+          -0.324999988079071,
+          0
+        ],
+        "height_m": 1.15,
+        "standing_height_m": 1.8,
+        "status": "compact_geometry_not_represented"
+      },
+      "compact_reason": "compact_geometry_not_represented",
+      "initial_planar": [
+        0,
+        0,
+        30.4133338928223
+      ],
+      "returned_planar": [
+        0,
+        0,
+        30.4133338928223
+      ],
+      "standing": {
+        "com_local_m": [
+          0,
+          0,
+          0
+        ],
+        "height_m": 1.8,
+        "standing_height_m": 1.8,
+        "status": "standing_settled"
+      },
+      "transfer_generations": [
+        1,
+        2
+      ],
+      "transferred_volume": [
+        29.5599994659424,
+        5.11999988555908,
+        30.4133338928223
+      ]
+    }
+  },
+  "windows_later_cohorts": [
+    {
+      "suite": "actors_lab",
+      "checks": 15,
+      "failures": 0,
+      "retained_failures": []
+    },
+    {
+      "suite": "actors_soak",
+      "checks": 21,
+      "failures": 0,
+      "retained_failures": []
+    },
+    {
+      "suite": "actors_support_momentum",
+      "checks": 6,
+      "failures": 3,
+      "retained_failures": [
+        "locomotion exchanges linear momentum with dynamic support",
+        "planar support motor closes force and torque couple within 2 kg m2/s",
+        "volumetric support motor closes force and torque couple within 2 kg m2/s"
+      ]
+    },
+    {
+      "suite": "actors_support_exchange_experiment",
+      "checks": 148,
+      "failures": 18,
+      "retained_failures": [
+        "support_first pair force/torque closure within 2 kg m2/s",
+        "support_first no-force flush retains angular closure",
+        "actor_first pair force/torque closure within 2 kg m2/s",
+        "actor_first no-force flush retains angular closure",
+        "contact_free_support_first loaded torque closes within 0.05 kg m2/s",
+        "contact_free_support_first no-force angular momentum remains closed",
+        "contact_free_actor_first loaded torque closes within 0.05 kg m2/s",
+        "contact_free_actor_first no-force angular momentum remains closed",
+        "force_30hz_contact_on loaded angular closure within unchanged limit",
+        "force_30hz_contact_on flushed angular closure within unchanged limit",
+        "force_60hz_contact_on loaded angular closure within unchanged limit",
+        "force_60hz_contact_on flushed angular closure within unchanged limit",
+        "force_120hz_contact_off loaded angular closure within unchanged limit",
+        "force_120hz_contact_off flushed angular closure within unchanged limit",
+        "force_120hz_contact_on loaded angular closure within unchanged limit",
+        "force_120hz_contact_on flushed angular closure within unchanged limit",
+        "impulse_60hz_contact_on loaded angular closure within unchanged limit",
+        "impulse_60hz_contact_on flushed angular closure within unchanged limit"
+      ]
+    }
+  ],
+  "diagnostic_change": {
+    "scope": "tests/physical/actors_test.gd only",
+    "emitted_phase_sites": 37,
+    "marker": "ES_ACTOR_PHASE",
+    "fields": [
+      "phase",
+      "physics_tick",
+      "checks",
+      "failures",
+      "monotonic_ms"
+    ],
+    "purpose": "Locate a future initialization, cohort, transfer, await or cleanup stall. This is instrumentation, not a demonstrated fix.",
+    "changes_to_controllers": false,
+    "changes_to_assertions_or_tolerances": false,
+    "changes_to_deadlines": false,
+    "checkpoint": "50c959875a90019906a7d4f508718ced3dc84845",
+    "runtime_status": "Pending the parent's next combined hosted run. Unchanged retry predates instrumentation."
+  },
+  "unchanged_retry": {
+    "requested_job_id": 149703179899,
+    "successful_job_id": 149706271688,
+    "status": "COMPLETED_PASS_WITH_PRIOR_UNEXPLAINED_STALL",
+    "source_unchanged": true,
+    "primary_row": {
+      "suite": "actors",
+      "pass": true,
+      "result": {
+        "backend_2d": "RapierPhysicsServer2D",
+        "backend_3d": "RapierPhysicsServer3D",
+        "checks": 473,
+        "failures": 0,
+        "metrics": {
+          "climb_2d_m": 1.36665830612183,
+          "climb_3d_m": 1.36665830612183,
+          "compact_admission": [
+            {
+              "compact": {
+                "com_local_m": [
+                  0,
+                  -0.324999988079071,
+                  0
+                ],
+                "height_m": 1.15,
+                "standing_height_m": 1.8,
+                "status": "compact_geometry_not_represented"
+              },
+              "domain": "2d",
+              "pending": {
+                "com_local_m": [
+                  0,
+                  -0.324999988079071,
+                  0
+                ],
+                "height_m": 1.8,
+                "standing_height_m": 1.8,
+                "status": "physical_shape_not_settled"
+              },
+              "settled": {
+                "com_local_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "height_m": 1.8,
+                "standing_height_m": 1.8,
+                "status": "standing_settled"
+              }
+            },
+            {
+              "compact": {
+                "com_local_m": [
+                  0,
+                  -0.324999988079071,
+                  0
+                ],
+                "height_m": 1.15,
+                "standing_height_m": 1.8,
+                "status": "compact_geometry_not_represented"
+              },
+              "domain": "3d",
+              "pending": {
+                "com_local_m": [
+                  0,
+                  -0.324999988079071,
+                  0
+                ],
+                "height_m": 1.8,
+                "standing_height_m": 1.8,
+                "status": "physical_shape_not_settled"
+              },
+              "settled": {
+                "com_local_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "height_m": 1.8,
+                "standing_height_m": 1.8,
+                "status": "standing_settled"
+              }
+            }
+          ],
+          "coordinate_host_cases": [
+            {
+              "ancestor_transform": "translation",
+              "domain": "2d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "rotation",
+              "domain": "2d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "scale",
+              "domain": "2d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "distant_origin_translation",
+              "domain": "2d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "translation",
+              "domain": "3d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "rotation",
+              "domain": "3d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "scale",
+              "domain": "3d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            },
+            {
+              "ancestor_transform": "distant_origin_translation",
+              "domain": "3d",
+              "generation": 0,
+              "snapshot_frame": "sector_local_canonical"
+            }
+          ],
+          "coordinator_physical_observations": {
+            "carried_volume": [
+              29.5599994659424,
+              5.11999988555908,
+              30.4133338928223
+            ],
+            "compact": {
+              "com_local_m": [
+                0,
+                -0.324999988079071,
+                0
+              ],
+              "height_m": 1.15,
+              "standing_height_m": 1.8,
+              "status": "compact_geometry_not_represented"
+            },
+            "compact_reason": "compact_geometry_not_represented",
+            "initial_planar": [
+              0,
+              0,
+              30.4133338928223
+            ],
+            "returned_planar": [
+              0,
+              0,
+              30.4133338928223
+            ],
+            "standing": {
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "height_m": 1.8,
+              "standing_height_m": 1.8,
+              "status": "standing_settled"
+            },
+            "transfer_generations": [
+              1,
+              2
+            ],
+            "transferred_volume": [
+              29.5599994659424,
+              5.11999988555908,
+              30.4133338928223
+            ]
+          },
+          "force_integration_actual_ticks": 127,
+          "force_integration_seconds": 2.11666666666667,
+          "grip_pair_momentum_2d_kg_m_s": 0,
+          "grip_pair_momentum_3d_kg_m_s": 0,
+          "ground_recovery_error_degrees": [
+            [
+              0.0559529119041136,
+              0.0906540841965445
+            ],
+            [
+              0.0559529119041136,
+              0.034264020096038
+            ]
+          ],
+          "linear_acceleration_2d_m_s2": 2.79999800554411,
+          "linear_acceleration_3d_m_s2": 2.79999800554411,
+          "snapshot_pose_publication": [
+            {
+              "angular_impulse_error_nms": 7.15255737304688e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "active_2d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 2.38418579101563e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "active_2d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 7.15255737304688e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "inactive_2d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 2.38418579101563e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "inactive_2d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 7.15255737304688e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "seated_2d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 2.38418579101563e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "seated_2d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 3.57627868652344e-7,
+              "basis_axis_error": 2.98023223876953e-8,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "active_3d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 6.33606077826698e-7,
+              "basis_axis_error": 2.98023223876953e-8,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "active_3d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 3.57627868652344e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "inactive_3d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 7.56298163651081e-7,
+              "basis_axis_error": 0,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "inactive_3d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 3.57627868652344e-7,
+              "basis_axis_error": 2.98023223876953e-8,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "seated_3d_200.0",
+              "mass_kg": 200,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            },
+            {
+              "angular_impulse_error_nms": 6.33606077826698e-7,
+              "basis_axis_error": 2.98023223876953e-8,
+              "com_local_m": [
+                0,
+                0,
+                0
+              ],
+              "label": "seated_3d_60.0",
+              "mass_kg": 60,
+              "pose_error_m": 0,
+              "unit_velocity_increment_error_m_s": 0
+            }
+          ],
+          "test_physics_ticks": 1098,
+          "tether_total_momentum_2d_kg_m_s": 0,
+          "tether_total_momentum_3d_kg_m_s": 0
+        },
+        "retained_failures": [],
+        "suite": "actors"
+      },
+      "elapsed_s": 18.594000000000023,
+      "timed_out": false,
+      "aborted_script_error": false
+    },
+    "artifact": {
+      "artifact_id": 16480414764,
+      "sha256": "136f755e45eba9effb319cb09ae4d98e684a1e8e62d4a35ea13dea1dc2267419",
+      "url": "https://github.com/techrote/ENTROPY-STATION/actions/runs/48701863491/artifacts/16480414764",
+      "integrity_scope": "Identity and SHA256 reported by actions/upload-artifact in the authenticated job log; artifact archive not independently re-downloaded in this specialist session."
+    },
+    "script_error_count": 0,
+    "phase_markers_present": false
+  },
+  "conclusion": "Windows primary has no assertion result for the original attempt. Startup versus mid-suite phase and root cause are undetermined. A subsequent pass cannot prove a hang fix; preserve the failed attempt."
+}
