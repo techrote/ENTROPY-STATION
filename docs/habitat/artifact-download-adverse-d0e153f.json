@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "finding": "Windows internal artifact download lookup failed after successful finalization and listing",
+  "source_commit": "d0e153f438ea73689a8737cd84ef65784a599165",
+  "workflow_run": 48686043160,
+  "windows_job": 149648949733,
+  "artifact_id": 16473863005,
+  "source_game_assertions_passed": 1611,
+  "linux_roundtrip_passed": true,
+  "observed_error": "Unable to download artifact(s): No artifacts found for ID: 16473863005. Are you trying to download from a different run? Try specifying a github-token with actions:read scope.",
+  "authenticated_connector_download": {
+    "ok": true,
+    "artifact_id": 16473863005,
+    "file_id": "file_00000000e22882469aeac1060d00408d",
+    "bytes": 89043385,
+    "artifact_zip_sha256": "6934c5c1c257258143640bf05dc7a21158afdfada7faedd8845cd161d41b657c"
+  },
+  "correction": "Use the pinned official download action's authenticated GitHub API path with actions:read, explicit current repository and run-id. Preserve the same source/manifest/launcher gate.",
+  "conclusion": "Artifact lookup failure occurred before verification; this record does not claim a downloaded Windows launch pass. The corrective run supplies that evidence.",
+  "evidence_urls": [
+    "https://github.com/techrote/ENTROPY-STATION/actions/runs/48686043160",
+    "https://github.com/actions/download-artifact/tree/d3f86a106a0bac45b974a628896c90dbdf5c8093"
+  ]
+}

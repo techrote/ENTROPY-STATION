@@ -1,0 +1,35 @@
+{
+  "suite": "ES-HABITAT-003-gameplay",
+  "evidence_kind": "Linux headless functional",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "os": "Linux",
+  "architecture": "x86_64",
+  "command": [
+    "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    ".",
+    "--script",
+    "tests/habitat/test_gameplay.gd"
+  ],
+  "exit_code": 0,
+  "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n{\"checks\":253,\"failures\":[],\"status\":\"PASS\",\"suite\":\"ES-HABITAT-003-gameplay\"}\n",
+  "stderr": "",
+  "sources": {
+    "gameplay/autonomy/habitat_inhabitants.gd": "b2c891c9938606f80980e493d0593e442420dac9483c8e225be0c5a3f5c0b316",
+    "gameplay/combat/habitat_damage_adapter.gd": "be1bef822a7ddab20c03159624ffc0bce286996d46b43e92863b518479feae58",
+    "gameplay/construction/habitat_construction.gd": "ae8476416eac0563814eb93bd520346bce1dfb3ca7a18c9d00d46de8372b6ad6",
+    "gameplay/construction/resource_account.gd": "fef6d47a3b980438e8f460fd9d5532904a10cb80056d12d89f973a847fdd3ff5",
+    "gameplay/habitat/expedition_gameplay.gd": "41a92d10f2ce34238fc622486d48b8aba349d1300e031c921fff0c6f3f014552",
+    "gameplay/habitat/habitat_values.gd": "3f94c5bdd6c89332bd9f60f6987ed4be282398efc5627e6f1c06f868f3820bd0",
+    "gameplay/habitat/survival_model.gd": "5a79369a04d6f59a12b43c5cb76b139f336e357da2400683ceb1c55d803276cf",
+    "tests/habitat/test_gameplay.gd": "bf905bd85f4790530985d4c1247d075d4b2e4dcd59f16f793e921caaa11474a5"
+  },
+  "limits": [
+    "No physical hardware FPS evidence",
+    "Fixture bridge validates gameplay transactions, not habitat numerical physics",
+    "Mission001 owns collision, confirmed impacts and construction attachment",
+    "Beacon2W heat dissipation tracked but not coupled to compartment thermal network",
+    "Experimental resource journal bounded at9999 transfer transactions plus initial provisioning"
+  ]
+}

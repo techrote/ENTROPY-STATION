@@ -1,0 +1,29 @@
+{
+  "scope": "Headless functional/numerical only; no hardware qualification",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "adverse_source_commit": "0491d758a3884f91998955323d86b2d6127b711a",
+  "adverse_test_extension": "_test_finite_overflow: finite 1e308 gas amount/capacity/injection produced unrepresentable energy before mutation checks",
+  "before": {
+    "checks": 219,
+    "failed": 5,
+    "failures": [
+      "finite gas input with overflowing energy rejected",
+      "overflow graph rejection atomic",
+      "finite component capacity with overflowing thermal energy rejected",
+      "finite injection producing infinite enthalpy rejected",
+      "overflow command rejection atomic"
+    ]
+  },
+  "correction": "Validate derived and aggregate mass/energy before replacing graph/config or accepting external gas/coolant transactions; accept native StringName member names while rejecting engine values; validate scalar connection rows.",
+  "after": {
+    "checks": 223,
+    "failed": 0,
+    "command": "godot --headless --path . --script tests/habitat/test_infrastructure.gd"
+  },
+  "source_sha256": {
+    "simulation/habitat/gas_physics.gd": "c2578e1c5bbc2437e3193c9a903f8a6b03311bf15311d1c46302ebb523d761db",
+    "simulation/habitat/habitat_simulation.gd": "ca7d0bd0c193c88ee096a43261409e39ae00c4a55b8743ed602bd6a2757d146a",
+    "simulation/habitat/habitat_scenarios.gd": "4bbd5ee7436e293d471d346b409e6959c254d60d04d7a53bcffa3460775ae922",
+    "tests/habitat/test_infrastructure.gd": "75890134d0034d6dc05e9fcaef8b6f17df076b07d9d95d39786efab8e17273e4"
+  }
+}
